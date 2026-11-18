@@ -16,6 +16,7 @@ const { loadDump, LTable, decodeValue } = require('./dump.js');
 const { Program } = require('./lifter.js');
 const { buildCaptures, healStubSlots } = require('./bindings.js');
 const backend = require('./backend.js');
+const { renderReadable } = require('./readable.js');
 const { parse } = require('./ast.js');
 
 // stage tracing for wedged-run diagnosis (PIPELINE_TRACE=1 -> stderr checkpoints)
@@ -355,7 +356,20 @@ trc('stage5 devirt begin');
         const meaningful = best.dropped.length === 0 || best.keptReal >= 100;
         if (!meaningful) report.warnings.push(`kept fragments too small for a devirtualized output (${best.keptReal} concrete statements across ${best.kept.length} closures); behavior trace emitted instead`);
         if (best.ir.length > 0 && meaningful) {
-          output = renderLifted(best.ir, report, o);
+          // persist the winning IR for offline re-rendering (renderer iteration
+          // without re-lifting); best effort -- diagnostics only
+          if (o.saveIR !== false && workDir) {
+            try {
+              fs.writeFileSync(path.join(workDir, 'ir.json'), JSON.stringify({
+                closures: best.kept.map(pc => ({ vmIndex: pc.vmIndex, count: pc.ir.length, states: pc.states, real: pc.real, total: pc.total })),
+                dropped: best.dropped || [],
+                states: best.states,
+                unresolved: best.unresolved,
+                ir: best.ir,
+              }));
+            } catch (se) { report.warnings.push(`saveIR: ${se.message}`); }
+          }
+          output = renderLifted(best.ir, report, o, best);
           mode = output ? 'devirt' : 'trace';
         }
       } else {
@@ -526,7 +540,7 @@ function collectCaptures(dump, vmClosure) {
   return caps;
 }
 
-function renderLifted(ir, report, o) {
+function renderLifted(ir, report, o, best) {
   try {
     const stmts = [];
     for (const s of ir) {
@@ -535,14 +549,28 @@ function renderLifted(ir, report, o) {
       if (s.op === 'Set' || s.op === 'Call' || s.op === 'Return' || s.op === 'Unresolved') {
         stmts.push(s);
       } else if (s.op === 'GenericFor') {
-        stmts.push({ op: 'Unresolved', text: 'generic-for iteration (unresolved)', guard: false });
+        stmts.push({ op: 'Unresolved', text: 'generic-for iteration (unresolved)', guard: false, __st: s.__st });
       } else if (s.op === 'SetIndex') {
-        stmts.push({ op: 'Unresolved', text: `set index ${s.key} (symbolic)`, guard: false });
+        stmts.push({ op: 'Unresolved', text: `set index ${s.key} (symbolic)`, guard: false, __st: s.__st });
       } else {
-        stmts.push({ op: 'Unresolved', text: JSON.stringify(s).slice(0, 120), guard: false });
+        stmts.push({ op: 'Unresolved', text: JSON.stringify(s).slice(0, 120), guard: false, __st: s.__st });
       }
     }
     if (!stmts.length) return null;
+    // readable pass: per-instruction grouping, scratch collapse, loop
+    // re-rolling, unresolved cleanup; falls back to the flat renderer
+    try {
+      const meta = best ? {
+        closures: (best.kept || []).map(pc => ({ vmIndex: pc.vmIndex, count: pc.ir.length })),
+        dropped: best.dropped || [],
+        states: best.states,
+        unresolved: best.unresolved,
+        real: stmts.filter(s => s.op === 'Set' || s.op === 'Call' || s.op === 'Return').length,
+      } : null;
+      if (meta) return '-- Devirtualized by Luraph-Deob (readable pass)\n' + renderReadable(stmts, meta);
+    } catch (re) {
+      report.warnings.push(`readable render failed, flat fallback: ${re.message}`);
+    }
     const header = '-- Devirtualized by Luraph-Deob (experimental lifter)\n';
     const body = backend.renderProgram(stmts);
     return header + body + '\n';

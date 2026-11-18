@@ -309,7 +309,9 @@ class LuaSym {
       return [new Sym('vmcall', String(fnv.__closure))];
     }
     // builtins executed concretely where semantics are known
-    const name = fnv instanceof Sym ? fnv.info : String(fnv);
+    // fmtVal renders tables/builtins/closures readably; String() would leak
+    // "[object Object]" into unresolved texts (observed as `call:[object Object]`)
+    const name = fnv instanceof Sym ? String(fnv.info ?? fmtVal(fnv)) : fmtVal(fnv);
     const builtin = tryBuiltin(name, args);
     if (builtin) return builtin;
     return [new Sym('call', name)];
@@ -1146,6 +1148,9 @@ class Program {
       const cursors = new Map();
       for (const t of reachableTables(state)) cursors.set(t, (t.writes || []).length);
       const r = stepper.stepOnce(state, {});
+      // stamp each statement with the VM-instruction (state) it came from so
+      // the renderer can group per-instruction and re-collapse unrolled loops
+      for (const s of r.ir) if (s && typeof s === 'object') s.__st = states;
       ir.push(...r.ir);
       if (r.errors.length) { unresolved++; unresolvedList.push(...r.errors.slice(0, 3)); }
       if (r.res && r.res.returns && r.res.returns.length) continue; // path ended (Return IR pushed)
