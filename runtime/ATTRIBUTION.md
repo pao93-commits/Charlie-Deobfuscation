@@ -1,0 +1,3 @@
+-- roblox_api.luau, unicode_data.luau, datatypes.luau: generated data/model assets reused from the
+-- reference deobfuscator corpus (MIT-licensed) with attribution; see README. All sandbox
+-- LOGIC (envlog.luau) and tooling in this repository is an independent implementation.

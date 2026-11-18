@@ -1,0 +1,113 @@
+{
+  "input": "samples/v15_1/sample_v151_390ea6acb88b8f9f.lua",
+  "startedAt": "2026-11-16T22:29:45.190Z",
+  "stages": {
+    "detect": {
+      "detection": {
+        "obfuscator": "luraph",
+        "version": "v15.1",
+        "id": "v15_1",
+        "confidence": 1,
+        "reasons": [
+          "header: \"Luraph Obfuscator v15.1\""
+        ]
+      },
+      "profile": "v15_1"
+    },
+    "profile": {
+      "id": "v15_1",
+      "label": "Luraph v15.1"
+    },
+    "instrument": {
+      "dispatchers": 155428,
+      "entries": 26,
+      "makers": 13,
+      "ok": true
+    },
+    "run1": {
+      "exitCode": 0,
+      "killed": false,
+      "stmts": 0,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": "SPIN_STALL",
+      "runtb": "SPIN_STALL\n/tmp/lphdeob-HWDH3q/harness_RUN1.luau:2944\n",
+      "stall": {
+        "s": 94404,
+        "e": 16,
+        "n": 200023,
+        "stmts": 0
+      },
+      "stalltb": "spin stall\nplugin_rt:3\nplugin_rt:3\n/tmp/lphdeob-HWDH3q/harness_RUN1.luau:2817 function run\n/tmp/lphdeob-HWDH3q/harness_RUN1.luau:2944\n",
+      "fails": [],
+      "payloadOut": [
+        "HARNESS-DONE"
+      ]
+    },
+    "trapDetected": {
+      "kind": "watchdog-stall",
+      "deepHooks": false,
+      "site": "disp@main@52214(repeat)",
+      "entrySite": "entry@main@12537",
+      "spinCalls": 200023,
+      "stmts": 0,
+      "stallTraceback": "spin stall\nplugin_rt:3\nplugin_rt:3\n/tmp/lphdeob-HWDH3q/harness_RUN1.luau:2817 function run\n/tmp/lphdeob-HWDH3q/harness_RUN1.luau:2944\n"
+    },
+    "trace": {
+      "stmts": 0,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": "SPIN_STALL",
+      "payloadOut": [
+        "HARNESS-DONE"
+      ],
+      "strings": 33
+    },
+    "constants": {
+      "rounds": 0,
+      "decoded": 0,
+      "requests": 0
+    },
+    "devirt": {
+      "vmClosures": 12,
+      "liftedStates": 2031,
+      "irStatements": 3341,
+      "unresolved": 0,
+      "unresolvedList": [],
+      "bestOfN": null
+    },
+    "compile": {
+      "ok": true
+    },
+    "behavior": {
+      "attempted": true,
+      "equivalent": false,
+      "original": {
+        "prints": [],
+        "runerr": null,
+        "ret": null,
+        "urls": [],
+        "remotes": [],
+        "stmts": 0
+      },
+      "output": {
+        "prints": [
+          "HARNESS-DONE"
+        ],
+        "runerr": null,
+        "ret": "0 ",
+        "urls": [],
+        "remotes": [],
+        "stmts": 0
+      }
+    }
+  },
+  "warnings": [
+    "anti-tamper trap: VM entered an unobservable infinite loop after 200023 dispatches (last dispatch site disp@main@52214(repeat), last closure entry@main@12537); no further sandbox progress possible"
+  ],
+  "errors": [],
+  "finishedAt": "2026-11-16T22:35:05.526Z",
+  "mode": "devirt"
+}
