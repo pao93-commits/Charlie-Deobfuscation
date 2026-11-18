@@ -2151,6 +2151,9 @@ local function makeEnv()
                 end
                 tableLib.create = function(n, v)
                         n = tonumber(n) or 0
+                        -- garbage size from a failed lazy decryption can be
+                        -- negative/NaN; emulate an empty table for those
+                        if n ~= n or n < 0 then n = 0 end
                         if n > 4194304 then error("LPHDEOB_CAP table.create n=" .. tostring(n), 2) end
                         return std.table.create(n, v)
                 end
@@ -2167,6 +2170,11 @@ local function makeEnv()
                         for k, v in std.buffer do bufferLib[k] = v end
                         bufferLib.create = function(n)
                                 n = tonumber(n) or 0
+                                -- garbage size from a failed lazy decryption can be
+                                -- negative/NaN as well as huge; emulate an empty
+                                -- buffer for those so the VM keeps running (the
+                                -- huge case still reports the cap)
+                                if n ~= n or n < 0 then n = 0 end
                                 if n > 33554432 then error("LPHDEOB_CAP buffer.create n=" .. tostring(n), 2) end
                                 return std.buffer.create(n)
                         end
@@ -2858,7 +2866,26 @@ local function run()
         end
         __RAW.setfenv(fn, ENV)
 
-        local pr = table.pack(pcall(fn))
+        -- chunk vararg emulation: some payload variants read their bytecode
+        -- buffer from the chunk varargs (K.F = ... at the loader); the real
+        -- caller supplies it. When CFG.chunk_vararg_hex is set the sandbox
+        -- decodes that hex string into a buffer for the first chunk vararg.
+        local pr
+        if CFG.chunk_vararg_hex ~= nil and CFG.chunk_vararg_hex ~= "" then
+                local hx = tostring(CFG.chunk_vararg_hex):gsub("[^0-9a-fA-F]", "")
+                local bytes = {}
+                for i = 1, #hx - #hx % 2, 2 do
+                        bytes[#bytes + 1] = string.char(tonumber(hx:sub(i, i + 1), 16) or 0)
+                end
+                local okb, buf = pcall(buffer.fromstring, table.concat(bytes))
+                if okb and buf then
+                        pr = table.pack(pcall(fn, buf))
+                else
+                        pr = table.pack(pcall(fn))
+                end
+        else
+                pr = table.pack(pcall(fn))
+        end
         local ok = pr[1]
 
         -- record script termination for behavioral comparison
