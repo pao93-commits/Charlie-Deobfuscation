@@ -14,8 +14,9 @@ function luauAstPath() {
   return p;
 }
 
-// Parse Luau source -> {json, errors}
-function parse(source, tmpDir) {
+// Parse Luau source -> {json, errors}. opts.normalize === false skips the
+// normalization walk (instrument re-normalizes during its own combined walk).
+function parse(source, tmpDir, opts = {}) {
   const p = luauAstPath();
   const file = path.join(tmpDir || '.', `.ast_src_${Date.now()}_${Math.floor(Math.random() * 1e6)}.luau`);
   fs.writeFileSync(file, source, 'latin1');
@@ -26,7 +27,7 @@ function parse(source, tmpDir) {
       return { json: null, errors: [err || `luau-ast exit ${res.status}`] };
     }
     const json = JSON.parse(res.stdout.toString('latin1'));
-    normalizeAst(json.root);
+    if (opts.normalize !== false) normalizeAst(json.root);
     return { json, errors: [] };
   } catch (e) {
     return { json: null, errors: [String(e)] };
@@ -65,7 +66,7 @@ function applyEdits(src, edits) {
 function walk(node, pred, out = [], parent = null, key = null) {
   if (!node || typeof node !== 'object') return out;
   if (pred(node, parent, key)) out.push({ node, parent, key });
-  for (const k of Object.keys(node)) {
+  for (const k of childKeysOf(node)) {
     const v = node[k];
     if (v && typeof v === 'object') {
       if (Array.isArray(v)) for (let i = 0; i < v.length; i++) walk(v[i], pred, out, node, k);
@@ -77,6 +78,93 @@ function walk(node, pred, out = [], parent = null, key = null) {
 
 // luau-ast emits locations as strings "l,c - l,c" (0-based, col = bytes).
 const LOC_RE = /^(\d+),(\d+)\s*-\s*(\d+),(\d+)$/;
+
+// Child-key whitelist per node type: the hot walks (normalize, scan, closure
+// analysis, findVmClosures) traverse multi-million-node v15.x ASTs; a generic
+// Object.keys loop per node costs minutes (verified via --cpu-prof). Unknown
+// node types fall back to Object.keys, so an incomplete whitelist degrades
+// speed, never correctness. Alias keys (normalized + raw luau-ast names) are
+// both listed; primitive-valued keys are skipped by the typeof guard.
+const AST_CHILD_KEYS = {
+  AstStatBlock: ['body'],
+  AstStatReturn: ['values', 'list'],
+  AstStatLocal: ['vars', 'variables', 'values'],
+  AstStatAssign: ['vars', 'variables', 'values'],
+  AstStatCompoundAssign: ['variable', 'var', 'value'],
+  AstStatExpr: ['expr'],
+  AstStatIf: ['condition', 'body', 'thenbody', 'elseBody', 'elsebody'],
+  AstStatWhile: ['condition', 'body'],
+  AstStatRepeat: ['body', 'condition'],
+  AstStatFor: ['var', 'variables', 'from', 'start', 'to', 'end', 'step', 'body'],
+  AstStatForIn: ['vars', 'variables', 'values', 'exprs', 'body'],
+  AstStatFunction: ['name', 'func'],
+  AstStatLocalFunction: ['name', 'func'],
+  AstStatBreak: [],
+  AstStatContinue: [],
+  AstExprLocal: ['local'],
+  AstExprGlobal: [],
+  AstExprIndexName: ['expr', 'index'],
+  AstExprIndexExpr: ['expr', 'index'],
+  AstExprCall: ['func', 'args', 'self'],
+  AstExprFunction: ['args', 'body', 'attributes', 'generics', 'genericPacks'],
+  AstExprConstantNumber: [],
+  AstExprConstantString: [],
+  AstExprConstantBool: [],
+  AstExprConstantNil: [],
+  AstExprBinary: ['left', 'right'],
+  AstExprUnary: ['expr'],
+  AstExprGroup: ['expr'],
+  AstExprVarargs: [],
+  AstExprTable: ['items'],
+  AstExprTableItem: ['key', 'value'],
+  AstExprIfElse: ['condition', 'trueExpr', 'falseExpr'],
+  AstExprTypeAssertion: ['expr', 'typeAnnotation'],
+  AstExprError: [],
+  AstLocal: [],
+  AstTypeReference: ['name', 'parameters'],
+  AstTypeFunction: ['arguments', 'returns'],
+  AstTypeTable: ['fields'],
+  AstTypeUnion: ['types'],
+  AstTypeIntersection: ['types'],
+  AstTypeSingletonBool: [],
+  AstTypeSingletonString: [],
+  AstTypeVararg: [],
+};
+
+function childKeysOf(n) {
+  // Aliased pairs (normalizeAst keeps the raw luau-ast field AND adds the
+  // canonical alias, both pointing at the SAME subtree) must be visited ONCE:
+  // walking both exponentially doubles shared subtrees (measured: a 136k-node
+  // v15.2 dispatch tree exploded to 130M visits). Prefer the canonical field
+  // when normalization ran; fall back to the raw field when it did not.
+  switch (n.type) {
+    case 'AstStatIf': {
+      const ks = ['condition'];
+      if (n.body !== undefined) ks.push('body');
+      else if (n.thenbody !== undefined) ks.push('thenbody');
+      if (n.elseBody !== undefined) ks.push('elseBody');
+      else if (n.elsebody !== undefined) ks.push('elsebody');
+      return ks;
+    }
+    case 'AstStatReturn':
+      return n.values !== undefined ? ['values'] : ['list'];
+    case 'AstStatCompoundAssign':
+      return n.variable !== undefined ? ['variable', 'value'] : ['var', 'value'];
+    case 'AstStatFor': {
+      const ks = n.start !== undefined ? ['start'] : ['from'];
+      ks.push(n.end !== undefined ? 'end' : 'to', 'step', 'body');
+      if (n.var !== undefined) ks.push('var');
+      else if (n.variables !== undefined) ks.push('variables');
+      return ks;
+    }
+    case 'AstStatForIn':
+      return n.exprs !== undefined ? ['exprs', 'body'] : ['values', 'body'];
+    default: {
+      const list = AST_CHILD_KEYS[n.type];
+      return list || Object.keys(n);
+    }
+  }
+}
 
 // Normalize luau-ast node shapes to the field names the analysis code expects.
 // luau-ast deviates in several places (verified against bin/luau-ast output):
@@ -102,7 +190,7 @@ function normalizeAst(root) {
       if (n.start === undefined && n.from) n.start = n.from;
       if (n.end === undefined && n.to) n.end = n.to;
     }
-    for (const k of Object.keys(n)) {
+    for (const k of childKeysOf(n)) {
       const v = n[k];
       if (v && typeof v === 'object') rec(v);
     }
@@ -118,4 +206,4 @@ function locStr(n) {
   return String((n && n.location) || '?');
 }
 
-module.exports = { parse, normalizeAst, lineOffsets, offsetAt, applyEdits, walk, parseLoc, locStr, luauAstPath, BIN };
+module.exports = { parse, normalizeAst, childKeysOf, lineOffsets, offsetAt, applyEdits, walk, parseLoc, locStr, luauAstPath, BIN };

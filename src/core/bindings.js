@@ -17,7 +17,7 @@
 //   * nothing is ever guessed: slots the dump did not capture stay symbolic.
 
 const { LTable } = require('./dump.js');
-const { walk } = require('./ast.js');
+const { walk, childKeysOf } = require('./ast.js');
 
 // Library paths the handler tables reference ([43]=table.pack, [121]=string.match,
 // [5]=coroutine.yield, [74]=bit32.countlz, ...). Represented as markers the
@@ -129,7 +129,7 @@ function findHandlerTable(astRoot, fnNode) {
       }
       return;
     }
-    for (const k of Object.keys(n)) {
+    for (const k of childKeysOf(n)) {
       const v = n[k];
       if (v && typeof v === 'object') rec(v);
     }
@@ -148,7 +148,9 @@ function buildHandlerTable(tableNode) {
       if (typeof k === 'string' || typeof k === 'number') {
         const v = evalStatic(item.value);
         if (v !== null && v !== undefined) t.set(k, v);
-        else t.set(k, { __builtin: 'unknown:' + String(k) });
+        // non-evaluable entries (locals/upvalues captured by the constructor):
+        // an opaque marker the interpreter treats as symbolic -- never rendered
+        else t.set(k, { __unknownRef: String(k) });
       }
     } else {
       arrPos += 1;
@@ -196,7 +198,7 @@ function freeNames(fnNode, params = []) {
       return;
     }
     if (n.type === 'AstExprLocal' && n.name) referenced.add(n.name);
-    for (const k of Object.keys(n)) {
+    for (const k of childKeysOf(n)) {
       const v = n[k];
       if (v && typeof v === 'object') rec(v, false);
     }
@@ -208,12 +210,35 @@ function freeNames(fnNode, params = []) {
 // Index-usage evidence for one closure: names used as index bases and the
 // constant keys read/written through them. Used to verify candidate captured
 // tables against how the closure actually uses the name.
-function indexUsage(fnNode) {
+// freeNames + indexUsage on the same (sometimes giant) fn node cost one full
+// AST walk EACH; closureAnalysis computes both in ONE traversal and caches by
+// node identity, so 20 VM closures sharing one giant wrapper body pay once.
+const _analysisCache = new WeakMap();
+// One traversal computing the raw referenced-name set + index-usage evidence.
+// Cache holds the RAW referenced set: callers filter by their own bound set
+// (buildCaptures passes the closure's params; materializeUpvalues uses none).
+function closureAnalysis(fnNode) {
+  const hit = _analysisCache.get(fnNode);
+  if (hit) return hit;
+  const referenced = new Set();
   const numKeys = new Map();  // name -> Set(number)
   const strKeys = new Map();  // name -> Set(string)
-  const rec = (n) => {
+  // countRefs=false inside nested function subtrees: freeNames excludes them
+  // (their bound names belong to inner scopes), but index-usage evidence still
+  // collects keys from handler bodies (v14.x decoder reads live there).
+  const rec = (n, isScopeRoot, countRefs) => {
     if (!n || typeof n !== 'object') return;
-    if (Array.isArray(n)) { for (const v of n) rec(v); return; }
+    if (Array.isArray(n)) { for (const v of n) rec(v, false, countRefs); return; }
+    if (n.type === 'AstExprFunction' && !isScopeRoot) {
+      for (const k of childKeysOf(n)) {
+        const v = n[k];
+        if (v && typeof v === 'object') rec(v, false, false);
+      }
+      return;
+    }
+    if (n.type === 'AstExprLocal' && n.name && countRefs) {
+      referenced.add(n.name);
+    }
     if ((n.type === 'AstExprIndexName' || n.type === 'AstExprIndexExpr') && n.expr
         && n.expr.type === 'AstExprLocal' && n.expr.name) {
       if (n.type === 'AstExprIndexName') {
@@ -228,13 +253,35 @@ function indexUsage(fnNode) {
         strKeys.get(n.expr.name).add(n.index.value);
       }
     }
-    for (const k of Object.keys(n)) {
+    for (const k of childKeysOf(n)) {
       const v = n[k];
-      if (v && typeof v === 'object') rec(v);
+      if (v && typeof v === 'object') rec(v, false, countRefs);
     }
   };
-  rec(fnNode);
-  return { numKeys, strKeys };
+  // top-level bound names are NOT folded in here -- the cached set is raw;
+  // each caller filters by its own params + top-level locals
+  rec(fnNode, true, true);
+  const out = { referenced, numKeys, strKeys };
+  _analysisCache.set(fnNode, out);
+  return out;
+}
+
+function indexUsage(fnNode) {
+  return closureAnalysis(fnNode);
+}
+
+// freeNames with the cached referenced set: the (possibly giant) fn node is
+// walked once per process, then filtered by the caller's bound set.
+function freeNamesCached(fnNode, params = []) {
+  const a = closureAnalysis(fnNode);
+  const bound = new Set(params);
+  for (const st of (fnNode.body && fnNode.body.body) || []) {
+    if (st.type === 'AstStatLocal') {
+      for (const v of st.vars || st.variables || []) if (v && v.name) bound.add(v.name);
+    }
+    if (st.type === 'AstStatLocalFunction' && st.name && st.name.name) bound.add(st.name.name);
+  }
+  return [...a.referenced].filter(n => !bound.has(n));
 }
 
 // Heal {"lf":0} stub slots inside captured tables using the chunk's own AST
@@ -266,7 +313,7 @@ function healStubSlots(dump, astRoot) {
       }
       if (vals.size >= 8) ctorTables.push(vals);
     }
-    for (const k of Object.keys(n)) {
+    for (const k of childKeysOf(n)) {
       const v = n[k];
       if (v && typeof v === 'object') rec(v);
     }
@@ -342,7 +389,7 @@ function buildCaptures(dump, astRoot, vmClosure) {
   //    (upvalues): v15.0's dispatch closure reads the instruction table, the
   //    opcode map and the pc as upvalues, and those names appear in the
   //    capture record of the outer VM closure.
-  const localNamesArr = [...stateLocalNames(vmClosure.node), ...freeNames(vmClosure.node, params)];
+  const localNamesArr = [...stateLocalNames(vmClosure.node), ...freeNamesCached(vmClosure.node, params)];
   const localNames = new Set(localNamesArr);
   let best = null;
   for (const [seq, meta] of Object.entries(dump.protoMeta || {})) {
@@ -441,4 +488,4 @@ function buildCaptures(dump, astRoot, vmClosure) {
   return caps;
 }
 
-module.exports = { buildCaptures, buildHandlerTable, findHandlerTable, builtinRef, evalStatic, stateLocalNames, freeNames, evalConstArith, healStubSlots };
+module.exports = { buildCaptures, buildHandlerTable, findHandlerTable, builtinRef, evalStatic, stateLocalNames, freeNames, freeNamesCached, closureAnalysis, evalConstArith, healStubSlots };

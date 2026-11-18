@@ -7,7 +7,7 @@
 // Hooks are table-operations only (no calls, no locals): Luraph mixes stack-overflow
 // probe depth into decryption keys, so the Lua stack shape must not change.
 
-const { parse, lineOffsets, offsetAt, applyEdits, walk, parseLoc } = require('./ast.js');
+const { parse, lineOffsets, offsetAt, applyEdits, walk, parseLoc, childKeysOf } = require('./ast.js');
 
 // ---- structural analysis ---------------------------------------------------
 
@@ -276,6 +276,8 @@ function isOpFetchHead(body) {
 // function chains in ONE walk. v15.2 payloads embed >1.5M loops; two full
 // walks (loops + enclosing-functions over every node) cost ~100s combined.
 // Chains are stored only for loop nodes -- that is all vmClosureFor needs.
+// This walk ALSO performs the normalizeAst field-aliasing (parse runs with
+// normalize:false): one traversal instead of two on multi-million-node ASTs.
 function scanAst(root, profile) {
   const loopChains = new Map();   // loop node -> enclosing fn chain (innermost last)
   const loops = [];
@@ -284,6 +286,19 @@ function scanAst(root, profile) {
   const rec = (n) => {
     if (!n || typeof n !== 'object') return;
     if (Array.isArray(n)) { n.forEach(rec); return; }
+    // normalizeAst aliasing (kept from ast.js; parse ran with normalize:false)
+    const t0 = n.type;
+    if (t0 === 'AstExprLocal' && n.name === undefined && n.local && n.local.name !== undefined) n.name = n.local.name;
+    else if (t0 === 'AstStatIf') {
+      if (n.body === undefined && n.thenbody) n.body = n.thenbody;
+      if (n.elseBody === undefined && n.elsebody !== undefined) n.elseBody = n.elsebody;
+    } else if (t0 === 'AstStatReturn' && n.values === undefined && n.list) n.values = n.list;
+    else if (t0 === 'AstStatCompoundAssign' && n.variable === undefined && n.var) n.variable = n.var;
+    else if (t0 === 'AstStatForIn' && n.exprs === undefined && n.values) n.exprs = n.values;
+    else if (t0 === 'AstStatFor') {
+      if (n.start === undefined && n.from) n.start = n.from;
+      if (n.end === undefined && n.to) n.end = n.to;
+    }
     const isFn = n.type === 'AstExprFunction';
     if (isFn) stack.push(n);
     let isLoop = false;
@@ -300,7 +315,7 @@ function scanAst(root, profile) {
       loops.push({ node: n, kind: 'forin', body: n.body }); isLoop = true;
     }
     if (isLoop) loopChains.set(n, stack.slice());
-    for (const k of Object.keys(n)) {
+    for (const k of childKeysOf(n)) {
       const v = n[k];
       if (v && typeof v === 'object') rec(v);
     }
@@ -328,7 +343,9 @@ function scanAst(root, profile) {
 }
 
 function instrument(source, profile, opts = {}) {
-  const { json, errors } = parse(source, opts.tmpDir);
+  // normalize:false: scanAst's combined walk performs the field aliasing, so
+  // multi-million-node v15.x ASTs are traversed once, not twice
+  const { json, errors } = parse(source, opts.tmpDir, { normalize: false });
   if (!json) return { ok: false, errors, patched: source, dispatchers: [], entries: [], makers: [] };
   const offs = lineOffsets(source);
   const { loops, loopChains } = scanAst(json.root, profile);

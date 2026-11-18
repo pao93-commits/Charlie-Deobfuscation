@@ -9,7 +9,7 @@
 // virtual instruction by flipping decisions; Program walks the state graph
 // (SCCP-style with register facts) and emits per-instruction IR.
 
-const { parse, walk, parseLoc } = require('./ast.js');
+const { parse, walk, parseLoc, childKeysOf } = require('./ast.js');
 const { LTable, Buf } = require('./dump.js');
 const { stateLocalNames } = require('./bindings.js');
 
@@ -100,7 +100,7 @@ const E = {
 // ---------------------------------------------------------------------------
 
 class LuaSym {
-  constructor({ dump, emit, decisions, facts }) {
+  constructor({ dump, emit, decisions, facts, deadline }) {
     this.dump = dump;          // dump model (protos/tables/overrides)
     this.emit = emit || (() => {});   // IR statement sink
     this.decisions = decisions || []; // decision log [{id, cond, taken}]
@@ -114,6 +114,10 @@ class LuaSym {
     this.pathDepth = 0;
     this.steps = 0;
     this.maxSteps = 2_000_000;
+    // wall-clock deadline for ONE symbolic execution: nil-slot semantics let
+    // decode sweeps run their full length (70k+ iterations x 2M step cap),
+    // which can wedge a single state for minutes. Checked every 256 steps.
+    this.deadline = deadline || 0;
     this.errors = [];
   }
 
@@ -332,6 +336,10 @@ class LuaSym {
     for (const st of stmts) {
       this.steps++;
       if (this.steps > this.maxSteps) { this.errors.push('step limit'); return opts.collectReturns ? returns : undefined; }
+      if ((this.steps & 255) === 0 && this.deadline && Date.now() > this.deadline) {
+        this.errors.push('state step deadline');
+        return opts.collectReturns ? returns : undefined;
+      }
       this.curLoc = locOf(st);   // diagnostic anchor for unresolved emits
       const r = this.execStmt(st, opts);
       if (r && r.__return) { returns.push(...r.values); return returns; }
@@ -523,10 +531,12 @@ class LuaSym {
         const txt = irValueText(value);
         if (obj.id < 0) {
           // table the payload created during lifting: emit a real write using
-          // the local name it was bound to (else its synthetic ref)
+          // the local name it was bound to (else its synthetic ref). A symbolic
+          // key has no Lua syntax -- keep the write visible as a comment only.
           const name = this.tableNames.get(tableRef(obj)) || tableRef(obj);
-          if (txt !== null) this.emit({ op: 'Set', target: `${name}[${fmtKey(key)}]`, value: txt, declare: false });
-          else this.emit({ op: 'Unresolved', text: `set ${name}[${fmtKey(key)}] = <symbolic ${fmtVal(value)}>${process.env.DBG_UNRES_LOC ? ' @' + this.curLoc : ''}`, guard: false });
+          const keyOk = !(key instanceof Sym) && key !== null && key !== undefined;
+          if (txt !== null && keyOk) this.emit({ op: 'Set', target: `${name}[${fmtKey(key)}]`, value: txt, declare: false });
+          else this.emit({ op: 'Unresolved', text: `set ${name}[${keyOk ? fmtKey(key) : '<symbolic key>'}] = ${txt !== null ? txt.slice(3) : '<symbolic>'}`, guard: false });
         } else {
           // captured dump table (VM register arrays / state): the write is a
           // register move -- explicit comment, never guessed syntax
@@ -731,13 +741,28 @@ function fmtVal(v) {
 // guessing). Synthetic tables (created during lifting, id < 0) render as {}
 // because their constructor produced them empty.
 function irValueText(v) {
-  if (v === null || v === undefined) return 'nil';
-  if (typeof v === 'number') return fmtNum(v);
-  if (typeof v === 'string') return JSON.stringify(v);
-  if (typeof v === 'boolean') return String(v);
-  if (v instanceof LTable && v.id < 0) return '{}';
-  if (v && v.__builtin) return v.__builtin;
-  return null;
+  // Every return is a rendered Lua FRAGMENT (number text, quoted string,
+  // nil, builtin name, empty-table ctor) marked with \x01X: so renderExpr
+  // emits it verbatim instead of quoting it as a string literal.
+  let txt;
+  if (v === null || v === undefined) txt = 'nil';
+  else if (typeof v === 'number') txt = fmtNum(v);
+  else if (typeof v === 'string') txt = JSON.stringify(v);
+  else if (typeof v === 'boolean') txt = String(v);
+  else if (v instanceof LTable && v.id < 0) txt = '{}';
+  else if (v && v.__builtin) {
+    // only valid dotted Lua identifiers render; markers like `unknown:z`
+    // (non-evaluable handler-table entries) stay symbolic instead of
+    // emitting syntax the compiler rejects
+    if (!/^[A-Za-z_][A-Za-z0-9_.]*$/.test(v.__builtin)) return null;
+    txt = v.__builtin;
+  }
+  else if (v && v.__globalRef) {
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(String(v.__globalRef))) return null;
+    txt = v.__globalRef;
+  }
+  else return null;
+  return '\x01X:' + txt;
 }
 function fmtKey(k) { return typeof k === 'string' ? JSON.stringify(k) : String(k); }
 function exprKey(k) { return fmtKey(k); }
@@ -803,6 +828,7 @@ class Stepper {
       dump: this.dump,
       decisions,
       emit: (s) => ir.push(s),
+      deadline: Date.now() + 20000,   // one state's symbolic exec: bounded slice
     });
     // names whose assignments are VM mechanics (state + params): suppressed
     // from IR so the emitted stream is payload-level operations only
@@ -842,8 +868,14 @@ class Stepper {
 
   // Run exactly one iteration of the VM closure's dispatch loop (no prologue).
   runLoopOnce(interp, forced) {
-    const loops = [];
-    walk(this.vm.node.body, n => { if (n.type === 'AstStatWhile' || n.type === 'AstStatRepeat') loops.push(n); });
+    // memoize the loop scan: the v15.x giant dispatch body costs ~60s per walk
+    // and this runs once per STATE
+    if (!this._loopsCache) {
+      const loops = [];
+      walk(this.vm.node.body, n => { if (n.type === 'AstStatWhile' || n.type === 'AstStatRepeat') loops.push(n); });
+      this._loopsCache = loops;
+    }
+    const loops = this._loopsCache;
     if (!loops.length) return { done: true };
     const loop = loops[0];
     if (loop.type === 'AstStatWhile') {
@@ -859,8 +891,12 @@ class Stepper {
 
   runDispatchSlice(interp, fnBody, state, forced) {
     // Find the dispatch loop inside the body and run ONE iteration.
-    const loops = [];
-    walk(fnBody, n => { if (n.type === 'AstStatWhile' || n.type === 'AstStatRepeat') loops.push(n); });
+    if (!this._sliceLoopsCache) {
+      const loops = [];
+      walk(fnBody, n => { if (n.type === 'AstStatWhile' || n.type === 'AstStatRepeat') loops.push(n); });
+      this._sliceLoopsCache = loops;
+    }
+    const loops = this._sliceLoopsCache;
     if (!loops.length) return { done: true };
     const loop = loops[0];
     // execute statements before the loop (prologue) once per state
@@ -888,15 +924,18 @@ class Program {
   }
 
   // Find VM closures (functions containing dispatch loops).
+  // One walk, lazy chains: only loop nodes get their enclosing chain recorded
+  // (the previous version built a chain array + Map entry for EVERY node --
+  // minutes on v15.x payloads with multi-million-node ASTs).
   findVmClosures() {
-    const enc = new Map();
+    const loopChains = new Map();
     const stack = [];
     const rec = (n) => {
       if (!n || typeof n !== 'object') return;
       if (Array.isArray(n)) { n.forEach(rec); return; }
       if (n.type === 'AstExprFunction') stack.push(n);
-      enc.set(n, [...stack]);
-      for (const k of Object.keys(n)) {
+      if (n.type === 'AstStatWhile' || n.type === 'AstStatRepeat') loopChains.set(n, stack.slice());
+      for (const k of childKeysOf(n)) {
         const v = n[k];
         if (v && typeof v === 'object') { if (Array.isArray(v)) v.forEach(rec); else rec(v); }
       }
@@ -904,10 +943,8 @@ class Program {
     };
     rec(this.ast.root);
     const closures = [];
-    const loops = walk(this.ast.root, n => n.type === 'AstStatWhile' || n.type === 'AstStatRepeat');
     const byFn = new Map();
-    for (const { node } of loops) {
-      const chain = enc.get(node) || [];
+    for (const [node, chain] of loopChains) {
       const fn = chain[chain.length - 1];
       if (!fn) continue;
       if (!byFn.has(fn)) { byFn.set(fn, { node: fn, dispatchLoops: [], params: (fn.args || []).map(a => a.name) }); closures.push(byFn.get(fn)); }
@@ -941,7 +978,9 @@ class Program {
     return this._bigTableNode ? buildHandlerTable(this._bigTableNode) : null;
   }
 
-  // Enclosing-function chain per node (innermost last), cached.
+  // Enclosing-function chain per FUNCTION node (innermost last), cached. Only
+  // function nodes get chains (not every node): v15.x ASTs have millions of
+  // nodes but only thousands of functions.
   enclosingChain(node) {
     if (!this._encCache) {
       this._encCache = new Map();
@@ -949,9 +988,11 @@ class Program {
       const rec = (n) => {
         if (!n || typeof n !== 'object') return;
         if (Array.isArray(n)) { n.forEach(rec); return; }
-        if (n.type === 'AstExprFunction') stack.push(n);
-        this._encCache.set(n, [...stack]);
-        for (const k of Object.keys(n)) {
+        if (n.type === 'AstExprFunction') {
+          stack.push(n);
+          this._encCache.set(n, stack.slice());
+        }
+        for (const k of childKeysOf(n)) {
           const v = n[k];
           if (v && typeof v === 'object') { if (Array.isArray(v)) v.forEach(rec); else rec(v); }
         }
@@ -972,15 +1013,23 @@ class Program {
   // Loop caps: for/forin sweeps run with a high cap (whole-buffer decodes),
   // while/repeat with a low cap (the VM dispatch `while true` must not run).
   materializeUpvalues(vmClosure, caps = {}) {
-    const { freeNames } = require('./bindings.js');
-    const need = freeNames(vmClosure.node).filter(n => {
+    const { freeNamesCached } = require('./bindings.js');
+    const need = freeNamesCached(vmClosure.node).filter(n => {
       const v = caps[n];
       return v === undefined || v === null || v instanceof Sym || (v && v.__closure !== undefined && !v.__luafn);
     });
     if (!need.length) return caps;
     const merged = { ...caps };
-    const chain = this.enclosingChain(vmClosure.node).filter(fn => fn !== vmClosure.node);
+    // Nearest ancestors only + short wall-clock slices: the v15.x wrapper chain
+    // nests 5-9 deep around a giant body; executing all of them at length
+    // burned ~3 minutes PER LIFT before the cache and this cap landed.
+    const chain = this.enclosingChain(vmClosure.node).filter(fn => fn !== vmClosure.node).slice(-4);
     const want = new Set(need);
+    // Ancestor execution cache: 20 closures share the same giant enclosing
+    // chain (the v15.x wrapper fn); re-running its decode-prologue per closure
+    // burned minutes. Keyed by ancestor + param-binding signature (values may
+    // be dump objects -- identity via a WeakRef-like map on the node).
+    if (!this._ancCache) this._ancCache = new Map();
     for (const anc of [...chain].reverse()) {
       // which of the missing names does THIS ancestor declare?
       const declared = new Set();
@@ -990,29 +1039,43 @@ class Program {
       }
       const here = [...want].filter(n => declared.has(n));
       if (!here.length) continue;
-      const interp = new LuaSym({ dump: this.dump, emit: () => {}, decisions: [] });
-      interp.pushScope();
       // bind the ancestor's params: the first param of a VM-outer closure is
       // the handler table -- bind the synthetic table when the ancestor sits
       // inside one; other params fall back to captured values or null
       const params = (anc.args || []).map(a => a.name);
-      params.forEach((p, i) => {
-        let v = merged[p];
-        if (v === undefined && i === 0) {
-          v = this.syntheticHandlerTable(anc);
+      const paramSig = params.map((p) => {
+        const v = merged[p];
+        return (v === undefined) ? '?' : (v instanceof LTable ? `T${v.id}` : (v && typeof v === 'object' ? 'o' : String(v)));
+      }).join('|');
+      let entries = this._ancCache.get(anc);
+      if (!entries) { entries = []; this._ancCache.set(anc, entries); }
+      let entry = entries.find(e => e.sig === paramSig);
+      if (!entry) {
+        const interp = new LuaSym({ dump: this.dump, emit: () => {}, decisions: [] });
+        interp.pushScope();
+        params.forEach((p, i) => {
+          let v = merged[p];
+          if (v === undefined && i === 0) {
+            v = this.syntheticHandlerTable(anc);
+          }
+          interp.scopes[0].set(p, v !== undefined ? v : null);
+        });
+        for (const [k, v] of Object.entries(merged)) {
+          if (!params.includes(k)) interp.scopes[0].set(k, v);
         }
-        interp.scopes[0].set(p, v !== undefined ? v : null);
-      });
-      for (const [k, v] of Object.entries(merged)) {
-        if (!params.includes(k)) interp.scopes[0].set(k, v);
+        try {
+          // wall-clock bounded: ancestor bodies include decode sweeps whose
+          // loops are capped but whose sheer size can burn minutes otherwise
+          interp.deadline = Date.now() + 8000;
+          interp.execBlock(anc.body, { loopGuard: 16, forGuard: 250000 });
+        } catch (e) {
+          // decode paths can reference sandbox-absent APIs; keep whatever
+          // materialized before the error
+        }
+        entry = { sig: paramSig, root: interp.scopes[0] };
+        entries.push(entry);
       }
-      try {
-        interp.execBlock(anc.body, { loopGuard: 16, forGuard: 250000 });
-      } catch (e) {
-        // decode paths can reference sandbox-absent APIs; keep whatever
-        // materialized before the error
-      }
-      const root = interp.scopes[0];
+      const root = entry.root;
       let got = 0;
       for (const n of here) {
         const v = root.get(n);

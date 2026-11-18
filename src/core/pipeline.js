@@ -18,6 +18,12 @@ const { buildCaptures, healStubSlots } = require('./bindings.js');
 const backend = require('./backend.js');
 const { parse } = require('./ast.js');
 
+// stage tracing for wedged-run diagnosis (PIPELINE_TRACE=1 -> stderr checkpoints)
+const _T0 = Date.now();
+function trc(label) {
+  if (process.env.PIPELINE_TRACE) process.stderr.write(`[trc +${((Date.now() - _T0) / 1000).toFixed(1)}s] ${label}\n`);
+}
+
 // Load all version profiles.
 for (const v of ['v14_7', 'v14_8', 'v14_9', 'v15_0', 'v15_1', 'v15_2']) {
   profiles.register(require(`../versions/${v}.js`));
@@ -47,6 +53,7 @@ function deobfuscateFile(inputPath, opts = {}) {
   };
 
   // ---- stage 1: detect -----------------------------------------------------
+trc('stage1 detect begin');
   const det = detect.detect(src);
   let profileId;
   try { profileId = detect.resolveProfile(det, o.versionForce); } catch (e) { profileId = null; report.errors.push(String(e.message || e)); }
@@ -57,6 +64,7 @@ function deobfuscateFile(inputPath, opts = {}) {
   report.stages.profile = profile ? { id: profile.id, label: profile.label } : null;
 
   // ---- stage 2: instrument --------------------------------------------------
+trc('stage2 instrument begin');
   let inst = { ok: false, patched: src, dispatchers: [], entries: [], makers: [] };
   try {
     inst = instrument(src, profile || { dispatch: { whileTrue: true, repeatFalse: true } }, { tag: 'main' });
@@ -67,6 +75,7 @@ function deobfuscateFile(inputPath, opts = {}) {
   }
 
   // ---- stage 3: sandboxed runs (traps + chunks + dump) ----------------------
+trc('stage3 runs begin');
   const chunks = {};          // key -> instrumented chunk source
   const chunkRaw = {};        // key -> raw chunk source
   let last = null;
@@ -79,6 +88,7 @@ function deobfuscateFile(inputPath, opts = {}) {
   let deepInst = null;
   let deepTrapRun = false;
   let forceReqs = [];
+  let varargTried = false;   // chunk-vararg emulation attempted once
   const overrides = new Map();   // "tableId:key" -> force-decoded value
   const constantsStage = { rounds: 0, decoded: 0, requests: 0 };
   // patch-budget escalation ladder: rung 0 is the instrument's adaptive
@@ -98,10 +108,24 @@ function deobfuscateFile(inputPath, opts = {}) {
         force_req: forceReqs.map(r => r.req).join(';'),
         executor: o.executor || 'Wave',
         probe_trace: Boolean(o.debug && useDeep),
+        ...(varargTried ? { chunk_vararg_hex: Buffer.alloc(4096, 0).toString('hex') } : {}),
       };
       const runSource = useDeep ? (deepInst && deepInst.ok ? deepInst.patched : (inst.ok ? inst.patched : src)) : (inst.ok ? inst.patched : src);
       last = runHarness({ source: runSource, cfg, chunks, mark: `RUN${run}`, workDir, outPath: path.join(workDir, `out${run}.bin`), timeoutMs: (o.timeBudget + 30) * 1000 });
       report.stages[`run${run}`] = summarize(last);
+
+      // env-probe crash emulation: a payload variant that reads its bytecode
+      // buffer from the chunk varargs crashes with readu8(nil) before the
+      // anti-tamper trap can take over (a post-crash dump still fires but its
+      // VM state is the nil-buffer prelude -- useless for concretization).
+      // The loader's real caller supplies that buffer; the sandbox emulates
+      // it with a zero-filled buffer as the first vararg and reruns.
+      if (!useDeep && !varargTried && !last.stall
+        && /buffer expected, got nil/.test(last.runerr || '')) {
+        varargTried = true;
+        report.warnings.push('env-probe crash: payload reads its bytecode buffer from the chunk varargs; retrying with an emulated zero-filled buffer (4096 bytes) as the first chunk vararg');
+        continue;
+      }
 
       // zero-progress escalation (before deep hooks: widening the patch budget
       // keeps harvest integrity, deep hooks do not)
@@ -226,22 +250,28 @@ function deobfuscateFile(inputPath, opts = {}) {
   };
 
   // ---- stage 4: constant-decryption rounds (oracle armed inside the run loop)
+trc('stage4 oracle done');
   report.stages.constants = constantsStage;
 
   // ---- stage 5: devirtualization (Best-of-N over the knob matrix) ------------
+trc('stage5 devirt begin');
   let output = null;
   let mode = 'trace';
   if (o.devirt && protosJson && inst.ok) {
     try {
       const dump = loadDump(protosJson, overrides);
-      // Parse the ORIGINAL source, not the instrumented one: instrumentation
-      // can inflate the text 50x (spin patches), the hooks are irrelevant to
-      // the VM closures, and the original AST keeps maker-tag offsets aligned.
-      const ast = parse(src, workDir);
+      // Reuse the instrument stage's AST of the ORIGINAL source: the instrument
+      // parses `source` (pre-patch) and returns it (inst.ast). Re-parsing here
+      // doubles the pipeline's AST cost (two ~80s walks on multi-million-node
+      // v15.x ASTs), which alone can push a sample past the run's wall clock.
+      trc('ast reuse from instrument');
+      const ast = { json: inst.ast || null };
       if (ast.json && dump.ok) {
         // heal {"lf":0} function stubs in captured tables from the payload's
         // own AST constructors ([90]=buffer.readu8 etc.) before capture binding
+        trc('heal begin');
         try { const healed = healStubSlots(dump, ast.json); if (healed) report.warnings.push(`stub-slot healing: ${healed} lf:0 slots resolved from source constructors`); } catch { /* diagnostics only */ }
+        trc('heal done');
         // Best-of-N: N knob variants, best candidate wins. Correctness gates
         // (compile check + quality gates) run on the winner only. The state
         // walk is pc-sensitive: maxVisits bounds revisits of one state (trap
@@ -257,31 +287,74 @@ function deobfuscateFile(inputPath, opts = {}) {
         for (const knobs of knobMatrix) {
           const program = new Program({ dump, ast: ast.json, profile, limits: { maxStates: knobs.maxStates || 2000, maxVisits: knobs.maxVisits } });
           const closures = program.findVmClosures();
-          let ir = [], states = 0, unresolved = 0;
+          trc(`findVmClosures done: ${closures.length} closures`);
+          const perClosure = [];
+          let states = 0, unresolved = 0;
           const unresolvedList = [];
-          for (const vm of closures) {
+          for (let ci = 0; ci < closures.length; ci++) {
+            trc(`lift closure ${ci}/${closures.length} begin`);
+            const vm = closures[ci];
+            const tCap0 = Date.now();
             const caps = buildCaptures(dump, ast.json, vm);
+            trc(`lift closure ${ci} buildCaptures done +${((Date.now() - tCap0) / 1000).toFixed(1)}s`);
+            const tLift0 = Date.now();
             const lifted = program.liftClosure(vm, { args: [], captures: caps }, { iters: knobs.iters, timeBudgetMs: Math.max(10000, 60000 / Math.max(1, closures.length)) });
-            ir.push(...lifted.ir);
+            trc(`lift closure ${ci} liftClosure done +${((Date.now() - tLift0) / 1000).toFixed(1)}s ir=${lifted.ir.length} states=${lifted.states}`);
+            let real = 0;
+            for (const s of lifted.ir) if (s && (s.op === 'Set' || s.op === 'Call' || s.op === 'Return')) real++;
+            perClosure.push({ vmIndex: ci, ir: lifted.ir, states: lifted.states, unresolved: lifted.unresolved, real, total: lifted.ir.length });
             states += lifted.states;
             unresolved += lifted.unresolved;
             unresolvedList.push(...lifted.unresolvedList.slice(0, 4));
+            trc(`lift closure ${ci} done ir=${lifted.ir.length} states=${lifted.states}`);
           }
+          trc(`all lifts done; partition begin`);
+          // Partial-recovery partition: a closure whose lifted IR is dominated
+          // by symbolic placeholders contributes noise, not recovery. Keep the
+          // closures that pass the same 25% real-ratio the output gate uses
+          // (plus trivially small ones); DROP the rest and REPORT them. This
+          // is honest partial recovery: what was recovered is emitted, what
+          // was not is named -- instead of the noise dragging the whole output
+          // back to a comment-only trace.
+          const kept = [];
+          const dropped = [];
+          for (const pc of perClosure) {
+            const ratio = pc.total > 0 ? pc.real / pc.total : 1;
+            if (pc.total <= 20 || ratio >= 0.25) kept.push(pc);
+            else dropped.push({ vmIndex: pc.vmIndex, ir: pc.total, real: pc.real, ratio: Math.round(ratio * 1000) / 1000 });
+          }
+          const ir = [];
+          for (const pc of kept) { for (const s of pc.ir) ir.push(s); }
+          let keptReal = 0;
+          for (const s of ir) if (s && (s.op === 'Set' || s.op === 'Call' || s.op === 'Return')) keptReal++;
           // score: recovered statements first, then fewer unresolved regions
           const score = ir.length * 2 - unresolved * 10;
-          const cand = { knobs, vmClosures: closures.length, ir, states, unresolved, unresolvedList, score };
+          const cand = { knobs, vmClosures: closures.length, ir, kept, dropped, keptReal, states, unresolved, unresolvedList, score };
           if (!best || cand.score > best.score) best = cand;
+        }
+        if (best.dropped && best.dropped.length) {
+          report.warnings.push(`partial recovery: ${best.dropped.length}/${best.vmClosures} VM closure(s) dropped from output -- register/state not concretized from the dump (VM mechanics stay symbolic)`);
+          report.warnings.push(`dropped closures (vmIndex: ir/real): ${best.dropped.map(d => `#${d.vmIndex}: ${d.ir}/${d.real}`).join(', ').slice(0, 300)}`);
         }
         report.stages.devirt = {
           vmClosures: best.vmClosures,
           liftedStates: best.states,
           irStatements: best.ir.length,
-          realStatements: best.ir.filter(s => s && (s.op === 'Set' || s.op === 'Call' || s.op === 'Return')).length,
+          realStatements: best.keptReal !== undefined ? best.keptReal : best.ir.reduce((n, s) => n + (s && (s.op === 'Set' || s.op === 'Call' || s.op === 'Return') ? 1 : 0), 0),
           unresolved: best.unresolved,
           unresolvedList: best.unresolvedList.slice(0, 20),
+          droppedClosures: best.dropped || [],
           bestOfN: o.bestOfN > 1 ? { candidates: knobMatrix.length, winner: best.knobs } : null,
         };
-        if (best.ir.length > 0) {
+        trc('partition done; render begin');
+        // Meaningfulness floor: when closures were dropped as symbolic noise,
+        // the kept fragments must still constitute a real recovery (>= 100
+        // concrete statements) -- otherwise the honest output is the behavior
+        // trace, not a 7-line husk. When nothing was dropped, the ordinary
+        // quality gates decide.
+        const meaningful = best.dropped.length === 0 || best.keptReal >= 100;
+        if (!meaningful) report.warnings.push(`kept fragments too small for a devirtualized output (${best.keptReal} concrete statements across ${best.kept.length} closures); behavior trace emitted instead`);
+        if (best.ir.length > 0 && meaningful) {
           output = renderLifted(best.ir, report, o);
           mode = output ? 'devirt' : 'trace';
         }
@@ -337,9 +410,16 @@ function deobfuscateFile(inputPath, opts = {}) {
     const cp = path.join(workDir, 'check.lua');
     writeText(cp, output);
     const { spawnSync } = require('child_process');
-    const cc = spawnSync(path.join(__dirname, '..', '..', 'bin', process.platform === 'win32' ? 'luau-compile.exe' : 'luau-compile'), ['--binary', cp], { timeout: 60000 });
-    compileOk = cc.status === 0;
-    if (!compileOk) report.warnings.push(`compile check failed: ${(cc.stderr || '').toString('latin1').slice(0, 300)}`);
+    // large devirtualized outputs (4 MB, 240k statements) need far more than
+    // 60s under luau-compile; scale the budget with output size (10s per
+    // 100 KB, capped at 5 min)
+    const compileTimeout = Math.max(60000, Math.min(300000, Math.ceil(output.length / 100000) * 10000));
+    const cc = spawnSync(path.join(__dirname, '..', '..', 'bin', process.platform === 'win32' ? 'luau-compile.exe' : 'luau-compile'), ['--binary', cp], { timeout: compileTimeout, maxBuffer: 256 * 1024 * 1024 });
+    compileOk = cc.status === 0 && !cc.error;
+    if (!compileOk) {
+      const why = cc.error ? `spawn: ${cc.error.message}` : `exit=${cc.status}${cc.signal ? ' signal=' + cc.signal : ''}`;
+      report.warnings.push(`compile check failed: ${why} ${(cc.stderr || '').toString('latin1').slice(0, 300)}`);
+    }
   } catch (e) {
     report.warnings.push(`compile check error: ${e.message}`);
   }
