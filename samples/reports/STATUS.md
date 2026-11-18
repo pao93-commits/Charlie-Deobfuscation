@@ -261,3 +261,21 @@ equivalence needs the trap-side concretization (next steps below).
 3. v15.2_4: payload reads a buffer slot from an env probe our sandbox does
    not satisfy (readu8(nil)); needs the env stub the probe checks.
 4. Re-run devirt samples with behavior-compare once trap handling improves.
+
+## Session 2 addendum: pc-cell write-log infrastructure (lifter)
+liftClosure now tracks per-step LTable write deltas (dump.js LTable.set logs
+writes, bounded append-only) and folds them into the successor state as
+synthetic __cell_t<id>_<k> locals, making stateKey content-sensitive for
+pc-carrying cells. No regression on the 10 working samples (v14.9 2354/2009,
+v15.2_3 10691/7353 unchanged or slightly improved).
+
+## Son deep-dive (why v15.0 still stops)
+son's dispatch computes the pc ARITHMETICALLY: g = 471821 * v[1][3][v[1][5]]
++ 62959363 -- and v[1] is a captured CLOSURE (the VM maker), not a table, so
+the lookup chain goes symbolic. The concrete pc requires EXECUTING the
+captured maker closures (materializeUpvalues currently only walks enclosing
+FUNCTION chains, not closure-valued table members). Next session: extend
+materialization to run closure-valued slots of captured tables, feed their
+results back, and re-step. Same mechanism covers v14.7/v14.8 (their register
+tables are now captured after the upvalue-capture fix -- 410 table fields --
+but their pc derives from maker-closure results too).

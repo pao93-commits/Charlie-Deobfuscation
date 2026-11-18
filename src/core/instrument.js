@@ -402,7 +402,19 @@ function instrument(source, profile, opts = {}) {
           const loopLoc = parseLoc(loop.node.location);
           if (loopLoc) {
             const loopAt = offsetAt(source, offs, loopLoc.begin.line, loopLoc.begin.column);
-            const names = stateLocalsBefore(vmc.fn.body, loop.node);
+            const localNames = stateLocalsBefore(vmc.fn.body, loop.node);
+            // Also snapshot the closure's FREE variables (upvalues): v14.x/v15.0
+            // dispatchers read the register/state tables through upvalues set
+            // by the CALLER, so locals-only capture records hold scalars only
+            // and the lift stays symbolic. The binder already merges capture
+            // fields per name including free variables.
+            const seenNames = new Set(localNames);
+            const upNames = [];
+            for (const u of freeVariables(vmc.fn)) {
+              if (!seenNames.has(u) && /^[A-Za-z_]\w*$/.test(u)) { seenNames.add(u); upNames.push(u); }
+              if (localNames.length + upNames.length >= 48) break;
+            }
+            const names = localNames.concat(upNames);
             if (names.length) {
               // per-site counter id so each hook site keeps its own snapshots
               const stateSiteId = nextSite(`state@${opts.tag || ''}@${stmtAt}`);
@@ -413,10 +425,19 @@ function instrument(source, profile, opts = {}) {
               // slices (the VM shapes). Decode workhorse whiles run millions
               // of iterations; even a one-shot hook's dormant check there
               // measurably delays the decode past the run's time budget.
+              // Tail hooks fire for while/repeat TRUE-form slices AND numeric
+              // `for` dispatchers (v14.7/v14.8 build their register/state
+              // tables inside for-loops; without the tail firing those tables
+              // never reach the capture record and the lift stays symbolic).
+              // The hook is one-shot (per-site sentinel), so decode workhorse
+              // cost stays bounded to one extra table-op per patched site.
               const condTrue = loop.node.condition && (loop.node.condition.type === 'AstExprConstantBool'
                 ? Boolean(loop.node.condition.value)
                 : (loop.node.condition.type === 'AstExprUnary' && loop.node.condition.op === 'Not' && loop.node.condition.expr && loop.node.condition.expr.type === 'AstExprConstantNil'));
-              if (((loop.kind === 'while' && condTrue) || (loop.kind === 'repeat' && !condTrue)) && opts.tailHooks !== false) {
+              const tailEligible = (loop.kind === 'while' && condTrue)
+                || (loop.kind === 'repeat' && !condTrue)
+                || (loop.kind === 'for');
+              if (tailEligible && opts.tailHooks !== false) {
                 const bodyLoc = loop.node.body && parseLoc(loop.node.body.location);
                 // A `return` must stay the last statement of its block: if the
                 // body ends with one, insert the hook BEFORE the return instead

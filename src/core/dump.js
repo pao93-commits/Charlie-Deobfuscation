@@ -20,6 +20,12 @@ class LTable {
   set(k, v) {
     if (typeof k === 'number' && k % 1 === 0 && k >= 1) this.arr.set(k, v);
     else this.kv.set(String(k), v);
+    // write log: the stepper needs per-step cell writes to key successor
+    // states (the virtual pc lives in table cells handlers update through
+    // writes; table identity alone cannot distinguish successive states).
+    // Append-only with a hard cap so lifter cursors stay valid.
+    if (!this.writes) this.writes = [];
+    if (this.writes.length < 4096) this.writes.push([k, v]);
   }
   keys() { return [...this.arr.keys(), ...this.kv.keys()]; }
 }

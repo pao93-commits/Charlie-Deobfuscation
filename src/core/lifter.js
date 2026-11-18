@@ -1006,6 +1006,30 @@ class Program {
     let states = 0;
     let unresolved = 0;
     const unresolvedList = [];
+    // Reachable-table write tracking: the virtual pc lives in TABLE CELLS
+    // handlers update through writes. Tables mutate in place, so the next
+    // step reads the new value naturally, but stateKey (table identity) would
+    // collide and the walk would be cut by maxVisits after 1-2 instructions.
+    // Collect the per-step write deltas into synthetic locals so the
+    // successor state's key reflects the new pc-cell contents.
+    const reachableTables = (state) => {
+      const out = new Set();
+      const consider = (v, depth) => {
+        if (!v || depth > 2) return;
+        if (v instanceof LTable) {
+          if (out.has(v)) return;
+          out.add(v);
+          if (v.arr.size + v.kv.size <= 512) {
+            for (const x of v.arr.values()) consider(x, depth + 1);
+            for (const x of v.kv.values()) consider(x, depth + 1);
+          }
+        } else if (v instanceof Buf) { /* leaf */ }
+      };
+      for (const v of Object.values(state.args || [])) consider(v, 0);
+      for (const v of Object.values(state.captures || {})) consider(v, 0);
+      for (const v of Object.values(state.locals || {})) consider(v, 0);
+      return [...out];
+    };
     while (queue.length && states < this.maxStates) {
       // wall-clock guard: one closure's lift must never wedge the pipeline
       if (opts.timeBudgetMs && (states & 15) === 0 && Date.now() - t0 > opts.timeBudgetMs) {
@@ -1018,13 +1042,25 @@ class Program {
       seen.set(key, visits);
       if (visits > this.maxVisits) continue;
       states++;
+      const cursors = new Map();
+      for (const t of reachableTables(state)) cursors.set(t, (t.writes || []).length);
       const r = stepper.stepOnce(state, {});
       ir.push(...r.ir);
       if (r.errors.length) { unresolved++; unresolvedList.push(...r.errors.slice(0, 3)); }
       if (r.res && r.res.returns && r.res.returns.length) continue; // path ended (Return IR pushed)
       if (r.res && r.res.done) continue;
-      const locals = r.locals && Object.keys(r.locals).length ? r.locals : null;
-      if (locals) queue.push({ args: state.args, captures: state.captures, locals });
+      const locals = r.locals && Object.keys(r.locals).length ? { ...r.locals } : {};
+      // fold cell-write deltas into the successor state (pc-sensitive keys)
+      const cells = [];
+      for (const [t, cur] of cursors) {
+        const w = t.writes || [];
+        for (let i = cur; i < w.length && cells.length < 32; i++) {
+          cells.push([`__cell_t${t.id}_${String(w[i][0])}`, w[i][1]]);
+        }
+        if (cells.length >= 32) break;
+      }
+      for (const [name, v] of cells) locals[name] = v;
+      if (Object.keys(locals).length) queue.push({ args: state.args, captures: state.captures, locals });
     }
     return { ir, states, unresolved, unresolvedList };
   }
