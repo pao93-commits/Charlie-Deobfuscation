@@ -16,7 +16,7 @@ fi
 
 OWNER_REPO="${TARGET:-pao93-commits/Charlie-Deobfuscation}"
 REMOTE="https://x-access-token:${TOKEN}@github.com/${OWNER_REPO}.git"
-BRANCH="main"
+BRANCH="${BRANCH:-master}"
 
 # verify token works before pushing
 HTTP=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer ${TOKEN}" https://api.github.com/repos/${OWNER_REPO})

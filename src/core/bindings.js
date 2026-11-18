@@ -205,6 +205,119 @@ function freeNames(fnNode, params = []) {
   return [...referenced].filter(n => !bound.has(n));
 }
 
+// Index-usage evidence for one closure: names used as index bases and the
+// constant keys read/written through them. Used to verify candidate captured
+// tables against how the closure actually uses the name.
+function indexUsage(fnNode) {
+  const numKeys = new Map();  // name -> Set(number)
+  const strKeys = new Map();  // name -> Set(string)
+  const rec = (n) => {
+    if (!n || typeof n !== 'object') return;
+    if (Array.isArray(n)) { for (const v of n) rec(v); return; }
+    if ((n.type === 'AstExprIndexName' || n.type === 'AstExprIndexExpr') && n.expr
+        && n.expr.type === 'AstExprLocal' && n.expr.name) {
+      if (n.type === 'AstExprIndexName') {
+        if (!strKeys.has(n.expr.name)) strKeys.set(n.expr.name, new Set());
+        strKeys.get(n.expr.name).add(n.index);
+      } else if (n.index && n.index.type === 'AstExprConstantNumber') {
+        if (!numKeys.has(n.expr.name)) numKeys.set(n.expr.name, new Set());
+        numKeys.get(n.expr.name).add(n.index.value);
+      } else if (n.index && n.index.type === 'AstExprConstantString'
+                 && typeof n.index.value === 'string') {
+        if (!strKeys.has(n.expr.name)) strKeys.set(n.expr.name, new Set());
+        strKeys.get(n.expr.name).add(n.index.value);
+      }
+    }
+    for (const k of Object.keys(n)) {
+      const v = n[k];
+      if (v && typeof v === 'object') rec(v);
+    }
+  };
+  rec(fnNode);
+  return { numKeys, strKeys };
+}
+
+// Heal {"lf":0} stub slots inside captured tables using the chunk's own AST
+// table constructors. Luraph stores library functions in numbered slots built
+// by constructors ([90]=buffer.readu8, [114]=bit32.band, ...); the runtime dump
+// serializes functions that never fired under entry hooks as {"lf":0}
+// sentinels. When a constructor in the payload has a statically-evaluable
+// value at the same key, the payload's own value replaces the opaque stub --
+// the source is the evidence, nothing is guessed. Ambiguous keys (two
+// constructors with different values at one key) stay untouched.
+function healStubSlots(dump, astRoot) {
+  const ctorTables = [];
+  (function rec(n) {
+    if (!n || typeof n !== 'object') return;
+    if (Array.isArray(n)) { for (const v of n) rec(v); return; }
+    if (n.type === 'AstExprTable' && Array.isArray(n.items) && n.items.length >= 8) {
+      const vals = new Map();
+      for (const item of n.items) {
+        if (!item || item.type !== 'AstExprTableItem') continue;
+        let k = null;
+        if (item.key) {
+          const ke = evalConstArith(item.key);
+          if (typeof ke === 'number' && Number.isFinite(ke)) k = ke;
+          else if (item.key.type === 'AstExprConstantNumber') k = item.key.value;
+          else if (item.key.type === 'AstExprConstantString' && typeof item.key.value === 'string') k = item.key.value;
+        }
+        const sv = evalStatic(item.value);
+        if (k !== null && sv !== null && sv !== undefined) vals.set(k, sv);
+      }
+      if (vals.size >= 8) ctorTables.push(vals);
+    }
+    for (const k of Object.keys(n)) {
+      const v = n[k];
+      if (v && typeof v === 'object') rec(v);
+    }
+  })(astRoot);
+  if (ctorTables.length === 0) return 0;
+  const sigOf = (v) => {
+    if (v === null || v === undefined) return null;
+    if (typeof v === 'object' && v.__builtin) return 'b:' + v.__builtin;
+    if (typeof v === 'object' && v.__luafn) return 'f:' + (v.__luafn.location || '');
+    if (typeof v === 'object' && v.__globalRef) return 'g:' + v.__globalRef;
+    if (typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean') return JSON.stringify(v);
+    return null;   // tables/other: not healable statically
+  };
+  // key -> Map(signature -> firstValue) across all constructors
+  const byKey = new Map();
+  for (const ctor of ctorTables) {
+    for (const [k, v] of ctor) {
+      const sig = sigOf(v);
+      if (!sig) continue;
+      if (!byKey.has(k)) byKey.set(k, new Map());
+      const m = byKey.get(k);
+      if (!m.has(sig)) m.set(sig, v);
+    }
+  }
+  const isStubV = (v) => v && typeof v === 'object' && v.__closure === 0 && !v.__luafn;
+  let healed = 0;
+  for (const t of Object.values(dump.tables || {})) {
+    if (!(t instanceof LTable)) continue;
+    const tKeys = [...t.arr.keys(), ...t.kv.keys()];
+    const keySet = new Set(tKeys);
+    // a constructor matches this table when they share >= 3 keys
+    let matched = false;
+    for (const ctor of ctorTables) {
+      let shared = 0;
+      for (const k of keySet) if (ctor.has(k)) { shared++; if (shared >= 3) { matched = true; break; } }
+      if (matched) break;
+    }
+    if (!matched) continue;
+    for (const k of tKeys) {
+      const cur = t.arr.has(k) ? t.arr.get(k) : t.kv.get(String(k));
+      if (!isStubV(cur)) continue;
+      const cands = byKey.get(k);
+      if (!cands || cands.size !== 1) continue;   // unknown or ambiguous key
+      const [sv] = cands.values();
+      if (t.arr.has(k)) t.arr.set(k, sv); else t.kv.set(String(k), sv);
+      healed++;
+    }
+  }
+  return healed;
+}
+
 // Build the capture map for one VM closure.
 //   dump: loadDump model (protos/protoMeta/tables)
 //   astRoot: the AST root the vmClosure was found in (same object graph)
@@ -267,24 +380,65 @@ function buildCaptures(dump, astRoot, vmClosure) {
       return { cov, size: map.size, map };
     }).sort((a, b) => b.cov - a.cov || b.size - a.size);
     const isStub = (v) => v && typeof v === 'object' && v.__closure !== undefined && !v.__luafn;
+    // Index-usage evidence: a candidate snapshot is preferred over the
+    // baseline when the candidate is a captured table that VERIFIABLY
+    // contains keys the closure reads through this name. This disambiguates
+    // shared minified names across hook sites (e.g. U holding the sparse
+    // constants table at one site vs a loop counter at another) without
+    // ever guessing: only captured, key-overlap-proven tables win.
+    const usage = indexUsage(vmClosure.node);
     for (const n of localNamesArr) {
       if (n in caps) continue;
+      // baseline: first non-stub captured value from the best-covering group
+      let baseline;
       for (const g of ordered) {
         if (g.map.has(n)) {
           const v = g.map.get(n);
-          if (v !== null && v !== undefined && !isStub(v)) { caps[n] = v; break; }
+          if (v !== null && v !== undefined && !isStub(v)) { baseline = v; break; }
         }
       }
       // fall back to the best group's value even if it is a closure stub
       // (functions captured as values are real state for handler locals)
-      if (!(n in caps)) {
+      if (baseline === undefined) {
         for (const g of ordered) {
-          if (g.map.has(n)) { caps[n] = g.map.get(n); break; }
+          if (g.map.has(n)) { baseline = g.map.get(n); break; }
         }
       }
+      // evidence upgrade: scan every group's value for this name; a captured
+      // LTable containing read keys beats the baseline snapshot
+      const nKeys = usage.numKeys.get(n);
+      const sKeys = usage.strKeys.get(n);
+      if ((nKeys || sKeys) && isStub(baseline)) {
+        // a name the closure INDEXES cannot be a function stub: any captured
+        // LTable snapshot for this name is a better match than {lf:0}
+        for (const g of ordered) {
+          const v = g.map.get(n);
+          if (v instanceof LTable) { baseline = v; break; }
+        }
+      }
+      if (nKeys || sKeys) {
+        let bestOverlap = 0, bestVal;
+        for (const g of ordered) {
+          const v = g.map.get(n);
+          if (!(v instanceof LTable) || isStub(v)) continue;
+          let overlap = 0;
+          if (nKeys) for (const k of nKeys) if (v.arr.has(k) || v.kv.has(String(k))) overlap++;
+          if (sKeys) for (const k of sKeys) if (v.kv.has(k)) overlap++;
+          if (overlap > bestOverlap) { bestOverlap = overlap; bestVal = v; }
+        }
+        // the baseline table must not already cover the same reads
+        if (bestVal && baseline instanceof LTable) {
+          let ov = 0;
+          if (nKeys) for (const k of nKeys) if (baseline.arr.has(k) || baseline.kv.has(String(k))) ov++;
+          if (sKeys) for (const k of sKeys) if (baseline.kv.has(k)) ov++;
+          if (ov > 0) bestVal = undefined;  // baseline already verified: keep it
+        }
+        if (bestVal) baseline = bestVal;
+      }
+      if (baseline !== undefined) caps[n] = baseline;
     }
   }
   return caps;
 }
 
-module.exports = { buildCaptures, buildHandlerTable, findHandlerTable, builtinRef, evalStatic, stateLocalNames, freeNames, evalConstArith };
+module.exports = { buildCaptures, buildHandlerTable, findHandlerTable, builtinRef, evalStatic, stateLocalNames, freeNames, evalConstArith, healStubSlots };

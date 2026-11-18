@@ -14,7 +14,7 @@ const { instrument } = require('./instrument.js');
 const { runHarness } = require('./runner.js');
 const { loadDump, LTable, decodeValue } = require('./dump.js');
 const { Program } = require('./lifter.js');
-const { buildCaptures } = require('./bindings.js');
+const { buildCaptures, healStubSlots } = require('./bindings.js');
 const backend = require('./backend.js');
 const { parse } = require('./ast.js');
 
@@ -239,6 +239,9 @@ function deobfuscateFile(inputPath, opts = {}) {
       // the VM closures, and the original AST keeps maker-tag offsets aligned.
       const ast = parse(src, workDir);
       if (ast.json && dump.ok) {
+        // heal {"lf":0} function stubs in captured tables from the payload's
+        // own AST constructors ([90]=buffer.readu8 etc.) before capture binding
+        try { const healed = healStubSlots(dump, ast.json); if (healed) report.warnings.push(`stub-slot healing: ${healed} lf:0 slots resolved from source constructors`); } catch { /* diagnostics only */ }
         // Best-of-N: N knob variants, best candidate wins. Correctness gates
         // (compile check + quality gates) run on the winner only. The state
         // walk is pc-sensitive: maxVisits bounds revisits of one state (trap

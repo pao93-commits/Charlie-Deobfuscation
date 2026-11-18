@@ -65,6 +65,7 @@ function decodeValue(node, ctx, depth = 0) {
     if (v.kv && typeof v.kv === 'object') for (const [k, val] of Object.entries(v.kv)) t.kv.set(k, decodeValue(val, ctx, depth + 1));
     if (v.mt) t.mt = true; // metatable exists (details via mtkeys/mtf flags)
     if (v.mtf) t.mtf = true;
+    if (v.arrtrunc) t.truncated = true; // snapshot hit the entry cap: absent slots are UNKNOWN, not nil
     return t;
   }
   if ('s' in node) return fromHex(node.s);

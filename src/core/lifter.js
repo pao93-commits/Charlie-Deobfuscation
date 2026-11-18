@@ -14,6 +14,30 @@ const { LTable, Buf } = require('./dump.js');
 const { stateLocalNames } = require('./bindings.js');
 
 // ---------------------------------------------------------------------------
+// Known environment globals: standard Luau library + the Roblox surface these
+// payloads touch. A bare reference to one of these (e.g. `t[5] = pcall` in VM
+// setup, or `game.Players`) is REAL, recoverable state -- resolving it to
+// {__builtin: name} keeps it concrete instead of an opaque symbol.
+// ---------------------------------------------------------------------------
+const KNOWN_GLOBALS = new Set([
+  'pcall', 'xpcall', 'error', 'assert', 'type', 'typeof', 'tostring', 'tonumber',
+  'rawget', 'rawset', 'rawequal', 'rawlen', 'setmetatable', 'getmetatable',
+  'select', 'unpack', 'next', 'pairs', 'ipairs', 'print', 'warn',
+  'math', 'string', 'table', 'bit32', 'buffer', 'utf8', 'os', 'coroutine', 'task',
+  'game', 'workspace', 'script', 'Enum', 'tick', 'time', 'wait', 'spawn', 'delay',
+  'require', 'collectgarbage', '_G', '_VERSION', 'shared', 'self',
+  'getfenv', 'setfenv', 'newproxy',
+  'Number', 'Vector2', 'Vector3', 'CFrame', 'Color3', 'Instance', 'Random', 'DateTime',
+  // namespace roots that support dotted member access (string.byte, game.Join, ...)
+  'Vector2int16', 'Region3', 'Ray', 'TweenInfo', 'PhysicalProperties', 'Faces', 'Axes',
+]);
+const NS_ROOTS = new Set([
+  'string', 'math', 'table', 'bit32', 'buffer', 'utf8', 'os', 'coroutine', 'task',
+  'game', 'workspace', 'script', 'Enum', 'Number', 'Vector2', 'Vector3', 'CFrame',
+  'Color3', 'Instance', 'Random', 'DateTime', '_G',
+]);
+
+// ---------------------------------------------------------------------------
 // Symbolic value model
 // ---------------------------------------------------------------------------
 
@@ -131,7 +155,11 @@ class LuaSym {
       }
       case 'AstExprGlobal': {
         const g = this.globals.get(node.global);
-        if (g === undefined) return new Sym('global', node.global);
+        if (g === undefined) {
+          // known stdlib/Roblox globals stay concrete (render as their name)
+          if (KNOWN_GLOBALS.has(node.global)) return { __builtin: node.global };
+          return new Sym('global', node.global);
+        }
         return g;
       }
       case 'AstExprIndexName': {
@@ -203,11 +231,20 @@ class LuaSym {
         const ov = this.dump.overrides.get(`${obj.id}:${typeof key === 'string' ? 's:' + key : key}`);
         if (ov !== undefined) return ov;
       }
-      return new Sym('nilindex', `${tableRef(obj)}[${exprKey(key)}]`);
+      // absent slot: Lua semantics. A captured table snapshot reflects the
+      // exact state at dump time -- a slot it does not contain IS nil (the
+      // decoder writes it later; `if not U[23303]` reads real nil). Only a
+      // TRUNCATED snapshot (entry cap hit) makes absence unknown -> symbolic.
+      if (obj.truncated) return new Sym('nilindex', `${tableRef(obj)}[${exprKey(key)}]`);
+      return null;
     }
     if (typeof obj === 'string') {
       if (key === 'len') return () => obj.length;
       return new Sym('strlib', key);
+    }
+    if (obj && typeof obj === 'object' && obj.__builtin && NS_ROOTS.has(obj.__builtin) && typeof key === 'string') {
+      // dotted member of a known namespace: string.byte, bit32.bxor, game.Join...
+      return { __builtin: obj.__builtin + '.' + key };
     }
     if (obj === null || obj === undefined) {
       this.errors.push(`nil index [${exprKey(key)}] at ${locOf(node)}`);
@@ -295,6 +332,7 @@ class LuaSym {
     for (const st of stmts) {
       this.steps++;
       if (this.steps > this.maxSteps) { this.errors.push('step limit'); return opts.collectReturns ? returns : undefined; }
+      this.curLoc = locOf(st);   // diagnostic anchor for unresolved emits
       const r = this.execStmt(st, opts);
       if (r && r.__return) { returns.push(...r.values); return returns; }
       if (r && r.__break) return opts.collectReturns ? returns : r;
@@ -488,7 +526,7 @@ class LuaSym {
           // the local name it was bound to (else its synthetic ref)
           const name = this.tableNames.get(tableRef(obj)) || tableRef(obj);
           if (txt !== null) this.emit({ op: 'Set', target: `${name}[${fmtKey(key)}]`, value: txt, declare: false });
-          else this.emit({ op: 'Unresolved', text: `set ${name}[${fmtKey(key)}] = <symbolic>`, guard: false });
+          else this.emit({ op: 'Unresolved', text: `set ${name}[${fmtKey(key)}] = <symbolic ${fmtVal(value)}>${process.env.DBG_UNRES_LOC ? ' @' + this.curLoc : ''}`, guard: false });
         } else {
           // captured dump table (VM register arrays / state): the write is a
           // register move -- explicit comment, never guessed syntax
