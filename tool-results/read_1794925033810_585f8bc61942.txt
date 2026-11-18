@@ -1,0 +1,1053 @@
+     1→'use strict';
+     2→// lifter.js -- devirtualization engine: symbolic re-execution of the VM's own
+     3→// handler code over the runtime dump (fresh implementation; see DESIGN.md).
+     4→//
+     5→// Core idea (validated against three reference implementations): Luraph
+     6→// randomizes handler code per build, so semantics are DISCOVERED, never
+     7→// hardcoded. luasym executes handler ASTs with concrete dump data and symbolic
+     8→// registers, logging every branch decision; Stepper enumerates all paths of one
+     9→// virtual instruction by flipping decisions; Program walks the state graph
+    10→// (SCCP-style with register facts) and emits per-instruction IR.
+    11→
+    12→const { parse, walk, parseLoc } = require('./ast.js');
+    13→const { LTable, Buf } = require('./dump.js');
+    14→const { stateLocalNames } = require('./bindings.js');
+    15→
+    16→// ---------------------------------------------------------------------------
+    17→// Symbolic value model
+    18→// ---------------------------------------------------------------------------
+    19→
+    20→let SYM_ID = 0;
+    21→// Constant-folding binary evaluation over raw VALUES (not AST nodes): shared
+    22→// by evalBinary and compound assignments. `fallback()` produces the symbolic
+    23→// result for operand pairs that cannot fold (And/Or short-circuit there).
+    24→function applyArith(op, a, b, fallback) {
+    25→  const bothConst = isConst(a) && isConst(b);
+    26→  if (op === 'And') return truthy(a) ? b : a;
+    27→  if (op === 'Or') return truthy(a) ? a : b;
+    28→  if (op === 'CompareNotEq' || op === 'CompareEq') {
+    29→    if (bothConst) return (op === 'CompareEq') === luaEq(a, b);
+    30→    return fallback();
+    31→  }
+    32→  if (['CompareLt', 'CompareLe', 'CompareGt', 'CompareGe'].includes(op)) {
+    33→    if (bothConst) {
+    34→      const [x, y] = [toNum(a), toNum(b)];
+    35→      switch (op) {
+    36→        case 'CompareLt': return x < y;
+    37→        case 'CompareLe': return x <= y;
+    38→        case 'CompareGt': return x > y;
+    39→        case 'CompareGe': return x >= y;
+    40→      }
+    41→    }
+    42→    return fallback();
+    43→  }
+    44→  if (bothConst && ['Add', 'Sub', 'Mul', 'Div', 'FloorDiv', 'Mod', 'Pow'].includes(op)) {
+    45→    const [x, y] = [toNum(a), toNum(b)];
+    46→    switch (op) {
+    47→      case 'Add': return x + y;
+    48→      case 'Sub': return x - y;
+    49→      case 'Mul': return x * y;
+    50→      case 'Div': return x / y;
+    51→      case 'FloorDiv': return Math.floor(x / y);
+    52→      case 'Mod': return ((x % y) + y) % y;
+    53→      case 'Pow': return Math.pow(x, y);
+    54→    }
+    55→  }
+    56→  if (op === 'Concat' && bothConst) return toStr(a) + toStr(b);
+    57→  return fallback();
+    58→}
+    59→
+    60→class Sym {
+    61→  constructor(kind, info = '') { this.id = ++SYM_ID; this.kind = kind; this.info = info; }
+    62→  toString() { return `s${this.id}(${this.kind}${this.info ? ':' + this.info : ''})`; }
+    63→}
+    64→const symReg = (r) => new Sym('reg', String(r));
+    65→const symExpr = (text) => new Sym('expr', text);
+    66→
+    67→// IR expression text helpers (readable Luau fragments)
+    68→const E = {
+    69→  num(n) { return String(n); },
+    70→  str(s) { return JSON.stringify(s); },
+    71→  name(n) { return /^[A-Za-z_][A-Za-z0-9_]*$/.test(n) ? n : `_${n}`; },
+    72→};
+    73→
+    74→// ---------------------------------------------------------------------------
+    75→// luasym: symbolic interpreter over luau-ast JSON
+    76→// ---------------------------------------------------------------------------
+    77→
+    78→class LuaSym {
+    79→  constructor({ dump, emit, decisions, facts }) {
+    80→    this.dump = dump;          // dump model (protos/tables/overrides)
+    81→    this.emit = emit || (() => {});   // IR statement sink
+    82→    this.decisions = decisions || []; // decision log [{id, cond, taken}]
+    83→    this.facts = facts || new Map();  // symbolic register -> constant fact
+    84→    this.scopes = [new Map()];        // lexical scopes: name -> value
+    85→    this.globals = new Map();
+    86→    this.irDeclared = new Set();      // names already emitted with `local`
+    87→    this.tableNames = new Map();      // synthetic table ref -> bound local name
+    88→    this.skipIR = new Set();          // VM state names: assignments are mechanics
+    89→    this.lastCall = null;             // {fnv, args} of the most recent call
+    90→    this.pathDepth = 0;
+    91→    this.steps = 0;
+    92→    this.maxSteps = 2_000_000;
+    93→    this.errors = [];
+    94→  }
+    95→
+    96→  pushScope() { this.scopes.push(new Map()); }
+    97→  popScope() { this.scopes.pop(); }
+    98→  getVar(name) {
+    99→    for (let i = this.scopes.length - 1; i >= 0; i--) {
+   100→      const v = this.scopes[i].get(name);
+   101→      if (v !== undefined) return v;
+   102→    }
+   103→    return this.globals.get(name);
+   104→  }
+   105→  setVar(name, v) {
+   106→    for (let i = this.scopes.length - 1; i >= 0; i--) {
+   107→      if (this.scopes[i].has(name)) { this.scopes[i].set(name, v); return; }
+   108→    }
+   109→    this.globals.set(name, v);
+   110→  }
+   111→
+   112→  // decision point: log and (optionally) force the taken branch.
+   113→  decide(condNode, condValue, forced) {
+   114→    const id = this.decisions.length;
+   115→    this.decisions.push({ id, cond: condText(condNode), value: condValue, taken: forced !== undefined ? forced : truthy(condValue) });
+   116→    return forced !== undefined ? forced : truthy(condValue);
+   117→  }
+   118→
+   119→  // ---- expression evaluation ------------------------------------------------
+   120→  eval(node) {
+   121→    if (!node) return null;
+   122→    switch (node.type) {
+   123→      case 'AstExprConstantNil': return null;
+   124→      case 'AstExprConstantBool': return Boolean(node.value);
+   125→      case 'AstExprConstantNumber': return node.value;
+   126→      case 'AstExprConstantString': return decodeConstString(node.value);
+   127→      case 'AstExprLocal': {
+   128→        const v = this.getVar(node.name);
+   129→        if (v === undefined) return new Sym('upval', node.name);
+   130→        return v;
+   131→      }
+   132→      case 'AstExprGlobal': {
+   133→        const g = this.globals.get(node.global);
+   134→        if (g === undefined) return new Sym('global', node.global);
+   135→        return g;
+   136→      }
+   137→      case 'AstExprIndexName': {
+   138→        const obj = this.eval(node.expr);
+   139→        return this.index(obj, node.index, node);
+   140→      }
+   141→      case 'AstExprIndexExpr': {
+   142→        const obj = this.eval(node.expr);
+   143→        const idx = this.eval(node.index);
+   144→        return this.index(obj, idx, node);
+   145→      }
+   146→      case 'AstExprCall': {
+   147→        const vals = this.evalCall(node);
+   148→        return vals && vals.length ? vals[0] : null;
+   149→      }
+   150→      case 'AstExprFunction': return { __luafn: node, env: this.scopes.slice() };
+   151→      case 'AstExprBinary': return this.evalBinary(node);
+   152→      case 'AstExprUnary': {
+   153→        const v = this.eval(node.expr);
+   154→        if (isConst(v)) {
+   155→          if (node.op === 'Not') return !truthy(v);
+   156→          if (node.op === 'Minus') return -toNum(v);
+   157→          if (node.op === 'Len') return v instanceof LTable ? (v.arr.size || 0) : (typeof v === 'string' ? v.length : 0);
+   158→        }
+   159→        return new Sym('unary', node.op + ' ' + exprText(node.expr));
+   160→      }
+   161→      case 'AstExprGroup': return this.eval(node.expr);
+   162→      case 'AstExprVarargs': return new Sym('vararg');
+   163→      case 'AstExprIfElse': {
+   164→        const c = this.eval(node.condition);
+   165→        return this.decide(node.condition, c) ? this.eval(node.trueExpr) : this.eval(node.falseExpr);
+   166→      }
+   167→      case 'AstExprTable': {
+   168→        const t = new LTable(-1);
+   169→        for (const item of node.items || []) {
+   170→          if (item.type === 'AstExprTableItem') {
+   171→            if (item.key) {
+   172→              const k = this.eval(item.key);
+   173→              const v = this.eval(item.value);
+   174→              if (k !== null && k !== undefined) t.set(k, v);
+   175→            } else {
+   176→              t.set(t.arr.size + 1, this.eval(item.value));
+   177→            }
+   178→          }
+   179→        }
+   180→        return t;
+   181→      }
+   182→      case 'AstExprTypeAssertion': return this.eval(node.expr);
+   183→      case 'AstExprError': return new Sym('error');
+   184→      default: return new Sym('unsupported', node.type);
+   185→    }
+   186→  }
+   187→
+   188→  index(obj, key, node) {
+   189→    if (obj instanceof LTable) {
+   190→      // execute lazy decoder naturally: dump tables are concrete
+   191→      const v = obj.get(key);
+   192→      if (v !== undefined) {
+   193→        // {__globalRef} markers come from statically-evaluated handler tables
+   194→        // ([99]=game): resolve through the interpreter's captured globals
+   195→        if (v && typeof v === 'object' && v.__globalRef) {
+   196→          const g = this.globals.get(v.__globalRef);
+   197→          return g !== undefined ? g : new Sym('global', v.__globalRef);
+   198→        }
+   199→        return v;
+   200→      }
+   201→      // force-decoded constants from the oracle override (keyed "tableId:key")
+   202→      if (obj.id >= 0 && this.dump && this.dump.overrides) {
+   203→        const ov = this.dump.overrides.get(`${obj.id}:${typeof key === 'string' ? 's:' + key : key}`);
+   204→        if (ov !== undefined) return ov;
+   205→      }
+   206→      return new Sym('nilindex', `${tableRef(obj)}[${exprKey(key)}]`);
+   207→    }
+   208→    if (typeof obj === 'string') {
+   209→      if (key === 'len') return () => obj.length;
+   210→      return new Sym('strlib', key);
+   211→    }
+   212→    if (obj === null || obj === undefined) {
+   213→      this.errors.push(`nil index [${exprKey(key)}] at ${locOf(node)}`);
+   214→      return new Sym('nilindex', exprKey(key));
+   215→    }
+   216→    return new Sym('index', exprText(node));
+   217→  }
+   218→
+   219→  evalBinary(node) {
+   220→    const a = this.eval(node.left);
+   221→    const b = this.eval(node.right);
+   222→    return applyArith(node.op, a, b, () => {
+   223→      if (node.op === 'And') return truthy(a) ? b : a;
+   224→      if (node.op === 'Or') return truthy(a) ? a : b;
+   225→      return new Sym(node.op.startsWith('Compare') ? 'cmp' : 'binop', exprText(node));
+   226→    });
+   227→  }
+   228→
+   229→  evalCall(node) {
+   230→    this.lastCall = null;
+   231→    // method calls (`a:b(c)`) carry self via node.self; the receiver is the
+   232→    // first argument of the invoked function
+   233→    if (node.self && node.func && node.func.type === 'AstExprIndexName') {
+   234→      const recv = this.eval(node.func.expr);
+   235→      const fnv = this.index(recv, node.func.index, node.func);
+   236→      const args = [recv];
+   237→      for (const a of node.args || []) args.push(this.eval(a));
+   238→      const vals = this.callValue(fnv, args, node);
+   239→      this.lastCall = { fnv, args, mechanic: Boolean(fnv && (fnv.__luafn || fnv.__closure !== undefined)) };
+   240→      return vals;
+   241→    }
+   242→    const fnv = this.eval(node.func);
+   243→    const args = (node.args || []).map(a => this.eval(a));
+   244→    const vals = this.callValue(fnv, args, node);
+   245→    this.lastCall = { fnv, args, mechanic: Boolean(fnv && (fnv.__luafn || fnv.__closure !== undefined)) };
+   246→    return vals;
+   247→  }
+   248→
+   249→  callValue(fnv, args, node) {
+   250→    if (typeof fnv === 'function') return fnv(args) || [null];
+   251→    if (fnv && fnv.__luafn) {
+   252→      const fnode = fnv.__luafn;
+   253→      this.pushScope();
+   254→      const params = (fnode.args || []).map(a => a.name);
+   255→      params.forEach((p, i) => this.scopes[this.scopes.length - 1].set(p, args[i] !== undefined ? args[i] : null));
+   256→      if (fnode.vararg) this.scopes[this.scopes.length - 1].set('...', args.slice(params.length));
+   257→      const rets = this.execBlock(fnode.body, { collectReturns: true });
+   258→      this.popScope();
+   259→      return rets || [null];
+   260→    }
+   261→    if (fnv && fnv.__builtin) {
+   262→      const b = tryBuiltin(fnv.__builtin, args);
+   263→      if (b) return b;
+   264→      return [new Sym('builtin', fnv.__builtin)];
+   265→    }
+   266→    if (fnv && fnv.__closure !== undefined) {
+   267→      // VM closure from dump: symbolic
+   268→      return [new Sym('vmcall', String(fnv.__closure))];
+   269→    }
+   270→    // builtins executed concretely where semantics are known
+   271→    const name = fnv instanceof Sym ? fnv.info : String(fnv);
+   272→    const builtin = tryBuiltin(name, args);
+   273→    if (builtin) return builtin;
+   274→    return [new Sym('call', name)];
+   275→  }
+   276→
+   277→  // ---- statement execution ---------------------------------------------------
+   278→  execBlock(block, opts = {}) {
+   279→    const returns = [];
+   280→    if (block && Array.isArray(block.body)) {
+   281→      return this.execStmtList(block.body, returns, opts);
+   282→    }
+   283→    if (Array.isArray(block)) {
+   284→      return this.execStmtList(block, returns, opts);
+   285→    }
+   286→    // a bare statement node (e.g. an elseif chain passed as elseBody): execute
+   287→    // it as one statement instead of iterating its (block-typed) .body
+   288→    if (block && block.type && block.type !== 'AstStatBlock') {
+   289→      return this.execStmtList([block], returns, opts);
+   290→    }
+   291→    return opts.collectReturns ? returns : undefined;
+   292→  }
+   293→
+   294→  execStmtList(stmts, returns, opts) {
+   295→    for (const st of stmts) {
+   296→      this.steps++;
+   297→      if (this.steps > this.maxSteps) { this.errors.push('step limit'); return opts.collectReturns ? returns : undefined; }
+   298→      const r = this.execStmt(st, opts);
+   299→      if (r && r.__return) { returns.push(...r.values); return returns; }
+   300→      if (r && r.__break) return opts.collectReturns ? returns : r;
+   301→    }
+   302→    return opts.collectReturns ? returns : undefined;
+   303→  }
+   304→
+   305→  execStmt(st, opts = {}) {
+   306→    switch (st.type) {
+   307→      case 'AstStatLocal': {
+   308→        // multi-return expansion: `local a, b, c = f()` binds every return
+   309→        // value (the VM's state setup does exactly this with 13+ locals)
+   310→        const vars = st.vars || st.variables || [];
+   311→        const values = [];
+   312→        for (const v of st.values || []) {
+   313→          if (v.type === 'AstExprCall') values.push(...this.evalCall(v));
+   314→          else values.push(this.eval(v));
+   315→        }
+   316→        vars.forEach((v, i) => {
+   317→          this.assign({ type: 'AstExprLocal', name: v.name, local: v }, values[i] !== undefined ? values[i] : null);
+   318→        });
+   319→        return undefined;
+   320→      }
+   321→      case 'AstStatAssign': {
+   322→        const targets = st.vars || st.variables || [];
+   323→        const values = [];
+   324→        for (const v of st.values || []) {
+   325→          if (v.type === 'AstExprCall') values.push(...this.evalCall(v));
+   326→          else values.push(this.eval(v));
+   327→        }
+   328→        targets.forEach((target, i) => {
+   329→          this.assign(target, values[i] !== undefined ? values[i] : null);
+   330→        });
+   331→        return undefined;
+   332→      }
+   333→      case 'AstStatCompoundAssign': {
+   334→        const cur = this.eval(st.variable);
+   335→        const rhs = this.eval(st.value);
+   336→        // apply the arithmetic DIRECTLY on the values -- wrapping them in
+   337→        // pseudo-AST nodes makes eval() fall through to its default branch
+   338→        // and return a Sym, losing every concrete pc value (e += 1 -> Sym)
+   339→        const combined = applyArith(compoundOp(st.op), cur, rhs, () => new Sym('binop', exprText(st.variable) + ' ' + compoundOp(st.op) + ' ' + exprText(st.value)));
+   340→        this.assign(st.variable, combined);
+   341→        return undefined;
+   342→      }
+   343→      case 'AstStatExpr': {
+   344→        const call = st.expr;
+   345→        if (call.type === 'AstExprCall') {
+   346→          this.evalCall(call);
+   347→          // IR: statement-level calls to KNOWN functions with readable args
+   348→          // are payload-level operations (print(...), bit32.bxor(...), ...).
+   349→          // VM-internal closures (__luafn/__closure) are mechanics: skipped.
+   350→          const lc = this.lastCall;
+   351→          if (lc && lc.fnv && lc.fnv.__builtin) {
+   352→            const args = [];
+   353→            let ok = true;
+   354→            for (const a of lc.args) { const t = irValueText(a); if (t === null) { ok = false; break; } args.push(t); }
+   355→            if (ok) this.emit({ op: 'Call', fn: lc.fnv.__builtin, args });
+   356→            else this.emit({ op: 'Unresolved', text: `call ${lc.fnv.__builtin}(<symbolic args>)`, guard: false });
+   357→          } else if (lc && !lc.mechanic && (lc.fnv instanceof Sym || lc.fnv === null || lc.fnv === undefined)) {
+   358→            this.emit({ op: 'Unresolved', text: `call ${exprText(call.func)}(...)`, guard: false });
+   359→          }
+   360→        } else {
+   361→          this.eval(call);
+   362→        }
+   363→        return undefined;
+   364→      }
+   365→      case 'AstStatIf': {
+   366→        const c = this.eval(st.condition);
+   367→        const taken = this.decide(st.condition, c);
+   368→        if (taken) this.execBlock(st.body, opts);
+   369→        else if (st.elseBody) this.execBlock(st.elseBody, opts);
+   370→        return undefined;
+   371→      }
+   372→      case 'AstStatWhile': {
+   373→        // execute bounded iterations (handlers are loop-free or bounded);
+   374→        // opts.loopGuard raises the bound for parent-scope materialization
+   375→        // (decode sweeps iterate over the whole bytecode buffer)
+   376→        let guard = 0;
+   377→        const loopCap = opts.loopGuard || 64;
+   378→        while (guard++ < loopCap) {
+   379→          const c = this.eval(st.condition);
+   380→          if (!this.decide(st.condition, c)) break;
+   381→          const r = this.execBlock(st.body, opts);
+   382→          if (r && r.__break) break;
+   383→          // __continue falls through to the next iteration
+   384→        }
+   385→        return undefined;
+   386→      }
+   387→      case 'AstStatRepeat': {
+   388→        let guard = 0;
+   389→        const loopCap = opts.loopGuard || 64;
+   390→        do {
+   391→          const r = this.execBlock(st.body, opts);
+   392→          if (r && r.__break) break;
+   393→          const c = this.eval(st.condition);
+   394→          if (this.decide(st.condition, c)) break;
+   395→        } while (++guard < loopCap);
+   396→        return undefined;
+   397→      }
+   398→      case 'AstStatNumericFor': {
+   399→        const start = toNum(this.eval(st.start));
+   400→        const end = toNum(this.eval(st.end));
+   401→        const step = st.step ? toNum(this.eval(st.step)) : 1;
+   402→        this.pushScope();
+   403→        let n = 0;
+   404→        const loopCap = opts.forGuard || 64;
+   405→        for (let i = start; step > 0 ? i <= end : i >= end; i += step) {
+   406→          if (n++ >= loopCap) break;   // decode sweeps can be 70k+; cap guards runaway symbolic ends
+   407→          this.scopes[this.scopes.length - 1].set(st.var.name, i);
+   408→          const r = this.execBlock(st.body, opts);
+   409→          if (r && r.__break) break;
+   410→        }
+   411→        this.popScope();
+   412→        return undefined;
+   413→      }
+   414→      case 'AstStatGenericFor': {
+   415→        // real execution: `for v in f, s, ctl do` calls f(s, ctl) each round
+   416→        // (the decode sweeps use this idiom over the bytecode buffer). With
+   417→        // forGuard raised this materializes the decoded instruction tables.
+   418→        const itv = this.eval(st.exprs && st.exprs[0]);
+   419→        const stv = this.eval(st.exprs && st.exprs[1]);
+   420→        const ctl0 = (st.exprs && st.exprs[2]) ? this.eval(st.exprs[2]) : null;
+   421→        if (itv instanceof Sym || itv === null || itv === undefined) {
+   422→          this.emit({ op: 'GenericFor', exprs: (st.exprs || []).map(x => fmtVal(x)) });
+   423→          return undefined;
+   424→        }
+   425→        const names = (st.vars || []).map(v => v.name);
+   426→        let ctl = ctl0;
+   427→        let guard = 0;
+   428→        const loopCap = opts.forGuard || 64;
+   429→        this.pushScope();
+   430→        while (guard++ < loopCap) {
+   431→          const rets = this.callValue(itv, [stv, ctl]) || [];
+   432→          if (rets[0] === null || rets[0] === undefined) break;
+   433→          ctl = rets[0];
+   434→          names.forEach((nm, i) => this.scopes[this.scopes.length - 1].set(nm, rets[i] !== undefined ? rets[i] : null));
+   435→          const r = this.execBlock(st.body, opts);
+   436→          if (r && r.__break) break;
+   437→        }
+   438→        this.popScope();
+   439→        return undefined;
+   440→      }
+   441→      case 'AstStatReturn': {
+   442→        const values = (st.values || []).map(v => this.eval(v));
+   443→        return { __return: true, values };
+   444→      }
+   445→      case 'AstStatBreak': return { __break: true };
+   446→      case 'AstStatContinue': return { __continue: true };
+   447→      case 'AstStatDo': this.execBlock(st.body, opts); return undefined;
+   448→      case 'AstStatFunction':
+   449→      case 'AstStatLocalFunction': {
+   450→        const fnv = { __luafn: st.func, env: this.scopes.slice() };
+   451→        const name = st.type === 'AstStatLocalFunction' ? st.name.name : pathName(st.name);
+   452→        if (st.type === 'AstStatLocalFunction') this.scopes[this.scopes.length - 1].set(name, fnv);
+   453→        else this.setVar(pathName(st.name), fnv);
+   454→        return undefined;
+   455→      }
+   456→      default:
+   457→        this.errors.push(`unsupported stmt ${st.type} at ${locOf(st)}`);
+   458→        return undefined;
+   459→    }
+   460→  }
+   461→
+   462→  assign(target, value) {
+   463→    if (target.type === 'AstExprLocal') {
+   464→      this.setVar(target.name, value);
+   465→      // remember synthetic tables' local names so later index writes render
+   466→      // against the real local (obj[k] = v stays valid Luau)
+   467→      if (value instanceof LTable && value.id < 0) this.tableNames.set(tableRef(value), target.name);
+   468→      // IR: concrete local assignments are payload-level sets -- unless the
+   469→      // name is a VM state local/param (VM mechanics, suppressed via skipIR)
+   470→      if (!this.skipIR || !this.skipIR.has(target.name)) {
+   471→        const txt = irValueText(value);
+   472→        if (txt !== null) {
+   473→          const declare = !this.irDeclared.has(target.name);
+   474→          this.irDeclared.add(target.name);
+   475→          this.emit({ op: 'Set', target: target.name, value: txt, declare });
+   476→        } else {
+   477→          this.emit({ op: 'Unresolved', text: `set ${target.name} = <symbolic ${fmtVal(value)}>`, guard: false });
+   478→        }
+   479→      }
+   480→    } else if (target.type === 'AstExprIndexName' || target.type === 'AstExprIndexExpr') {
+   481→      const obj = this.eval(target.expr);
+   482→      const key = target.type === 'AstExprIndexName' ? target.index : this.eval(target.index);
+   483→      if (obj instanceof LTable) {
+   484→        obj.set(key, value);
+   485→        const txt = irValueText(value);
+   486→        if (obj.id < 0) {
+   487→          // table the payload created during lifting: emit a real write using
+   488→          // the local name it was bound to (else its synthetic ref)
+   489→          const name = this.tableNames.get(tableRef(obj)) || tableRef(obj);
+   490→          if (txt !== null) this.emit({ op: 'Set', target: `${name}[${fmtKey(key)}]`, value: txt, declare: false });
+   491→          else this.emit({ op: 'Unresolved', text: `set ${name}[${fmtKey(key)}] = <symbolic>`, guard: false });
+   492→        } else {
+   493→          // captured dump table (VM register arrays / state): the write is a
+   494→          // register move -- explicit comment, never guessed syntax
+   495→          this.emit({ op: 'Unresolved', text: `set ${tableRef(obj)}[${fmtKey(key)}] = ${txt !== null ? txt : '<symbolic>'} (vm register/state)`, guard: false });
+   496→        }
+   497→      } else {
+   498→        this.emit({ op: 'SetIndex', obj: fmtVal(obj), key: fmtKey(key), value: fmtVal(value) });
+   499→      }
+   500→    } else if (target.type === 'AstExprGlobal') {
+   501→      this.globals.set(target.global, value);
+   502→      const txt = irValueText(value);
+   503→      if (txt !== null && (!this.skipIR || !this.skipIR.has(target.global))) {
+   504→        const declare = !this.irDeclared.has(target.global);
+   505→        this.irDeclared.add(target.global);
+   506→        this.emit({ op: 'Set', target: target.global, value: txt, declare });
+   507→      }
+   508→    }
+   509→  }
+   510→}
+   511→
+   512→function compoundOp(op) {
+   513→  return { '+=': 'Add', '-=': 'Sub', '*=': 'Mul', '/=': 'Div', '%=': 'Mod', '^=': 'Pow', '..=': 'Concat' }[op] || 'Add';
+   514→}
+   515→
+   516→// concrete builtin semantics for the arithmetic/bit32/buffer/string core the VM uses
+   517→function tryBuiltin(name, args) {
+   518→  const num = (i) => toNum(args[i]);
+   519→  // never concretize symbolic arguments: a guessed operand would fabricate a
+   520→  // value the payload never computed (partial-recovery policy)
+   521→  for (const a of args) if (a instanceof Sym) return null;
+   522→  if (name === 'print' || name === 'warn') return [null];
+   523→  if (name.startsWith('bit32.')) {
+   524→    const f = name.slice(6);
+   525→    const u = (x) => x >>> 0;
+   526→    switch (f) {
+   527→      case 'bxor': return [u(args.reduce((a, b) => a ^ b, 0))];
+   528→      case 'band': return [u(args.reduce((a, b) => a & b, 0xFFFFFFFF))];
+   529→      case 'bor': return [u(args.reduce((a, b) => a | b, 0))];
+   530→      case 'bnot': return [~num(0) >>> 0];
+   531→      case 'lshift': return [u(num(0) << num(1))];
+   532→      case 'rshift': return [u(num(0)) >>> num(1)];
+   533→      case 'arshift': {
+   534→        let x = num(0) | 0, n = num(1);
+   535→        return [(x >> n) >>> 0];
+   536→      }
+   537→      case 'lrotate': { const n = num(1) & 31; return [((num(0) << n) | (num(0) >>> (32 - n))) >>> 0]; }
+   538→      case 'rrotate': { const n = num(1) & 31; return [((num(0) >>> n) | (num(0) << (32 - n))) >>> 0]; }
+   539→      case 'extract': { const v = u(num(0)); const w = num(2) ?? 1; const sh = num(1) ?? 0; return [(v >>> sh) & ((1 << w) - 1)]; }
+   540→      case 'replace': { const v = u(num(0)); const w = u(num(1) ?? 0); const sh = num(2) ?? 0; const wd = num(3) ?? 32; const mask = (((1 << wd) - 1) << sh) >>> 0; return [(v & ~mask >>> 0) | ((w << sh) & mask)].map(x => x >>> 0); }
+   541→      case 'countlz': { const v = u(num(0)); let c = 32; for (let i = 31; i >= 0; i--) if ((v >>> i) & 1) { c = 31 - i; break; } return [c]; }
+   542→      case 'countrz': { const v = u(num(0)); let c = 32; for (let i = 0; i < 32; i++) if ((v >>> i) & 1) { c = i; break; } return [c]; }
+   543→      case 'byteswap': { const v = u(num(0)); return [((v & 0xFF) << 24) | ((v & 0xFF00) << 8) | ((v >>> 8) & 0xFF00) | ((v >>> 24) & 0xFF)]; }
+   544→      default: return null;
+   545→    }
+   546→  }
+   547→  if (name === 'math.floor') return [Math.floor(num(0))];
+   548→  if (name === 'math.ceil') return [Math.ceil(num(0))];
+   549→  if (name === 'math.abs') return [Math.abs(num(0))];
+   550→  if (name === 'math.max') return [Math.max(...args.map(toNum))];
+   551→  if (name === 'math.min') return [Math.min(...args.map(toNum))];
+   552→  if (name === 'math.sqrt') return [Math.sqrt(num(0))];
+   553→  if (name === 'table.pack') {
+   554→    const t = new LTable(-1);
+   555→    t.set('n', args.length);
+   556→    args.forEach((a, i) => t.set(i + 1, a === undefined ? null : a));
+   557→    return [t];
+   558→  }
+   559→  if (name === 'table.unpack' || name === 'unpack') {
+   560→    const t = args[0];
+   561→    if (t instanceof LTable) {
+   562→      const n = typeof t.get('n') === 'number' ? t.get('n') : (t.arr.size || 0);
+   563→      const out = [];
+   564→      for (let i = 1; i <= n; i++) out.push(t.get(i) !== undefined ? t.get(i) : null);
+   565→      return out;
+   566→    }
+   567→    return [null];
+   568→  }
+   569→  if (name === 'tostring') return [toStr(args[0])];
+   570→  if (name === 'tonumber') { const n = Number(args[0]); return [Number.isFinite(n) ? n : null]; }
+   571→  if (name === 'setmetatable') return [args[0]];  // payload metatables tracked via LTable
+   572→  if (name === 'getmetatable') return [null];
+   573→  if (name === 'pcall') return [true, args[0]];
+   574→  if (name === 'typeof') return [typeof args[0] === 'table' ? 'table' : typeof args[0]];
+   575→  if (name === 'type') return [Array.isArray(args[0]) ? 'table' : typeof args[0]];
+   576→  if (name === 'table.create') return [new LTable(-1)];
+   577→  if (name === 'table.insert') return [null];
+   578→  if (name === 'select') return [args[0] === '#' ? args.length - 1 : args[num(0)]];
+   579→  if (name === 'string.byte') {
+   580→    const s = String(args[0] ?? '');
+   581→    const i = num(1) ?? 1, j = num(2) ?? i;
+   582→    const out = [];
+   583→    for (let k = i; k <= j && k <= s.length; k++) out.push(s.charCodeAt(k - 1));
+   584→    return out.length ? out : [null];
+   585→  }
+   586→  if (name === 'string.char') return [args.map(a => String.fromCharCode(toNum(a))).join('')];
+   587→  if (name === 'string.sub') {
+   588→    const s = String(args[0] ?? '');
+   589→    let i = num(1) ?? 1, j = num(2) ?? -1;
+   590→    if (i < 0) i = s.length + i + 1;
+   591→    if (j < 0) j = s.length + j + 1;
+   592→    return [s.slice(i - 1, j)];
+   593→  }
+   594→  if (name === 'string.format') {
+   595→    // minimal concrete %-formatting (%d %i %s %x %X %%); unknown specifiers
+   596→    // keep the raw template rather than guessing
+   597→    const fmt = String(args[0] ?? '');
+   598→    let ai = 1;
+   599→    let out = '';
+   600→    for (let i = 0; i < fmt.length; i++) {
+   601→      const c = fmt[i];
+   602→      if (c !== '%' || i + 1 >= fmt.length) { out += c; continue; }
+   603→      const spec = fmt[i + 1];
+   604→      if (spec === '%') { out += '%'; i++; continue; }
+   605→      if (spec === 'd' || spec === 'i' || spec === 's' || spec === 'x' || spec === 'X') {
+   606→        const v = args[ai++];
+   607→        if (v === undefined || v instanceof Sym) return [fmt];
+   608→        if (spec === 'd' || spec === 'i') out += String(Math.trunc(toNum(v)));
+   609→        else if (spec === 's') out += toStr(v);
+   610→        else { const hx = (Math.trunc(toNum(v)) >>> 0).toString(16); out += spec === 'X' ? hx.toUpperCase() : hx; }
+   611→        i++;
+   612→        continue;
+   613→      }
+   614→      out += c;
+   615→    }
+   616→    return [out];
+   617→  }
+   618→  if (name === 'string.rep') return [String(args[0]).repeat(Math.min(1e5, num(1) || 0))];
+   619→  // buffer library: real semantics over captured/created Bufs -- the VM reads
+   620→  // its bytecode through these, so concrete bytes are what makes the lift
+   621→  // concrete. Symbolic buffers (Sym) are refused by the guard above.
+   622→  if (name.startsWith('buffer.')) {
+   623→    const op = name.slice(7);
+   624→    const buf = args[0];
+   625→    if (!(buf instanceof Buf)) return null;
+   626→    const B = buf.bytes;
+   627→    const off = Math.trunc(num(1) || 0);
+   628→    // readers (Luau buffer integers are little-endian)
+   629→    if (op === 'len') return [buf.length];
+   630→    if (op === 'readu8') return [B[off] || 0];
+   631→    if (op === 'readi8') { const v = B[off] || 0; return [v >= 128 ? v - 256 : v]; }
+   632→    if (op === 'readu16') return [(B[off] || 0) | ((B[off + 1] || 0) << 8)];
+   633→    if (op === 'readi16') { const v = (B[off] || 0) | ((B[off + 1] || 0) << 8); return [v >= 32768 ? v - 65536 : v]; }
+   634→    if (op === 'readu32') return [((B[off] || 0) | ((B[off + 1] || 0) << 8) | ((B[off + 2] || 0) << 16) | ((B[off + 3] || 0) << 24)) >>> 0];
+   635→    if (op === 'readi32') { const v = (B[off] || 0) | ((B[off + 1] || 0) << 8) | ((B[off + 2] || 0) << 16) | ((B[off + 3] || 0) << 24); return [v | 0]; }
+   636→    if (op === 'readf32') { const b = Buffer.alloc(4); for (let i = 0; i < 4; i++) b[i] = B[off + i] || 0; return [b.readFloatLE(0)]; }
+   637→    if (op === 'readf64') { const b = Buffer.alloc(8); for (let i = 0; i < 8; i++) b[i] = B[off + i] || 0; return [b.readDoubleLE(0)]; }
+   638→    if (op === 'readstring') {
+   639→      const n = Math.trunc(num(2) || 0);
+   640→      if (n < 0 || off + n > B.length) return [null];
+   641→      return [B.slice(off, off + n).toString('latin1')];
+   642→    }
+   643→    // writers (in-place; Buf.bytes is a mutable Buffer)
+   644→    const wr = (bytesArr) => { for (let i = 0; i < bytesArr.length; i++) B[off + i] = bytesArr[i] & 0xff; return [null]; };
+   645→    if (op === 'writeu8') return wr([num(2)]);
+   646→    if (op === 'writei8') return wr([(num(2) | 0) & 0xff]);
+   647→    if (op === 'writeu16') { const v = (num(2) || 0) >>> 0; return wr([v & 0xff, (v >> 8) & 0xff]); }
+   648→    if (op === 'writei16') { const v = (num(2) || 0) & 0xffff; return wr([v & 0xff, (v >> 8) & 0xff]); }
+   649→    if (op === 'writeu32' || op === 'writei32') { const v = (num(2) || 0) >>> 0; return wr([v & 0xff, (v >> 8) & 0xff, (v >> 16) & 0xff, (v >> 24) & 0xff]); }
+   650→    if (op === 'writef32') { const b = Buffer.alloc(4); b.writeFloatLE(num(2) || 0, 0); return wr([...b]); }
+   651→    if (op === 'writef64') { const b = Buffer.alloc(8); b.writeDoubleLE(num(2) || 0, 0); return wr([...b]); }
+   652→    if (op === 'writestring') { const s = String(args[2] ?? ''); for (let i = 0; i < s.length; i++) B[off + i] = s.charCodeAt(i) & 0xff; return [null]; }
+   653→    if (op === 'tostring') return [B.toString('latin1')];
+   654→    if (op === 'create') return [new Buf(-1, Buffer.alloc(Math.min(1 << 20, Math.trunc(num(0) || 0))))];
+   655→    if (op === 'fill') { const v = Math.trunc(num(1) || 0) & 0xff; const n = Math.trunc(num(2) || (buf.length - off)); for (let i = 0; i < n && off + i < B.length; i++) B[off + i] = v; return [null]; }
+   656→    if (op === 'copy') {
+   657→      const src = args[1];
+   658→      if (!(src instanceof Buf)) return null;
+   659→      const so = Math.trunc(num(2) || 0);
+   660→      const n = Math.trunc(num(3) ?? (src.length - so));
+   661→      for (let i = 0; i < n && so + i < src.bytes.length && off + i < B.length; i++) B[off + i] = src.bytes[so + i];
+   662→      return [null];
+   663→    }
+   664→    return [null]; // unknown buffer op: explicit null, never guessed
+   665→  }
+   666→  return null;
+   667→}
+   668→
+   669→// ---------------------------------------------------------------------------
+   670→// value helpers
+   671→// ---------------------------------------------------------------------------
+   672→
+   673→function truthy(v) { return v !== null && v !== undefined && v !== false && !(v instanceof Sym && v.kind === 'nil'); }
+   674→function isConst(v) { return typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean' || v === null || v === undefined; }
+   675→function toNum(v) { if (typeof v === 'number') return v; if (typeof v === 'string') { const n = Number(v); return Number.isFinite(n) ? n : 0; } if (typeof v === 'boolean') return v ? 1 : 0; return 0; }
+   676→function toStr(v) { if (typeof v === 'string') return v; if (typeof v === 'number') return fmtNum(v); if (v === null || v === undefined) return 'nil'; if (typeof v === 'boolean') return v ? 'true' : 'false'; if (v instanceof LTable) return 'table: 0x' + (v.id >>> 0).toString(16); return '<sym>'; }
+   677→function luaEq(a, b) { return a === b; }
+   678→function fmtNum(n) {
+   679→  if (Number.isInteger(n) && Math.abs(n) < 2^53) return String(n);
+   680→  return String(n);
+   681→}
+   682→function fmtVal(v) {
+   683→  if (isConst(v)) return typeof v === 'string' ? JSON.stringify(v) : String(v);
+   684→  if (v instanceof LTable) return tableRef(v);
+   685→  if (v instanceof Sym) return v.toString();
+   686→  if (v && v.__luafn) return '<function>';
+   687→  if (v && v.__builtin) return v.__builtin;
+   688→  if (v && v.__closure !== undefined) return `luraph_closure_${v.__closure}`;
+   689→  return '<value>';
+   690→}
+   691→// IR value text: concrete values render as Luau literals/references; anything
+   692→// symbolic returns null (caller emits an explicit Unresolved marker instead of
+   693→// guessing). Synthetic tables (created during lifting, id < 0) render as {}
+   694→// because their constructor produced them empty.
+   695→function irValueText(v) {
+   696→  if (v === null || v === undefined) return 'nil';
+   697→  if (typeof v === 'number') return fmtNum(v);
+   698→  if (typeof v === 'string') return JSON.stringify(v);
+   699→  if (typeof v === 'boolean') return String(v);
+   700→  if (v instanceof LTable && v.id < 0) return '{}';
+   701→  if (v && v.__builtin) return v.__builtin;
+   702→  return null;
+   703→}
+   704→function fmtKey(k) { return typeof k === 'string' ? JSON.stringify(k) : String(k); }
+   705→function exprKey(k) { return fmtKey(k); }
+   706→function tableRef(t) { return `__t${t.id < 0 ? 'x' + Math.abs(t.id) : t.id}`; }
+   707→function decodeConstString(v) { return typeof v === 'string' ? v : String(v); }
+   708→function locOf(node) { return node && node.location ? String(node.location) : '?'; }
+   709→function pathName(n) {
+   710→  // AstStatFunction name is an index/global expr: `.index` (t.f), `.global` (g), or `.name` (AstLocal)
+   711→  if (!n) return 'fn';
+   712→  return n.index || n.global || n.name || 'fn';
+   713→}
+   714→function exprText(node) {
+   715→  // compact readable rendering for symbolic placeholders
+   716→  try { return render(node); } catch { return '<expr>'; }
+   717→  function render(n) {
+   718→    if (!n) return 'nil';
+   719→    switch (n.type) {
+   720→      case 'AstExprLocal': return n.name;
+   721→      case 'AstExprGlobal': return n.global;
+   722→      case 'AstExprConstantNumber': return String(n.value);
+   723→      case 'AstExprConstantString': return JSON.stringify(decodeConstString(n.value));
+   724→      case 'AstExprConstantNil': return 'nil';
+   725→      case 'AstExprConstantBool': return n.value ? 'true' : 'false';
+   726→      case 'AstExprIndexName': return `${render(n.expr)}.${n.index}`;
+   727→      case 'AstExprIndexExpr': return `${render(n.expr)}[${render(n.index)}]`;
+   728→      case 'AstExprCall': return `${render(n.func)}(${(n.args || []).map(render).join(', ')})`;
+   729→      case 'AstExprBinary': {
+   730→        const op = { Add: '+', Sub: '-', Mul: '*', Div: '/', FloorDiv: '//', Mod: '%', Pow: '^', Concat: '..', CompareEq: '==', CompareNotEq: '~=', CompareLt: '<', CompareLe: '<=', CompareGt: '>', CompareGe: '>=', And: 'and', Or: 'or' }[n.op] || n.op;
+   731→        return `${render(n.left)} ${op} ${render(n.right)}`;
+   732→      }
+   733→      case 'AstExprUnary': return `${n.op === 'Not' ? 'not ' : n.op === 'Minus' ? '-' : '#'}${render(n.expr)}`;
+   734→      case 'AstExprGroup': return `(${render(n.expr)})`;
+   735→      case 'AstExprVararg': return '...';
+   736→      default: return `<${n.type}>`;
+   737→    }
+   738→  }
+   739→}
+   740→function condText(node) { return exprText(node); }
+   741→
+   742→// ---------------------------------------------------------------------------
+   743→// Stepper: execute ONE virtual instruction of the VM with path enumeration
+   744→// ---------------------------------------------------------------------------
+   745→
+   746→class Stepper {
+   747→  constructor({ sourceAst, vmClosure, dump, profile }) {
+   748→    this.ast = sourceAst;
+   749→    this.vm = vmClosure;       // { node: AstExprFunction, dispatchLoops: [...] }
+   750→    this.dump = dump;
+   751→    this.profile = profile;
+   752→    this.ir = [];              // collected per-instruction IR
+   753→    // the VM's state variables (top-level locals before the dispatch loop):
+   754→    // these are VM mechanics -- never emitted as payload IR
+   755→    this.stateLocals = stateLocalNames(vmClosure.node);
+   756→  }
+   757→
+   758→  // Execute the VM closure body once, symbolically, from a fresh state with
+   759→  // concrete dump data bound to captured names. `registerState` maps the VM's
+   760→  // state variables (pc/mode/regs) to values.
+   761→  stepOnce(state, forced = {}) {
+   762→    const decisions = [];
+   763→    const ir = [];
+   764→    const interp = new LuaSym({
+   765→      dump: this.dump,
+   766→      decisions,
+   767→      emit: (s) => ir.push(s),
+   768→    });
+   769→    // names whose assignments are VM mechanics (state + params): suppressed
+   770→    // from IR so the emitted stream is payload-level operations only
+   771→    interp.skipIR = new Set([...this.stateLocals, ...(this.vm.node.args || []).map(a => a.name)]);
+   772→    // bind VM closure parameters
+   773→    const params = (this.vm.node.args || []).map(a => a.name);
+   774→    interp.pushScope();
+   775→    params.forEach((p, i) => interp.scopes[0].set(p, state.args[i] !== undefined ? state.args[i] : null));
+   776→    // bind pre-captured enclosing locals (concrete dump values)
+   777→    for (const [k, v] of Object.entries(state.captures || {})) interp.scopes[0].set(k, v);
+   778→    let res;
+   779→    if (state.locals && Object.keys(state.locals).length) {
+   780→      // continuation state: the state locals are already materialized (their
+   781→      // values come from the previous iteration's handler); skip the prologue
+   782→      // and run exactly one dispatch iteration
+   783→      for (const [k, v] of Object.entries(state.locals)) interp.scopes[0].set(k, v);
+   784→      res = this.runLoopOnce(interp, forced);
+   785→    } else {
+   786→      // initial state: run the prologue (state setup), then one iteration
+   787→      const body = this.vm.node.body;
+   788→      res = this.runDispatchSlice(interp, body, state, forced);
+   789→    }
+   790→    // collect the successor values of the state locals for state propagation
+   791→    const locals = {};
+   792→    const root = interp.scopes[0];
+   793→    for (const n of this.stateLocals) {
+   794→      const v = root.get(n);
+   795→      if (v !== undefined) locals[n] = v;
+   796→    }
+   797→    // a return inside the dispatch loop IS a payload-level return
+   798→    if (res && res.returns && res.returns.length) {
+   799→      ir.push({ op: 'Return', values: res.returns.map(fmtVal) });
+   800→    }
+   801→    interp.popScope();
+   802→    return { decisions, ir, res, locals, errors: interp.errors };
+   803→  }
+   804→
+   805→  // Run exactly one iteration of the VM closure's dispatch loop (no prologue).
+   806→  runLoopOnce(interp, forced) {
+   807→    const loops = [];
+   808→    walk(this.vm.node.body, n => { if (n.type === 'AstStatWhile' || n.type === 'AstStatRepeat') loops.push(n); });
+   809→    if (!loops.length) return { done: true };
+   810→    const loop = loops[0];
+   811→    if (loop.type === 'AstStatWhile') {
+   812→      const c = interp.eval(loop.condition);
+   813→      if (!interp.decide(loop.condition, c, forced.cond)) return { done: true };
+   814→      const rets = interp.execBlock(loop.body, { collectReturns: true });
+   815→      return { done: false, returns: (rets && rets.length) ? rets : null };
+   816→    }
+   817→    const rets = interp.execBlock(loop.body, { collectReturns: true });
+   818→    const c = interp.eval(loop.condition);
+   819→    return { done: interp.decide(loop.condition, c), returns: (rets && rets.length) ? rets : null };
+   820→  }
+   821→
+   822→  runDispatchSlice(interp, fnBody, state, forced) {
+   823→    // Find the dispatch loop inside the body and run ONE iteration.
+   824→    const loops = [];
+   825→    walk(fnBody, n => { if (n.type === 'AstStatWhile' || n.type === 'AstStatRepeat') loops.push(n); });
+   826→    if (!loops.length) return { done: true };
+   827→    const loop = loops[0];
+   828→    // execute statements before the loop (prologue) once per state
+   829→    const body = fnBody.body || [];
+   830→    let prologue = true;
+   831→    for (const st of body) {
+   832→      if (st === loop) { prologue = false; continue; }
+   833→      if (prologue) interp.execStmt(st);
+   834→    }
+   835→    return this.runLoopOnce(interp, forced);
+   836→  }
+   837→}
+   838→
+   839→// ---------------------------------------------------------------------------
+   840→// Program: state-graph walk (SCCP with register facts) + IR collection
+   841→// ---------------------------------------------------------------------------
+   842→
+   843→class Program {
+   844→  constructor({ dump, ast, profile, limits = {} }) {
+   845→    this.dump = dump;
+   846→    this.ast = ast;
+   847→    this.profile = profile;
+   848→    this.maxStates = limits.maxStates || 2000;
+   849→    this.maxVisits = limits.maxVisits || 2;
+   850→  }
+   851→
+   852→  // Find VM closures (functions containing dispatch loops).
+   853→  findVmClosures() {
+   854→    const enc = new Map();
+   855→    const stack = [];
+   856→    const rec = (n) => {
+   857→      if (!n || typeof n !== 'object') return;
+   858→      if (Array.isArray(n)) { n.forEach(rec); return; }
+   859→      if (n.type === 'AstExprFunction') stack.push(n);
+   860→      enc.set(n, [...stack]);
+   861→      for (const k of Object.keys(n)) {
+   862→        const v = n[k];
+   863→        if (v && typeof v === 'object') { if (Array.isArray(v)) v.forEach(rec); else rec(v); }
+   864→      }
+   865→      if (n.type === 'AstExprFunction') stack.pop();
+   866→    };
+   867→    rec(this.ast.root);
+   868→    const closures = [];
+   869→    const loops = walk(this.ast.root, n => n.type === 'AstStatWhile' || n.type === 'AstStatRepeat');
+   870→    const byFn = new Map();
+   871→    for (const { node } of loops) {
+   872→      const chain = enc.get(node) || [];
+   873→      const fn = chain[chain.length - 1];
+   874→      if (!fn) continue;
+   875→      if (!byFn.has(fn)) { byFn.set(fn, { node: fn, dispatchLoops: [], params: (fn.args || []).map(a => a.name) }); closures.push(byFn.get(fn)); }
+   876→      byFn.get(fn).dispatchLoops.push(node);
+   877→    }
+   878→    return closures;
+   879→  }
+   880→
+   881→  // Synthetic handler table for a VM-outer closure's self/first param. The
+   882→  // closure usually sits directly inside the big handler-table constructor;
+   883→  // when it does not (v15.0's parent runs outside `setmetatable({...})`),
+   884→  // fall back to the largest function-valued table constructor in the file --
+   885→  // that is the handler table the VM was entered with (cached per Program).
+   886→  syntheticHandlerTable(fnNode) {
+   887→    const { findHandlerTable, buildHandlerTable } = require('./bindings.js');
+   888→    const found = findHandlerTable(this.ast.root, fnNode);
+   889→    if (found) return buildHandlerTable(found.tableNode);
+   890→    if (!this._bigTableNode) {
+   891→      let best = null, bestFns = 0;
+   892→      walk(this.ast.root, (n) => {
+   893→        if (n.type !== 'AstExprTable') return;
+   894→        let fns = 0;
+   895→        for (const item of n.items || []) {
+   896→          const v = item && item.value;
+   897→          if (v && (v.type === 'AstExprFunction' || (v.type === 'AstExprIndexName' || v.type === 'AstExprIndexBracket'))) fns++;
+   898→        }
+   899→        if (fns > bestFns) { best = n; bestFns = fns; }
+   900→      });
+   901→      this._bigTableNode = best;
+   902→    }
+   903→    return this._bigTableNode ? buildHandlerTable(this._bigTableNode) : null;
+   904→  }
+   905→
+   906→  // Enclosing-function chain per node (innermost last), cached.
+   907→  enclosingChain(node) {
+   908→    if (!this._encCache) {
+   909→      this._encCache = new Map();
+   910→      const stack = [];
+   911→      const rec = (n) => {
+   912→        if (!n || typeof n !== 'object') return;
+   913→        if (Array.isArray(n)) { n.forEach(rec); return; }
+   914→        if (n.type === 'AstExprFunction') stack.push(n);
+   915→        this._encCache.set(n, [...stack]);
+   916→        for (const k of Object.keys(n)) {
+   917→          const v = n[k];
+   918→          if (v && typeof v === 'object') { if (Array.isArray(v)) v.forEach(rec); else rec(v); }
+   919→        }
+   920→        if (n.type === 'AstExprFunction') stack.pop();
+   921→      };
+   922→      rec(this.ast.root);
+   923→    }
+   924→    return this._encCache.get(node) || [];
+   925→  }
+   926→
+   927→  // Materialize a VM closure's upvalues by EXECUTING its enclosing function
+   928→  // chain in the interpreter. v15.0/v15.2 dispatch closures read the decoded
+   929→  // instruction/opcode/handler tables (j, M, C, L...) as upvalues; those tables
+   930→  // are BUILT at runtime by the decode phase -- never present in the state
+   931→  // snapshots. Running the enclosing body (decode sweeps over the captured
+   932→  // bytecode buffer) materializes them concretely. Nothing is guessed: names
+   933→  // that stay symbolic after the run simply remain unbound.
+   934→  // Loop caps: for/forin sweeps run with a high cap (whole-buffer decodes),
+   935→  // while/repeat with a low cap (the VM dispatch `while true` must not run).
+   936→  materializeUpvalues(vmClosure, caps = {}) {
+   937→    const { freeNames } = require('./bindings.js');
+   938→    const need = freeNames(vmClosure.node).filter(n => {
+   939→      const v = caps[n];
+   940→      return v === undefined || v === null || v instanceof Sym || (v && v.__closure !== undefined && !v.__luafn);
+   941→    });
+   942→    if (!need.length) return caps;
+   943→    const merged = { ...caps };
+   944→    const chain = this.enclosingChain(vmClosure.node).filter(fn => fn !== vmClosure.node);
+   945→    const want = new Set(need);
+   946→    for (const anc of [...chain].reverse()) {
+   947→      // which of the missing names does THIS ancestor declare?
+   948→      const declared = new Set();
+   949→      for (const st of (anc.body && anc.body.body) || []) {
+   950→        if (st.type === 'AstStatLocal') for (const v of st.vars || []) if (v && v.name) declared.add(v.name);
+   951→        if (st.type === 'AstStatLocalFunction' && st.name) declared.add(st.name.name);
+   952→      }
+   953→      const here = [...want].filter(n => declared.has(n));
+   954→      if (!here.length) continue;
+   955→      const interp = new LuaSym({ dump: this.dump, emit: () => {}, decisions: [] });
+   956→      interp.pushScope();
+   957→      // bind the ancestor's params: the first param of a VM-outer closure is
+   958→      // the handler table -- bind the synthetic table when the ancestor sits
+   959→      // inside one; other params fall back to captured values or null
+   960→      const params = (anc.args || []).map(a => a.name);
+   961→      params.forEach((p, i) => {
+   962→        let v = merged[p];
+   963→        if (v === undefined && i === 0) {
+   964→          v = this.syntheticHandlerTable(anc);
+   965→        }
+   966→        interp.scopes[0].set(p, v !== undefined ? v : null);
+   967→      });
+   968→      for (const [k, v] of Object.entries(merged)) {
+   969→        if (!params.includes(k)) interp.scopes[0].set(k, v);
+   970→      }
+   971→      try {
+   972→        interp.execBlock(anc.body, { loopGuard: 16, forGuard: 250000 });
+   973→      } catch (e) {
+   974→        // decode paths can reference sandbox-absent APIs; keep whatever
+   975→        // materialized before the error
+   976→      }
+   977→      const root = interp.scopes[0];
+   978→      let got = 0;
+   979→      for (const n of here) {
+   980→        const v = root.get(n);
+   981→        if (v !== undefined && v !== null && !(v instanceof Sym)) { merged[n] = v; want.delete(n); got++; }
+   982→      }
+   983→      if (!want.size) break;
+   984→    }
+   985→    return merged;
+   986→  }
+   987→
+   988→  // Walk the dispatch loop of a VM closure from an initial state, emitting IR.
+   989→  // States are keyed on (args, captures, dynamic state locals) so the same
+   990→  // handler code reached with a different virtual pc stays distinct. Each step
+   991→  // reads the successor values of the state locals out of the interpreter and
+   992→  // queues them, so the walk follows the VM's real control flow (the trap loop
+   993→  // revisits one state and is cut by maxVisits instead of running forever).
+   994→  liftClosure(vmClosure, initialState, opts = {}) {
+   995→    // materialize the closure's upvalues (decoded instruction/opcode/handler
+   996→    // tables) by executing the enclosing chain -- see materializeUpvalues
+   997→    const materialized = this.materializeUpvalues(vmClosure, initialState.captures || {});
+   998→    if (materialized !== initialState.captures) {
+   999→      initialState = { ...initialState, captures: materialized };
+  1000→    }
+  1001→    const stepper = new Stepper({ sourceAst: this.ast, vmClosure, dump: this.dump, profile: this.profile });
+  1002→    const ir = [];
+  1003→    const seen = new Map();
+  1004→    const queue = [initialState];
+  1005→    const t0 = Date.now();
+  1006→    let states = 0;
+  1007→    let unresolved = 0;
+  1008→    const unresolvedList = [];
+  1009→    while (queue.length && states < this.maxStates) {
+  1010→      // wall-clock guard: one closure's lift must never wedge the pipeline
+  1011→      if (opts.timeBudgetMs && (states & 15) === 0 && Date.now() - t0 > opts.timeBudgetMs) {
+  1012→        unresolvedList.push(`lift time budget exceeded after ${states} states`);
+  1013→        break;
+  1014→      }
+  1015→      const state = queue.shift();
+  1016→      const key = stateKey(state);
+  1017→      const visits = (seen.get(key) || 0) + 1;
+  1018→      seen.set(key, visits);
+  1019→      if (visits > this.maxVisits) continue;
+  1020→      states++;
+  1021→      const r = stepper.stepOnce(state, {});
+  1022→      ir.push(...r.ir);
+  1023→      if (r.errors.length) { unresolved++; unresolvedList.push(...r.errors.slice(0, 3)); }
+  1024→      if (r.res && r.res.returns && r.res.returns.length) continue; // path ended (Return IR pushed)
+  1025→      if (r.res && r.res.done) continue;
+  1026→      const locals = r.locals && Object.keys(r.locals).length ? r.locals : null;
+  1027→      if (locals) queue.push({ args: state.args, captures: state.captures, locals });
+  1028→    }
+  1029→    return { ir, states, unresolved, unresolvedList };
+  1030→  }
+  1031→}
+  1032→
+  1033→function stateKey(state) {
+  1034→  const parts = [];
+  1035→  for (const a of state.args || []) parts.push(valKey(a));
+  1036→  for (const [, v] of Object.entries(state.captures || {})) parts.push(valKey(v));
+  1037→  // dynamic state locals (pc/regs/...): pc-sensitivity of the state graph
+  1038→  if (state.locals) {
+  1039→    for (const k of Object.keys(state.locals).sort()) parts.push(k + '=' + valKey(state.locals[k]));
+  1040→  }
+  1041→  return parts.join('|');
+  1042→}
+  1043→function valKey(v) {
+  1044→  if (isConst(v)) return JSON.stringify(v);
+  1045→  if (v instanceof LTable) return `t${v.id}`;
+  1046→  if (v instanceof Buf) return `b${v.id}`;
+  1047→  if (v instanceof Sym) return v.toString();
+  1048→  if (v && v.__luafn) return `fn${v.__luafn.location}`;
+  1049→  return '?';
+  1050→}
+  1051→
+  1052→module.exports = { LuaSym, Stepper, Program, Sym, symReg, symExpr, tryBuiltin, truthy, isConst, toNum, toStr, fmtVal, exprText, stateKey };
+  1053→
