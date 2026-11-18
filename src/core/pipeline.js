@@ -88,7 +88,7 @@ trc('stage3 runs begin');
   let deepInst = null;
   let deepTrapRun = false;
   let forceReqs = [];
-  let varargTried = false;   // chunk-vararg emulation attempted once
+  let varargTried = Boolean(o.chunkVarargAlways);   // chunk-vararg emulation attempted once (or forced on)
   const overrides = new Map();   // "tableId:key" -> force-decoded value
   const constantsStage = { rounds: 0, decoded: 0, requests: 0 };
   // patch-budget escalation ladder: rung 0 is the instrument's adaptive
