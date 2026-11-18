@@ -27,7 +27,7 @@ __tx1[5] = 0
 -- ? b = (Q + O * 4294967296)
 -- [pattern: 4 instrs 5..8] x399 repeats:
 -- [instr 5]
--- ? set __tx1[<key?>] = <?>
+-- ? __tx1[<key?>] = <?>
 -- [instr 6]
 -- ? buffer.writeu32(<args?>)
 -- [instr 7]
@@ -70,7 +70,7 @@ S[0] = 1024
 A[0] = 1024
 U[0] = 1024
 -- ? table.move(<args?>)
--- ? buffer.create[[object Object]] = o + (c - c % 1) (symbolic index)
+-- ? buffer.create[<key?>] = o + (c - c % 1) (symbolic index)
 
 -- ==================================================================
 -- VM closure #3 -- 0 virtual instruction(s) walked
@@ -83,6 +83,6 @@ U[0] = 1024
 --   x400  O = (j <= b)
 --   x400  b = (j <= b)
 --   x400  b = (Q + O * #)
---   x400  set __tx#[<key?>] = <?>
+--   x400  __tx#[<key?>] = <?>
 --   x399  buffer.writeu#(<args?>)
 --   x399  Q = ((F - N) / #)

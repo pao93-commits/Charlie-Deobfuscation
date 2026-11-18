@@ -1,34 +1,124 @@
--- Devirtualized by Luraph-Deob (experimental lifter)
--- [unresolved] set index 3 (symbolic)
--- [unresolved] set index 4 (symbolic)
--- [unresolved] set index 5 (symbolic)
--- [unresolved] set index 669 (symbolic)
--- [unresolved] set index 2742 (symbolic)
--- [unresolved] set index s10(binop:b + 1) (symbolic)
--- [unresolved] set index s11(binop:i + 2) (symbolic)
--- [unresolved] set index s12(binop:i + 2) (symbolic)
--- [unresolved] set index 40 (symbolic)
--- [unresolved] set index 6923 (symbolic)
--- [unresolved] set index 54 (symbolic)
--- [unresolved] set index 55 (symbolic)
--- [unresolved] set index 56 (symbolic)
--- [unresolved] set index 51 (symbolic)
-local i = 114
--- [unresolved] set __t134[39] = X:62 (vm register/state)
--- [unresolved] set index 47 (symbolic)
--- [unresolved] set index 47 (symbolic)
--- [unresolved] set index 47 (symbolic)
--- [unresolved] set index 48 (symbolic)
--- [unresolved] set index 34 (symbolic)
--- [unresolved] set index 35 (symbolic)
--- [unresolved] set index 36 (symbolic)
--- [unresolved] set index 37 (symbolic)
--- [unresolved] set index 36 (symbolic)
--- [unresolved] set index 57 (symbolic)
--- [unresolved] set index 57 (symbolic)
--- [unresolved] set index 57 (symbolic)
--- [unresolved] set __t132[2] = X:false (vm register/state)
--- [unresolved] set __t132[48] = X:true (vm register/state)
+-- Devirtualized by Luraph-Deob (readable pass)
+-- virtual instructions walked: 2077 | concrete statements: 418 | unresolved regions: 34
+-- dropped as symbolic noise: closures #7(66/1), #9(2010/10), #14(129/1)
+--
+-- legend:
+--   __tN   table captured from the VM dump (register file / state cells)
+--   __txN  table created at runtime during lifting
+--   -- ?   unresolved expression (operands stayed symbolic in the dump)
+--   identical consecutive VM instructions are collapsed with a
+--   varying-values summary (loop bodies the walk unrolled)
+--
+-- strings used (1): "-1"
+
+
+-- ==================================================================
+-- VM closure #0 -- 0 virtual instruction(s) walked
+-- ==================================================================
+--   (no statements recovered from this closure)
+
+-- ==================================================================
+-- VM closure #1 -- 0 virtual instruction(s) walked
+-- ==================================================================
+--   (no statements recovered from this closure)
+
+-- ==================================================================
+-- VM closure #2 -- 0 virtual instruction(s) walked
+-- ==================================================================
+--   (no statements recovered from this closure)
+
+-- ==================================================================
+-- VM closure #3 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 1]
+-- ? set index 3 (symbolic)
+-- ? set index 4 (symbolic)
+-- ? set index 5 (symbolic)
+-- ? set index 669 (symbolic)
+-- ? set index 2742 (symbolic)
+
+-- ==================================================================
+-- VM closure #4 -- 3 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 1]
+-- ? set index b + 1 (symbolic)
+-- [pattern: 1 instrs 2..2] x2 repeats:
+-- [instr 2]
+-- ? set index i + 2 (symbolic)
+
+-- ==================================================================
+-- VM closure #5 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 1]
+-- ? set index 40 (symbolic)
+-- ? set index 6923 (symbolic)
+
+-- ==================================================================
+-- VM closure #6 -- 0 virtual instruction(s) walked
+-- ==================================================================
+--   (no statements recovered from this closure)
+
+-- ==================================================================
+-- VM closure #8 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 1]
+-- ? set index 54 (symbolic)
+-- ? set index 55 (symbolic)
+-- ? set index 56 (symbolic)
+-- ? set index 51 (symbolic)
+
+-- ==================================================================
+-- VM closure #10 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 2]
+__t134[39] = 62
+
+-- ==================================================================
+-- VM closure #11 -- 0 virtual instruction(s) walked
+-- ==================================================================
+--   (no statements recovered from this closure)
+
+-- ==================================================================
+-- VM closure #12 -- 3 virtual instruction(s) walked
+-- ==================================================================
+-- [pattern: 1 instrs 1..1] x3 repeats:
+-- [instr 1]
+-- ? set index 47 (symbolic)
+
+-- ==================================================================
+-- VM closure #13 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 1]
+-- ? set index 48 (symbolic)
+
+-- ==================================================================
+-- VM closure #15 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 1]
+-- ? set index 34 (symbolic)
+-- ? set index 35 (symbolic)
+-- ? set index 36 (symbolic)
+-- ? set index 37 (symbolic)
+-- ? set index 36 (symbolic)
+
+-- ==================================================================
+-- VM closure #16 -- 3 virtual instruction(s) walked
+-- ==================================================================
+-- [pattern: 1 instrs 1..1] x3 repeats:
+-- [instr 1]
+-- ? set index 57 (symbolic)
+
+-- ==================================================================
+-- VM closure #17 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 1]
+__t132[2] = false
+__t132[48] = true
+
+-- ==================================================================
+-- VM closure #18 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 1]
 i[1] = string.sub
 i[2] = nil
 U[3] = nil
@@ -41,7 +131,7 @@ U[9048] = 71
 U[3] = string.gsub
 U[7754] = 53
 U[20183] = 122
--- [unresolved] set U[4] = <symbolic>
+-- ? U[4] = <?>
 U[16396] = 102
 U[31739] = 29
 U[31009] = 17
@@ -106,7 +196,7 @@ U[5] = pcall
 U[5] = pcall
 U[5] = pcall
 U[6] = {}
--- [unresolved] set U[7] = <symbolic>
+-- ? U[7] = <?>
 U[8] = nil
 U[9] = nil
 U[8] = buffer.create
@@ -174,7 +264,7 @@ U[8] = buffer.create
 U[8] = buffer.create
 U[8] = buffer.create
 U[8] = buffer.create
--- [unresolved] set U[10] = <symbolic>
+-- ? U[10] = <?>
 U[11] = nil
 U[12] = nil
 U[11] = unpack
@@ -245,74 +335,74 @@ i[12] = table.create
 i[13] = nil
 i[14] = nil
 i[15] = nil
--- [unresolved] set W[16] = <symbolic>
+-- ? W[16] = <?>
 W[17] = nil
 W[18] = nil
 W[17] = buffer.readu16
 W[18226] = 102
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
--- [unresolved] set W[18] = <symbolic>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
+-- ? W[18] = <?>
 W[19] = buffer.readi32
 W[20] = buffer.readu32
 W[21] = buffer.readf32
@@ -456,14 +546,14 @@ W[28] = string.byte
 W[28] = string.byte
 W[28] = string.byte
 W[29] = bit32.rshift
--- [unresolved] set W[30] = <symbolic>
--- [unresolved] set W[31] = <symbolic>
+-- ? W[30] = <?>
+-- ? W[31] = <?>
 W[32] = nil
 W[33] = nil
--- [unresolved] set W[32] = <symbolic>
+-- ? W[32] = <?>
 W[3496] = 71
 W[34] = type
--- [unresolved] set W[35] = <symbolic>
+-- ? W[35] = <?>
 W[36] = nil
 W[37] = nil
 W[36] = {}
@@ -475,211 +565,211 @@ W[39] = nil
 W[40] = nil
 W[41] = nil
 W[42] = nil
--- [unresolved] set x[38] = <symbolic>
+-- ? x[38] = <?>
 x[31153] = 12
 x[40] = string.match
 x[6923] = 125
--- [unresolved] set x[41] = <symbolic>
+-- ? x[41] = <?>
 x[13550] = 56
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[42] = <symbolic>
--- [unresolved] set x[43] = <symbolic>
--- [unresolved] set x[44] = <symbolic>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[42] = <?>
+-- ? x[43] = <?>
+-- ? x[44] = <?>
 x[45] = nil
 x[46] = nil
--- [unresolved] set x[45] = <symbolic>
+-- ? x[45] = <?>
 x[30581] = -28
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[46] = <symbolic>
--- [unresolved] set x[47] = <symbolic>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[46] = <?>
+-- ? x[47] = <?>
 x[48] = nil
 x[49] = nil
--- [unresolved] set x[48] = <symbolic>
+-- ? x[48] = <?>
 x[4463] = 29
 x[8784] = 76
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
--- [unresolved] set x[49] = <symbolic>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
+-- ? x[49] = <?>
 x[50] = bit32.bxor
 x[51] = nil
 x[52] = nil
@@ -687,245 +777,320 @@ x[53] = nil
 x[54] = nil
 x[55] = nil
 x[56] = nil
--- [unresolved] set x[51] = <symbolic>
+-- ? x[51] = <?>
 x[4098] = -536870955
 x[57] = nil
 x[57] = {}
 x[12886] = 111
-local B = nil
-local T = nil
-local Y = nil
-local O = nil
-T = nil
-Y = nil
-O = nil
-B = nil
-B = nil
--- [unresolved] set index 27 (symbolic)
-B = nil
--- [unresolved] set index 10 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 33 (symbolic)
--- [unresolved] set index 6 (symbolic)
+-- ? set index 27 (symbolic)
+-- ? set index 10 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 33 (symbolic)
+-- ? set index 6 (symbolic)
 x[17853] = 183
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 13 (symbolic)
--- [unresolved] set index 15 (symbolic)
--- [unresolved] set index 7 (symbolic)
--- [unresolved] set index 9 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 13 (symbolic)
+-- ? set index 15 (symbolic)
+-- ? set index 7 (symbolic)
+-- ? set index 9 (symbolic)
 x[7927] = 36
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
--- [unresolved] set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
+-- ? set index 9 (symbolic)
 x[24129] = -2883464
 x[28650] = 67
--- [unresolved] set __tx1[39] = <symbolic>
-local D = nil
--- [unresolved] set index null (symbolic)
-local R = 46
--- [unresolved] set index 1 (symbolic)
--- [unresolved] set index 2 (symbolic)
--- [unresolved] set index 3 (symbolic)
--- [unresolved] set index 2 (symbolic)
--- [unresolved] set index 3 (symbolic)
--- [unresolved] set index 11 (symbolic)
--- [unresolved] set index 12 (symbolic)
--- [unresolved] set index 11 (symbolic)
--- [unresolved] set index 13797 (symbolic)
+
+-- ==================================================================
+-- VM closure #19 -- 0 virtual instruction(s) walked
+-- ==================================================================
+--   (no statements recovered from this closure)
+
+-- ==================================================================
+-- VM closure #20 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 2]
+-- ? __tx1[39] = <?>
+
+-- ==================================================================
+-- VM closure #21 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 1]
+-- ? set index null (symbolic)
+
+-- ==================================================================
+-- VM closure #22 -- 0 virtual instruction(s) walked
+-- ==================================================================
+--   (no statements recovered from this closure)
+
+-- ==================================================================
+-- VM closure #23 -- 3 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 2]
+-- ? set index 1 (symbolic)
+-- [pattern: 1 instrs 3..3] x2 repeats:
+-- [instr 3]
+-- ? set index 2 (symbolic)
+-- ? set index 3 (symbolic)
+
+-- ==================================================================
+-- VM closure #24 -- 0 virtual instruction(s) walked
+-- ==================================================================
+--   (no statements recovered from this closure)
+
+-- ==================================================================
+-- VM closure #25 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 1]
+-- ? set index 11 (symbolic)
+-- ? set index 12 (symbolic)
+-- ? set index 11 (symbolic)
+-- ? set index 13797 (symbolic)
+
+-- ==================================================================
+-- VM closure #26 -- 0 virtual instruction(s) walked
+-- ==================================================================
+--   (no statements recovered from this closure)
+
+-- ==================================================================
+-- VM closure #27 -- 0 virtual instruction(s) walked
+-- ==================================================================
+--   (no statements recovered from this closure)
+
+-- ==================================================================
+-- VM closure #28 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 1]
 local b = nil
--- [unresolved] set b = <symbolic s3255(call:44)>
--- [unresolved] set index 27 (symbolic)
--- [unresolved] set index 28 (symbolic)
--- [unresolved] set index 27 (symbolic)
-local P = nil
-local i = 129
--- [unresolved] set index 55 (symbolic)
--- [unresolved] set index 9 (symbolic)
-do return "-1" end
--- [unresolved] set index 25 (symbolic)
--- [unresolved] set index 26 (symbolic)
--- [unresolved] set index 22 (symbolic)
--- [unresolved] set index 31977 (symbolic)
+-- ? b = (44)
+
+-- ==================================================================
+-- VM closure #29 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 1]
+-- ? set index 27 (symbolic)
+-- ? set index 28 (symbolic)
+-- ? set index 27 (symbolic)
+
+-- ==================================================================
+-- VM closure #30 -- 0 virtual instruction(s) walked
+-- ==================================================================
+--   (no statements recovered from this closure)
+
+-- ==================================================================
+-- VM closure #31 -- 1 virtual instruction(s) walked
+-- ==================================================================
+
+-- ==================================================================
+-- VM closure #32 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 1]
+-- ? set index 55 (symbolic)
+-- ? set index 9 (symbolic)
+-- returns: "-1"
+
+-- ==================================================================
+-- VM closure #33 -- 0 virtual instruction(s) walked
+-- ==================================================================
+--   (no statements recovered from this closure)
+
+-- ==================================================================
+-- VM closure #34 -- 1 virtual instruction(s) walked
+-- ==================================================================
+-- [instr 1]
+-- ? set index 25 (symbolic)
+-- ? set index 26 (symbolic)
+-- ? set index 22 (symbolic)
+-- ? set index 31977 (symbolic)
+
+-- unresolved shapes (top):
+--   x237  set index # (symbolic)
+--   x195  x[#] = <?>
+--   x68  W[#] = <?>
+--   x3  U[#] = <?>
+--   x2  set index i + # (symbolic)
+--   x1  set index b + # (symbolic)
+--   x1  set __t134[39] = X:62 (vm register/state)
+--   x1  set __t132[2] = X:false (vm register/state)

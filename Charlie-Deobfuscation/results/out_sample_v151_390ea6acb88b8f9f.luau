@@ -15,15 +15,12 @@
 -- ==================================================================
 -- [instr 1]
 local C = true
-C = true
 C = false
 C = true
 -- ? C = (Y[6][Y[5]])
 local x = nil
 -- ? Y = (d[6][d[5]])
 -- ? d = (R[114](C) - Y)
-x = nil
-x = nil
 local a = nil
 local W = nil
 -- ? x = (L[6][L[5]])
@@ -41,20 +38,20 @@ local d = 4
 __tx1[2] = 0
 -- [instr 3]
 -- ? a = (bit32.band)
--- ? set index 1 (symbolic)
--- ? set index s19993(builtin:bit32.band) (symbolic)
+-- ? L[6][L[5]][1] = G[a] (symbolic index)
+-- ? L[6][L[5]][bit32.band] = G[x] (symbolic index)
 -- [instr 4]
 -- ? d = (bit32.band)
--- ? set index 2 (symbolic)
--- ? set index s20004(builtin:bit32.band) (symbolic)
+-- ? L[6][L[5]][2] = G[d] (symbolic index)
+-- ? L[6][L[5]][bit32.band] = G[Y] (symbolic index)
 -- [instr 5]
 -- ? Y = (bit32.band)
--- ? set index 3 (symbolic)
--- ? set index s20015(builtin:bit32.band) (symbolic)
+-- ? L[6][L[5]][3] = G[Y] (symbolic index)
+-- ? L[6][L[5]][bit32.band] = G[E] (symbolic index)
 -- [instr 6]
 -- ? Y = (bit32.band)
--- ? set index 4 (symbolic)
--- ? set index s20026(builtin:bit32.band) (symbolic)
+-- ? L[6][L[5]][4] = G[Y] (symbolic index)
+-- ? L[6][L[5]][bit32.band] = G[E] (symbolic index)
 -- ? d = (bit32.bor)
 -- ? buffer.writeu32(<args?>)
 --   varying across repeats: value: -4,0,4,8,...,1588 (step 4, 399 values) | value: 0,4,8,12,...,1592 (step 4, 399 values)
@@ -77,12 +74,12 @@ local O = 43
 -- VM closure #5 -- 4 virtual instruction(s) walked
 -- ==================================================================
 -- [instr 1]
-__t4[<?>] = X:true
+-- ? __t4[<?>] = true
 -- ? F = (Y[6][Y[5]][nil])
 -- ? d[6][d[5]](...)
 local F = 411495206
 Y = nil
--- ? set index s98467(index:L[5]) (symbolic)
+-- ? L[6][L[5]] = 411495206 (symbolic index)
 -- ? O[6][O[5]](...)
 
 -- ==================================================================
@@ -95,26 +92,26 @@ Y = nil
 -- ==================================================================
 -- [pattern: 1 instrs 1..1] x2 repeats:
 -- [instr 1]
-__t4[<?>] = X:62936724
-__t4[<?>] = X:246471791
-__t4[<?>] = X:66228612
+-- ? __t4[<?>] = 62936724
+-- ? __t4[<?>] = 246471791
+-- ? __t4[<?>] = 66228612
 -- [instr 3]
-__t4[<?>] = X:235536324
-__t4[<?>] = X:101228921
--- ? set index s98479(index:Y[5]) (symbolic)
+-- ? __t4[<?>] = 235536324
+-- ? __t4[<?>] = 101228921
+-- ? Y[6][Y[5]] = (1 * Y[6][Y[5]] + 188588804 (symbolic index)
 -- [instr 4]
-__t4[<?>] = X:240492740
-__t4[<?>] = X:177079747
-__t4[<?>] = X:93073134
-__t4[<?>] = X:16922003
+-- ? __t4[<?>] = 240492740
+-- ? __t4[<?>] = 177079747
+-- ? __t4[<?>] = 93073134
+-- ? __t4[<?>] = 16922003
 
 -- ==================================================================
 -- VM closure #8 -- 4 virtual instruction(s) walked
 -- ==================================================================
 -- [instr 1]
-__t4[<?>] = X:16922003
--- ? set index s98487(index:Y[5]) (symbolic)
--- ? set index s98495(index:Y[5]) (symbolic)
+-- ? __t4[<?>] = 16922003
+-- ? Y[6][Y[5]] = (148063 * Y[6][Y[5]] + 7831 (symbolic index)
+-- ? Y[6][Y[5]] = (589451 * Y[6][Y[5]] + 2206 (symbolic index)
 
 -- ==================================================================
 -- VM closure #9 -- 0 virtual instruction(s) walked
@@ -128,11 +125,11 @@ __t4[<?>] = X:16922003
 -- ? O(...)
 
 -- unresolved shapes (top):
---   x1599  set index # (symbolic)
---   x1599  set index s#(builtin:bit#.band) (symbolic)
 --   x799  Y = (bit#.band)
 --   x400  L = (L + #)
 --   x400  Y = (k >= L)
 --   x400  d = (k <= L)
 --   x400  L = (k <= L)
 --   x400  a = (bit#.band)
+--   x400  d = (bit#.band)
+--   x399  d = (bit#.bor)
