@@ -4,7 +4,7 @@
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
-const { runHarness } = require('/home/z/my-project/download/luraph-deob/src/core/runner.js');
+const { runHarness } = require('/home/z/my-project/Charlie-Deobfuscation/luraph-deob/src/core/runner.js');
 
 const payload = process.argv[2] || `
 local Folder = Instance.new("Folder")

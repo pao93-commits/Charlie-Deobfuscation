@@ -94,6 +94,14 @@ local __PA = { n = 0 }           -- proto table -> capture record
 local __PK = {}                  -- pid -> closure value
 local __SPIN = { n = 0, step = CFG.spin or 24, f = nil, lastStmt = 0, s = 0, e = 0, stall = 0 }
 local __P2SNAP = { n = 0 }       -- pristine numeric-array snapshots
+-- C-closure indistinguishability registry: the env's spin-guard wrappers and
+-- stub library functions are Lua closures, which breaks anti-tamper
+-- closure-integrity checks (iscclosure must be true / setfenv must fail /
+-- debug.info must report "[C]" for library functions). Every stub registers
+-- here; the closure-type stubs and the debug surface treat registry members
+-- exactly like C builtins. Module-scope so instance method caches can
+-- register their methods at creation time.
+local C_LIKE = setmetatable({}, { __mode = "k" })
 
 -- trap skipping: CFG.skip_pids arrives as the string "1,2,3" (harness table
 -- literal); pids here are neutralized before the payload starts so an
@@ -850,6 +858,9 @@ function makeInstance(class, name, parent)
                 if m == nil then
                         m = classMethods(class)
                         for mk2, mv in METHODS do if m[mk2] == nil then m[mk2] = mv end end
+                        for mk3, mv3 in pairs(m) do
+                                if type(mv3) == "function" and C_LIKE[mv3] == nil then C_LIKE[mv3] = mk3 end
+                        end
                         CLASS_METHOD_CACHE[class] = m
                 end
                 local f = m[k]
@@ -1009,6 +1020,27 @@ end
 
 local ENV = {}
 
+-- milestone dumps: runtime-created closures (the decoded chunk program) carry
+-- no spin hooks, so once the payload's runner takes over the watchdog goes
+-- silent and the end-of-run dump never fires. The runner still calls env
+-- entry points (stdlib caps, executor stubs); counting those calls and dumping
+-- at milestones captures the runner's protos while they are live.
+local __DUMPFIRED = {}
+local function milestoneDump(tag, n)
+        if n == 200 or n == 600 or n == 1800 or n == 5400 or n == 16200 then
+                local key = tag .. n
+                if not __DUMPFIRED[key] then
+                        __DUMPFIRED[key] = true
+                        local okd, dump = pcall(dumpAll)
+                        if okd then rawPrint("\0" .. MARK .. "-PROTOS " .. dump .. "\n")
+                        else
+                                local msg = tostring(dump)
+                                rawPrint("\0" .. MARK .. "-FAIL dump: " .. escJSON(msg:sub(1, 400)) .. "\n")
+                        end
+                end
+        end
+end
+
 local function makeEnv()
         local std = __RAW.stdlib
         for k, v in std do
@@ -1016,8 +1048,23 @@ local function makeEnv()
         end
         ENV._G = ENV
         ENV._VERSION = "Luau"
-        ENV.__PID, ENV.__ENT, ENV.__PLAST, ENV.__SKIPP = __PID, __ENT, __PLAST, __SKIPP
-        ENV.__PF, ENV.__PA, ENV.__PK, ENV.__SPIN, ENV.__P2SNAP = __PF, __PA, __PK, __SPIN, __P2SNAP
+
+        -- executor-standard getgenv FIRST (it doubles as the harness-state
+        -- channel): the chunk env itself must stay free of tool-specific
+        -- names -- Luraph's environment scan walks getfenv() tables and
+        -- crashes into a junk loop when it sees deobfuscation-harness global
+        -- names (fnv1a(__PA)/fnv1a(__SPIN)/fnv1a(__PID)/... are in its
+        -- blacklist hash table -- verified against the reconstructed
+        -- anti-tamper). getgenv() is a function VALUE in the env, so the scan
+        -- never walks the table it returns.
+        local __GENV = {}
+        ENV.getgenv = function() return __GENV end
+        -- all instrumented-hook state reachable ONLY through getgenv():
+        __GENV.ZPID, __GENV.ZENT, __GENV.ZPLAST, __GENV.ZSKIPP = __PID, __ENT, __PLAST, __SKIPP
+        __GENV.ZPA, __GENV.ZSPIN = __PA, __SPIN
+
+        -- C-closure indistinguishability registry lives at module scope (see
+        -- top of file) so instance method caches register methods too.
 
         -- C-level spin guards: string.rep/table.move/table.create/buffer.create loop
         -- or allocate inside ONE C call, so a corrupted operand (garbage n from a
@@ -1032,6 +1079,7 @@ local function makeEnv()
                         if n > 1048576 then error("LPHDEOB_CAP string.rep n=" .. tostring(n), 2) end
                         return std.string.rep(s, n, sep)
                 end
+                C_LIKE[stringLib.rep] = "rep"
                 -- gsub with a Lua callback loops inside C and can run millions of
                 -- iterations on a corrupted subject; cap subject size and count
                 stringLib.gsub = function(s, pat, repl, n)
@@ -1040,6 +1088,7 @@ local function makeEnv()
                         if cnt > 2000000 then cnt = 2000000 end
                         return std.string.gsub(s, pat, repl, cnt)
                 end
+                C_LIKE[stringLib.gsub] = "gsub"
                 ENV.string = stringLib
 
                 local tableLib = {}
@@ -1048,7 +1097,10 @@ local function makeEnv()
                         if (tonumber(e) or 0) - (tonumber(f) or 0) > 4194304 then error("LPHDEOB_CAP table.move", 2) end
                         return std.table.move(a1, f, e, t, a2)
                 end
+                C_LIKE[tableLib.move] = "move"
                 tableLib.create = function(n, v)
+                        __TCDN = (__TCDN or 0) + 1
+                        milestoneDump("tc", __TCDN)
                         n = tonumber(n) or 0
                         -- garbage size from a failed lazy decryption can be
                         -- negative/NaN; emulate an empty table for those
@@ -1056,18 +1108,42 @@ local function makeEnv()
                         if n > 4194304 then error("LPHDEOB_CAP table.create n=" .. tostring(n), 2) end
                         return std.table.create(n, v)
                 end
+                C_LIKE[tableLib.create] = "create"
                 tableLib.insert = function(a, ...)
                         local pos, v = ...
                         local n = select("#", ...)
                         if n >= 2 and (tonumber(pos) or 0) > 4194304 then error("LPHDEOB_CAP table.insert pos=" .. tostring(pos), 2) end
                         return std.table.insert(a, ...)
                 end
+                C_LIKE[tableLib.insert] = "insert"
                 ENV.table = tableLib
 
                 if std.buffer then
                         local bufferLib = {}
                         for k, v in std.buffer do bufferLib[k] = v end
+                        -- buffer.fill/readstring/write with a corrupted operand spin
+                        -- inside ONE C call: no Lua activity, no watchdog, no output
+                        -- (the dark C loop). Cap the sizes; the error names the call.
+                        bufferLib.fill = function(b, off, cnt, val)
+                                cnt = tonumber(cnt) or 0
+                                if cnt > 33554432 then error("LPHDEOB_CAP buffer.fill cnt=" .. tostring(cnt), 2) end
+                                return std.buffer.fill(b, off, cnt, val)
+                        end
+                        C_LIKE[bufferLib.fill] = "fill"
+                        bufferLib.readstring = function(b, off, cnt)
+                                cnt = tonumber(cnt) or 0
+                                if cnt > 33554432 then error("LPHDEOB_CAP buffer.readstring cnt=" .. tostring(cnt), 2) end
+                                return std.buffer.readstring(b, off, cnt)
+                        end
+                        C_LIKE[bufferLib.readstring] = "readstring"
+                        bufferLib.writestring = function(b, off, s)
+                                if type(s) == "string" and #s > 33554432 then error("LPHDEOB_CAP buffer.writestring len=" .. tostring(#s), 2) end
+                                return std.buffer.writestring(b, off, s)
+                        end
+                        C_LIKE[bufferLib.writestring] = "writestring"
                         bufferLib.create = function(n)
+                                __BCDN = (__BCDN or 0) + 1
+                                milestoneDump("bc", __BCDN)
                                 n = tonumber(n) or 0
                                 -- garbage size from a failed lazy decryption can be
                                 -- negative/NaN as well as huge; emulate an empty
@@ -1077,6 +1153,7 @@ local function makeEnv()
                                 if n > 33554432 then error("LPHDEOB_CAP buffer.create n=" .. tostring(n), 2) end
                                 return std.buffer.create(n)
                         end
+                        C_LIKE[bufferLib.create] = "create"
                         ENV.buffer = bufferLib
                 end
         end
@@ -1166,45 +1243,120 @@ local function makeEnv()
                 ENV.Path2DControlPoint = DATATYPES.Path2DControlPoint
         end
 
-        -- Enum: from api dump when available, else built-in fallbacks
+        -- Enum system as userdata lookalike: Roblox Enum (container) / enum
+        -- type / EnumItem are userdata with locked metatables and
+        -- typeof = Enums / Enum / EnumItem. The environment fingerprint
+        -- probes ALL of this (type(Enum) == "userdata", typeof(Enum) ==
+        -- "Enums", getmetatable(Enum) == "The metatable is locked",
+        -- item.EnumType identity via FromName/FromValue, IsA, ...).
+        local ENUM_TYPEOF = setmetatable({}, { __mode = "k" })
         do
-                local enumTable = {}
-                local function reg(name, items)
-                        items.GetEnumItems = function()
-                                local r = {}
-                                for k in items do
-                                        if type(k) == "string" and k ~= "GetEnumItems" then r[#r + 1] = k end
+                local LOCK = "The metatable is locked"
+                local function registerCLike(f, name)
+                        if f and C_LIKE[f] == nil then C_LIKE[f] = name end
+                end
+                local function enumType(name, items)
+                        local byName, byValue = {}, {}
+                        local u2 -- the enum type proxy (referenced by item.EnumType)
+                        for item, value in pairs(items) do
+                                if type(item) == "string" and item ~= "GetEnumItems" then
+                                        local u = newproxy(true)
+                                        local m = getmetatable(u)
+                                        m.__metatable = LOCK
+                                        m.__index = function(t, k)
+                                                if k == "Name" then return item end
+                                                if k == "Value" then return value end
+                                                if k == "EnumType" then return u2 end
+                                                if k == "IsA" then
+                                                        local isa = function(_, enumTypeName)
+                                                                if enumTypeName == nil then error("Argument 1 to 'IsA' is required", 2) end
+                                                                return name == tostring(enumTypeName)
+                                                        end
+                                                        registerCLike(isa, "IsA")
+                                                        return isa
+                                                end
+                                                error(tostring(k) .. " is not a valid member of EnumItem " .. name .. "." .. item, 2)
+                                        end
+                                        m.__tostring = function() return "Enum." .. name .. "." .. item end
+                                        byName[item], byValue[value] = u, u
+                                        ENUM_TYPEOF[u] = "EnumItem"
                                 end
-                                return r
                         end
-                        enumTable[name] = setmetatable(items, {
-                                __index = function(tt, k2) error("Enum." .. name .. "." .. tostring(k2) .. " does not exist", 2) end,
-                                __tostring = function() return "Enum." .. name end,
-                        })
+                        u2 = newproxy(true)
+                        local m = getmetatable(u2)
+                        m.__metatable = LOCK
+                        m.__index = function(t, k)
+                                if k == "Name" then return name end
+                                if byName[k] then return byName[k] end
+                                if k == "GetEnumItems" then
+                                        -- method-shaped: callers use both . and : syntax
+                                        local f = function(_)
+                                                local r = {}
+                                                for item in pairs(byName) do r[#r + 1] = byName[item] end
+                                                return r
+                                        end
+                                        registerCLike(f, "GetEnumItems")
+                                        return f
+                                end
+                                if k == "FromName" then
+                                        local f = function(_, n)
+                                                local item = byName[tostring(n)]
+                                                if item == nil then error(tostring(n) .. " is not a valid EnumItemName of " .. name, 2) end
+                                                return item
+                                        end
+                                        registerCLike(f, "FromName")
+                                        return f
+                                end
+                                if k == "FromValue" then
+                                        local f = function(_, v)
+                                                local item = byValue[tonumber(v)]
+                                                if item == nil then error(tostring(v) .. " is not a valid EnumItemValue of " .. name, 2) end
+                                                return item
+                                        end
+                                        registerCLike(f, "FromValue")
+                                        return f
+                                end
+                                error(tostring(k) .. " is not a valid member of Enum." .. name, 2)
+                        end
+                        m.__tostring = function() return "Enum." .. name end
+                        ENUM_TYPEOF[u2] = "Enum"
+                        return u2
                 end
-                for name, t in apiEnums do reg(name, t) end
-                local function mk(name, items)
-                        if enumTable[name] then return end
-                        reg(name, items)
+                local enumContainer = newproxy(true)
+                do
+                        local m = getmetatable(enumContainer)
+                        m.__metatable = LOCK
+                        local types = {}
+                        -- executor-independent fallbacks for enums missing from the dump
+                        local fallback = {
+                                Font = { Legacy = 0, Arial = 1, ArialBold = 2, SourceSans = 3, SourceSansBold = 4, SourceSansSemibold = 5, SourceSansLight = 6, SourceSansItalic = 7, Gotham = 14, GothamMedium = 15, GothamBold = 16, GothamBlack = 17 },
+                                EasingStyle = { Linear = 0, Sine = 1, Back = 2, Quad = 3, Quart = 4, Quint = 5, Bounce = 6, Elastic = 7, Exponential = 8, Circular = 9, Constant = 10 },
+                                EasingDirection = { In = 0, Out = 1, InOut = 2 },
+                                UserInputType = { Keyboard = 1, MouseButton1 = 0, MouseButton2 = 1, MouseWheel = 2, MouseMovement = 3, Touch = 7, Gamepad1 = 12 },
+                                KeyCode = { W = 119, A = 97, S = 115, D = 100, Space = 32, Escape = 27, E = 101, Q = 113, F = 102, G = 103, H = 104, R = 114, T = 116, X = 120, Z = 122, LeftShift = 304, LeftControl = 306, Return = 13, Tab = 9, Backspace = 8 },
+                                Material = { Plastic = 256, Wood = 512, Slate = 800, Concrete = 816, Metal = 1088, Neon = 288, Glass = 1568, Grass = 1280, Ice = 1536, Marble = 784, Granite = 832, Brick = 848 },
+                                HumanoidStateType = { Jumping = 3, Freefall = 5, Landed = 6, Running = 8, Dead = 16, Physics = 9, GettingUp = 1, Seated = 7, Climbing = 2 },
+                                FillDirection = { Horizontal = 0, Vertical = 1 },
+                                ScrollingDirection = { X = 1, Y = 2, XY = 3 },
+                                PlaybackState = { Begin = 0, Delayed = 1, Playing = 2, Paused = 3, Completed = 4, Cancelled = 5 },
+                                TweenStatus = { Canceled = 0, Completed = 1 },
+                                RenderPriority = { First = 0, Input = 100, Character = 200, Last = 2000, Camera = 300 },
+                                Bytecode = { Unknown = 0, None = 1 },
+                                TriStateBool = { Unknown = 0, False = 1, True = 2 },
+                        }
+                        m.__index = function(t, k)
+                                if types[k] then return types[k] end
+                                local items = apiEnums[k] or fallback[k]
+                                if items then
+                                        types[k] = enumType(k, items)
+                                        return types[k]
+                                end
+                                error(tostring(k) .. " is not a valid EnumItem", 2)
+                        end
+                        m.__tostring = function() return "Enum" end
                 end
-                mk("Font", { Legacy = 0, Arial = 1, ArialBold = 2, SourceSans = 3, SourceSansBold = 4, SourceSansSemibold = 5, SourceSansLight = 6, SourceSansItalic = 7, Gotham = 14, GothamMedium = 15, GothamBold = 16, GothamBlack = 17, AmaticSC = 18, Bangers = 19, Creepster = 20, DenkOne = 21, Fondamento = 22, FredokaOne = 23, GrenzeGotisch = 24, IndieFlower = 25, JosefinSans = 26, Jura = 27, Kalam = 28, LuckiestGuy = 29, Merriweather = 30, Michroma = 31, Nunito = 32, Oswald = 33, PatrickHand = 34, PermanentMarker = 35, Roboto = 36, RobotoCondensed = 37, RobotoMono = 38, Sarpanch = 39, SpecialElite = 40, TitilliumWeb = 41, Ubuntu = 42 })
-                mk("EasingStyle", { Linear = 0, Sine = 1, Back = 2, Quad = 3, Quart = 4, Quint = 5, Bounce = 6, Elastic = 7, Exponential = 8, Circular = 9, Constant = 10 })
-                mk("EasingDirection", { In = 0, Out = 1, InOut = 2 })
-                mk("UserInputType", { Keyboard = 1, MouseButton1 = 0, MouseButton2 = 1, MouseWheel = 2, MouseMovement = 3, Touch = 7, Gamepad1 = 12 })
-                mk("KeyCode", { W = 119, A = 97, S = 115, D = 100, Space = 32, Escape = 27, E = 101, Q = 113, F = 102, G = 103, H = 104, R = 114, T = 116, X = 120, Z = 122, LeftShift = 304, LeftControl = 306, LeftAlt = 308, Return = 13, Tab = 9, Backspace = 8, Up = 245, Down = 246, Left = 247, Right = 248, One = 49, Two = 50, Three = 51, Four = 52, Five = 53, Six = 54, Seven = 55, Eight = 56, Nine = 57, Zero = 48, Slash = 191, Backquote = 192, Comma = 188, Period = 190, Minus = 189, Equals = 187 })
-                mk("Material", { Plastic = 256, Wood = 512, Slate = 800, Concrete = 816, CorrodedMetal = 1040, DiamondPlate = 1056, Foil = 1072, Grass = 1280, Ice = 1536, Marble = 784, Granite = 832, Brick = 848, Pebble = 864, Sand = 1296, Snow = 1328, Neon = 288, Glass = 1568, ForceField = 1584, WoodPlanks = 528, Cobblestone = 880, Metal = 1088, SmoothPlastic = 272 })
-                mk("HumanoidStateType", { Jumping = 3, Freefall = 5, Landed = 6, Running = 8, Dead = 16, Physics = 9, GettingUp = 1, Seated = 7, Climbing = 2, StrafingNoPhysics = 15 })
-                mk("FillDirection", { Horizontal = 0, Vertical = 1 })
-                mk("ScrollingDirection", { X = 1, Y = 2, XY = 3 })
-                mk("PlaybackState", { Begin = 0, Delayed = 1, Playing = 2, Paused = 3, Completed = 4, Cancelled = 5 })
-                mk("TweenStatus", { Canceled = 0, Completed = 1 })
-                mk("RenderPriority", { First = 0, Input = 100, Character = 200, Last = 2000, Camera = 300 })
-                mk("Bytecode", { Unknown = 0, None = 1 })
-                mk("TriStateBool", { Unknown = 0, False = 1, True = 2 })
-                ENV.Enum = setmetatable(enumTable, {
-                        __index = function(t, k) error(tostring(k) .. " is not a valid EnumItem", 2) end,
-                        __tostring = function() return "Enum" end,
-                })
+                ENUM_TYPEOF[enumContainer] = "Enums"
+                ENV.Enum = enumContainer
         end
 
         -- Instance
@@ -1251,17 +1403,27 @@ local function makeEnv()
         end
         ENV.elapsedTime = function() CLOCK = CLOCK + 0.03; return CLOCK end
 
-        ENV.math = setmetatable({}, { __index = function(t, k)
-                if k == "random" then return detRand end
-                local v = __RAW.stdlib.math[k]
-                if v == nil then error("math." .. tostring(k) .. " does not exist", 2) end
-                return v
-        end, __newindex = function() end })
+        -- math must be a REAL table (anti-tamper hashCheck walks pairs(math);
+        -- a __index proxy exposes zero members and fails instantly). Keep the
+        -- deterministic random, everything else straight from the CLI lib.
+        do
+                local mathLib = {}
+                for k, v in pairs(__RAW.stdlib.math) do mathLib[k] = v end
+                mathLib.random = detRand
+                mathLib.randomseed = function() end
+                ENV.math = mathLib
+        end
 
+        -- task: coroutine-true stubs (anti-tamper suspends on task.wait and
+        -- probes statuses; also the fingerprint traps rely on defer/delay NOT
+        -- firing during the payload run). Library members register as C-like
+        -- (checkFunction probes them).
         ENV.task = setmetatable({
                 spawn = function(fn, ...)
-                        local ok, err = pcall(fn, ...)
+                        local co = coroutine.create(fn)
+                        local ok, err = coroutine.resume(co, ...)
                         if not ok then emitStmt("-- task.spawn error: " .. describe(err)) end
+                        return co
                 end,
                 defer = function(fn, ...)
                         DEFERQ[#DEFERQ + 1] = { fn = fn, args = { ... } }
@@ -1272,12 +1434,22 @@ local function makeEnv()
                 wait = function(t)
                         YIELDS = YIELDS + 1
                         CLOCK = CLOCK + (tonumber(t) or 0.03)
+                        -- real task.wait suspends the calling thread; only yield
+                        -- when resumable so a bare (non-coroutine) call still works
+                        if coroutine.isyieldable() then
+                                return coroutine.yield(CLOCK)
+                        end
                         return CLOCK
                 end,
                 cancel = function() end,
                 synchronize = function() end,
                 desynchronize = function() end,
         }, { __index = function(t, k) error("task." .. tostring(k) .. " does not exist", 2) end })
+        do
+                for tk, tv in pairs(ENV.task) do
+                        if type(tv) == "function" then C_LIKE[tv] = tk end
+                end
+        end
 
         -- executor surface (probed by Luraph; deterministic stubs)
         ENV.identifyexecutor = function() return CFG.executor or "Wave" end
@@ -1305,13 +1477,367 @@ local function makeEnv()
         ENV.syn = { request = ENV.http_request, crypto = {} }
         ENV.crypt = { hash = function() return "<hash>" end, base64encode = function(s) return s end, base64decode = function(s) return s end }
 
-        ENV.getgenv = function()
-                local g = rawget(ENV, "__GETGENV")
-                if not g then
-                        g = {}
-                        rawset(ENV, "__GETGENV", g)
+        -- (getgenv is defined at the top of makeEnv -- it doubles as the
+        -- harness-state channel; do not re-create it here.)
+
+        -- executor closure-type checks: the chunk frameworks probe islclosure /
+        -- iscclosure and their _l/_c aliases. A naive type-check stub breaks
+        -- C-closure integrity checks (builtins must report C); discriminate via
+        -- debug.info(f, "s") which yields "[C]" for builtins and a path for Lua.
+        -- C_LIKE members (our spin-guard wrappers) must report EXACTLY like the
+        -- builtins they replace.
+        do
+                local __dinfo = std.debug and std.debug.info
+                local function isC(f)
+                        if type(f) ~= "function" then return false end
+                        if C_LIKE[f] then return true end
+                        local ok, s = pcall(__dinfo, f, "s")
+                        return ok and s == "[C]"
                 end
-                return g
+                ENV.islclosure = function(f)
+                        if type(f) ~= "function" then return false end
+                        if C_LIKE[f] then return false end
+                        local ok, s = pcall(__dinfo, f, "s")
+                        return ok and s ~= nil and s ~= "[C]"
+                end
+                ENV.iscclosure = isC
+                ENV.is_l_closure = ENV.islclosure
+                ENV.is_c_closure = ENV.iscclosure
+                ENV.is_executor_closure = ENV.iscclosure
+                -- executor setfenv: must behave like the executor's (setfenv on
+                -- ANY C function fails with the exact message anti-tamper
+                -- expects; on our C_LIKE wrappers the CLI's setfenv would
+                -- SUCCEED because they are Lua closures -- reject those too).
+                ENV.setfenv = function(fn, env)
+                        if type(fn) ~= "function" then error("bad argument #1 to 'setfenv' (function expected)", 2) end
+                        if C_LIKE[fn] then
+                                error("'setfenv' cannot change environment of given object", 2)
+                        end
+                        local okr, err = pcall(std.setfenv, fn, env)
+                        if not okr then error(err, 2) end
+                        return fn
+                end
+        end
+        -- Random class (Roblox): deterministic PRNG stub with the common surface
+        ENV.Random = {
+                new = function(seed)
+                        if seed ~= nil and type(seed) ~= "number" then
+                                error("bad argument #1 to 'new' (number expected, got " .. typeof(seed) .. ")", 2)
+                        end
+                        local s = (tonumber(seed) or 0) % 2147483647
+                        if s <= 0 then s = s + 2147483646 end
+                        local st = s
+                        local function nxt()
+                                st = (st * 48271) % 2147483647
+                                return st / 2147483647
+                        end
+                        local obj = {}
+                        obj.NextNumber = function(self, a, b)
+                                if a == nil and b == nil then return nxt() end
+                                a = tonumber(a) or 0
+                                b = tonumber(b) or 1
+                                if b < a then a, b = b, a end
+                                return a + nxt() * (b - a)
+                        end
+                        obj.NextInteger = function(self, a, b)
+                                a = tonumber(a) or 0
+                                b = tonumber(b) or 1
+                                if b < a then a, b = b, a end
+                                return math.floor(a + nxt() * (b - a + 1))
+                        end
+                        obj.NextFloat = function(self, a, b)
+                                if a == nil and b == nil then return nxt() end
+                                a = tonumber(a) or 0
+                                b = tonumber(b) or 1
+                                if b < a then a, b = b, a end
+                                return a + nxt() * (b - a)
+                        end
+                        obj.NextUnitVector = function(self)
+                                -- uniform point on the unit sphere (Marsaglia method)
+                                local x, y, z
+                                while true do
+                                        x = nxt() * 2 - 1
+                                        y = nxt() * 2 - 1
+                                        local d = x * x + y * y
+                                        if d < 1 then break end
+                                end
+                                local f = math.sqrt(1 - x * x - y * y)
+                                z = 1 - 2 * nxt()
+                                return ENV.Vector3.new(x * f, y * f, z)
+                        end
+                        obj.Shuffle = function(self, list)
+                                if type(list) ~= "table" then error("bad argument #1 to 'Shuffle' (table expected)", 2) end
+                                for i = #list, 2, -1 do
+                                        local j = math.floor(nxt() * i) + 1
+                                        list[i], list[j] = list[j], list[i]
+                                end
+                                return list
+                        end
+                        obj.Clone = function(self) return ENV.Random.new(st) end
+                        obj.__index = obj
+                        for ok2, ov2 in pairs(obj) do
+                                if type(ov2) == "function" and C_LIKE[ov2] == nil then C_LIKE[ov2] = ok2 end
+                        end
+                        return setmetatable({}, obj)
+                end,
+        }
+        setmetatable(ENV.Random, { __call = function(_, seed) return ENV.Random.new(seed) end })
+
+        -- frozen-library lookalike: anti-tamper checkLibraryTable expects the
+        -- Roblox datatype CLASS tables to be frozen with the exact locked
+        -- string (getmetatable(t) == "The metatable is locked" and setmetatable
+        -- on them must raise). Real Roblox locks these; our stub tables must
+        -- too or the environment check fails into the junk loop.
+        do
+                local function freezeLib(t, name)
+                        if type(t) ~= "table" then return end
+                        local mt = getmetatable(t)
+                        if type(mt) == "table" then
+                                if mt.__metatable == nil then mt.__metatable = "The metatable is locked" end
+                        elseif mt == nil then
+                                pcall(setmetatable, t, { __metatable = "The metatable is locked" })
+                        end
+                end
+                -- Roblox datatype class tables (our stubs -- the real CLI stdlib
+                -- tables like bit32/buffer/utf8/task are readonly in bin/luau and
+                -- getmetatable on them is nil; real Roblox locks the datatype
+                -- classes, which is what the anti-tamper probes).
+                freezeLib(ENV.Instance, "Instance")
+                freezeLib(ENV.Vector3, "Vector3")
+                freezeLib(ENV.Vector2, "Vector2")
+                freezeLib(ENV.CFrame, "CFrame")
+                freezeLib(ENV.Random, "Random")
+                freezeLib(ENV.Color3, "Color3")
+                freezeLib(ENV.UDim, "UDim")
+                freezeLib(ENV.UDim2, "UDim2")
+                freezeLib(ENV.Rect, "Rect")
+                freezeLib(ENV.Path2DControlPoint, "Path2DControlPoint")
+                freezeLib(ENV.Enum, "Enum")
+        end
+
+        -- preset executor globals (CFG.preset_globals = "K=V;K2=V2"; V parsed
+        -- as nil/true/false/number/string) -- lets a run start with e.g. a
+        -- SCRIPT_KEY already present so key-gated loaders take the main path
+        if CFG.preset_globals then
+                local __pg = ENV.getgenv()
+                for __kv in string.gmatch(CFG.preset_globals, "[^;]+") do
+                        local __k, __v = string.match(__kv, "^([^=]+)=(.*)$")
+                        if __k then
+                                if __v == "nil" then __pg[__k] = nil
+                                elseif __v == "true" then __pg[__k] = true
+                                elseif __v == "false" then __pg[__k] = false
+                                elseif tonumber(__v) then __pg[__k] = tonumber(__v)
+                                else __pg[__k] = __v end
+                        end
+                end
+        end
+
+        -- utf8 normalization + grapheme iteration (the environment fingerprint
+        -- pushes the byte order of utf8.nfcnormalize/nfdnormalize output into
+        -- the decryption key; the CLI's utf8 lib lacks all three). Algorithm
+        -- per UAX#15 using the unicodedata-derived tables in __UNICODE:
+        -- NFD = canonical decomposition + canonical reordering by combining
+        -- class; NFC = NFD + canonical composition (primary composites only).
+        do
+                local UD = __UNICODE or {}
+                local decompMap, cccMap, compMap = {}, {}, {}
+                for spec in string.gmatch(UD.decomp or "", "[^;]+") do
+                        local cp, seq = string.match(spec, "^(%x+):(.+)$")
+                        if cp then
+                                local r = {}
+                                for h in string.gmatch(seq, "[^,]+") do r[#r + 1] = tonumber(h, 16) end
+                                decompMap[tonumber(cp, 16)] = r
+                        end
+                end
+                for spec in string.gmatch(UD.ccc or "", "[^;]+") do
+                        local cp, cl = string.match(spec, "^(%x+):(%x+)$")
+                        if cp then cccMap[tonumber(cp, 16)] = tonumber(cl, 16) end
+                end
+                for spec in string.gmatch(UD.comp or "", "[^;]+") do
+                        local pair, res = string.match(spec, "^(%x+,%x+):(%x+)$")
+                        if pair then
+                                local a, b = string.match(pair, "^(%x+),(%x+)$")
+                                compMap[tonumber(a, 16) .. "," .. tonumber(b, 16)] = tonumber(res, 16)
+                        end
+                end
+                local function decp(s, i)
+                        -- i is a BYTE position; returns codepoint + next byte position
+                        local cp = utf8.codepoint(s, i, i)
+                        return cp, i + #utf8.char(cp)
+                end
+                local function decompAll(cp, out)
+                        local d = decompMap[cp]
+                        if d then
+                                for _, c in d do decompAll(c, out) end
+                        else
+                                out[#out + 1] = cp
+                        end
+                end
+                local function nfd(s)
+                        local cps = {}
+                        local pos = 1
+                        while pos <= #s do
+                                local cp, nxt = decp(s, pos)
+                                decompAll(cp, cps)
+                                pos = nxt
+                        end
+                        -- canonical reorder: bubble non-starters back by combining class
+                        for i = 2, #cps do
+                                local ci = cccMap[cps[i]] or 0
+                                if ci > 0 then
+                                        local j = i
+                                        while j > 1 do
+                                                local cj = cccMap[cps[j - 1]] or 0
+                                                if cj <= ci or cj == 0 then break end
+                                                cps[j - 1], cps[j] = cps[j], cps[j - 1]
+                                                j -= 1
+                                        end
+                                end
+                        end
+                        return cps
+                end
+                local function toStr(cps)
+                        local parts = {}
+                        for _, cp in cps do parts[#parts + 1] = utf8.char(cp) end
+                        return table.concat(parts)
+                end
+                local __nfc
+                __nfc = function(cps)
+                        local out = {}
+                        local i = 1
+                        while i <= #cps do
+                                local starter = cps[i]
+                                local starterCCC = cccMap[starter] or 0
+                                out[#out + 1] = starter
+                                i += 1
+                                if starterCCC == 0 and i <= #cps then
+                                        -- compose starter with the following combining run
+                                        local lastClass = 0
+                                        while i <= #cps do
+                                                local cp = cps[i]
+                                                local cl = cccMap[cp] or 0
+                                                if cl == 0 then break end
+                                                local composed = compMap[starter .. "," .. cp]
+                                                local blocked = lastClass ~= 0 and cl >= lastClass
+                                                if composed and not blocked then
+                                                        starter = composed
+                                                        out[#out] = starter
+                                                        lastClass = cl
+                                                        i += 1
+                                                else
+                                                        out[#out + 1] = cp
+                                                        lastClass = cl
+                                                        i += 1
+                                                end
+                                        end
+                                end
+                        end
+                        return out
+                end
+                local utf8lib = {}
+                for k, v in pairs(std.utf8 or {}) do utf8lib[k] = v end
+                utf8lib.nfdnormalize = function(s)
+                        if type(s) ~= "string" then error("bad argument #1 to 'nfdnormalize' (string expected)", 2) end
+                        return toStr(nfd(s))
+                end
+                utf8lib.nfcnormalize = function(s)
+                        if type(s) ~= "string" then error("bad argument #1 to 'nfcnormalize' (string expected)", 2) end
+                        return toStr(__nfc(nfd(s)))
+                end
+                utf8lib.graphemes = function(s, i, j)
+                        s = tostring(s)
+                        local pos = i or 1
+                        local byteEnd = j or #s
+                        return function()
+                                if pos > byteEnd or pos > #s then return nil end
+                                local _, b1 = decp(s, pos)
+                                local nxtByte = b1
+                                while nxtByte <= #s and nxtByte <= byteEnd do
+                                        local cp = utf8.codepoint(s, nxtByte, nxtByte)
+                                        if (cccMap[cp] or 0) == 0 then break end
+                                        local _, b2 = decp(s, nxtByte)
+                                        nxtByte = b2
+                                end
+                                local cluster = s:sub(b1, nxtByte - 1)
+                                pos = nxtByte
+                                return cluster
+                        end
+                end
+                C_LIKE[utf8lib.nfcnormalize] = "nfcnormalize"
+                C_LIKE[utf8lib.nfdnormalize] = "nfdnormalize"
+                C_LIKE[utf8lib.graphemes] = "graphemes"
+                ENV.utf8 = utf8lib
+        end
+
+        -- executor-style debug library: the chunk frameworks probe
+        -- debug.getinfo/getlocal/getupvalue (Lua 5.1 debug surface). Vanilla
+        -- Luau only ships info/traceback; without these the framework's
+        -- environment check fails and the payload drops into the junk loop.
+        do
+                local __dbg = {}
+                for k, v in pairs(std.debug or {}) do __dbg[k] = v end
+                -- debug.info (Luau API): C_LIKE wrappers must report exactly like
+                -- the C builtins they replace ("[C]", -1, name, 0 params, vararg);
+                -- everything else passes through untouched.
+                if std.debug and std.debug.info then
+                        __dbg.info = function(target, what)
+                                if type(target) == "function" and C_LIKE[target] then
+                                        local vals = {}
+                                        for i = 1, #what do
+                                                local c = what:sub(i, i)
+                                                if c == "s" then vals[#vals + 1] = "[C]"
+                                                elseif c == "l" then vals[#vals + 1] = -1
+                                                elseif c == "n" then vals[#vals + 1] = C_LIKE[target]
+                                                elseif c == "a" then vals[#vals + 1] = 0; vals[#vals + 1] = true
+                                                elseif c == "f" then vals[#vals + 1] = target
+                                                end
+                                        end
+                                        return std.unpack(vals)
+                                end
+                                return std.debug.info(target, what)
+                        end
+                end
+                __dbg.getinfo = function(f, what)
+                        return { source = "=Script", short_src = "Script", what = "Lua", name = "main",
+                                currentline = 1, linedefined = 0, lastlinedefined = 0, nups = 0, nparams = 0,
+                                isvararg = false, func = type(f) == "function" and f or nil,
+                                ftransfer = 0, ntransfer = 0, nvals = 0, maxstack = 0, namewhat = "" }
+                end
+                __dbg.getlocal = function() return nil end
+                __dbg.setlocal = function() return nil end
+                __dbg.getupvalue = function() return nil end
+                __dbg.setupvalue = function() return nil end
+                __dbg.getregistry = function() return {} end
+                __dbg.sethook = function() end
+                __dbg.gethook = function() return nil end
+                __dbg.getconstants = function() return {} end
+                __dbg.getproto = function() return nil end
+                __dbg.getprotos = function() return {} end
+                __dbg.getstack = function() return nil end
+                __dbg.setstack = function() end
+                __dbg.getcallbacks = function() return {} end
+                local __DBGL = {}
+                ENV.debug = setmetatable(__dbg, {
+                        __index = function(t, k)
+                                __DBGL[#__DBGL + 1] = "debug.read " .. tostring(k)
+                                rawPrint("\0" .. MARK .. "-DBGRD " .. tostring(k) .. "\n")
+                                return function(...)
+                                        local n = select("#", ...)
+                                        local parts = {}
+                                        for i = 1, math.min(n, 4) do parts[i] = tostring((select(i, ...))):sub(1, 60) end
+                                        rawPrint("\0" .. MARK .. "-DBGCALL " .. tostring(k) .. " n=" .. tostring(n) .. " [" .. table.concat(parts, ", ") .. "]\n")
+                                        if tostring(k) == "getinfo" then
+                                                return { source = "=Script", short_src = "Script", what = "Lua", name = "main",
+                                                        currentline = 1, linedefined = 0, lastlinedefined = 0, nups = 0, nparams = 0,
+                                                        isvararg = false, func = nil, ftransfer = 0, ntransfer = 0, nvals = 0, maxstack = 0, namewhat = "" }
+                                        end
+                                        return nil
+                                end
+                        end,
+                        __newindex = function(t, k, v)
+                                rawPrint("\0" .. MARK .. "-DBGWR " .. tostring(k) .. "\n")
+                        end,
+                })
         end
 
         -- Diagnostic probe tracing (CFG.probe_trace): wraps the pure stdlib
@@ -1463,6 +1989,115 @@ local function makeEnv()
 
         -- http-ish helpers used by executors
         
+
+        -- type/typeof must speak Roblox datatypes: type(Vector3.new()) ==
+        -- "vector" / type(Vector2.new()) == "vector", typeof = "Vector3" /
+        -- "Vector2" / "CFrame" / "Enums" / "Enum" / "EnumItem". The VM calls
+        -- type() constantly, so the fast path is the native type and only
+        -- userdata values take the model lookup.
+        do
+                local __stdtype = std.type
+                local __dtof = DATATYPES and DATATYPES.typeOf or nil
+                ENV.type = function(v)
+                        local tv = __stdtype(v)
+                        if tv == "userdata" and __dtof then
+                                local t2 = __dtof(v)
+                                if t2 == "Vector3" or t2 == "Vector2" then return "vector" end
+                        end
+                        return tv
+                end
+                local __stdtypeof = std.typeof
+                ENV.typeof = function(v)
+                        local t2 = __dtof and __dtof(v) or nil
+                        if t2 then return t2 end
+                        local t3 = ENUM_TYPEOF[v]
+                        if t3 then return t3 end
+                        if __stdtypeof then return __stdtypeof(v) end
+                        return __stdtype(v)
+                end
+        end
+
+        -- vector lib backed by the Vector3 model: the CLI's native vector
+        -- VALUES cannot carry methods (setmetatable rejects them), so the
+        -- fingerprint's vector.create(...):Abs() surface must come from the
+        -- model. Members mirror the CLI vector library surface.
+        do
+                local V3 = ENV.Vector3
+                if V3 then
+                        ENV.vector = {
+                                create = function(x, y, z) return V3.new(x, y, z) end,
+                                magnitude = function(v) return v.Magnitude end,
+                                normalize = function(v) return v.Unit end,
+                                dot = function(a, b) return a:Dot(b) end,
+                                cross = function(a, b) return a:Cross(b) end,
+                                abs = function(v) return v:Abs() end,
+                                ceil = function(v) return v:Ceil() end,
+                                floor = function(v) return v:Floor() end,
+                                sign = function(v) return v:Sign() end,
+                                max = function(a, b) return a:Max(b) end,
+                                min = function(a, b) return a:Min(b) end,
+                                minmax = function(a, b) return a:Min(b), a:Max(b) end,
+                                lerp = function(a, b, t) return a:Lerp(b, t) end,
+                        }
+                end
+        end
+
+        -- library-function C-registration sweep: anti-tamper checkFunction
+        -- probes the library surface (task.*, datatype .new/.FromAxis,
+        -- Instance.new, service methods, coroutine.isyieldable, ...) and
+        -- expects every library member to be a C closure. Register every
+        -- function member of the library tables under its member name.
+        do
+                local function reglib(tbl)
+                        if type(tbl) ~= "table" then return end
+                        for k, v in pairs(tbl) do
+                                if type(v) == "function" and C_LIKE[v] == nil then C_LIKE[v] = k end
+                        end
+                end
+                reglib(ENV.task)
+                reglib(ENV.debug)
+                reglib(ENV.Instance)
+                reglib(ENV.Vector3)
+                reglib(ENV.Vector2)
+                reglib(ENV.CFrame)
+                reglib(ENV.Color3)
+                reglib(ENV.UDim)
+                reglib(ENV.UDim2)
+                reglib(ENV.Rect)
+                reglib(ENV.Random)
+                reglib(ENV.Path2DControlPoint)
+                reglib(ENV.string)
+                reglib(ENV.table)
+                reglib(ENV.buffer)
+                reglib(ENV.math)
+                reglib(ENV.utf8)
+                reglib(ENV.coroutine)
+                reglib(ENV.bit32)
+                if type(ENV.setfenv) == "function" then C_LIKE[ENV.setfenv] = "setfenv" end
+                if type(ENV.getfenv) == "function" then C_LIKE[ENV.getfenv] = "getfenv" end
+                if type(ENV.typeof) == "function" then C_LIKE[ENV.typeof] = "typeof" end
+                if type(ENV.type) == "function" then C_LIKE[ENV.type] = "type" end
+                for cls, m in pairs(CLASS_METHOD_CACHE) do
+                        for k, v in pairs(m) do
+                                if type(v) == "function" and C_LIKE[v] == nil then C_LIKE[v] = k end
+                        end
+                end
+        end
+
+        -- diagnostic: log missing-global reads (nil-returning, so behavior is
+        -- unchanged); a framework check that probes an absent executor global
+        -- shows up here as the probe it performed before dropping into a trap
+        do
+                local __rseen = {}
+                local __ts = tostring
+                setmetatable(ENV, { __index = function(t, k)
+                        if not __rseen[k] then
+                                __rseen[k] = true
+                                rawPrint("\0" .. MARK .. "-G? " .. __ts(k) .. "\n")
+                        end
+                        return nil
+                end })
+        end
 
         return ENV
 end
