@@ -2,7 +2,9 @@
 local __realPrint = print
 local __GE = getfenv()
 local __MISS = {}
-local __LOGENV = __GE
+local __LOGENV = setmetatable({}, {
+  __index = function(t, k) __MISS[#__MISS + 1] = tostring(k) return __GE[k] end,
+})
 local __DT_SRC = [===[--!nocheck
 -- Offline models of Roblox datatypes that are pure math (bundled into the
 -- harness as __ROBLOX.datatypes). envlog.luau attaches a model value as the
@@ -1099,25 +1101,25 @@ __GE.workspace = __GE.game
 __GE.script = { Name = "Script" }
 __GE.identifyexecutor = function() return "Wave" end
 __GE.Enum = { Humanoid = {}, Material = {}, CameraType = {} }
--- EXEC-STUB-DISABLED __GE.islclosure = function() return true end
--- EXEC-STUB-DISABLED __GE.iscclosure = function() return true end
--- EXEC-STUB-DISABLED __GE.is_l_closure = function() return true end
--- EXEC-STUB-DISABLED __GE.is_c_closure = function() return true end
--- EXEC-STUB-DISABLED __GE.checkcaller = function() return true end
--- EXEC-STUB-DISABLED __GE.getexecutorname = function() return "Wave" end
--- EXEC-STUB-DISABLED __GE.getgenv = function() return __GE end
--- EXEC-STUB-DISABLED __GE.getrenv = function() return __GE end
--- EXEC-STUB-DISABLED __GE.hookfunction = function(old) return old end
--- EXEC-STUB-DISABLED __GE.newcclosure = function(f) return f end
--- EXEC-STUB-DISABLED __GE.hookmetamethod = function() return function() end end
--- EXEC-STUB-DISABLED __GE.request = function() return { StatusCode = 200, Body = "{}", Success = true } end
--- EXEC-STUB-DISABLED __GE.http_request = __GE.request
--- EXEC-STUB-DISABLED __GE.writefile = function() end
--- EXEC-STUB-DISABLED __GE.readfile = function() return "" end
--- EXEC-STUB-DISABLED __GE.isfile = function() return false end
--- EXEC-STUB-DISABLED __GE.queue_on_teleport = function() end
--- EXEC-STUB-DISABLED __GE.setclipboard = function() end
--- EXEC-STUB-DISABLED __GE.debug = {}
+__GE.islclosure = function() return true end
+__GE.iscclosure = function() return true end
+__GE.is_l_closure = function() return true end
+__GE.is_c_closure = function() return true end
+__GE.checkcaller = function() return true end
+__GE.getexecutorname = function() return "Wave" end
+__GE.getgenv = function() return __GE end
+__GE.getrenv = function() return __GE end
+__GE.hookfunction = function(old) return old end
+__GE.newcclosure = function(f) return f end
+__GE.hookmetamethod = function() return function() end end
+__GE.request = function() return { StatusCode = 200, Body = "{}", Success = true } end
+__GE.http_request = __GE.request
+__GE.writefile = function() end
+__GE.readfile = function() return "" end
+__GE.isfile = function() return false end
+__GE.queue_on_teleport = function() end
+__GE.setclipboard = function() end
+__GE.debug = {}
 local __CAP = {}
 local __realLoad = loadstring
 __GE.loadstring = function(src, name)

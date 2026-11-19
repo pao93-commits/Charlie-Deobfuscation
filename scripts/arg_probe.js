@@ -51,20 +51,20 @@ h.push('local __BUF = buffer.create(#__SRC)');
 h.push('for i = 1, #__SRC do buffer.writeu8(__BUF, i - 1, string.byte(__SRC, i)) end');
 h.push('local __fn = loadstring(__SRC)');
 const argVariants = [
-  ['none', ''],
+  ['none', 'local r = table.pack(pcall(__fn))'],
   ['srcstr', 'local r = table.pack(pcall(__fn, __SRC))'],
   ['srcbuf', 'local r = table.pack(pcall(__fn, __BUF))'],
+  ['emptybuf', 'local r = table.pack(pcall(__fn, buffer.create(0)))'],
+  ['zeros4k', 'local r = table.pack(pcall(__fn, buffer.create(4096)))'],
+  ['zeros64k', 'local r = table.pack(pcall(__fn, buffer.create(65536)))'],
   ['scriptstr', 'local r = table.pack(pcall(__fn, "Script"))'],
 ];
 for (const [name, code] of argVariants) {
-  h.push(`local __ok_${name}, __err_${name}`);
-  h.push(`do ${code || 'local r = table.pack(pcall(__fn))'} __ok_${name}, __err_${name} = r[1], r[2] end`);
-  h.push(`print("\\0A ${name} " .. tostring(__ok_${name}) .. " " .. tostring(__err_${name}):sub(1, 100))`);
+  const hh = h.concat([code, `print("\\0A ${name} " .. tostring(r[1]) .. " " .. tostring(r[2]):sub(1, 100))`]);
+  const hpath = path.join(wd, `argprobe_${name}.luau`);
+  fs.writeFileSync(hpath, hh.join('\n'), 'latin1');
+  const res = spawnSync(path.join(ROOT, 'bin', 'luau'), [hpath], { cwd: wd, timeout: 40000, maxBuffer: 1 << 28 });
+  const text = (res.stdout || '').toString('latin1');
+  const line = text.split('\n').find(l => l.startsWith('\0A '));
+  console.log(`[${key}] ${name}: exit=${res.status} ${line ? line.slice(3) : (res.status === null ? 'TIMEOUT-loop' : 'no-result')}`);
 }
-const hpath = path.join(wd, 'argprobe.luau');
-fs.writeFileSync(hpath, h.join('\n'), 'latin1');
-const res = spawnSync(path.join(ROOT, 'bin', 'luau'), [hpath], { cwd: wd, timeout: 120000, maxBuffer: 1 << 28 });
-for (const l of (res.stdout || '').toString('latin1').split('\n')) {
-  if (l.startsWith('\0A ')) console.log(`[${key}]`, l.slice(3));
-}
-console.log(`[${key}] exit=${res.status}`);
