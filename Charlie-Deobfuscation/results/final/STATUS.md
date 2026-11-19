@@ -47,6 +47,31 @@ comment scan + placeholder scan + stubbed-env run).
    infinite bit32 junk loop (anti-tamper). The loop blocks chunk-level
    dynamic execution for most builds.
 
+## v15.2 loader analysis (v152_4 payload traced with vm_trace_payload.js)
+
+The payload IS the same VM architecture as the chunk (`return
+setmetatable({...},{}):mT(...)`). Tracing it directly revealed:
+
+1. Init: `RT` -> state 10 -> `zT` creates the probe loop state with FIXED
+   LCG keys `{0-K, 255, K, X, nil}, 101, 143` (constants in the code).
+2. Probe loop: 256 iterations of `TT`'s decode branch —
+   `T=(101*i+143)%256; b=(101*T+143)%256; c=(143+101*b)%256;
+   v=(101*c+143)%256; K.VT[i]=T+16777216*v+65536*c+256*b; K.eT[i]=v` —
+   fully deterministic, captured 256 u32 values into `T.VT`.
+3. Environment snapshot: the payload enumerates the globals into `T.AT`
+   (the dump shows the datatype stubs it saw).
+4. Crash: `DT`'s `i<=15` branch does `K.F=...` (DT's own trailing varargs)
+   then `buffer.readu8(K.F, T.113=0)` — the flow reached DT WITHOUT the
+   buffer argument (t3#0 empty). In builds whose checks pass (v152_3,
+   v151_2153b) the intermediate state supplies the buffer and the loader
+   completes. The buffer construction is env-dependent.
+5. Slot [103] embeds a SHA-256-style compression function (rotr 7/8/12/16/
+   20/24/25, mod 2^32) — part of the integrity machinery.
+
+Path: satisfy the per-build flow so the buffer state runs (v152_3 proves it
+is possible), then the payload trace gives the full program semantics the
+same way the v152_3 native trace did.
+
 ## Remaining (9/15): blocked by per-build anti-tamper
 
 v147, v148, v149, v150_dispatch, v152_1, v152_2, v152_4, v152_5, v152_6.
