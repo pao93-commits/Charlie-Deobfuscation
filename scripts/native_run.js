@@ -135,15 +135,6 @@ function nativeRun(cap) {
   h.push('local function __lg(s) if #__LOG < 20000 then __LOG[#__LOG + 1] = s; __realPrint("\\0LG " .. s) end end');
   h.push('local __GT = {}');
   h.push('getgenv = function() return __GT end');
-  h.push('local __gameStub = setmetatable({}, { __index = function(t, k)');
-  h.push('  local child = setmetatable({}, { __index = function(t2, k2) return function(...) __lg("game." .. tostring(k) .. "." .. tostring(k2) .. "(" .. select("#", ...) .. " args)") end end })');
-  h.push('  rawset(t, k, child); return child');
-  h.push('end })');
-  h.push('game = __gameStub');
-  h.push('workspace = __gameStub');
-  h.push('script = { Name = "Native" }');
-  h.push('Instance = { new = function(cn) __lg("Instance.new(" .. tostring(cn) .. ")") return setmetatable({}, { __index = function(t, k) return function(...) __lg(":set " .. tostring(k)) end end, __newindex = function(t, k, v) __lg("." .. tostring(k) .. " = " .. type(v)) end }) end }');
-  h.push('Enum = setmetatable({}, { __index = function(t, k) return setmetatable({}, { __index = function(t2, k2) return k2 end }) end })');
   h.push('local __realPrint = print');
   h.push('local __GE = getfenv()');
   h.push('local __DT_SRC = ' + longBracket(datatypes));

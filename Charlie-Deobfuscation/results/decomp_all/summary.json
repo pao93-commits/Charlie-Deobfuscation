@@ -1,0 +1,50 @@
+{
+ "v152_1": {
+  "key": "v152_1",
+  "exit": null,
+  "killed": true,
+  "tookSec": "30.0",
+  "result": null,
+  "chunks": []
+ },
+ "v152_2": {
+  "key": "v152_2",
+  "exit": null,
+  "killed": true,
+  "tookSec": "30.0",
+  "result": null,
+  "chunks": []
+ },
+ "v152_4": {
+  "key": "v152_4",
+  "exit": 0,
+  "killed": false,
+  "tookSec": "0.0",
+  "result": "false [string \"-- This file was protected using Luraph Obfuscator v15.2 [https://lura.ph/]...\"]:3: invalid argument #1 to 'create' (size out of range)",
+  "chunks": []
+ },
+ "v152_5": {
+  "key": "v152_5",
+  "exit": null,
+  "killed": true,
+  "tookSec": "30.0",
+  "result": null,
+  "chunks": []
+ },
+ "v152_6": {
+  "key": "v152_6",
+  "exit": null,
+  "killed": true,
+  "tookSec": "30.0",
+  "result": null,
+  "chunks": []
+ },
+ "v151_390ea": {
+  "key": "v151_390ea",
+  "exit": 0,
+  "killed": false,
+  "tookSec": "0.1",
+  "result": "false [string \"-- This file was protected using Luraph Obfuscator v15.1 [https://lura.ph/]...\"]:3: attempt to call a nil value",
+  "chunks": []
+ }
+}
