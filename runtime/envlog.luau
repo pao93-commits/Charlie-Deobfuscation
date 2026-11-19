@@ -1420,15 +1420,18 @@ local function makeEnv()
         -- (checkFunction probes them).
         ENV.task = setmetatable({
                 spawn = function(fn, ...)
+                        if type(fn) ~= "function" then error("Expected function, got " .. (fn == nil and "no value" or typeof(fn)), 2) end
                         local co = coroutine.create(fn)
                         local ok, err = coroutine.resume(co, ...)
                         if not ok then emitStmt("-- task.spawn error: " .. describe(err)) end
                         return co
                 end,
                 defer = function(fn, ...)
+                        if type(fn) ~= "function" then error("Expected function, got " .. (fn == nil and "no value" or typeof(fn)), 2) end
                         DEFERQ[#DEFERQ + 1] = { fn = fn, args = { ... } }
                 end,
                 delay = function(t, fn, ...)
+                        if type(fn) ~= "function" then error("Expected function, got " .. (fn == nil and "no value" or typeof(fn)), 2) end
                         DELAYQ[#DELAYQ + 1] = { t = tonumber(t) or 0, fn = fn, args = { ... } }
                 end,
                 wait = function(t)
@@ -1441,7 +1444,11 @@ local function makeEnv()
                         end
                         return CLOCK
                 end,
-                cancel = function() end,
+                cancel = function(co)
+                        -- real Roblox errors when called without a thread
+                        if type(co) ~= "thread" then error("Expected thread, got " .. (co == nil and "no value" or typeof(co)), 2) end
+                        return task and nil or nil
+                end,
                 synchronize = function() end,
                 desynchronize = function() end,
         }, { __index = function(t, k) error("task." .. tostring(k) .. " does not exist", 2) end })
@@ -1613,6 +1620,19 @@ local function makeEnv()
                 freezeLib(ENV.Rect, "Rect")
                 freezeLib(ENV.Path2DControlPoint, "Path2DControlPoint")
                 freezeLib(ENV.Enum, "Enum")
+                -- library tables too: a WRITABLE library (pcall(setmetatable,
+                -- string, {}) succeeding) is a tamper signal the env check
+                -- tests right after probing task members
+                freezeLib(ENV.string, "string")
+                freezeLib(ENV.table, "table")
+                freezeLib(ENV.math, "math")
+                freezeLib(ENV.task, "task")
+                freezeLib(ENV.utf8, "utf8")
+                freezeLib(ENV.buffer, "buffer")
+                freezeLib(ENV.debug, "debug")
+                freezeLib(ENV.os, "os")
+                freezeLib(ENV.coroutine, "coroutine")
+                freezeLib(ENV.vector, "vector")
         end
 
         -- preset executor globals (CFG.preset_globals = "K=V;K2=V2"; V parsed
@@ -1817,7 +1837,76 @@ local function makeEnv()
                 __dbg.setstack = function() end
                 __dbg.getcallbacks = function() return {} end
                 local __DBGL = {}
-                ENV.debug = setmetatable(__dbg, {
+                -- bounded read-probe logging: env checks read library members ONCE
+        -- (early); the first 60 reads per library surface the probe sequence.
+        -- DIAGNOSTIC ONLY (CFG.probe_reads): the wrapper table hides the lib's
+        -- direct keys from pairs(), which breaks hashCheck-style probes, so
+        -- normal runs use the real tables.
+        if CFG.probe_reads then
+                local function callLogLib(tbl, libname)
+                        if type(tbl) ~= "table" then return tbl end
+                        local n = 0
+                        for k, v in pairs(tbl) do
+                                if type(v) == "function" then
+                                        pcall(function()
+                                                tbl[k] = function(...)
+                                                        n += 1
+                                                        if n <= 40 then
+                                                                rawPrint("\0" .. MARK .. "-CALL " .. libname .. "." .. tostring(k) .. "\n")
+                                                        end
+                                                        return v(...)
+                                                end
+                                        end)
+                                end
+                        end
+                        return tbl
+                end
+                do
+                        -- diagnostic: unfreeze for wrapping, re-freeze after
+                        local taskmt = getmetatable(ENV.task)
+                        if type(taskmt) == "table" then taskmt.__metatable = nil end
+                        callLogLib(ENV.task, "task")
+                        if type(taskmt) == "table" then taskmt.__metatable = "The metatable is locked" end
+                        -- coroutine is the CLI's readonly table: leave it
+                end
+                local function readLogLib(tbl, libname)
+                        if type(tbl) ~= "table" then return tbl end
+                        local seen, capped = {}, false
+                        return setmetatable({}, {
+                                __index = function(t, k)
+                                        local v = rawget(tbl, k)
+                                        if v == nil then
+                                                local mt = getmetatable(tbl)
+                                                if type(mt) == "table" and type(mt.__index) == "function" then v = mt.__index(tbl, k) end
+                                        end
+                                        if not capped then
+                                                seen[k] = (seen[k] or 0) + 1
+                                                local n = 0
+                                                for _ in pairs(seen) do n += 1 end
+                                                if n > 60 then capped = true else
+                                                        rawPrint("\0" .. MARK .. "-RD " .. libname .. "." .. tostring(k) .. "\n")
+                                                end
+                                        end
+                                        return v
+                                end,
+                                __newindex = tbl,
+                                __metatable = false,
+                        })
+                end
+                -- apply AFTER all lib setup; keep the raw tables reachable for
+                -- the harness internals (they capture locals, unaffected)
+                local __rl = ENV.string
+                ENV.string = readLogLib(__rl, "string")
+                ENV.table = readLogLib(ENV.table, "table")
+                ENV.bit32 = readLogLib(ENV.bit32, "bit32")
+                ENV.coroutine = readLogLib(ENV.coroutine, "coroutine")
+                ENV.math = readLogLib(ENV.math, "math")
+                if type(ENV.os) == "table" then ENV.os = readLogLib(ENV.os, "os") end
+                ENV.task = readLogLib(ENV.task, "task")
+                ENV.utf8 = readLogLib(ENV.utf8, "utf8")
+        end
+
+        ENV.debug = setmetatable(__dbg, {
                         __index = function(t, k)
                                 __DBGL[#__DBGL + 1] = "debug.read " .. tostring(k)
                                 rawPrint("\0" .. MARK .. "-DBGRD " .. tostring(k) .. "\n")
@@ -2404,7 +2493,44 @@ local function run()
         -- buffer from the chunk varargs (K.F = ... at the loader); the real
         -- caller supplies it. When CFG.chunk_vararg_hex is set the sandbox
         -- decodes that hex string into a buffer for the first chunk vararg.
+        -- The payload runs inside a COROUTINE with a mini scheduler loop:
+        -- task.wait must SUSPEND the payload (anti-tamper probes thread
+        -- status after resuming a task.wait coroutine, and a payload that
+        -- yields on the main thread would otherwise die with "cannot yield").
         local pr
+        local function payloadCall(...)
+                local co = coroutine.create(fn)
+                local resumed = 0
+                local ok, r1, r2, r3
+                if select("#", ...) > 0 then
+                        ok, r1, r2, r3 = coroutine.resume(co, ...)
+                else
+                        ok, r1, r2, r3 = coroutine.resume(co)
+                end
+                resumed += 1
+                while ok and coroutine.status(co) == "suspended" and resumed < 4096 do
+                        -- payload yielded (task.wait / task.wait-style): tick the
+                        -- simulated clock, run the scheduler housekeeping, resume.
+                        -- Deferred tasks (task.defer/task.delay) run HERE, between
+                        -- payload resumations -- exactly when the Roblox scheduler
+                        -- would run them (a payload that defers a callback then
+                        -- waits EXPECTS it to have run after the wait returns).
+                        CLOCK = CLOCK + 0.03
+                        drainDeferred()
+                        heartbeat()
+                        ok, r1, r2, r3 = coroutine.resume(co)
+                        resumed += 1
+                end
+                if not ok then
+                        -- resume failure carries the runtime error
+                        return false, r1
+                end
+                if coroutine.status(co) == "suspended" then
+                        -- still suspended after the cap: report as terminated
+                        return true, "yield-cap-reached"
+                end
+                return true, r1
+        end
         if CFG.chunk_vararg_hex ~= nil and CFG.chunk_vararg_hex ~= "" then
                 local hx = tostring(CFG.chunk_vararg_hex):gsub("[^0-9a-fA-F]", "")
                 local bytes = {}
@@ -2413,12 +2539,12 @@ local function run()
                 end
                 local okb, buf = pcall(buffer.fromstring, table.concat(bytes))
                 if okb and buf then
-                        pr = table.pack(pcall(fn, buf))
+                        pr = table.pack(payloadCall(buf))
                 else
-                        pr = table.pack(pcall(fn))
+                        pr = table.pack(payloadCall())
                 end
         else
-                pr = table.pack(pcall(fn))
+                pr = table.pack(payloadCall())
         end
         local ok = pr[1]
 
