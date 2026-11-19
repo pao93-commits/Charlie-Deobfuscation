@@ -1,0 +1,1 @@
+M=function(v,...)return(...)();end

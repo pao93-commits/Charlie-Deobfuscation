@@ -1,0 +1,1 @@
+B=function(v,R,g,t,o,N,y,Z,U,i,Q)if U<=73 then local f,D=i-128,(N-128)*128;local N,F,m=16384*Z+(D+f),3+o,R[1];return 99,R[2],m,F,g,Q,N;elseif U<=74 then local N,Z=1+g,R[1];return 95,R[2],Z,o,N,Q,i;else local N,Z=v[18](t,3+g),Q-128;local v,t,U=128*(y-128)+(Z+((i-128)*16384+N*2097152)),4+g,R[1];return 40,R[2],U,o,t,v,i;end;end

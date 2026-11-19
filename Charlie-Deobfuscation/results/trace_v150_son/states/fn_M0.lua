@@ -1,0 +1,1 @@
+M0=function(v,R,g,t,o,N,y,Z)if N<=13 then if N<=12 then local U=v[18](t,1+g);return not(128>U)and 18 or 24,g,U,R,Z;else o[R]=Z;return 4,g,o,R,Z;end;elseif N<=14 then local v=R-128+128*Z;return 26,g+2,o,v,Z;elseif N<=15 then local v=Z-128+128*y;return 13,g+2,o,R,v;else return 13,g+1,o,R,Z;end;end

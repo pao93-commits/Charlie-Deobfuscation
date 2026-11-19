@@ -1,31 +1,16 @@
--- Behavior trace recovered by Luraph-Deob
--- (devirtualization did not complete for this sample; below is the
---  sandboxed execution trace: every Roblox API interaction, in order)
---
--- returns: 0 
+local __o = nil
+local __cb = nil
 
--- [pid ?] Instance.new("RemoteEvent")
--- [pid ?] .Name = "SyncRemote"
--- [pid ?] .Parent = ReplicatedStorage
--- [pid ?] :Heartbeat:Connect(<fn>)
--- [pid ?] Instance.new("ScreenGui")
--- [pid ?] Instance.new("Frame")
--- [pid ?] .Parent = ScreenGui
--- [pid ?] .Parent = PlayerGui
--- [pid ?] Instance.new("Folder")
--- [pid ?] .Name = "PersistentData"
--- [pid ?] .Parent = Workspace
--- [pid ?] print("event-code intact true PersistentData")
--- [pid ?] print("done")
-
--- recovered strings:
--- "52656d6f74654576656e74"
--- "506172656e74"
--- "646f6e65"
--- "47657453657276696365"
--- "466f6c646572"
--- "53637265656e477569"
--- "6576656e742d636f646520696e7461637420747275652050657273697374656e7444617461"
--- "4672616d65"
--- "4e616d65"
--- "5265706c69636174656453746f72616765"
+__o = Instance.new("RemoteEvent")
+__o.Name = "SyncRemote"
+__o.Parent = ReplicatedStorage
+__o.Heartbeat:Connect(__cb)
+__o = Instance.new("ScreenGui")
+__o = Instance.new("Frame")
+__o.Parent = ScreenGui
+__o.Parent = PlayerGui
+__o = Instance.new("Folder")
+__o.Name = "PersistentData"
+__o.Parent = Workspace
+print("event-code intact true PersistentData")
+print("done")

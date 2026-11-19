@@ -1,105 +1,57 @@
--- Deobfuscated by Luraph-Deob (devirtualized)
--- source: sample_v152_2
--- recovered: 7685 concrete statements over 4053 VM instructions (17 closure(s))
--- dropped closures (state not concretized): #1
+local E = {}
+local R = {}
+local __tx1 = {}
+local h = {}
+local j = {}
+local s = {}
+local M = nil
+local Y = nil
+local p = nil
 
--- notes:
---   single-letter names are the original handler locals, kept as recovered
---   23 VM register/state writes omitted (VM mechanics, not payload code)
---   7954 dead/scratch assignments omitted (overwritten before any read)
---   _ua = placeholder for call arguments the dump did not concretize
---   comments marked "symbolic" are values the dump did not concretize
-
--- ====== prelude: names referenced by the recovered code ======
-local E = {} -- table referenced by recovered code (contents from the VM dump)
-local R = {} -- table referenced by recovered code (contents from the VM dump)
-local __tx1 = {} -- table referenced by recovered code (contents from the VM dump)
-local d = {} -- table referenced by recovered code (contents from the VM dump)
-local h = {} -- table referenced by recovered code (contents from the VM dump)
-local j = {} -- table referenced by recovered code (contents from the VM dump)
-local s = {} -- table referenced by recovered code (contents from the VM dump)
-local M = nil -- referenced by recovered expressions; value not concretized
-local Y = nil -- referenced by recovered expressions; value not concretized
-local p = nil -- referenced by recovered expressions; value not concretized
-
--- ======== VM closure #0 (6 instruction(s)) ========
 do
-local jI = (E[U])
+local jI = nil
+jI = (E[U])
 R[e[U]] = p
 jI = (E[U])
 R[e[U]] = p
 jI = (E[U])
 R[e[U]] = p
 end
-
--- ======== VM closure #2 (0 instruction(s)) ========
--- (no statements recovered from this closure)
-
--- ======== VM closure #3 (0 instruction(s)) ========
--- (no statements recovered from this closure)
-
--- ======== VM closure #4 (1 instruction(s)) ========
 do
-(o[4][o[6]])(_ua)
+local o = nil
+o = (w[4][w[6]][nil])
 end
-
--- ======== VM closure #5 (0 instruction(s)) ========
--- (no statements recovered from this closure)
-
--- ======== VM closure #6 (3 instruction(s)) ========
--- (no statements recovered from this closure)
-
--- ======== VM closure #7 (0 instruction(s)) ========
--- (no statements recovered from this closure)
-
--- ======== VM closure #8 (2 instruction(s)) ========
 do
--- upval:M[null] = binop:Y + (U + O + f) + T -- symbolic index write
--- upval:M[null] = binop:Y + (U + O + f) + T -- symbolic index write
-end
-
--- ======== VM closure #9 (4 instruction(s)) ========
--- (no statements recovered from this closure)
-
--- ======== VM closure #10 (4 instruction(s)) ========
-do
-local o = (w[4][w[6]][nil]);
--- null[null] = 246960459 -- symbolic index write
-(h[4][h[6]])(_ua)
-end
-
--- ======== VM closure #11 (388 instruction(s)) ========
-do
-local b = (T[L])
-T[4] = 5
-local L = 5
--- loop: 63 repeated pass(es), re-rolled
-for _i = 0, 62 do
+local b = nil
+local L = nil
 b = (T[L])
-T[(5 + _i)] = 5
-L = (6 + _i)
+T[4] = 5
+L = 5
+for _i = 0, 30 do
+b = (T[L])
+T[(5 + (_i * 2))] = 5
+L = (6 + (_i * 2))
+b = (T[L])
+T[(6 + (_i * 2))] = 5
+L = (7 + (_i * 2))
 end
--- loop: 64 repeated pass(es), re-rolled
-for _i = 0, 63 do
-(d[o[L]])(_ua)
-L = (69 + _i)
-end
+b = (T[L])
+T[67] = 5
+L = 132
 b = (T[L])
 T[132] = 5
 end
-
--- ======== VM closure #12 (16010 instruction(s)) ========
 do
-local v = true
-local w = (j[114](L) - v)
--- E = null -- nil-index
-local C = (w - w % 4)
-local Z = (C - 1)
+local v = nil
+local w = nil
+local C = nil
+local Z = nil
 local D = nil
 local F = nil
-local F = nil
-local F = nil
--- loop: 399 repeated pass(es), re-rolled
+v = true
+w = (j[114](L) - v)
+C = (w - w % 4)
+Z = (C - 1)
 for _i = 0, 398 do
 C = (Z + 0)
 D = ((_i * 4))
@@ -121,7 +73,6 @@ s[bit32.band] = (s[M])
 v = bit32.band
 s[M] = (s[v])
 s[bit32.band] = (s[M])
-buffer.writeu32(_ua)
 end
 C = (Z + 0)
 D = 1596
@@ -141,46 +92,27 @@ w = bit32.band
 s[M] = (s[w])
 s[bit32.band] = (s[M])
 end
-
--- ======== VM closure #13 (0 instruction(s)) ========
--- (no statements recovered from this closure)
-
--- ======== VM closure #14 (4 instruction(s)) ========
--- (no statements recovered from this closure)
-
--- ======== VM closure #15 (856 instruction(s)) ========
 do
 local U = nil
--- W = 2 -- nil-index
-local v = (o[1][w])
-local F = (h[-2][Y])
--- C = -1 -- nil-index
-local e = 0
-local f = (h[6])
-local O = buffer.readu8
-local T = (1 + U)
+local v = nil
+local F = nil
+local e = nil
+local f = nil
+local O = nil
+local T = nil
 local n = nil
--- loop: 63 repeated pass(es), re-rolled
+U = nil
+v = (o[1][w])
+F = (h[-2][Y])
+e = 0
+f = (h[6])
+O = buffer.readu8
+T = (1 + U)
 for _i = 0, 62 do
--- e = 5 -- nil-index
--- f = 3 -- nil-index
--- O = 2 -- nil-index
 T = (e + f)
 n = (f <= 0)
 f = (T >= O)
 e = (T <= O)
 O = (T >= O)
--- null[5] = binop:e + f -- symbolic index write
 end
--- true[139] = null -- symbolic index write
 end
-
--- ======== VM closure #16 (2 instruction(s)) ========
-do
--- null[5] = binop:e + f -- symbolic index write
--- null[5] = binop:e + f -- symbolic index write
-end
-
--- ======== VM closure #17 (11 instruction(s)) ========
--- (no statements recovered from this closure)
-
