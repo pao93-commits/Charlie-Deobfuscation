@@ -142,23 +142,26 @@ end
 
 -- Fold arithmetic/concatenation over literals so later stages see plain
 -- numbers regardless of NumbersToExpressions.
+--
+-- Keyed by kind *name* on purpose: AstKind values are the kind names, and this
+-- table is built when the module loads, before `bind` provides the Ast table.
 local binaryOps = {
-	[K.AddExpression] = function(a, b) return a + b end,
-	[K.SubExpression] = function(a, b) return a - b end,
-	[K.MulExpression] = function(a, b) return a * b end,
-	[K.DivExpression] = function(a, b) return a / b end,
-	[K.ModExpression] = function(a, b) return a % b end,
-	[K.PowExpression] = function(a, b) return a ^ b end,
-	[K.StrCatExpression] = function(a, b)
+	["AddExpression"] = function(a, b) return a + b end,
+	["SubExpression"] = function(a, b) return a - b end,
+	["MulExpression"] = function(a, b) return a * b end,
+	["DivExpression"] = function(a, b) return a / b end,
+	["ModExpression"] = function(a, b) return a % b end,
+	["PowExpression"] = function(a, b) return a ^ b end,
+	["StrCatExpression"] = function(a, b)
 		if type(a) == "string" and type(b) == "string" then return a .. b end
 		return nil
 	end,
-	[K.EqualsExpression] = function(a, b) return a == b end,
-	[K.NotEqualsExpression] = function(a, b) return a ~= b end,
-	[K.LessThanExpression] = function(a, b) return a < b end,
-	[K.GreaterThanExpression] = function(a, b) return a > b end,
-	[K.LessThanOrEqualsExpression] = function(a, b) return a <= b end,
-	[K.GreaterThanOrEqualsExpression] = function(a, b) return a >= b end,
+	["EqualsExpression"] = function(a, b) return a == b end,
+	["NotEqualsExpression"] = function(a, b) return a ~= b end,
+	["LessThanExpression"] = function(a, b) return a < b end,
+	["GreaterThanExpression"] = function(a, b) return a > b end,
+	["LessThanOrEqualsExpression"] = function(a, b) return a <= b end,
+	["GreaterThanOrEqualsExpression"] = function(a, b) return a >= b end,
 }
 
 function Astutil.constantNode(value)
