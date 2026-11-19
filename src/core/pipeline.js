@@ -16,7 +16,7 @@ const { loadDump, LTable, decodeValue } = require('./dump.js');
 const { Program } = require('./lifter.js');
 const { buildCaptures, healStubSlots } = require('./bindings.js');
 const backend = require('./backend.js');
-const { renderReadable } = require('./readable.js');
+const { renderLua } = require('./emitlua.js');
 const { parse } = require('./ast.js');
 
 // stage tracing for wedged-run diagnosis (PIPELINE_TRACE=1 -> stderr checkpoints)
@@ -545,20 +545,18 @@ function renderLifted(ir, report, o, best) {
     const stmts = [];
     for (const s of ir) {
       if (!s || typeof s !== 'object') continue;
-      // real statements pass through to the backend emitter unchanged
-      if (s.op === 'Set' || s.op === 'Call' || s.op === 'Return' || s.op === 'Unresolved') {
+      // real statements pass through to the emitter unchanged (SetIndex and
+      // GenericFor carry structure the emitter converts into real syntax)
+      if (s.op === 'Set' || s.op === 'Call' || s.op === 'Return' || s.op === 'Unresolved' || s.op === 'SetIndex' || s.op === 'GenericFor') {
         stmts.push(s);
-      } else if (s.op === 'GenericFor') {
-        stmts.push({ op: 'Unresolved', text: 'generic-for iteration (unresolved)', guard: false, __st: s.__st });
-      } else if (s.op === 'SetIndex') {
-        stmts.push({ op: 'Unresolved', text: `set index ${s.key} (symbolic)`, guard: false, __st: s.__st });
       } else {
         stmts.push({ op: 'Unresolved', text: JSON.stringify(s).slice(0, 120), guard: false, __st: s.__st });
       }
     }
     if (!stmts.length) return null;
-    // readable pass: per-instruction grouping, scratch collapse, loop
-    // re-rolling, unresolved cleanup; falls back to the flat renderer
+    // real-code emitter: converts the IR into valid, runnable Luau (symbolic
+    // markers unwrapped, loops re-rolled, mechanics omitted); falls back to
+    // the flat renderer on failure
     try {
       const meta = best ? {
         closures: (best.kept || []).map(pc => ({ vmIndex: pc.vmIndex, count: pc.ir.length })),
@@ -567,9 +565,9 @@ function renderLifted(ir, report, o, best) {
         unresolved: best.unresolved,
         real: stmts.filter(s => s.op === 'Set' || s.op === 'Call' || s.op === 'Return').length,
       } : null;
-      if (meta) return '-- Devirtualized by Luraph-Deob (readable pass)\n' + renderReadable(stmts, meta);
+      if (meta) return renderLua(stmts, meta);
     } catch (re) {
-      report.warnings.push(`readable render failed, flat fallback: ${re.message}`);
+      report.warnings.push(`real-code render failed, flat fallback: ${re.message}`);
     }
     const header = '-- Devirtualized by Luraph-Deob (experimental lifter)\n';
     const body = backend.renderProgram(stmts);

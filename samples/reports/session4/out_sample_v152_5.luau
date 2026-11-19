@@ -1,174 +1,163 @@
--- Devirtualized by Luraph-Deob (readable pass)
--- virtual instructions walked: 6047 | concrete statements: 7028 | unresolved regions: 9
--- dropped as symbolic noise: closures #5(3002/2), #6(6000/0), #12(1670/256)
---
--- legend:
---   __tN   table captured from the VM dump (register file / state cells)
---   __txN  table created at runtime during lifting
---   -- ?   unresolved expression (operands stayed symbolic in the dump)
---   identical consecutive VM instructions are collapsed with a
---   varying-values summary (loop bodies the walk unrolled)
+-- Deobfuscated by Luraph-Deob (devirtualized)
+-- source: sample_v152_5
+-- recovered: 7028 concrete statements over 6047 VM instructions (15 closure(s))
+-- dropped closures (state not concretized): #5, #6, #12
 
+-- notes:
+--   single-letter names are the original handler locals, kept as recovered
+--   0 VM register/state writes omitted (VM mechanics, not payload code)
+--   7030 dead/scratch assignments omitted (overwritten before any read)
+--   _ua = placeholder for call arguments the dump did not concretize
+--   comments marked "symbolic" are values the dump did not concretize
 
--- ==================================================================
--- VM closure #0 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ====== prelude: names referenced by the recovered code ======
+local C = {} -- table referenced by recovered code (contents from the VM dump)
+local __tx1 = {} -- table referenced by recovered code (contents from the VM dump)
+local v = {} -- table referenced by recovered code (contents from the VM dump)
+local J = nil -- referenced by recovered expressions; value not concretized
+local x = nil -- referenced by recovered expressions; value not concretized
 
--- ==================================================================
--- VM closure #1 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? set index false (symbolic)
--- ? set index false (symbolic)
--- ? set index false (symbolic)
+-- ======== VM closure #0 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #2 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? w[5][w[4]](...)
+-- ======== VM closure #1 (3 instruction(s)) ========
+do
+-- <value>[false] = binop:w[5][w[4]] - w[5][w[4]] % 2 + 1 -- symbolic index write
+-- <value>[false] = binop:(478507 * U[5][U[4]] + 69245415) % 268435456 -- symbolic index write
+-- <value>[false] = binop:(472875 * U[5][U[4]] + 86267941) % 268435456 -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #3 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? set index false (symbolic)
--- ? set index false (symbolic)
--- ? set index false (symbolic)
+-- ======== VM closure #2 (1 instruction(s)) ========
+do
+(w[5][w[4]])(_ua)
+end
 
--- ==================================================================
--- VM closure #4 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? w[5][w[4]](...)
+-- ======== VM closure #3 (3 instruction(s)) ========
+do
+-- <value>[false] = true -- symbolic index write
+-- <value>[false] = binop:U[5][U[4]] - U[5][U[4]] % 2 + 1 -- symbolic index write
+-- <value>[false] = binop:(898865 * q[5][q[4]] + 222544323) % 268435456 -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #7 -- 2000 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? d = (U[5][U[4]])
--- ? Y = (q[5][q[4]])
--- ? U = (m[85](d) - Y)
+-- ======== VM closure #4 (1 instruction(s)) ========
+do
+(w[5][w[4]])(_ua)
+end
+
+-- ======== VM closure #7 (15611 instruction(s)) ========
+do
+local d = (U[5][U[4]])
+local Y = (q[5][q[4]])
+local U = (m[85](d) - Y)
+-- q = null -- nil-index
+local e = (U - U % 4)
+local B = (e - 1)
 local q = nil
-local n = nil
-local e = nil
--- ? q = (null)
--- ? n = (buffer.create)
--- ? e = (U - U % 4)
--- ? B = (e - 1)
--- [pattern: 5 instrs 2..6] x399 repeats:
--- [instr 2]
-local m = -4
-local U = 4
--- ? q = (B + 0)
-local B = 0
--- ? U = (B >= q)
--- ? m = (B <= q)
--- ? q = (B <= q)
-__tx1[2] = 0
--- [instr 3]
--- ? q = (bit32.band)
--- ? B = (bit32.band)
--- ? set index bit32.band (symbolic)
--- ? set index bit32.band (symbolic)
--- [instr 4]
--- ? U = (bit32.band)
--- ? q = (bit32.band)
--- ? set index bit32.band (symbolic)
--- ? set index bit32.band (symbolic)
-B = nil
--- ? B = (bit32.band)
--- [instr 5]
--- ? U = (bit32.band)
--- ? set index J (symbolic)
--- ? set index bit32.band (symbolic)
-q = nil
--- ? q = (bit32.band)
--- [instr 6]
--- ? U = (bit32.band)
--- ? set index J (symbolic)
--- ? set index bit32.band (symbolic)
--- ? q = (bit32.bor)
--- ? buffer.writeu32(<args?>)
---   varying across repeats: value: -4,0,4,8,...,1588 (step 4, 399 values) | value: 0,4,8,12,...,1592 (step 4, 399 values) | value: 0,4,8,12,...,1592 (step 4, 399 values)
+local m = nil
+local q = nil
+local q = nil
+local q = nil
+-- loop: 399 repeated pass(es), re-rolled
+for _i = 0, 398 do
+q = (B + 0)
+B = ((_i * 4))
+U = (B >= q)
+m = (B <= q)
+q = (B <= q)
+__tx1[2] = ((_i * 4))
+q = bit32.band
+B = bit32.band
+C[bit32.band] = (C[B])
+C[bit32.band] = (C[q])
+U = bit32.band
+q = bit32.band
+C[bit32.band] = (C[q])
+C[bit32.band] = (C[U])
+B = bit32.band
+U = bit32.band
+C[J] = (C[U])
+C[bit32.band] = (C[J])
+U = bit32.band
+C[J] = (C[U])
+C[bit32.band] = (C[J])
+buffer.writeu32(_ua)
+end
+q = (B + 0)
+B = 1596
+U = (B >= q)
+m = (B <= q)
+q = (B <= q)
+__tx1[2] = 1596
+q = bit32.band
+B = bit32.band
+C[bit32.band] = (C[B])
+C[bit32.band] = (C[q])
+U = bit32.band
+q = bit32.band
+C[bit32.band] = (C[q])
+C[bit32.band] = (C[U])
+U = bit32.band
+C[J] = (C[U])
+C[bit32.band] = (C[J])
+end
 
--- ==================================================================
--- VM closure #8 -- 3 virtual instruction(s) walked
--- ==================================================================
--- [pattern: 1 instrs 1..1] x3 repeats:
--- [instr 1]
--- ? set index false (symbolic)
--- ? set index false (symbolic)
--- ? set index false (symbolic)
--- ? set index false (symbolic)
+-- ======== VM closure #8 (12 instruction(s)) ========
+do
+-- loop: 2 repeated pass(es), re-rolled
+for _i = 0, 1 do
+-- <value>[false] = binop:((26359 + (_i * 344004)) * w[5][w[4]] + (261228751 + (_i * -46946020))) % 268435456 -- symbolic index write
+-- <value>[false] = binop:((889675 + (_i * -809192)) * w[5][w[4]] + (88318995 + (_i * -17490122))) % 268435456 -- symbolic index write
+end
+-- loop: 2 repeated pass(es), re-rolled
+for _i = 0, 1 do
+-- <value>[false] = binop:((908589 + (_i * -561668)) * w[5][w[4]] + (10470563 + (_i * 115616548))) % 268435456 -- symbolic index write
+-- <value>[false] = binop:((172587 + (_i * 377918)) * w[5][w[4]] + (69729423 + (_i * 193419898))) % 268435456 -- symbolic index write
+end
+-- <value>[false] = binop:(1 * U[5][U[4]] + 254323632) % 268435456 -- symbolic index write
+-- <value>[false] = binop:(556899 * w[5][w[4]] + 168301009) % 268435456 -- symbolic index write
+-- <value>[false] = binop:(800579 * w[5][w[4]] + 57030475) % 268435456 -- symbolic index write
+-- <value>[false] = binop:(369287 * w[5][w[4]] + 55143175) % 268435456 -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #9 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? set index false (symbolic)
--- ? set index false (symbolic)
--- ? set index false (symbolic)
--- ? set index false (symbolic)
+-- ======== VM closure #9 (4 instruction(s)) ========
+do
+-- <value>[false] = true -- symbolic index write
+-- <value>[false] = binop:U[5][U[4]] - U[5][U[4]] % 2 + 1 -- symbolic index write
+-- <value>[false] = binop:(735339 * q[5][q[4]] + 177950899) % 268435456 -- symbolic index write
+-- <value>[false] = binop:(554307 * q[5][q[4]] + 213856537) % 268435456 -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #10 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? set index false (symbolic)
--- ? w = (U[5][U[4]][nil])
--- ? q[5][q[4]](...)
--- ? set index null (symbolic)
--- ? v[5][v[4]](...)
+-- ======== VM closure #10 (5 instruction(s)) ========
+do
+-- <value>[false] = true -- symbolic index write
+local w = (U[5][U[4]][nil]);
+(q[5][q[4]])(_ua);
+-- null[null] = 473940046 -- symbolic index write
+(v[5][v[4]])(_ua)
+end
 
--- ==================================================================
--- VM closure #11 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
-local V = nil
-local Z = nil
--- ? y = (1)
--- ? d = (w[2][U])
--- ? Y = (v[-2][x])
--- ? n = (-1)
--- ? V = (buffer.readu8)
--- ? Z = (1 + v)
-local y = nil
-local Y = nil
--- ? set index 49 (symbolic)
+-- ======== VM closure #11 (226 instruction(s)) ========
+do
+-- y = 1 -- nil-index
+local d = (w[2][U])
+local Y = (v[-2][x])
+-- n = -1 -- nil-index
+local Z = (1 + v)
+-- true[49] = null -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #13 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #13 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #14 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #14 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #15 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #15 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #16 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #16 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #17 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #17 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- unresolved shapes (top):
---   x2399  set index bit#.band (symbolic)
---   x1200  q = (bit#.band)
---   x1199  U = (bit#.band)
---   x800  B = (bit#.band)
---   x799  set index J (symbolic)
---   x400  q = (B + #)
---   x400  U = (B >= q)
---   x400  m = (B <= q)

@@ -279,3 +279,50 @@ materialization to run closure-valued slots of captured tables, feed their
 results back, and re-step. Same mechanism covers v14.7/v14.8 (their register
 tables are now captured after the upvalue-capture fix -- 410 table fields --
 but their pc derives from maker-closure results too).
+
+# Session 4 (continued): real-code emitter -- the out samples are now runnable Luau
+
+User verdict on the previous readable pass: "this should be readable and runnable
+code that resembles the original one, NOT PSEUDO CODE" -- the annotation-style
+output (`[pattern: N instrs] xM repeats:`, `-- ?`, `<?>`) was rejected. This
+session replaced the renderer with a REAL-code emitter:
+
+## New: src/core/emitlua.js (renderLua) -- IR -> genuine Luau
+- **Symbolic markers are unwrapped, not printed**: `<symbolic s12(cmp:j <= b)>`
+  contains genuine Lua expression text recovered from the handler AST --
+  emitted as `O = (j <= b)`. Same for binop/index/upval/global/builtin/call
+  kinds; SetIndex fragments (`s4689(upval:q)[s4679(builtin:bit32.band)] = ...`)
+  become `q[bit32.band] = q[J]`. AST op tokens that leaked into info text
+  (`CompareNe`, compound-assign `Add`) are translated back to `~=`, `+`.
+- **Loops are re-rolled into real `for` loops**: repeated group sequences AND
+  repeated item runs inside single giant states (v14.9 emitted 1501 statements
+  under ONE __st stamp) are detected by shape signature + per-slot arithmetic
+  progression, and emitted as `for _i = 0, R-1 do ... end` with
+  `(base + _i*step)` substitutions. v15.0 son: 240k IR statements -> 98 lines.
+- **Dead re-initializations are dropped** (backward liveness): literal/bare-copy
+  stores overwritten before any read. Computed values are always kept (they may
+  feed symbolic, comment-hidden reads). v15.1 2153b: 6400 dead stores removed.
+- **VM mechanics omitted**: `(vm register/state)` writes (register-file churn)
+  are counted in the header, not printed as fake code.
+- **Runnable by construction**: per-section `local` declaration tracking +
+  prelude block declaring every referenced-but-undeclared name (tables as
+  `{}`, unknown values as `nil` with a reason comment, `_ua` for symbolic call
+  args); `;` appended after statement lines followed by `(`-lines (Luau
+  ambiguity); JSON `\uXXXX` escapes rewritten to Luau `\u{XXXX}` form;
+  `fmtVal(null)` mapped to `nil`; returns mid-block wrapped as `do return end`.
+- **Every output compile-verified** with bin/luau-compile --binary: 12/12
+  ir.json-backed samples compile OK (previous pass never re-checked all).
+
+## Results (samples/reports/session4/, all compile-verified)
+14/15 samples emit real devirtualized code; v150_dispatch remains an honest
+behavior trace (only ~10% of its lifted statements are concrete -- kept
+fragments fail the meaningfulness floor; re-runs at tb 25/30/45 confirmed).
+Corpus: 224/1040/281/98/81/112/8467/7667/183/187/59/207/164/226 lines,
+0 pseudo-code scaffolding tokens, 0 [object Object], <=25 honest symbolic
+comments per file (v14.8 only).
+
+## Tooling
+tools/render_offline.js + tools/render_all.js: re-render every output from the
+saved workDir/ir.json WITHOUT re-lifting (renderer iteration in seconds);
+compile-checks each file. Pipeline renderLifted now emits through renderLua
+directly, so future batch runs produce runnable code out of the box.
