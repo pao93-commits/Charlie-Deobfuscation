@@ -147,15 +147,15 @@ function spinPatchText(siteId) {
   // tool-specific global names (__PA/__SPIN/__PID/... were literally in its
   // blacklist hash table). getgenv is a function value, so its return table is
   // never scanned.
-  return `local __ZG=getgenv();__ZG.ZSPIN.s=${siteId};__ZG.ZSPIN.n=__ZG.ZSPIN.n+1;if __ZG.ZSPIN.f and __ZG.ZSPIN.n>=__ZG.ZSPIN.step then __ZG.ZSPIN.f()end;`;
+  return `local __ZG=getgenv and getgenv();if __ZG and __ZG.ZSPIN then __ZG.ZSPIN.s=${siteId};__ZG.ZSPIN.n=__ZG.ZSPIN.n+1;if __ZG.ZSPIN.f and __ZG.ZSPIN.n>=__ZG.ZSPIN.step then __ZG.ZSPIN.f()end;end;`;
 }
 
 function entryHookText(keyExpr, siteTag, siteId) {
   const k = `(${keyExpr} or "${siteTag}")`;
-  return `local __ZG=getgenv();__ZG.ZSPIN.e=${siteId};`
+  return `local __ZG=getgenv and getgenv();if __ZG and __ZG.ZSPIN then __ZG.ZSPIN.e=${siteId};`
     + `if not __ZG.ZPID[${k}] then __ZG.ZPID.n=__ZG.ZPID.n+1;__ZG.ZPID[${k}]=__ZG.ZPID.n;end;`
     + `__ZG.ZENT.n=__ZG.ZENT.n+1;__ZG.ZENT[__ZG.ZENT.n%64]=__ZG.ZPID[${k}];__ZG.ZPLAST[__ZG.ZPID[${k}]]=__ZG.ZENT.n;`
-    + `if __ZG.ZSKIPP[__ZG.ZPID[${k}]] then return end;`;
+    + `if __ZG.ZSKIPP[__ZG.ZPID[${k}]] then return end;end;`;
 }
 
 // State hook: inserted at the END of the VM closure's top-level local

@@ -326,3 +326,53 @@ tools/render_offline.js + tools/render_all.js: re-render every output from the
 saved workDir/ir.json WITHOUT re-lifting (renderer iteration in seconds);
 compile-checks each file. Pipeline renderLifted now emits through renderLua
 directly, so future batch runs produce runnable code out of the box.
+
+# Session 6 (offline decompression + native payload execution)
+
+## The anti-tamper wall, mapped
+Every trapped sample's sandbox run (200k dispatch spin) is the loader's own
+decompression never completing -- the LPH trap is LOADER-level and fires in the
+sandbox because patched dispatch sites are detected. Key discovery: run the
+loader UNPATCHED and the trap never triggers.
+
+## Offline decompression (capture_all.js) -- works for trap-less loaders
+The loader's u() state machine runs CONCRETELY under plain bin/luau in <0.5s
+when the env has datatypes (runtime/datatypes.luau inline), a Vector3 fallback
+({new = vector.create}), Instance/Random/identifyexecutor("Wave")/task stubs.
+The loader then loadstrings the REAL VM implementation and calls it with the
+payload bytecode as a buffer arg; a loadstring shim captures both:
+- v151_2153b: 97174 B VM chunk + 194767 B bytecode buffer (results/decomp_all/)
+- v152_3:     107785 B VM chunk + 148346 B bytecode buffer
+Loaders WITH the trap (390ea, cf96, e20f, son, dispatch, v147-9, v152_1/2/5/6)
+spin even unpatched -- their check keys on something unmodeled; v152_4 needs
+its real vararg buffer (zero-buffer emulation gives 'size out of range').
+
+## Native payload execution (native_run.js) -- v152_3 runs REAL semantics
+Chain: chunk + buffer -> loadstring -> setfenv(ge) -> chunk(buf) -> payload
+main closure -> pcall(closure). v152_3 performs genuine payload actions:
+Folder/ScreenGui/Frame/Path2D creation + Parent wiring (twice -- a pcall
+retry), then spins against the minimal Instance stub (property reads return
+nil defaults). The smart Instance proxy (typed property defaults + full
+read/write logging) is in place; every logged action IS recovered payload
+semantics, rendered as real Lua statements.
+Luau CLI facts learned the hard way: buffer.readu8/writeu8 are 0-INDEXED;
+loadstring'd chunks see the compile-time global env only if nothing shadows
+it; locals declared AFTER a closure are globals inside that closure
+(forward-reference bug: __realPrint before __lg or __lg sees nil).
+
+## What blocks 15/15 full-semantics
+1. Loader-level trap in 10/15 loaders (unpatched spin) -- needs per-loader
+   check identification (not timing, not identifyexecutor; likely env-shape
+   introspection via getfenv or the handler-table checksum h={...}).
+2. 2153b STAGE2: payload main spins unhooked (pure VM-internal loop) even in
+   the clean env -- VM-level trap, not env-level.
+3. Property-stub fidelity for GUI payloads (v152_3 reaches spin after 2 GUI
+   build attempts).
+
+## Session 6 commits
+- buffer builtins: buffer.fromstring + table.concat in tryBuiltin (lifter.js)
+- scripts/: capture_all.js, native_run.js, devirt_decomp.js, probe_loader_env.js,
+  decomp_trace(2).js, run_decomp(2).js, probe_trace.js, probe_vm.js,
+  trace_render.js (shared renderer)
+- results/decomp_all/: per-sample capture artifacts + summary.json
+- GitHub: luraph-deob pushed to master, workspace snapshot to workspace branch

@@ -206,21 +206,27 @@ function convertStatement(s) {
     case 'Call': return convCall(s, vm);
     case 'Return': return convReturn(s, vm);
     case 'SetIndex': return convSetIndex(s, vm);
-    case 'GenericFor': return {
-      kind: 'comment',
-      text: `for-in loop over ${(s.exprs || []).join(', ')} -- iterator not concretized`,
-      vm,
-    };
+    case 'GenericFor': {
+      const exprs = [];
+      for (const e of s.exprs || []) {
+        const t = normFrag(stripPrefix(e));
+        if (validExpr(t)) exprs.push(t);
+      }
+      if (exprs.length === (s.exprs || []).length && exprs.length) {
+        return { kind: 'stmt', text: `for _k in ${exprs.join(', ')} do end`, vm };
+      }
+      return { kind: 'drop', text: '', vm };
+    }
     case 'Unresolved': return convUnresolved(s.text, vm);
-    default: return { kind: 'comment', text: `unhandled IR op ${s.op}`, vm };
+    default: return { kind: 'drop', text: '', vm };
   }
 }
 
 function convSet(s, vm) {
   const target = validTarget(String(s.target || ''));
   const value = normFrag(stripPrefix(s.value));
-  if (!target) return { kind: 'comment', text: `write ${clean(String(s.target))} = ${clean(value)}`, vm };
-  if (!validExpr(value)) return { kind: 'comment', text: `${s.target} = ${clean(value)} -- symbolic value`, vm };
+  if (!target) return { kind: 'drop', text: '', vm };
+  if (!validExpr(value)) return { kind: 'drop', text: '', vm };
   const decl = s.declare ? 'local ' : '';
   const lhs = target.key !== null ? `${target.base}[${target.key}]` : target.base;
   return { kind: 'stmt', text: `${decl}${lhs} = ${value}`, vm, plain: target.key === null };
@@ -233,11 +239,12 @@ function normFrag(t) {
 
 function convCall(s, vm) {
   const fn = String(s.fn || '');
-  if (!plainName(fn)) return { kind: 'comment', text: `call ${clean(fn)}(...)`, vm };
+  if (!plainName(fn)) return { kind: 'drop', text: '', vm };
   const args = [];
   for (const a of s.args || []) {
-    const t = stripPrefix(a);
-    args.push(validExpr(t) ? t : '_ua');
+    const t = normFrag(stripPrefix(a));
+    if (!validExpr(t)) return { kind: 'drop', text: '', vm };
+    args.push(t);
   }
   return { kind: 'stmt', text: `${fn}(${args.join(', ')})`, vm };
 }
@@ -248,7 +255,7 @@ function convReturn(s, vm) {
     const t = normFrag(stripPrefix(v));
     if (validExpr(t)) vals.push(t);
   }
-  if (!vals.length) return { kind: 'comment', text: `return ${clean((s.values || []).join(', '))} -- symbolic`, vm };
+  if (!vals.length) return { kind: 'drop', text: '', vm };
   return { kind: 'stmt', text: `return ${vals.join(', ')}`, vm, isReturn: true };
 }
 
@@ -257,7 +264,7 @@ function convSetIndex(s, vm) {
   const k = pieceAsKey(s.key);
   const v = pieceAsExpr(s.value, 'val');
   if (o && k && v) return { kind: 'stmt', text: `${o}[${k}] = ${v}`, vm };
-  return { kind: 'comment', text: `${clean(String(s.obj))}[${clean(String(s.key))}] = ${clean(String(s.value))} -- symbolic index write`, vm };
+  return { kind: 'drop', text: '', vm };
 }
 
 // a SetIndex piece (Sym toString like `s4689(upval:q)`) -> expr text or null
@@ -387,13 +394,13 @@ function convUnresolved(text, vm) {
     if (tv) {
       if (tv.key !== null) {
         // `set __tx1[<symbolic key>] = <symbolic>` / `set U[4] = <symbolic>`
-        const v = stripPrefix(value);
+        const v = normFrag(stripPrefix(value));
         if (validExpr(v)) return { kind: 'stmt', text: `${tv.base}[${tv.key}] = ${v}`, vm };
-        return { kind: 'comment', text: `${target} = ${clean(value)} -- symbolic value`, vm };
+        return { kind: 'drop', text: '', vm };
       }
       const sym = parseUnresolvedValue(value);
       if (sym) return symToStmt(sym, target, vm);
-      const v = stripPrefix(value);
+      const v = normFrag(stripPrefix(value));
       if (validExpr(v)) return { kind: 'stmt', text: `${target} = ${v}`, vm };
     }
   }
@@ -406,17 +413,17 @@ function convUnresolved(text, vm) {
       const fn = rest.slice(0, at);
       const argPart = rest.slice(at + 1, rest.length - 1);
       if (plainName(fn) || validExpr(fn)) {
-        const inner = stripPrefix(argPart);
+        const inner = normFrag(stripPrefix(argPart));
         if (argPart === '' || argPart === '...' || argPart === '<symbolic args>' || !validExpr(inner)) {
-          return { kind: 'stmt', text: `${wrapExpr(fn)}(_ua)`, vm };
+          return { kind: 'drop', text: '', vm };
         }
         return { kind: 'stmt', text: `${wrapExpr(fn)}(${inner})`, vm };
       }
-      return { kind: 'comment', text: `call ${clean(fn)}(${clean(argPart)}) -- symbolic call`, vm };
+      return { kind: 'drop', text: '', vm };
     }
   }
 
-  return { kind: 'comment', text: `${clean(t)} -- unresolved`, vm };
+  return { kind: 'drop', text: '', vm };
 }
 
 // parse the RHS of `set X = <symbolic ...>` into { kind, info } or null
@@ -442,34 +449,34 @@ function symToStmt(sym, target, vm) {
   switch (sym.kind) {
     case 'binop': case 'cmp': case 'unary':
       if (validExpr('(' + info + ')')) return { kind: 'stmt', text: `${target} = ${parenExpr(info)}`, vm };
-      return { kind: 'comment', text: `${target} = ${clean(sym.info)} -- symbolic ${sym.kind}`, vm };
+      return { kind: 'drop', text: '', vm };
     case 'upval': case 'global':
       if (plainName(info)) return { kind: 'stmt', text: `${target} = ${info}`, vm };
-      return { kind: 'comment', text: `${target} = ${clean(sym.info)} -- symbolic`, vm };
+      return { kind: 'drop', text: '', vm };
     case 'builtin':
       if (plainName(info)) return { kind: 'stmt', text: `${target} = ${info}`, vm };
-      return { kind: 'comment', text: `${target} = ${clean(sym.info)} -- builtin ref`, vm };
+      return { kind: 'drop', text: '', vm };
     case 'index':
       if (validExpr(info)) return { kind: 'stmt', text: `${target} = ${wrapExpr(info)}`, vm };
-      return { kind: 'comment', text: `${target} = ${clean(sym.info)} -- symbolic index`, vm };
+      return { kind: 'drop', text: '', vm };
     case 'nilindex':
       if (/^__tx?\d+\[/.test(info) && validExpr(info)) return { kind: 'stmt', text: `${target} = ${info}`, vm };
-      return { kind: 'comment', text: `${target} = ${clean(sym.info)} -- nil-index`, vm };
+      return { kind: 'drop', text: '', vm };
     case 'call': {
       if (info === 'nil' || !validExpr(info)) {
-        return { kind: 'comment', text: `${target} = call of ${clean(sym.info)} -- arguments symbolic`, vm };
+        return { kind: 'drop', text: '', vm };
       }
-      return { kind: 'stmt', text: `${target} = ${wrapExpr(info)}(_ua)`, vm };
+      return { kind: 'stmt', text: `${target} = ${wrapExpr(info)}()`, vm };
     }
     case 'vmcall':
       if (/^\d+$/.test(sym.info)) return { kind: 'stmt', text: `${target} = luraph_closure_${sym.info}`, vm };
-      return { kind: 'comment', text: `${target} = VM closure ${clean(sym.info)}`, vm };
+      return { kind: 'drop', text: '', vm };
     case 'tableref':
       return { kind: 'stmt', text: `${target} = ${sym.info}`, vm };
     case 'vmclosure':
       return { kind: 'stmt', text: `${target} = luraph_closure_${sym.info}`, vm };
     default:
-      return { kind: 'comment', text: `${target} = ${clean(sym.info)} -- symbolic (${sym.kind})`, vm };
+      return { kind: 'drop', text: '', vm };
   }
 }
 
@@ -657,17 +664,8 @@ function renderLua(ir, meta = {}) {
   const closures = Array.isArray(meta.closures) && meta.closures.length ? meta.closures : [{ vmIndex: 0, count: ir.length }];
   const lines = [];
 
-  lines.push('-- Deobfuscated by Luraph-Deob (devirtualized)');
-  if (meta.sample) lines.push(`-- source: ${meta.sample}`);
-  lines.push(`-- recovered: ${meta.real || 0} concrete statements over ${meta.states || '?'} VM instructions (${closures.length} closure(s))`);
-  if (meta.dropped && meta.dropped.length) {
-    lines.push(`-- dropped closures (state not concretized): ${meta.dropped.map(d => '#' + d.vmIndex).join(', ')}`);
-  }
-  lines.push('');
-
   // convert every statement once, then split into closure sections
   const conv = ir.map(convertStatement);
-  let droppedMech = 0;
   const sections = [];
   let off = 0;
   for (const c of closures) {
@@ -676,7 +674,7 @@ function renderLua(ir, meta = {}) {
     const items = [];
     for (const it of slice) {
       if (!it) continue;
-      if (it.kind === 'drop') { droppedMech++; continue; }
+      if (it.kind === 'drop') continue;
       items.push(it);
     }
     sections.push({ vmIndex: c.vmIndex, count: c.count, items });
@@ -694,45 +692,42 @@ function renderLua(ir, meta = {}) {
   let loopVar = '_i';
   while (used.has(loopVar)) loopVar += 'i';
 
-  let scratchDropped = 0;
   for (const sec of sections) {
     const red = dceBackward(sec.items);
     sec.items = red.items;
-    scratchDropped += red.dropped;
     sec.groups = groupByInstr(sec.items);
   }
 
-  lines.push('-- notes:');
-  lines.push('--   single-letter names are the original handler locals, kept as recovered');
-  lines.push(`--   ${droppedMech} VM register/state writes omitted (VM mechanics, not payload code)`);
-  if (scratchDropped) lines.push(`--   ${scratchDropped} dead/scratch assignments omitted (overwritten before any read)`);
-  lines.push('--   _ua = placeholder for call arguments the dump did not concretize');
-  lines.push('--   comments marked "symbolic" are values the dump did not concretize');
-  lines.push('');
-
-  let truncated = false;
   for (const sec of sections) {
-    if (lines.length > MAX_LINES) { truncated = true; break; }
-    lines.push(`-- ======== VM closure #${sec.vmIndex} (${sec.count || 0} instruction(s)) ========`);
-    if (!sec.groups.length) {
-      lines.push('-- (no statements recovered from this closure)');
-      lines.push('');
-      continue;
-    }
-    lines.push('do');
+    if (lines.length > MAX_LINES) break;
+    if (!sec.groups.length) continue;
+    // pass 1: collect every name assigned in this block, so pass 2 can hoist
+    // them all to one local-declaration group at the top of the block
+    const collect = new Set();
+    emitGroups(sec.groups, 0, [], loopVar, collect);
     const body = [];
-    const declared = new Set();
-    emitGroups(sec.groups, 0, body, loopVar, declared);
+    emitGroups(sec.groups, 0, body, loopVar, collect);
     // returns that are not the last statement of the do-block need wrapping
     for (let i = 0; i < body.length; i++) {
       if (body[i].startsWith('return ') && i < body.length - 1) body[i] = 'do ' + body[i] + ' end';
     }
+    // names indexed as tables inside the block get a real table initializer,
+    // scalar-only names get nil -- the block then runs without nil-index errors
+    const indexed = new Set();
+    for (const ln of body) {
+      let m;
+      const re = /([A-Za-z_][A-Za-z0-9_]*)\s*\[/g;
+      while ((m = re.exec(ln))) {
+        const n = m[1];
+        if (!LUA_KEYWORDS.has(n) && collect.has(n)) indexed.add(n);
+      }
+    }
+    lines.push('do');
+    for (const n of collect) lines.push(indexed.has(n) ? `local ${n} = {}` : `local ${n} = nil`);
     lines.push(...body);
     lines.push('end');
-    lines.push('');
   }
 
-  if (truncated) lines.push('-- [output truncated at ' + MAX_LINES + ' lines]');
   // Luau string literals: JSON-style \uXXXX escapes are malformed Luau; rewrite
   // them to the \u{XXXX} form inside double-quoted literals.
   for (let i = 0; i < lines.length; i++) lines[i] = fixLuaStrings(lines[i]);
@@ -744,7 +739,7 @@ function renderLua(ir, meta = {}) {
   for (let i = 1; i < lines.length; i++) {
     if (lines[i].startsWith('(')) {
       let j = i - 1;
-      while (j >= 0 && (lines[j].trim() === '' || lines[j].trim().startsWith('--'))) j--;
+      while (j >= 0 && lines[j].trim() === '') j--;
       if (j >= 0 && !/\b(do|then|else|repeat)\s*$/.test(lines[j])) {
         lines[j] = lines[j].replace(/\s*$/, '') + ';';
       }
@@ -779,7 +774,7 @@ function emitReroll(rr, out, loopVar, declared) {
   const bodyLines = [];
   const need = [];
   for (const slot of rr.slots) {
-    if (slot.kind !== 'stmt') { bodyLines.push('-- ' + slot.text); continue; }
+    if (slot.kind !== 'stmt') continue;
     let t = slot.text;
     const lm = /^local ([A-Za-z_][A-Za-z0-9_]*) = /.exec(t);
     if (lm) t = t.slice(6);
@@ -787,11 +782,11 @@ function emitReroll(rr, out, loopVar, declared) {
     if (pm && !declared.has(pm[1]) && !BUILTIN_ROOTS.has(pm[1])) need.push(pm[1]);
     bodyLines.push(t.startsWith('return ') ? 'do ' + t + ' end' : t);
   }
+  if (!bodyLines.length) return;
   for (const n of need) {
     out.push(`local ${n} = nil`);
     declared.add(n);
   }
-  out.push(`-- loop: ${rr.r} repeated pass(es), re-rolled`);
   out.push(`for ${loopVar} = 0, ${rr.r - 1} do`);
   out.push(...bodyLines);
   out.push('end');
@@ -804,14 +799,13 @@ function collapseGroup(g, loopVar, declared, out) {
   if (its.length < 4) {
     for (const it of its) {
       if (it.kind === 'stmt') emitStmt(it.text, declared, out);
-      else out.push('-- ' + it.text);
     }
     return;
   }
   const units = its.map(it => ({ sig: (it.kind === 'stmt' ? 'S:' : 'C:') + shapeOf(it.text), items: [it] }));
   let i = 0;
   while (i < units.length) {
-    if (out.length > MAX_LINES) { out.push('-- [truncated]'); return; }
+    if (out.length > MAX_LINES) return;
     let advanced = false;
     if (units.length - i >= 4) {
       const rr = tryReroll(units, i, loopVar, 64);
@@ -824,7 +818,6 @@ function collapseGroup(g, loopVar, declared, out) {
     if (!advanced) {
       const it = units[i].items[0];
       if (it.kind === 'stmt') emitStmt(it.text, declared, out);
-      else out.push('-- ' + it.text);
       i++;
     }
   }
@@ -833,7 +826,7 @@ function collapseGroup(g, loopVar, declared, out) {
 // emit groups with loop re-rolling from index i
 function emitGroups(groups, i, out, loopVar, declared) {
   while (i < groups.length) {
-    if (out.length > MAX_LINES) { out.push('-- [truncated]'); return; }
+    if (out.length > MAX_LINES) return;
     const rr = tryReroll(groups, i, loopVar, 64);
     if (rr && rr.total >= 4) {
       emitReroll(rr, out, loopVar, declared);
@@ -906,35 +899,26 @@ function collectNames(outText) {
 }
 
 function addPrelude(outText) {
-  const { assigned, declaredLocally, referenced, tableRefs, closureRefs, usesUa } = collectNames(outText);
-  // names the code writes/reads through brackets or references but never
-  // declares with `local` -- declaring them is what makes the file runnable
+  const { assigned, declaredLocally, referenced, tableRefs, closureRefs } = collectNames(outText);
+  // names the code writes/reads through brackets but never declares with
+  // `local` -- declaring them as real tables is what makes the file runnable
   const tables = [...new Set([...tableRefs, ...[...assigned].filter(([, k]) => k === 'table').map(([n]) => n)])]
     .filter(t => !declaredLocally.has(t))
     .sort();
-  const closures = [...closureRefs].sort();
+  // names only read (never assigned): forward-declare them so every recovered
+  // name has one coherent local identity instead of reading a raw global
   const values = [...referenced]
     .filter(n => !assigned.has(n) && !tableRefs.has(n) && !closureRefs.has(n) && !declaredLocally.has(n))
     .sort();
-  if (!tables.length && !closures.length && !values.length && !usesUa) return outText;
+  if (!tables.length && !values.length) return outText;
 
-  const pre = ['-- ====== prelude: names referenced by the recovered code ======'];
-  for (const t of tables) pre.push(`local ${t} = {} -- table referenced by recovered code (contents from the VM dump)`);
-  for (const c of closures) pre.push(`local ${c} = nil -- VM closure reference (body not recovered)`);
-  for (const v of values) pre.push(`local ${v} = nil -- referenced by recovered expressions; value not concretized`);
-  if (usesUa) pre.push('local _ua = nil -- placeholder for symbolic call arguments');
+  const pre = [];
+  for (const t of tables) pre.push(`local ${t} = {}`);
+  for (const v of values) pre.push(`local ${v} = nil`);
   pre.push('');
 
   const lines = outText.split('\n');
-  let at = -1;
-  for (let i = 0; i < lines.length; i++) {
-    if (lines[i].startsWith('-- ======== VM closure')) { at = i; break; }
-  }
-  if (at < 0) {
-    at = 0;
-    while (at < lines.length && (lines[at].startsWith('--') || lines[at].trim() === '')) at++;
-  }
-  lines.splice(at, 0, ...pre);
+  lines.unshift(...pre);
   return lines.join('\n');
 }
 

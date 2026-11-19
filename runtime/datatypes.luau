@@ -465,8 +465,10 @@ function UDim2Lib.fromOffset(x, y) return newUDim2({ x = udim(0, x), y = udim(0,
 
 local newCP = valueType("Path2DControlPoint", function(f, k)
         if k == "Position" then return f.p end
-        if k == "LeftTangent" then return f.l end
-        if k == "RightTangent" then return f.r end
+        -- Roblox ships both name pairs over time: Left/RightControl and
+        -- Left/RightTangent -- expose whichever the caller asks for
+        if k == "LeftControl" or k == "LeftTangent" then return f.l end
+        if k == "RightControl" or k == "RightTangent" then return f.r end
         return nil
 end, {
         __eq = function(a, b)
