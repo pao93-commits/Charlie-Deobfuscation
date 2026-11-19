@@ -666,6 +666,23 @@ function tryBuiltin(name, args) {
     return [out];
   }
   if (name === 'string.rep') return [String(args[0]).repeat(Math.min(1e5, num(1) || 0))];
+  if (name === 'buffer.fromstring') {
+    const s = String(args[0] ?? '');
+    const bytes = Buffer.alloc(s.length);
+    for (let i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i) & 0xff;
+    return [new Buf(-1, bytes)];
+  }
+  if (name === 'table.concat') {
+    const t = args[0];
+    if (t instanceof LTable) {
+      const sep = typeof args[1] === 'string' ? args[1] : '';
+      const n = typeof t.get('n') === 'number' ? t.get('n') : t.arr.size;
+      let out = '';
+      for (let i = 1; i <= n; i++) { const v = t.get(i); if (typeof v === 'string') out += (i > 1 ? sep : '') + v; }
+      return [out];
+    }
+    return [null];
+  }
   // buffer library: real semantics over captured/created Bufs -- the VM reads
   // its bytecode through these, so concrete bytes are what makes the lift
   // concrete. Symbolic buffers (Sym) are refused by the guard above.
