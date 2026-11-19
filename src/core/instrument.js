@@ -142,15 +142,20 @@ function nextSite(name) {
 }
 
 function spinPatchText(siteId) {
-  return `__SPIN.s=${siteId};__SPIN.n=__SPIN.n+1;if __SPIN.f and __SPIN.n>=__SPIN.step then __SPIN.f()end;`;
+  // nil-guarded: the payload's runner runs in its own env (built by the machine
+  // via setmetatable), where __SPIN is absent -- the hooks must no-op there or
+  // they crash the runner's first dispatch (attempt to index nil with 'e')
+  return `if __SPIN then __SPIN.s=${siteId};__SPIN.n=__SPIN.n+1;if __SPIN.f and __SPIN.n>=__SPIN.step then __SPIN.f()end;end;`;
 }
 
 function entryHookText(keyExpr, siteTag, siteId) {
   const k = `(${keyExpr} or "${siteTag}")`;
-  return `__SPIN.e=${siteId};`
+  return `if __SPIN then __SPIN.e=${siteId};end;`
+    + `if __PID then `
     + `if not __PID[${k}] then __PID.n=__PID.n+1;__PID[${k}]=__PID.n;end;`
     + `__ENT.n=__ENT.n+1;__ENT[__ENT.n%64]=__PID[${k}];__PLAST[__PID[${k}]]=__ENT.n;`
-    + `if __SKIPP[__PID[${k}]] then return end;`;
+    + `if __SKIPP[__PID[${k}]] then return end;`
+    + `end;`;
 }
 
 // State hook: inserted at the END of the VM closure's top-level local
@@ -169,7 +174,7 @@ function stateHookText(protoExpr, localNames, siteId = 1) {
   const key = `(${protoExpr})`;
   const ctr = `qn${siteId}`;
   const sets = localNames.map(n => `__PA[${key}]['q${siteId * 100}'..__PA[${key}].${ctr}..'_${n}']=${n};`).join('');
-  return `if __PA[${key}] then `
+  return `if __PA and __PA[${key}] then `
     + `__PA[${key}].${ctr}=(__PA[${key}].${ctr} or 0)+1;`
     + `if __PA[${key}].${ctr}<=8 then ${sets} end;`
     + `end;`;
@@ -186,7 +191,7 @@ function tailHookText(protoExpr, localNames, siteId = 1) {
   const key = `(${protoExpr})`;
   const ctr = `qn${siteId}`;
   const sets = localNames.map(n => `__PA[${key}]['q${siteId * 100}'..__PA[${key}].${ctr}..'_${n}']=${n};`).join('');
-  return `if __PA[${key}] and not __SPIN.t${siteId} then __SPIN.t${siteId}=true;`
+  return `if __SPIN and __PA and __PA[${key}] and not __SPIN.t${siteId} then __SPIN.t${siteId}=true;`
     + `__PA[${key}].${ctr}=(__PA[${key}].${ctr} or 0)+1;`
     + `if __PA[${key}].${ctr}<=8 then ${sets} end; end;`;
 }
@@ -206,7 +211,7 @@ function stateLocalsBefore(fnBody, beforeStmt) {
 }
 function makerHookText(protoExpr, tag, caps) {
   const capParts = (caps || []).map(c => `__PA[${protoExpr}].${c}=${c};`).join('');
-  return `if ${protoExpr}~=nil and not __PA[${protoExpr}] then `
+  return `if __PA and ${protoExpr}~=nil and not __PA[${protoExpr}] then `
     + `__PA.n=__PA.n+1;__PA[${protoExpr}]={__seq=__PA.n,__maker="${tag}"};`
     + capParts + `end;`;
 }
