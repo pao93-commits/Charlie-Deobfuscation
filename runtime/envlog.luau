@@ -1009,6 +1009,27 @@ end
 
 local ENV = {}
 
+-- milestone dumps: runtime-created closures (the decoded chunk program) carry
+-- no spin hooks, so once the payload's runner takes over the watchdog goes
+-- silent and the end-of-run dump never fires. The runner still calls env
+-- entry points (stdlib caps, executor stubs); counting those calls and dumping
+-- at milestones captures the runner's protos while they are live.
+local __DUMPFIRED = {}
+local function milestoneDump(tag, n)
+        if n == 200 or n == 600 or n == 1800 or n == 5400 or n == 16200 then
+                local key = tag .. n
+                if not __DUMPFIRED[key] then
+                        __DUMPFIRED[key] = true
+                        local okd, dump = pcall(dumpAll)
+                        if okd then rawPrint("\0" .. MARK .. "-PROTOS " .. dump .. "\n")
+                        else
+                                local msg = tostring(dump)
+                                rawPrint("\0" .. MARK .. "-FAIL dump: " .. escJSON(msg:sub(1, 400)) .. "\n")
+                        end
+                end
+        end
+end
+
 local function makeEnv()
         local std = __RAW.stdlib
         for k, v in std do
@@ -1049,6 +1070,8 @@ local function makeEnv()
                         return std.table.move(a1, f, e, t, a2)
                 end
                 tableLib.create = function(n, v)
+                        __TCDN = (__TCDN or 0) + 1
+                        milestoneDump("tc", __TCDN)
                         n = tonumber(n) or 0
                         -- garbage size from a failed lazy decryption can be
                         -- negative/NaN; emulate an empty table for those
@@ -1067,7 +1090,26 @@ local function makeEnv()
                 if std.buffer then
                         local bufferLib = {}
                         for k, v in std.buffer do bufferLib[k] = v end
+                        -- buffer.fill/readstring/write with a corrupted operand spin
+                        -- inside ONE C call: no Lua activity, no watchdog, no output
+                        -- (the dark C loop). Cap the sizes; the error names the call.
+                        bufferLib.fill = function(b, off, cnt, val)
+                                cnt = tonumber(cnt) or 0
+                                if cnt > 33554432 then error("LPHDEOB_CAP buffer.fill cnt=" .. tostring(cnt), 2) end
+                                return std.buffer.fill(b, off, cnt, val)
+                        end
+                        bufferLib.readstring = function(b, off, cnt)
+                                cnt = tonumber(cnt) or 0
+                                if cnt > 33554432 then error("LPHDEOB_CAP buffer.readstring cnt=" .. tostring(cnt), 2) end
+                                return std.buffer.readstring(b, off, cnt)
+                        end
+                        bufferLib.writestring = function(b, off, s)
+                                if type(s) == "string" and #s > 33554432 then error("LPHDEOB_CAP buffer.writestring len=" .. tostring(#s), 2) end
+                                return std.buffer.writestring(b, off, s)
+                        end
                         bufferLib.create = function(n)
+                                __BCDN = (__BCDN or 0) + 1
+                                milestoneDump("bc", __BCDN)
                                 n = tonumber(n) or 0
                                 -- garbage size from a failed lazy decryption can be
                                 -- negative/NaN as well as huge; emulate an empty
@@ -1314,6 +1356,113 @@ local function makeEnv()
                 return g
         end
 
+        -- executor closure-type checks: the chunk frameworks probe islclosure /
+        -- iscclosure and their _l/_c aliases. A naive type-check stub breaks
+        -- C-closure integrity checks (builtins must report C); discriminate via
+        -- debug.info(f, "s") which yields "[C]" for builtins and a path for Lua.
+        do
+                local __dinfo = std.debug and std.debug.info
+                local function isC(f)
+                        if type(f) ~= "function" then return false end
+                        local ok, s = pcall(__dinfo, f, "s")
+                        return ok and s == "[C]"
+                end
+                ENV.islclosure = function(f)
+                        if type(f) ~= "function" then return false end
+                        local ok, s = pcall(__dinfo, f, "s")
+                        return ok and s ~= nil and s ~= "[C]"
+                end
+                ENV.iscclosure = isC
+                ENV.is_l_closure = ENV.islclosure
+                ENV.is_c_closure = ENV.iscclosure
+                ENV.is_executor_closure = ENV.iscclosure
+        end
+        -- Random class (Roblox): deterministic PRNG stub with the common surface
+        ENV.Random = {
+                new = function(seed)
+                        local s = (tonumber(seed) or 0) % 2147483647
+                        if s <= 0 then s = s + 2147483646 end
+                        local st = s
+                        local function nxt()
+                                st = (st * 48271) % 2147483647
+                                return st / 2147483647
+                        end
+                        local obj = {}
+                        obj.NextNumber = function(self, a, b)
+                                if a == nil and b == nil then return nxt() end
+                                a = tonumber(a) or 0
+                                b = tonumber(b) or 1
+                                if b < a then a, b = b, a end
+                                return a + nxt() * (b - a)
+                        end
+                        obj.NextInteger = function(self, a, b)
+                                a = tonumber(a) or 0
+                                b = tonumber(b) or 1
+                                if b < a then a, b = b, a end
+                                return math.floor(a + nxt() * (b - a + 1))
+                        end
+                        obj.NextFloat = function(self, a, b)
+                                if a == nil and b == nil then return nxt() end
+                                a = tonumber(a) or 0
+                                b = tonumber(b) or 1
+                                if b < a then a, b = b, a end
+                                return a + nxt() * (b - a)
+                        end
+                        obj.Clone = function(self) return ENV.Random.new(st) end
+                        obj.__index = obj
+                        return setmetatable({}, obj)
+                end,
+        }
+        setmetatable(ENV.Random, { __call = function(_, seed) return ENV.Random.new(seed) end })
+
+        -- preset executor globals (CFG.preset_globals = "K=V;K2=V2"; V parsed
+        -- as nil/true/false/number/string) -- lets a run start with e.g. a
+        -- SCRIPT_KEY already present so key-gated loaders take the main path
+        if CFG.preset_globals then
+                local __pg = ENV.getgenv()
+                for __kv in string.gmatch(CFG.preset_globals, "[^;]+") do
+                        local __k, __v = string.match(__kv, "^([^=]+)=(.*)$")
+                        if __k then
+                                if __v == "nil" then __pg[__k] = nil
+                                elseif __v == "true" then __pg[__k] = true
+                                elseif __v == "false" then __pg[__k] = false
+                                elseif tonumber(__v) then __pg[__k] = tonumber(__v)
+                                else __pg[__k] = __v end
+                        end
+                end
+        end
+
+        -- executor-style debug library: the chunk frameworks probe
+        -- debug.getinfo/getlocal/getupvalue (Lua 5.1 debug surface). Vanilla
+        -- Luau only ships info/traceback; without these the framework's
+        -- environment check fails and the payload drops into the junk loop.
+        do
+                local __dbg = {}
+                for k, v in pairs(std.debug or {}) do __dbg[k] = v end
+                __dbg.getinfo = function(f, what)
+                        return { source = "=Script", short_src = "Script", what = "Lua", name = "main",
+                                currentline = 1, linedefined = 0, lastlinedefined = 0, nups = 0, nparams = 0,
+                                isvararg = false, func = type(f) == "function" and f or nil,
+                                ftransfer = 0, ntransfer = 0, nvals = 0, maxstack = 0, namewhat = "" }
+                end
+                __dbg.getlocal = function() return nil end
+                __dbg.setlocal = function() return nil end
+                __dbg.getupvalue = function() return nil end
+                __dbg.setupvalue = function() return nil end
+                __dbg.getregistry = function() return {} end
+                __dbg.sethook = function() end
+                __dbg.gethook = function() return nil end
+                __dbg.getconstants = function() return {} end
+                __dbg.getproto = function() return nil end
+                __dbg.getprotos = function() return {} end
+                __dbg.getstack = function() return nil end
+                __dbg.setstack = function() end
+                __dbg.getcallbacks = function() return {} end
+                ENV.debug = setmetatable(__dbg, { __index = function(t, k)
+                        error("debug." .. tostring(k) .. " does not exist", 2)
+                end })
+        end
+
         -- Diagnostic probe tracing (CFG.probe_trace): wraps the pure stdlib
         -- functions anti-tamper code probes with, printing an immediate compact
         -- marker per call. NEVER used in normal pipeline runs (wrappers add frames,
@@ -1463,6 +1612,21 @@ local function makeEnv()
 
         -- http-ish helpers used by executors
         
+
+        -- diagnostic: log missing-global reads (nil-returning, so behavior is
+        -- unchanged); a framework check that probes an absent executor global
+        -- shows up here as the probe it performed before dropping into a trap
+        do
+                local __rseen = {}
+                local __ts = tostring
+                setmetatable(ENV, { __index = function(t, k)
+                        if not __rseen[k] then
+                                __rseen[k] = true
+                                rawPrint("\0" .. MARK .. "-G? " .. __ts(k) .. "\n")
+                        end
+                        return nil
+                end })
+        end
 
         return ENV
 end

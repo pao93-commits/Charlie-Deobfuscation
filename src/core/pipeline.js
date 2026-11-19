@@ -109,6 +109,7 @@ trc('stage3 runs begin');
         force_req: forceReqs.map(r => r.req).join(';'),
         executor: o.executor || 'Wave',
         probe_trace: Boolean(o.debug && useDeep),
+        ...(o.presetGlobals ? { preset_globals: o.presetGlobals } : {}),
         ...(varargTried ? { chunk_vararg_hex: Buffer.alloc(4096, 0).toString('hex') } : {}),
       };
       const runSource = useDeep ? (deepInst && deepInst.ok ? deepInst.patched : (inst.ok ? inst.patched : src)) : (inst.ok ? inst.patched : src);
@@ -209,8 +210,10 @@ trc('stage3 runs begin');
         continue;
       }
       // zero progress and nothing harvested: fall back to the deep-hook
-      // diagnostic run (once) to attribute the silent stall, else stop
-      if (!last.chunks.length && !last.stmts && !(last.triggers && last.triggers.length) && !last.protos && !last.ret) {
+      // diagnostic run (once) to attribute the silent stall, else stop.
+      // protos alone do not count as progress: milestone dumps can fire while
+      // the payload is already stuck (the runner phase emits no statements).
+      if (!last.chunks.length && !last.stmts && !(last.triggers && last.triggers.length) && !last.ret) {
         if (useDeep) {
           report.warnings.push('deep-hook diagnostic run made no progress either -- stopping the run loop');
           break;
