@@ -2104,6 +2104,14 @@ local function makeEnv()
                         if __stdtypeof then return __stdtypeof(v) end
                         return __stdtype(v)
                 end
+                -- tostring: Roblox renders C functions as "function: builtin";
+                -- the CLI renders addresses ("function: 0x..."), which an
+                -- executor fingerprint can spot-check on library members
+                local __stdtostring = std.tostring
+                ENV.tostring = function(v)
+                        if __stdtype(v) == "function" and C_LIKE[v] then return "function: builtin" end
+                        return __stdtostring(v)
+                end
         end
 
         -- vector lib backed by the Vector3 model: the CLI's native vector
@@ -2166,6 +2174,7 @@ local function makeEnv()
                 if type(ENV.getfenv) == "function" then C_LIKE[ENV.getfenv] = "getfenv" end
                 if type(ENV.typeof) == "function" then C_LIKE[ENV.typeof] = "typeof" end
                 if type(ENV.type) == "function" then C_LIKE[ENV.type] = "type" end
+                if type(ENV.tostring) == "function" then C_LIKE[ENV.tostring] = "tostring" end
                 for cls, m in pairs(CLASS_METHOD_CACHE) do
                         for k, v in pairs(m) do
                                 if type(v) == "function" and C_LIKE[v] == nil then C_LIKE[v] = k end
