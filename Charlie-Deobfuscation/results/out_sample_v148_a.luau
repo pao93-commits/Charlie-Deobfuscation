@@ -1,1098 +1,342 @@
--- Devirtualized by Luraph-Deob (readable pass)
--- virtual instructions walked: 2077 | concrete statements: 418 | unresolved regions: 34
--- dropped as symbolic noise: closures #7(66/1), #9(2010/10), #14(129/1)
---
--- legend:
---   __tN   table captured from the VM dump (register file / state cells)
---   __txN  table created at runtime during lifting
---   -- ?   unresolved expression (operands stayed symbolic in the dump)
---   identical consecutive VM instructions are collapsed with a
---   varying-values summary (loop bodies the walk unrolled)
---
--- strings used (1): "-1"
+-- Deobfuscated by Luraph-Deob (devirtualized)
+-- source: sample_v148_a
+-- recovered: 418 concrete statements over 2077 VM instructions (32 closure(s))
+-- dropped closures (state not concretized): #7, #9, #14
 
+-- notes:
+--   single-letter names are the original handler locals, kept as recovered
+--   3 VM register/state writes omitted (VM mechanics, not payload code)
+--   16 dead/scratch assignments omitted (overwritten before any read)
+--   _ua = placeholder for call arguments the dump did not concretize
+--   comments marked "symbolic" are values the dump did not concretize
 
--- ==================================================================
--- VM closure #0 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ====== prelude: names referenced by the recovered code ======
+local U = {} -- table referenced by recovered code (contents from the VM dump)
+local W = {} -- table referenced by recovered code (contents from the VM dump)
+local i = {} -- table referenced by recovered code (contents from the VM dump)
+local x = {} -- table referenced by recovered code (contents from the VM dump)
 
--- ==================================================================
--- VM closure #1 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #0 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #2 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #1 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #3 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? null[3] = null (symbolic index)
--- ? null[4] = null (symbolic index)
--- ? null[5] = null (symbolic index)
--- ? null[669] = 75 (symbolic index)
--- ? null[2742] = 8 (symbolic index)
+-- ======== VM closure #2 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #4 -- 3 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? i[15][U][b + 1] = null (symbolic index)
--- [pattern: 1 instrs 2..2] x2 repeats:
--- [instr 2]
--- ? i[15][U][i + 2] = null (symbolic index)
+-- ======== VM closure #3 (5 instruction(s)) ========
+do
+-- null[3] = null -- symbolic index write
+-- null[4] = null -- symbolic index write
+-- null[5] = null -- symbolic index write
+-- null[669] = 75 -- symbolic index write
+-- null[2742] = 8 -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #5 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? null[40] = string.match (symbolic index)
--- ? null[6923] = 125 + (t.kK(x[13797] - t.K[1] - t.K[2] + x[31977])) (symbolic index)
+-- ======== VM closure #4 (3 instruction(s)) ========
+do
+-- index:i[15][U][binop:b + 1] = null -- symbolic index write
+-- index:i[15][U][binop:i + 2] = null -- symbolic index write
+-- index:i[15][U][binop:i + 2] = null -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #6 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #5 (2 instruction(s)) ========
+do
+-- null[40] = string.match -- symbolic index write
+-- null[6923] = binop:125 + (t.kK(x[13797] - t.K[1] - t.K[2] + x[31977])) -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #8 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? null[54] = null (symbolic index)
--- ? null[55] = null (symbolic index)
--- ? null[56] = null (symbolic index)
--- ? null[51] = <value> (symbolic index)
+-- ======== VM closure #6 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #10 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 2]
-__t134[39] = 62
+-- ======== VM closure #8 (4 instruction(s)) ========
+do
+-- null[54] = null -- symbolic index write
+-- null[55] = null -- symbolic index write
+-- null[56] = null -- symbolic index write
+-- null[51] = <value> -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #11 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #10 (2 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #12 -- 3 virtual instruction(s) walked
--- ==================================================================
--- [pattern: 1 instrs 1..1] x3 repeats:
--- [instr 1]
--- ? null[47] = nilindex:57 (symbolic index)
+-- ======== VM closure #11 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #13 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? null[48] = <function> (symbolic index)
+-- ======== VM closure #12 (3 instruction(s)) ========
+do
+-- null[47] = nilindex:57 -- symbolic index write
+-- null[47] = nilindex:57 -- symbolic index write
+-- null[47] = nilindex:57 -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #15 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? null[34] = type (symbolic index)
--- ? null[35] = error (symbolic index)
--- ? null[36] = null (symbolic index)
--- ? null[37] = null (symbolic index)
--- ? null[36] = __tx1 (symbolic index)
+-- ======== VM closure #13 (1 instruction(s)) ========
+do
+-- null[48] = <function> -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #16 -- 3 virtual instruction(s) walked
--- ==================================================================
--- [pattern: 1 instrs 1..1] x3 repeats:
--- [instr 1]
--- ? null[57] = __tx1 (symbolic index)
+-- ======== VM closure #15 (5 instruction(s)) ========
+do
+-- null[34] = type -- symbolic index write
+-- null[35] = global:error -- symbolic index write
+-- null[36] = null -- symbolic index write
+-- null[37] = null -- symbolic index write
+-- null[36] = __tx1 -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #17 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
-__t132[2] = false
-__t132[48] = true
+-- ======== VM closure #16 (3 instruction(s)) ========
+do
+-- null[57] = __tx1 -- symbolic index write
+-- null[57] = __tx1 -- symbolic index write
+-- null[57] = __tx1 -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #18 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
+-- ======== VM closure #17 (2 instruction(s)) ========
+-- (no statements recovered from this closure)
+
+-- ======== VM closure #18 (873 instruction(s)) ========
+do
 i[1] = string.sub
 i[2] = nil
 U[3] = nil
 U[4] = nil
 U[5] = nil
-U[669] = 75
-U[2742] = 8
-U[2] = 9007199254740992
-U[9048] = 71
+-- loop: 2 repeated pass(es), re-rolled
+for _i = 0, 1 do
+U[(669 + (_i * -667))] = (75 + (_i * 9007199254740917))
+U[(2742 + (_i * 6306))] = (8 + (_i * 63))
+end
 U[3] = string.gsub
 U[7754] = 53
 U[20183] = 122
--- ? U[4] = <?>
+-- U[4] = <symbolic> -- symbolic value
 U[16396] = 102
 U[31739] = 29
 U[31009] = 17
+-- loop: 60 repeated pass(es), re-rolled
+for _i = 0, 59 do
 U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
-U[5] = pcall
+end
 U[6] = {}
--- ? U[7] = <?>
+-- U[7] = <symbolic> -- symbolic value
 U[8] = nil
 U[9] = nil
 U[8] = buffer.create
 U[16670] = 104
+-- loop: 63 repeated pass(es), re-rolled
+for _i = 0, 62 do
 U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
-U[8] = buffer.create
--- ? U[10] = <?>
+end
+-- U[10] = <symbolic> -- symbolic value
 U[11] = nil
 U[12] = nil
 U[11] = unpack
 x[13797] = 116
+-- loop: 63 repeated pass(es), re-rolled
+for _i = 0, 62 do
 i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
-i[12] = table.create
+end
 i[13] = nil
 i[14] = nil
 i[15] = nil
--- ? W[16] = <?>
+-- W[16] = <symbolic> -- symbolic value
 W[17] = nil
 W[18] = nil
 W[17] = buffer.readu16
 W[18226] = 102
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
--- ? W[18] = <?>
+-- loop: 63 repeated pass(es), re-rolled
+for _i = 0, 62 do
+-- W[18] = <symbolic> -- symbolic value
+end
 W[19] = buffer.readi32
 W[20] = buffer.readu32
 W[21] = buffer.readf32
-W[22] = nil
-W[23] = nil
-W[24] = nil
-W[25] = nil
-W[26] = nil
+-- loop: 5 repeated pass(es), re-rolled
+for _i = 0, 4 do
+W[(22 + _i)] = nil
+end
 W[22] = buffer.readf64
 W[31977] = 215
 W[25] = buffer.writeu32
 W[17542] = 116
 W[23299] = 57
+-- loop: 62 repeated pass(es), re-rolled
+for _i = 0, 61 do
 W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
-W[25] = buffer.writeu32
+end
 W[27] = nil
 W[28] = nil
 W[27] = nil
 W[21037] = 111
+-- loop: 63 repeated pass(es), re-rolled
+for _i = 0, 62 do
 W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
-W[28] = string.byte
+end
 W[29] = bit32.rshift
--- ? W[30] = <?>
--- ? W[31] = <?>
+-- W[30] = <symbolic> -- symbolic value
+-- W[31] = <symbolic> -- symbolic value
 W[32] = nil
 W[33] = nil
--- ? W[32] = <?>
+-- W[32] = <symbolic> -- symbolic value
 W[3496] = 71
 W[34] = type
--- ? W[35] = <?>
+-- W[35] = <symbolic> -- symbolic value
 W[36] = nil
 W[37] = nil
 W[36] = {}
 W[5351] = 45
 W[37] = 140
 W[3354] = 40
-W[38] = nil
-W[39] = nil
-W[40] = nil
-W[41] = nil
-W[42] = nil
--- ? x[38] = <?>
+-- loop: 5 repeated pass(es), re-rolled
+for _i = 0, 4 do
+W[(38 + _i)] = nil
+end
+-- x[38] = <symbolic> -- symbolic value
 x[31153] = 12
 x[40] = string.match
-x[6923] = 125
--- ? x[41] = <?>
-x[13550] = 56
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[42] = <?>
--- ? x[43] = <?>
--- ? x[44] = <?>
+-- loop: 2 repeated pass(es), re-rolled
+for _i = 0, 1 do
+x[(6923 + (_i * 6627))] = (125 + (_i * -69))
+-- x[(41 + _i)] = <symbolic> -- symbolic value
+end
+-- loop: 20 repeated pass(es), re-rolled
+for _i = 0, 19 do
+-- x[42] = <symbolic> -- symbolic value
+-- x[42] = <symbolic> -- symbolic value
+-- x[42] = <symbolic> -- symbolic value
+end
+-- x[43] = <symbolic> -- symbolic value
+-- x[44] = <symbolic> -- symbolic value
 x[45] = nil
 x[46] = nil
--- ? x[45] = <?>
+-- x[45] = <symbolic> -- symbolic value
 x[30581] = -28
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[46] = <?>
--- ? x[47] = <?>
+-- loop: 21 repeated pass(es), re-rolled
+for _i = 0, 20 do
+-- x[46] = <symbolic> -- symbolic value
+-- x[46] = <symbolic> -- symbolic value
+-- x[46] = <symbolic> -- symbolic value
+end
+-- x[47] = <symbolic> -- symbolic value
 x[48] = nil
 x[49] = nil
--- ? x[48] = <?>
+-- x[48] = <symbolic> -- symbolic value
 x[4463] = 29
 x[8784] = 76
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
--- ? x[49] = <?>
+-- loop: 63 repeated pass(es), re-rolled
+for _i = 0, 62 do
+-- x[49] = <symbolic> -- symbolic value
+end
 x[50] = bit32.bxor
-x[51] = nil
-x[52] = nil
-x[53] = nil
-x[54] = nil
-x[55] = nil
-x[56] = nil
--- ? x[51] = <?>
+-- loop: 6 repeated pass(es), re-rolled
+for _i = 0, 5 do
+x[(51 + _i)] = nil
+end
+-- x[51] = <symbolic> -- symbolic value
 x[4098] = -536870955
 x[57] = nil
 x[57] = {}
 x[12886] = 111
--- ? null[27] = 12 (symbolic index)
--- ? null[10] = null (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? null[33] = nilindex:37 (symbolic index)
--- ? nilindex:6[6] = t.W.lshift (symbolic index)
+-- null[27] = call:12 -- symbolic index write
+-- null[10] = null -- symbolic index write
+-- loop: 64 repeated pass(es), re-rolled
+for _i = 0, 63 do
+-- null[33] = nilindex:37 -- symbolic index write
+end
+-- nilindex:6[6] = index:t.W.lshift -- symbolic index write
 x[17853] = 183
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[13] = t.W.rshift (symbolic index)
--- ? nilindex:6[15] = bit32.bnot (symbolic index)
--- ? nilindex:6[7] = bit32.bxor (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
+-- loop: 63 repeated pass(es), re-rolled
+for _i = 0, 62 do
+-- nilindex:6[13] = index:t.W.rshift -- symbolic index write
+end
+-- nilindex:6[15] = bit32.bnot -- symbolic index write
+-- nilindex:6[7] = bit32.bxor -- symbolic index write
+-- nilindex:6[9] = bit32.rrotate -- symbolic index write
 x[7927] = 36
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
--- ? nilindex:6[9] = bit32.rrotate (symbolic index)
+-- loop: 63 repeated pass(es), re-rolled
+for _i = 0, 62 do
+-- nilindex:6[9] = bit32.rrotate -- symbolic index write
+end
 x[24129] = -2883464
 x[28650] = 67
+end
 
--- ==================================================================
--- VM closure #19 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #19 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #20 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 2]
--- ? __tx1[39] = <?>
+-- ======== VM closure #20 (1 instruction(s)) ========
+do
+-- __tx1[39] = <symbolic> -- symbolic value
+end
 
--- ==================================================================
--- VM closure #21 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? Q[3][Q[2]][null] = N[O[R]] (symbolic index)
+-- ======== VM closure #21 (3 instruction(s)) ========
+do
+-- index:Q[3][Q[2]][null] = index:N[O[R]] -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #22 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #22 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #23 -- 3 virtual instruction(s) walked
--- ==================================================================
--- [instr 2]
--- ? U[15][x][1] = null (symbolic index)
--- [instr 3]
--- ? U[15][x][2] = null (symbolic index)
--- ? U[15][x][3] = 9 (symbolic index)
--- [instr 4]
--- ? U[15][x][3] = 9 (symbolic index)
--- ? U[15][x][2] = null (symbolic index)
+-- ======== VM closure #23 (5 instruction(s)) ========
+do
+-- index:U[15][x][1] = null -- symbolic index write
+-- index:U[15][x][2] = null -- symbolic index write
+(U[15][x])[3] = 9;
+-- index:U[15][x][2] = null -- symbolic index write
+(U[15][x])[3] = 9
+end
 
--- ==================================================================
--- VM closure #24 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #24 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #25 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? null[11] = null (symbolic index)
--- ? null[12] = null (symbolic index)
--- ? null[11] = unpack (symbolic index)
--- ? null[13797] = -338120421 + ((t.sK(l[669], t.K[6], t.K[1])) + l[7754]  (symbolic index)
+-- ======== VM closure #25 (4 instruction(s)) ========
+do
+-- null[11] = null -- symbolic index write
+-- null[12] = null -- symbolic index write
+-- null[11] = unpack -- symbolic index write
+-- null[13797] = binop:-338120421 + ((t.sK(l[669], t.K[6], t.K[1])) + l[7754] - l[16396] + t.K[5]) -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #26 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #26 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #27 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #27 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #28 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
-local b = nil
--- ? b = (44)
+-- ======== VM closure #28 (2 instruction(s)) ========
+do
+local b = (44)(_ua)
+end
 
--- ==================================================================
--- VM closure #29 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? null[27] = null (symbolic index)
--- ? null[28] = null (symbolic index)
--- ? null[27] = null (symbolic index)
+-- ======== VM closure #29 (3 instruction(s)) ========
+do
+-- null[27] = null -- symbolic index write
+-- null[28] = null -- symbolic index write
+-- null[27] = null -- symbolic index write
+end
 
--- ==================================================================
--- VM closure #30 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #30 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #31 -- 1 virtual instruction(s) walked
--- ==================================================================
+-- ======== VM closure #31 (2 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #32 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? null[55] = 217 (symbolic index)
--- ? null[9] = 177 (symbolic index)
--- returns: "-1"
+-- ======== VM closure #32 (3 instruction(s)) ========
+do
+-- null[55] = 217 -- symbolic index write
+-- null[9] = 177 -- symbolic index write
+return -1
+end
 
--- ==================================================================
--- VM closure #33 -- 0 virtual instruction(s) walked
--- ==================================================================
---   (no statements recovered from this closure)
+-- ======== VM closure #33 (0 instruction(s)) ========
+-- (no statements recovered from this closure)
 
--- ==================================================================
--- VM closure #34 -- 1 virtual instruction(s) walked
--- ==================================================================
--- [instr 1]
--- ? null[25] = null (symbolic index)
--- ? null[26] = null (symbolic index)
--- ? null[22] = nilindex:\ (symbolic index)
--- ? null[31977] = 782078074 + (t.K[1] - l[2399] - t.K[2] - l[2399] - t.K[ (symbolic index)
+-- ======== VM closure #34 (4 instruction(s)) ========
+do
+-- null[25] = null -- symbolic index write
+-- null[26] = null -- symbolic index write
+-- null[22] = nilindex:"readf64" -- symbolic index write
+-- null[31977] = binop:782078074 + (t.K[1] - l[2399] - t.K[2] - l[2399] - t.K[7]) -- symbolic index write
+end
 
--- unresolved shapes (top):
---   x195  x[#] = <?>
---   x68  W[#] = <?>
---   x3  U[#] = <?>
---   x1  __t#[#] = #
---   x1  __t#[#] = false
---   x1  __t#[#] = true
---   x1  __tx#[#] = <?>
---   x1  b = (#)
