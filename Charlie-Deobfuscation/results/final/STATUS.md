@@ -167,6 +167,7 @@ Remaining path to the son tail: identify the env-derived input to the
 decode's hash chain (candidates: os.clock/stack depth/coroutine checks
 during j0/w0), reproduce it exactly, then the opcode key table completes
 and the chunk VM runs the program to the gate + tail.
+<<<<<<< HEAD
 
 ## Session 9 addendum: anti-tamper environment hardening (committed)
 
@@ -220,3 +221,5 @@ The 6 delivered finals still verify clean (verify_final.py: compile ok, 0
 comments, 0 placeholders, correct runtime outputs). build_finals.sh now
 provides the single-command automatic path (render from saved IR ->
 compile-check -> publish to final/ + download/ -> verify).
+=======
+>>>>>>> 6c2c837f884a1b62c1d1b28878726c6608553c07

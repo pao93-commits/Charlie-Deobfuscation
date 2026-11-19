@@ -1,0 +1,926 @@
+     1→'use strict';
+     2→// emitlua.js -- REAL-code emitter for lifted devirt IR.
+     3→//
+     4→// Converts the per-VM-instruction IR stream into valid, runnable Luau source
+     5→// that resembles the original payload:
+     6→//   * every convertible statement becomes a real Lua statement (assignment,
+     7→//     table write, call, return) -- never pseudo-code scaffolding
+     8→//   * symbolic markers <symbolic sN(kind:info)> are unwrapped: the info text
+     9→//     is genuine Lua expression text recovered from the handler AST
+    10→//   * runs of repeated VM instructions (unrolled loop bodies) are re-rolled
+    11→//     into genuine numeric for-loops when the varying values are arithmetic
+    12→//   * VM register/state writes are mechanics: omitted (counted in header)
+    13→//   * truly unrenderable values become comments; nothing is invented
+    14→// The output always parses (the pipeline validates with luau-compile).
+    15→
+    16→const MAX_LINES = 120000;
+    17→
+    18→// ---------------------------------------------------------------------------
+    19→// value fragment helpers
+    20→// ---------------------------------------------------------------------------
+    21→
+    22→function stripPrefix(v) {
+    23→  return (typeof v === 'string' && v.startsWith('\x01X:')) ? v.slice(3) : v;
+    24→}
+    25→
+    26→// AST op tokens leak into symbolic info text (compound-assign fallbacks and a
+    27→// missing CompareNe entry in exprText's map). Translate them to Lua ops.
+    28→const OP_TOKENS = {
+    29→  FloorDiv: '//', Concat: '..',
+    30→  CompareEq: '==', CompareNotEq: '~=', CompareNe: '~=',
+    31→  CompareLt: '<', CompareLe: '<=', CompareGt: '>', CompareGe: '>=',
+    32→  Add: '+', Sub: '-', Mul: '*', Div: '/', Mod: '%', Pow: '^',
+    33→};
+    34→function fixOps(text) {
+    35→  return String(text).replace(
+    36→    /\b(FloorDiv|CompareNotEq|CompareEq|CompareNe|CompareLt|CompareLe|CompareGt|CompareGe|Concat|Add|Sub|Mul|Div|Mod|Pow)\b/g,
+    37→    (m) => OP_TOKENS]);
+    38→}
+    39→
+    40→const LUA_KEYWORDS = new Set([
+    41→  'and', 'or', 'not', 'nil', 'true', 'false', 'local', 'function', 'end', 'if',
+    42→  'then', 'else', 'elseif', 'do', 'while', 'repeat', 'until', 'for', 'in',
+    43→  'return', 'break', 'continue',
+    44→]);
+    45→const BUILTIN_ROOTS = new Set([
+    46→  'bit32', 'buffer', 'math', 'string', 'table', 'os', 'coroutine', 'task',
+    47→  'utf8', 'game', 'workspace', 'script', 'Enum', 'Instance', 'CFrame',
+    48→  'Vector2', 'Vector3', 'Color3', 'Random', 'DateTime', 'Number', 'Ray',
+    49→  'Region3', 'TweenInfo', 'PhysicalProperties', 'Faces', 'Axes', 'Vector2int16',
+    50→  'print', 'warn', 'error', 'assert', 'pcall', 'xpcall', 'type', 'typeof',
+    51→  'tostring', 'tonumber', 'rawget', 'rawset', 'rawequal', 'rawlen',
+    52→  'setmetatable', 'getmetatable', 'select', 'unpack', 'next', 'pairs', 'ipairs',
+    53→  'wait', 'spawn', 'delay', 'tick', 'time', 'require', 'collectgarbage', '_G',
+    54→  '_VERSION', 'shared', 'self', 'getfenv', 'setfenv', 'newproxy',
+    55→]);
+    56→
+    57→// balanced brackets/quotes check for candidate expression text
+    58→function balanced(s) {
+    59→  let sq = false, dq = false;
+    60→  const st = [];
+    61→  for (let i = 0; i < s.length; i++) {
+    62→    const c = s[i];
+    63→    if (sq) { if (c === "'") sq = false; continue; }
+    64→    if (dq) { if (c === '\\') { i++; continue; } if (c === '"') dq = false; continue; }
+    65→    if (c === "'") { sq = true; continue; }
+    66→    if (c === '"') { dq = true; continue; }
+    67→    if (c === '(' || c === '[' || c === '{') st.push(c);
+    68→    else if (c === ')' || c === ']' || c === '}') {
+    69→      const open = st.pop();
+    70→      if ((c === ')' && open !== '(') || (c === ']' && open !== '[') || (c === '}' && open !== '{')) return false;
+    71→    }
+    72→  }
+    73→  return !sq && !dq && st.length === 0;
+    74→}
+    75→
+    76→// a right-hand-side expression we can legally emit
+    77→function validExpr(e) {
+    78→  if (typeof e !== 'string' || e.length === 0 || e.length > 400) return false;
+    79→  if (/\x01/.test(e)) return false;
+    80→  if (/(\[object Object\]|<value>|<function>|<expr>|<symbolic|\.\.\.|\?\?)/.test(e)) return false;
+    81→  if (e.includes('\n') || e.includes('\r') || e.includes('\t')) return false;
+    82→  const noCmp = e.replace(/<=|>=|==|~=/g, '');
+    83→  if (/[<>]/.test(noCmp)) return false;
+    84→  if (!balanced(e)) return false;
+    85→  if (!/[A-Za-z0-9_"'({\-]/.test(e[0])) return false;
+    86→  return true;
+    87→}
+    88→
+    89→// a bracket key we can legally emit: number, quoted string, identifier, or
+    90→// parenthesized/bracketed expression
+    91→function validKey(k) {
+    92→  if (typeof k !== 'string' || k.length === 0 || k.length > 200) return false;
+    93→  if (/^\d+$/.test(k)) return true;
+    94→  if (/^"(?:[^"\\]|\\.)*"$/.test(k)) return true;
+    95→  return validExpr(k);
+    96→}
+    97→
+    98→// assignment target: `name` or `name[key]` (one level, key numeric/string/ident)
+    99→function validTarget(t) {
+   100→  const m = /^([A-Za-z_][A-Za-z0-9_]*)(\[([^\[\]]*)\])?$/.exec(t);
+   101→  if (!m) return null;
+   102→  if (m[2] !== undefined && !validKey(m[3])) return null;
+   103→  return { base: m[1], key: m[2] !== undefined ? m[3] : null };
+   104→}
+   105→
+   106→// plain dotted identifier (also valid as a call target)
+   107→function plainName(e) {
+   108→  return /^[A-Za-z_][A-Za-z0-9_.]*$/.test(e) && !/\.$/.test(e);
+   109→}
+   110→
+   111→function wrapExpr(info) {
+   112→  return plainName(info) ? info : '(' + info + ')';
+   113→}
+   114→
+   115→// wrap in parens once (skip when already a balanced parenthesized expr)
+   116→function parenExpr(x) {
+   117→  if (x.startsWith('(') && x.endsWith(')') && balanced(x.slice(1, -1))) return x;
+   118→  return '(' + x + ')';
+   119→}
+   120→
+   121→// ---------------------------------------------------------------------------
+   122→// <symbolic sN(kind:info)> parsing
+   123→// ---------------------------------------------------------------------------
+   124→
+   125→function parseSymFrag(p) {
+   126→  if (typeof p !== 'string') return null;
+   127→  const m = /^s\d+\(([A-Za-z]+):(.*)\)$/.exec(p);
+   128→  if (!m) return null;
+   129→  if (!balanced('(' + m[2] + ')')) return null;
+   130→  return { kind: m[1], info: m[2] };
+   131→}
+   132→
+   133→// ---------------------------------------------------------------------------
+   134→// number extraction / shape signatures (sequence parameterization)
+   135→// ---------------------------------------------------------------------------
+   136→
+   137→// Extract top-level numeric literals (skipping identifier chars, string
+   138→// literals, and table-name digits like __tx1). Returns [{at, len, val}].
+   139→function scanNumbers(text) {
+   140→  const out = [];
+   141→  let sq = false, dq = false;
+   142→  for (let i = 0; i < text.length; i++) {
+   143→    const c = text[i];
+   144→    if (sq) { if (c === "'") sq = false; continue; }
+   145→    if (dq) { if (c === '\\') { i++; continue; } if (c === '"') dq = false; continue; }
+   146→    if (c === "'") { sq = true; continue; }
+   147→    if (c === '"') { dq = true; continue; }
+   148→    if (c === '-' || c === '.') continue;
+   149→    if (c >= '0' && c <= '9') {
+   150→      const prev = i > 0 ? text[i - 1] : '';
+   151→      if (/[A-Za-z0-9_]/.test(prev)) continue; // part of a name (e.g. __tx1)
+   152→      let j = i;
+   153→      while (j < text.length && text[j] >= '0' && text[j] <= '9') j++;
+   154→      const next = j < text.length ? text[j] : '';
+   155→      if (/[A-Za-z0-9_]/.test(next)) { i = j - 1; continue; } // name fragment
+   156→      out.push({ at: i, len: j - i, val: Number(text.slice(i, j)) });
+   157→      i = j - 1;
+   158→    }
+   159→  }
+   160→  return out;
+   161→}
+   162→
+   163→// shape signature: numbers -> #, strings kept quoted, sN ids -> sN
+   164→function shapeOf(text) {
+   165→  const t = String(text).replace(/s\d+\(/g, 'sN(');
+   166→  let out = '';
+   167→  let sq = false, dq = false;
+   168→  for (let i = 0; i < t.length; i++) {
+   169→    const c = t[i];
+   170→    if (sq) { if (c === "'") { sq = false; out += c; } continue; }
+   171→    if (dq) { if (c === '\\') { out += c; i++; continue; } if (c === '"') { dq = false; out += c; } continue; }
+   172→    if (c === "'") { sq = true; out += c; continue; }
+   173→    if (c === '"') { dq = true; out += c; continue; }
+   174→    if (c >= '0' && c <= '9') {
+   175→      const prev = i > 0 ? t[i - 1] : '';
+   176→      if (/[A-Za-z0-9_]/.test(prev)) { out += c; continue; }
+   177→      let j = i;
+   178→      while (j < t.length && t[j] >= '0' && t[j] <= '9') j++;
+   179→      const next = j < t.length ? t[j] : '';
+   180→      if (/[A-Za-z0-9_]/.test(next)) { out += t.slice(i, j); i = j - 1; continue; }
+   181→      out += '#';
+   182→      i = j - 1;
+   183→      continue;
+   184→    }
+   185→    out += c;
+   186→  }
+   187→  return out;
+   188→}
+   189→
+   190→function seqExpr(base, step, loopVar) {
+   191→  if (step === 0) return String(base);
+   192→  const t = step === 1 ? loopVar : step === -1 ? `(-${loopVar})` : `(${loopVar} * ${step})`;
+   193→  if (base === 0) return step === 1 ? `(${loopVar})` : `(${t})`;
+   194→  return `(${base} + ${t})`;
+   195→}
+   196→
+   197→// ---------------------------------------------------------------------------
+   198→// statement conversion: raw IR -> {kind:'stmt'|'comment'|'drop', text, vm}
+   199→// ---------------------------------------------------------------------------
+   200→
+   201→function convertStatement(s) {
+   202→  if (!s || typeof s !== 'object') return { kind: 'drop', text: '' };
+   203→  const vm = s.__st;
+   204→  switch (s.op) {
+   205→    case 'Set': return convSet(s, vm);
+   206→    case 'Call': return convCall(s, vm);
+   207→    case 'Return': return convReturn(s, vm);
+   208→    case 'SetIndex': return convSetIndex(s, vm);
+   209→    case 'GenericFor': {
+   210→      const exprs = [];
+   211→      for (const e of s.exprs || []) {
+   212→        const t = normFrag(stripPrefix(e));
+   213→        if (validExpr(t)) exprs.push(t);
+   214→      }
+   215→      if (exprs.length === (s.exprs || []).length && exprs.length) {
+   216→        return { kind: 'stmt', text: `for _k in ${exprs.join(', ')} do end`, vm };
+   217→      }
+   218→      return { kind: 'drop', text: '', vm };
+   219→    }
+   220→    case 'Unresolved': return convUnresolved(s.text, vm);
+   221→    default: return { kind: 'drop', text: '', vm };
+   222→  }
+   223→}
+   224→
+   225→function convSet(s, vm) {
+   226→  const target = validTarget(String(s.target || ''));
+   227→  const value = normFrag(stripPrefix(s.value));
+   228→  if (!target) return { kind: 'drop', text: '', vm };
+   229→  if (!validExpr(value)) return { kind: 'drop', text: '', vm };
+   230→  const decl = s.declare ? 'local ' : '';
+   231→  const lhs = target.key !== null ? `${target.base}[${target.key}]` : target.base;
+   232→  return { kind: 'stmt', text: `${decl}${lhs} = ${value}`, vm, plain: target.key === null };
+   233→}
+   234→
+   235→// fmtVal(null) renders the string "null" -- in Lua that is `nil`
+   236→function normFrag(t) {
+   237→  return t === 'null' ? 'nil' : t;
+   238→}
+   239→
+   240→function convCall(s, vm) {
+   241→  const fn = String(s.fn || '');
+   242→  if (!plainName(fn)) return { kind: 'drop', text: '', vm };
+   243→  const args = [];
+   244→  for (const a of s.args || []) {
+   245→    const t = normFrag(stripPrefix(a));
+   246→    if (!validExpr(t)) return { kind: 'drop', text: '', vm };
+   247→    args.push(t);
+   248→  }
+   249→  return { kind: 'stmt', text: `${fn}(${args.join(', ')})`, vm };
+   250→}
+   251→
+   252→function convReturn(s, vm) {
+   253→  const vals = [];
+   254→  for (const v of s.values || []) {
+   255→    const t = normFrag(stripPrefix(v));
+   256→    if (validExpr(t)) vals.push(t);
+   257→  }
+   258→  if (!vals.length) return { kind: 'drop', text: '', vm };
+   259→  return { kind: 'stmt', text: `return ${vals.join(', ')}`, vm, isReturn: true };
+   260→}
+   261→
+   262→function convSetIndex(s, vm) {
+   263→  const o = pieceAsExpr(s.obj, 'obj');
+   264→  const k = pieceAsKey(s.key);
+   265→  const v = pieceAsExpr(s.value, 'val');
+   266→  if (o && k && v) return { kind: 'stmt', text: `${o}[${k}] = ${v}`, vm };
+   267→  return { kind: 'drop', text: '', vm };
+   268→}
+   269→
+   270→// a SetIndex piece (Sym toString like `s4689(upval:q)`) -> expr text or null
+   271→function pieceAsExpr(p, pos) {
+   272→  if (typeof p !== 'string') return null;
+   273→  if (p === 'nil') return 'nil';
+   274→  if (p === 'true' || p === 'false') return p;
+   275→  if (/^-?\d+(\.\d+)?$/.test(p)) return pos === 'obj' ? null : p; // numbers cannot be indexed
+   276→  if (/^"(?:[^"\\]|\\.)*"$/.test(p)) return pos === 'obj' ? null : p;
+   277→  const f = parseSymFrag(p);
+   278→  if (!f) return null;
+   279→  const info = fixOps(f.info);
+   280→  switch (f.kind) {
+   281→    case 'upval': case 'global': case 'index': case 'unary':
+   282→      return validExpr(info) ? wrapExpr(info) : null;
+   283→    case 'builtin':
+   284→      return plainName(info) ? info : null;
+   285→    case 'binop': case 'cmp':
+   286→      return validExpr('(' + info + ')') ? parenExpr(info) : null;
+   287→    case 'nilindex':
+   288→      return /^__tx?\d+\[/.test(info) && validExpr(info) ? info : null;
+   289→    case 'vmcall': return /^\d+$/.test(f.info) ? `luraph_closure_${f.info}` : null;
+   290→    case 'call': return validExpr(info) ? wrapExpr(info) : null;
+   291→    default: return null;
+   292→  }
+   293→}
+   294→
+   295→function pieceAsKey(p) {
+   296→  if (typeof p !== 'string') return null;
+   297→  if (/^-?\d+$/.test(p)) return p;
+   298→  if (/^"(?:[^"\\]|\\.)*"$/.test(p)) return p;
+   299→  const f = parseSymFrag(p);
+   300→  if (!f) return null;
+   301→  const info = fixOps(f.info);
+   302→  if (f.kind === 'builtin' || f.kind === 'upval' || f.kind === 'global') return plainName(info) ? info : null;
+   303→  if (f.kind === 'index' || f.kind === 'binop' || f.kind === 'unary') return validKey(info) ? info : null;
+   304→  if (f.kind === 'nilindex') {
+   305→    const m = /^__tx?\d+\[(.+)\]$/.exec(info);
+   306→    if (m) return m[1];
+   307→    return /^-?\d+$/.test(info) || /^"(?:[^"\\]|\\.)*"$/.test(info) ? info : null;
+   308→  }
+   309→  return null;
+   310→}
+   311→
+   312→function clean(t) {
+   313→  return fixOps(stripSymRefs(String(t)))
+   314→    .replace(/\x01X:/g, '')
+   315→    .replace(/\[object Object\]/g, '<?>')
+   316→    .replace(/<symbolic /g, '<')
+   317→    .replace(/\s+/g, ' ')
+   318→    .slice(0, 150);
+   319→}
+   320→
+   321→// unwrap sN(kind:info) references inside arbitrary comment text: the info is
+   322→// genuine expression text, so show it instead of the wrapper
+   323→function stripSymRefs(t) {
+   324→  const re = /s\d+\(([A-Za-z]+):/g;
+   325→  let out = '';
+   326→  let last = 0;
+   327→  let m;
+   328→  while ((m = re.exec(t))) {
+   329→    const openAt = m.index + m[0].indexOf('('); // position of the '(' after sN
+   330→    let depth = 0;
+   331→    let j = openAt;
+   332→    for (; j < t.length; j++) {
+   333→      if (t[j] === '(') depth++;
+   334→      else if (t[j] === ')') {
+   335→        depth--;
+   336→        if (depth === 0) break;
+   337→      }
+   338→    }
+   339→    if (j >= t.length) break;
+   340→    out += t.slice(last, m.index) + t.slice(openAt + 1, j);
+   341→    last = j + 1;
+   342→    re.lastIndex = last;
+   343→  }
+   344→  out += t.slice(last);
+   345→  return out;
+   346→}
+   347→
+   348→// rewrite JSON-style \uXXXX escapes inside double-quoted literals to the
+   349→// Luau \u{XXXX} form (Luau has no bare \u escape)
+   350→function fixLuaStrings(line) {
+   351→  let out = '';
+   352→  let dq = false;
+   353→  for (let i = 0; i < line.length; i++) {
+   354→    const c = line[i];
+   355→    if (dq) {
+   356→      if (c === '\\') {
+   357→        const rest = line.slice(i + 1);
+   358→        const m = /^u([0-9a-fA-F]{4})/.exec(rest);
+   359→        if (m) {
+   360→          out += '\\u{' + m[1] + '}';
+   361→          i += 5;
+   362→          continue;
+   363→        }
+   364→        out += c;
+   365→        if (i + 1 < line.length) { out += line[i + 1]; i++; }
+   366→        continue;
+   367→      }
+   368→      if (c === '"') dq = false;
+   369→      out += c;
+   370→      continue;
+   371→    }
+   372→    if (c === '"') dq = true;
+   373→    out += c;
+   374→  }
+   375→  return out;
+   376→}
+   377→
+   378→// ---------------------------------------------------------------------------
+   379→// Unresolved text conversion
+   380→// ---------------------------------------------------------------------------
+   381→
+   382→function convUnresolved(text, vm) {
+   383→  const t = String(text || '');
+   384→
+   385→  // VM register/state writes: mechanics, omitted from payload code
+   386→  if (/\(vm register\/state\)\s*$/.test(t)) return { kind: 'drop', text: '', vm };
+   387→
+   388→  // assignment: `set TARGET = VALUE`
+   389→  const m = /^set (.+?) = (.*)$/.exec(t);
+   390→  if (m) {
+   391→    const target = m[1].trim();
+   392→    const value = m[2].trim();
+   393→    const tv = validTarget(target);
+   394→    if (tv) {
+   395→      if (tv.key !== null) {
+   396→        // `set __tx1[<symbolic key>] = <symbolic>` / `set U[4] = <symbolic>`
+   397→        const v = normFrag(stripPrefix(value));
+   398→        if (validExpr(v)) return { kind: 'stmt', text: `${tv.base}[${tv.key}] = ${v}`, vm };
+   399→        return { kind: 'drop', text: '', vm };
+   400→      }
+   401→      const sym = parseUnresolvedValue(value);
+   402→      if (sym) return symToStmt(sym, target, vm);
+   403→      const v = normFrag(stripPrefix(value));
+   404→      if (validExpr(v)) return { kind: 'stmt', text: `${target} = ${v}`, vm };
+   405→    }
+   406→  }
+   407→
+   408→  // statement-level call: `call FN(<symbolic args>)` / `call FN(...)`
+   409→  if (t.startsWith('call ')) {
+   410→    const rest = t.slice(5);
+   411→    const at = rest.lastIndexOf('(');
+   412→    if (at > 0 && rest.endsWith(')')) {
+   413→      const fn = rest.slice(0, at);
+   414→      const argPart = rest.slice(at + 1, rest.length - 1);
+   415→      if (plainName(fn) || validExpr(fn)) {
+   416→        const inner = normFrag(stripPrefix(argPart));
+   417→        if (argPart === '' || argPart === '...' || argPart === '<symbolic args>' || !validExpr(inner)) {
+   418→          return { kind: 'drop', text: '', vm };
+   419→        }
+   420→        return { kind: 'stmt', text: `${wrapExpr(fn)}(${inner})`, vm };
+   421→      }
+   422→      return { kind: 'drop', text: '', vm };
+   423→    }
+   424→  }
+   425→
+   426→  return { kind: 'drop', text: '', vm };
+   427→}
+   428→
+   429→// parse the RHS of `set X = <symbolic ...>` into { kind, info } or null
+   430→function parseUnresolvedValue(value) {
+   431→  if (!value.startsWith('<symbolic')) return null;
+   432→  let inner = value.slice('<symbolic'.length);
+   433→  if (inner.startsWith(' ')) inner = inner.slice(1);
+   434→  if (!inner.endsWith('>')) return null;
+   435→  inner = inner.slice(0, -1);
+   436→  if (inner === '<value>' || inner === '<function>' || inner === '' || inner === '[object Object]') {
+   437→    return { kind: 'opaque', info: inner };
+   438→  }
+   439→  const f = parseSymFrag(inner);
+   440→  if (f) return f;
+   441→  // bare fmtVal text (no sN wrapper): table refs, closure refs, junk
+   442→  if (/^__tx?\d+$/.test(inner)) return { kind: 'tableref', info: inner };
+   443→  if (/^luraph_closure_\d+$/.test(inner)) return { kind: 'vmclosure', info: inner.slice('luraph_closure_'.length) };
+   444→  return { kind: 'opaque', info: inner };
+   445→}
+   446→
+   447→function symToStmt(sym, target, vm) {
+   448→  const info = fixOps(sym.info || '');
+   449→  switch (sym.kind) {
+   450→    case 'binop': case 'cmp': case 'unary':
+   451→      if (validExpr('(' + info + ')')) return { kind: 'stmt', text: `${target} = ${parenExpr(info)}`, vm };
+   452→      return { kind: 'drop', text: '', vm };
+   453→    case 'upval': case 'global':
+   454→      if (plainName(info)) return { kind: 'stmt', text: `${target} = ${info}`, vm };
+   455→      return { kind: 'drop', text: '', vm };
+   456→    case 'builtin':
+   457→      if (plainName(info)) return { kind: 'stmt', text: `${target} = ${info}`, vm };
+   458→      return { kind: 'drop', text: '', vm };
+   459→    case 'index':
+   460→      if (validExpr(info)) return { kind: 'stmt', text: `${target} = ${wrapExpr(info)}`, vm };
+   461→      return { kind: 'drop', text: '', vm };
+   462→    case 'nilindex':
+   463→      if (/^__tx?\d+\[/.test(info) && validExpr(info)) return { kind: 'stmt', text: `${target} = ${info}`, vm };
+   464→      return { kind: 'drop', text: '', vm };
+   465→    case 'call': {
+   466→      if (info === 'nil' || !validExpr(info)) {
+   467→        return { kind: 'drop', text: '', vm };
+   468→      }
+   469→      return { kind: 'stmt', text: `${target} = ${wrapExpr(info)}()`, vm };
+   470→    }
+   471→    case 'vmcall':
+   472→      if (/^\d+$/.test(sym.info)) return { kind: 'stmt', text: `${target} = luraph_closure_${sym.info}`, vm };
+   473→      return { kind: 'drop', text: '', vm };
+   474→    case 'tableref':
+   475→      return { kind: 'stmt', text: `${target} = ${sym.info}`, vm };
+   476→    case 'vmclosure':
+   477→      return { kind: 'stmt', text: `${target} = luraph_closure_${sym.info}`, vm };
+   478→    default:
+   479→      return { kind: 'drop', text: '', vm };
+   480→  }
+   481→}
+   482→
+   483→// ---------------------------------------------------------------------------
+   484→// dead-store elimination: drop assignments overwritten before any read
+   485→// ---------------------------------------------------------------------------
+   486→
+   487→function identsOf(text) {
+   488→  const out = [];
+   489→  let sq = false, dq = false;
+   490→  let cur = '';
+   491→  const flush = () => { if (cur) out.push(cur); cur = ''; };
+   492→  for (let i = 0; i < text.length; i++) {
+   493→    const c = text[i];
+   494→    if (sq) { if (c === "'") sq = false; continue; }
+   495→    if (dq) { if (c === '\\') { i++; continue; } if (c === '"') dq = false; continue; }
+   496→    if (c === "'") { sq = true; flush(); continue; }
+   497→    if (c === '"') { dq = true; flush(); continue; }
+   498→    if (/[A-Za-z0-9_]/.test(c)) cur += c;
+   499→    else flush();
+   500→  }
+   501→  flush();
+   502→  return out;
+   503→}
+   504→
+   505→// Backward liveness pass over one closure section's items. An assignment is
+   506→// dead when its target is not read before the next reassignment (and the RHS
+   507→// has no call side effects). `return` and table writes count as reads.
+   508→function dceBackward(items) {
+   509→  const live = new Set();
+   510→  const kept = [];
+   511→  let dropped = 0;
+   512→  for (let i = items.length - 1; i >= 0; i--) {
+   513→    const it = items[i];
+   514→    if (it.kind !== 'stmt') { kept.push(it); continue; }
+   515→    const t = it.text;
+   516→    if (it.isReturn) {
+   517→      for (const id of identsOf(t)) live.add(id);
+   518→      kept.push(it);
+   519→      continue;
+   520→    }
+   521→    const pm = /^(?:local )?([A-Za-z_][A-Za-z0-9_]*) = (.*)$/.exec(t);
+   522→    if (pm) {
+   523→      const name = pm[1];
+   524→      const rhs = pm[2];
+   525→      const hasCall = /\b[A-Za-z_]\w*\s*\(/.test(rhs) || rhs.includes('_ua');
+   526→      // Only literal re-initializations and bare copies are safe to drop when
+   527→      // dead: computed values may feed symbolic (comment-hidden) reads, so
+   528→      // they are always kept to preserve recovered payload semantics.
+   529→      const simple = /^-?\d+(\.\d+)?$/.test(rhs) || rhs === 'nil' || rhs === 'true' ||
+   530→        rhs === 'false' || /^\{\}$/.test(rhs) || /^"(?:[^"\\]|\\.)*"$/.test(rhs) ||
+   531→        /^[A-Za-z_][A-Za-z0-9_.]*$/.test(rhs);
+   532→      if (!live.has(name) && !hasCall && simple) { dropped++; continue; } // dead re-init
+   533→      live.delete(name);
+   534→      for (const id of identsOf(rhs)) live.add(id);
+   535→      kept.push(it);
+   536→      continue;
+   537→    }
+   538→    // bracket write or other statement: the base object is read
+   539→    const bm = /^([A-Za-z_][A-Za-z0-9_]*)\[/.exec(t);
+   540→    if (bm) live.add(bm[1]);
+   541→    for (const id of identsOf(t)) live.add(id);
+   542→    kept.push(it);
+   543→  }
+   544→  kept.reverse();
+   545→  return { items: kept, dropped };
+   546→}
+   547→
+   548→// ---------------------------------------------------------------------------
+   549→// grouping + loop re-rolling
+   550→// ---------------------------------------------------------------------------
+   551→
+   552→function groupByInstr(items) {
+   553→  const groups = [];
+   554→  let cur = null;
+   555→  for (const it of items) {
+   556→    if (it.kind === 'drop') continue;
+   557→    const st = it.vm === undefined || it.vm === null ? -1 : it.vm;
+   558→    if (!cur || cur.st !== st) { cur = { st, items: [] }; groups.push(cur); }
+   559→    cur.items.push(it);
+   560→  }
+   561→  const out = [];
+   562→  for (const g of groups) {
+   563→    if (!g.items.length) continue;
+   564→    g.sig = g.items.map(it => (it.kind === 'stmt' ? 'S:' : 'C:') + shapeOf(it.text)).join('\n');
+   565→    out.push(g);
+   566→  }
+   567→  return out;
+   568→}
+   569→
+   570→// candidate periods at i: distances to the next occurrences of the same sig
+   571→function candidatePeriods(groups, i, maxP) {
+   572→  const out = [];
+   573→  const sig = groups[i].sig;
+   574→  for (let j = i + 1; j < groups.length && j <= i + maxP; j++) {
+   575→    if (groups[j].sig === sig) out.push(j - i);
+   576→  }
+   577→  return out;
+   578→}
+   579→
+   580→// parameterize one slot (list of item texts across repeats) or return null
+   581→function paramSlot(texts, loopVar) {
+   582→  const shapes = texts.map(t => shapeOf(t));
+   583→  const sig = shapes[0];
+   584→  for (const s of shapes) if (s !== sig) return null;
+   585→  const nums = texts.map(t => scanNumbers(t));
+   586→  const k = nums[0].length;
+   587→  for (const n of nums) if (n.length !== k) return null;
+   588→  const params = [];
+   589→  for (let p = 0; p < k; p++) {
+   590→    const vals = nums.map(n => n[p].val);
+   591→    let allSame = true;
+   592→    for (const v of vals) if (v !== vals[0]) { allSame = false; break; }
+   593→    if (allSame) { params.push(null); continue; }
+   594→    const step = vals[1] - vals[0];
+   595→    let prog = true;
+   596→    for (let r = 2; r < vals.length; r++) if (vals[r] - vals[r - 1] !== step) { prog = false; break; }
+   597→    if (!prog) return null;
+   598→    params.push({ base: vals[0], step });
+   599→  }
+   600→  if (!params.some(Boolean)) return texts[0];
+   601→  const t0 = texts[0];
+   602→  const ns = nums[0];
+   603→  let out = '';
+   604→  let pos = 0;
+   605→  for (let p = 0; p < ns.length; p++) {
+   606→    out += t0.slice(pos, ns[p].at);
+   607→    out += params[p] ? seqExpr(params[p].base, params[p].step, loopVar) : String(ns[p].val);
+   608→    pos = ns[p].at + ns[p].len;
+   609→  }
+   610→  out += t0.slice(pos);
+   611→  return out;
+   612→}
+   613→
+   614→// try to re-roll a repeated unit sequence starting at i; null if none.
+   615→// units: [{sig, items:[...]}] -- group-level (groups) or item-level (single
+   616→// items wrapped) re-rolling share this code path.
+   617→function tryReroll(units, i, loopVar, maxP) {
+   618→  for (const p of candidatePeriods(units, i, maxP)) {
+   619→    if (i + 2 * p > units.length) continue;
+   620→    // count repeats with matching shapes
+   621→    let r = 1;
+   622→    while (true) {
+   623→      const next = i + r * p;
+   624→      if (next + p > units.length) break;
+   625→      let ok = true;
+   626→      for (let k = 0; k < p; k++) {
+   627→        if (units[next + k].sig !== units[i + k].sig) { ok = false; break; }
+   628→      }
+   629→      if (!ok) break;
+   630→      r++;
+   631→    }
+   632→    if (r < 2) continue;
+   633→    // parameterize per slot: item j of unit i+k across all repeats
+   634→    const slots = [];
+   635→    let feasible = true;
+   636→    for (let k = 0; k < p && feasible; k++) {
+   637→      const pat = units[i + k].items;
+   638→      for (let itemIdx = 0; itemIdx < pat.length && feasible; itemIdx++) {
+   639→        const kind = pat[itemIdx].kind;
+   640→        const texts = [];
+   641→        for (let q = 0; q < r; q++) {
+   642→          const u = units[i + q * p + k];
+   643→          const it = u.items[itemIdx];
+   644→          if (!it || it.kind !== kind) { feasible = false; break; }
+   645→          texts.push(it.text);
+   646→        }
+   647→        if (!feasible) break;
+   648→        const res = paramSlot(texts, loopVar);
+   649→        if (res === null) { feasible = false; break; }
+   650→        slots.push({ kind, text: res });
+   651→      }
+   652→    }
+   653→    if (!feasible) continue;
+   654→    return { p, r, slots, total: p * r };
+   655→  }
+   656→  return null;
+   657→}
+   658→
+   659→// ---------------------------------------------------------------------------
+   660→// main renderer
+   661→// ---------------------------------------------------------------------------
+   662→
+   663→function renderLua(ir, meta = {}) {
+   664→  const closures = Array.isArray(meta.closures) && meta.closures.length ? meta.closures : [{ vmIndex: 0, count: ir.length }];
+   665→  const lines = [];
+   666→
+   667→  // convert every statement once, then split into closure sections
+   668→  const conv = ir.map(convertStatement);
+   669→  const sections = [];
+   670→  let off = 0;
+   671→  for (const c of closures) {
+   672→    const slice = conv.slice(off, off + (c.count || 0));
+   673→    off += (c.count || 0);
+   674→    const items = [];
+   675→    for (const it of slice) {
+   676→      if (!it) continue;
+   677→      if (it.kind === 'drop') continue;
+   678→      items.push(it);
+   679→    }
+   680→    sections.push({ vmIndex: c.vmIndex, count: c.count, items });
+   681→  }
+   682→  if (off < conv.length && sections.length) {
+   683→    for (; off < conv.length; off++) {
+   684→      const it = conv[off];
+   685→      if (it && it.kind !== 'drop') sections[sections.length - 1].items.push(it);
+   686→    }
+   687→  }
+   688→
+   689→  // pick a loop variable name that no handler local uses
+   690→  const used = new Set();
+   691→  for (const it of conv) if (it && it.kind === 'stmt') for (const id of identsOf(it.text)) used.add(id);
+   692→  let loopVar = '_i';
+   693→  while (used.has(loopVar)) loopVar += 'i';
+   694→
+   695→  for (const sec of sections) {
+   696→    const red = dceBackward(sec.items);
+   697→    sec.items = red.items;
+   698→    sec.groups = groupByInstr(sec.items);
+   699→  }
+   700→
+   701→  for (const sec of sections) {
+   702→    if (lines.length > MAX_LINES) break;
+   703→    if (!sec.groups.length) continue;
+   704→    // pass 1: collect every name assigned in this block, so pass 2 can hoist
+   705→    // them all to one local-declaration group at the top of the block
+   706→    const collect = new Set();
+   707→    emitGroups(sec.groups, 0, [], loopVar, collect);
+   708→    const body = [];
+   709→    emitGroups(sec.groups, 0, body, loopVar, collect);
+   710→    // returns that are not the last statement of the do-block need wrapping
+   711→    for (let i = 0; i < body.length; i++) {
+   712→      if (body[i].startsWith('return ') && i < body.length - 1) body[i] = 'do ' + body[i] + ' end';
+   713→    }
+   714→    // names indexed as tables inside the block get a real table initializer,
+   715→    // scalar-only names get nil -- the block then runs without nil-index errors
+   716→    const indexed = new Set();
+   717→    for (const ln of body) {
+   718→      let m;
+   719→      const re = /([A-Za-z_][A-Za-z0-9_]*)\s*\[/g;
+   720→      while ((m = re.exec(ln))) {
+   721→        const n = m[1];
+   722→        if (!LUA_KEYWORDS.has(n) && collect.has(n)) indexed.add(n);
+   723→      }
+   724→    }
+   725→    lines.push('do');
+   726→    for (const n of collect) lines.push(indexed.has(n) ? `local ${n} = {}` : `local ${n} = nil`);
+   727→    lines.push(...body);
+   728→    lines.push('end');
+   729→  }
+   730→
+   731→  // Luau string literals: JSON-style \uXXXX escapes are malformed Luau; rewrite
+   732→  // them to the \u{XXXX} form inside double-quoted literals.
+   733→  for (let i = 0; i < lines.length; i++) lines[i] = fixLuaStrings(lines[i]);
+   734→  // Lua ambiguity guard: a line starting with `(` after a statement-ending line
+   735→  // (value, `)`, identifier...) is parsed as a call/index of the previous
+   736→  // value. A trailing `;` on the previous statement is always legal and
+   737→  // removes the ambiguity. Block openers (do/then/else/repeat) are skipped --
+   738→  // after them a `(` line is unambiguous and `;` would be invalid Luau there.
+   739→  for (let i = 1; i < lines.length; i++) {
+   740→    if (lines[i].startsWith('(')) {
+   741→      let j = i - 1;
+   742→      while (j >= 0 && lines[j].trim() === '') j--;
+   743→      if (j >= 0 && !/\b(do|then|else|repeat)\s*$/.test(lines[j])) {
+   744→        lines[j] = lines[j].replace(/\s*$/, '') + ';';
+   745→      }
+   746→    }
+   747→  }
+   748→  let out = lines.join('\n') + '\n';
+   749→  out = addPrelude(out);
+   750→  return out;
+   751→}
+   752→
+   753→// emit one statement line with per-section `local` handling
+   754→function emitStmt(text, declared, out) {
+   755→  let t = text;
+   756→  const lm = /^local ([A-Za-z_][A-Za-z0-9_]*)(\[)?/.exec(t);
+   757→  if (lm) {
+   758→    if (lm[2] || declared.has(lm[1])) t = t.slice(6); // 'local '
+   759→    else declared.add(lm[1]);
+   760→    out.push(t);
+   761→    return;
+   762→  }
+   763→  const pm = /^([A-Za-z_][A-Za-z0-9_]*) = /.exec(t);
+   764→  if (pm && !declared.has(pm[1]) && !BUILTIN_ROOTS.has(pm[1])) {
+   765→    declared.add(pm[1]);
+   766→    out.push('local ' + t);
+   767→    return;
+   768→  }
+   769→  out.push(t);
+   770→}
+   771→
+   772→// emit one re-rolled loop (shared by group-level and item-level passes)
+   773→function emitReroll(rr, out, loopVar, declared) {
+   774→  const bodyLines = [];
+   775→  const need = [];
+   776→  for (const slot of rr.slots) {
+   777→    if (slot.kind !== 'stmt') continue;
+   778→    let t = slot.text;
+   779→    const lm = /^local ([A-Za-z_][A-Za-z0-9_]*) = /.exec(t);
+   780→    if (lm) t = t.slice(6);
+   781→    const pm = /^([A-Za-z_][A-Za-z0-9_]*) = /.exec(t);
+   782→    if (pm && !declared.has(pm[1]) && !BUILTIN_ROOTS.has(pm[1])) need.push(pm[1]);
+   783→    bodyLines.push(t.startsWith('return ') ? 'do ' + t + ' end' : t);
+   784→  }
+   785→  if (!bodyLines.length) return;
+   786→  for (const n of need) {
+   787→    out.push(`local ${n} = nil`);
+   788→    declared.add(n);
+   789→  }
+   790→  out.push(`for ${loopVar} = 0, ${rr.r - 1} do`);
+   791→  out.push(...bodyLines);
+   792→  out.push('end');
+   793→}
+   794→
+   795→// emit one group's items, re-rolling repeated runs WITHIN the group (single
+   796→// giant states emit hundreds of statements under one __st stamp)
+   797→function collapseGroup(g, loopVar, declared, out) {
+   798→  const its = g.items;
+   799→  if (its.length < 4) {
+   800→    for (const it of its) {
+   801→      if (it.kind === 'stmt') emitStmt(it.text, declared, out);
+   802→    }
+   803→    return;
+   804→  }
+   805→  const units = its.map(it => ({ sig: (it.kind === 'stmt' ? 'S:' : 'C:') + shapeOf(it.text), items: [it] }));
+   806→  let i = 0;
+   807→  while (i < units.length) {
+   808→    if (out.length > MAX_LINES) return;
+   809→    let advanced = false;
+   810→    if (units.length - i >= 4) {
+   811→      const rr = tryReroll(units, i, loopVar, 64);
+   812→      if (rr && rr.total >= 4) {
+   813→        emitReroll(rr, out, loopVar, declared);
+   814→        i += rr.total;
+   815→        advanced = true;
+   816→      }
+   817→    }
+   818→    if (!advanced) {
+   819→      const it = units[i].items[0];
+   820→      if (it.kind === 'stmt') emitStmt(it.text, declared, out);
+   821→      i++;
+   822→    }
+   823→  }
+   824→}
+   825→
+   826→// emit groups with loop re-rolling from index i
+   827→function emitGroups(groups, i, out, loopVar, declared) {
+   828→  while (i < groups.length) {
+   829→    if (out.length > MAX_LINES) return;
+   830→    const rr = tryReroll(groups, i, loopVar, 64);
+   831→    if (rr && rr.total >= 4) {
+   832→      emitReroll(rr, out, loopVar, declared);
+   833→      i += rr.total;
+   834→      continue;
+   835→    }
+   836→    collapseGroup(groups[i], loopVar, declared, out);
+   837→    i++;
+   838→  }
+   839→}
+   840→
+   841→// ---------------------------------------------------------------------------
+   842→// prelude: pre-declare referenced-but-undefined names so the file compiles
+   843→// ---------------------------------------------------------------------------
+   844→
+   845→const SETTER_RE = /^(?:local )?([A-Za-z_][A-Za-z0-9_]*) *(?:\[([^\]\n]*)\] *)?=/;
+   846→
+   847→function collectNames(outText) {
+   848→  const assigned = new Map(); // name -> 'value' | 'table'
+   849→  const declaredLocally = new Set();
+   850→  const referenced = new Set();
+   851→  const tableRefs = new Set();
+   852→  const closureRefs = new Set();
+   853→  let usesUa = false;
+   854→
+   855→  const lines = outText.split('\n');
+   856→  for (const ln of lines) {
+   857→    if (ln.startsWith('--') || !ln.trim()) continue;
+   858→    const dm = /^local ([A-Za-z_][A-Za-z0-9_]*)/.exec(ln);
+   859→    if (dm) declaredLocally.add(dm[1]);
+   860→    const sm = SETTER_RE.exec(ln);
+   861→    if (sm) {
+   862→      const base = sm[1];
+   863→      const isTable = sm[2] !== undefined || /= \{\}\s*$/.test(ln);
+   864→      const prev = assigned.get(base);
+   865→      assigned.set(base, isTable || prev === 'table' ? 'table' : 'value');
+   866→    }
+   867→    // identifiers referenced (skip string literals; skip `.member` accessors)
+   868→    let sq = false, dq = false, cur = '', memberNext = false;
+   869→    const toks = [];
+   870→    const flush = () => {
+   871→      if (cur) {
+   872→        if (!memberNext && !/^\d/.test(cur)) toks.push(cur);
+   873→        cur = '';
+   874→      }
+   875→      memberNext = false;
+   876→    };
+   877→    for (let i = 0; i < ln.length; i++) {
+   878→      const c = ln[i];
+   879→      if (sq) { if (c === "'") sq = false; continue; }
+   880→      if (dq) { if (c === '\\') { i++; continue; } if (c === '"') dq = false; continue; }
+   881→      if (c === "'") { sq = true; flush(); continue; }
+   882→      if (c === '"') { dq = true; flush(); continue; }
+   883→      if (/[A-Za-z0-9_]/.test(c)) { cur += c; continue; }
+   884→      if (c === '.') { flush(); memberNext = true; continue; }
+   885→      flush();
+   886→    }
+   887→    flush();
+   888→    for (const tk of toks) {
+   889→      if (LUA_KEYWORDS.has(tk)) continue;
+   890→      if (/^__tx?\d+$/.test(tk)) { tableRefs.add(tk); referenced.add(tk); continue; }
+   891→      if (/^luraph_closure_\d+$/.test(tk)) { closureRefs.add(tk); referenced.add(tk); continue; }
+   892→      if (tk === '_ua' || tk.startsWith('_i')) continue;
+   893→      if (BUILTIN_ROOTS.has(tk)) continue;
+   894→      referenced.add(tk);
+   895→      if (ln.includes(tk + '[') && !assigned.has(tk)) tableRefs.add(tk);
+   896→    }
+   897→  }
+   898→  return { assigned, declaredLocally, referenced, tableRefs, closureRefs, usesUa };
+   899→}
+   900→
+   901→function addPrelude(outText) {
+   902→  const { assigned, declaredLocally, referenced, tableRefs, closureRefs } = collectNames(outText);
+   903→  // names the code writes/reads through brackets but never declares with
+   904→  // `local` -- declaring them as real tables is what makes the file runnable
+   905→  const tables = [...new Set([...tableRefs, ...[...assigned].filter(([, k]) => k === 'table').map(([n]) => n)])]
+   906→    .filter(t => !declaredLocally.has(t))
+   907→    .sort();
+   908→  // names only read (never assigned): forward-declare them so every recovered
+   909→  // name has one coherent local identity instead of reading a raw global
+   910→  const values = [...referenced]
+   911→    .filter(n => !assigned.has(n) && !tableRefs.has(n) && !closureRefs.has(n) && !declaredLocally.has(n))
+   912→    .sort();
+   913→  if (!tables.length && !values.length) return outText;
+   914→
+   915→  const pre = [];
+   916→  for (const t of tables) pre.push(`local ${t} = {}`);
+   917→  for (const v of values) pre.push(`local ${v} = nil`);
+   918→  pre.push('');
+   919→
+   920→  const lines = outText.split('\n');
+   921→  lines.unshift(...pre);
+   922→  return lines.join('\n');
+   923→}
+   924→
+   925→module.exports = { renderLua, convertStatement, validExpr, validTarget, shapeOf, scanNumbers, identsOf };
+   926→

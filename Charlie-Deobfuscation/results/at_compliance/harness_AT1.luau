@@ -481,8 +481,10 @@ function UDim2Lib.fromOffset(x, y) return newUDim2({ x = udim(0, x), y = udim(0,
 
 local newCP = valueType("Path2DControlPoint", function(f, k)
         if k == "Position" then return f.p end
-        if k == "LeftTangent" then return f.l end
-        if k == "RightTangent" then return f.r end
+        -- Roblox ships both name pairs over time: Left/RightControl and
+        -- Left/RightTangent -- expose whichever the caller asks for
+        if k == "LeftControl" or k == "LeftTangent" then return f.l end
+        if k == "RightControl" or k == "RightTangent" then return f.r end
         return nil
 end, {
         __eq = function(a, b)
@@ -1722,6 +1724,7 @@ if type(__ROBLOX) == "table" then
         robloxAPI = __ROBLOX.API or __ROBLOX
 end
 local DATATYPES = type(__ROBLOX) == "table" and __ROBLOX.datatypes or nil
+local ENV -- the chunk environment (assigned in makeEnv; instance method builders read it)
 
 -- parse the compact api dump: enums = "Name:item=v,item=v;..."; classes = "Class<obj|methods|events|props..."
 local apiClasses, apiEnums = {}, {}
@@ -1951,6 +1954,182 @@ local function classMethods(class)
                         local r = {}
                         for _, c in info and info.children or {} do r[#r + 1] = c end
                         return r
+                end
+        elseif class == "Path2D" then
+                -- Path2D surface: control points are Path2DControlPoint values
+                -- (Position/LeftControl/RightControl UDim2s); the curve is the
+                -- cubic-Bezier chain through consecutive points. Geometry runs
+                -- in absolute pixels (scale * parent size + offset, parent
+                -- default 280x144 like the fingerprint's measure frame).
+                local function cpFields(cp)
+                        local f = DATATYPES and DATATYPES.typeOf and DATATYPES.typeOf(cp) == "Path2DControlPoint" and cp or nil
+                        return f
+                end
+                local function cpGet(cp, k)
+                        -- Position/LeftControl/RightControl as UDim2 models
+                        local ok, v = pcall(function() return cp[k] end)
+                        if ok then return v end
+                        return nil
+                end
+                local function udim2Pixels(u, pw, ph)
+                        -- UDim2 -> pixel pair; numeric pairs pass through
+                        if type(u) == "table" or type(u) == "userdata" then
+                                local xs = (tonumber(u.X.Scale) or 0) * pw + (tonumber(u.X.Offset) or 0)
+                                local ys = (tonumber(u.Y.Scale) or 0) * ph + (tonumber(u.Y.Offset) or 0)
+                                return xs, ys
+                        end
+                        return tonumber(u) or 0, tonumber(u) or 0
+                end
+                local function pts(self)
+                        local st = INFO[self]
+                        local list = st and st.props and st.props.ControlPoints or {}
+                        return list
+                end
+                local function bez(p0, p1, p2, p3, t)
+                        local u = 1 - t
+                        return u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3
+                end
+                local function segments(self, pw, ph)
+                        local list = pts(self)
+                        local segs = {}
+                        for i = 1, math.max(0, #list - 1) do
+                                local a, b = list[i], list[i + 1]
+                                local ax, ay = udim2Pixels(cpGet(a, "Position"), pw, ph)
+                                local bx, by = udim2Pixels(cpGet(b, "Position"), pw, ph)
+                                local c1x, c1y = udim2Pixels(cpGet(a, "RightControl"), pw, ph)
+                                local c2x, c2y = udim2Pixels(cpGet(b, "LeftControl"), pw, ph)
+                                segs[#segs + 1] = { ax, ay, c1x, c1y, c2x, c2y, bx, by }
+                        end
+                        return segs
+                end
+                local PARENT_W, PARENT_H = 280, 144
+                m.SetControlPoints = function(self, list)
+                        local st = INFO[self]
+                        if st and st.props then st.props.ControlPoints = list end
+                        return nil
+                end
+                m.GetControlPoints = function(self)
+                        local r = {}
+                        for i, cp in pts(self) do r[i] = cp end
+                        return r
+                end
+                m.GetControlPoint = function(self, i)
+                        return pts(self)[tonumber(i) or 0]
+                end
+                m.GetMaxControlPoints = function(self) return 200 end
+                m.UpdateControlPoint = function(self, i, cp)
+                        local list = pts(self)
+                        list[tonumber(i) or 0] = cp
+                        return nil
+                end
+                m.InsertControlPoint = function(self, i, cp)
+                        table.insert(pts(self), tonumber(i) or (#pts(self) + 1), cp)
+                        return nil
+                end
+                m.RemoveControlPoint = function(self, i)
+                        table.remove(pts(self), tonumber(i) or 0)
+                        return nil
+                end
+                m.GetLength = function(self)
+                        local total = 0
+                        for _, s in segments(self, PARENT_W, PARENT_H) do
+                                local prevx, prevy = s[1], s[2]
+                                for k = 1, 100 do
+                                        local t = k / 100
+                                        local x = bez(s[1], s[3], s[5], s[7], t)
+                                        local y = bez(s[2], s[4], s[6], s[8], t)
+                                        total += math.sqrt((x - prevx) ^ 2 + (y - prevy) ^ 2)
+                                        prevx, prevy = x, y
+                                end
+                        end
+                        return total
+                end
+                m.GetBoundingRect = function(self)
+                        local lox, loy, hix, hiy = math.huge, math.huge, -math.huge, -math.huge
+                        for _, s in segments(self, PARENT_W, PARENT_H) do
+                                for k = 0, 100 do
+                                        local t = k / 100
+                                        local x = bez(s[1], s[3], s[5], s[7], t)
+                                        local y = bez(s[2], s[4], s[6], s[8], t)
+                                        lox, hix = math.min(lox, x), math.max(hix, x)
+                                        loy, hiy = math.min(loy, y), math.max(hiy, y)
+                                end
+                        end
+                        return ENV.Rect.new(lox, loy, hix, hiy)
+                end
+                m.GetPositionOnCurve = function(self, alpha)
+                        local a = math.clamp(tonumber(alpha) or 0, 0, 1)
+                        local segs = segments(self, PARENT_W, PARENT_H)
+                        if #segs == 0 then return ENV.UDim2.new(0, 0, 0, 0) end
+                        local pos = a * #segs
+                        local si = math.min(#segs, math.floor(pos) + 1)
+                        local t = pos - math.floor(pos)
+                        local s = segs[si]
+                        local x = bez(s[1], s[3], s[5], s[7], t)
+                        local y = bez(s[2], s[4], s[6], s[8], t)
+                        return ENV.UDim2.new(0, x, 0, y)
+                end
+                m.GetPositionOnCurveArcLength = function(self, dist)
+                        -- parameterize by arc length (uniform sampling walk)
+                        local d = tonumber(dist) or 0
+                        local segs = segments(self, PARENT_W, PARENT_H)
+                        local acc = 0
+                        for _, s in segs do
+                                local px, py = s[1], s[2]
+                                for k = 1, 100 do
+                                        local t = k / 100
+                                        local x = bez(s[1], s[3], s[5], s[7], t)
+                                        local y = bez(s[2], s[4], s[6], s[8], t)
+                                        local step = math.sqrt((x - px) ^ 2 + (y - py) ^ 2)
+                                        if acc + step >= d then
+                                                local f = step > 0 and (d - acc) / step or 0
+                                                return ENV.UDim2.new(0, px + (x - px) * f, 0, py + (y - py) * f)
+                                        end
+                                        acc += step
+                                        px, py = x, y
+                                end
+                        end
+                        local last = segs[#segs]
+                        if last then return ENV.UDim2.new(0, last[7], 0, last[8]) end
+                        return ENV.UDim2.new(0, 0, 0, 0)
+                end
+                m.GetTangentOnCurve = function(self, alpha)
+                        local a = math.clamp(tonumber(alpha) or 0, 0, 1)
+                        local segs = segments(self, PARENT_W, PARENT_H)
+                        if #segs == 0 then return ENV.UDim2.new(0, 1, 0, 0) end
+                        local pos = a * #segs
+                        local si = math.min(#segs, math.floor(pos) + 1)
+                        local t = math.max(pos - math.floor(pos), 0.0001)
+                        local s = segs[si]
+                        local dx = bez(s[1], s[3], s[5], s[7], t) - bez(s[1], s[3], s[5], s[7], t - 0.0001)
+                        local dy = bez(s[2], s[4], s[6], s[8], t) - bez(s[2], s[4], s[6], s[8], t - 0.0001)
+                        local m2 = math.sqrt(dx * dx + dy * dy)
+                        if m2 > 0 then dx, dy = dx / m2, dy / m2 end
+                        return ENV.UDim2.new(0, dx, 0, dy)
+                end
+                m.GetTangentOnCurveArcLength = function(self, dist)
+                        local p = self:GetPositionOnCurveArcLength(dist)
+                        local a = math.clamp((tonumber(dist) or 0) / math.max(self:GetLength(), 1e-9), 0, 1)
+                        return self:GetTangentOnCurve(a)
+                end
+                m.Lerp = function(self, a, b, alpha)
+                        -- Roblox Path2D:Lerp(controlPointA, controlPointB, alpha) -> Path2DControlPoint
+                        local ok, res = pcall(function()
+                                local function mix(u, v, t)
+                                        local sx = (tonumber(u.X.Scale) or 0) + ((tonumber(v.X.Scale) or 0) - (tonumber(u.X.Scale) or 0)) * t
+                                        local ox = math.floor((tonumber(u.X.Offset) or 0) + ((tonumber(v.X.Offset) or 0) - (tonumber(u.X.Offset) or 0)) * t)
+                                        local sy = (tonumber(u.Y.Scale) or 0) + ((tonumber(v.Y.Scale) or 0) - (tonumber(u.Y.Scale) or 0)) * t
+                                        local oy = math.floor((tonumber(u.Y.Offset) or 0) + ((tonumber(v.Y.Offset) or 0) - (tonumber(u.Y.Offset) or 0)) * t)
+                                        return ENV.UDim2.new(sx, ox, sy, oy)
+                                end
+                                local t = tonumber(alpha) or 0
+                                local pos = mix(cpGet(a, "Position"), cpGet(b, "Position"), t)
+                                local lc = mix(cpGet(a, "LeftControl"), cpGet(b, "LeftControl"), t)
+                                local rc = mix(cpGet(a, "RightControl"), cpGet(b, "RightControl"), t)
+                                return ENV.Path2DControlPoint.new(pos, lc, rc)
+                        end)
+                        if ok then return res end
+                        error("bad arguments to Lerp: " .. tostring(res), 2)
                 end
         elseif class == "HttpService" then
                 m.GetAsync = function(self, url, nocache)
@@ -2239,7 +2418,7 @@ end
 -- 7. environment (script's _G)
 --===========================================================================
 
-local ENV = {}
+ENV = {}
 
 -- milestone dumps: runtime-created closures (the decoded chunk program) carry
 -- no spin hooks, so once the payload's runner takes over the watchdog goes
@@ -2641,15 +2820,18 @@ local function makeEnv()
         -- (checkFunction probes them).
         ENV.task = setmetatable({
                 spawn = function(fn, ...)
+                        if type(fn) ~= "function" then error("Expected function, got " .. (fn == nil and "no value" or typeof(fn)), 2) end
                         local co = coroutine.create(fn)
                         local ok, err = coroutine.resume(co, ...)
                         if not ok then emitStmt("-- task.spawn error: " .. describe(err)) end
                         return co
                 end,
                 defer = function(fn, ...)
+                        if type(fn) ~= "function" then error("Expected function, got " .. (fn == nil and "no value" or typeof(fn)), 2) end
                         DEFERQ[#DEFERQ + 1] = { fn = fn, args = { ... } }
                 end,
                 delay = function(t, fn, ...)
+                        if type(fn) ~= "function" then error("Expected function, got " .. (fn == nil and "no value" or typeof(fn)), 2) end
                         DELAYQ[#DELAYQ + 1] = { t = tonumber(t) or 0, fn = fn, args = { ... } }
                 end,
                 wait = function(t)
@@ -2662,7 +2844,11 @@ local function makeEnv()
                         end
                         return CLOCK
                 end,
-                cancel = function() end,
+                cancel = function(co)
+                        -- real Roblox errors when called without a thread
+                        if type(co) ~= "thread" then error("Expected thread, got " .. (co == nil and "no value" or typeof(co)), 2) end
+                        return task and nil or nil
+                end,
                 synchronize = function() end,
                 desynchronize = function() end,
         }, { __index = function(t, k) error("task." .. tostring(k) .. " does not exist", 2) end })
@@ -2834,6 +3020,19 @@ local function makeEnv()
                 freezeLib(ENV.Rect, "Rect")
                 freezeLib(ENV.Path2DControlPoint, "Path2DControlPoint")
                 freezeLib(ENV.Enum, "Enum")
+                -- library tables too: a WRITABLE library (pcall(setmetatable,
+                -- string, {}) succeeding) is a tamper signal the env check
+                -- tests right after probing task members
+                freezeLib(ENV.string, "string")
+                freezeLib(ENV.table, "table")
+                freezeLib(ENV.math, "math")
+                freezeLib(ENV.task, "task")
+                freezeLib(ENV.utf8, "utf8")
+                freezeLib(ENV.buffer, "buffer")
+                freezeLib(ENV.debug, "debug")
+                freezeLib(ENV.os, "os")
+                freezeLib(ENV.coroutine, "coroutine")
+                freezeLib(ENV.vector, "vector")
         end
 
         -- preset executor globals (CFG.preset_globals = "K=V;K2=V2"; V parsed
@@ -3038,147 +3237,100 @@ local function makeEnv()
                 __dbg.setstack = function() end
                 __dbg.getcallbacks = function() return {} end
                 local __DBGL = {}
-                ENV.debug = setmetatable(__dbg, {
-                        __index = function(t, k)
-                                __DBGL[#__DBGL + 1] = "debug.read " .. tostring(k)
-                                rawPrint("\0" .. MARK .. "-DBGRD " .. tostring(k) .. "\n")
-                                return function(...)
-                                        local n = select("#", ...)
-                                        local parts = {}
-                                        for i = 1, math.min(n, 4) do parts[i] = tostring((select(i, ...))):sub(1, 60) end
-                                        rawPrint("\0" .. MARK .. "-DBGCALL " .. tostring(k) .. " n=" .. tostring(n) .. " [" .. table.concat(parts, ", ") .. "]\n")
-                                        if tostring(k) == "getinfo" then
-                                                return { source = "=Script", short_src = "Script", what = "Lua", name = "main",
-                                                        currentline = 1, linedefined = 0, lastlinedefined = 0, nups = 0, nparams = 0,
-                                                        isvararg = false, func = nil, ftransfer = 0, ntransfer = 0, nvals = 0, maxstack = 0, namewhat = "" }
-                                        end
-                                        return nil
-                                end
-                        end,
-                        __newindex = function(t, k, v)
-                                rawPrint("\0" .. MARK .. "-DBGWR " .. tostring(k) .. "\n")
-                        end,
-                })
-        end
-
-        -- Diagnostic probe tracing (CFG.probe_trace): wraps the pure stdlib
-        -- functions anti-tamper code probes with, printing an immediate compact
-        -- marker per call. NEVER used in normal pipeline runs (wrappers add frames,
-        -- which stack-depth decryption keys are sensitive to); diagnostic runs only.
-        if CFG.probe_trace then
-                local PTCNT = 0
-                local function ptmark(name, args)
-                        PTCNT = PTCNT + 1
-                        if PTCNT <= 600 or PTCNT % 20 == 0 then
-                                rawPrint("\0" .. MARK .. "-PT " .. tostring(PTCNT) .. " " .. name .. " " .. tostring(args) .. "\n")
-                        end
-                end
-                local function wraplib(tbl, names)
-                        local out = {}
-                        for k, v in tbl do out[k] = v end
-                        for _, name in names do
-                                local f = out[name]
-                                if type(f) == "function" then
-                                        out[name] = function(...)
-                                                ptmark(name, select(1, ...))
-                                                return f(...)
-                                        end
+                -- bounded read-probe logging: env checks read library members ONCE
+        -- (early); the first 60 reads per library surface the probe sequence.
+        -- DIAGNOSTIC ONLY (CFG.probe_reads): the wrapper table hides the lib's
+        -- direct keys from pairs(), which breaks hashCheck-style probes, so
+        -- normal runs use the real tables.
+        if CFG.probe_reads then
+                local function callLogLib(tbl, libname)
+                        if type(tbl) ~= "table" then return tbl end
+                        local n = 0
+                        for k, v in pairs(tbl) do
+                                if type(v) == "function" then
+                                        pcall(function()
+                                                tbl[k] = function(...)
+                                                        n += 1
+                                                        if n <= 40 then
+                                                                rawPrint("\0" .. MARK .. "-CALL " .. libname .. "." .. tostring(k) .. "\n")
+                                                        end
+                                                        return v(...)
+                                                end
+                                        end)
                                 end
                         end
-                        return out
+                        return tbl
                 end
-                ENV.type = nil
-                ENV.typeof = nil
-                local ptType = function(v) ptmark("type", type(v)); return std.type(v) end
-                local ptTypeof = function(v) ptmark("typeof", type(v)); return std.type(v) end
-                ENV.type = ptType
-                ENV.typeof = ptTypeof
-                ENV.getmetatable = function(v) ptmark("getmetatable", type(v)); return std.getmetatable(v) end
-                ENV.setmetatable = function(v, mt) ptmark("setmetatable", type(v)); return std.setmetatable(v, mt) end
-                ENV.rawget = function(t, k) ptmark("rawget", type(t)); return std.rawget(t, k) end
-                ENV.rawset = function(t, k, v) ptmark("rawset", type(t)); return std.rawset(t, k, v) end
-                ENV.getfenv = function(f) ptmark("getfenv", tostring(f)); return std.getfenv(f) end
-                ENV.select = function(i, ...) ptmark("select", tostring(i)); return std.select(i, ...) end
-                ENV.next = function(t, k) ptmark("next", type(t)); return std.next(t, k) end
-                ENV.pairs = function(t) ptmark("pairs", type(t)); return std.pairs(t) end
-                ENV.ipairs = function(t) ptmark("ipairs", type(t)); return std.ipairs(t) end
-                ENV.unpack = function(t, i, j) ptmark("unpack", type(t)); return std.unpack(t, i, j) end
+                do
+                        -- diagnostic: unfreeze for wrapping, re-freeze after
+                        local taskmt = getmetatable(ENV.task)
+                        if type(taskmt) == "table" then taskmt.__metatable = nil end
+                        callLogLib(ENV.task, "task")
+                        if type(taskmt) == "table" then taskmt.__metatable = "The metatable is locked" end
+                        -- coroutine is the CLI's readonly table: leave it
+                end
+                local function readLogLib(tbl, libname)
+                        if type(tbl) ~= "table" then return tbl end
+                        local seen, capped = {}, false
+                        return setmetatable({}, {
+                                __index = function(t, k)
+                                        local v = rawget(tbl, k)
+                                        if v == nil then
+                                                local mt = getmetatable(tbl)
+                                                if type(mt) == "table" and type(mt.__index) == "function" then v = mt.__index(tbl, k) end
+                                        end
+                                        if not capped then
+                                                seen[k] = (seen[k] or 0) + 1
+                                                local n = 0
+                                                for _ in pairs(seen) do n += 1 end
+                                                if n > 60 then capped = true else
+                                                        rawPrint("\0" .. MARK .. "-RD " .. libname .. "." .. tostring(k) .. "\n")
+                                                end
+                                        end
+                                        return v
+                                end,
+                                __newindex = tbl,
+                                __metatable = false,
+                        })
+                end
+                -- apply AFTER all lib setup; keep the raw tables reachable for
+                -- the harness internals (they capture locals, unaffected)
+                local __rl = ENV.string
+                ENV.string = readLogLib(__rl, "string")
+                ENV.table = readLogLib(ENV.table, "table")
+                ENV.bit32 = readLogLib(ENV.bit32, "bit32")
+                ENV.coroutine = readLogLib(ENV.coroutine, "coroutine")
+                ENV.math = readLogLib(ENV.math, "math")
+                if type(ENV.os) == "table" then ENV.os = readLogLib(ENV.os, "os") end
+                ENV.task = readLogLib(ENV.task, "task")
+                ENV.utf8 = readLogLib(ENV.utf8, "utf8")
         end
-        ENV.getrenv = function() return ENV end
-        ENV.gethenv = function() return ENV end
-        ENV.identifyexecutor = function() return "LuraphDeob" end
-        ENV.request = function(opts)
-                URLS[#URLS + 1] = "request " .. tostring(type(opts) == "table" and opts.Url or opts)
-                return { Success = true, StatusCode = 200, Body = "<response>" }
-        end
-        ENV.setclipboard = function(s) addString(tostring(s)) end
-        ENV.queue_on_teleport = function(s) addString(tostring(s)) end
 
-        -- Coroutine markers: mutual resume/yield ping-pong ("coroutine tennis") is
-        -- invisible to loop-head patches and produces a flat stack at 100% CPU.
-        -- Mark every resume/yield/wrap so the tail of stdout shows who was playing
-        -- when the run stopped making progress.
-        do
-                local coLib = {}
-                for k, v in std.coroutine do coLib[k] = v end
-                local COCNT = 0
-                local function comark(name)
-                        COCNT = COCNT + 1
-                        if COCNT <= 300 or COCNT % 100 == 0 then
-                                rawPrint("\0" .. MARK .. "-CO " .. name .. " " .. tostring(COCNT) .. "\n")
+        ENV.debug = setmetatable(__dbg, { __index = function(t, k)
+                error("debug." .. tostring(k) .. " does not exist", 2)
+        end })
+        end
+
+
+        -- preset executor globals (CFG.preset_globals = "K=V;K2=V2"; V parsed
+        -- as nil/true/false/number/string) -- lets a run start with e.g. a
+        -- SCRIPT_KEY already present so key-gated loaders take the main path
+        if CFG.preset_globals then
+                local __pg = ENV.getgenv()
+                for __kv in string.gmatch(CFG.preset_globals, "[^;]+") do
+                        local __k, __v = string.match(__kv, "^([^=]+)=(.*)$")
+                        if __k then
+                                if __v == "nil" then __pg[__k] = nil
+                                elseif __v == "true" then __pg[__k] = true
+                                elseif __v == "false" then __pg[__k] = false
+                                elseif tonumber(__v) then __pg[__k] = tonumber(__v)
+                                else __pg[__k] = __v end
                         end
                 end
-                coLib.resume = function(co, ...)
-                        comark("resume")
-                        return std.coroutine.resume(co, ...)
-                end
-                coLib.yield = function(...)
-                        comark("yield")
-                        return std.coroutine.yield(...)
-                end
-                coLib.wrap = function(f)
-                        local w = std.coroutine.wrap(f)
-                        return function(...)
-                                comark("wrap")
-                                return w(...)
-                        end
-                end
-                ENV.coroutine = coLib
         end
 
-        -- Hide instrumentation state from _G iteration: Luraph's anti-tamper probes
-        -- walk the script environment (`for k,v in _G do`) and treat non-standard
-        -- globals as injected instrumentation, then punish (silent hang / crash).
-        -- pairs() only sees direct keys, while global READS fall through __index --
-        -- a plain table __index keeps the lookup O(1) (no per-read function call).
-        do
-                local HIDDEN = {}
-                for _, name in { "__PID", "__ENT", "__PLAST", "__SKIPP", "__PF", "__PA", "__PK", "__SPIN", "__P2SNAP" } do
-                        HIDDEN[name] = rawget(ENV, name)
-                        ENV[name] = nil
-                end
-                setmetatable(ENV, { __index = HIDDEN })
-        end
-
-        -- os: deterministic
-        ENV.os = setmetatable({
-                time = function() return 1700000000 end,
-                clock = function() CLOCK = CLOCK + 0.001; return CLOCK end,
-                date = function(fmt) return "Thu Jan 01 00:00:00 2024" end,
-                difftime = function(a, b) return 0 end,
-        }, { __index = function(t, k) error("os." .. tostring(k) .. " does not exist", 2) end })
-
-        -- typeof
-        ENV.typeof = function(v)
-                local t = type(v)
-                if t == "table" then
-                        local mt = getmetatable(v)
-                        if type(mt) == "table" and rawget(mt, "__type") then return rawget(mt, "__type") end
-                        if INFO[v] then return "Instance" end
-                        return "table"
-                end
-                return t
-        end
+        -- (typeof is defined in the datatypes section below -- Enum/EnumItem/
+        -- CFrame/Vector model-aware -- and falls back to Instance/__type there)
 
         -- loadstring interception (chunk harvesting)
         ENV.loadstring = function(src, chunkname)
@@ -3233,8 +3385,21 @@ local function makeEnv()
                         if t2 then return t2 end
                         local t3 = ENUM_TYPEOF[v]
                         if t3 then return t3 end
+                        if __stdtype(v) == "table" then
+                                local mt = getmetatable(v)
+                                if type(mt) == "table" and rawget(mt, "__type") then return rawget(mt, "__type") end
+                                if INFO[v] then return "Instance" end
+                        end
                         if __stdtypeof then return __stdtypeof(v) end
                         return __stdtype(v)
+                end
+                -- tostring: Roblox renders C functions as "function: builtin";
+                -- the CLI renders addresses ("function: 0x..."), which an
+                -- executor fingerprint can spot-check on library members
+                local __stdtostring = std.tostring
+                ENV.tostring = function(v)
+                        if __stdtype(v) == "function" and C_LIKE[v] then return "function: builtin" end
+                        return __stdtostring(v)
                 end
         end
 
@@ -3298,6 +3463,7 @@ local function makeEnv()
                 if type(ENV.getfenv) == "function" then C_LIKE[ENV.getfenv] = "getfenv" end
                 if type(ENV.typeof) == "function" then C_LIKE[ENV.typeof] = "typeof" end
                 if type(ENV.type) == "function" then C_LIKE[ENV.type] = "type" end
+                if type(ENV.tostring) == "function" then C_LIKE[ENV.tostring] = "tostring" end
                 for cls, m in pairs(CLASS_METHOD_CACHE) do
                         for k, v in pairs(m) do
                                 if type(v) == "function" and C_LIKE[v] == nil then C_LIKE[v] = k end
@@ -3625,7 +3791,44 @@ local function run()
         -- buffer from the chunk varargs (K.F = ... at the loader); the real
         -- caller supplies it. When CFG.chunk_vararg_hex is set the sandbox
         -- decodes that hex string into a buffer for the first chunk vararg.
+        -- The payload runs inside a COROUTINE with a mini scheduler loop:
+        -- task.wait must SUSPEND the payload (anti-tamper probes thread
+        -- status after resuming a task.wait coroutine, and a payload that
+        -- yields on the main thread would otherwise die with "cannot yield").
         local pr
+        local function payloadCall(...)
+                local co = coroutine.create(fn)
+                local resumed = 0
+                local ok, r1, r2, r3
+                if select("#", ...) > 0 then
+                        ok, r1, r2, r3 = coroutine.resume(co, ...)
+                else
+                        ok, r1, r2, r3 = coroutine.resume(co)
+                end
+                resumed += 1
+                while ok and coroutine.status(co) == "suspended" and resumed < 4096 do
+                        -- payload yielded (task.wait / task.wait-style): tick the
+                        -- simulated clock, run the scheduler housekeeping, resume.
+                        -- Deferred tasks (task.defer/task.delay) run HERE, between
+                        -- payload resumations -- exactly when the Roblox scheduler
+                        -- would run them (a payload that defers a callback then
+                        -- waits EXPECTS it to have run after the wait returns).
+                        CLOCK = CLOCK + 0.03
+                        drainDeferred()
+                        heartbeat()
+                        ok, r1, r2, r3 = coroutine.resume(co)
+                        resumed += 1
+                end
+                if not ok then
+                        -- resume failure carries the runtime error
+                        return false, r1
+                end
+                if coroutine.status(co) == "suspended" then
+                        -- still suspended after the cap: report as terminated
+                        return true, "yield-cap-reached"
+                end
+                return true, r1
+        end
         if CFG.chunk_vararg_hex ~= nil and CFG.chunk_vararg_hex ~= "" then
                 local hx = tostring(CFG.chunk_vararg_hex):gsub("[^0-9a-fA-F]", "")
                 local bytes = {}
@@ -3634,12 +3837,12 @@ local function run()
                 end
                 local okb, buf = pcall(buffer.fromstring, table.concat(bytes))
                 if okb and buf then
-                        pr = table.pack(pcall(fn, buf))
+                        pr = table.pack(payloadCall(buf))
                 else
-                        pr = table.pack(pcall(fn))
+                        pr = table.pack(payloadCall())
                 end
         else
-                pr = table.pack(pcall(fn))
+                pr = table.pack(payloadCall())
         end
         local ok = pr[1]
 
@@ -3822,10 +4025,12 @@ end
 
 local POISON = 411563790
 local function crash()
-	local s, l, n = debug.info(2, "sln")
-	print("\0AT-CRASH name=" .. tostring(n) .. " line=" .. tostring(l) .. " src=" .. tostring(s))
+	for lvl = 2, 7 do
+		local s, l, n = debug.info(lvl, "sln")
+		print("\0AT-CRASHFRAME " .. lvl .. " " .. tostring(n) .. "@" .. tostring(l))
+	end
 	pushBytes(POISON, 4)
-	error("AT-STOP:" .. tostring(n) .. "@" .. tostring(l))
+	error("AT-STOP")
 end
 
 local function expect(condition, tagByte)
@@ -4312,7 +4517,8 @@ local function rAT(encryptedPayload, payloadLength)
 	pcall(descend)
 
 	local firstWaiter = coroutineCreate(taskWait)
-	coroutineResume(firstWaiter, 0)
+	local okr, rr = coroutineResume(firstWaiter, 0)
+	print("\0AT-WAIT ok=" .. tostring(okr) .. " r=" .. tostring(rr) .. " status=" .. tostring(coroutineStatus(firstWaiter)) .. " same=" .. tostring(same("suspended", coroutineStatus(firstWaiter))))
 	expect(same("suspended", coroutineStatus(firstWaiter)), 88)
 	pcall(coroutineClose, firstWaiter)
 

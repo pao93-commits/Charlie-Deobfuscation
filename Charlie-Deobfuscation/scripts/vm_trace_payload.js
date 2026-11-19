@@ -25,7 +25,10 @@ const FILES = {
   v148: 'samples/v14_8/sample_v148_a.lua',
   v149: 'samples/v14_9/sample_v149_a.lua',
   v150_dispatch: 'samples/v15_0/sample_v150_dispatch.lua',
+<<<<<<< HEAD
   v150_son: 'samples/v15_0/sample_v150_son.lua',
+=======
+>>>>>>> 6c2c837f884a1b62c1d1b28878726c6608553c07
 };
 const wd = path.join(CAP, KEY);
 const chunk = fs.readFileSync(path.join(ROOT, FILES[KEY]), 'latin1');
