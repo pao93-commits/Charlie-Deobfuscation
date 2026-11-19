@@ -140,3 +140,30 @@ Major toolchain + format findings (all committed):
 
 Next steps: (a) instrument the runner's opcode dispatch to log the check
 that routes into the trap; (b) or static-lift t3 + the interpreter states.
+
+
+## Session 8 addendum: the runner executes, the trap is an instruction-fetch spin
+
+With null-safe instrument hooks (spinPatchText/entryHookText/stateHookText/
+makerHookText/tailHookText now guard __SPIN/__PID/__PA -- the payload's
+runner runs in its own env where those are absent; unguarded hooks crashed
+its first dispatch with `attempt to index nil with 'e'`):
+
+- The runner RAN: ~250 chunk-VM opcode dispatches through the patched
+  dispatcher while (site 13, offset 30719, `v:T0()` init), then froze.
+- The trap = tail-call ping-pong between VM handlers bypassing the dispatch
+  while: fn@41643 (instruction fetch: buffer.readu32/readu8 at position U,
+  64-bit key lookup `N[f]`, state 6 when found / state 0 when missing) spins
+  without advancing U -- the VM's opcode key table N does not match the
+  decoded stream, i.e. some decode input was environment-derived and our
+  sandbox values differ from a real executor's.
+- Instrument hooks disabled during the runner phase (foreign env, guards
+  no-op) is by design; the loader phase stays fully instrumented.
+- Decode timing: ~200-400s wall clock at raw speed; any time_budget below
+  that makes timecheck() error mid-decode and the payload silently spins on
+  pcall-retried budget errors (this masqueraded as a tamper trap earlier).
+
+Remaining path to the son tail: identify the env-derived input to the
+decode's hash chain (candidates: os.clock/stack depth/coroutine checks
+during j0/w0), reproduce it exactly, then the opcode key table completes
+and the chunk VM runs the program to the gate + tail.
