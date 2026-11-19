@@ -27,9 +27,11 @@ function longBracket(s) {
   return '[' + eq + '[' + s + ']' + eq + ']';
 }
 
-const tailRe = /\):ly\((\.\.\.)\);\s*$/;
-if (!tailRe.test(chunk)) { console.error('chunk tail does not match :ly(...); pattern'); process.exit(1); }
-let body = chunk.replace(/^return /, 'local __T = ').replace(tailRe, ')');
+const tailM = /\):([A-Za-z]\w*)\((\.\.\.)\);\s*$/.exec(chunk);
+if (!tailM) { console.error('chunk tail does not match :<main>(...); pattern'); process.exit(1); }
+const MAINFN = tailM[1];
+let body = chunk.replace(/^return /, 'local __T = ').replace(tailM[0], ')');
+console.error(`main fn: ${MAINFN}`);
 
 const INSTR = [];
 INSTR.push(`
@@ -250,7 +252,7 @@ for k, v in pairs(__T) do
     end
   end
 end
-local __r = table.pack(__T:ly(...))
+local __r = table.pack(__T:${MAINFN}(...))
 print("\\0PHASE ly-done ret=" .. (type(__r[1]) or "?") .. string.rep(" ", 4060))
 __TRACEON = true
 __U8LOG = {}

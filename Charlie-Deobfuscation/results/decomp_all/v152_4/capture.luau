@@ -1091,7 +1091,35 @@ local __DT = loadstring(__DT_SRC)()
 pcall(function() for k, v in __DT do if type(k) == "string" then __GE[k] = v end end end)
 if not __GE.Vector3 then __GE.Vector3 = { new = function(x, y, z) return vector.create(x or 0, y or 0, z or 0) end } end
 __GE.task = { cancel = function() end, defer = function(f, ...) if type(f) == "function" then return f(...) end end, spawn = function(f, ...) if type(f) == "function" then return f(...) end end, wait = function() end, delay = function(d, f) if type(f) == "function" then return f() end end }
-__GE.Instance = { new = function(cn) return setmetatable({}, {}) end }
+__GE.Instance = { new = function(cn) return setmetatable({}, { __index = function(t, k) if k:sub(1, 2) == "Is" then return false end return function() return nil end end }) end }
+__GE.islclosure = function() return true end
+__GE.iscclosure = function() return true end
+__GE.is_l_closure = function() return true end
+__GE.is_c_closure = function() return true end
+__GE.checkcaller = function() return true end
+__GE.getexecutorname = function() return "Wave" end
+__GE.getgenv = function() return __GE end
+__GE.getrenv = function() return __GE end
+__GE.hookfunction = function(old) return old end
+__GE.newcclosure = function(f) return f end
+__GE.getcallingscript = function() return nil end
+__GE.hookmetamethod = function() return function() end end
+__GE.request = function() return { StatusCode = 200, Body = "{}", Success = true } end
+__GE.http_request = __GE.request
+__GE.httpget = function() return "{}" end
+__GE.game = setmetatable({}, { __index = function(t, k) return setmetatable({}, { __index = function(t2, k2) return function() return nil end end }) end })
+__GE.workspace = __GE.game
+__GE.script = { Name = "Script", GetActor = function() return nil end }
+__GE.debug = { info = function() return {} end, traceback = function() return "" end, getinfo = function(f) return { source = "=[C]", short_src = "[C]", what = "C", currentline = 0, nparams = 0, linedefined = 0, lastlinedefined = 0, isvararg = true, namewhat = "", name = "", func = f, nups = 0 } end, getupvalue = function() return nil end, setupvalue = function() return nil end, getconstants = function() return {} end, getproto = function() return nil end, getprotos = function() return {} end, getstack = function() return nil end, getregistry = function() return {} end, setlocal = function() return nil end, setstack = function() end, getlocal = function() return nil end }
+__GE.shared = {}
+__GE._G = __GE
+__GE.tick = function() return 0 end
+__GE.time = function() return 0 end
+__GE.elapsedTime = function() return 0 end
+__GE.wait = function() end
+__GE.settings = function() return {} end
+__GE.Date = Date
+__GE.version = "0.655.0.6550563";__GE.PlaceId = 0;__GE.GameId = 0;__GE.JobId = ""
 __GE.identifyexecutor = function() return "Wave" end
 __GE.Random = Random or { new = function(seed) return { NextNumber = function(self, a, b) if a then return (a + b) / 2 end return 0.5 end, NextInteger = function(self, a, b) return a end } end }
 local __CAPTURE = {}
