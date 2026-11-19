@@ -38,13 +38,13 @@ local templatesSource = {
 	GETTABLE = "R[a] = R[b][R[c]]",
 	SETTABLE = "R[a][R[b]] = R[c]",
 	TABLE = "R[a] = {}",
-	EXPAND = [[
+	EXPAND = [==[
 x = R[c]
 for y = 1, x[-987654321] do
 	R[a][b + y - 1] = x[y]
 end
-]],
-	ARGS = [[
+]==],
+	ARGS = [==[
 x = { [-987654321] = 0 }
 for _, y in nativeIpairs(b) do
 	x[-987654321] = x[-987654321] + 1
@@ -58,14 +58,14 @@ if c ~= 0 then
 	end
 end
 R[a] = x
-]],
+]==],
 	TAKE = "R[a] = R[b][c]",
 	VARARG = "R[a] = V",
-	RETURN = [[
+	RETURN = [==[
 x = R[a]
 return nativeUnpack(x, 1, x[-987654321])
-]],
-	CLOSURE = [[
+]==],
+	CLOSURE = [==[
 x = P[-987654321][b]
 y = {}
 for d = 1, #x[-987654321] do
@@ -77,18 +77,18 @@ for d = 1, #x[-987654321] do
 	end
 end
 R[a] = make(x, y, Env)
-]],
+]==],
 	JMP = "pc = a",
-	JFALSE = [[
+	JFALSE = [==[
 x = R[a]
 R[a] = nil
 if not x then pc = b end
-]],
-	JTRUE = [[
+]==],
+	JTRUE = [==[
 x = R[a]
 R[a] = nil
 if x then pc = b end
-]],
+]==],
 	ADD = "R[a] = R[b] + R[c]",
 	SUB = "R[a] = R[b] - R[c]",
 	MUL = "R[a] = R[b] * R[c]",
@@ -105,7 +105,7 @@ if x then pc = b end
 	NOT = "R[a] = not R[b]",
 	NEG = "R[a] = -R[b]",
 	LEN = "R[a] = #R[b]",
-	FORPREP = [[
+	FORPREP = [==[
 x = nativeTonumber(R[a])
 if x == nil then nativeError("for", 0) end
 R[a] = x
@@ -115,8 +115,8 @@ R[b] = x
 x = nativeTonumber(R[c])
 if x == nil then nativeError("for", 0) end
 R[c] = x
-]],
-	FORCHECK = [[
+]==],
+	FORCHECK = [==[
 if R[d] ~= R[d] then
 	R[a] = false
 elseif R[d] > 0 then
@@ -124,8 +124,8 @@ elseif R[d] > 0 then
 else
 	R[a] = R[b] >= R[c]
 end
-]],
-	CALL = [[
+]==],
+	CALL = [==[
 x, y = R[b], R[c]
 if nativeGetfenv and x == nativeGetfenv and (y[-987654321] == 0 or y[1] == nil or y[1] == 1) then
 	if d == -1 then
@@ -140,19 +140,19 @@ elseif d == 1 then
 else
 	x(nativeUnpack(y, 1, y[-987654321]))
 end
-]],
-	TAILCALL = [[
+]==],
+	TAILCALL = [==[
 x, y = R[a], R[b]
 if nativeGetfenv and x == nativeGetfenv and (y[-987654321] == 0 or y[1] == nil or y[1] == 1) then
 	return Env
 end
 return x(nativeUnpack(y, 1, y[-987654321]))
-]],
-	CLEARS = [[
+]==],
+	CLEARS = [==[
 for x = 1, #a do
 	R[a[x]] = nil
 end
-]],
+]==],
 	RETURN0 = "return",
 	RETURN1 = "return R[a]",
 	RETURN2 = "return R[a], R[b]",

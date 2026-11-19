@@ -348,8 +348,12 @@ local stageSource = Bootstrap.unparse(work, true)
 writeFile(outputPath(".deobfuscated.lua"), stageSource)
 if options.stages then writeFile(outputPath(".stage3.strings.lua"), stageSource) end
 
--- 4. Register VM recovery and lifting.
-local recognition = Recognize.run(api, Astutil, work, Bootstrap, {})
+-- 4. Register VM recovery and lifting. Every optional stage is guarded: a
+-- stage that cannot handle a sample has to degrade, not abort the run.
+local okRecognition, recognition = pcall(Recognize.run, api, Astutil, work, Bootstrap, {})
+if not okRecognition then
+	recognition = { ok = false, reason = "recognition error: " .. tostring(recognition) }
+end
 local liftedText, disassembly = nil, nil
 
 if recognition.ok then
@@ -363,7 +367,11 @@ if recognition.ok then
 		report("  unmatched ids:     " .. table.concat(parts, ", "))
 	end
 
-	local prototypes = findPrototypes(sandboxResult.values)
+	local okPrototypes, prototypes = pcall(findPrototypes, sandboxResult.values)
+	if not okPrototypes then
+		report("  vm data:           prototype scan failed: " .. tostring(prototypes))
+		prototypes = nil
+	end
 	if prototypes then
 		report(string.format("  vm data:           recovered %d prototype table(s)", 1))
 		local lifted = Lift.lift(prototypes, recognition.opcodes, recognition.slots)
@@ -395,7 +403,11 @@ end
 -- 5. Whatever is left: unflatten the container, otherwise translate directly.
 local finalText = liftedText
 if not finalText then
-	local unflattened, info = Cff.unflatten(api, Astutil, work, {})
+	local okUnflatten, unflattened, info = pcall(Cff.unflatten, api, Astutil, work, {})
+	if not okUnflatten then
+		report("  flattening:        error: " .. tostring(unflattened))
+		unflattened = nil
+	end
 	if unflattened then
 		local header = Ir.block()
 		header.statements[#header.statements + 1] = Ir.comment(

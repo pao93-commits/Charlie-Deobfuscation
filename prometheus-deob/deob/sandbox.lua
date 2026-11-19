@@ -18,8 +18,8 @@
 
 local Sandbox = {}
 
-local DEFAULT_STEPS = 60000000
-local DEFAULT_SECONDS = 20
+local DEFAULT_STEPS = 20000000
+local DEFAULT_SECONDS = 12
 
 --------------------------------------------------------------------------
 -- Restricted environment
@@ -233,25 +233,28 @@ local function blockInstrumenter(api, Astutil, captureName)
 		local out = {}
 		for _, statement in ipairs(block.statements) do
 			scanStatement(statement, visible)
-			local isReturn = statement.kind == K.ReturnStatement
-			if isReturn then
-				-- `return` must remain the final statement of a block.
-				if #visible > 0 then
-					for _, entry in ipairs(visible) do record[entry.name] = entry.symbol end
-					out[#out + 1] = newCall(id, visible)
-				end
-			end
 			out[#out + 1] = statement
-			if not isReturn and #visible > 0 then
-				for _, entry in ipairs(visible) do record[entry.name] = entry.symbol end
-				out[#out + 1] = newCall(id, visible)
-			end
 			if statement.kind == K.LocalVariableDeclaration then
 				for _, symbol in ipairs(statement.symbols or {}) do
 					push({ symbol = symbol }, symbol.name or "?")
 				end
 			elseif statement.kind == K.LocalFunctionDeclaration then
 				push({ symbol = statement.symbol }, statement.symbol.name or "?")
+			end
+		end
+
+		-- One capture per block, at its exit. That is enough to read what the
+		-- block produced, and it keeps the interpreter's own loop cheap: a
+		-- capture after every statement would run hundreds of times per VM
+		-- instruction once the program starts.
+		if #visible > 0 then
+			for _, entry in ipairs(visible) do record[entry.name] = entry.symbol end
+			local call = newCall(id, visible)
+			local last = out[#out]
+			if last and (last.kind == K.ReturnStatement or last.kind == K.BreakStatement) then
+				table.insert(out, #out, call)
+			else
+				out[#out + 1] = call
 			end
 		end
 		block.statements = out
@@ -293,12 +296,22 @@ function Sandbox.run(api, Astutil, ast, options)
 	if options.onSource then options.onSource(source) end
 
 	local captures = {}
+	local captureCounts = {}
+
+	-- Blocks inside the interpreter's dispatch run once per virtual instruction.
+	-- The first few visits already carry the values worth keeping, so later ones
+	-- cost a table lookup and nothing else.
+	local MAX_CAPTURES_PER_BLOCK = 6
+
 	local function capture(id, ...)
+		local count = captureCounts[id] or 0
+		if count >= MAX_CAPTURES_PER_BLOCK then return end
+		captureCounts[id] = count + 1
 		local bucket = captures[id]
 		if not bucket then bucket = {}; captures[id] = bucket end
-		local count = select("#", ...)
+		local total = select("#", ...)
 		local i = 1
-		while i <= count do
+		while i <= total do
 			bucket[select(i, ...)] = select(i + 1, ...)
 			i = i + 2
 		end
