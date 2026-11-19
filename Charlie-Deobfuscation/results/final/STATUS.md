@@ -97,3 +97,46 @@ All tooling, artifacts, and outputs are committed to
 `pao93-commits/Charlie-Deobfuscation` (branches master=luraph-deob,
 main=results+tooling). Token stays in `luraph-deob/.env` (gitignored,
 verified absent from git history).
+
+
+## Session 8 (2026-11-20): son loader fully traced; runner trap isolated
+
+Major toolchain + format findings (all committed):
+
+1. son v15.0 loader runs clean with the DT env + no hot-path wrappers. The
+   machine decodes a 72706-char base-85 text (`T.iO`) through hash-chained
+   states j0/w0 into table `t3` (14481 u32 values, hash-keyed), then `cO`
+   RETURNS the runner closure (the chunk VM that interprets t3). There is no
+   loadstring'd chunk source for son (v15.0 chunk VM is table-driven).
+2. The "bxor runaway" seen in earlier wrapped runs was an ARTIFACT: any Lua
+   wrapper on a hot builtin (bit32.bxor, state calls) adds a frame, corrupts
+   stack-depth-derived decryption keys, and the payload self-trips into the
+   junk loop. Clean-env runs are mandatory (probe tooling now has CLEAN=1).
+3. The runner then stalls in a silent infinite loop with zero env contact:
+   tail-call ping-pong between VM handlers, invisible to loop-head spin hooks.
+   The pipeline's deep-hook diagnostic now attributes it: spinning fn
+   @41643, entry closure @35382 (cO). Trap = LPH anti-tamper punishment.
+4. Missing env probes found and fixed in envlog: islclosure / iscclosure
+   (+ _l/_c aliases) via debug.info(f,"s") == "[C]" discrimination (naive
+   type-check stubs would fail C-closure integrity checks), and a Random
+   class stub. After these, the framework's global probes are all satisfied
+   (probe log shows zero missing globals).
+5. Dark C loop class capped: buffer.fill/readstring/write with corrupted
+   huge operands spin inside ONE C call with no Lua activity (no watchdog,
+   no output). Capped alongside string.rep/gsub, table.move/create/insert.
+6. Pipeline fix: milestone PROTOS dumps no longer mask zero progress -- the
+   deep-hook diagnostic run now fires when stmts==0 even if protos exist.
+7. Automatic tooling added: scripts/son_probe.js (instrumented env probe with
+   CLEAN mode + flush-safe logging), scripts/son_trace.js (state tracer +
+   string/table dumper), scripts/son_envrun.js (envlog harness driver),
+   scripts/pipeline_run.js (full devirt pipeline driver), envlog gained
+   CFG.preset_globals (e.g. SCRIPT_KEY preset for key-gated loaders),
+   milestone dumps, buffer caps, closure-check stubs, Random stub.
+8. The `error("devirt: index b'debug' ...")` tail marker in the son output
+   comes from an earlier partial tool (the provided expected file contains
+   the same marker). The real tail semantics live behind the runner trap
+   above; recovering them requires either satisfying the in-VM integrity
+   check or lifting the decoded t3 stream statically.
+
+Next steps: (a) instrument the runner's opcode dispatch to log the check
+that routes into the trap; (b) or static-lift t3 + the interpreter states.

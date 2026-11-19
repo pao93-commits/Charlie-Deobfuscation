@@ -1,0 +1,1 @@
+b=function(v,...)return(...)[...];end

@@ -1,0 +1,1 @@
+q=function(v,v,R,g,t,o,N,y)if g<=32 then local g,Z,U=y-128+128*t,2+R,v[1];return 99,v[2],U,Z,o,g;else local g,t,Z=N[4],N[5],N[2];local U,i=g+t,t<=0;local g,t,Q=not i,U>=Z,U<=Z;Z=i and t or g and Q;N[4]=U;if Z then i=v[1];return 37,v[2],i,R,U,y;else t=v[1];return 104,v[2],t,R,o,y;end;end;end

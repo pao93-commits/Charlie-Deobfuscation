@@ -111,7 +111,10 @@ function buildHarness(src, strat) {
   return h.join('\n');
 }
 
-const keys = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SAMPLES);
+const keys = process.argv.slice(2).filter(a => !a.startsWith('--')).length ? process.argv.slice(2).filter(a => !a.startsWith('--')) : Object.keys(SAMPLES);
+const toIdx = process.argv.indexOf('--timeout');
+const runTimeout = parseInt(toIdx >= 0 ? process.argv[toIdx + 1] : '30000', 10) || 30000;
+console.log(`capture timeout: ${runTimeout}ms`);
 for (const key of keys) {
   const file = path.join(ROOT, SAMPLES[key]);
   const src = fs.readFileSync(file, 'latin1');
@@ -121,7 +124,7 @@ for (const key of keys) {
   for (const [name, strat] of Object.entries(STRATS)) {
     const hpath = path.join(wd, `cap_${name}.luau`);
     fs.writeFileSync(hpath, buildHarness(src, strat), 'latin1');
-    const res = spawnSync(path.join(ROOT, 'bin', 'luau'), [hpath], { cwd: wd, timeout: 30000, maxBuffer: 1 << 30 });
+    const res = spawnSync(path.join(ROOT, 'bin', 'luau'), [hpath], { cwd: wd, timeout: runTimeout, maxBuffer: 1 << 30 });
     const text = (res.stdout || Buffer.alloc(0)).toString('latin1');
     const chunks = [];
     let cur = null, hexNext = false;
