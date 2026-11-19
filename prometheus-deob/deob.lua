@@ -228,6 +228,8 @@ local function usage()
 		.. "[--seconds N] [--prometheus-src DIR] [--quiet]")
 end
 
+local requestedHelp = false
+local argumentError = nil
 local index = 1
 while index <= #arg do
 	local value = arg[index]
@@ -248,18 +250,24 @@ while index <= #arg do
 		index = index + 1
 		options.prometheusSrc = arg[index]
 	elseif value == "-h" or value == "--help" then
-		usage()
-		return 0
+		requestedHelp = true
 	elseif value:sub(1, 1) == "-" then
-		print("unknown option: " .. value)
-		usage()
-		return 1
+		argumentError = "unknown option: " .. value
 	else
 		options.input = value
 	end
 	index = index + 1
 end
 
+if requestedHelp then
+	usage()
+	return 0
+end
+if argumentError then
+	print(argumentError)
+	usage()
+	return 1
+end
 if not options.input then
 	usage()
 	return 1
