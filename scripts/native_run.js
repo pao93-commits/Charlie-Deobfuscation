@@ -131,11 +131,11 @@ function nativeRun(cap) {
   const datatypes = fs.readFileSync(path.join(ROOT, 'runtime', 'datatypes.luau'), 'latin1');
   const h = [];
   h.push('--!nocheck');
+  h.push('local __realPrint = print');
   h.push('local __LOG = {}');
-  h.push('local function __lg(s) if #__LOG < 20000 then __LOG[#__LOG + 1] = s; __realPrint("\\0LG " .. s) end end');
+  h.push('local function __lg(s) if #__LOG < 20000 then __LOG[#__LOG + 1] = s; __realPrint("\\0LG " .. s .. string.rep(" ", 4096 - (#s % 4096))) end end');
   h.push('local __GT = {}');
   h.push('getgenv = function() return __GT end');
-  h.push('local __realPrint = print');
   h.push('local __GE = getfenv()');
   h.push('local __DT_SRC = ' + longBracket(datatypes));
   h.push('local __DT = loadstring(__DT_SRC)()');
@@ -143,6 +143,10 @@ function nativeRun(cap) {
   h.push('__realPrint("\\0DT " .. tostring(__dtok) .. " " .. tostring(__dterr):sub(1,120) .. " Rect=" .. tostring(type(Rect)) .. " UDim=" .. tostring(type(UDim)))');
   h.push('if not __GE.Vector3 then __GE.Vector3 = { new = function(x, y, z) return vector.create(x or 0, y or 0, z or 0) end } end');
   h.push('__GE.task = { cancel = function() end, defer = function(f, ...) if type(f) == "function" then return f(...) end end, spawn = function(f, ...) if type(f) == "function" then return f(...) end end, wait = function() end, delay = function(d, f) if type(f) == "function" then return f() end end }');
+  h.push('__GE.Instance = { new = function(cn) __lg("Instance.new(" .. tostring(cn) .. ")") return setmetatable({}, {}) end }');
+  h.push('__GE.Enum = { Humanoid = {}, Material = {}, CameraType = {} }');
+  h.push('__GE.identifyexecutor = function() return "Wave" end');
+  h.push('__GE.Random = Random or { new = function(seed) return { NextNumber = function(self, a, b) if a then return (a + b) / 2 end return 0.5 end, NextInteger = function(self, a, b) return a end } end }');
   h.push('local __cap = ' + longBracket(c.source));
   h.push('local __chunkFn = loadstring(__cap)');
   h.push('if __chunkFn then setfenv(__chunkFn, __GE) end');
@@ -165,7 +169,7 @@ function nativeRun(cap) {
   const hpath = path.join(wd, 'native.luau');
   fs.writeFileSync(hpath, h.join('\n'), 'latin1');
   const t0 = Date.now();
-  const res = spawnSync(path.join(ROOT, 'bin', 'luau'), [hpath], { cwd: wd, timeout: 90000, maxBuffer: 1 << 30 });
+  const res = spawnSync(path.join(ROOT, 'bin', 'luau'), [hpath], { cwd: wd, timeout: 120000, maxBuffer: 1 << 30 });
   const raw = res.stdout || Buffer.alloc(0);
   const stdout = raw.slice(0, 8 << 20).toString('latin1') + '\n[MIDDLE-SKIPPED ' + raw.length + ' bytes]\n' + raw.slice(Math.max(0, raw.length - (8 << 20))).toString('latin1');
   const stderr = (res.stderr ? res.stderr.toString('latin1') : '').slice(0, 500);
