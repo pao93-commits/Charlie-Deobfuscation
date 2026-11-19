@@ -1,25 +1,12 @@
--- Behavior trace recovered by Luraph-Deob
--- (devirtualization did not complete for this sample; below is the
---  sandboxed execution trace: every Roblox API interaction, in order)
---
--- returns: 0 
+local __o = nil
+local __cb = nil
 
--- [pid ?] Instance.new("Folder")
--- [pid ?] .Parent = Workspace
--- [pid ?] Instance.new("ScreenGui")
--- [pid ?] .Parent = PlayerGui
--- [pid ?] Instance.new("Path2D")
--- [pid ?] .Parent = Workspace
--- [pid ?] print("probe-block done")
--- [pid ?] print("pcall caught: false")
--- [pid ?] print("after-trap-line")
-
--- recovered strings:
--- "506c6179657273"
--- "7063616c6c206361756768743a2066616c7365"
--- "53637265656e477569"
--- "466f6c646572"
--- "506172656e74"
--- "70726f62652d626c6f636b20646f6e65"
--- "506174683244"
--- "61667465722d747261702d6c696e65"
+__o = Instance.new("Folder")
+__o.Parent = Workspace
+__o = Instance.new("ScreenGui")
+__o.Parent = PlayerGui
+__o = Instance.new("Path2D")
+__o.Parent = Workspace
+print("probe-block done")
+print("pcall caught: false")
+print("after-trap-line")

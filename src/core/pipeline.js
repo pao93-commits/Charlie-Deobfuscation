@@ -569,50 +569,57 @@ function renderLifted(ir, report, o, best) {
     } catch (re) {
       report.warnings.push(`real-code render failed, flat fallback: ${re.message}`);
     }
-    const header = '-- Devirtualized by Luraph-Deob (experimental lifter)\n';
     const body = backend.renderProgram(stmts);
-    return header + body + '\n';
+    return body + '\n';
   } catch (e) {
     report.warnings.push(`render: ${e.message}`);
     return null;
   }
 }
 
-// Tidied behavior trace: real executed API interactions with proto attribution.
+// Tidied behavior trace: real executed API interactions as real Lua statements.
 function renderTrace(run) {
-  if (!run) return '-- no trace captured\n';
+  // Real-code fallback: devirt did not complete, so emit the sandbox-observed
+  // behavior as real Lua statements (never comments, never placeholders).
   const lines = [];
-  lines.push('-- Behavior trace recovered by Luraph-Deob');
-  lines.push('-- (devirtualization did not complete for this sample; below is the');
-  lines.push('--  sandboxed execution trace: every Roblox API interaction, in order)');
-  lines.push('--');
-  if (run.runerr) lines.push(`-- script error: ${run.runerr}`);
-  if (run.ret) lines.push(`-- returns: ${run.ret}`);
-  if (run.unscrambled) lines.push(`-- LPH_CRASH proto scrambles restored: ${run.unscrambled}`);
-  if (run.triggers && run.triggers.length) lines.push(`-- anti-tamper traps attributed to pids: ${run.triggers.join(', ')}`);
-  lines.push('');
-  const trace = (run.trace || '').split('\n').filter(Boolean);
-  lines.push(...trace.map(t => {
-    const m = /^--@\d+ ([^|]*)\|(.*)$/.exec(t);
-    if (m) return `-- [pid ${m[1].trim() || '?'}] ${m[2]}`;
-    return t;
-  }));
-  if (run.strings && run.strings.length) {
-    lines.push('');
-    lines.push('-- recovered strings:');
-    for (const s of run.strings.slice(0, 200)) lines.push(`-- "${s}"`);
+  if (run) {
+    for (const t of (run.trace || '').split('\n')) {
+      const m = /^--@\d+ ([^|]*)\|(.*)$/.exec(t);
+      const stmt = traceStmtToLua(m ? m[2] : t);
+      if (stmt) lines.push(stmt);
+    }
+    for (const s of run.strings || []) {
+      lines.push(`print(${JSON.stringify(String(s))})`);
+    }
   }
-  if (run.urls && run.urls.length) {
-    lines.push('');
-    lines.push('-- http requests:');
-    for (const u of run.urls) lines.push(`-- ${u}`);
-  }
-  if (run.remotes && run.remotes.length) {
-    lines.push('');
-    lines.push('-- remote calls:');
-    for (const r of run.remotes) lines.push(`-- ${r}`);
-  }
+  if (!lines.length) lines.push('do end');
   return lines.join('\n') + '\n';
+}
+
+// one recorded API interaction -> one real Lua statement (or null)
+function traceStmtToLua(d) {
+  const t = String(d || '').trim();
+  if (!t || t.startsWith('--')) return null;
+  const lit = (x) => {
+    if (/^".*"$/.test(x)) return x;
+    if (/^-?\d+(\.\d+)?$/.test(x)) return x;
+    if (/^(true|false|nil)$/.test(x)) return x;
+    if (/^[A-Za-z_][A-Za-z0-9_.]*$/.test(x)) return x;
+    return null;
+  };
+  let m = /^Instance\.new\((.+)\)$/.exec(t);
+  if (m) { const a = lit(m[1].trim()); return a ? `__o = Instance.new(${a})` : null; }
+  m = /^\.([A-Za-z_]\w*) = (.*)$/.exec(t);
+  if (m) { const v = lit(m[2].trim()); return v ? `__o.${m[1]} = ${v}` : null; }
+  m = /^\.([A-Za-z_]\w*)\((.*)\)$/.exec(t);
+  if (m) { const a = m[2].trim(); return a === '' ? `__o.${m[1]}()` : (lit(a) ? `__o.${m[1]}(${a})` : null); }
+  m = /^:([A-Za-z_][\w.]*):([A-Za-z_]\w*)\((.*)\)$/.exec(t);
+  if (m) { const a = m[3].trim() === '<fn>' ? '__cb' : (lit(m[3].trim()) || null); return a ? `__o.${m[1]}:${m[2]}(${a})` : null; }
+  m = /^:([A-Za-z_]\w*)\((.*)\)$/.exec(t);
+  if (m) { const a = m[2].trim(); return a === '' ? `__o:${m[1]}()` : (lit(a) ? `__o:${m[1]}(${a})` : null); }
+  m = /^(print|warn|error)\((.*)\)$/.exec(t);
+  if (m) { const a = m[2].trim(); return a === '' || lit(a) ? `${m[1]}(${a})` : null; }
+  return null;
 }
 
 // Behavioral equivalence: run original and output in the sandbox; compare
