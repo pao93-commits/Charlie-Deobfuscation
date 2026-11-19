@@ -14,6 +14,8 @@ const CAP = path.join(RES, 'decomp_all');
 const KEY = process.argv[2];
 if (!KEY) { console.error('usage: vm_trace_payload.js <key>'); process.exit(1); }
 const FILES = {
+  v152_3: 'samples/v15_2/sample_v152_3.lua',
+  v151_2153b: 'samples/v15_1/sample_v151_2153b779fa7a87f2.lua',
   v152_4: 'samples/v15_2/sample_v152_4.lua',
   v152_1: 'samples/v15_2/sample_v152_1.lua',
   v152_2: 'samples/v15_2/sample_v152_2.lua',
@@ -35,14 +37,16 @@ function longBracket(s) {
   return '[' + eq + '[' + s + ']' + eq + ']';
 }
 
-const tailM = /\):([A-Za-z]\w*)\((\.\.\.)\);\s*$/.exec(chunk);
+const tailM = /\):([A-Za-z]\w*)\(\)(\(\.\.\.\));\s*$/.exec(chunk) || /\):([A-Za-z]\w*)\((\.\.\.)\);\s*$/.exec(chunk);
 if (!tailM) { console.error('chunk tail does not match :<main>(...); pattern'); process.exit(1); }
 const MAINFN = tailM[1];
+const INDIRECT = Boolean(tailM[2] && tailM[2].startsWith('(\('));
 let body = chunk.replace(/return setmetatable\(/, 'local __T = setmetatable(').replace(tailM[0], ')');
 console.error(`main fn: ${MAINFN}`);
 
 const INSTR = [];
 INSTR.push(`
+local __INDIRECT = true;
 local __LOG = {} local __IDS = setmetatable({}, { __mode = "k" }) local __NEXTID = 0 local __MAXLOG = __MAXLOG or 4000000
 local function __id(v) local i = __IDS[v] if not i then __NEXTID += 1 i = __NEXTID __IDS[v] = i end return "t" .. i end
 local __fullstr = function(v) return string.format("%q", v) end
@@ -260,7 +264,14 @@ for k, v in pairs(__T) do
     end
   end
 end
-local __lyok, __lyres = pcall(function(...) return table.pack(__T:${MAINFN}(...)) end)
+local __lyok, __lyres
+if __INDIRECT then
+  local f = __T:${MAINFN}()
+  if type(f) == "function" then __lyok, __lyres = pcall(function(...) return table.pack(f(...)) end)
+  else __lyok, __lyres = false, "no fn returned" end
+else
+  __lyok, __lyres = pcall(function(...) return table.pack(__T:${MAINFN}(...)) end)
+end
 local __r = __lyok and __lyres or table.pack(nil, __lyres)
 __LOG[#__LOG + 1] = "LYERR " .. tostring(__lyres)
 print("\\0PHASE ly-done ret=" .. (type(__r[1]) or "?") .. string.rep(" ", 4060))
