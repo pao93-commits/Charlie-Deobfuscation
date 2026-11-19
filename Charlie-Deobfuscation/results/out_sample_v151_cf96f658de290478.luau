@@ -1,38 +1,32 @@
--- Deobfuscated by Luraph-Deob (devirtualized)
--- source: sample_v151_cf96f658de290478
--- recovered: 11993 concrete statements over 6032 VM instructions (11 closure(s))
--- dropped closures (state not concretized): #4
+local Y = {}
+local __tx1 = {}
+local r = {}
+local q = nil
 
--- notes:
---   single-letter names are the original handler locals, kept as recovered
---   0 VM register/state writes omitted (VM mechanics, not payload code)
---   8394 dead/scratch assignments omitted (overwritten before any read)
---   _ua = placeholder for call arguments the dump did not concretize
---   comments marked "symbolic" are values the dump did not concretize
-
--- ====== prelude: names referenced by the recovered code ======
-local P = {} -- table referenced by recovered code (contents from the VM dump)
-local Y = {} -- table referenced by recovered code (contents from the VM dump)
-local __tx1 = {} -- table referenced by recovered code (contents from the VM dump)
-local r = {} -- table referenced by recovered code (contents from the VM dump)
-local q = nil -- referenced by recovered expressions; value not concretized
-
--- ======== VM closure #0 (14417 instruction(s)) ========
 do
-local S = (t[5][t[4]])
-local t = (X[5][X[4]])
-local X = (A[15](S) - t)
-local _ = (s[5][s[4]])
-local e = (X - X % 4)
-local s = (e - 1)
+local S = nil
+local t = {}
+local X = {}
+local _ = nil
+local e = nil
+local s = {}
+local A = {}
+local I = nil
+local C = nil
+S = (t[5][t[4]])
+t = (X[5][X[4]])
+X = (A[15](S) - t)
+_ = (s[5][s[4]])
+e = (X - X % 4)
+s = (e - 1)
 X = (s + 0)
 s = 0
-local A = (s >= X)
+A = (s >= X)
 t = (s <= X)
 X = (s <= X)
 __tx1[1] = 0
-local I = 1
-local C = bit32.band;
+I = 1
+C = bit32.band;
 (s[5][s[4]])[1] = (Y[C]);
 (s[5][s[4]])[bit32.band] = (Y[I])
 t = 2
@@ -46,7 +40,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[4] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 4
 A = (s >= X)
@@ -68,7 +61,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[8] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 8
 A = (s >= X)
@@ -90,7 +82,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[12] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 12
 A = (s >= X)
@@ -112,7 +103,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[16] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 16
 A = (s >= X)
@@ -134,7 +124,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[20] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 20
 A = (s >= X)
@@ -156,7 +145,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[24] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 24
 A = (s >= X)
@@ -178,7 +166,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[28] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 28
 A = (s >= X)
@@ -200,7 +187,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[32] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 32
 A = (s >= X)
@@ -222,7 +208,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[36] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 36
 A = (s >= X)
@@ -244,7 +229,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[40] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 40
 A = (s >= X)
@@ -266,7 +250,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[44] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 44
 A = (s >= X)
@@ -288,7 +271,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[48] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 48
 A = (s >= X)
@@ -310,7 +292,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[52] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 52
 A = (s >= X)
@@ -332,7 +313,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[56] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 56
 A = (s >= X)
@@ -354,7 +334,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[60] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 60
 A = (s >= X)
@@ -376,7 +355,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[64] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 64
 A = (s >= X)
@@ -398,7 +376,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[68] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 68
 A = (s >= X)
@@ -420,7 +397,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[72] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 72
 A = (s >= X)
@@ -442,7 +418,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[76] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 76
 A = (s >= X)
@@ -464,7 +439,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[80] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 80
 A = (s >= X)
@@ -486,7 +460,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[84] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 84
 A = (s >= X)
@@ -508,7 +481,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[88] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 88
 A = (s >= X)
@@ -530,7 +502,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[92] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 92
 A = (s >= X)
@@ -552,7 +523,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[96] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 96
 A = (s >= X)
@@ -574,7 +544,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[100] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 100
 A = (s >= X)
@@ -596,7 +565,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[104] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 104
 A = (s >= X)
@@ -618,7 +586,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[108] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 108
 A = (s >= X)
@@ -640,7 +607,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[112] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 112
 A = (s >= X)
@@ -662,7 +628,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[116] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 116
 A = (s >= X)
@@ -684,7 +649,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[120] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 120
 A = (s >= X)
@@ -706,7 +670,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[124] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 124
 A = (s >= X)
@@ -728,7 +691,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[128] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 128
 A = (s >= X)
@@ -750,7 +712,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[132] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 132
 A = (s >= X)
@@ -772,7 +733,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[136] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 136
 A = (s >= X)
@@ -794,7 +754,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[140] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 140
 A = (s >= X)
@@ -816,7 +775,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[144] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 144
 A = (s >= X)
@@ -838,7 +796,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[148] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 148
 A = (s >= X)
@@ -860,7 +817,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[152] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 152
 A = (s >= X)
@@ -882,7 +838,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[156] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 156
 A = (s >= X)
@@ -904,7 +859,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[160] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 160
 A = (s >= X)
@@ -926,7 +880,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[164] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 164
 A = (s >= X)
@@ -948,7 +901,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[168] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 168
 A = (s >= X)
@@ -970,7 +922,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[172] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 172
 A = (s >= X)
@@ -992,7 +943,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[176] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 176
 A = (s >= X)
@@ -1014,7 +964,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[180] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 180
 A = (s >= X)
@@ -1036,7 +985,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[184] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 184
 A = (s >= X)
@@ -1058,7 +1006,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[188] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 188
 A = (s >= X)
@@ -1080,7 +1027,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[192] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 192
 A = (s >= X)
@@ -1102,7 +1048,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[196] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 196
 A = (s >= X)
@@ -1124,7 +1069,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[200] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 200
 A = (s >= X)
@@ -1146,7 +1090,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[204] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 204
 A = (s >= X)
@@ -1168,7 +1111,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[208] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 208
 A = (s >= X)
@@ -1190,7 +1132,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[212] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 212
 A = (s >= X)
@@ -1212,7 +1153,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[216] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 216
 A = (s >= X)
@@ -1234,7 +1174,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[220] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 220
 A = (s >= X)
@@ -1256,7 +1195,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[224] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 224
 A = (s >= X)
@@ -1278,7 +1216,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[228] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 228
 A = (s >= X)
@@ -1300,7 +1237,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[232] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 232
 A = (s >= X)
@@ -1322,7 +1258,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[236] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 236
 A = (s >= X)
@@ -1344,7 +1279,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[240] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 240
 A = (s >= X)
@@ -1366,7 +1300,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[244] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 244
 A = (s >= X)
@@ -1388,7 +1321,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[248] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 248
 A = (s >= X)
@@ -1410,7 +1342,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[252] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 252
 A = (s >= X)
@@ -1432,7 +1363,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[0] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 256
 A = (s >= X)
@@ -1454,7 +1384,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[4] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 260
 A = (s >= X)
@@ -1476,7 +1405,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[8] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 264
 A = (s >= X)
@@ -1498,7 +1426,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[12] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 268
 A = (s >= X)
@@ -1520,7 +1447,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[16] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 272
 A = (s >= X)
@@ -1542,7 +1468,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[20] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 276
 A = (s >= X)
@@ -1564,7 +1489,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[24] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 280
 A = (s >= X)
@@ -1586,7 +1510,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[28] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 284
 A = (s >= X)
@@ -1608,7 +1531,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[32] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 288
 A = (s >= X)
@@ -1630,7 +1552,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[36] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 292
 A = (s >= X)
@@ -1652,7 +1573,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[40] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 296
 A = (s >= X)
@@ -1674,7 +1594,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[44] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 300
 A = (s >= X)
@@ -1696,7 +1615,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[48] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 304
 A = (s >= X)
@@ -1718,7 +1636,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[52] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 308
 A = (s >= X)
@@ -1740,7 +1657,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[56] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 312
 A = (s >= X)
@@ -1762,7 +1678,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[60] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 316
 A = (s >= X)
@@ -1784,7 +1699,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[64] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 320
 A = (s >= X)
@@ -1806,7 +1720,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[68] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 324
 A = (s >= X)
@@ -1828,7 +1741,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[72] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 328
 A = (s >= X)
@@ -1850,7 +1762,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[76] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 332
 A = (s >= X)
@@ -1872,7 +1783,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[80] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 336
 A = (s >= X)
@@ -1894,7 +1804,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[84] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 340
 A = (s >= X)
@@ -1916,7 +1825,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[88] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 344
 A = (s >= X)
@@ -1938,7 +1846,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[92] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 348
 A = (s >= X)
@@ -1960,7 +1867,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[96] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 352
 A = (s >= X)
@@ -1982,7 +1888,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[100] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 356
 A = (s >= X)
@@ -2004,7 +1909,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[104] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 360
 A = (s >= X)
@@ -2026,7 +1930,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[108] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 364
 A = (s >= X)
@@ -2048,7 +1951,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[112] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 368
 A = (s >= X)
@@ -2070,7 +1972,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[116] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 372
 A = (s >= X)
@@ -2092,7 +1993,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[120] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 376
 A = (s >= X)
@@ -2114,7 +2014,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[124] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 380
 A = (s >= X)
@@ -2136,7 +2035,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[128] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 384
 A = (s >= X)
@@ -2158,7 +2056,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[132] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 388
 A = (s >= X)
@@ -2180,7 +2077,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[136] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 392
 A = (s >= X)
@@ -2202,7 +2098,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[140] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 396
 A = (s >= X)
@@ -2224,7 +2119,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[144] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 400
 A = (s >= X)
@@ -2246,7 +2140,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[148] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 404
 A = (s >= X)
@@ -2268,7 +2161,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[152] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 408
 A = (s >= X)
@@ -2290,7 +2182,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[156] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 412
 A = (s >= X)
@@ -2312,7 +2203,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[160] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 416
 A = (s >= X)
@@ -2334,7 +2224,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[164] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 420
 A = (s >= X)
@@ -2356,7 +2245,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[168] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 424
 A = (s >= X)
@@ -2378,7 +2266,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[172] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 428
 A = (s >= X)
@@ -2400,7 +2287,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[176] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 432
 A = (s >= X)
@@ -2422,7 +2308,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[180] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 436
 A = (s >= X)
@@ -2444,7 +2329,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[184] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 440
 A = (s >= X)
@@ -2466,7 +2350,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[188] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 444
 A = (s >= X)
@@ -2488,7 +2371,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[192] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 448
 A = (s >= X)
@@ -2510,7 +2392,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[196] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 452
 A = (s >= X)
@@ -2532,7 +2413,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[200] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 456
 A = (s >= X)
@@ -2554,7 +2434,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[204] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 460
 A = (s >= X)
@@ -2576,7 +2455,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[208] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 464
 A = (s >= X)
@@ -2598,7 +2476,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[212] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 468
 A = (s >= X)
@@ -2620,7 +2497,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[216] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 472
 A = (s >= X)
@@ -2642,7 +2518,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[220] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 476
 A = (s >= X)
@@ -2664,7 +2539,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[224] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 480
 A = (s >= X)
@@ -2686,7 +2560,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[228] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 484
 A = (s >= X)
@@ -2708,7 +2581,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[232] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 488
 A = (s >= X)
@@ -2730,7 +2602,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[236] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 492
 A = (s >= X)
@@ -2752,7 +2623,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[240] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 496
 A = (s >= X)
@@ -2774,7 +2644,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[244] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 500
 A = (s >= X)
@@ -2796,7 +2665,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[248] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 504
 A = (s >= X)
@@ -2818,7 +2686,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[252] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 508
 A = (s >= X)
@@ -2840,7 +2707,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[0] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 512
 A = (s >= X)
@@ -2862,7 +2728,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[4] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 516
 A = (s >= X)
@@ -2884,7 +2749,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[8] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 520
 A = (s >= X)
@@ -2906,7 +2770,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[12] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 524
 A = (s >= X)
@@ -2928,7 +2791,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[16] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 528
 A = (s >= X)
@@ -2950,7 +2812,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[20] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 532
 A = (s >= X)
@@ -2972,7 +2833,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[24] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 536
 A = (s >= X)
@@ -2994,7 +2854,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[28] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 540
 A = (s >= X)
@@ -3016,7 +2875,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[32] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 544
 A = (s >= X)
@@ -3038,7 +2896,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[36] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 548
 A = (s >= X)
@@ -3060,7 +2917,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[40] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 552
 A = (s >= X)
@@ -3082,7 +2938,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[44] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 556
 A = (s >= X)
@@ -3104,7 +2959,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[48] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 560
 A = (s >= X)
@@ -3126,7 +2980,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[52] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 564
 A = (s >= X)
@@ -3148,7 +3001,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[56] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 568
 A = (s >= X)
@@ -3170,7 +3022,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[60] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 572
 A = (s >= X)
@@ -3192,7 +3043,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[64] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 576
 A = (s >= X)
@@ -3214,7 +3064,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[68] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 580
 A = (s >= X)
@@ -3236,7 +3085,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[72] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 584
 A = (s >= X)
@@ -3258,7 +3106,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[76] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 588
 A = (s >= X)
@@ -3280,7 +3127,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[80] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 592
 A = (s >= X)
@@ -3302,7 +3148,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[84] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 596
 A = (s >= X)
@@ -3324,7 +3169,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[88] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 600
 A = (s >= X)
@@ -3346,7 +3190,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[92] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 604
 A = (s >= X)
@@ -3368,7 +3211,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[96] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 608
 A = (s >= X)
@@ -3390,7 +3232,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[100] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 612
 A = (s >= X)
@@ -3412,7 +3253,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[104] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 616
 A = (s >= X)
@@ -3434,7 +3274,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[108] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 620
 A = (s >= X)
@@ -3456,7 +3295,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[112] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 624
 A = (s >= X)
@@ -3478,7 +3316,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[116] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 628
 A = (s >= X)
@@ -3500,7 +3337,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[120] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 632
 A = (s >= X)
@@ -3522,7 +3358,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[124] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 636
 A = (s >= X)
@@ -3544,7 +3379,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[128] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 640
 A = (s >= X)
@@ -3566,7 +3400,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[132] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 644
 A = (s >= X)
@@ -3588,7 +3421,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[136] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 648
 A = (s >= X)
@@ -3610,7 +3442,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[140] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 652
 A = (s >= X)
@@ -3632,7 +3463,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[144] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 656
 A = (s >= X)
@@ -3654,7 +3484,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[148] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 660
 A = (s >= X)
@@ -3676,7 +3505,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[152] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 664
 A = (s >= X)
@@ -3698,7 +3526,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[156] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 668
 A = (s >= X)
@@ -3720,7 +3547,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[160] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 672
 A = (s >= X)
@@ -3742,7 +3568,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[164] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 676
 A = (s >= X)
@@ -3764,7 +3589,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[168] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 680
 A = (s >= X)
@@ -3786,7 +3610,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[172] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 684
 A = (s >= X)
@@ -3808,7 +3631,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[176] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 688
 A = (s >= X)
@@ -3830,7 +3652,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[180] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 692
 A = (s >= X)
@@ -3852,7 +3673,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[184] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 696
 A = (s >= X)
@@ -3874,7 +3694,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[188] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 700
 A = (s >= X)
@@ -3896,7 +3715,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[192] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 704
 A = (s >= X)
@@ -3918,7 +3736,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[196] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 708
 A = (s >= X)
@@ -3940,7 +3757,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[200] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 712
 A = (s >= X)
@@ -3962,7 +3778,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[204] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 716
 A = (s >= X)
@@ -3984,7 +3799,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[208] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 720
 A = (s >= X)
@@ -4006,7 +3820,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[212] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 724
 A = (s >= X)
@@ -4028,7 +3841,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[216] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 728
 A = (s >= X)
@@ -4050,7 +3862,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[220] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 732
 A = (s >= X)
@@ -4072,7 +3883,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[224] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 736
 A = (s >= X)
@@ -4094,7 +3904,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[228] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 740
 A = (s >= X)
@@ -4116,7 +3925,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[232] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 744
 A = (s >= X)
@@ -4138,7 +3946,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[236] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 748
 A = (s >= X)
@@ -4160,7 +3967,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[240] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 752
 A = (s >= X)
@@ -4182,7 +3988,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[244] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 756
 A = (s >= X)
@@ -4204,7 +4009,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[248] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 760
 A = (s >= X)
@@ -4226,7 +4030,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[252] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 764
 A = (s >= X)
@@ -4248,7 +4051,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[0] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 768
 A = (s >= X)
@@ -4270,7 +4072,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[4] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 772
 A = (s >= X)
@@ -4292,7 +4093,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[8] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 776
 A = (s >= X)
@@ -4314,7 +4114,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[12] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 780
 A = (s >= X)
@@ -4336,7 +4135,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[16] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 784
 A = (s >= X)
@@ -4358,7 +4156,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[20] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 788
 A = (s >= X)
@@ -4380,7 +4177,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[24] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 792
 A = (s >= X)
@@ -4402,7 +4198,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[28] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 796
 A = (s >= X)
@@ -4424,7 +4219,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[32] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 800
 A = (s >= X)
@@ -4446,7 +4240,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[36] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 804
 A = (s >= X)
@@ -4468,7 +4261,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[40] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 808
 A = (s >= X)
@@ -4490,7 +4282,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[44] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 812
 A = (s >= X)
@@ -4512,7 +4303,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[48] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 816
 A = (s >= X)
@@ -4534,7 +4324,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[52] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 820
 A = (s >= X)
@@ -4556,7 +4345,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[56] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 824
 A = (s >= X)
@@ -4578,7 +4366,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[60] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 828
 A = (s >= X)
@@ -4600,7 +4387,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[64] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 832
 A = (s >= X)
@@ -4622,7 +4408,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[68] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 836
 A = (s >= X)
@@ -4644,7 +4429,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[72] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 840
 A = (s >= X)
@@ -4666,7 +4450,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[76] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 844
 A = (s >= X)
@@ -4688,7 +4471,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[80] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 848
 A = (s >= X)
@@ -4710,7 +4492,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[84] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 852
 A = (s >= X)
@@ -4732,7 +4513,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[88] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 856
 A = (s >= X)
@@ -4754,7 +4534,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[92] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 860
 A = (s >= X)
@@ -4776,7 +4555,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[96] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 864
 A = (s >= X)
@@ -4798,7 +4576,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[100] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 868
 A = (s >= X)
@@ -4820,7 +4597,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[104] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 872
 A = (s >= X)
@@ -4842,7 +4618,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[108] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 876
 A = (s >= X)
@@ -4864,7 +4639,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[112] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 880
 A = (s >= X)
@@ -4886,7 +4660,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[116] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 884
 A = (s >= X)
@@ -4908,7 +4681,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[120] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 888
 A = (s >= X)
@@ -4930,7 +4702,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[124] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 892
 A = (s >= X)
@@ -4952,7 +4723,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[128] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 896
 A = (s >= X)
@@ -4974,7 +4744,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[132] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 900
 A = (s >= X)
@@ -4996,7 +4765,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[136] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 904
 A = (s >= X)
@@ -5018,7 +4786,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[140] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 908
 A = (s >= X)
@@ -5040,7 +4807,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[144] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 912
 A = (s >= X)
@@ -5062,7 +4828,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[148] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 916
 A = (s >= X)
@@ -5084,7 +4849,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[152] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 920
 A = (s >= X)
@@ -5106,7 +4870,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[156] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 924
 A = (s >= X)
@@ -5128,7 +4891,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[160] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 928
 A = (s >= X)
@@ -5150,7 +4912,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[164] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 932
 A = (s >= X)
@@ -5172,7 +4933,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[168] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 936
 A = (s >= X)
@@ -5194,7 +4954,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[172] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 940
 A = (s >= X)
@@ -5216,7 +4975,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[176] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 944
 A = (s >= X)
@@ -5238,7 +4996,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[180] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 948
 A = (s >= X)
@@ -5260,7 +5017,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[184] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 952
 A = (s >= X)
@@ -5282,7 +5038,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[188] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 956
 A = (s >= X)
@@ -5304,7 +5059,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[192] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 960
 A = (s >= X)
@@ -5326,7 +5080,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[196] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 964
 A = (s >= X)
@@ -5348,7 +5101,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[200] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 968
 A = (s >= X)
@@ -5370,7 +5122,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[204] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 972
 A = (s >= X)
@@ -5392,7 +5143,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[208] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 976
 A = (s >= X)
@@ -5414,7 +5164,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[212] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 980
 A = (s >= X)
@@ -5436,7 +5185,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[216] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 984
 A = (s >= X)
@@ -5458,7 +5206,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[220] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 988
 A = (s >= X)
@@ -5480,7 +5227,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[224] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 992
 A = (s >= X)
@@ -5502,7 +5248,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[228] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 996
 A = (s >= X)
@@ -5524,7 +5269,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[232] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1000
 A = (s >= X)
@@ -5546,7 +5290,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[236] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1004
 A = (s >= X)
@@ -5568,7 +5311,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[240] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1008
 A = (s >= X)
@@ -5590,7 +5332,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[244] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1012
 A = (s >= X)
@@ -5612,7 +5353,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[248] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1016
 A = (s >= X)
@@ -5634,7 +5374,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[252] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1020
 A = (s >= X)
@@ -5656,7 +5395,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[0] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1024
 A = (s >= X)
@@ -5678,7 +5416,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[4] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1028
 A = (s >= X)
@@ -5700,7 +5437,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[8] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1032
 A = (s >= X)
@@ -5722,7 +5458,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[12] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1036
 A = (s >= X)
@@ -5744,7 +5479,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[16] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1040
 A = (s >= X)
@@ -5766,7 +5500,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[20] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1044
 A = (s >= X)
@@ -5788,7 +5521,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[24] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1048
 A = (s >= X)
@@ -5810,7 +5542,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[28] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1052
 A = (s >= X)
@@ -5832,7 +5563,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[32] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1056
 A = (s >= X)
@@ -5854,7 +5584,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[36] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1060
 A = (s >= X)
@@ -5876,7 +5605,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[40] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1064
 A = (s >= X)
@@ -5898,7 +5626,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[44] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1068
 A = (s >= X)
@@ -5920,7 +5647,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[48] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1072
 A = (s >= X)
@@ -5942,7 +5668,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[52] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1076
 A = (s >= X)
@@ -5964,7 +5689,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[56] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1080
 A = (s >= X)
@@ -5986,7 +5710,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[60] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1084
 A = (s >= X)
@@ -6008,7 +5731,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[64] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1088
 A = (s >= X)
@@ -6030,7 +5752,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[68] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1092
 A = (s >= X)
@@ -6052,7 +5773,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[72] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1096
 A = (s >= X)
@@ -6074,7 +5794,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[76] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1100
 A = (s >= X)
@@ -6096,7 +5815,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[80] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1104
 A = (s >= X)
@@ -6118,7 +5836,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[84] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1108
 A = (s >= X)
@@ -6140,7 +5857,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[88] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1112
 A = (s >= X)
@@ -6162,7 +5878,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[92] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1116
 A = (s >= X)
@@ -6184,7 +5899,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[96] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1120
 A = (s >= X)
@@ -6206,7 +5920,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[100] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1124
 A = (s >= X)
@@ -6228,7 +5941,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[104] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1128
 A = (s >= X)
@@ -6250,7 +5962,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[108] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1132
 A = (s >= X)
@@ -6272,7 +5983,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[112] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1136
 A = (s >= X)
@@ -6294,7 +6004,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[116] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1140
 A = (s >= X)
@@ -6316,7 +6025,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[120] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1144
 A = (s >= X)
@@ -6338,7 +6046,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[124] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1148
 A = (s >= X)
@@ -6360,7 +6067,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[128] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1152
 A = (s >= X)
@@ -6382,7 +6088,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[132] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1156
 A = (s >= X)
@@ -6404,7 +6109,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[136] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1160
 A = (s >= X)
@@ -6426,7 +6130,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[140] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1164
 A = (s >= X)
@@ -6448,7 +6151,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[144] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1168
 A = (s >= X)
@@ -6470,7 +6172,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[148] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1172
 A = (s >= X)
@@ -6492,7 +6193,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[152] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1176
 A = (s >= X)
@@ -6514,7 +6214,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[156] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1180
 A = (s >= X)
@@ -6536,7 +6235,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[160] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1184
 A = (s >= X)
@@ -6558,7 +6256,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[164] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1188
 A = (s >= X)
@@ -6580,7 +6277,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[168] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1192
 A = (s >= X)
@@ -6602,7 +6298,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[172] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1196
 A = (s >= X)
@@ -6624,7 +6319,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[176] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1200
 A = (s >= X)
@@ -6646,7 +6340,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[180] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1204
 A = (s >= X)
@@ -6668,7 +6361,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[184] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1208
 A = (s >= X)
@@ -6690,7 +6382,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[188] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1212
 A = (s >= X)
@@ -6712,7 +6403,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[192] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1216
 A = (s >= X)
@@ -6734,7 +6424,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[196] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1220
 A = (s >= X)
@@ -6756,7 +6445,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[200] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1224
 A = (s >= X)
@@ -6778,7 +6466,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[204] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1228
 A = (s >= X)
@@ -6800,7 +6487,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[208] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1232
 A = (s >= X)
@@ -6822,7 +6508,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[212] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1236
 A = (s >= X)
@@ -6844,7 +6529,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[216] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1240
 A = (s >= X)
@@ -6866,7 +6550,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[220] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1244
 A = (s >= X)
@@ -6888,7 +6571,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[224] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1248
 A = (s >= X)
@@ -6910,7 +6592,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[228] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1252
 A = (s >= X)
@@ -6932,7 +6613,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[232] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1256
 A = (s >= X)
@@ -6954,7 +6634,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[236] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1260
 A = (s >= X)
@@ -6976,7 +6655,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[240] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1264
 A = (s >= X)
@@ -6998,7 +6676,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[244] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1268
 A = (s >= X)
@@ -7020,7 +6697,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[248] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1272
 A = (s >= X)
@@ -7042,7 +6718,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[252] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1276
 A = (s >= X)
@@ -7064,7 +6739,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[0] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1280
 A = (s >= X)
@@ -7086,7 +6760,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[4] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1284
 A = (s >= X)
@@ -7108,7 +6781,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[8] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1288
 A = (s >= X)
@@ -7130,7 +6802,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[12] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1292
 A = (s >= X)
@@ -7152,7 +6823,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[16] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1296
 A = (s >= X)
@@ -7174,7 +6844,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[20] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1300
 A = (s >= X)
@@ -7196,7 +6865,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[24] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1304
 A = (s >= X)
@@ -7218,7 +6886,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[28] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1308
 A = (s >= X)
@@ -7240,7 +6907,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[32] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1312
 A = (s >= X)
@@ -7262,7 +6928,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[36] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1316
 A = (s >= X)
@@ -7284,7 +6949,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[40] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1320
 A = (s >= X)
@@ -7306,7 +6970,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[44] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1324
 A = (s >= X)
@@ -7328,7 +6991,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[48] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1328
 A = (s >= X)
@@ -7350,7 +7012,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[52] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1332
 A = (s >= X)
@@ -7372,7 +7033,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[56] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1336
 A = (s >= X)
@@ -7394,7 +7054,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[60] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1340
 A = (s >= X)
@@ -7416,7 +7075,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[64] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1344
 A = (s >= X)
@@ -7438,7 +7096,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[68] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1348
 A = (s >= X)
@@ -7460,7 +7117,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[72] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1352
 A = (s >= X)
@@ -7482,7 +7138,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[76] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1356
 A = (s >= X)
@@ -7504,7 +7159,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[80] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1360
 A = (s >= X)
@@ -7526,7 +7180,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[84] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1364
 A = (s >= X)
@@ -7548,7 +7201,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[88] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1368
 A = (s >= X)
@@ -7570,7 +7222,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[92] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1372
 A = (s >= X)
@@ -7592,7 +7243,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[96] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1376
 A = (s >= X)
@@ -7614,7 +7264,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[100] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1380
 A = (s >= X)
@@ -7636,7 +7285,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[104] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1384
 A = (s >= X)
@@ -7658,7 +7306,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[108] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1388
 A = (s >= X)
@@ -7680,7 +7327,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[112] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1392
 A = (s >= X)
@@ -7702,7 +7348,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[116] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1396
 A = (s >= X)
@@ -7724,7 +7369,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[120] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1400
 A = (s >= X)
@@ -7746,7 +7390,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[124] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1404
 A = (s >= X)
@@ -7768,7 +7411,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[128] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1408
 A = (s >= X)
@@ -7790,7 +7432,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[132] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1412
 A = (s >= X)
@@ -7812,7 +7453,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[136] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1416
 A = (s >= X)
@@ -7834,7 +7474,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[140] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1420
 A = (s >= X)
@@ -7856,7 +7495,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[144] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1424
 A = (s >= X)
@@ -7878,7 +7516,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[148] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1428
 A = (s >= X)
@@ -7900,7 +7537,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[152] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1432
 A = (s >= X)
@@ -7922,7 +7558,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[156] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1436
 A = (s >= X)
@@ -7944,7 +7579,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[160] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1440
 A = (s >= X)
@@ -7966,7 +7600,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[164] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1444
 A = (s >= X)
@@ -7988,7 +7621,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[168] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1448
 A = (s >= X)
@@ -8010,7 +7642,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[172] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = 1452
 A = (s >= X)
@@ -8032,8 +7663,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[176] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
--- loop: 2 repeated pass(es), re-rolled
 for _i = 0, 1 do
 X = (s + 0)
 s = (1456 + (_i * 48))
@@ -8056,7 +7685,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[(180 + (_i * 48))] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = (1460 + (_i * 48))
 A = (s >= X)
@@ -8078,7 +7706,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[(184 + (_i * 48))] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = (1464 + (_i * 48))
 A = (s >= X)
@@ -8100,7 +7727,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[(188 + (_i * 48))] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = (1468 + (_i * 48))
 A = (s >= X)
@@ -8122,7 +7748,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[(192 + (_i * 48))] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = (1472 + (_i * 48))
 A = (s >= X)
@@ -8144,7 +7769,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[(196 + (_i * 48))] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = (1476 + (_i * 48))
 A = (s >= X)
@@ -8166,7 +7790,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[(200 + (_i * 48))] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = (1480 + (_i * 48))
 A = (s >= X)
@@ -8188,7 +7811,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[(204 + (_i * 48))] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = (1484 + (_i * 48))
 A = (s >= X)
@@ -8210,7 +7832,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[(208 + (_i * -208))] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = (1488 + (_i * 48))
 A = (s >= X)
@@ -8232,7 +7853,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[(212 + (_i * -208))] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = (1492 + (_i * 48))
 A = (s >= X)
@@ -8254,7 +7874,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[(216 + (_i * -208))] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = (1496 + (_i * 48))
 A = (s >= X)
@@ -8276,7 +7895,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[(220 + (_i * -208))] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 X = (s + 0)
 s = (1500 + (_i * 48))
 A = (s >= X)
@@ -8298,9 +7916,7 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[(224 + (_i * -208))] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 end
--- loop: 11 repeated pass(es), re-rolled
 for _i = 0, 10 do
 X = (s + 0)
 s = (1552 + (_i * 4))
@@ -8323,7 +7939,6 @@ t = bit32.band;
 S = bit32.band;
 (s[5][s[4]])[(20 + (_i * 4))] = (Y[S]);
 (s[5][s[4]])[bit32.band] = (Y[q])
-buffer.writeu32(_ua)
 end
 X = (s + 0)
 s = 1596
@@ -8344,123 +7959,69 @@ t = bit32.band;
 (s[5][s[4]])[63] = (Y[t]);
 (s[5][s[4]])[bit32.band] = (Y[q])
 end
-
--- ======== VM closure #1 (8 instruction(s)) ========
 do
--- false[<?>] = binop:H[5][H[4]] - H[5][H[4]] % 2 + 1 -- symbolic index write
 (t[5])[t[4]] = ((137453 * t[5][t[4]] + 100096225) % 268435456);
 (t[5])[t[4]] = ((877885 * t[5][t[4]] + 11909441) % 268435456)
 end
-
--- ======== VM closure #2 (1 instruction(s)) ========
 do
-s(_ua)
-end
-
--- ======== VM closure #3 (7996 instruction(s)) ========
-do
-local X = (H + 1)
-local t = 99
-local I = (S - 1)
+local X = nil
+local t = {}
+local I = nil
 local C = nil
--- loop: 998 repeated pass(es), re-rolled
+X = (H + 1)
+t = 99
+I = (S - 1)
 for _i = 0, 997 do
 I = (I + 0)
 C = ((_i * 4))
 I = (C <= I)
 __tx1[2] = ((_i * 4))
 I = (t[5][t[4]][r])
-buffer.writeu32(_ua)
 end
 I = (I + 0)
 C = 3992
 I = (C <= I)
 __tx1[2] = 3992
 end
-
--- ======== VM closure #5 (1813 instruction(s)) ========
 do
 local _ = nil
--- loop: 64 repeated pass(es), re-rolled
-for _i = 0, 63 do
--- table.move[null] = index:s[_] -- symbolic index write
-_ = (_ + 1)
-end
 local c = nil
 local k = nil
-local k = nil
--- loop: 64 repeated pass(es), re-rolled
 for _i = 0, 63 do
-c = (r[_])
--- k = c < 8 -- symbolic cmp
--- k = c < 4 -- symbolic cmp
-k = (c >= 2)
-k = (c ~= 3)
--- table.move[index:s[_]] = binop:C[D[_]] + t[_] -- symbolic index write
 _ = (_ + 1)
 end
--- loop: 64 repeated pass(es), re-rolled
+for _i = 0, 63 do
+c = (r[_])
+k = (c >= 2)
+k = (c ~= 3)
+_ = (_ + 1)
+end
 for _i = 0, 63 do
 c = (s[_])
--- k = c < 8 -- symbolic cmp
--- k = c < 4 -- symbolic cmp
--- k = c < 2 -- symbolic cmp
 k = (c == 1)
 _ = (_ + 1)
 end
--- loop: 64 repeated pass(es), re-rolled
-for _i = 0, 63 do
--- t = <value> -- symbolic (opaque)
+for _i = 0, 64 do
 _ = (_ + 1)
 end
--- table.move[null] = index:s[_] -- symbolic index write
 _ = (_ + 1)
--- table.move[null] = index:s[_] -- symbolic index write
-_ = (_ + 1)
--- table.move[null] = index:s[_] -- symbolic index write
 _ = (_ + 1)
 end
-
--- ======== VM closure #6 (0 instruction(s)) ========
--- (no statements recovered from this closure)
-
--- ======== VM closure #7 (6 instruction(s)) ========
--- (no statements recovered from this closure)
-
--- ======== VM closure #8 (28 instruction(s)) ========
 do
-local D = 119
-local W = (D[6])
-local Xp = (X + 1)
+local D = {}
+local W = nil
+local Xp = nil
+D = 119
+W = (D[6])
+Xp = (X + 1)
 end
-
--- ======== VM closure #9 (25 instruction(s)) ========
 do
--- false[<?>] = binop:(782961 * H[5][H[4]] + 85380447) % 268435456 -- symbolic index write
--- false[<?>] = binop:(781679 * H[5][H[4]] + 261459521) % 268435456 -- symbolic index write
--- false[<?>] = binop:(402433 * H[5][H[4]] + 201353629) % 268435456 -- symbolic index write
-local t = false;
--- false[<?>] = binop:(446315 * H[5][H[4]] + 126450667) % 268435456 -- symbolic index write
--- false[<?>] = binop:(789837 * H[5][H[4]] + 56180049) % 268435456 -- symbolic index write
--- false[<?>] = binop:(647091 * H[5][H[4]] + 10912999) % 268435456 -- symbolic index write
--- false[<?>] = binop:(701285 * H[5][H[4]] + 240267563) % 268435456 -- symbolic index write
--- false[<?>] = binop:(111383 * H[5][H[4]] + 240344929) % 268435456 -- symbolic index write
+local t = {}
+t = false;
 (t[5])[t[4]] = ((1 * t[5][t[4]] + 234779836) % 268435456)
 end
-
--- ======== VM closure #10 (3 instruction(s)) ========
 do
--- null[null] = -2165404791 -- symbolic index write
--- null[null] = -2165404791 -- symbolic index write
--- null[null] = -2165404791 -- symbolic index write
+local H = nil
+H = (t[5][t[4]][nil]);
+(s[5])[s[4]] = 396631380
 end
-
--- ======== VM closure #11 (13 instruction(s)) ========
-do
--- false[<?>] = true -- symbolic index write
-local H = (t[5][t[4]][nil]);
-(X[5][X[4]])(_ua);
-(s[5])[s[4]] = 396631380;
-(P[5][P[4]])(_ua)
-end
-

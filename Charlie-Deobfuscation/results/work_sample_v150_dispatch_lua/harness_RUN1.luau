@@ -1096,7 +1096,7 @@ return {
 	ColorSequence = CSLib,
 }
  end)()
-local __CFG = {creator_id="1",decode_limit=12,devirt=true,executor="Wave",force_req="",game_id="3317771874",job_id="e215b1c7-4cf2-4f4a-9a1f-3d3f4b1f2b0d",max_stmts=250000,place_id="8912665946",probe_trace=false,skip_pids="",spin=24,spin_stall=200000,time_budget=45}
+local __CFG = {creator_id="1",decode_limit=12,devirt=true,executor="Wave",force_req="",game_id="3317771874",job_id="e215b1c7-4cf2-4f4a-9a1f-3d3f4b1f2b0d",max_stmts=250000,place_id="8912665946",probe_trace=false,skip_pids="",spin=24,spin_stall=200000,time_budget=30}
 local __P2D = {}
 local __CHUNKS = {}
 local __RUN = function(...) --!nocheck
