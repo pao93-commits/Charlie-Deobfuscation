@@ -1,4 +1,4 @@
-  [Cff] 1 unrecoverable pos reference(s) (sym D) in fn 14468353 - devirtualization unsafe
+  [Cff] 0 unrecoverable args reference(s) (sym I) in fn 8729753 - devirtualization unsafe
   unwrap                 0
   fold constants         0
   cff devirtualize       no

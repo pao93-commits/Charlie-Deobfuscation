@@ -1,5 +1,5 @@
   [Cff] dropped 1 dead block(s)
-  [Cff] 1 unrecoverable helper reference(s) (sym z) in fn 16615136 - devirtualization unsafe
+  [Cff] 81 unrecoverable env reference(s) (sym d) in fn 16615136 - devirtualization unsafe
   [Vmify] could not evaluate prototype rebuild statically
   unwrap                 0
   fold constants         0

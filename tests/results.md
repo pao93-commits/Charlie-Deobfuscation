@@ -34,6 +34,17 @@ pretty variant re-triggers the anti-beautify trap. The fully readable Medium
 deobfuscation is `vmdecompiled/out_Medium.lua` (the entire program is Vmify
 bytecode, so the decompiled program IS the whole deliverable).
 
+Session progress on the Medium Cff devirtualization gap: the reference gate
+now hoists function-literal helpers (pack/unpackPacked/callFunction) referenced
+by rebuilt bodies instead of bailing, rewrites env-param index accesses into
+plain global accesses, and the structurer's ForIn emission was fixed to use
+the AST `symbols` field (this also removed 81 spurious pos references). The
+remaining blockers are the container's upvalue-table machinery (`z`/`Q`, role
+"table") that the flattened VM runtime reads and writes through allocUpval /
+freeUpval bookkeeping — hoisting an empty table would break reads, and the
+sweep must nil the calls, so the dispatcher that contains the whole VM runtime
+still falls back to static-only mode.
+
 ## Full VM decompilation (vmdecomp.lua)
 
 | sample | decompiled output | stdout match |

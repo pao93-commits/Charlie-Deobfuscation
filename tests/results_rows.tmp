@@ -1,0 +1,12 @@
+| out_Cff.lua | PASS | PASS | 0s | tamper=0 |
+| out_Medium.lua | PASS | FAIL | 3s | tamper=0 |
+| out_Minify.lua | PASS | PASS | 0s | tamper=0 |
+| out_Strong.lua | PASS | PASS | 5s | tamper=0 |
+| out_Vmify.lua | PASS | PASS | 1s | tamper=0 |
+| out_Weak.lua | PASS | PASS | 0s | tamper=0 |
+| out2_Cff.lua | PASS | PASS | 0s | tamper=0 |
+| out2_Medium.lua | PASS | FAIL | 5s | tamper=0 |
+| out2_Minify.lua | PASS | PASS | 0s | tamper=0 |
+| out2_Strong.lua | PASS | PASS | 5s | tamper=0 |
+| out2_Vmify.lua | PASS | PASS | 1s | tamper=0 |
+| out2_Weak.lua | PASS | PASS | 0s | tamper=0 |

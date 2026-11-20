@@ -1,5 +1,5 @@
   [Cff] dropped 1 dead block(s)
-  [Cff] 1 unrecoverable helper reference(s) (sym h) in fn 1407229 - devirtualization unsafe
+  [Cff] 90 unrecoverable table reference(s) (sym y) in fn 15953552 - devirtualization unsafe
   [Vmify] could not evaluate prototype rebuild statically
   unwrap                 0
   fold constants         0

@@ -892,6 +892,12 @@ function C.undo(ast)
     end
     C._passKinds = function() return passKinds end
 
+    -- machinery symbols referenced by rebuilt bodies: sym -> role. Collected
+    -- during the reference gate; if every referenced role is a hoistable
+    -- function-literal helper (pack/unpackPacked/callFunction/...), the helpers
+    -- are re-emitted as top-level locals instead of bailing.
+    local hoistCandidates = {}
+
     -- ================================================================ per-function build
     local function buildFunction(f)
         if f.built then return true end
@@ -1222,10 +1228,157 @@ function C.undo(ast)
                 " - devirtualization unsafe")
             return false
         end
+        -- rewrite env-param accesses (env[k]) into plain global accesses: the
+        -- rebuilt code runs in the chunk's own environment and the env param
+        -- is bound to `getfenv() or _ENV` at the wrapper call site, so
+        -- env["string"] is semantically the global `string`. String-literal
+        -- slot values are tracked sequentially per block so indices like
+        -- `loc = "string" ... env[loc]` resolve too.
+        do
+            local rwStats
+            local knownStr
+            knownStr = function(e, slots)
+                if not e then return nil end
+                if e.kind == Kind.StringExpression then return e.value end
+                if e.kind == Kind.VariableExpression and e.symbol then
+                    local v = slots[e.symbol]
+                    if type(v) == "string" then return v end
+                end
+                return nil
+            end
+            local rwExpr
+            rwExpr = function(e, slots)
+                if type(e) ~= "table" or not e.kind then return e end
+                if e.kind == Kind.IndexExpression and e.base.kind == Kind.VariableExpression
+                    and e.base.symbol == envSym then
+                    local s = knownStr(e.index, slots)
+                    if s then return Ast.GlobalVariableExpression(s) end
+                    return e
+                end
+                if e.lhs ~= nil or e.rhs ~= nil then
+                    return Lib.rebuildExpr(e, rwExpr(e.lhs, slots), rwExpr(e.rhs, slots))
+                end
+                if e.kind == Kind.FunctionCallExpression then
+                    local b = rwExpr(e.base, slots)
+                    local args = {}
+                    for _, a in ipairs(e.args) do args[#args+1] = rwExpr(a, slots) end
+                    if b == e.base and #args == #e.args then
+                        local same = true
+                        for ai, a in ipairs(args) do if a ~= e.args[ai] then same = false break end end
+                        if same then return e end
+                    end
+                    return Ast.FunctionCallExpression(b, args)
+                end
+                if e.kind == Kind.IndexExpression then
+                    local b, i2 = rwExpr(e.base, slots), rwExpr(e.index, slots)
+                    if b == e.base and i2 == e.index then return e end
+                    return Ast.IndexExpression(b, i2)
+                end
+                if e.kind == Kind.FunctionLiteralExpression then
+                    local inner = rwStats(e.body and e.body.statements or {}, {})
+                    return Ast.FunctionLiteralExpression(e.args, Ast.Block(inner))
+                end
+                return e
+            end
+            rwStats = function(stats, slots)
+                local out = {}
+                for _, st in ipairs(stats) do
+                    local k = st.kind
+                    if k == Kind.AssignmentStatement then
+                        local lhs, rhs = {}, {}
+                        for li, l in ipairs(st.lhs) do
+                            if l.kind == Kind.AssignmentIndexing then
+                                local b, i2 = rwExpr(l.base, slots), rwExpr(l.index, slots)
+                                if b.kind == Kind.VariableExpression and b.symbol == envSym then
+                                    local s = knownStr(i2, slots)
+                                    if s then
+                                        lhs[#lhs+1] = Ast.AssignmentGlobalVariable(s)
+                                        rhs[#rhs+1] = rwExpr(st.rhs[li], slots)
+                                    else
+                                        lhs[#lhs+1] = Ast.AssignmentIndexing(b, i2)
+                                        rhs[#rhs+1] = rwExpr(st.rhs[li], slots)
+                                    end
+                                else
+                                    if b == l.base and i2 == l.index then lhs[#lhs+1] = l
+                                    else lhs[#lhs+1] = Ast.AssignmentIndexing(b, i2) end
+                                    rhs[#rhs+1] = rwExpr(st.rhs[li], slots)
+                                end
+                            else
+                                lhs[#lhs+1] = l
+                                rhs[#rhs+1] = rwExpr(st.rhs[li], slots)
+                            end
+                        end
+                        out[#out+1] = Ast.AssignmentStatement(lhs, rhs)
+                        for li, r in ipairs(rhs) do
+                            local l = lhs[li]
+                            local sym = l and (l.symbol or (l.base and nil))
+                            if sym and r then
+                                if r.kind == Kind.StringExpression then slots[sym] = r.value
+                                else slots[sym] = nil end
+                            end
+                        end
+                    elseif k == Kind.LocalVariableDeclaration then
+                        local exprs = {}
+                        for li, e2 in ipairs(st.expressions) do exprs[#exprs+1] = rwExpr(e2, slots) end
+                        out[#out+1] = Ast.LocalVariableDeclaration(st.symbols, exprs)
+                        for li, sym in ipairs(st.symbols) do
+                            local r = exprs[li]
+                            if r and r.kind == Kind.StringExpression then slots[sym] = r.value
+                            else slots[sym] = nil end
+                        end
+                    elseif k == Kind.FunctionCallStatement then
+                        out[#out+1] = Ast.FunctionCallStatement(rwExpr(st.base, slots),
+                            (function() local t = {} for _, a in ipairs(st.args) do t[#t+1] = rwExpr(a, slots) end return t end)())
+                    elseif k == Kind.ReturnStatement then
+                        local args = {}
+                        for _, a in ipairs(st.args) do args[#args+1] = rwExpr(a, slots) end
+                        out[#out+1] = Ast.ReturnStatement(args)
+                    elseif k == Kind.DoStatement then
+                        out[#out+1] = Ast.DoStatement(Ast.Block(rwStats(st.body.statements, {})))
+                    elseif k == Kind.IfStatement then
+                        local function swBlock(b)
+                            if not b then return nil end
+                            return Ast.Block(rwStats(b.statements, {}))
+                        end
+                        local elseifs = {}
+                        for _, ei in ipairs(st.elseifs or {}) do
+                            elseifs[#elseifs+1] = {condition = rwExpr(ei.condition, slots),
+                                body = swBlock(ei.body)}
+                        end
+                        out[#out+1] = Ast.IfStatement(rwExpr(st.condition, slots),
+                            swBlock(st.body), elseifs, swBlock(st.elsebody))
+                    elseif k == Kind.WhileStatement then
+                        out[#out+1] = Ast.WhileStatement(
+                            Ast.Block(rwStats(st.body.statements, {})), rwExpr(st.condition, slots))
+                    elseif k == Kind.RepeatStatement then
+                        out[#out+1] = Ast.RepeatStatement(rwExpr(st.condition, slots),
+                            Ast.Block(rwStats(st.body.statements, {})))
+                    elseif k == Kind.ForStatement then
+                        out[#out+1] = Ast.ForStatement(st.scope and st.id or st.id,
+                            rwExpr(st.initialValue, slots), rwExpr(st.finalValue, slots),
+                            rwExpr(st.incrementBy, slots),
+                            Ast.Block(rwStats(st.body.statements, {})))
+                    elseif k == Kind.ForInStatement then
+                        local exprs = {}
+                        for _, e2 in ipairs(st.expressions) do exprs[#exprs+1] = rwExpr(e2, slots) end
+                        out[#out+1] = Ast.ForInStatement(st.symbols or st.ids, exprs,
+                            Ast.Block(rwStats(st.body.statements, {})))
+                    else
+                        out[#out+1] = st
+                    end
+                end
+                return out
+            end
+            bodyStats = rwStats(bodyStats, {})
+            -- fnAst was built from the pre-rewrite list; re-point it
+            if f.fnAst and f.fnAst.body then f.fnAst.body.statements = bodyStats end
+        end
         -- unrecoverable-reference gate: after rewriting, the rebuilt body must
         -- not reference ANY machinery symbol or container param. The sweep
-        -- would nil those out (producing broken semantics), so bail instead
-        -- and let the driver fall back to static-only mode.
+        -- would nil those out (producing broken semantics). Function-literal
+        -- helpers referenced by rebuilt bodies are collectable candidates for
+        -- top-level hoisting (see post-build pass); everything else bails and
+        -- lets the driver fall back to static-only mode.
         do
             local bad = {}
             for _, key in ipairs{"container", "pack", "unpackPacked", "callFunction",
@@ -1233,8 +1386,19 @@ function C.undo(ast)
                 if M[key] then bad[M[key]] = key end
             end
             for sym in pairs(M.creatorBySym) do bad[sym] = "creator" end
-            for _, l in ipairs(giant.lhs) do
-                if l.symbol then bad[l.symbol] = "helper" end
+            for i2, l2 in ipairs(giant.lhs) do
+                if l2.symbol then
+                    local v2 = giant.rhs[i2]
+                    if v2 and v2.kind == Kind.FunctionLiteralExpression then
+                        bad[l2.symbol] = "helper"
+                    elseif v2 and v2.kind == Kind.TableConstructorExpression then
+                        bad[l2.symbol] = "table"
+                    elseif v2 and v2.kind == Kind.NumberExpression then
+                        bad[l2.symbol] = "counter"
+                    else
+                        bad[l2.symbol] = "helper"
+                    end
+                end
             end
             bad[posSym] = "pos"
             bad[argsSym] = "args"
@@ -1242,15 +1406,93 @@ function C.undo(ast)
             bad[envSym] = "env"
             if spillSym then bad[spillSym] = "spill" end
             if retSym then bad[retSym] = "ret" end
+            if os.getenv("DEOB_DUMP_FN") == tostring(f.entryId) then
+                local Unparser2 = require("prometheus.unparser")
+                local up2 = Unparser2:new({LuaVersion = "Lua51"})
+                local okTxt, txt = pcall(function()
+                    return up2:unparseBlock({statements = bodyStats}, 0)
+                end)
+                local fh2 = io.open("/tmp/cff_body_" .. tostring(f.entryId) .. ".lua", "w")
+                if fh2 then fh2:write(tostring(txt)); fh2:close() end
+                Lib.log("  [dbg] dumped body of fn " .. tostring(f.entryId) ..
+                    " (" .. #bodyStats .. " stats, ok=" .. tostring(okTxt) .. ")")
+                -- per-statement kinds + pos-ref counts + individual unparse
+                local posRefs = {}
+                local roleCount = {}
+                local function cntPos(node)
+                    if type(node) ~= "table" then return end
+                    if (node.kind == Kind.VariableExpression or node.kind == Kind.AssignmentVariable)
+                        and bad[node.symbol] then
+                        posRefs[#posRefs+1] = node
+                        local rl = bad[node.symbol]
+                        roleCount[rl] = (roleCount[rl] or 0) + 1
+                    end
+                    if node.kind == Kind.FunctionLiteralExpression then return end
+                    for _, fld in ipairs{"lhs", "rhs", "base", "index", "condition",
+                        "true_value", "false_value", "value", "initialValue", "finalValue", "incrementBy"} do
+                        local c = node[fld]
+                        if type(c) == "table" then
+                            if c.kind then cntPos(c)
+                            else for _, item in ipairs(c) do
+                                if type(item) == "table" then
+                                    if item.kind then cntPos(item)
+                                    elseif type(item.value) == "table" and item.value.kind then cntPos(item.value) end
+                                end
+                            end end
+                        end
+                    end
+                    for _, fld in ipairs{"args", "expressions"} do
+                        local c = node[fld]
+                        if type(c) == "table" then
+                            for _, item in ipairs(c) do
+                                if type(item) == "table" and item.kind then cntPos(item) end
+                            end
+                        end
+                    end
+                    if node.entries then
+                        for _, e2 in ipairs(node.entries) do
+                            if e2.key then cntPos(e2.key) end
+                            cntPos(e2.value)
+                        end
+                    end
+                    if node.kind == Kind.IfStatement then
+                        for _, ei in ipairs(node.elseifs or {}) do
+                            cntPos(ei.condition); cntPos(ei.body)
+                        end
+                        if node.elsebody then cntPos(node.elsebody) end
+                    end
+                    if type(node.body) == "table" and node.body.statements then
+                        for _, s3 in ipairs(node.body.statements) do cntPos(s3) end
+                    end
+                    if node.statements then
+                        for _, s3 in ipairs(node.statements) do cntPos(s3) end
+                    end
+                end
+                for si, st in ipairs(bodyStats) do
+                    posRefs = {}
+                    roleCount = {}
+                    cntPos(st)
+                    local rc = {}
+                    for rl, c2 in pairs(roleCount) do rc[#rc+1] = rl .. ":" .. c2 end
+                    local one = select(2, pcall(function()
+                        return up2:unparseBlock({statements = {st}}, 0)
+                    end))
+                    Lib.log(string.format("  [dbg]   stat#%d kind=%s badrefs=%d [%s] src=%s",
+                        si, tostring(st.kind), #posRefs, table.concat(rc, ","),
+                        tostring(one) and tostring(one):gsub("%s+", " "):sub(1, 120) or "?"))
+                end
+            end
             local badKind, badCount, badSymName = nil, 0, nil
             local function scanBad(node)
-                if badKind or type(node) ~= "table" then return end
+                if type(node) ~= "table" then return end
                 if (node.kind == Kind.VariableExpression
                     or node.kind == Kind.AssignmentVariable) and bad[node.symbol] then
-                    badKind = bad[node.symbol]
+                    if not badKind then
+                        badKind = bad[node.symbol]
+                        badSymName = tostring(node.symbol and node.symbol.name)
+                    end
                     badCount = badCount + 1
-                    badSymName = tostring(node.symbol and node.symbol.name)
-                    return
+                    hoistCandidates[node.symbol] = bad[node.symbol]
                 end
                 if node.kind == Kind.FunctionLiteralExpression then return end -- children checked separately
                 if node.entries then
@@ -1306,10 +1548,13 @@ function C.undo(ast)
                         si, badSymName, tostring(st.kind), okTxt and tostring(txt):sub(1, 3000) or "?"))
                 end
             end
-            if badKind then
-                Lib.log(string.format("  [Cff] %d unrecoverable %s reference(s) (sym %s) in fn %s - devirtualization unsafe",
-                    badCount, badKind, badSymName, tostring(f.entryId)))
-                return false
+            for sym, role in pairs(hoistCandidates) do
+                if role ~= "helper" and role ~= "pack" and role ~= "unpackPacked"
+                    and role ~= "callFunction" then
+                    Lib.log(string.format("  [Cff] %d unrecoverable %s reference(s) (sym %s) in fn %s - devirtualization unsafe",
+                        badCount, role, tostring(sym and sym.name), tostring(f.entryId)))
+                    return false
+                end
             end
         end
         return true
@@ -1434,7 +1679,7 @@ function C.undo(ast)
                     elseif kind == Kind.ForInStatement then
                         local exprs = {}
                         for _, e2 in ipairs(st.expressions) do exprs[#exprs+1] = sweepExpr(e2) end
-                        out[#out+1] = Ast.ForInStatement(st.ids, exprs,
+                        out[#out+1] = Ast.ForInStatement(st.symbols or st.ids, exprs,
                             Ast.Block(sweepStats(st.body.statements)))
                     elseif kind == Kind.LocalVariableDeclaration then
                         local exprs = {}
@@ -1517,6 +1762,95 @@ function C.undo(ast)
     end
     if not buildFunction(root) then return false end
 
+    -- hoist helpers referenced by rebuilt bodies: re-emit their original
+    -- function-literal bindings as top-level locals so the references stay
+    -- valid after the machinery line is dropped. Dependency-closed over the
+    -- hoist set (a helper may call another helper, e.g. createVarargClosure
+    -- calls pack); the sweep must keep their references, so the symbols are
+    -- removed from machinerySyms below.
+    local hoistDecls = nil
+    if next(hoistCandidates) then
+        local symToIdx = {}
+        for i2, l2 in ipairs(giant.lhs) do symToIdx[l2.symbol] = i2 end
+        local hoist = {}
+        local queue = {}
+        for sym in pairs(hoistCandidates) do
+            if not hoist[sym] then hoist[sym] = true; queue[#queue+1] = sym end
+        end
+        local okHoist = true
+        local seen = {}
+        while #queue > 0 and okHoist do
+            local sym = table.remove(queue)
+            if not seen[sym] then
+                seen[sym] = true
+                local idx = symToIdx[sym]
+                local rhs = idx and giant.rhs[idx]
+                if not rhs or rhs.kind ~= Kind.FunctionLiteralExpression then
+                    okHoist = false
+                    Lib.log(string.format("  [Cff] helper hoist: sym %s is not a function literal - bail",
+                        tostring(sym and sym.name)))
+                    break
+                end
+                Lib.walk(rhs, function(n3)
+                    if n3.kind == Kind.VariableExpression and machinerySyms[n3.symbol]
+                        and not hoist[n3.symbol] then
+                        local role2 = machinerySyms[n3.symbol]
+                        if role2 == "helper" or role2 == "pack" or role2 == "unpackPacked"
+                            or role2 == "callFunction" then
+                            hoist[n3.symbol] = true
+                            queue[#queue+1] = n3.symbol
+                        else
+                            okHoist = false
+                        end
+                    end
+                end)
+            end
+        end
+        if not okHoist then
+            Lib.log("  [Cff] helper hoist: non-function dependency - devirtualization unsafe")
+            return false
+        end
+        -- topo order: helper decls must precede helpers they reference
+        local deps = {}
+        for sym in pairs(hoist) do
+            local idx = symToIdx[sym]
+            local list = {}
+            if idx then
+                Lib.walk(giant.rhs[idx], function(n3)
+                    if n3.kind == Kind.VariableExpression and hoist[n3.symbol] and n3.symbol ~= sym then
+                        list[n3.symbol] = true
+                    end
+                end)
+            end
+            deps[sym] = list
+        end
+        local order, placed, guardCount = {}, {}, 0
+        local function place(sym)
+            if placed[sym] then return end
+            guardCount = guardCount + 1
+            if guardCount > 200 then error("cff hoist: dependency cycle") end
+            for dep in pairs(deps[sym]) do place(dep) end
+            placed[sym] = true
+            order[#order+1] = sym
+        end
+        local okTopo, topoErr = pcall(function()
+            for sym in pairs(hoist) do place(sym) end
+        end)
+        if not okTopo then
+            Lib.log("  [Cff] helper hoist: " .. tostring(topoErr) .. " - devirtualization unsafe")
+            return false
+        end
+        hoistDecls = {}
+        for _, sym in ipairs(order) do
+            local idx = symToIdx[sym]
+            hoistDecls[#hoistDecls+1] = Ast.LocalVariableDeclaration({sym}, {giant.rhs[idx]})
+        end
+        for sym in pairs(hoist) do machinerySyms[sym] = nil end
+        local names = {}
+        for _, sym in ipairs(order) do names[#names+1] = tostring(sym.name) end
+        Lib.log("  [Cff] hoisted " .. #order .. " helper(s) for rebuilt references: " .. table.concat(names, ","))
+    end
+
     -- root output: statements of the root function body, replacing the wrapper's
     -- return call; drop the machinery giant-assignment (its symbols are the
     -- removed wrapper's params and would dangle at top level)
@@ -1574,6 +1908,14 @@ function C.undo(ast)
     end
     local bodyBlock = root.fnAst.body
     local rootStats = sweepStats(bodyBlock.statements)
+    -- hoisted helper decls go first (they may reference native item params,
+    -- so they must precede the item scan but follow the item decls that the
+    -- scan prepends)
+    if hoistDecls then
+        for i2 = #hoistDecls, 1, -1 do
+            table.insert(rootStats, 1, hoistDecls[i2])
+        end
+    end
     -- declare referenced item symbols
     do
         local needed = {}

@@ -1,4 +1,4 @@
-  [Cff] 1 unrecoverable helper reference(s) (sym U) in fn 5656104 - devirtualization unsafe
+  [Cff] 6 unrecoverable table reference(s) (sym U) in fn 5656104 - devirtualization unsafe
   unwrap                 1
   fold constants         0
   cff devirtualize       no
