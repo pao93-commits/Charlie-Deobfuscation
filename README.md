@@ -20,7 +20,11 @@ run it, and require byte-identical stdout against the clean program.
 - `tests/run.sh` (small sample) and `tests/run2.sh` (complex sample with
   closures, upvalues, varargs, string ops, recursion): **12/12 PASS** across
   Minify / Weak / Cff / Medium / Strong / Vmify (outputs in `tests/deobf/`,
-  pretty-printed variants that also verify in `tests/deobf_pretty/`).
+  pretty-printed variants in `tests/deobf_pretty/` — 10/12 verify, the two
+  Medium pretty variants re-trigger the dispatcher-virtualized anti-beautify
+  trap, see tests/results.md).
+- `tests/suite.sh` runs the full deob+pretty matrix in one shot;
+  `tests/regen.sh` regenerates the deliverable directories.
 - `tests/runvm.sh` (full VM decompilation of the register-VM presets,
   verified on set 1): **2/2 PASS** for Vmify and Medium (outputs in
   `tests/vmdecompiled/`).
@@ -36,7 +40,7 @@ Static layers + safe-fail devirtualization + binding-gate fallback:
 | fold constants | `NumbersToExpressions` + representation mutations | complete |
 | cff devirtualize | `Cff` block dispatcher | safe-fail (see below) |
 | constant array | `ConstantArray` (base64/base85/mixed, rotate, shuffle, wrappers), executed statically in a sandbox | complete (e.g. 102 constants recovered on the Strong set-2 sample) |
-| anti-tamper | `AntiTamper` guard removal (top-level shapes) | complete |
+| anti-tamper | `AntiTamper` guard removal (do-block shape, or reference-closure over the flattened statement run) | complete (Strong/Medium prologues stripped this session; see tests/results.md note (1) for the dispatcher-trapped Medium case) |
 | string encryption | `EncryptStrings` (LCG keystream re-implementation) | complete |
 | inline const tables | Cff string pools, VM string hoists | complete |
 | vm devirtualize | `Vmify` register VM | detection only — output is produced by `vmdecomp.lua` instead |
@@ -88,6 +92,11 @@ slot recovery from the fetch line, and a register-VM decompiler. Modules in
 analysis + templates), `vmcode.lua` (proto classification), `vmemit.lua`
 (decompiler), `vinl.lua` (temp inlining).
 
+Not applicable to Strong: its `Cff` (no `ExcludeVm`) flattens the VM runtime
+itself into the block dispatcher, leaving no standalone runtime function to
+template-match — vmdecomp reports "no VM runtime detected". Same blocker as the
+dispatcher undo.
+
 Fixed this session (all verified by round-trip):
 
 - numeric-for control variable emitted as a `LocalSymbol` (was an expression
@@ -104,14 +113,27 @@ Fixed this session (all verified by round-trip):
   degenerated into bogus index expressions);
 - generic-for loop variables: loop vars are TAKE→MOVE pairs after the control
   check; all pairs are now collected (2-var loops used to lose their second
-  variable).
+  variable);
+- **spread TAKEs from consumed call tuples**: a multiret call whose results are
+  TAKE-read non-adjacently (generic-for: iterator value re-read inside the loop
+  body) now sizes its assignment by scanning ahead and keeps a multiret cell so
+  every later TAKE maps onto the assignment's lhs slot (virtual register slots
+  are declared in the function prologue). This fixed the `for _, v in ipairs
+  ({...})` / `sum(...)` crash on the set-2 sample — the decompiled program now
+  runs end-to-end;
+- **upvalue dead-store elimination**: `vinl.lua` counted reads only outside
+  function literals, so a cell/upvalue initialization whose sole readers live
+  inside a closure was removed as "dead" — breaking makeAcc-style accumulators
+  (`acc = acc + delta` read nil). Closure bodies are now counted (by symbol
+  identity) in the read map.
 
-Known remaining gap (set-2 samples): a generic-for whose per-iteration
-iterator call is first consumed through a `== nil` branch condition is
-materialized as a single truncated value; the iterator tuple's second return
-(the next control value) then degenerates. The clean fix is to claim the
-iterator-call shape in the branch handler (or prioritize generic-for detection
-over branch consumption) so the tuple protocol stays intact.
+Known remaining gap (set-2 samples): two localized defects keep the decompiled
+program from stdout-equivalence — (a) the string-reverse loop (`for i = #s, 1,
+-1`) is materialized with a forward-implicit step, so `rev()` returns its input
+unchanged; (b) one print call whose argument list mixes a single-ret call
+result with a multiret call result is split into two calls with a truncated
+first argument. Both are register-materialization issues in the call/for
+regions of `vmemit.lua`; the generic-for tuple protocol itself is fixed.
 
 ## Safe-fail design
 

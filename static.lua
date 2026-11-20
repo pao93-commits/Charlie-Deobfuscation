@@ -45,9 +45,18 @@ end
 -- ---------------------------------------------------------------- AntiTamper
 -- The guard block always contains the string "Tamper Detected!".
 function S.undoAntiTamper(ast)
+    -- Prometheus AntiTamper injects a `do ... end` prologue at chunk position 1.
+    -- After Cff flattening the do-shell is gone and the prologue survives as a
+    -- CONTIGUOUS RUN of plain statements (sanity-check loop, string aliases,
+    -- err fn, pcall line-probes, probe loop, failure handler), possibly inside
+    -- a wrapper function body. Strategy: find "seed" statements by strong
+    -- signatures, expand to the maximal contiguous run that only serves the
+    -- prologue, verify none of the run's locals escape, then remove.
+    -- A run is only removed when it contains the literal "Tamper Detected!"
+    -- string, so user code can never be matched by accident.
     local removed = 0
-    local body = ast.body
-    local function containsTamper(node)
+
+    local function hasTamperString(node)
         local found = false
         Lib.walk(node, function(n)
             if n.kind == Kind.StringExpression and n.value == "Tamper Detected!" then
@@ -56,15 +65,189 @@ function S.undoAntiTamper(ast)
         end)
         return found
     end
-    local out = {}
-    for _, stat in ipairs(body.statements) do
-        if stat.kind == Kind.DoStatement and containsTamper(stat) then
+
+    local function strongSig(st)
+        if hasTamperString(st) then return true end
+        local sig = false
+        Lib.walk(st, function(n)
+            if sig then return end
+            -- empty infinite loop: while true do end
+            if n.kind == Kind.WhileStatement and n.body and #n.body.statements == 0 then
+                local c = n.condition
+                if c and c.kind == Kind.BooleanExpression and c.value == true then
+                    sig = true
+                end
+            end
+            -- empty repeat-until: repeat until <expr>
+            if n.kind == Kind.RepeatStatement and n.body and #n.body.statements == 0 then
+                sig = true
+            end
+            -- string arithmetic probe: ("num" - "str" ^ num) inside pcall'd fn
+            if not sig and (n.kind == Kind.SubExpression or n.kind == Kind.PowExpression
+                or n.kind == Kind.AddExpression or n.kind == Kind.MulExpression
+                or n.kind == Kind.DivExpression or n.kind == Kind.ModExpression) then
+                local l, r = n.lhs, n.rhs
+                if l and r and (l.kind == Kind.StringExpression or r.kind == Kind.StringExpression) then
+                    sig = true
+                end
+            end
+        end)
+        return sig
+    end
+
+    -- symbols declared by a statement (locals, function names, params, loop vars)
+    local function declaredSyms(st, set)
+        if st.kind == Kind.LocalVariableDeclaration then
+            for _, s in ipairs(st.symbols or {}) do set[s] = true end
+        elseif st.kind == Kind.LocalFunctionDeclaration then
+            if st.symbol then set[st.symbol] = true end
+            for _, a in ipairs(st.args or {}) do
+                if a.symbol then set[a.symbol] = true end
+            end
+        elseif st.kind == Kind.ForStatement or st.kind == Kind.ForInStatement then
+            for _, s in ipairs(st.symbols or {}) do set[s] = true end
+        end
+        -- params of nested function literals
+        Lib.walk(st, function(n)
+            if n.kind == Kind.FunctionLiteralExpression then
+                for _, a in ipairs(n.args or {}) do
+                    if a.symbol then set[a.symbol] = true end
+                end
+            end
+        end)
+        return set
+    end
+
+    local function refsSyms(node, set)
+        local found = false
+        Lib.walk(node, function(n)
+            if (n.kind == Kind.VariableExpression or n.kind == Kind.AssignmentVariable)
+                and set[n.symbol] then
+                found = true
+            end
+        end)
+        return found
+    end
+
+    -- Remove the prologue as a REFERENCE-CLOSURE over the statement list.
+    -- Cff flattening interleaves the prologue's declarations, so contiguity
+    -- cannot be assumed; instead we take all strong-signature seeds and pull
+    -- in statements connected by symbol flow until fixpoint:
+    --   forward edge:  statement references a symbol declared by the run
+    --   backward edge: statement declares a symbol referenced by the run
+    -- The run is removed only if it anchors on the "Tamper Detected!" string
+    -- and none of its declared symbols are referenced outside the run.
+    local function tryRemoveRun(stats)
+        local n = #stats
+        local inRun = {}
+        for i = 1, n do
+            if strongSig(stats[i]) then inRun[i] = true end
+        end
+        if not next(inRun) then return 0 end
+
+        local function runDeclared()
+            local declared, referenced = {}, {}
+            for i in pairs(inRun) do
+                declaredSyms(stats[i], declared)
+                Lib.walk(stats[i], function(nn)
+                    if nn.kind == Kind.VariableExpression or nn.kind == Kind.AssignmentVariable then
+                        referenced[nn.symbol] = true
+                    end
+                end)
+            end
+            return declared, referenced
+        end
+
+        local changed = true
+        while changed do
+            changed = false
+            local declared, referenced = runDeclared()
+            for i = 1, n do
+                if not inRun[i] then
+                    local st = stats[i]
+                    local take = refsSyms(st, declared)
+                    if not take then
+                        local ds = declaredSyms(st, {})
+                        for s in pairs(ds) do
+                            if referenced[s] then take = true; break end
+                        end
+                    end
+                    if take then
+                        inRun[i] = true
+                        changed = true
+                    end
+                end
+            end
+        end
+
+        -- anchor check: the run must contain the tamper string
+        local anchored = false
+        for i in pairs(inRun) do
+            if hasTamperString(stats[i]) then anchored = true end
+        end
+        if not anchored then return 0 end
+
+        -- safety: no run-declared symbol may be referenced outside the run
+        local declared = {}
+        for i in pairs(inRun) do declaredSyms(stats[i], declared) end
+        for i = 1, n do
+            if not inRun[i] and refsSyms(stats[i], declared) then
+                local bad = {}
+                Lib.walk(stats[i], function(nn)
+                    if (nn.kind == Kind.VariableExpression or nn.kind == Kind.AssignmentVariable)
+                        and declared[nn.symbol] then
+                        bad[#bad + 1] = tostring(nn.symbol and nn.symbol.name)
+                    end
+                end)
+                Lib.log(string.format(
+                    "  [AntiTamper] closure run touches outside symbol(s) %s - not removed",
+                    table.concat(bad, ",", 1, math.min(#bad, 6))))
+                return 0
+            end
+        end
+        local out = {}
+        for i = 1, n do
+            if not inRun[i] then out[#out + 1] = stats[i] end
+        end
+        return n - #out, out
+    end
+
+    -- collect every statement list in the tree (chunk body + all nested bodies)
+    local lists = { ast.body.statements }
+    Lib.walk(ast.body, function(n)
+        if n.body and n.body.statements and n.kind ~= Kind.DoStatement then
+            lists[#lists + 1] = n.body.statements
+        end
+        if n.kind == Kind.IfStatement then
+            for _, ei in ipairs(n.elseifs or {}) do
+                if ei.body and ei.body.statements then lists[#lists + 1] = ei.body.statements end
+            end
+            if n.elsebody and n.elsebody.statements then lists[#lists + 1] = n.elsebody.statements end
+        end
+    end)
+
+    for _, stats in ipairs(lists) do
+        -- shape 1: whole prologue still inside a single do-statement
+        local out = {}
+        for _, stat in ipairs(stats) do
+            if stat.kind == Kind.DoStatement and hasTamperString(stat) then
+                removed = removed + 1
+            else
+                out[#out + 1] = stat
+            end
+        end
+        if #out ~= #stats then
+            for i = 1, #out do stats[i] = out[i] end
+            for i = #stats, #out + 1, -1 do stats[i] = nil end
+        end
+        -- shape 2: flattened contiguous run
+        local cnt, out2 = tryRemoveRun(stats)
+        if cnt and cnt > 0 then
             removed = removed + 1
-        else
-            out[#out+1] = stat
+            for i = 1, #out2 do stats[i] = out2[i] end
+            for i = #stats, #out2 + 1, -1 do stats[i] = nil end
         end
     end
-    body.statements = out
     return removed
 end
 

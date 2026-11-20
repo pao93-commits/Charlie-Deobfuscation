@@ -75,9 +75,12 @@ pcall(function() Lib.flattenDo(ast.body) end)
 -- ConstantArray AFTER Cff: its machinery is top-level even while the
 -- dispatcher is still present).
 table.insert(report, {"constant array", select(2, pcall(S.undoConstantArray, ast))})
+-- inline leftover literal-index const tables (CA pool remainder, VM pools)
+-- BEFORE the AntiTamper pass: the tamper closure must not pull the shared
+-- pool declaration, and inlined strings make its anchor literal visible.
+table.insert(report, {"inline const tables", select(2, pcall(S.inlineConstTables, ast))})
 table.insert(report, {"anti-tamper", select(2, pcall(S.undoAntiTamper, ast))})
 table.insert(report, {"string encryption", select(2, pcall(S.undoEncryptStrings, ast))})
-table.insert(report, {"inline const tables", select(2, pcall(S.inlineConstTables, ast))})
 pcall(function() Lib.foldConstants(ast) end)
 
 -- VM devirtualization
@@ -132,9 +135,9 @@ if not okU and not os.getenv("DEOB_NO_FALLBACK") then
         pcall(function() Lib.flattenDo(ast2.body) end)
         -- layer passes self-gate on top-level machinery shapes (see main path)
         pcall(S.undoConstantArray, ast2)
+        pcall(S.inlineConstTables, ast2)
         pcall(S.undoAntiTamper, ast2)
         pcall(S.undoEncryptStrings, ast2)
-        pcall(S.inlineConstTables, ast2)
         pcall(function() Lib.foldConstants(ast2) end)
         ast = ast2
         okU = pcall(function() out = unparser:unparse(ast) end)

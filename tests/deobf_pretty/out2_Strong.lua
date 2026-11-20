@@ -1,174 +1,67 @@
-local e = "5CzKGR";
-for a = 0, 6, 1 do
-	if a == 0 then
-		if e ~= "5CzKGR" then
-			while true do
- 
-			end;
-		end;
-		e = true;
-	elseif a == 1 then
-		if e == true then
- 
-		end;
-	elseif a == 2 then
-		e = false;
-	elseif a == 3 then
-		if e == false then
- 
-		else
-			while true do
- 
-			end;
-		end;
-	elseif a == 4 then
-		e = false;
-	elseif a == 5 then
-		if e == false then
- 
-		else
-			while true do
- 
-			end;
-		end;
-	elseif a == 6 then
-		e = true;
-	end;
-end;
-e = true;
-local J = string.gmatch;
-local v = function()
-		error("Tamper Detected!");
-	end;
 local y = false;
 local z = pcall(function()
 		y = true;
 	end) and y;
-local H = math.random;
 local l = table.concat;
-local X = table and table.unpack or unpack;
-local n = H(3, 65);
-local N = 0;
-local K = 0;
-local E = { pcall(function()
-			local e = (3822930) - "S9BQaV" ^ (10438821);
-			return "5Zxpim3dpfB" / e;
-		end) };
-local w = E[2];
-local r = tonumber(((J(tostring(w), ":(%d*):")))());
-for v = 1, n, 1 do
-	local y = math.random(1, 100);
-	local z = H(0, 255);
-	local l = H(1, y);
-	local E = H(1, 2) == 1;
-	local j = w:gsub(":(%d*):", ":" .. ((tostring(H(0, 10000)) .. ":")));
-	local U = { pcall(function()
-				if H(1, 2) == 1 or v == n then
-					local v = tonumber(((J(tostring((({ pcall(function()
-								local e = 942413 - "hLwikE2FMd" ^ (7881442);
-								return "3YyNmSMs3g" / e;
-							end) }))[2]), ":(%d*):")))());
-					e = e and r == v;
-				end;
-				if E then
-					error(j, 0);
-				end;
-				local N = {};
-				for e = 1, y, 1 do
-					N[e] = H(0, 255);
-				end;
-				N[l] = z;
-				return X(N);
-			end) };
-	if E then
-		e = e and ((U[1] == false and U[2] == j));
-	else
-		e = e and U[1];
-		N = ((N + U[l + 1])) % (256);
-		K = ((K + z)) % (256);
-	end;
-end;
-e = e and N == K;
-if e then
- 
-else
-	repeat
-		return ((function()
-			while true do
-				l1, l2 = l2, l1;
-				v();
-			end;
-		end))();
-	until true;
-	while true do
-		l2 = H(1, 6);
-		if l2 > 2 then
-			l2 = tostring(l1);
-		else
-			l1 = l2;
-		end;
-	end;
-	return;
-end;
-local J_1, v_1;
-local e_1 = math.random;
+local J, v;
+local e = math.random;
 local y_1 = {};
 local z_1 = string.char;
-local H_1 = math.floor;
+local H = math.floor;
 local l_1 = 0;
-local X_1 = table.remove;
-local n_1 = 2;
-local N_1 = {};
+local X = table.remove;
+local n = 2;
+local N = {};
 for e = 1, 256, 1 do
-	N_1[e] = e;
+	N[e] = e;
 end;
 repeat
-	local a = e_1(1, #N_1);
-	local V = X_1(N_1, a);
+	local a = e(1, #N);
+	local V = X(N, a);
 	y_1[V] = z_1(V - 1);
-until #N_1 == 0;
-local K_1 = {};
-local function E_1()
-	if #K_1 == 0 then
+until #N == 0;
+local K = {};
+local function E()
+	if #K == 0 then
 		l_1 = ((l_1 * (185) + (19202765999167))) % (35184372088832);
 		repeat
-			n_1 = ((n_1 * (237))) % (257);
-		until n_1 ~= 1;
-		local e = n_1 % (32);
-		local a = (13) - ((n_1 - e)) / (32);
-		local V = ((H_1(l_1 / (2) ^ a) % (4294967296))) / (2) ^ e;
-		local J = H_1(((V % (1))) * (4294967296)) + H_1(V);
+			n = ((n * (237))) % (257);
+		until n ~= 1;
+		local e = n % (32);
+		local a = (13) - ((n - e)) / (32);
+		local V = ((H(l_1 / (2) ^ a) % (4294967296))) / (2) ^ e;
+		local J = H(((V % (1))) * (4294967296)) + H(V);
 		local v = J % (65536);
 		local y = ((J - v)) / (65536);
-		K_1 = {
+		K = {
 				v % (256),
 				((v - v % (256))) / (256),
 				y % (256),
 				((y - y % (256))) / (256),
 			};
 	end;
-	local e = #K_1;
-	local a = K_1[e];
-	K_1[e] = nil;
+	local e = #K;
+	local a = K[e];
+	K[e] = nil;
 	return a;
 end;
-local w_1 = {};
-J_1 = setmetatable({}, { __index = w_1, __metatable = nil });
-function v_1(e, J)
-	local v = w_1;
+local w = {};
+J = setmetatable({}, { __index = w, __metatable = nil });
+function v(e, J)
+	local v = w;
 	if (v[J]) then
 		return J;
 	else
-		K_1 = {};
+		K = {};
 		local z = y_1;
 		l_1 = J % (35184372088832);
-		n_1 = J % (255) + 2;
+		n = J % (255) + 2;
 		local H = #e;
 		v[J] = "";
 		local X = 168;
 		local N = "";
 		for V = 1, H, 1 do
-			X = ((((string.byte(e, V) + E_1())) + X)) % (256);
+			X = ((((string.byte(e, V) + E())) + X)) % (256);
 			N = N .. z[X + 1];
 		end;
 		v[J] = N;
@@ -5345,7 +5238,7 @@ return ((function(...)
 				end, {}, 0;
 			return ((A(15845070, {}, H)))(r(N));
 		end))(setfenv, error, newproxy, tonumber, getmetatable, getfenv and getfenv() or _ENV, setmetatable, getfenv, unpack or table.unpack, { n = select("#", ...), ... }, select);
-	end))(J_1, v_1, ...);
+	end))(J, v, ...);
 end))(y_2({ {
 		{ 439, 3, 15 },
 		{ 13, 3, 9 },
@@ -5355,7 +5248,7 @@ end))(y_2({ {
 		{ 224, 1, 12 },
 		{ 362, 1, 20 },
 		{ 265, 1, 11 },
-		{ 51, 6, J_1[v_1("\127\170UY\\", 17101931188834)] },
+		{ 51, 6, J[v("\127\170UY\\", 17101931188834)] },
 		{
 			26,
 			21,
@@ -5377,7 +5270,7 @@ end))(y_2({ {
 		{ 277, 1, 6 },
 		{ 312, 1, 6 },
 		{ 171, 3, 2 },
-		{ 51, 8, J_1[v_1("cU\024\022\159u", 20893743484069)] },
+		{ 51, 8, J[v("cU\024\022\159u", 20893743484069)] },
 		{ 97, 3, 24 },
 		{ 14, 1, 5 },
 		{
@@ -5594,7 +5487,7 @@ end))(y_2({ {
 			1,
 		},
 		{ 352, 4, 13 },
-		{ 51, 14, J_1[v_1("\150\132F&0", 33569297391262)] },
+		{ 51, 14, J[v("\150\132F&0", 33569297391262)] },
 		{ 394, 2, 5 },
 		{ 224, 3, 1 },
 		{
@@ -5805,7 +5698,7 @@ end))(y_2({ {
 		{ 274, 3, 3 },
 		{ 103, 1, 39 },
 		{ 170, 1, 12 },
-		{ 134, 1, J_1[v_1("", 13848788340100)] },
+		{ 134, 1, J[v("", 13848788340100)] },
 		{
 			89,
 			174,
@@ -5924,7 +5817,7 @@ end))(y_2({ {
 		{ 442, 1, 39 },
 		{ 11, 3, 19 },
 		{ 435, 4, 7 },
-		{ 51, 16, J_1[v_1("\006r-m\219\201$\168[\172\016\177", 34808851582355)] },
+		{ 51, 16, J[v("\006r-m\219\201$\168[\172\016\177", 34808851582355)] },
 		{
 			411,
 			10,
@@ -6141,7 +6034,7 @@ end))(y_2({ {
 		{ 14, 2, 13 },
 		{ 51, 10, 1 },
 		{ 104, 2, 4 },
-		{ 51, 9, J_1[v_1("\143", 34918892129353)] },
+		{ 51, 9, J[v("\143", 34918892129353)] },
 		{
 			89,
 			55,
@@ -6265,7 +6158,7 @@ end))(y_2({ {
 			431,
 			1,
 		},
-		{ 51, 19, J_1[v_1("{\164\171\r\144", 33982600744733)] },
+		{ 51, 19, J[v("{\164\171\r\144", 33982600744733)] },
 		{ 409, 1, 15 },
 		{ 122, 1, 41 },
 		{ 401, 4, 11 },
@@ -6280,7 +6173,7 @@ end))(y_2({ {
 		{ 156, 1, 41 },
 		{ 148, 1, 28 },
 		{ 374, 1, 5 },
-		{ 134, 4, J_1[v_1("\223\183\191", 20453361281291)] },
+		{ 134, 4, J[v("\223\183\191", 20453361281291)] },
 		{ 427, 4, 11 },
 		{ 170, 3, 8 },
 		{
@@ -7223,7 +7116,7 @@ end))(y_2({ {
 			171,
 			1,
 		},
-		{ 51, 20, J_1[v_1("\154\241~Q\243\223\165", 13982248075760)] },
+		{ 51, 20, J[v("\154\241~Q\243\223\165", 13982248075760)] },
 		{ 307, 2, 12 },
 		{ 146, 3, 2 },
 		{ 160, 3, 5 },
@@ -7284,7 +7177,7 @@ end))(y_2({ {
 		},
 		{ 257, 2, 19 },
 		{ 399, 3, 22 },
-		{ 314, 2, J_1[v_1("\014\221\189\191\219\208", 34445089986212)] },
+		{ 314, 2, J[v("\014\221\189\191\219\208", 34445089986212)] },
 		{ 204, 3, 2 },
 		{
 			89,
@@ -7647,7 +7540,7 @@ end))(y_2({ {
 		{ 167, 1, 39 },
 		{ 438, 3, 2 },
 		{ 2, 4, 1 },
-		{ 51, 4, J_1[v_1("/\181\\\028", 5688239851530)] },
+		{ 51, 4, J[v("/\181\\\028", 5688239851530)] },
 		{
 			89,
 			116,
@@ -7972,7 +7865,7 @@ end))(y_2({ {
 			1,
 		},
 		{ 51, 18, 200 },
-		{ 51, 5, J_1[v_1("\206\161\185\002#", 24997584491860)] },
+		{ 51, 5, J[v("\206\161\185\002#", 24997584491860)] },
 		{
 			313,
 			12970809,
@@ -8359,7 +8252,7 @@ end))(y_2({ {
 			275,
 			1,
 		},
-		{ 51, 7, J_1[v_1("", 9818253551907)] },
+		{ 51, 7, J[v("", 9818253551907)] },
 		{
 			32,
 			8,
@@ -8697,7 +8590,7 @@ end))(y_2({ {
 			67,
 			1,
 		},
-		{ 51, 3, J_1[v_1("\166\016\246\235\202", 18576338535436)] },
+		{ 51, 3, J[v("\166\016\246\235\202", 18576338535436)] },
 		{ 88, 4, 18 },
 		{ 4, 4, 15 },
 		{ 246, 1, 8 },

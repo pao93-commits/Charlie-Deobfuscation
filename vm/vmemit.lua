@@ -403,6 +403,19 @@ function D:consumeOp(pc, inRegion)
                 return pc + 1
         elseif o == "TAKE" then
                 local cell = self.regs[op.b]
+                if cell and cell.multiret then
+                        -- results of an already-emitted multi-assignment call:
+                        -- each TAKE reads its lhs slot
+                        local t = cell.multiret[op.c]
+                        if t == nil then
+                                self:writeNode(op.a, Ast.NilExpression(), false)
+                        elseif type(t) == "number" then
+                                self:writeNode(op.a, Ast.VariableExpression(self:regSym(t)), false)
+                        else
+                                self:writeNode(op.a, Ast.VariableExpression(t), false)
+                        end
+                        return pc + 1
+                end
                 if cell and cell.tuple then
                         local tuple = self:readTuple(op.b)
                         local idx = op.c
@@ -516,14 +529,45 @@ function D:consumeCall(op, pc)
                         p = p + 1
                 end
                 if #targets > 0 and not self.exprMode then
+                        -- TAKEs from one call tuple can be spread across the
+                        -- block (e.g. generic-for: iterator state at the loop
+                        -- top, value re-TAKEs inside the body). Scan ahead for
+                        -- non-adjacent TAKEs and size the assignment so every
+                        -- result is captured exactly once.
+                        local maxIdx = #targets
+                        local j = p
+                        while true do
+                                local i2 = self.ins[j]
+                                if not i2 or j > pc + 8192 then break end
+                                if self:opWriteReg(i2) == op.a then break end
+                                if i2.op == "TAKE" and i2.b == op.a and i2.c > maxIdx then
+                                        maxIdx = i2.c
+                                end
+                                j = j + 1
+                        end
                         local fnNode, args = self:makeCall(op.b, op.c, isFixed)
                         local lhs = {}
-                        for _, r in ipairs(targets) do
-                                local sym = self:regSym(r)
-                                lhs[#lhs + 1] = Ast.AssignmentVariable(sym)
-                                self.regs[r] = { var = true }
+                        for i = 1, maxIdx do
+                                local r = targets[i]
+                                if r == nil then
+                                        -- result only consumed by a later TAKE:
+                                        -- give it a virtual register slot; its
+                                        -- symbol lands in the prologue locals,
+                                        -- so references from any pc-block bind
+                                        self.virtCounter = (self.virtCounter or 0) + 1
+                                        local vr = 100000 + self.virtCounter
+                                        targets[i] = vr
+                                        lhs[i] = Ast.AssignmentVariable(self:regSym(vr))
+                                else
+                                        local sym = self:regSym(r)
+                                        lhs[i] = Ast.AssignmentVariable(sym)
+                                        self.regs[r] = { var = true }
+                                end
                         end
                         self:emit(Ast.AssignmentStatement(lhs, { Ast.FunctionCallExpression(fnNode, args) }))
+                        -- keep the result tuple reachable: later TAKEs from
+                        -- op.a map onto the assignment's lhs slots
+                        self.regs[op.a] = { multiret = targets, uses = 0 }
                         return p
                 end
         end

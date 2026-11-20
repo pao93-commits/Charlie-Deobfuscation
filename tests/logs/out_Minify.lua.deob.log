@@ -1,0 +1,10 @@
+  [Cff] no container
+  unwrap                 0
+  fold constants         0
+  cff devirtualize       no
+  constant array         0
+  inline const tables    0
+  anti-tamper            0
+  string encryption      0
+  vm devirtualize        no
+written deobf/out_Minify.lua

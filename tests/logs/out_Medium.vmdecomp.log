@@ -17,4 +17,4 @@
 [5b] vararg repair done; root vararg=true
 [6] root decompiled in structured mode
 [5c] vararg param repair done
-[7] wrote vmdecompiled/out_Medium.lua (1345 bytes)
+[7] wrote tests/vmdecompiled/out_Medium.lua (1345 bytes)

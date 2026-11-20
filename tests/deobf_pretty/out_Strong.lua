@@ -1,164 +1,67 @@
-local H = "M0L";
-for e = 0, 4, 1 do
-	if e == 0 then
-		if H ~= "M0L" then
-			while true do
- 
-			end;
-		end;
-		H = true;
-	elseif e == 1 then
-		if H == true then
- 
-		end;
-	elseif e == 2 then
-		H = true;
-	elseif e == 3 then
-		if H == true then
- 
-		else
-			while true do
- 
-			end;
-		end;
-	elseif e == 4 then
-		H = true;
-	end;
-end;
-H = true;
-local Y = string.gmatch;
-local T = function()
-		error("Tamper Detected!");
-	end;
 local N = false;
 local E = pcall(function()
 		N = true;
 	end) and N;
-local X = math.random;
 local s = table.concat;
-local W = table and table.unpack or unpack;
-local q = X(3, 65);
-local G = 0;
-local I = 0;
-local Q = { pcall(function()
-			local H = 6524277 - "nk" ^ (9429674);
-			return "oBhlRDlUr7foVN" / H;
-		end) };
-local f = Q[2];
-local A = tonumber(((Y(tostring(f), ":(%d*):")))());
-for T = 1, q, 1 do
-	local N = math.random(1, 100);
-	local E = X(0, 255);
-	local s = X(1, N);
-	local Q = X(1, 2) == 1;
-	local p = f:gsub(":(%d*):", ":" .. ((tostring(X(0, 10000)) .. ":")));
-	local w = { pcall(function()
-				if X(1, 2) == 1 or T == q then
-					local T = tonumber(((Y(tostring((({ pcall(function()
-								local H = (10554199) - "MrM74didsO0" ^ (5630302);
-								return "5BErbJO8u0r" / H;
-							end) }))[2]), ":(%d*):")))());
-					H = H and A == T;
-				end;
-				if Q then
-					error(p, 0);
-				end;
-				local G = {};
-				for H = 1, N, 1 do
-					G[H] = X(0, 255);
-				end;
-				G[s] = E;
-				return W(G);
-			end) };
-	if Q then
-		H = H and ((w[1] == false and w[2] == p));
-	else
-		H = H and w[1];
-		G = ((G + w[s + (1)])) % (256);
-		I = ((I + E)) % (256);
-	end;
-end;
-H = H and G == I;
-if H then
- 
-else
-	repeat
-		return ((function()
-			while true do
-				l1, l2 = l2, l1;
-				T();
-			end;
-		end))();
-	until true;
-	while true do
-		l2 = X(1, 6);
-		if l2 > 2 then
-			l2 = tostring(l1);
-		else
-			l1 = l2;
-		end;
-	end;
-	return;
-end;
-local Y_1, T_1;
-local H_1 = 0;
+local Y, T;
+local H = 0;
 local N_1 = math.floor;
 local E_1 = math.random;
-local X_1 = table.remove;
+local X = table.remove;
 local s_1 = {};
-local W_1 = string.char;
-local q_1 = 2;
-local G_1 = {};
+local W = string.char;
+local q = 2;
+local G = {};
 for H = 1, 256, 1 do
-	G_1[H] = H;
+	G[H] = H;
 end;
 repeat
-	local H = E_1(1, #G_1);
-	local e = X_1(G_1, H);
-	s_1[e] = W_1(e - (1));
-until #G_1 == 0;
-local I_1 = {};
-local function Q_1()
-	if #I_1 == 0 then
-		H_1 = ((H_1 * (185) + (25633772705287))) % (35184372088832);
+	local H = E_1(1, #G);
+	local e = X(G, H);
+	s_1[e] = W(e - (1));
+until #G == 0;
+local I = {};
+local function Q()
+	if #I == 0 then
+		H = ((H * (185) + (25633772705287))) % (35184372088832);
 		repeat
-			q_1 = ((q_1 * (203))) % (257);
-		until q_1 ~= 1;
-		local e = q_1 % (32);
-		local R = 13 - ((q_1 - e)) / (32);
-		local Y = ((N_1(H_1 / (2) ^ R) % (4294967296))) / (2) ^ e;
+			q = ((q * (203))) % (257);
+		until q ~= 1;
+		local e = q % (32);
+		local R = 13 - ((q - e)) / (32);
+		local Y = ((N_1(H / (2) ^ R) % (4294967296))) / (2) ^ e;
 		local T = N_1(((Y % (1))) * (4294967296)) + N_1(Y);
 		local E = T % (65536);
 		local X = ((T - E)) / (65536);
-		I_1 = {
+		I = {
 				E % (256),
 				((E - E % (256))) / (256),
 				X % (256),
 				((X - X % (256))) / (256),
 			};
 	end;
-	local e = #I_1;
-	local R = I_1[e];
-	I_1[e] = nil;
+	local e = #I;
+	local R = I[e];
+	I[e] = nil;
 	return R;
 end;
-local f_1 = {};
-T_1 = setmetatable({}, { __index = f_1, __metatable = nil });
-function Y_1(Y, T)
-	local N = f_1;
+local f = {};
+T = setmetatable({}, { __index = f, __metatable = nil });
+function Y(Y, T)
+	local N = f;
 	if (N[T]) then
 		return T;
 	else
-		I_1 = {};
+		I = {};
 		local E = s_1;
-		H_1 = T % (35184372088832);
-		q_1 = T % (255) + (2);
+		H = T % (35184372088832);
+		q = T % (255) + (2);
 		local X = #Y;
 		N[T] = "";
 		local W = 197;
 		local G = "";
 		for H = 1, X, 1 do
-			W = ((((string.byte(Y, H) + Q_1())) + W)) % (256);
+			W = ((((string.byte(Y, H) + Q())) + W)) % (256);
 			G = G .. E[W + (1)];
 		end;
 		N[T] = G;
@@ -5345,7 +5248,7 @@ return ((function(...)
 				end;
 			return ((f(6065066, {}, G)))(i(s));
 		end))(setfenv, getmetatable, setmetatable, tonumber, newproxy, getfenv, { n = select("#", ...), ... }, select, unpack or table.unpack, getfenv and getfenv() or _ENV, error);
-	end))(T_1, Y_1, ...);
+	end))(T, Y, ...);
 end))(N_2({
 	{
 		{ 54, 3, 3 },
@@ -5407,7 +5310,7 @@ end))(N_2({
 		{ 102, 5, 12 },
 		{ 102, 2, 1 },
 		{ 70, 5, 13 },
-		{ 32, 9, T_1[Y_1("\241\000?t2\250\138\169\159\016", 1400687754744)] },
+		{ 32, 9, T[Y("\241\000?t2\250\138\169\159\016", 1400687754744)] },
 		{ 62, 4, 10 },
 		{
 			113,
@@ -5504,7 +5407,7 @@ end))(N_2({
 		{ 112, 5, 10 },
 		{ 127, 5, 10 },
 		{ 92, 1, 11 },
-		{ 32, 10, T_1[Y_1("G;Q\159~", 351668430506)] },
+		{ 32, 10, T[Y("G;Q\159~", 351668430506)] },
 		{
 			24,
 			5,
@@ -5534,7 +5437,7 @@ end))(N_2({
 		},
 		{ 59, 5, 6 },
 		{ 73, 1, 5 },
-		{ 32, 6, T_1[Y_1("\219\232]\207\247", 23322083902064)] },
+		{ 32, 6, T[Y("\219\232]\207\247", 23322083902064)] },
 		{ 122, 3, 11 },
 		{
 			24,
@@ -5974,7 +5877,7 @@ end))(N_2({
 			1,
 		},
 		{ 129, 4, 4 },
-		{ 32, 7, T_1[Y_1("M\209\205\177\009", 9593772014437)] },
+		{ 32, 7, T[Y("M\209\205\177\009", 9593772014437)] },
 		{ 68, 5, 2 },
 		{
 			24,
@@ -6194,7 +6097,7 @@ end))(N_2({
 		{ 99, 1, 27 },
 		{ 62, 1, 8 },
 		{ 87, 2, 6 },
-		{ 32, 1, T_1[Y_1("-\253\030\183o\167\009\139\198\241\252\'@\011%\003x\221X\176\248l\221", 28528745389229)] },
+		{ 32, 1, T[Y("-\253\030\183o\167\009\139\198\241\252\'@\011%\003x\221X\176\248l\221", 28528745389229)] },
 		{ 57, 1, 17 },
 		{ 78, 2, 1 },
 		{ 56, 5, 6 },
