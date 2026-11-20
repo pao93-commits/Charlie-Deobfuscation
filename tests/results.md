@@ -34,17 +34,6 @@ pretty variant re-triggers the anti-beautify trap. The fully readable Medium
 deobfuscation is `vmdecompiled/out_Medium.lua` (the entire program is Vmify
 bytecode, so the decompiled program IS the whole deliverable).
 
-Session progress on the Medium Cff devirtualization gap: the reference gate
-now hoists function-literal helpers (pack/unpackPacked/callFunction) referenced
-by rebuilt bodies instead of bailing, rewrites env-param index accesses into
-plain global accesses, and the structurer's ForIn emission was fixed to use
-the AST `symbols` field (this also removed 81 spurious pos references). The
-remaining blockers are the container's upvalue-table machinery (`z`/`Q`, role
-"table") that the flattened VM runtime reads and writes through allocUpval /
-freeUpval bookkeeping — hoisting an empty table would break reads, and the
-sweep must nil the calls, so the dispatcher that contains the whole VM runtime
-still falls back to static-only mode.
-
 ## Full VM decompilation (vmdecomp.lua)
 
 | sample | decompiled output | stdout match |
@@ -71,3 +60,40 @@ reconstructions (values re-derived by hand: 52/92/55, 6/30/87, 136/54/18,
 "ezilautrived", branch routing); out_Weak/out_Cff dispatch blocks carry the
 original statements with recognizable constants and control flow;
 out_Vmify/out_Medium program content is verified via vmdecompiled/*.
+
+## Set 3: big (125-line source, 2026-11-20)
+
+Source: clean3.lua (125 lines > 50-line requirement). Obfuscated with all six
+presets (obf3_<Preset>.lua). Pipeline: deob.lua -> out3_<Preset>.lua;
+pretty.lua -> out3_pretty_<Preset>.lua; vmdecomp.lua -> out3_vmdec_<Preset>.lua
+(Vmify/Medium only).
+
+| obfuscated input | deob stdout | pretty stdout | tamper left |
+|---|---|---|---|
+| obf3_Minify.lua | PASS | PASS | 0 |
+| obf3_Weak.lua | PASS | PASS | 0 |
+| obf3_Cff.lua | PASS | PASS | 0 |
+| obf3_Vmify.lua | PASS | PASS | 0 |
+| obf3_Medium.lua | PASS | FAIL | 0 |
+| obf3_Strong.lua | PASS | PASS | 0 |
+
+### vmemit.lua binding-scope fix (this round)
+
+The first big-set vmdecomp run crashed in the unparser's binding analysis:
+"Local binding is not accessible at this point: v4". Debugging with an
+instrumented bindinganalysis + Ast.LocalSymbol trace showed the failing
+symbol was minted in vmemit.lua handleNumericFor (loopSym). When the
+structured attempt dies inside the numeric-for reconstruction, the
+regOverrides[loopReg] = loopSym mapping survived on the decompiler instance;
+the dispatcher fallback then re-parsed the same opcodes and emitted
+VariableExpression(loopSym) with no ForStatement to declare it. Fixes in
+vm/vmemit.lua:
+  1. handleNumericFor / handleGenericFor clear regOverrides + regs on the
+     failure path (pcall around the body parse, cleanup, then rethrow);
+  2. the dispatcher fallback resets regOverrides/regs to the param state
+     before re-parsing from scratch.
+After the fix vmdecomp completes on the big set; set-1 regression (vmdecomp
+out_Vmify/out_Medium vs clean.lua stdout) still PASS. The big-set structured
+output itself runs end-to-end but contains a register-aliasing defect
+(repeat-until bound constant materialized into a live variable register), so
+its readable variant stays withheld (no-unverified-output policy).

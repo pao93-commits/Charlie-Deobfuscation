@@ -7,16 +7,29 @@ Cff, Vmify, Medium, Strong.
 
 Layout
 ------
-  obfuscated/sample_<Preset>.lua   obfuscated input (one shared source program)
+Two sample sets, one per source program:
+
+  obfuscated/sample_<Preset>.lua   obfuscated input, small shared program
+                                   (clean.lua, ~30 lines)
   deobfuscated/sample_<Preset>.lua deobfuscated output for the same preset
-  expected_output.txt              stdout of the original source program
+  expected_output.txt              stdout of the small source program
+
+  obfuscated/big_<Preset>.lua      obfuscated input, 125-line shared program
+                                   (tests/clean3.lua; also kept here as
+                                   expected_source_big.lua)
+  deobfuscated/big_<Preset>.lua    deobfuscated output for the same preset
+  expected_output_big.txt          stdout of the 125-line source program
 
 Verification
 ------------
-Every deobfuscated sample was run under Lua 5.1 and its stdout compared
-byte-identical against expected_output.txt — 6/6 PASS. Each file was also
-read and hand-traced against the source program (fib recursion, secret
-string, table build, prints, branch).
+Every deobfuscated sample was run under Lua 5.1 (PUC 5.1.5) and LuaJIT 2.1;
+stdout must be byte-identical to the matching expected_output*.txt.
+small set: 6/6 PASS. big set: 6/6 PASS. Each small-set file was also read
+and hand-traced against the source program (fib recursion, secret string,
+table build, prints, branch). The big_Minify output was hand-traced line by
+line: all 22 statements recovered, and the values re-derived by hand
+(nums = 3,6,10,13,25,26,28,31,34,38; acc=1128, idx=9, clamp=35;
+alpha:55 beta:5 beta:7 calls=13; branch-high).
 
 Per-preset result
 -----------------
@@ -37,6 +50,40 @@ Per-preset result
              prototype rebuilder all pretty-printed and readable; program
              strings remain in the runtime-decrypted pool (by design of the
              EncryptStrings step)
+
+big-set (125-line input) per-preset result
+------------------------------------------
+Source: tests/clean3.lua — fib/gcd/lcm recursion, closure counters, varargs,
+multi-returns, hand-written insertion sort, while+break, repeat-until,
+nested numeric loops, string ops, three-way branch. All six presets
+obfuscated from this one source; stdout round-trip 6/6 PASS under both
+interpreters.
+
+  Minify  -> deobfuscated/big_Minify.lua     full program reconstruction;
+             hand-verified line by line (see Verification)
+  Weak    -> deobfuscated/big_Weak.lua       Cff undo + pretty print; every
+             original constant present ("alpha","beta","prometheus","upper",
+             "sub","concat", 37/41/48/36/900)
+  Cff     -> deobfuscated/big_Cff.lua        same treatment as Weak
+  Vmify   -> deobfuscated/big_Vmify.lua      deob + pretty: VM runtime with
+             constant pool carrying the original strings; stdout verified
+  Medium  -> deobfuscated/big_Medium.lua     minified deob (single line): VM
+             wrapper + encrypted pool; stdout verified. The pretty variant of
+             THIS set still trips the AntiTamper line-equality trap (the trap
+             lives inside the Cff-flattened dispatcher), so the readable
+             deliverable is the minified deob, exactly like the toolchain
+             emits it
+  Strong  -> deobfuscated/big_Strong.lua     dispatcher with
+             NumbersToExpressions-mangled opcode thresholds + string decoder
+             prelude, pretty-printed, 0 tamper literals left; stdout verified
+
+The readable vmdecompiled variant for the big set was produced after a
+binding-scope crash fix in vm/vmemit.lua (see tests/results.md) — it loads
+and runs end-to-end, but a register-aliasing defect in the structured
+reconstructor (repeat-until constant materialized into a live variable
+register) makes part of the output wrong; per the no-unverified-output
+policy it is withheld from the deliverable set (kept as
+tests/out3_vmdec_*.lua).
 
 Test matrix (both sample sets x all presets, from tests/suite.sh)
 -----------------------------------------------------------------

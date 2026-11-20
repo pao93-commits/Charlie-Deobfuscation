@@ -1,0 +1,64 @@
+[branch] pc=4 mark.pc=1 mark.len=0
+[cond] pc=4 condStart=2 cell=node:LessThanExpression kind=LessThanExpression
+[branch] pc=5 mark.pc=1 mark.len=0
+[cond] pc=5 condStart=1 cell=node:NotEqualsExpression kind=NotEqualsExpression
+[branch] pc=30 mark.pc=28 mark.len=0
+[cond] pc=30 condStart=29 cell=node:VariableExpression kind=VariableExpression
+[branch] pc=43 mark.pc=39 mark.len=0
+[cond] pc=43 condStart=39 cell=node:LessThanExpression kind=LessThanExpression
+[branch] pc=53 mark.pc=49 mark.len=1
+[cond] pc=53 condStart=49 cell=node:GreaterThanExpression kind=GreaterThanExpression
+[forprep] pc=4 mark.pc=1
+[fornum] pc=4 mark.pc=1 boundary=1 a=2 b=4 c=3
+[branch] pc=24 mark.pc=7 mark.len=0
+[cond] pc=24 condStart=24 cell=var kind=VariableExpression
+[branch] pc=36 mark.pc=36 mark.len=16
+[structured fail] ../vm/vmemit.lua:668: ../vm/vmemit.lua:916: ../vm/vmemit.lua:668: ../vm/vmemit.lua:990: cond region: ../vm/vmemit.lua:641: non-expression op at pc 24 in region [19,36)
+[forprep] pc=52 mark.pc=1
+[fornum] pc=52 mark.pc=1 boundary=49 a=10 b=13 c=14
+[branch] pc=4 mark.pc=1 mark.len=0
+[cond] pc=4 condStart=2 cell=node:LessThanExpression kind=LessThanExpression
+[branch] pc=5 mark.pc=1 mark.len=0
+[cond] pc=5 condStart=1 cell=node:NotEqualsExpression kind=NotEqualsExpression
+[branch] pc=30 mark.pc=28 mark.len=0
+[cond] pc=30 condStart=29 cell=node:VariableExpression kind=VariableExpression
+[branch] pc=43 mark.pc=39 mark.len=0
+[cond] pc=43 condStart=39 cell=node:LessThanExpression kind=LessThanExpression
+[branch] pc=53 mark.pc=49 mark.len=1
+[cond] pc=53 condStart=49 cell=node:GreaterThanExpression kind=GreaterThanExpression
+[forprep] pc=4 mark.pc=1
+[fornum] pc=4 mark.pc=1 boundary=1 a=2 b=4 c=3
+[branch] pc=24 mark.pc=7 mark.len=0
+[cond] pc=24 condStart=24 cell=var kind=VariableExpression
+[branch] pc=36 mark.pc=36 mark.len=16
+[structured fail] ../vm/vmemit.lua:668: ../vm/vmemit.lua:916: ../vm/vmemit.lua:668: ../vm/vmemit.lua:990: cond region: ../vm/vmemit.lua:641: non-expression op at pc 24 in region [19,36)
+[branch] pc=94 mark.pc=81 mark.len=47
+[cond] pc=94 condStart=88 cell=node:LessThanOrEqualsExpression kind=LessThanOrEqualsExpression
+[branch] pc=107 mark.pc=95 mark.len=0
+[cond] pc=107 condStart=107 cell=var kind=VariableExpression
+[forprep] pc=138 mark.pc=132
+[fornum] pc=138 mark.pc=132 boundary=135 a=17 b=18 c=15
+[forprep] pc=148 mark.pc=141
+[fornum] pc=148 mark.pc=141 boundary=141 a=23 b=24 c=25
+[forprep] pc=174 mark.pc=168
+[fornum] pc=174 mark.pc=168 boundary=169 a=15 b=20 c=24
+[branch] pc=194 mark.pc=177 mark.len=0
+[cond] pc=194 condStart=194 cell=var kind=VariableExpression
+[branch] pc=353 mark.pc=218 mark.len=60
+[cond] pc=353 condStart=353 cell=var kind=VariableExpression
+[branch] pc=369 mark.pc=363 mark.len=0
+[cond] pc=369 condStart=364 cell=node:EqualsExpression kind=EqualsExpression
+[1] parsed ok
+[2] VM runtime located
+[3] opcode semantics recovered (56 opcodes), slots: 3,5,4,2
+[4] captured proto graph: 834 tables, root=51
+[5] classified 0 protos; fields known
+[5] fields: captures=6744449, vararg=6660105, code=5342400, constants=5044626, params=13168917, children=14524245, maxRegister=14337890
+[5] root children: 7, code len: 381
+[5] normalized proto tree
+[5b] vararg repair done; root vararg=true
+[6] root decompiled in structured mode
+[6b] nil-slot fixed: root/statements34/rhs1/body/statements3/body/statements1/elseifs1/body/statements1/rhs1 missing false_value in IfElseExpression
+[6c] lowered 1 IfElseExpression(s) to if/else IIFE
+[5c] vararg param repair done
+[7] wrote out3_vmdec_Medium.lua (9008 bytes)

@@ -1,0 +1,13 @@
+  [Cff] m: container
+  [Cff] m: pack
+  [Cff] m: callFunction
+  [Cff] m: unpackPacked
+  unwrap                 1
+  fold constants         0
+  cff devirtualize       no
+  constant array         126
+  inline const tables    1
+  anti-tamper            2
+  string encryption      0
+  vm devirtualize        no
+written out3_Strong.lua

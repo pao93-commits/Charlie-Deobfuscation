@@ -906,10 +906,14 @@ function D:handleNumericFor(pc, mark)
         self.loopOwned[loopSym] = true
         self.regOverrides[op.a] = loopSym
         self.regs[op.a] = { var = true }
-        local body = self:parseStatements(check + 2, { untilPc = advance,
-                loopCtx = { check = check, exit = exitT, backPc = backPc, advance = advance } })
+        local body
+        local okB, errB = pcall(function()
+                body = self:parseStatements(check + 2, { untilPc = advance,
+                        loopCtx = { check = check, exit = exitT, backPc = backPc, advance = advance } })
+        end)
         self.regOverrides[op.a] = nil
         self.regs[op.a] = { var = true }
+        if not okB then error(errB) end
         self:emit(Ast.ForStatement(loopSym, initNode, limitNode, stepNode, Ast.Block(body)))
         return exitT
 end
@@ -943,12 +947,16 @@ function D:handleGenericFor(pc, mark)
                 syms[#syms + 1] = sym
                 self.regs[r] = { var = true }
         end
-        local body = self:parseStatements(g.bodyStart, { untilPc = g.backPc,
-                loopCtx = { check = pc, exit = g.exit, backPc = g.backPc } })
+        local body
+        local okB, errB = pcall(function()
+                body = self:parseStatements(g.bodyStart, { untilPc = g.backPc,
+                        loopCtx = { check = pc, exit = g.exit, backPc = g.backPc } })
+        end)
         for _, r in ipairs(g.ids) do
                 self.regOverrides[r] = nil
                 self.regs[r] = { var = true }
         end
+        if not okB then error(errB) end
         self.regs[g.results] = { var = true }
         self:emit(Ast.ForInStatement(syms, { fNode, stateNode, controlNode }, Ast.Block(body)))
         return g.exit
@@ -1525,6 +1533,15 @@ function VME.decompileProto(proto, fields, opts)
                 end
                 if not result then
                         local statements, extra
+                        -- dispatcher fallback re-parses from scratch: drop stale
+                        -- register state (esp. loop regOverrides) from a failed
+                        -- structured attempt, which would otherwise emit references
+                        -- to loop symbols no ForStatement ever declares
+                        self.regOverrides = {}
+                        self.regs = {}
+                        for i, p in ipairs(params) do
+                                self.regs[p[1]] = { var = true }
+                        end
                         local ok2, err2 = pcall(function()
                                 statements, extra = self:emitDispatcher()
                         end)
