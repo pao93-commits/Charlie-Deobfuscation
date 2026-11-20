@@ -1,0 +1,10 @@
+  [Cff] 1 unrecoverable helper reference(s) (sym U) in fn 5656104 - devirtualization unsafe
+  unwrap                 1
+  fold constants         0
+  cff devirtualize       no
+  constant array         14
+  anti-tamper            0
+  string encryption      0
+  inline const tables    1
+  vm devirtualize        no
+written deobf/out_Weak.lua

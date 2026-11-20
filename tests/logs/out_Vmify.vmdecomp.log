@@ -1,0 +1,20 @@
+[branch] pc=4 mark.pc=1 mark.len=0
+[cond] pc=4 condStart=2 cell=node:LessThanExpression kind=LessThanExpression
+[forprep] pc=13 mark.pc=1
+[fornum] pc=13 mark.pc=1 boundary=10 a=1 b=5 c=6
+[branch] pc=4 mark.pc=1 mark.len=0
+[cond] pc=4 condStart=2 cell=node:LessThanExpression kind=LessThanExpression
+[branch] pc=60 mark.pc=33 mark.len=10
+[cond] pc=60 condStart=60 cell=var kind=VariableExpression
+[1] parsed ok
+[2] VM runtime located
+[3] opcode semantics recovered (56 opcodes), slots: 2,3,4,5
+[4] captured proto graph: 144 tables, root=39
+[5] classified 0 protos; fields known
+[5] fields: code=6787757, vararg=1319536, captures=9985623, params=5958453, constants=16386881, children=12322323, maxRegister=8880324
+[5] root children: 1, code len: 75
+[5] normalized proto tree
+[5b] vararg repair done; root vararg=true
+[6] root decompiled in structured mode
+[5c] vararg param repair done
+[7] wrote vmdecompiled/out_Vmify.lua (1345 bytes)
