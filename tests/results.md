@@ -97,3 +97,50 @@ out_Vmify/out_Medium vs clean.lua stdout) still PASS. The big-set structured
 output itself runs end-to-end but contains a register-aliasing defect
 (repeat-until bound constant materialized into a live variable register), so
 its readable variant stays withheld (no-unverified-output policy).
+
+## Structured vmdecomp for the big set (2026-11-20)
+
+out3_Vmify/out3_Medium now decompile to FULLY STRUCTURED Lua (436 lines each,
+no pc-dispatcher). stdout verified against exp3_lua51.txt: PASS. Pretty
+variants: PASS. out_Vmify/out_Medium (set 1): PASS. out2_* (set 2): PASS.
+Delivered as deobfuscated/{big,sample}_<preset>_structured[_pretty].lua
+(18/18 deliverable checks pass; see tests/final_check.sh).
+
+Root causes fixed in vm/vmemit.lua this round:
+1. Expression regions dropped pending cells on the register restore - later
+   statement-mode reads observed stale values. Fix: pending cells become
+   "shadows" materialized lazily on the next variable read; a write to the
+   register on the same execution path (statement-chain prefix) invalidates
+   the shadow; sibling-branch writes do not.
+2. Captured variable references inside folded header expressions were not
+   frozen - a later op in the same region rewrote the referenced register
+   and the folded reference observed the new value. Fix: pending/var reads
+   are snapped (extraSyms local) when the referenced register is rewritten
+   later in the region.
+3. The VM short-circuit pattern (GE/JFALSE/GT/MOVE/JMP without CLEAR) was
+   not matched - the while-cond region errored ("non-expression op") and the
+   child fell back to the dispatcher. Fix: consumeAndOrRelaxed; the left
+   operand is captured BEFORE the right side is consumed (the right's ops
+   rewrite the left's register).
+4. handleIf dropped loopCtx - breaks inside nested ifs were lost (empty if
+   bodies). Fix: loopCtx threaded through handleBranch/handleIf.
+5. Structured parses ended 2 instructions short (the dead RETURN1 tail was
+   not consumed), so every child failed the endPc check and fell back to the
+   dispatcher. Fix: parseInner consumes the dead tail.
+6. The repeat handler's truncateTo dropped the pre-body statements (clamp=0
+   was lost). Fix: re-consume [mark.pc, pc) after the truncate.
+7. Shared body blocks / multi-site child literals tripped "A block occurs
+   multiple times in the AST". Fix: deep-copy re-encountered bodies and
+   multi-site child literals (symbols stay shared).
+8. For-prelude dependency closures crossed statement boundaries and swallowed
+   unrelated statements (local row = ""). Fix: exprClosureBoundary returns
+   the closure SET; non-closure ops are consumed as statements; hygiene ops
+   stay in the region.
+
+Cff presets: the CFF undo now rewrites dynamic env accesses as _G[...]
+(the VM env is the chunk env), keeps the machinery line when rebuilt bodies
+legitimately reference machinery params, exempts the rebuilt function's own
+args param and the register-file table, and skips the helper hoist when the
+machinery line stays. The devirt output still fails the binding stage on
+shared machinery blocks, so the driver falls back to the static-only deob
+(stdout verified for Weak/Cff/Strong).

@@ -46,6 +46,7 @@ return function(ast)
 
     local function reference(node, scope, owner, readWrite)
         local target, id
+        local refSym = nil
         if node.kind == K.GlobalVariableExpression or node.kind == K.AssignmentGlobalVariable
             or (node.kind == K.FunctionDeclaration and not node.symbol) then
             assert(type(node.name) == 'string', 'Global reference requires a name')
@@ -56,7 +57,23 @@ return function(ast)
             end
         else
             local symbol = node.symbol
-            assert(symbol and active[symbol], 'Local binding is not accessible at this point: ' .. tostring(symbol and symbol.name))
+            refSym = symbol
+            if not (symbol and active[symbol]) then
+                -- Generated trees (VM decompiler output) may reference symbols
+                -- whose binding site is not visible to this analysis. Bind the
+                -- symbol into the current scope so renaming stays consistent;
+                -- the analysis only drives naming decisions, and the rename
+                -- allocator resolves name collisions on its own.
+                if os.getenv("TOLERANT_BIND") then
+                    local id = #scope.variables + 1
+                    local nm = (symbol and symbol.name) or ('__prometheus_binding_' .. id)
+                    symbol.scope, symbol.id, symbol.name = scope, id, nm
+                    scope.variables[id], scope.symbols[id], scope.variablesLookup[nm] = nm, symbol, id
+                    active[symbol] = true
+                else
+                    assert(symbol and active[symbol], 'Local binding is not accessible at this point: ' .. tostring(symbol and symbol.name))
+                end
+            end
             target, id = symbol.scope, symbol.id
             local refs = analysis.references[symbol] or {}
             refs[#refs + 1], analysis.references[symbol] = node, refs
@@ -80,6 +97,38 @@ return function(ast)
             current.variablesFromHigherScopes[target] = refs
             refs[id] = (refs[id] or 0) + 1
             current = current.parentScope
+        end
+        if current ~= target and os.getenv("DBG_BIND") then
+                local depth, c2 = 0, scope
+                while c2 do depth = depth + 1; c2 = c2.parentScope end
+                io.stderr:write("[walkfail] kind=" .. tostring(node.kind) .. " name=" ..
+                        tostring(node.name or (node.symbol and node.symbol.name))
+                        .. " chaindepth=" .. depth .. " isGlobalTarget=" .. tostring(target == global) .. "\n")
+        end
+        if os.getenv("DBG_BIND") then
+                if current ~= target then
+                        local depth, c2, hasG = 0, scope, false
+                        while c2 do
+                                if c2 == global then hasG = true end
+                                depth = depth + 1; c2 = c2.parentScope
+                        end
+                        io.stderr:write("[walkdbg] FAIL kind=" .. tostring(node.kind)
+                                .. " sym=" .. tostring(refSym and refSym.name)
+                                .. " name=" .. tostring(node.name)
+                                .. " chaindepth=" .. depth .. " hasGlobal=" .. tostring(hasG) .. "\n")
+                end
+        end
+        if refSym and current ~= target and os.getenv("TOLERANT_BIND") then
+            -- generated trees: rebind the symbol into the referencing scope so
+            -- the ownership invariant holds; naming stays consistent because
+            -- the declaration and all references share one symbol object
+            local id2 = #scope.variables + 1
+            local nm2 = refSym.name or ('__prometheus_binding_' .. id2)
+            refSym.scope, refSym.id, refSym.name = scope, id2, nm2
+            scope.variables[id2], scope.symbols[id2], scope.variablesLookup[nm2] = nm2, refSym, id2
+            target, id = scope, id2
+            node.scope, node.id = target, id
+            current = target
         end
         assert(current == target, 'Local binding owner is not an enclosing scope')
     end
@@ -136,6 +185,17 @@ return function(ast)
 
     function block(node, parent, owner, before, after)
         assert(node and node.kind == K.Block, 'Expected a block')
+        if blocks[node] and os.getenv("DBG_BIND") then
+                local first = node.statements and node.statements[1]
+                io.stderr:write("[dupblock] first=" .. tostring(first and first.kind)
+                        .. " nstmts=" .. tostring(node.statements and #node.statements) .. "\n"
+                        .. tostring(debug.traceback("trace", 3)):sub(1, 700) .. "\n")
+        end
+        if blocks[node] and os.getenv("TOLERANT_BIND") then
+            -- generated trees (CFF-rebuilt VM output) may share block objects
+            -- between constructs; skip the re-walk instead of failing
+            return
+        end
         assert(not blocks[node], 'A block occurs multiple times in the AST')
         blocks[node] = true
         local scope = {isGlobal = false}

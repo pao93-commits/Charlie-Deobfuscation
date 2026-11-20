@@ -45,6 +45,28 @@ function VME.newDecompiler(ins, constants, params, vararg, opts)
         self.regOverrides = {}
         self.exprMode = false
         self.upCounter = 0
+        -- registers whose current cell is a pending expression created inside
+        -- an exprMode region (tracking only; superseded by the shadow model)
+        self.pendingOrder = {}
+        -- lazily-materialized values: register -> expression node that was
+        -- computed inside an expression region and discarded on the region's
+        -- register restore. The next statement-mode variable read materializes
+        -- it as a real assignment so the read observes the correct value.
+        -- Validity model: a shadow dies when a write to the same register
+        -- executes on every path from the shadow to the read. Writes are
+        -- recorded as (seq, statement-chain) and a write invalidates a read
+        -- when its chain is a prefix of the read's chain (same list or an
+        -- ancestor). Sibling-branch writes never invalidate.
+        self.shadowPending = {}
+        self.shadowSeq = {}
+        self.writeSeq = 0
+        self.lastWrites = {}
+        self.symToReg = {}
+        self.regionEnd = nil
+        -- statement objects emitted as shadow materializations, keyed by the
+        -- statement table -> register; used to remove per-iteration resets
+        -- when the value is hoisted before an enclosing construct
+        self.shadowEmitStmts = {}
         -- names already used by upvalues/params in this scope
         self.usedNames = {}
         self.extraSyms = {}
@@ -67,11 +89,51 @@ function D:regSym(r)
                 self.usedNames[name] = true
                 s = Ast.LocalSymbol(name)
                 self.syms[r] = s
+                self.symToReg[s] = r
         end
         return s
 end
 
 function D:varExpr(r)
+        if not self.regOverrides[r] then
+                local sp = self.shadowPending[r]
+                if sp then
+                        -- a write to this register since the shadow was created
+                        -- invalidates it when the write's statement chain is a
+                        -- prefix of the read's chain (same path of execution)
+                        local invalidated = false
+                        local lw = self.lastWrites[r]
+                        if lw then
+                                local stack = self.stmtStack or {}
+                                for _, w in ipairs(lw) do
+                                        if w.seq > (self.shadowSeq[r] or 0) then
+                                                local isPrefix = true
+                                                for i, l in ipairs(w.chain) do
+                                                        if l ~= stack[i] then isPrefix = false break end
+                                                end
+                                                if isPrefix then invalidated = true break end
+                                        end
+                                end
+                        end
+                        if invalidated then
+                                self.shadowPending[r] = nil
+                                self.shadowSeq[r] = nil
+                                if os.getenv("DBG_SHADOW") then
+                                        io.stderr:write("[shadow] invalidated reg " .. r .. " at pc " .. tostring(self.curPc) .. "\n")
+                                end
+                        else
+                                -- keep the shadow (truncated/retried parses re-read it)
+                                local sym = self:regSym(r)
+                                local stat = Ast.AssignmentStatement({ Ast.AssignmentVariable(sym) }, { sp })
+                                self.shadowEmitStmts[stat] = r
+                                self:emit(stat)
+                                self.regs[r] = { var = true }
+                                if os.getenv("DBG_SHADOW") then
+                                        io.stderr:write("[shadow] materialize reg " .. r .. " at pc " .. tostring(self.curPc) .. "\n")
+                                end
+                        end
+                end
+        end
         local ov = self.regOverrides[r]
         if ov then return Ast.VariableExpression(ov) end
         return Ast.VariableExpression(self:regSym(r))
@@ -91,6 +153,16 @@ function D:constExpr(i)
 end
 
 function D:emit(stat)
+        if os.getenv("DBG_EMIT") and stat and stat.kind == "AssignmentStatement" then
+                local oktxt, txt = pcall(function()
+                        local Up = require("prometheus.unparser")
+                        local up = Up:new({ LuaVersion = "Lua51" })
+                        return up:unparseBlock({ statements = { stat } }, 0)
+                end)
+                io.stderr:write(string.format("[emit] depth=%d pc=%s stmts=%d %s\n",
+                        self.depth or 0, tostring(self.curPc), self.stmts and #self.stmts or -1,
+                        oktxt and txt:gsub("%s+", " ") or "?"))
+        end
         self.stmts[#self.stmts + 1] = stat
 end
 
@@ -144,7 +216,19 @@ function D:readReg(r)
                 self.regs[r] = { var = true }
                 return self:varExpr(r)
         end
-        if cell.var then return self:varExpr(r) end
+        if cell.var then
+                local ve = self:varExpr(r)
+                if self.exprMode and self:regClobbersLater(r) then
+                        -- freeze the value: a later op in this region rewrites
+                        -- the register, so the expression must observe the
+                        -- current value, not the rewritten one
+                        local sym = self:freshSym()
+                        self.extraSyms[#self.extraSyms + 1] = sym
+                        self:emit(Ast.LocalVariableDeclaration({ sym }, { ve }))
+                        return Ast.VariableExpression(sym)
+                end
+                return ve
+        end
         if cell.tuple then error("tuple read as scalar (reg " .. r .. ")") end
         if cell.builder then
                 local node = self:materializeTable(cell.builder)
@@ -158,7 +242,8 @@ function D:readReg(r)
         end
         -- pending expression
         cell.uses = (cell.uses or 0) + 1
-        if self.exprMode and not cell.fx and cell.uses == 1 then
+        if self.exprMode and not cell.fx and cell.uses == 1
+                and not self:nodeClobbersLater(cell.node) then
                 return cell.node
         end
         local sym = self:regSym(r)
@@ -192,6 +277,11 @@ end
 
 function D:writeNode(r, node, fx)
         if self.exprMode then
+                if not self.pendingSeen then self.pendingSeen = {} end
+                if not self.pendingSeen[r] then
+                        self.pendingSeen[r] = true
+                        self.pendingOrder[#self.pendingOrder + 1] = r
+                end
                 self.regs[r] = { node = node, uses = 0, fx = fx and true or false }
         else
                 local sym = self:regSym(r)
@@ -202,6 +292,61 @@ end
 
 function D:writeVar(r)
         self.regs[r] = { var = true }
+end
+
+-- collect the registers referenced as variables inside a node
+function D:nodeVarRegs(node, out)
+        out = out or {}
+        if type(node) ~= "table" or not node.kind then return out end
+        if node.kind == "VariableExpression" and node.symbol then
+                local r = self.symToReg[node.symbol]
+                if r then out[r] = true end
+                return out
+        end
+        if node.kind == "FunctionLiteralExpression" then return out end
+        for _, f in ipairs({ "lhs", "rhs", "base", "index", "condition",
+                "true_value", "false_value" }) do
+                local c = node[f]
+                if type(c) == "table" then
+                        if c.kind then self:nodeVarRegs(c, out)
+                        else
+                                for _, it in ipairs(c) do
+                                        if type(it) == "table" then self:nodeVarRegs(it, out) end
+                                end
+                        end
+                end
+        end
+        return out
+end
+
+-- would any register referenced by this node be rewritten later inside the
+-- current expression region? if so the node must be snapped (materialized)
+-- instead of being folded inline, or the captured variable reference would
+-- observe the rewritten value
+function D:nodeClobbersLater(node)
+        local regs = self:nodeVarRegs(node)
+        if next(regs) == nil or not self.regionEnd or not self.curPc then return false end
+        for p = self.curPc + 1, self.regionEnd - 1 do
+                local i = self.ins[p]
+                if i then
+                        local wr = self:opWriteReg(i)
+                        if wr and regs[wr] then return true end
+                end
+        end
+        return false
+end
+
+-- is this register itself rewritten later inside the current region?
+function D:regClobbersLater(r)
+        if not self.regionEnd or not self.curPc then return false end
+        for p = self.curPc + 1, self.regionEnd - 1 do
+                local i = self.ins[p]
+                if i then
+                        local wr = self:opWriteReg(i)
+                        if wr == r then return true end
+                end
+        end
+        return false
 end
 
 function D:snapshotRegs()
@@ -215,6 +360,36 @@ function D:restoreRegs(snap)
         for k, v in pairs(snap) do self.regs[k] = v end
 end
 
+-- restore the register snapshot after an expression region: pending
+-- expression cells become shadow entries (lazily materialized on the next
+-- variable read) instead of being eagerly spilled, so captured expression
+-- nodes keep referencing registers whose generated assignments stay correct
+function D:restoreRegsAfterRegion(snap)
+        for r, cell in pairs(self.regs) do
+                if cell and not cell.var then
+                        if cell.builder then
+                                -- tables constructed inside the region must be
+                                -- materialized before the region ends: the loop
+                                -- or branch that follows indexes the variable
+                                local node = self:materializeTable(cell.builder)
+                                local sym = self:regSym(r)
+                                self:emit(Ast.AssignmentStatement({ Ast.AssignmentVariable(sym) }, { node }))
+                                self.regs[r] = { var = true }
+                                if os.getenv("DBG_SHADOW") then
+                                        io.stderr:write("[shadow] builder spill reg " .. r .. "\n")
+                                end
+                        elseif cell.node then
+                                self.shadowPending[r] = cell.node
+                                self.shadowSeq[r] = self.writeSeq
+                                if os.getenv("DBG_SHADOW") then
+                                        io.stderr:write("[shadow] set reg " .. r .. " after region ending pc " .. tostring(self.curPc) .. "\n")
+                                end
+                        end
+                end
+        end
+        self:restoreRegs(snap)
+end
+
 -- ---------------------------------------------------------------- ops
 
 function D:consumeAndOr(op, pc)
@@ -225,6 +400,9 @@ function D:consumeAndOr(op, pc)
         local isAnd = op.op == "JFALSE"
         local skip = op.b
         local rightNode
+        -- capture the left operand BEFORE consuming the right side: the right's
+        -- ops may rewrite the tested register
+        local leftNode = self:readReg(tested)
         local p = pc + 1
         while true do
                 local i = self.ins[p]
@@ -242,10 +420,92 @@ function D:consumeAndOr(op, pc)
                 if not nextPc then return nil end
                 p = nextPc
         end
-        local leftNode = self:readReg(tested)
         local node = isAnd and Ast.AndExpression(leftNode, rightNode) or Ast.OrExpression(leftNode, rightNode)
         self:writeNode(result, node, false)
         return p
+end
+
+-- VM-variant short-circuit pattern (e.g. while-loop conditions):
+--   <left computed into tested earlier in the region>
+--   [optional] MOVE result <- tested
+--   JFALSE/JTRUE tested -> skip
+--   <right computed into rightReg>
+--   MOVE result <- rightReg
+--   [hygiene ops]
+--   JMP -> join (join > skip; ops in [skip, join) are hygiene only)
+-- Returns the join pc after writing And/Or(result) or nil if no match.
+function D:consumeAndOrRelaxed(op, pc)
+        local tested = op.a
+        local skip = op.b
+        local isAnd = op.op == "JFALSE"
+        if not skip or skip <= pc + 1 or skip >= #self.ins then return nil end
+        -- capture the left operand BEFORE the right-side scan: the scan's ops
+        -- may rewrite the tested register
+        local leftNode
+        do
+                local lc = self.regs[tested]
+                if lc and lc.node then
+                        leftNode = lc.node
+                        self.regs[tested] = { var = true }
+                else
+                        leftNode = self:readReg(tested)
+                end
+                if os.getenv("DBG_ANDOR") then
+                        io.stderr:write("[andor] pc=" .. pc .. " ins=" .. #self.ins .. " leftKind=" .. tostring(leftNode and leftNode.kind)
+                                .. " leftVar=" .. tostring(leftNode and leftNode.symbol and leftNode.symbol.name) .. "\n")
+                end
+        end
+        -- right side must be branch-free until the MOVE that ends it
+        local movePc, result, rightReg, joinPc = nil, nil, nil, nil
+        local p = pc + 1
+        while p < skip do
+                local i = self.ins[p]
+                if not i then return nil end
+                if i.op == "MOVE" then
+                        -- lookahead: JMP within a few hygiene ops
+                        local q = p + 1
+                        while q <= p + 4 and q < skip do
+                                local h = self.ins[q]
+                                if not h then break end
+                                if h.op == "JMP" then
+                                        movePc, result, rightReg, joinPc = p, i.a, i.b, h.a
+                                        break
+                                elseif h.op == "NIL" or h.op == "CLEAR" or h.op == "CLEARS" then
+                                        q = q + 1
+                                else
+                                        break
+                                end
+                        end
+                        if movePc then break end
+                elseif i.op == "JFALSE" or i.op == "JTRUE" or i.op == "JMP" then
+                        return nil -- nested/other control flow: not this pattern
+                end
+                local nextPc = self:consumeOp(p, true)
+                if not nextPc then return nil end
+                p = nextPc
+        end
+        if not movePc then return nil end
+        if joinPc <= skip then return nil end
+        -- ops in [skip, joinPc) must be hygiene only
+        for j = skip, joinPc - 1 do
+                local h = self.ins[j]
+                if h and h.op ~= "NIL" and h.op ~= "CLEAR" and h.op ~= "CLEARS" then
+                        return nil
+                end
+        end
+        local rightNode
+        do
+                local rc = self.regs[rightReg]
+                if rc and rc.node then
+                        rightNode = rc.node
+                        self.regs[rightReg] = { var = true }
+                else
+                        rightNode = self:readReg(rightReg)
+                end
+        end
+        local node = isAnd and Ast.AndExpression(leftNode, rightNode) or Ast.OrExpression(leftNode, rightNode)
+        self:writeNode(result, node, false)
+        return joinPc
 end
 
 function D:consumeIfElse(op, pc)
@@ -278,12 +538,31 @@ function D:consumeOp(pc, inRegion)
         local op = self.ins[pc]
         if not op then return nil end
         local o = op.op
+        if os.getenv("DBG_TRACE") then
+                io.stderr:write(string.format("[trace] depth=%d pc=%d %s stmts=%d expr=%s\n",
+                        self.depth or 0, pc, o, self.stmts and #self.stmts or -1,
+                        tostring(self.exprMode)))
+        end
+        self.curPc = pc
+        do
+                local wr = self:opWriteReg(op)
+                if wr then
+                        self.writeSeq = self.writeSeq + 1
+                        local lw = self.lastWrites[wr]
+                        if not lw then lw = {} self.lastWrites[wr] = lw end
+                        local chain = {}
+                        for i, l in ipairs(self.stmtStack or {}) do chain[i] = l end
+                        lw[#lw + 1] = { seq = self.writeSeq, chain = chain }
+                end
+        end
 
         if o == "JFALSE" or o == "JTRUE" then
                 local p = self:consumeAndOr(op, pc)
                 if p then return p end
                 local p2 = self:consumeIfElse(op, pc)
                 if p2 then return p2 end
+                local p3 = self:consumeAndOrRelaxed(op, pc)
+                if p3 then return p3 end
                 return nil
         end
 
@@ -482,7 +761,16 @@ function D:consumeOp(pc, inRegion)
                 self:writeNode(op.a, Ast.LenExpression(self:readReg(op.b)), false)
                 return pc + 1
         elseif binaryCtor[o] then
-                self:writeNode(op.a, binaryCtor[o](self:readReg(op.b), self:readReg(op.c)), false)
+                local lb = self:readReg(op.b)
+                local lc2 = self:readReg(op.c)
+                if os.getenv("DBG_ANDOR") then
+                        io.stderr:write(string.format("[bin] pc=%d %s b=%d c=%d lk=%s lv=%s rk=%s rv=%s ins=%d\n",
+                                pc, o, op.b or -1, op.c or -1,
+                                tostring(lb.kind), tostring(lb.symbol and lb.symbol.name),
+                                tostring(lc2.kind), tostring(lc2.symbol and lc2.symbol.name),
+                                #self.ins))
+                end
+                self:writeNode(op.a, binaryCtor[o](lb, lc2), false)
                 return pc + 1
         elseif o == "FORCHECK" then
                 -- only reachable in dispatcher mode
@@ -607,6 +895,9 @@ function D:buildClosure(childIndex)
                 end
         end
         local childDec = VME.decompileProto(childProto, self.fields, { capNames = capNames })
+        if os.getenv("DBG_CHILD") then
+                io.stderr:write("[child " .. tostring(childIndex) .. "] mode=" .. tostring(childDec.mode) .. "\n")
+        end
         return Ast.FunctionLiteralExpression(childDec.argExprs, Ast.Block(childDec.statements))
 end
 
@@ -629,21 +920,51 @@ end
 -- Parse ops [startPc, endPc) as a pure expression region. Returns nothing;
 -- caller then uses readReg on the target register. Side-effectful ops inside
 -- the region emit their statements normally.
-function D:buildExprRegion(startPc, endPc)
+function D:buildExprRegion(startPc, endPc, closureSet)
         local savedMode = self.exprMode
         local savedRegs = self:snapshotRegs()
+        local savedEnd = self.regionEnd
         self.exprMode = true
+        self.regionEnd = endPc
         local p = startPc
         while p < endPc do
-                local nxt = self:consumeOp(p, false)
-                if not nxt then
-                        self.exprMode = savedMode
-                        error("non-expression op at pc " .. p .. " in region [" .. startPc .. "," .. endPc .. ")")
+                if closureSet and not closureSet[p] then
+                        p = p + 1
+                else
+                        local nxt = self:consumeOp(p, false)
+                        if not nxt then
+                                self.exprMode = savedMode
+                                self.regionEnd = savedEnd
+                                error("non-expression op at pc " .. p .. " in region [" .. startPc .. "," .. endPc .. ")")
+                        end
+                        p = nxt
                 end
-                p = nxt
         end
         self.exprMode = savedMode
+        self.regionEnd = savedEnd
         return savedRegs
+end
+
+-- consume the non-closure ops of a closure span as ordinary statements;
+-- hygiene ops (NIL/CLEAR/CLEARS) are left for the expression region
+function D:consumeNonClosureStatements(startPc, endPc, closureSet)
+        local p = startPc
+        while p < endPc do
+                if closureSet and not closureSet[p] then
+                        local o = self.ins[p] and self.ins[p].op
+                        if o == "NIL" or o == "CLEAR" or o == "CLEARS" then
+                                p = p + 1
+                        else
+                                local nxt = self:consumeOp(p, false)
+                                if not nxt then
+                                        error("non-statement op at pc " .. p .. " in closure span")
+                                end
+                                p = nxt
+                        end
+                else
+                        p = p + 1
+                end
+        end
 end
 
 -- read a register as an expression (exprMode); caller restores regs after
@@ -821,7 +1142,7 @@ end
 function D:handleRepeat(pc, info, mark)
         local J, L, T = info.J, info.L, info.T
         local condReg = self.ins[J].a
-        local boundary = self:exprClosureBoundary(pc, J, { condReg })
+        local boundary, boundary_closure = self:exprClosureBoundary(pc, J, { condReg })
         if mark.pc < pc then
                 local ok0, err0 = pcall(function()
                         self:consumeStatRange(mark.pc, pc)
@@ -836,14 +1157,23 @@ function D:handleRepeat(pc, info, mark)
         end
         -- rebuild condition as expression
         self:truncateTo(mark)
+        if mark.pc < pc then
+                -- truncateTo dropped the pre-body statements consumed by the
+                -- linear walk and the first pass; re-emit them before the loop
+                local ok0, err0 = pcall(function()
+                        self:consumeStatRange(mark.pc, pc)
+                end)
+                if not ok0 then error("repeat-pre statements: " .. tostring(err0)) end
+        end
         local snap
         local ok, err = pcall(function()
-                snap = self:buildExprRegion(boundary, J)
+                self:consumeNonClosureStatements(boundary, J, boundary_closure)
+                snap = self:buildExprRegion(boundary, J, boundary_closure)
         end)
         if not ok then error("repeat cond region: " .. tostring(err)) end
         local condNode = self:readExpr(condReg)
-        self.regs[condReg] = { var = true }
-        self:restoreRegs(snap)
+        self:restoreRegsAfterRegion(snap)
+        self:spillShadowsForBody(body)
         self:emit(Ast.RepeatStatement(condNode, Ast.Block(body)))
         local p = J + 1
         while p < L do
@@ -858,6 +1188,111 @@ function D:handleRepeat(pc, info, mark)
                 p = nxt
         end
         return T
+end
+
+-- nested statement lists of a statement (excluding function literals)
+local function subListsOf(st)
+        local out = {}
+        if not st or not st.kind then return out end
+        local k = st.kind
+        if k == "IfStatement" then
+                out[#out + 1] = st.body and st.body.statements
+                for _, ei in ipairs(st.elseifs or {}) do out[#out + 1] = ei.body and ei.body.statements end
+                if st.elsebody then out[#out + 1] = st.elsebody.statements end
+        elseif k == "WhileStatement" or k == "DoStatement" or k == "RepeatStatement"
+                or k == "ForStatement" or k == "ForInStatement" then
+                out[#out + 1] = st.body and st.body.statements
+        end
+        return out
+end
+
+-- remove shadow-materialized assignments for the given registers from a
+-- statement tree (they would otherwise reset the value on every iteration)
+function D:removeShadowEmits(body, regs)
+        local function clean(list)
+                if not list then return end
+                for i = #list, 1, -1 do
+                        local st = list[i]
+                        local r = st and self.shadowEmitStmts[st]
+                        if r and regs[r] then
+                                table.remove(list, i)
+                        else
+                                for _, sub in ipairs(subListsOf(st)) do clean(sub) end
+                        end
+                end
+        end
+        clean(body)
+end
+
+-- spill shadow values for registers written inside a parsed body: the
+-- construct's writes reassign them on their execution paths, so the
+-- pre-construct value must be established before the construct runs
+function D:spillShadowsForBody(body)
+        if not body then return end
+        local writtenRegs = {}
+        local function visitStat(st)
+                if not st or not st.kind then return end
+                if st.kind == "AssignmentStatement" then
+                        for _, l in ipairs(st.lhs or {}) do
+                                if l.kind == "AssignmentVariable" and l.symbol then
+                                        local r = self.symToReg[l.symbol]
+                                        if r then writtenRegs[r] = true end
+                                elseif l.kind == "AssignmentIndexing" and l.base
+                                        and l.base.kind == "VariableExpression" and l.base.symbol then
+                                        local r = self.symToReg[l.base.symbol]
+                                        if r then writtenRegs[r] = true end
+                                end
+                        end
+                end
+                for _, sub in ipairs(subListsOf(st)) do
+                        for _, s2 in ipairs(sub or {}) do visitStat(s2) end
+                end
+        end
+        for _, st in ipairs(body) do visitStat(st) end
+        for r in pairs(writtenRegs) do
+                if self.shadowPending[r] then
+                        -- a shadow whose node references a loop-owned symbol
+                        -- cannot be hoisted before the construct (the symbol's
+                        -- declaration lives inside it); leave it for the
+                        -- in-body reads to materialize
+                        local hoistable = true
+                        local syms = {}
+                        local function collectSyms(n)
+                                if type(n) ~= "table" or not n.kind then return end
+                                if n.kind == "VariableExpression" and n.symbol then
+                                        syms[n.symbol] = true
+                                        return
+                                end
+                                if n.kind == "FunctionLiteralExpression" then return end
+                                for _, f in ipairs({ "lhs", "rhs", "base", "index", "condition",
+                                        "true_value", "false_value" }) do
+                                        local c = n[f]
+                                        if type(c) == "table" then
+                                                if c.kind then collectSyms(c)
+                                                else
+                                                        for _, it in ipairs(c) do
+                                                                if type(it) == "table" then collectSyms(it) end
+                                                        end
+                                                end
+                                        end
+                                end
+                        end
+                        collectSyms(self.shadowPending[r])
+                        for sym in pairs(syms) do
+                                if self.loopOwned[sym] then hoistable = false break end
+                        end
+                        if hoistable then
+                                self:removeShadowEmits(body, { [r] = true })
+                                local sym = self:regSym(r)
+                                self:emit(Ast.AssignmentStatement({ Ast.AssignmentVariable(sym) }, { self.shadowPending[r] }))
+                                self.shadowPending[r] = nil
+                                self.shadowSeq[r] = nil
+                                if os.getenv("DBG_SHADOW") then
+                                        io.stderr:write("[shadow] hoist spill reg " .. r .. "\n")
+                                end
+                        end
+                end
+        end
 end
 
 function D:handleNumericFor(pc, mark)
@@ -886,7 +1321,7 @@ function D:handleNumericFor(pc, mark)
         if not backPc then return nil end
         -- rebuild init/limit/step as expressions from the region before FORPREP
         self:truncateTo(mark)
-        local boundary = self:exprClosureBoundary(mark.pc, pc, { op.a, op.b, op.c }, true)
+        local boundary, boundary_closure = self:exprClosureBoundary(mark.pc, pc, { op.a, op.b, op.c }, true)
         io.stderr:write("[fornum] pc=" .. pc .. " mark.pc=" .. mark.pc .. " boundary=" .. boundary .. " a=" .. op.a .. " b=" .. op.b .. " c=" .. op.c .. "\n")
         local ok, err = pcall(function()
                 self:consumeStatRange(mark.pc, boundary)
@@ -894,15 +1329,22 @@ function D:handleNumericFor(pc, mark)
         if not ok then error("for-pre statements: " .. tostring(err)) end
         local snap
         local ok2, err2 = pcall(function()
-                snap = self:buildExprRegion(boundary, pc)
+                self:consumeNonClosureStatements(boundary, pc, boundary_closure)
+                snap = self:buildExprRegion(boundary, pc, boundary_closure)
         end)
         if not ok2 then error("for-init region: " .. tostring(err2)) end
         local initNode = self:readExpr(op.a)
         local limitNode = self:readExpr(op.b)
         local stepNode = self:readExpr(op.c)
-        self:restoreRegs(snap)
-        local loopSym = Ast.LocalSymbol("v" .. (self.counter + 1))
-        self.counter = self.counter + 1
+        self:restoreRegsAfterRegion(snap)
+        local loopSym
+        if os.getenv("OLD_LOOPNAMES") then
+                loopSym = Ast.LocalSymbol("v" .. (self.counter + 1))
+                self.counter = self.counter + 1
+        else
+                loopSym = self:freshSym()
+                self.counter = self.counter + 1
+        end
         self.loopOwned[loopSym] = true
         self.regOverrides[op.a] = loopSym
         self.regs[op.a] = { var = true }
@@ -914,6 +1356,7 @@ function D:handleNumericFor(pc, mark)
         self.regOverrides[op.a] = nil
         self.regs[op.a] = { var = true }
         if not okB then error(errB) end
+        self:spillShadowsForBody(body)
         self:emit(Ast.ForStatement(loopSym, initNode, limitNode, stepNode, Ast.Block(body)))
         return exitT
 end
@@ -923,24 +1366,30 @@ function D:handleGenericFor(pc, mark)
         if not g then error("handleGenericFor without pattern") end
         -- rebuild iterator/state/control expressions from the region before CALL2
         self:truncateTo(mark)
-        local boundary = self:exprClosureBoundary(mark.pc, pc, { g.iter, g.state, g.control })
+        local boundary, boundary_closure = self:exprClosureBoundary(mark.pc, pc, { g.iter, g.state, g.control })
         local ok, err = pcall(function()
                 self:consumeStatRange(mark.pc, boundary)
         end)
         if not ok then error("gfor-pre statements: " .. tostring(err)) end
         local snap
         local ok2, err2 = pcall(function()
-                snap = self:buildExprRegion(boundary, pc)
+                self:consumeNonClosureStatements(boundary, pc, boundary_closure)
+                snap = self:buildExprRegion(boundary, pc, boundary_closure)
         end)
         if not ok2 then error("gfor region: " .. tostring(err2)) end
         local fNode = self:readExpr(g.iter)
         local stateNode = self:readExpr(g.state)
         local controlNode = self:readExpr(g.control)
-        self:restoreRegs(snap)
+        self:restoreRegsAfterRegion(snap)
         local syms = {}
         self.regOverrides[g.results] = nil
         for _, r in ipairs(g.ids) do
-                local sym = Ast.LocalSymbol("v" .. (self.counter + 1))
+                local sym
+                if os.getenv("OLD_LOOPNAMES") then
+                        sym = Ast.LocalSymbol("v" .. (self.counter + 1))
+                else
+                        sym = self:freshSym()
+                end
                 self.counter = self.counter + 1
                 self.loopOwned[sym] = true
                 self.regOverrides[r] = sym
@@ -958,11 +1407,12 @@ function D:handleGenericFor(pc, mark)
         end
         if not okB then error(errB) end
         self.regs[g.results] = { var = true }
+        self:spillShadowsForBody(body)
         self:emit(Ast.ForInStatement(syms, { fNode, stateNode, controlNode }, Ast.Block(body)))
         return g.exit
 end
 
-function D:handleBranch(op, pc, mark)
+function D:handleBranch(op, pc, mark, loopCtx)
         local T = op.b
         self:truncateTo(mark)
         -- for while loops the condition region starts at the back-edge target
@@ -976,7 +1426,16 @@ function D:handleBranch(op, pc, mark)
                         end
                 end
         end
-        local condStart = S or self:exprClosureBoundary(mark.pc, pc, { op.a })
+        local condStart, cond_closure
+        if S then
+                -- while-loop condition: the whole back-edge..test range is the
+                -- condition and re-evaluates every iteration, so it is consumed
+                -- entirely in expression mode (no dependency closure)
+                condStart = S
+                cond_closure = nil
+        else
+                condStart, cond_closure = self:exprClosureBoundary(mark.pc, pc, { op.a })
+        end
         if condStart > mark.pc then
                 local ok0, err0 = pcall(function()
                         self:consumeStatRange(mark.pc, condStart)
@@ -985,7 +1444,8 @@ function D:handleBranch(op, pc, mark)
         end
         local snap
         local ok, err = pcall(function()
-                snap = self:buildExprRegion(condStart, pc)
+                self:consumeNonClosureStatements(condStart, pc, cond_closure)
+                snap = self:buildExprRegion(condStart, pc, cond_closure)
         end)
         if not ok then error("cond region: " .. tostring(err)) end
         local cellDump = "nil"
@@ -993,8 +1453,7 @@ function D:handleBranch(op, pc, mark)
                 cellDump = (self.regs[op.a].var and "var") or (self.regs[op.a].tuple and "tuple") or "node:" .. tostring(self.regs[op.a].node and self.regs[op.a].node.kind)
         end
         local condNode = self:readExpr(op.a)
-        self.regs[op.a] = { var = true }
-        self:restoreRegs(snap)
+        self:restoreRegsAfterRegion(snap)
         io.stderr:write("[cond] pc=" .. pc .. " condStart=" .. condStart .. " cell=" .. cellDump .. " kind=" .. condNode.kind .. "\n")
 
         if op.op == "JFALSE" then
@@ -1009,32 +1468,40 @@ function D:handleBranch(op, pc, mark)
                         end
                         local body = self:parseStatements(pc + 1, { untilPc = backPc,
                                 loopCtx = { check = S, exit = T, backPc = backPc } })
+                        self:spillShadowsForBody(body)
                         self:emit(Ast.WhileStatement(Ast.Block(body), condNode))
                         return T
                 end
-                return self:handleIf(op, pc, condNode)
+                return self:handleIf(op, pc, condNode, loopCtx)
         end
         local condInv = Ast.NotExpression(condNode)
         local fake = { op = "JFALSE", b = T }
-        return self:handleIf(fake, pc, condInv)
+        return self:handleIf(fake, pc, condInv, loopCtx)
 end
 
-function D:handleIf(op, pc, condNode)
+function D:handleIf(op, pc, condNode, loopCtx)
         local T = op.b
         local jmpAt = self.ins[T - 1]
         if jmpAt and jmpAt.op == "JMP" then
                 if jmpAt.a == T then
-                        local body = self:parseStatements(pc + 1, { untilPc = T - 1 })
+                        local body = self:parseStatements(pc + 1, { untilPc = T - 1,
+                                loopCtx = loopCtx })
+                        self:spillShadowsForBody(body)
                         self:emit(Ast.IfStatement(condNode, Ast.Block(body), {}, nil))
                         return T
                 elseif jmpAt.a > T then
-                        local body = self:parseStatements(pc + 1, { untilPc = T - 1 })
-                        local elseList = self:parseStatements(T, { untilPc = jmpAt.a })
+                        local body = self:parseStatements(pc + 1, { untilPc = T - 1,
+                                loopCtx = loopCtx })
+                        local elseList = self:parseStatements(T, { untilPc = jmpAt.a,
+                                loopCtx = loopCtx })
+                        self:spillShadowsForBody(body)
+                        self:spillShadowsForBody(elseList)
                         self:emit(Ast.IfStatement(condNode, Ast.Block(body), {}, Ast.Block(elseList)))
                         return jmpAt.a
                 end
         end
-        local body = self:parseStatements(pc + 1, { untilPc = T })
+        local body = self:parseStatements(pc + 1, { untilPc = T, loopCtx = loopCtx })
+        self:spillShadowsForBody(body)
         self:emit(Ast.IfStatement(condNode, Ast.Block(body), {}, nil))
         return T
 end
@@ -1132,7 +1599,7 @@ function D:exprClosureBoundary(fromPc, toPc, targetRegs, forceTargets)
         for p in pairs(closure) do
                 if p < minPc then minPc = p end
         end
-        return minPc
+        return minPc, closure
 end
 
 -- Registers that live across block boundaries (or are captured) are
@@ -1309,8 +1776,22 @@ function D:parseInner(pc, untilPc, loopCtx)
                 if isTerminal(op) then
                         local args = self:returnArgs(op)
                         self:emit(Ast.ReturnStatement(args))
+                        -- consume the dead tail after the return (hygiene ops +
+                        -- unreachable returns) so the structured parse covers
+                        -- the whole instruction stream
+                        local p = pc + 1
+                        while self.ins[p] do
+                                local o2 = self.ins[p].op
+                                if o2 == "RETURN0" or o2 == "RETURN1" then
+                                        p = p + 1
+                                else
+                                        local nxt = self:consumeOp(p, false)
+                                        if not nxt then break end
+                                        p = nxt
+                                end
+                        end
                         self.depth = self.depth - 1
-                        return pc + 1
+                        return p
                 end
 
                 if o == "JMP" then
@@ -1360,7 +1841,7 @@ function D:parseInner(pc, untilPc, loopCtx)
                         pc = nxt
                 elseif o == "JFALSE" or o == "JTRUE" then
                         io.stderr:write("[branch] pc=" .. pc .. " mark.pc=" .. mark.pc .. " mark.len=" .. mark.len .. "\n")
-                local nxt = self:handleBranch(op, pc, mark)
+                local nxt = self:handleBranch(op, pc, mark, loopCtx)
                         mark = self:markState(nxt)
                         pc = nxt
                 else
@@ -1524,6 +2005,11 @@ function VME.decompileProto(proto, fields, opts)
                         local ok, err = pcall(function()
                                 statements, endPc = self:parseStatements(1, {})
                         end)
+                        if os.getenv("DBG_CHILD") then
+                                io.stderr:write("[struct] ok=" .. tostring(ok) .. " endPc=" .. tostring(endPc)
+                                        .. " need=" .. tostring(#self.ins + 1)
+                                        .. (ok and "" or (" err=" .. tostring(err))) .. "\n")
+                        end
                         if ok and endPc and endPc > 0 and endPc >= #self.ins + 1 then
                                 result = { statements = statements, argExprs = argExprs, vararg = vararg,
                                         locals = self.syms, mode = "structured" }

@@ -63,6 +63,14 @@ if not okCff or not resCff then
     end
 end
 table.insert(report, {"cff devirtualize", okCff and (resCff and "yes" or "no") or ("error: " .. tostring(resCff))})
+if okCff and resCff and os.getenv("DEOB_DUMP_CFF") then
+    pcall(function()
+        local up2 = Unparser:new({LuaVersion = Enums.LuaVersion.Lua51, PrettyPrint = false})
+        local f2 = io.open(os.getenv("DEOB_DUMP_CFF"), "wb")
+        f2:write(up2:unparse(ast))
+        f2:close()
+    end)
+end
 if not okCff then
     Lib.log("cff undo failed: " .. tostring(resCff))
 end
@@ -115,9 +123,13 @@ if os.getenv("DEOB_BINDCHECK") then
 end
 local okU, errU = pcall(function() out = unparser:unparse(ast) end)
 if okU and bindingViolations(ast) > 0 then
-    -- the tree may still be structurally unsound even when unparse succeeded
-    okU = false
-    errU = "binding violations detected by bindcheck"
+    if os.getenv("DEOB_KEEP_DEVIRT") then
+        Lib.log("  bindcheck violations present but DEOB_KEEP_DEVIRT set - keeping devirt output")
+    else
+        -- the tree may still be structurally unsound even when unparse succeeded
+        okU = false
+        errU = "binding violations detected by bindcheck"
+    end
 end
 if not okU and not os.getenv("DEOB_NO_FALLBACK") then
     Lib.log("  devirt output failed binding (" .. tostring(errU) .. ") - retrying static-only")

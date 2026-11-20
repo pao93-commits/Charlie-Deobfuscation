@@ -1,41 +1,26 @@
 local function main(...)
-	local v1, v2, v3, v4, v5, v6, v14, v8, v9, v10, v11, v12, v13;
+	local v1, v2, v3, v4, v5, v6, v15, v9, v10, v11, v12, v13, v14;
 	v1 = nil;
 	v2 = v1;
 	v1 = function(a1)
-			local pc, v4, v3, v1, v5, v6;
-			pc = 1;
-			while pc do
-				if pc == 1 then
-					v3 = 2;
-					v1 = a1 < v3;
-					if v1 then
-						pc = 5;
-					else
-						pc = 10;
-					end;
-				elseif pc == 5 then
-					v1 = nil;
-					v1 = a1;
-					return v1;
-				elseif pc == 8 then
-					pc = 10;
-				elseif pc == 10 then
-					v1 = v2;
-					v4 = a1;
-					v3 = 1;
-					v5 = v4 - v3;
-					v4 = v1(v5);
-					v1 = v2;
-					v3 = 2;
-					v6 = a1 - v3;
-					v5 = v1(v6);
-					v1 = v4 + v5;
-					return v1;
-				elseif pc == 26 then
-					return;
-				end;
+			local v5, v3, v1, v6, v7;
+			v3 = 2;
+			local v4 = v3;
+			if a1 < v4 then
+				v1 = nil;
+				v1 = a1;
+				return v1;
 			end;
+			v1 = v2;
+			v5 = a1;
+			v3 = 1;
+			v6 = v5 - v3;
+			v5 = v1(v6);
+			v1 = v2;
+			v3 = 2;
+			v6 = v1(a1 - v3);
+			v1 = v5 + v6;
+			return v1;
 		end;
 	v2 = v1;
 	v1 = nil;
@@ -44,45 +29,45 @@ local function main(...)
 	v4 = v1;
 	v1 = nil;
 	for v7 = 1, 5, 1 do
-		v8 = v7;
-		v9 = v4;
-		v10 = v8;
-		v11 = v2;
-		v12 = v8;
-		v13 = v11(v12);
-		v11 = 10;
-		v12 = v13 * v11;
-		v13 = 42;
-		v11 = v12 + v13;
-		v9[v10] = v11;
+		v9 = v7;
+		v10 = v4;
+		v11 = v9;
+		v12 = v2;
+		v13 = v9;
+		v14 = v12(v13);
+		v12 = 10;
+		v13 = v14 * v12;
+		v14 = 42;
+		v12 = v13 + v14;
+		v10[v11] = v12;
 	end;
 	v6 = print;
 	v1 = v3;
-	v10 = v4;
-	v14 = 1;
-	v9 = v10[v14];
-	v10 = v4;
-	v14 = 5;
-	v11 = v10[v14];
-	v10 = v2;
-	v14 = 10;
-	v6("hello", v1, v9, v11, v10(v14));
+	v11 = v4;
+	v15 = 1;
+	v10 = v11[v15];
+	v11 = v4;
+	v15 = 5;
+	v12 = v11[v15];
+	v11 = v2;
+	v15 = 10;
+	v6("hello", v1, v10, v12, v11(v15));
 	v6 = v4;
-	v10 = 5;
-	v12 = v6[v10];
+	v11 = 5;
+	v13 = v6[v11];
 	v6 = 100;
-	v10 = v12 > v6;
-	if v10 then
-		v10 = nil;
-		v10 = print;
-		v12 = "big number";
+	v11 = v13 > v6;
+	if v11 then
+		v11 = nil;
+		v11 = print;
+		v13 = "big number";
 		v6 = v3;
-		v11 = #v6;
-		v10(v12, v11);
+		v12 = #v6;
+		v11(v13, v12);
 	else
-		v10 = print;
-		v11 = "small";
-		v10(v11);
+		v11 = print;
+		v12 = "small";
+		v11(v12);
 	end;
 	return;
 end;

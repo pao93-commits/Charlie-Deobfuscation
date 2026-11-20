@@ -282,6 +282,46 @@ local function replaceFirstRead(list, startIdx, sym, repl)
 end
 
 -- one inline pass over a list; returns true if changed
+local function firstReadStmtIdx(list, startIdx, sym)
+        for i = startIdx, #list do
+                local s = list[i]
+                local found = false
+                visitStatExprs(s, function(e)
+                        if not found and e.kind == Kind.VariableExpression and e.symbol == sym then
+                                found = true
+                        end
+                        return nil
+                end)
+                if found then return i end
+                for _, sub in ipairs(subLists(s)) do
+                        if firstReadStmtIdx(sub, 1, sym) then return i end
+                end
+        end
+        return nil
+end
+
+local function writesAnyOf(s, syms)
+        local hit = false
+        for sym in pairs(syms) do
+                local ev2 = { reads = {}, writes = {} }
+                statEvents(s, sym, { n = 0 }, ev2)
+                if #ev2.writes > 0 then hit = true break end
+        end
+        return hit
+end
+
+local function logRemove(list, i, tag)
+        if not os.getenv("DBG_CLEAN") then return end
+        local ok, Unp = pcall(function() return require("prometheus.unparser") end)
+        local txt = "?"
+        if ok and list[i] then
+                local up = Unp:new({ LuaVersion = "Lua51" })
+                local ok2, t2 = pcall(function() return up:unparseBlock({ statements = { list[i] } }, 0) end)
+                if ok2 then txt = t2 end
+        end
+        io.stderr:write("[clean " .. tag .. "] removed: " .. tostring(txt):gsub("%s+", " ") .. "\n")
+end
+
 local function inlinePass(list, globalReads, protected)
         local changed = false
         local counts = {}
@@ -320,16 +360,41 @@ local function inlinePass(list, globalReads, protected)
                                         local firstIsRead = (#events2.reads > 0)
                                                 and (#events2.writes == 0 or events2.reads[1] < events2.writes[1].pos)
                                         if firstIsRead then
-                                                local ok = replaceFirstRead(list, i + 1, sym, exprNode)
-                                                if ok then
-                                                        -- remove the write statement
-                                                        if s.kind == Kind.AssignmentStatement then
-                                                                table.remove(list, i)
-                                                        else
-                                                                -- local decl: keep as declaration without value
-                                                                s.expressions = {}
+                                                -- the source expression itself reads variables; none of
+                                                -- them may be reassigned between the store and the single
+                                                -- downstream read, or the substitution changes semantics
+                                                local srcSyms = {}
+                                                visitExpr(exprNode, function(e)
+                                                        if e.kind == Kind.VariableExpression and e.symbol then
+                                                                srcSyms[e.symbol] = true
                                                         end
-                                                        changed = true
+                                                        return nil
+                                                end)
+                                                local readIdx = firstReadStmtIdx(list, i + 1, sym)
+                                                local blocked = false
+                                                if readIdx then
+                                                        for j = i + 1, readIdx - 1 do
+                                                                if writesAnyOf(list[j], srcSyms) then
+                                                                        blocked = true
+                                                                        break
+                                                                end
+                                                        end
+                                                else
+                                                        blocked = true
+                                                end
+                                                if not blocked then
+                                                        local ok = replaceFirstRead(list, i + 1, sym, exprNode)
+                                                        if ok then
+                                                                -- remove the write statement
+                                                                if s.kind == Kind.AssignmentStatement then
+                                                                        logRemove(list, i, "inline")
+                                                                        table.remove(list, i)
+                                                                else
+                                                                        -- local decl: keep as declaration without value
+                                                                        s.expressions = {}
+                                                                end
+                                                                changed = true
+                                                        end
                                                 end
                                         end
                                 end
@@ -359,6 +424,7 @@ local function deadPass(list, globalReads, protected)
                         if sym and not protected[sym] and isPure(s.rhs[1]) then
                                 local reads = globalReads[sym] or 0
                                 if reads == 0 then
+                                        logRemove(list, i, "dead")
                                         table.remove(list, i)
                                         changed = true
                                 end
@@ -467,20 +533,21 @@ local function nilDropPass(list)
 end
 
 function VL.clean(statements, protected)
+        if os.getenv("NO_CLEAN") then return statements end
         protected = protected or {}
         local lists = allLists(statements)
         for _ = 1, 10 do
                 local changed = false
                 local globalReads = computeGlobalReads(statements)
                 for _, list in ipairs(lists) do
-                        if inlinePass(list, globalReads, protected) then changed = true end
+                        if not os.getenv("NO_INLINE") and inlinePass(list, globalReads, protected) then changed = true end
                 end
                 if changed then
                         lists = allLists(statements)
                 end
                 local globalReads2 = computeGlobalReads(statements)
                 for _, list in ipairs(lists) do
-                        if deadPass(list, globalReads2, protected) then changed = true end
+                        if not os.getenv("NO_DEAD") and deadPass(list, globalReads2, protected) then changed = true end
                 end
                 local lists3 = allLists(statements)
                 for _, list in ipairs(lists3) do

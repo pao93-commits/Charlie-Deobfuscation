@@ -1237,6 +1237,16 @@ function C.undo(ast)
         do
             local rwStats
             local knownStr
+            -- resolve a string constant from a literal or a tracked slot copy
+            local function strval(r, slots)
+                if not r then return nil end
+                if r.kind == Kind.StringExpression then return r.value end
+                if r.kind == Kind.VariableExpression and r.symbol then
+                    local v = slots[r.symbol]
+                    if type(v) == "string" then return v end
+                end
+                return nil
+            end
             knownStr = function(e, slots)
                 if not e then return nil end
                 if e.kind == Kind.StringExpression then return e.value end
@@ -1253,7 +1263,12 @@ function C.undo(ast)
                     and e.base.symbol == envSym then
                     local s = knownStr(e.index, slots)
                     if s then return Ast.GlobalVariableExpression(s) end
-                    return e
+                    -- dynamic key: the VM's env is the chunk's own environment
+                    -- (bound via getfenv() at the wrapper), so a dynamic access
+                    -- is equivalent to a _G access; rewrite it so the rebuilt
+                    -- body no longer references the env parameter
+                    local idx = rwExpr(e.index, slots)
+                    return Ast.IndexExpression(Ast.GlobalVariableExpression("_G"), idx)
                 end
                 if e.lhs ~= nil or e.rhs ~= nil then
                     return Lib.rebuildExpr(e, rwExpr(e.lhs, slots), rwExpr(e.rhs, slots))
@@ -1313,7 +1328,8 @@ function C.undo(ast)
                             local l = lhs[li]
                             local sym = l and (l.symbol or (l.base and nil))
                             if sym and r then
-                                if r.kind == Kind.StringExpression then slots[sym] = r.value
+                                local sv = strval(r, slots)
+                                if sv then slots[sym] = sv
                                 else slots[sym] = nil end
                             end
                         end
@@ -1323,7 +1339,8 @@ function C.undo(ast)
                         out[#out+1] = Ast.LocalVariableDeclaration(st.symbols, exprs)
                         for li, sym in ipairs(st.symbols) do
                             local r = exprs[li]
-                            if r and r.kind == Kind.StringExpression then slots[sym] = r.value
+                            local sv = strval(r, slots)
+                            if sv then slots[sym] = sv
                             else slots[sym] = nil end
                         end
                     elseif k == Kind.FunctionCallStatement then
@@ -1334,11 +1351,15 @@ function C.undo(ast)
                         for _, a in ipairs(st.args) do args[#args+1] = rwExpr(a, slots) end
                         out[#out+1] = Ast.ReturnStatement(args)
                     elseif k == Kind.DoStatement then
-                        out[#out+1] = Ast.DoStatement(Ast.Block(rwStats(st.body.statements, {})))
+                        local inner = {}
+                        for sk, sv in pairs(slots) do inner[sk] = sv end
+                        out[#out+1] = Ast.DoStatement(Ast.Block(rwStats(st.body.statements, inner)))
                     elseif k == Kind.IfStatement then
                         local function swBlock(b)
                             if not b then return nil end
-                            return Ast.Block(rwStats(b.statements, {}))
+                            local inner = {}
+                            for sk, sv in pairs(slots) do inner[sk] = sv end
+                            return Ast.Block(rwStats(b.statements, inner))
                         end
                         local elseifs = {}
                         for _, ei in ipairs(st.elseifs or {}) do
@@ -1348,16 +1369,22 @@ function C.undo(ast)
                         out[#out+1] = Ast.IfStatement(rwExpr(st.condition, slots),
                             swBlock(st.body), elseifs, swBlock(st.elsebody))
                     elseif k == Kind.WhileStatement then
+                        local inner = {}
+                        for sk, sv in pairs(slots) do inner[sk] = sv end
                         out[#out+1] = Ast.WhileStatement(
-                            Ast.Block(rwStats(st.body.statements, {})), rwExpr(st.condition, slots))
+                            Ast.Block(rwStats(st.body.statements, inner)), rwExpr(st.condition, slots))
                     elseif k == Kind.RepeatStatement then
+                        local inner = {}
+                        for sk, sv in pairs(slots) do inner[sk] = sv end
                         out[#out+1] = Ast.RepeatStatement(rwExpr(st.condition, slots),
-                            Ast.Block(rwStats(st.body.statements, {})))
+                            Ast.Block(rwStats(st.body.statements, inner)))
                     elseif k == Kind.ForStatement then
+                        local inner = {}
+                        for sk, sv in pairs(slots) do inner[sk] = sv end
                         out[#out+1] = Ast.ForStatement(st.scope and st.id or st.id,
                             rwExpr(st.initialValue, slots), rwExpr(st.finalValue, slots),
                             rwExpr(st.incrementBy, slots),
-                            Ast.Block(rwStats(st.body.statements, {})))
+                            Ast.Block(rwStats(st.body.statements, inner)))
                     elseif k == Kind.ForInStatement then
                         local exprs = {}
                         for _, e2 in ipairs(st.expressions) do exprs[#exprs+1] = rwExpr(e2, slots) end
@@ -1548,14 +1575,25 @@ function C.undo(ast)
                         si, badSymName, tostring(st.kind), okTxt and tostring(txt):sub(1, 3000) or "?"))
                 end
             end
+            local keepMachinery = false
             for sym, role in pairs(hoistCandidates) do
-                if role ~= "helper" and role ~= "pack" and role ~= "unpackPacked"
-                    and role ~= "callFunction" then
-                    Lib.log(string.format("  [Cff] %d unrecoverable %s reference(s) (sym %s) in fn %s - devirtualization unsafe",
+                if role == "helper" then
+                    -- collectable for top-level hoisting
+                elseif role == "pack" or role == "unpackPacked" or role == "callFunction"
+                    or role == "args" or role == "table" or role == "creator"
+                    or role == "counter" then
+                    -- legitimately referenced: the rebuilt function keeps its
+                    -- signature/params, and register-file tables survive until
+                    -- the VM devirtualization pass eliminates them
+                else
+                    -- machinery param references (pos/upvals/env/spill/ret):
+                    -- keep the machinery line alive so they stay valid
+                    keepMachinery = true
+                    Lib.log(string.format("  [Cff] %d %s reference(s) (sym %s) in fn %s - keeping machinery line",
                         badCount, role, tostring(sym and sym.name), tostring(f.entryId)))
-                    return false
                 end
             end
+            M.keepMachinery = keepMachinery
         end
         return true
     end
@@ -1573,7 +1611,8 @@ function C.undo(ast)
         if v and v.kind == Kind.FunctionLiteralExpression then
             machinerySyms[l.symbol] = machinerySyms[l.symbol] or "helper"
         elseif v and v.kind == Kind.TableConstructorExpression and #v.entries == 0 then
-            machinerySyms[l.symbol] = "table"
+            -- register-file tables are kept: the rebuilt VM runtime still uses
+            -- them and the VM devirtualization pass removes them afterwards
         elseif v and v.kind == Kind.NumberExpression then
             machinerySyms[l.symbol] = "counter"
         end
@@ -1769,13 +1808,15 @@ function C.undo(ast)
     -- calls pack); the sweep must keep their references, so the symbols are
     -- removed from machinerySyms below.
     local hoistDecls = nil
-    if next(hoistCandidates) then
+    if next(hoistCandidates) and not M.keepMachinery then
         local symToIdx = {}
         for i2, l2 in ipairs(giant.lhs) do symToIdx[l2.symbol] = i2 end
         local hoist = {}
         local queue = {}
-        for sym in pairs(hoistCandidates) do
-            if not hoist[sym] then hoist[sym] = true; queue[#queue+1] = sym end
+        for sym, role3 in pairs(hoistCandidates) do
+            if role3 == "helper" then
+                if not hoist[sym] then hoist[sym] = true; queue[#queue+1] = sym end
+            end
         end
         local okHoist = true
         local seen = {}
@@ -1787,7 +1828,7 @@ function C.undo(ast)
                 local rhs = idx and giant.rhs[idx]
                 if not rhs or rhs.kind ~= Kind.FunctionLiteralExpression then
                     okHoist = false
-                    Lib.log(string.format("  [Cff] helper hoist: sym %s is not a function literal - bail",
+                    Lib.log(string.format("  [Cff] helper hoist: sym %s is not a function literal - keeping machinery line",
                         tostring(sym and sym.name)))
                     break
                 end
@@ -1799,6 +1840,9 @@ function C.undo(ast)
                             or role2 == "callFunction" then
                             hoist[n3.symbol] = true
                             queue[#queue+1] = n3.symbol
+                        elseif role2 == "creator" or role2 == "table" or role2 == "counter" then
+                            -- creators/tables/counters stay on the machinery
+                            -- line; the rebuilt body references them in place
                         else
                             okHoist = false
                         end
@@ -1807,8 +1851,9 @@ function C.undo(ast)
             end
         end
         if not okHoist then
-            Lib.log("  [Cff] helper hoist: non-function dependency - devirtualization unsafe")
-            return false
+            Lib.log("  [Cff] helper hoist: non-function dependency - keeping machinery line")
+            hoistDecls = nil
+            M.keepMachinery = true
         end
         -- topo order: helper decls must precede helpers they reference
         local deps = {}
@@ -1837,8 +1882,9 @@ function C.undo(ast)
             for sym in pairs(hoist) do place(sym) end
         end)
         if not okTopo then
-            Lib.log("  [Cff] helper hoist: " .. tostring(topoErr) .. " - devirtualization unsafe")
-            return false
+            Lib.log("  [Cff] helper hoist: " .. tostring(topoErr) .. " - keeping machinery line")
+            hoistDecls = nil
+            M.keepMachinery = true
         end
         hoistDecls = {}
         for _, sym in ipairs(order) do
@@ -1907,7 +1953,14 @@ function C.undo(ast)
         end
     end
     local bodyBlock = root.fnAst.body
-    local rootStats = sweepStats(bodyBlock.statements)
+    local rootStats
+    if M.keepMachinery then
+        -- the rebuilt body references the machinery (helpers, register file,
+        -- creators) in place: keep the machinery line and skip the sweep
+        rootStats = bodyBlock.statements
+    else
+        rootStats = sweepStats(bodyBlock.statements)
+    end
     -- hoisted helper decls go first (they may reference native item params,
     -- so they must precede the item scan but follow the item decls that the
     -- scan prepends)
@@ -1915,6 +1968,18 @@ function C.undo(ast)
         for i2 = #hoistDecls, 1, -1 do
             table.insert(rootStats, 1, hoistDecls[i2])
         end
+    end
+    if M.keepMachinery then
+        -- the machinery symbols were the wrapper's params; at chunk level they
+        -- need a declaration before the machinery assignment
+        local msyms = {}
+        for _, l2 in ipairs(giant.lhs) do
+            if l2.symbol then msyms[#msyms+1] = l2.symbol end
+        end
+        if #msyms > 0 then
+            table.insert(rootStats, 1, Ast.LocalVariableDeclaration(msyms, {}))
+        end
+        table.insert(rootStats, 2, giant)
     end
     -- declare referenced item symbols
     do
@@ -2064,6 +2129,72 @@ function C.undo(ast)
             for _, s in ipairs(leaked) do
                 dl.symbols[#dl.symbols+1] = s
             end
+        end
+    end
+    -- the CFG structuring may attach the SAME block object to several
+    -- constructs (shared paths, multi-site closures); the binding analysis
+    -- requires unique block objects, so re-encountered function-literal
+    -- bodies are deep-copied in place (symbols stay shared)
+    do
+        local memo = {}
+        local function cp(node)
+            if memo[node] then return memo[node] end
+            local t = {}
+            memo[node] = t
+            for k, v in pairs(node) do
+                if k == "symbol" then t[k] = v
+                elseif type(v) == "table" then t[k] = cp(v)
+                else t[k] = v end
+            end
+            return t
+        end
+        local seenBodies, dupBodies, seenNodes = {}, {}, {}
+        -- iterative traversal (the rebuilt AST nests deeper than the Lua
+        -- C-call recursion limit); shared nodes are visited once
+        local function markBodies(roots)
+            local stack = {}
+            for _, st in ipairs(roots) do stack[#stack+1] = st end
+            while #stack > 0 do
+                local node = table.remove(stack)
+                if type(node) == "table" and not seenNodes[node] then
+                    seenNodes[node] = true
+                    if node.kind == Kind.FunctionLiteralExpression and node.body then
+                        if seenBodies[node.body] then dupBodies[node.body] = true end
+                        seenBodies[node.body] = true
+                    end
+                    for k, v in pairs(node) do
+                        if k ~= "kind" and type(v) == "table" then stack[#stack+1] = v end
+                    end
+                end
+            end
+        end
+        markBodies(outStats)
+        if next(dupBodies) then
+            local function rewrite(roots)
+                local stack = {}
+                local rewrittenNodes = {}
+                for _, st in ipairs(roots) do stack[#stack+1] = st end
+                while #stack > 0 do
+                    local node = table.remove(stack)
+                    if type(node) == "table" and not rewrittenNodes[node] then
+                        rewrittenNodes[node] = true
+                        if node.kind == Kind.FunctionLiteralExpression and node.body
+                            and dupBodies[node.body] then
+                            local c = cp(node)
+                            for k in pairs(node) do node[k] = nil end
+                            for k, v in pairs(c) do node[k] = v end
+                        else
+                            for k, v in pairs(node) do
+                                if k ~= "kind" and type(v) == "table" then stack[#stack+1] = v end
+                            end
+                        end
+                    end
+                end
+            end
+            rewrite(outStats)
+            local n = 0
+            for _ in pairs(dupBodies) do n = n + 1 end
+            Lib.log("  [Cff] deep-copied " .. n .. " shared function body(ies) for unique-block binding")
         end
     end
     ast.body = Ast.Block(outStats)

@@ -315,7 +315,130 @@ local outAst = Ast.TopNode(Ast.Block({
 }))
 
 -- 8. unparse
-local out = DL.unparsePretty(outAst)
+local okUp, out = xpcall(function() return DL.unparsePretty(outAst) end,
+        function(e) return debug.traceback(e, 2) end)
+if not okUp then
+        io.stderr:write("[unparse error] " .. tostring(out) .. "\n")
+        if os.getenv("DBG_LEAK") then
+                pcall(function()
+                        -- find VariableExpressions referencing symbols not active
+                        -- in their lexical scope; report the statement path
+                        local active = {}
+                        local savedStack = {}
+                        local function push() savedStack[#savedStack+1] = active; local nw = {}; for k, v in pairs(active) do nw[k] = v end; active = nw end
+                        local function pop() active = savedStack[#savedStack]; savedStack[#savedStack] = nil end
+                        local function declareAll(st)
+                                if st.kind == "LocalVariableDeclaration" then
+                                        for _, s2 in ipairs(st.symbols or {}) do active[s2] = true end
+                                elseif st.kind == "ForStatement" then
+                                        if st.symbol then active[st.symbol] = true end
+                                elseif st.kind == "ForInStatement" then
+                                        for _, s2 in ipairs(st.symbols or {}) do active[s2] = true end
+                                elseif st.kind == "LocalFunctionDeclaration" then
+                                        active[st.symbol] = true
+                                        for _, s2 in ipairs(st.args or {}) do active[s2] = true end
+                                end
+                        end
+                        local function checkExpr(e, path)
+                                if type(e) ~= "table" or not e.kind then return end
+                                if (e.kind == "VariableExpression" or e.kind == "AssignmentVariable")
+                                        and e.symbol and not active[e.symbol] then
+                                        io.stderr:write("[leak] " .. path .. " symbol=" ..
+                                                tostring(e.symbol.name) .. " ptr=" ..
+                                                tostring(e.symbol):match("0x%x+") .. "\n")
+                                end
+                                for _, f in ipairs({ "lhs", "rhs", "base", "index", "condition",
+                                        "true_value", "false_value", "initialValue", "finalValue",
+                                        "incrementBy" }) do
+                                        local c = e[f]
+                                        if type(c) == "table" then
+                                                if c.kind then checkExpr(c, path .. "/" .. f)
+                                                else
+                                                        for _, it in ipairs(c) do
+                                                                if type(it) == "table" and it.kind then
+                                                                        checkExpr(it, path .. "/" .. f)
+                                                                end
+                                                        end
+                                                end
+                                        end
+                                end
+                                for _, f in ipairs({ "args", "expressions" }) do
+                                        for _, it in ipairs(e[f] or {}) do
+                                                if type(it) == "table" and it.kind then
+                                                        checkExpr(it, path .. "/" .. f)
+                                                end
+                                        end
+                                end
+                        end
+                        local function checkStat(st, path)
+                                declareAll(st)
+                                for _, f in ipairs({ "lhs", "rhs", "base", "index", "condition",
+                                        "true_value", "false_value", "initialValue", "finalValue",
+                                        "incrementBy" }) do
+                                        local c = st[f]
+                                        if type(c) == "table" then
+                                                if c.kind then checkExpr(c, path .. "/" .. f)
+                                                else
+                                                        for _, it in ipairs(c) do
+                                                                if type(it) == "table" and it.kind then
+                                                                        checkExpr(it, path .. "/" .. f)
+                                                                end
+                                                        end
+                                                end
+                                        end
+                                end
+                                for _, f in ipairs({ "args", "expressions" }) do
+                                        for _, it in ipairs(st[f] or {}) do
+                                                if type(it) == "table" and it.kind then
+                                                        checkExpr(it, path .. "/" .. f)
+                                                end
+                                        end
+                                end
+                                if st.kind == "IfStatement" then
+                                        checkExpr(st.condition, path .. "/cond")
+                                        if st.body then
+                                                push()
+                                                for _, s2 in ipairs(st.body.statements or {}) do checkStat(s2, path .. "/then") end
+                                                pop()
+                                        end
+                                        for ei, e2 in ipairs(st.elseifs or {}) do
+                                                checkExpr(e2.condition, path .. "/elseif" .. ei .. "/cond")
+                                                push()
+                                                for _, s2 in ipairs(e2.body.statements or {}) do checkStat(s2, path .. "/elseif" .. ei) end
+                                                pop()
+                                        end
+                                        if st.elsebody then
+                                                push()
+                                                for _, s2 in ipairs(st.elsebody.statements or {}) do checkStat(s2, path .. "/else") end
+                                                pop()
+                                        end
+                                        return
+                                end
+                                local sub = st.body and st.body.statements
+                                if sub then
+                                        push()
+                                        for _, s2 in ipairs(sub) do checkStat(s2, path .. "/body") end
+                                        pop()
+                                end
+                        end
+                        -- predeclare the root local list first
+                        for _, st in ipairs(rootDec.statements) do
+                                if st.kind == "LocalVariableDeclaration" then
+                                        for _, s2 in ipairs(st.symbols or {}) do active[s2] = true end
+                                end
+                        end
+                        for i, st in ipairs(rootDec.statements) do
+                                if st.kind == "ForStatement" and st.symbol then
+                                        io.stderr:write("[for] stmt" .. i .. " control=" ..
+                                                tostring(st.symbol.name) .. " ptr=" ..
+                                                tostring(st.symbol):match("0x%x+") .. "\n")
+                                end
+                                checkStat(st, "root/stmt" .. i)
+                        end
+                end)
+        end
+        os.exit(1)
+end
 local of = io.open(outputPath, "wb")
 of:write(out)
 of:close()
