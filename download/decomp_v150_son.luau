@@ -12,5 +12,3 @@ elseif getgenv().EXECUTING == "true" then
 	warn("There is already an execution in progress. Please wait before executing another script.")
 	return
 end
-
-error("devirt: index b'debug' (at 96:18855)")

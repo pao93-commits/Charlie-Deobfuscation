@@ -1,0 +1,1 @@
+function(T,T,T,T,T)return function(T,T,T,T,I)local I=T[1];local U=T[2];local l=T[3];local z=T[4];local w=T[5];return function()local T=1;while true do if T<=0 then return;else I[6][I[5]]=true;local I=U[6][U[5]][nil];l[6][l[5]](298740376,4);z[6][z[5]]=309743623;w[6][w[5]]();T=0;end;end;end;end;end

@@ -1,0 +1,1 @@
+function(T,T,I,U,l,z,w,_,h,j)if l<=181 then local p,E=U+(j-128)*128,z+2;return 138,p,I;elseif l<=182 then local l,z,p=_[3],_[4],_[5];local E,W=l+z,z<=0;z,l=E>=p,E<=p;p=W and z or not W and l;_[3]=E;if p then return 172,U,E;else return 87,U,I;end;else j[2+I]=T;j[1+I]=h;j[3+I]=w;return 41,U,I;end;end

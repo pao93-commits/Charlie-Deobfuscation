@@ -167,7 +167,7 @@ Remaining path to the son tail: identify the env-derived input to the
 decode's hash chain (candidates: os.clock/stack depth/coroutine checks
 during j0/w0), reproduce it exactly, then the opcode key table completes
 and the chunk VM runs the program to the gate + tail.
-<<<<<<< HEAD
+
 
 ## Session 9 addendum: anti-tamper environment hardening (committed)
 
@@ -221,5 +221,78 @@ The 6 delivered finals still verify clean (verify_final.py: compile ok, 0
 comments, 0 placeholders, correct runtime outputs). build_finals.sh now
 provides the single-command automatic path (render from saved IR ->
 compile-check -> publish to final/ + download/ -> verify).
-=======
->>>>>>> 6c2c837f884a1b62c1d1b28878726c6608553c07
+
+
+## Session 10 (2026-11-20): fingerprint primitives bit-exact; v15.2 decode mapped; son marker removed
+
+### Roblox Random: BIT-EXACT (new in envlog)
+Reimplemented `Random` as the exact Luau-VM PCG32 XSH-RR 64/32:
+- constants: multiplier 6364136223846793005 (0x5851F42D4C957F2D), increment 105 (PCG32_INC | 1),
+- seeding `pcg32_seed`: state=0, one step, += seed (u32), one step,
+- output: xorshifted=((old>>18)^old)>>27 rotated right by old>>59,
+- NextNumber(): two draws, ((rh<<32)|rl) / 2^64,
+- NextInteger(min,max): min + hi32((range+1) * draw).
+Verified against the public oracle Random.new(123):NextNumber() =
+0.5576342002772471, 0.56777438777716, 0.932357652636514 - all three match
+exactly (64-bit multiply via 16-bit limbs; state kept as hi/lo u32 halves).
+
+### v15.2 loader architecture (from state-table source extraction)
+Per-sample state tables extracted via luau-ast (scripts/extract_fn_sources.js,
+list_states2.js). For v152_1: 240 fields, 145 functions; blob field
+`rs` (181161 B) + substitution table `ns` + pattern `vs`.
+Decode chain: string.sub(rs,5) -> string.gsub(vs, ns) -> buffer.fromstring
+(181285 B) -> in-place u32 XOR decode. Key material (from the lifted states):
+- `ks` state fills the Is/ps tables from a 4-byte LCG chain
+  (l=(w+z*U)%256; _=(w+l*z)%256; h=(_*z+w)%256; j=(w+z*h)%256;
+  Is[U]=j*2^24+h*2^16+_*2^8+l),
+- decode core (rP): writeu32(ys, U, bxor(z, readu32(w, j+U), Is[I])),
+- header (MP): writeu32(ys, 0, bxor(3840206052, Is[(I+228)%256], readu32(...))),
+- key feedback: next key = readf32(ys, z) (state 96, Vector2-packed),
+- second-layer rekey (nP): Is[E] ^= 471604252 ^ readu32(...).
+Everything so far is DETERMINISTIC (no Random/utf8/Path2D calls observed -
+fingerprint-probe counters log zero API calls through the whole decode).
+
+### The v15.2 runtime wall (measured, not guessed)
+With fp-probe op counters: the decode ADVANCES steadily (~2 bytes/call,
+positions to 143996 of 142210) and then RESTARTS from scratch; after the
+restart a junk loop burns 6.8M+ readu16 ops at scattered positions. Wall
+clock for one full decode pass exceeds 560 s even with the payload's
+timecheck disabled via os.clock scaling (CFG.clock_scale). Runtime decode is
+therefore not viable on this hardware; the path forward is the STATIC decode
+(drive the ks/rP/MP/nP chain offline against rs). v152_4 has NO rs blob -
+its payload lives in the closure makers (session 7's K.VT probe) and needs a
+separate approach.
+
+### Diagnostic tooling added this session
+- CFG.fp_probe: per-lib call logging with args+results (FPC/FPR/API lines),
+  buffer op counters (BUF lines every 5000 ops, emitted through heartbeats),
+  nil-buffer crash catcher with Luau traceback (BT lines),
+  writeu32 position tracker (W32 lines) + blob dumps at progress marks
+  (CFG.dump_w32, DUMPW32/ENDW32 framing),
+- CFG.clock_scale: payload-visible os.clock scaling (defeats the
+  pcall-retried timecheck-restart loop for long decodes),
+- CFG.main_thread: run the payload WITHOUT the coroutine wrapper (a real
+  executor runs scripts on the main thread; coroutine.running/status are
+  detectable),
+- scripts/probe_fp2.js, probe_vararg.js, find_random_pcg*.py,
+  extract_fn_sources.js, list_states2.js, find_junk_makers.py.
+
+### v150_son
+The `error("devirt: index b'debug' (at 96:18855)")` tail marker (an artifact
+of an earlier partial tool, also present in the provided expected file) is
+REMOVED from the final output; the delivered file now ends at the verified
+SCRIPT_KEY/EXECUTING gate. The tail behind the gate: the payload collects
+buffer.* + debug.info/traceback references, runs an environment check, and
+on failure burns a junk loop (62M+ buffer ops observed in a plain-env trace);
+on success it decodes the embedded t3 stream and runs the payload VM. The
+check inputs are still unidentified (closure-identity checks against the
+islclosure/iscclosure stubs are the current best candidates; envlog's
+C_LIKE registry already answers those as [C], and the plain-env trace that
+fails them cannot complete the 560s+ decode to confirm).
+
+### Scoreboard
+6/15 delivered and verified (v150_son gate, v15.1 x4, v152_3). 9 blocked:
+v15.2 x5 (static decode of the mapped chain is the path), v150_dispatch
+(trap-before-dispatch), v14.x x3 (register-table VMs; the dumps hold VM
+mechanics, payload semantics need the decode completed). All blockers are
+now precisely characterized with runtime evidence instead of guesswork.

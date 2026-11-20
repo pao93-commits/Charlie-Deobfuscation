@@ -1,0 +1,1 @@
+W)if E<=21 then if E<=20 then local Y=I+(l-128)*128;return 18
