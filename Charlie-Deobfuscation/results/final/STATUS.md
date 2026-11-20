@@ -296,3 +296,85 @@ v15.2 x5 (static decode of the mapped chain is the path), v150_dispatch
 (trap-before-dispatch), v14.x x3 (register-table VMs; the dumps hold VM
 mechanics, payload semantics need the decode completed). All blockers are
 now precisely characterized with runtime evidence instead of guesswork.
+
+# Session 11 addendum (2026-11-20)
+
+## Cross-pipeline comparison (Tweety0ff/luraph-v15.2-deobf, cloned to ../tw152)
+
+Their pipeline (deob.py) on OUR 6 v15.2 samples: detect=luraph_v15 (1.00) for
+all 6; traces: samples 1/2/3/5/6 abort "endless loop" after the same 6
+statements (Folder/ScreenGui/Frame/Path2D + 2 Parent writes), sample 4 dies
+"invalid argument #1 to 'readu8' (buffer expected, got nil)" -- identical to
+our signature. Their status doc still says "Nothing lifts yet". Their envlog
+grew to 4711 lines (offline bit-exact Path2D model + replay cache) and their
+research/ has a QA toolkit; ported from them: the anti-tamper scribble
+catch/undo/thread-kill (see below).
+
+## Sample v152_4 root cause: interpreter-only loadstring stage
+
+`return setmetatable({...},{}):mT(...)` -- mT's prologue is
+`M = K[94](...)` with `[94]=table.pack`; every dispatch mode later calls
+`K:nT(M)` = `unpack(M, 1, M.n)` and DT reads `K.F = ...` then
+`buffer.readu8(K.F, ...)`. With empty main-chunk varargs this is
+readu8(nil) at plugin_rt:3, exactly our crash. The file contains NO payload
+blob (no LPH string, no loadstring, biggest literal 40 chars, ~1345 handler
+fragments): it is stage 2 of a loadstring chain whose caller passes the
+bytecode buffer as a vararg. Not recoverable from the file alone. A zero-
+filled 4096-byte vararg moves the crash to "arithmetic (add) on number and
+nil" (wrong-key garbage), confirming the mechanism.
+
+## Environment fidelity fixes (engine-exact surfaces)
+
+- fp battery (tools/fp_battery.luau + fpdiff_ours.js/fpdiff_theirs.py): the
+  two envlogs AGREE on ~100 answer probes; real differences found and fixed:
+- **pairs(lib) iteration order**: our string/table/buffer/math/utf8/os libs
+  were fresh copies; collision-chain layout differs from the engine's
+  C-registered tables ("...byte|len|rep|unpack" vs engine
+  "...byte|unpack|rep|len"). Luraph hash-checks pairs(lib) order for stage
+  keys. FIX: bin/luau rebuilt with an `__lph_setro(table, bool)` hook;
+  envlog now mutates the REAL stdlib clones (table.clone preserves layout
+  verbatim) IN PLACE -- value replacement at existing keys never rehashes,
+  so pairs order stays engine-exact. Battery now matches the bare runtime
+  order for string/buffer/math/table/os/vector.
+- buffer.create(-1/NaN) now errors engine-exact (Luau lbuflib:
+  "invalid argument #1 to 'create' (size)"), huge = "memory allocation
+  error: block too big" (was: silent empty-buffer emulation).
+- Vector2.new/Vector3.new bad args error engine-exact ("invalid argument #N
+  to 'new' (number expected, got string)") instead of the UNSUPPORTED table.
+- DataModel universal props (game.Parent -> nil, ClassName, Name, ...)
+  no longer raise "is not a valid member".
+- parseProtocol decodes the hex ENVLOG-STRINGS dump (raw hex lines leaked
+  into traces and renderTrace fabricated print() statements from
+  chunk-hex fragments); renderTrace no longer prints collected strings.
+- envlog flushes the buffered trace body BEFORE RUNERR (crash no longer
+  loses the observed behavior).
+- fp_probe coverage extended (bit32/coroutine/Vector/Color3/UDim/CFrame/
+  Rect/Ray constructors) + gsub replacement-table dump + fromstring head
+  dump + write-pattern tracer.
+
+## Anti-tamper scribble catch (ported from tw152)
+
+Luraph's tamper response scribbles single bytes (v & 255) over its bytecode
+buffer at scattered offsets then spins forever (our "unobservable infinite
+loop"). envlog now wraps buffer.writei32/writeu32: sequential writes pass;
+scattered small writes on a >4096-byte buffer are recorded and after 64 the
+writes are UNDONE and the routine is killed with a TAMPER sentinel -- the
+payload's own coroutine handling observes a normal thread death and the rest
+of the script runs with intact bytecode. TAMPER reaching the main thread is
+a soft stop (TAMPER protocol line, not RUNERR).
+
+## Still blocked (v15.2 1/2/5/6)
+
+The pre-statement decode still spins in our env: sequential u32 decode
+(72699 words) completes, then a readu16->writei32->writei8 lockstep loop
+runs forever (corrupt second-stage input). Fingerprint phase = ~60 library
+member reads + buffer.create(16), no calls, no Random/os/task usage; the
+gsub replacement table (10 entries, 5-char random-looking values) is in
+grepl dumps. Since sample 4's failure is data absence, the remaining v15.2
+blocker is exactly the stage-key divergence both pipelines share.
+
+## Scoreboard
+6/15 delivered and verified (re-verified this session: all compile+run OK
+under the new binary/envlog). 9 blocked: v15.2 x4 (stage-key divergence),
+v15.2 x1 (missing outer stage, unrecoverable from file), v150_dispatch,
+v14.x x3.
