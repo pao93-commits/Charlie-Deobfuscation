@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""build_luau_ours.py -- build bin/luau from Luau source with OUR patches:
+
+1. vector metatable left writable (lveclib.cpp) -- same as Tweety0ff's
+   build_luau.py; envlog installs Roblox's Vector3 members on it.
+2. Repl.cpp registers a global `__lph_setro(table, readonly)` hook so
+   envlog.luau can unlock the REAL stdlib tables, replace specific members
+   in place (caps, deterministic random, clock scaling) and re-lock them.
+   In-place value replacement preserves pairs() iteration order -- a fresh
+   copy of a library iterates in a DIFFERENT order, and Luraph's anti-tamper
+   hash-checks walk pairs(lib) order to build stage keys.
+"""
+import os
+import shutil
+import subprocess
+import sys
+
+SRC = sys.argv[1] if len(sys.argv) > 1 else "/tmp/lsrc"
+BIN = "/home/z/my-project/Charlie-Deobfuscation/luraph-deob/bin"
+
+FREEZE = '    lua_setreadonly(L, -1, true);\n    lua_pop(L, 1); // pop the metatable\n'
+PATCHED = '    // deobf: left writable, envlog.luau adds Roblox\'s Vector3 members\n    lua_pop(L, 1); // pop the metatable\n'
+
+REPL_ANCHOR = '''    static const luaL_Reg funcs[] = {
+        {"loadstring", lua_loadstring},
+        {"collectgarbage", lua_collectgarbage},
+'''
+REPL_PATCHED = '''    static const luaL_Reg funcs[] = {
+        {"__lph_setro", lphsetro},
+        {"loadstring", lua_loadstring},
+        {"collectgarbage", lua_collectgarbage},
+'''
+REPL_SCOPE_ANCHOR = 'void setupState(lua_State* L)\n{'
+REPL_SCOPE_PATCHED = '''// deobf hook: unlock/lock a table (envlog mutates REAL stdlib tables in
+// place -- value replacement preserves pairs() iteration order, a fresh
+// copy does not; Luraph hash-checks pairs(lib) order for stage keys)
+static int lphsetro(lua_State* L)
+{
+    luaL_checktype(L, 1, LUA_TTABLE);
+    lua_setreadonly(L, 1, lua_toboolean(L, 2) != 0);
+    return 0;
+}
+
+void setupState(lua_State* L)
+{'''
+
+
+def patch_vector(src):
+    path = os.path.join(src, "VM", "src", "lveclib.cpp")
+    text = open(path, encoding="utf-8").read()
+    if PATCHED in text:
+        print("[*] vector patch already applied")
+        return
+    if text.count(FREEZE) != 1:
+        sys.exit("[!] lveclib.cpp changed upstream")
+    open(path, "w", encoding="utf-8", newline="\n").write(text.replace(FREEZE, PATCHED))
+    print("[+] vector patch applied")
+
+
+def patch_repl(src):
+    path = os.path.join(src, "CLI", "src", "Repl.cpp")
+    text = open(path, encoding="utf-8").read()
+    if "__lph_setro" in text:
+        print("[*] repl patch already applied")
+        return
+    if text.count(REPL_ANCHOR) != 1 or text.count(REPL_SCOPE_ANCHOR) != 1:
+        sys.exit("[!] Repl.cpp changed upstream")
+    text = text.replace(REPL_SCOPE_ANCHOR, REPL_SCOPE_PATCHED)
+    text = text.replace(REPL_ANCHOR, REPL_PATCHED)
+    open(path, "w", encoding="utf-8", newline="\n").write(text)
+    print("[+] repl patch applied")
+
+
+def main():
+    patch_vector(SRC)
+    patch_repl(SRC)
+    build = os.path.join(SRC, "build-ours")
+    if not os.path.isdir(os.path.join(build, "CMakeFiles")):
+        subprocess.run(["cmake", "-S", SRC, "-B", build, "-DCMAKE_BUILD_TYPE=Release",
+                        "-DLUAU_BUILD_TESTS=OFF",
+                        "-DCMAKE_C_FLAGS_RELEASE=-O2 -DNDEBUG",
+                        "-DCMAKE_CXX_FLAGS_RELEASE=-O2 -DNDEBUG"], check=True)
+    subprocess.run(["cmake", "--build", build, "--target", "Luau.Repl.CLI", "Luau.Ast.CLI",
+                    "--parallel", str(os.cpu_count() or 2)], check=True)
+    for f in ("luau", "luau-ast"):
+        srcf = os.path.join(build, f)
+        dst = os.path.join(BIN, f + ".new")
+        shutil.copy2(srcf, dst)
+        os.chmod(dst, 0o755)
+    print("[+] built; binaries at bin/luau.new bin/luau.new-ast")
+
+
+if __name__ == "__main__":
+    main()
