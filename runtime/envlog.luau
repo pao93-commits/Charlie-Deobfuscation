@@ -73,6 +73,15 @@ function markline(name)
 end
 
 function heartbeat()
+        local bj = {}
+        if __BUFOPS then
+                local tot = 0
+                for k, v in pairs(__BUFOPS) do bj[#bj + 1] = k .. "=" .. v; tot += v end
+                if tot ~= (__LASTBUF or -1) then
+                        __LASTBUF = tot
+                        rawPrint("\0" .. MARK .. "-BUF " .. table.concat(bj, " ") .. "\n")
+                end
+        end
         rawPrint("\0" .. MARK .. "-HB\n" .. string.rep(" ", 16384) .. "\n")
 end
 
@@ -1202,6 +1211,8 @@ ENV = {}
 -- silent and the end-of-run dump never fires. The runner still calls env
 -- entry points (stdlib caps, executor stubs); counting those calls and dumping
 -- at milestones captures the runner's protos while they are live.
+local __BUFOPS = nil
+local __BUFTOT = 0
 local __DUMPFIRED = {}
 local function milestoneDump(tag, n)
         if n == 200 or n == 600 or n == 1800 or n == 5400 or n == 16200 then
@@ -1225,6 +1236,26 @@ local function makeEnv()
         end
         ENV._G = ENV
         ENV._VERSION = "Luau"
+
+        -- clock scaling (CFG.clock_scale): the payload's timecheck() errors when
+        -- os.clock() exceeds the budget, and the payload pcall-RETRIES the whole
+        -- decode -- so any budget below the decode time loops forever. Scaling
+        -- the payload-visible clock lets long decodes finish inside the budget.
+        -- The harness's own timecheck reads the shield env's os directly and is
+        -- NOT affected.
+        if CFG.clock_scale then
+                local realClock = (std.os and std.os.clock) or os.clock
+                local scale = tonumber(CFG.clock_scale) or 0.1
+                local slowOs = {}
+                for k, v in pairs(std.os or {}) do slowOs[k] = v end
+                slowOs.clock = function()
+                        local okc, c = pcall(realClock)
+                        if okc then return c * scale end
+                        return 0
+                end
+                C_LIKE[slowOs.clock] = "clock"
+                ENV.os = slowOs
+        end
 
         -- executor-standard getgenv FIRST (it doubles as the harness-state
         -- channel): the chunk env itself must stay free of tool-specific
@@ -1702,70 +1733,141 @@ local function makeEnv()
                         return fn
                 end
         end
-        -- Random class (Roblox): deterministic PRNG stub with the common surface
-        ENV.Random = {
-                new = function(seed)
-                        if seed ~= nil and type(seed) ~= "number" then
-                                error("bad argument #1 to 'new' (number expected, got " .. typeof(seed) .. ")", 2)
-                        end
-                        local s = (tonumber(seed) or 0) % 2147483647
-                        if s <= 0 then s = s + 2147483646 end
-                        local st = s
-                        local function nxt()
-                                st = (st * 48271) % 2147483647
-                                return st / 2147483647
-                        end
-                        local obj = {}
-                        obj.NextNumber = function(self, a, b)
-                                if a == nil and b == nil then return nxt() end
-                                a = tonumber(a) or 0
-                                b = tonumber(b) or 1
-                                if b < a then a, b = b, a end
-                                return a + nxt() * (b - a)
-                        end
-                        obj.NextInteger = function(self, a, b)
-                                a = tonumber(a) or 0
-                                b = tonumber(b) or 1
-                                if b < a then a, b = b, a end
-                                return math.floor(a + nxt() * (b - a + 1))
-                        end
-                        obj.NextFloat = function(self, a, b)
-                                if a == nil and b == nil then return nxt() end
-                                a = tonumber(a) or 0
-                                b = tonumber(b) or 1
-                                if b < a then a, b = b, a end
-                                return a + nxt() * (b - a)
-                        end
-                        obj.NextUnitVector = function(self)
-                                -- uniform point on the unit sphere (Marsaglia method)
-                                local x, y, z
-                                while true do
-                                        x = nxt() * 2 - 1
-                                        y = nxt() * 2 - 1
-                                        local d = x * x + y * y
-                                        if d < 1 then break end
+        -- Random class (Roblox): BIT-EXACT PCG32 XSH-RR 64/32, Luau VM scheme
+        -- (PCG32_INC=105; pcg32_seed: state=0, step, +seed, step; verified
+        -- against Random.new(123):NextNumber() oracle 0.5576342002772471,
+        -- 0.56777438777716, 0.932357652636514). 64-bit state kept as (hi, lo)
+        -- 32-bit halves; all arithmetic in exact 16-bit limbs.
+        do
+                local MH, ML = 0x5851F42D, 0x4C957F2D -- 6364136223846793005 hi/lo
+                local band, rrotate, floor = bit32.band, bit32.rrotate, math.floor
+
+                -- multiply (ah,al)*(bh,bl) mod 2^64 -> (hi, lo); exact via limbs
+                local function mul64(ah, al, bh, bl)
+                        local a0, a1 = al % 0x10000, floor(al / 0x10000)
+                        local a2, a3 = ah % 0x10000, floor(ah / 0x10000)
+                        local b0, b1 = bl % 0x10000, floor(bl / 0x10000)
+                        local b2, b3 = bh % 0x10000, floor(bh / 0x10000)
+                        local p0 = a0 * b0
+                        local p1 = a0 * b1 + a1 * b0
+                        local p2 = a0 * b2 + a1 * b1 + a2 * b0
+                        local p3 = a0 * b3 + a1 * b2 + a2 * b1 + a3 * b0
+                        local r0 = p0 % 0x10000
+                        local c0 = floor(p0 / 0x10000)
+                        local r1 = (p1 + c0) % 0x10000
+                        local c1 = floor((p1 + c0) / 0x10000)
+                        local r2 = (p2 + c1) % 0x10000
+                        local c2 = floor((p2 + c1) / 0x10000)
+                        local r3 = (p3 + c2) % 0x10000
+                        return r3 * 0x10000 + r2, r1 * 0x10000 + r0
+                end
+
+                -- 64-bit xor via 16-bit quarters: x = a + b - 2*(a and b)
+                local function xor32(x, y)
+                        local x0, x1 = x % 0x10000, floor(x / 0x10000)
+                        local y0, y1 = y % 0x10000, floor(y / 0x10000)
+                        local z0 = x0 + y0 - 2 * band(x0, y0)
+                        local z1 = x1 + y1 - 2 * band(x1, y1)
+                        return z1 * 0x10000 + z0
+                end
+
+                -- state (hi, lo) >> n (n < 32) -> (hi', lo')
+                local function shr32(hi, lo, n)
+                        local p = 2 ^ (32 - n)
+                        return floor(hi / 2 ^ n), (hi % 2 ^ n) * p + floor(lo / 2 ^ n)
+                end
+
+                local function step(s)
+                        local hi, lo = s[1], s[2]
+                        -- new = old * MUL + 105 (mod 2^64)
+                        local nh, nl = mul64(hi, lo, MH, ML)
+                        nl = nl + 105
+                        if nl >= 0x100000000 then nl = nl - 0x100000000; nh = nh + 1 end
+                        if nh >= 0x100000000 then nh = nh - 0x100000000 end
+                        s[1], s[2] = nh, nl
+                        -- output: xorshifted = ((old>>18) ^ old) >> 27; rot = old>>59
+                        local th, tl = shr32(hi, lo, 18)
+                        local uh, ul = xor32(th, hi), xor32(tl, lo)
+                        local wh, wl = shr32(uh, ul, 27)
+                        local rot = floor(hi / 2 ^ 27)
+                        return rrotate(wl, rot)
+                end
+
+                ENV.Random = {
+                        new = function(seed)
+                                if seed ~= nil and type(seed) ~= "number" then
+                                        error("bad argument #1 to 'new' (number expected, got " .. typeof(seed) .. ")", 2)
                                 end
-                                local f = math.sqrt(1 - x * x - y * y)
-                                z = 1 - 2 * nxt()
-                                return ENV.Vector3.new(x * f, y * f, z)
-                        end
-                        obj.Shuffle = function(self, list)
-                                if type(list) ~= "table" then error("bad argument #1 to 'Shuffle' (table expected)", 2) end
-                                for i = #list, 2, -1 do
-                                        local j = math.floor(nxt() * i) + 1
-                                        list[i], list[j] = list[j], list[i]
+                                local sd = floor(tonumber(seed) or 0) % 0x100000000
+                                local s = { 0, 0 }
+                                step(s)
+                                s[2] = s[2] + sd
+                                if s[2] >= 0x100000000 then s[2] = s[2] - 0x100000000; s[1] = s[1] + 1 end
+                                if s[1] >= 0x100000000 then s[1] = s[1] - 0x100000000 end
+                                step(s)
+                                local obj = {}
+                                obj.NextNumber = function(self, a, b)
+                                        if a == nil and b == nil then
+                                                local rl = step(s)
+                                                local rh = step(s)
+                                                return rh / 0x100000000 + rl / 0x10000000000000000
+                                        end
+                                        if b == nil then a, b = 0, a end
+                                        if b < a then a, b = b, a end
+                                        local rl = step(s)
+                                        local rh = step(s)
+                                        return a + (rh / 0x100000000 + rl / 0x10000000000000000) * (b - a)
                                 end
-                                return list
-                        end
-                        obj.Clone = function(self) return ENV.Random.new(st) end
-                        obj.__index = obj
-                        for ok2, ov2 in pairs(obj) do
-                                if type(ov2) == "function" and C_LIKE[ov2] == nil then C_LIKE[ov2] = ok2 end
-                        end
-                        return setmetatable({}, obj)
-                end,
-        }
-        setmetatable(ENV.Random, { __call = function(_, seed) return ENV.Random.new(seed) end })
+                                obj.NextInteger = function(self, a, b)
+                                        a = tonumber(a) or 0
+                                        b = tonumber(b) or 1
+                                        if b < a then a, b = b, a end
+                                        local range = floor(b) - floor(a)
+                                        if range > 2147483647 then error("interval is too large", 2) end
+                                        local d = step(s)
+                                        -- x = (range+1) * d (64-bit exact), return a + hi32(x)
+                                        local ph = mul64(0, range + 1, 0, d)
+                                        return floor(a) + ph
+                                end
+                                obj.NextFloat = function(self, a, b)
+                                        return obj.NextNumber(self, a, b)
+                                end
+                                obj.NextUnitVector = function(self)
+                                        -- uniform over the unit sphere (cube rejection)
+                                        while true do
+                                                local x = obj.NextNumber(self, -1, 1)
+                                                local y = obj.NextNumber(self, -1, 1)
+                                                local z = obj.NextNumber(self, -1, 1)
+                                                local m = x * x + y * y + z * z
+                                                if m > 0 and m <= 1 then
+                                                        local f = 1 / math.sqrt(m)
+                                                        return ENV.Vector3.new(x * f, y * f, z * f)
+                                                end
+                                        end
+                                end
+                                obj.Shuffle = function(self, list)
+                                        if type(list) ~= "table" then error("bad argument #1 to 'Shuffle' (table expected)", 2) end
+                                        for i = #list, 2, -1 do
+                                                local j = obj.NextInteger(self, 0, i - 1)
+                                                list[i + 1], list[j + 1] = list[j + 1], list[i + 1]
+                                        end
+                                        return list
+                                end
+                                obj.Clone = function(self)
+                                        local c = ENV.Random.new(0)
+                                        c.__state[1], c.__state[2] = s[1], s[2]
+                                        return c
+                                end
+                                obj.__index = obj
+                                obj.__state = s
+                                for ok2, ov2 in pairs(obj) do
+                                        if type(ov2) == "function" and C_LIKE[ov2] == nil then C_LIKE[ov2] = ok2 end
+                                end
+                                return setmetatable({}, obj)
+                        end,
+                }
+                setmetatable(ENV.Random, { __call = function(_, seed) return ENV.Random.new(seed) end })
+        end
 
         -- frozen-library lookalike: anti-tamper checkLibraryTable expects the
         -- Roblox datatype CLASS tables to be frozen with the exact locked
@@ -2081,6 +2183,231 @@ local function makeEnv()
                 if type(ENV.os) == "table" then ENV.os = readLogLib(ENV.os, "os") end
                 ENV.task = readLogLib(ENV.task, "task")
                 ENV.utf8 = readLogLib(ENV.utf8, "utf8")
+        end
+
+        -- fingerprint probe (CFG.fp_probe): log CALLS with args+results for
+        -- every env surface the anti-tamper fingerprint may consume. Value
+        -- logging is bounded (300 calls) and escaped; wrappers keep behavior
+        -- identical (same results, C_LIKE re-registered).
+        if CFG.fp_probe then
+                local FPN = { n = 0 }
+                local fpesc = function(s)
+                        return (string.gsub(s, "[%c\\]", function(c) return string.format("\\%03d", string.byte(c)) end))
+                end
+                local fpdesc = function(v)
+                        local t = type(v)
+                        if t == "string" then
+                                local s = #v > 48 and v:sub(1, 48) .. "..." or v
+                                return "s(" .. #v .. "):" .. fpesc(s)
+                        elseif t == "number" then return "n:" .. tostring(v)
+                        elseif t == "boolean" then return "b:" .. tostring(v)
+                        elseif t == "buffer" then return "buf#" .. tostring(buffer.len(v))
+                        elseif t == "table" or t == "userdata" then return t
+                        elseif t == "function" then return "f"
+                        else return t
+                        end
+                end
+                local fplog = function(name, args, results)
+                        if FPN.n >= 300 then return end
+                        FPN.n += 1
+                        rawPrint("\0" .. MARK .. "-FPC " .. name .. "(" .. args .. ") -> " .. results .. "\n")
+                end
+                local fpread = function(name)
+                        if FPN.n >= 300 then return end
+                        FPN.n += 1
+                        rawPrint("\0" .. MARK .. "-FPR " .. name .. "\n")
+                end
+                local packfn = std.table.pack
+                local unpackfn = std.unpack
+                local wrapfn = function(orig, name)
+                        if type(name) == "string" and (name:match("^buffer%.") or name:match("^Random:") or name:match("^utf8%.") or name:match("^Instance%.") or name:match("^math%.") or name:match("^os%.")) then
+                                -- cheap op counter (dumped in the FORCE line)
+                                if not __BUFOPS then __BUFOPS = {} end
+                                local cntKey = name
+                                local counted = orig
+                                __BUFTOT = (__BUFTOT or 0)
+                                orig = function(...)
+                                        __BUFOPS[cntKey] = (__BUFOPS[cntKey] or 0) + 1
+                                        local tot = __BUFTOT + 1
+                                        __BUFTOT = tot
+                                        if tot % 5000 == 0 then
+                                                local bj = {}
+                                                for k, v in pairs(__BUFOPS) do bj[#bj + 1] = k .. "=" .. v end
+                                                rawPrint("\0" .. MARK .. "-BUF " .. tot .. " " .. table.concat(bj, " ") .. "\n")
+                                        end
+                                        return counted(...)
+                                end
+                        end
+                        if type(name) == "string" and (name:match("^Random:") or name:match("^utf8%.")) then
+                                -- fingerprint primitives: log args+results (bounded)
+                                local fcnt = { n = 0 }
+                                return function(...)
+                                        fcnt.n += 1
+                                        if fcnt.n <= 2000 then
+                                                local nn = select("#", ...)
+                                                local a = {}
+                                                for i = 1, math.min(nn, 6) do a[i] = fpdesc((select(i, ...))) end
+                                                local r = packfn(orig(...))
+                                                local rr = {}
+                                                for i = 1, math.min(r.n, 6) do rr[i] = fpdesc(r[i]) end
+                                                rawPrint("\0" .. MARK .. "-API " .. name .. "(" .. table.concat(a, ",") .. ") -> " .. table.concat(rr, ",") .. "\n")
+                                                return unpackfn(r, 1, r.n)
+                                        end
+                                        return orig(...)
+                                end
+                        end
+                        if type(name) == "string" and name:match("^buffer%.writeu32$") then
+                                -- position tracker: every 500th call, log the write
+                                -- position (advancing = real decode; looping = junk)
+                                -- DUMP points: capture the decoded blob at progress
+                                -- marks (CFG.dump_w32 = "100000,147000,...")
+                                local wcnt = { n = 0 }
+                                local dumpAt = {}
+                                if CFG.dump_w32 then
+                                        for d in string.gmatch(tostring(CFG.dump_w32), "[^,]+") do
+                                                dumpAt[tonumber(d)] = true
+                                        end
+                                end
+                                return function(buf, pos, val)
+                                        wcnt.n += 1
+                                        if dumpAt[wcnt.n] then
+                                                local okd, s = pcall(buffer.tostring, buf)
+                                                if okd then
+                                                        rawPrint("\0" .. MARK .. "-DUMPW32 c" .. wcnt.n .. " size" .. #s .. "\n")
+                                                        print(s)
+                                                        rawPrint("\0" .. MARK .. "-ENDW32\n")
+                                                end
+                                        end
+                                        if wcnt.n % 500 == 0 then
+                                                rawPrint("\0" .. MARK .. "-W32 " .. wcnt.n .. " pos=" .. tostring(pos) .. " val=" .. tostring(val) .. "\n")
+                                        end
+                                        return orig(buf, pos, val)
+                                end
+                        end
+                        if type(name) == "string" and name:match("^buffer%.readu16$") then
+                                -- junk-loop witness: after 400k reads, dump that buffer
+                                local rcnt = { n = 0, done = false }
+                                return function(buf, pos)
+                                        rcnt.n += 1
+                                        if not rcnt.done and rcnt.n == 400000 then
+                                                rcnt.done = true
+                                                local okd, s = pcall(buffer.tostring, buf)
+                                                if okd then
+                                                        rawPrint("\0" .. MARK .. "-DUMPR16 " .. #s .. "\n")
+                                                        print(s)
+                                                        rawPrint("\0" .. MARK .. "-ENDR16\n")
+                                                end
+                                        end
+                                        return orig(buf, pos)
+                                end
+                        end
+                        if type(name) == "string" and name:match("^buffer%.read") then
+                                -- nil-buffer crash catcher: dump the Luau traceback
+                                return function(buf, pos, ...)
+                                        if buf == nil then
+                                                rawPrint("\0" .. MARK .. "-BT " .. name .. "\n" .. tostring(debug.traceback("nil-buffer")) .. "\n")
+                                        end
+                                        local nn = select("#", ...)
+                                        local a = { fpdesc(buf), fpdesc(pos) }
+                                        for i = 1, math.min(nn, 2) do a[i + 2] = fpdesc((select(i, ...))) end
+                                        local r = packfn(orig(buf, pos, ...))
+                                        local rr = {}
+                                        for i = 1, math.min(r.n, 2) do rr[i] = fpdesc(r[i]) end
+                                        fplog(name, table.concat(a, ","), table.concat(rr, ","))
+                                        return unpackfn(r, 1, r.n)
+                                end
+                        end
+                        return function(...)
+                                local nn = select("#", ...)
+                                local a = {}
+                                for i = 1, math.min(nn, 4) do a[i] = fpdesc((select(i, ...))) end
+                                local r = packfn(orig(...))
+                                local rr = {}
+                                for i = 1, math.min(r.n, 2) do rr[i] = fpdesc(r[i]) end
+                                fplog(name, table.concat(a, ","), table.concat(rr, ","))
+                                return unpackfn(r, 1, r.n)
+                        end
+                end
+                local function fpWrapLib(tbl, libname)
+                        for k, v in pairs(tbl) do
+                                if type(v) == "function" then
+                                        local w = wrapfn(v, libname .. "." .. tostring(k))
+                                        C_LIKE[w] = C_LIKE[v] or (libname .. "." .. tostring(k))
+                                        tbl[k] = w
+                                end
+                        end
+                end
+                local function fpProxyLib(tbl, libname)
+                        if type(tbl) ~= "table" then return tbl end
+                        local cache = {}
+                        return setmetatable({}, {
+                                __index = function(t, k)
+                                        local w = cache[k]
+                                        if w ~= nil then return w end
+                                        local v = rawget(tbl, k)
+                                        if v == nil then
+                                                local mt = getmetatable(tbl)
+                                                if type(mt) == "table" and type(mt.__index) == "function" then v = mt.__index(tbl, k) end
+                                        end
+                                        fpread(libname .. "." .. tostring(k))
+                                        if type(v) == "function" then
+                                                w = wrapfn(v, libname .. "." .. tostring(k))
+                                                C_LIKE[w] = C_LIKE[v] or (libname .. "." .. tostring(k))
+                                                cache[k] = w
+                                                return w
+                                        end
+                                        cache[k] = v
+                                        return v
+                                end,
+                                __newindex = tbl,
+                                __metatable = "The metatable is locked",
+                        })
+                end
+                do
+                        -- try in-place wrap (writable custom tables); fall back to
+                        -- a per-read wrapping proxy for engine-readonly tables
+                        local function wrapOrProxy(libname)
+                                local tbl = ENV[libname]
+                                if type(tbl) ~= "table" then return end
+                                local mt = getmetatable(tbl)
+                                if type(mt) == "table" then mt.__metatable = nil end
+                                local ok = pcall(fpWrapLib, tbl, libname)
+                                if ok then
+                                        if type(mt) == "table" then mt.__metatable = "The metatable is locked" end
+                                else
+                                        ENV[libname] = fpProxyLib(tbl, libname)
+                                end
+                        end
+                        for _, ln in { "string", "math", "os", "table", "bit32", "utf8", "task", "buffer" } do
+                                wrapOrProxy(ln)
+                        end
+                        -- Random class + instances
+                        do
+                                local Rnew = ENV.Random.new
+                                ENV.Random.new = function(seed)
+                                        fplog("Random.new", fpdesc(seed), "r")
+                                        local obj = Rnew(seed)
+                                        for mk, mv in pairs(obj) do
+                                                if type(mv) == "function" then
+                                                        local ow = wrapfn(mv, "Random:" .. tostring(mk))
+                                                        C_LIKE[ow] = C_LIKE[mv] or ("Random." .. tostring(mk))
+                                                        obj[mk] = ow
+                                                end
+                                        end
+                                        return obj
+                                end
+                                C_LIKE[ENV.Random.new] = "Random.new"
+                        end
+                        -- Instance.new: log class names
+                        do
+                                local Inew = ENV.Instance.new
+                                ENV.Instance.new = function(class, parent)
+                                        fplog("Instance.new", fpdesc(class), "i")
+                                        return Inew(class, parent)
+                                end
+                                C_LIKE[ENV.Instance.new] = C_LIKE[Inew] or "Instance.new"
+                        end
+                end
         end
 
         ENV.debug = setmetatable(__dbg, { __index = function(t, k)
@@ -2529,7 +2856,11 @@ function forceDecode()
                 end
         end
         -- after forcing, refresh snapshots so the dump sees post-decode values as-is
-        local outj = '{"calls":' .. calls .. ',"decoded":' .. decoded .. ',"results":{' .. kvJoin(results) .. "}}"
+        local bufj = {}
+        if __BUFOPS then
+                for k, v in pairs(__BUFOPS) do bufj[#bufj + 1] = '"' .. k .. '":' .. v end
+        end
+        local outj = '{"calls":' .. calls .. ',"decoded":' .. decoded .. ',"results":{' .. kvJoin(results) .. '},"bufops":{' .. table.concat(bufj, ",") .. "}}"
         rawPrint("\0" .. MARK .. "-FORCE " .. outj .. "\n")
 end
 
@@ -2574,6 +2905,18 @@ local function run()
         -- yields on the main thread would otherwise die with "cannot yield").
         local pr
         local function payloadCall(...)
+                -- CFG.main_thread: run the payload DIRECTLY on the main thread
+                -- (a real executor does not wrap scripts in a coroutine). The
+                -- coroutine wrapper is detectable via coroutine.running/status
+                -- and corrupts stack-derived decryption keys.
+                if CFG.main_thread then
+                        local pack = table.pack
+                        local ok, a, b, c, d = pcall(fn, ...)
+                        if not ok then
+                                return false, a
+                        end
+                        return true, a
+                end
                 local co = coroutine.create(fn)
                 local resumed = 0
                 local ok, r1, r2, r3
