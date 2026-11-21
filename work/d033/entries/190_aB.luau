@@ -1,0 +1,1 @@
+function(n,Q,G,x,K,Z,_)if _<=33 then local S=n[53](Q,Z+1);return 128<=S and 15 or 1,Z,x,S;elseif _<=34 then local _=n[53](Q,Z+3);local n,Q,S,L,I=16384*(x-128),G-128,2097152*(K-128),_%128*128,_%128;local G=2097152*(_-I);I=L+S+G+(Q+n);return 29,4+Z,I,K;else return 23,Z,x,K;end;end,

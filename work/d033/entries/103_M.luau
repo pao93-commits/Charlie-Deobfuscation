@@ -1,0 +1,1 @@
+function(n,Q,G,x,K,Z,_,S,L,I)if G<=80 then local O=n[53](Z,K+2);return 128<=O and 64 or 35,Z,Q,O,I;elseif G<=81 then local n,G=128*(S-128),L-128;return 141,n+Z*16384+G,Q,x,I;else local n=I-128;local G=_*128+n;return 9,Z,2+Q,x,G;end;end,

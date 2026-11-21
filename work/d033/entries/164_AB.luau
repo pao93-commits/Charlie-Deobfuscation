@@ -1,0 +1,1 @@
+function(n,Q,G,x,K,Z,_)if x<=10 then if x<=9 then return 17,1+Q,K,Z;else local S=K-128+Z*128;return 15,Q+2,S,Z;end;elseif x<=11 then local x=(G*Q+_)%256;local S=(_+x*G)%256;local L=(_+G*S)%256;local I=(L*G+_)%256;n.tB[Q]=256*S+(65536*L+(I*16777216+x));n.WB[Q]=I;return 3,Q,K,Z;else local x=n[53](G,2+Q);return x<128 and 18 or 32,Q,K,x;end;end,

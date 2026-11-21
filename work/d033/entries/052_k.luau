@@ -1,0 +1,1 @@
+function(n,Q,G,x,K,Z,_,S,L,I,O)if Q<=33 then if Q<=32 then local k=n[53](O,1+Z);return k<128 and 135 or 60,Z,x,L,k,I;else return 94,Z+1,x,L,G,I;end;elseif Q<=34 then return 27,Z,x,1,G,I;elseif Q<=35 then local n,Q=(x-128)*128,L-128;local O=K*16384+(Q+n);return 67,Z+3,O,L,G,I;else local n,Q=(I-128)*128,S-128;local K=_*16384+(Q+n);return 146,Z,x,3+L,G,K;end;end,

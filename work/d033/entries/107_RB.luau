@@ -1,0 +1,1 @@
+function(n,Q,G,x)local K=n[38];K();for n,Z in Q,G,x do K(true,n,Z);end;end,

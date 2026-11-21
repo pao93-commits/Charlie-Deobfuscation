@@ -1,0 +1,1 @@
+function(n,n,n,n,n)return function(n,n,Q,Q)local Q=n[1];local G=n[2];local x=n[3];return function()local n=1;while true do if n<=0 then return;else Q[5][Q[4]]=true;G[5][G[4]]=G[5][G[4]]-G[5][G[4]]%2+1;x[5][x[4]],n=(332209*x[5][x[4]]+198581481)%268435456,0;end;end;end;end;end,

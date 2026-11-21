@@ -1,0 +1,1 @@
+function(n,Q,G,x,K,Z,_)if G<=83 then local S=n[53](Q,Z+2);if S>=128 then return 23,Q,x,Z,K,S;else return 81,S,x,Z,K,_;end;elseif G<=84 then return 27,Q,x-128+128*Z,2,K,_;else local G=n[53](Q,Z+2);return G<128 and 36 or 44,Q,x,Z,G,_;end;end,

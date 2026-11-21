@@ -1,0 +1,1 @@
+function(n,Q,G,x,K,Z,_,S,L)if K<=40 then local I=G-128+Z*128;return 106,_,2+x,I,Q,S;elseif K<=41 then local K,Z,I=n[54](L,x),x+4,1+0;local n=1-I;return 168,{_,I,nil,K+0,n},Z,G,1,{};else return 146,_,1+x,G,Q,S;end;end,

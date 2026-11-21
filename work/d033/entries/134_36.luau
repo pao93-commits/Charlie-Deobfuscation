@@ -1,0 +1,1 @@
+function(n,n,n,n,n)return function(n,n,Q)local Q=n[1];local G=n[2];local x=n[3];local K=n[4];local Z=n[5];return function()local n=1;while true do if n<=0 then return;else Q[5][Q[4]]=true;local Q=G[5][G[4]][nil];x[5][x[4]](72782658,4);K[5][K[4]]=270409729;Z[5][Z[4]]();n=0;end;end;end;end;end,
