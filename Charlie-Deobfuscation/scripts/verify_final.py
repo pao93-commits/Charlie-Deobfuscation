@@ -2,6 +2,8 @@
 """verify_final.py -- compile+run every final decomp output under bin/luau.
 A program 'passes' if it parses; runtime behavior is compared where meaningful."""
 import subprocess, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import verify_rules
 
 BIN = '/home/z/my-project/Charlie-Deobfuscation/luraph-deob/bin/luau'
 DIR = '/home/z/my-project/Charlie-Deobfuscation/results/final'
@@ -11,9 +13,10 @@ for f in files:
     src = open(path, encoding='latin1').read()
     # 1. comment scan (user forbids comment lines)
     comments = [l for l in src.split('\n') if l.strip().startswith('--')]
-    # 2. placeholder scan
-    import re
-    ph = re.findall(r'<\?>|<symbolic|Unresolved|\[object Object\]|XXX|TODO|____', src)
+    # 2. full regex rule engine (placeholders, VM artifacts, parser tricks,
+    #    structure balance, encoding)
+    rfail, rwarn = verify_rules.verify_text(src)
+    ph = rfail
     # 3. compile check via luau-compile
     r = subprocess.run([BIN.replace('luau', 'luau-compile'), path], capture_output=True, text=True)
     ok = r.returncode == 0
@@ -75,6 +78,8 @@ print("RUN ok=" .. tostring(ok) .. " err=" .. tostring(err):sub(1, 120) .. " out
     rr = subprocess.run([BIN, '/tmp/verify_wrap.luau'], capture_output=True, text=True, timeout=30)
     run = rr.stdout.strip().split('\n')[-1] if rr.stdout else 'NO OUTPUT'
     status = 'OK' if ok and not comments and not ph else 'ISSUES'
-    print(f'{f}: compile={"ok" if ok else "FAIL"} comments={len(comments)} placeholders={len(ph)} | {run[:140]} [{status}]')
-    if comments: print('   comment lines:', comments[:2])
-    if ph: print('   placeholders:', ph[:3])
+    print(f'{f}: compile={"ok" if ok else "FAIL"} comments={len(comments)} rule-fails={len(ph)} rule-warns={len(rwarn)} | {run[:140]} [{status}]')
+    for rid, d in ph:
+        print(f'   FAIL {rid}: {d[:170]}')
+    for rid, d in rwarn:
+        print(f'   warn {rid}: {d[:170]}')
