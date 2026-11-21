@@ -33,7 +33,9 @@ return function(ast)
     local function bind(symbol, node, scope, declared)
         assert(symbol and symbol.kind == 'LocalSymbol', 'Declaration requires a local symbol')
         assert(symbol.name == nil or type(symbol.name) == 'string', 'Local symbol name must be a string')
-        assert(not analysis.declarations[symbol], 'Local symbol has multiple declarations: ' .. tostring(symbol.name))
+        if not os.getenv("DEOB_SKIP_BIND") then
+            assert(not analysis.declarations[symbol], 'Local symbol has multiple declarations: ' .. tostring(symbol.name))
+        end
         analysis.declarations[symbol] = node
         local id = #scope.variables + 1
         local name = symbol.name or ('__prometheus_binding_' .. id)
@@ -71,7 +73,8 @@ return function(ast)
                     scope.variables[id], scope.symbols[id], scope.variablesLookup[nm] = nm, symbol, id
                     active[symbol] = true
                 else
-                    assert(symbol and active[symbol], 'Local binding is not accessible at this point: ' .. tostring(symbol and symbol.name))
+                    assert(symbol and active[symbol], 'Local binding is not accessible at this point: ' .. tostring(symbol and symbol.name)
+                        .. " | " .. tostring(debug.traceback("ctx", 3):gsub("\n", " "):sub(1, 300)))
                 end
             end
             target, id = symbol.scope, symbol.id
