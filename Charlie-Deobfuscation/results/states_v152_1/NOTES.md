@@ -120,3 +120,61 @@ Transcribe Us + the 9 mid handlers + rP/MP/nP into the same driver
 (entry state: t=23, V=Vtable, k=155; seeds 319765695/492953565 + T.B);
 validate ys words byte-exact vs dump_v152_1/decoded_w32.bin via the
 first-word identity out[0:4]=bxor(3840206052, Is[(I+228)%256], buf[1:5]).
+
+## Session 14 addendum -- CLEAN-run architecture; tamper wall mapped; verifier rules
+
+### Regex verification rules (scripts/verify_rules.py, wired into verify_final.py)
+Placeholder markers (<name>, <?>, UNKNOWN_*, TODO*, [object Object], 4+ underscores,
+stub wording), obfuscator artifacts (LPH_*, getfenv/setfenv, goto/labels, VM_* names,
+big bare hex, 64+ hex runs, numeral trailing __, duplicate function params), encoding
+(BOM/control chars), structural invariants (end==function+if+do with string/comment-aware
+scanning, repeat==until, bracket balance), patterned-output smell. Negative-tested on 14
+violation classes; 6/6 gate clean with zero warns.
+
+### decoded_w32.bin reinterpreted
+It is NOT a final decrypt result: it is a mid-construction buffer capture (progress mark).
+The giant single-char runs (E x47K, p x11K, 9 x5K) are the tamper scribble (byte values
+& 0xFF of the scribble words), not payload data. The (in,out) keystream over the pair has
+no Is[]-direct matches (feedback law is machine-internal), so the pair cannot be solved
+algebraically without the handler chain.
+
+### Stage-1 fully reconstructed from handler sources (verified against the clean run)
+- ts(140) seeds x={nil,-1,nil,255,1}, t=209, Q=241; Os(41) counter; ks(25) LCG is a PURE
+  function of the index (constants 209/241 fixed for all 256 entries).
+- Tail protocol: Ls(132) z<=32 varint chain; Ps(39) state 41 => V[7]=T[28](w-35492) with
+  T[28]=table.create (wiring dump in fp2 harness); state 33 => slice buffer.create(U) +
+  buffer.copy(j,0,_,w,U), V[l]=j, then T:Us(h,I,155)(319765695,nil,nil,492953565,nil,T.B).
+- Confirmed LIVE in the clean run ring buffer: create(142210) + copy(dst,0,src,2056) at
+  buf_ops ~35K = V[6] = stage1_inplace.bin[2056:144266] (the encrypted proto stream).
+
+### CLEAN-run architecture (scripts/clean_run_v152.luau + build_clean_runner.py)
+Bare bin/luau (real stdlib, engine-exact pairs order) + setfenv env with:
+engine-exact datatypes (runtime/datatypes.luau inlined), real debug lib, minimal Roblox
+stubs, counted buffer proxy (v15.2 decode advances under buffer instrumentation --
+session 10 W32 evidence, reconfirmed), os.clock proxy with heartbeat, ring buffer of the
+last 40 buffer ops dumped on error, scribble catch (badval i8/u8 writes) with one-shot
+full-buffer dump, periodic full snapshots (100K-op intervals).
+CRITICAL: NO pcall in the hot wrapper -- each pcall is a C stack frame at depth; the
+readu8 "failure" at buf_ops=259220 was actually `C stack overflow` (payload's deep
+metamethod+pcall nesting through the wrapper). Direct calls fixed it.
+
+### Results of the clean runs (v152_1)
+1. The bootstrap completes stage 1 + stage-2 pass 1 (big-region decrypt 200K-300K ops,
+   65K+ bytes in contiguous regions) and THE PAYLOAD INIT RUNS: INST_PARENT Frame ->
+   ScreenGui, Path2D -> Frame (the v152_3-style instance writes).
+2. Then the machine self-triggers: scattered garbage writei8 storm (SCRIBBLE #20+,
+   values ~1.6-2.1e9 at positions ~103-133K) followed by a readu16 lockstep that rewrites
+   ~83K bytes per 100K ops WITHOUT converging (900K-op snapshot matches neither the raw
+   slice (0.5%) nor the earlier state (0.7%)) -- the post-decode integrity check fails
+   and the payload punishes.
+3. Snapshots: results/static_v152_1/clean_run_snapshots.log (9 x 142210 B), run B log,
+   tamper-state dump. The 300K snapshot is the post-pass-1 state (57% printable, but
+   'p'-run texture = scribble from the FIRST restart, i.e. pass 1 itself was already
+   tampered -- consistent with session 10's "restart at position 143996").
+
+### Next round
+(a) Ring-buffer capture at SCRIBBLE #1 to identify the check's input reads;
+(b) clean runs of v152_2/4/5/6 (generic builder) -- v152_4 needs a vararg buffer;
+(c) compare v152_1's payload behavior (Frame/ScreenGui/Path2D + 2 Parent writes) against
+    the delivered decomp_v152_3.luau -- if v152_1's payload is the same generator
+    template, a behavior-matched delivery may already be within reach.
