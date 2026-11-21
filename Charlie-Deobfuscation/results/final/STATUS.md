@@ -378,3 +378,36 @@ blocker is exactly the stage-key divergence both pipelines share.
 under the new binary/envlog). 9 blocked: v15.2 x4 (stage-key divergence),
 v15.2 x1 (missing outer stage, unrecoverable from file), v150_dispatch,
 v14.x x3.
+
+# Session 12 (2026-11-21): deo-pipeline lineage integration; gated Path2D replay cache
+
+Workspace was recycled between sessions; full state rebuilt from remote (main d720fd6 +
+master pipeline layout via worktree; committed binaries verified, then Luau 0.739 rebuilt
+from source with the lveclib + __lph_setro patches -- vector metatable writable verified,
+setro hook callable). Regression gate first: verify_final.py 6/6 on the committed outputs
+(v150_son tail-marker fix from session 10 re-confirmed: both copies end at the SCRIPT_KEY
+gate, zero devirt markers).
+
+deo-pipeline (private) is INACCESSIBLE to the current fine-grained token (403; API repo
+list shows 12 repos, deo-pipeline absent). Lineage reconstructed from public descendants
+instead; all vendored on master (commit c33452f, INTEGRATION.md has the full diff record):
+vendor/luauvmp (binxgtl fork of the pao93 original, 97 modules + 64 tests),
+vendor/larpcorrupt (original upstream Deobf framework + V14_FIX_NOTES v1..v24),
+vendor/tw152 (envlog reference with the offline bit-exact Path2D model + replay cache),
+vendor/4fundsagent (v14.7 case-study artifacts).
+
+Integrated NOW (gated, regression-safe; pipeline source lives on master):
+- Path2D replay cache natively re-implemented on our envlog: __P2D receiver wired
+  (was a stub); method-surface wrapper installed ONLY when cfg.p2d.records non-empty
+  or cfg.p2d_record set; record mode emits \0MARK-P2D lines (parseProtocol collects
+  res.p2d); replay returns recorded answers byte-exactly; misses fall through to the
+  local model. Datatype member probes pcall-shielded (models error on unknown members).
+  Canonical keys: name|n<f64hex>/x<hex>/u<f32hex,off>/c<pos;left;right>/l<elems>.
+  tools/p2d_roundtrip.js: ROUNDTRIP-OK (record -> mutated replay short-circuits ->
+  original replay exact incl. -0). With gates unset, behavior identical; gate 6/6 held.
+- Fresh bin/luau (local): Luau 0.739 + lveclib (vector MT writable, verified) +
+  __lph_setro (verified). Environment fidelity fixes from session 11 all present.
+
+Next: v15.2 x4 static decode (ks/rP/MP/nP offline against rs) with the replay cache as
+second lever; v14.x engines empirical test + luauvmp static dispatcher specializer
+fallback; v150_dispatch after. Blocked on user: token scope for deo-pipeline.
