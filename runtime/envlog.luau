@@ -16,6 +16,96 @@ local CFG = __CFG or {}
 local TIME_BUDGET = CFG.time_budget or 30
 local DECODE_LIMIT = CFG.decode_limit or 12
 
+-- Path2D replay cache (integration of Tweety0ff/luraph-v15.2-deobf's design --
+-- see vendor/tw152/deobf/envlog.luau and INTEGRATION.md). GATED: dormant
+-- unless __P2D.records is non-empty (replay) or CFG.p2d_record is set (record).
+-- Record mode: every Path2D method answer is emitted as a "\0MARK-P2D <json>"
+-- protocol line (runner.js collects them; tools/p2d_collect.js saves them).
+-- Replay mode: cfg.p2d.records (from a recorded run) are answered byte-exactly
+-- instead of recomputing geometry with the sandbox's approximate model. With
+-- neither gate set, Path2D behaves exactly as before (regression-safe).
+local P2D_RECORDS = (type(__P2D) == "table" and type(__P2D.records) == "table"
+        and #__P2D.records > 0) and __P2D.records or nil
+local P2D_RECORD_MODE = CFG.p2d_record == true
+local P2D_IDX -- built lazily by the Path2D surface wrapper
+local P2D_BUF = buffer.create(8)
+-- Roblox datatype models ERROR on unknown member reads ("X is not a valid
+-- member of ..."), so every member probe goes through p2dMem/p2dLen shields.
+local function p2dMem(x, k)
+        local ok, v = pcall(function() return x[k] end)
+        return ok and v or nil
+end
+local function p2dLen(x)
+        local ok, n = pcall(function() return #x end)
+        return ok and n or nil
+end
+local function p2df32(x)
+        buffer.writef32(P2D_BUF, 0, tonumber(x) or 0)
+        return buffer.readu32(P2D_BUF, 0)
+end
+local function p2df64(x)
+        buffer.writef64(P2D_BUF, 0, tonumber(x) or 0)
+        return string.format("%08x%08x", buffer.readu32(P2D_BUF, 4), buffer.readu32(P2D_BUF, 0))
+end
+local function p2dUdimKey(u)
+        local X = p2dMem(u, "X")
+        local Y = p2dMem(u, "Y")
+        if X == nil or Y == nil then return "?" end
+        return ("u:%08x,%d,%08x,%d"):format(p2df32(p2dMem(X, "Scale")), math.floor(tonumber(p2dMem(X, "Offset")) or 0),
+                p2df32(p2dMem(Y, "Scale")), math.floor(tonumber(p2dMem(Y, "Offset")) or 0))
+end
+local function p2dRectKey(x)
+        local mn, mx = p2dMem(x, "Min"), p2dMem(x, "Max")
+        if mn == nil or mx == nil then return "?" end
+        return ("r:%s,%s,%s,%s"):format(string.format("%.17g", tonumber(p2dMem(mn, "X")) or 0),
+                string.format("%.17g", tonumber(p2dMem(mn, "Y")) or 0),
+                string.format("%.17g", tonumber(p2dMem(mx, "X")) or 0),
+                string.format("%.17g", tonumber(p2dMem(mx, "Y")) or 0))
+end
+local function p2dCPKey(cp)
+        local ok, s = pcall(function()
+                local f = {}
+                for i, k in ipairs({ "Position", "LeftControl", "RightControl" }) do
+                        local u = p2dMem(cp, k)
+                        f[i] = (u ~= nil) and p2dUdimKey(u) or "-"
+                end
+                return table.concat(f, ";")
+        end)
+        return (ok and s) and ("c:" .. s) or "?"
+end
+-- Canonical call key from args: numbers -> n<f64hex>, strings -> x<hex> (capped
+-- at 4096 bytes), booleans -> b0/b1, UDim2 models -> u:..., control points ->
+-- c:...; anything else serializes to "?" (replay miss -> local model).
+local function p2dArgKey(v)
+        local tv = type(v)
+        if tv == "number" then return "n" .. p2df64(v) end
+        if tv == "string" then
+            local src = #v > 4096 and v:sub(1, 4096) or v
+            return "x" .. (src:gsub(".", function(c) return string.format("%02x", string.byte(c)) end))
+        end
+        if tv == "boolean" then return v and "b1" or "b0" end
+        if tv == "nil" then return "-" end
+        local ok, k = pcall(function()
+                local n = p2dLen(v)
+                if n ~= nil and n >= 1 and n <= 256 then
+                        -- array-like arg (control-point list, ...): serialize elements
+                        local parts = {}
+                        for i = 1, n do
+                                local ek = p2dArgKey(v[i])
+                                if ek == "?" then return "?" end
+                                parts[i] = ek
+                        end
+                        return "l:" .. table.concat(parts, ";")
+                end
+                if p2dMem(v, "Position") ~= nil then return p2dCPKey(v) end
+                local X = p2dMem(v, "X")
+                if X ~= nil and p2dMem(X, "Scale") ~= nil then return p2dUdimKey(v) end
+                if p2dMem(v, "Min") ~= nil then return p2dRectKey(v) end
+                return "?"
+        end)
+        return (ok and k) or "?"
+end
+
 -- forward declarations (single local scope, well under Luau's 200-local limit)
 local emit, markline, heartbeat, flush, emitStmt, describe, toHexStr
 local addString, noteTrigger, noteAllocTrigger
@@ -916,6 +1006,150 @@ local function classMethods(class)
                         end)
                         if ok then return res end
                         error("bad arguments to Lerp: " .. tostring(res), 2)
+                end
+                -- P2D replay/record wrapper (gated; dormant without cfg.p2d
+                -- records / cfg.p2d_record). Wraps every Path2D method:
+                -- replay hits return the recorded engine answers byte-exactly;
+                -- record mode emits \0MARK-P2D lines for later replay. Misses
+                -- fall through to the local approximate model unchanged.
+                if P2D_RECORDS or P2D_RECORD_MODE then
+                        if not P2D_IDX then
+                                P2D_IDX = {}
+                                for _, rec in ipairs(P2D_RECORDS or {}) do
+                                        if type(rec) == "table" and type(rec[1]) == "string"
+                                                and type(rec[2]) == "string" and type(rec[3]) == "table" then
+                                                -- rec[2] IS the full lookup key (name|argkey|...),
+                                                -- built the same way at record time.
+                                                P2D_IDX[rec[2]] = rec
+                                        end
+                                end
+                        end
+                        local function p2dEncUdim(u)
+                                local X = p2dMem(u, "X")
+                                local Y = p2dMem(u, "Y")
+                                if X == nil or Y == nil then return nil end
+                                local sx = p2dMem(X, "Scale")
+                                local ox = p2dMem(X, "Offset")
+                                local sy = p2dMem(Y, "Scale")
+                                local oy = p2dMem(Y, "Offset")
+                                if sx == nil or ox == nil or sy == nil or oy == nil then return nil end
+                                return { tonumber(sx) or 0, math.floor(tonumber(ox) or 0),
+                                        tonumber(sy) or 0, math.floor(tonumber(oy) or 0) }
+                        end
+                        local function p2dEncPair(x)
+                                local ok, pr = pcall(function()
+                                        local t = type(x)
+                                        if t == "number" then return { "n", x } end
+                                        if t == "string" then
+                                                local h = {}
+                                                for i = 1, #x do h[i] = string.format("%02x", string.byte(x, i)) end
+                                                return { "x", table.concat(h) }
+                                        end
+                                        if t == "boolean" then return { "b", x and 1 or 0 } end
+                                        if t == "nil" then return { "nil", 0 } end
+                                        local pos = p2dMem(x, "Position")
+                                        if pos ~= nil then
+                                                local g = {}
+                                                for _, k in ipairs({ "Position", "LeftControl", "RightControl" }) do
+                                                        local u = p2dMem(x, k)
+                                                        local ud = (u ~= nil) and p2dEncUdim(u) or nil
+                                                        g[#g + 1] = ud and { "UD", ud } or { "nil", 0 }
+                                                end
+                                                return { "CP", g }
+                                        end
+                                        local X = p2dMem(x, "X")
+                                        if X ~= nil and p2dMem(X, "Scale") ~= nil then
+                                                local ud = p2dEncUdim(x)
+                                                if ud then return { "UD", ud } end
+                                        end
+                                        local mn = p2dMem(x, "Min")
+                                        if mn ~= nil and p2dMem(mn, "X") ~= nil then
+                                                local mx = p2dMem(x, "Max")
+                                                if mx ~= nil then
+                                                        return { "RD", { tonumber(p2dMem(mn, "X")) or 0, tonumber(p2dMem(mn, "Y")) or 0,
+                                                                tonumber(p2dMem(mx, "X")) or 0, tonumber(p2dMem(mx, "Y")) or 0 } }
+                                                end
+                                        end
+                                        local n = p2dLen(x)
+                                        if n ~= nil and n >= 1 and n <= 256 then
+                                                local g = {}
+                                                for i = 1, n do
+                                                        local p = p2dEncPair(x[i])
+                                                        if p[1] == "?" then return nil end
+                                                        g[i] = p
+                                                end
+                                                return { "arr", g }
+                                        end
+                                        return nil
+                                end)
+                                if ok and pr then return pr end
+                                return { "?", 0 }
+                        end
+                        local function p2dJSON(v)
+                                local t = type(v)
+                                if t == "number" then return string.format("%.17g", v) end
+                                if t == "string" then return '"' .. escJSON(v) .. '"' end
+                                if t == "boolean" then return v and "true" or "false" end
+                                if t == "table" then
+                                        local parts = {}
+                                        for i = 1, #v do parts[i] = p2dJSON(v[i]) end
+                                        return "[" .. table.concat(parts, ",") .. "]"
+                                end
+                                return "null"
+                        end
+                        local function p2dReify(pair)
+                                local t, v = pair[1], pair[2]
+                                if t == "n" then return tonumber(v) end
+                                if t == "x" then
+                                        local b = {}
+                                        for i = 1, #v - 1, 2 do b[#b + 1] = string.char(tonumber(v:sub(i, i + 1), 16) or 0) end
+                                        return table.concat(b)
+                                end
+                                if t == "b" then return v ~= 0 end
+                                if t == "UD" then return ENV.UDim2.new(v[1], v[2], v[3], v[4]) end
+                                if t == "RD" then return ENV.Rect.new(v[1], v[2], v[3], v[4]) end
+                                if t == "CP" then
+                                        local g = {}
+                                        for i = 1, 3 do
+                                                local p = v[i]
+                                                g[i] = (type(p) == "table" and p[1] == "UD")
+                                                        and ENV.UDim2.new(p[2][1], p[2][2], p[2][3], p[2][4]) or nil
+                                        end
+                                        return ENV.Path2DControlPoint.new(g[1], g[2], g[3])
+                                end
+                                if t == "arr" then
+                                        local o = {}
+                                        for i = 1, #v do o[i] = p2dReify(v[i]) end
+                                        return o
+                                end
+                                return nil
+                        end
+                        local names = {}
+                        for name, fn in pairs(m) do
+                                if type(fn) == "function" then names[#names + 1] = name end
+                        end
+                        table.sort(names)
+                        for _, name in ipairs(names) do
+                                local fn = m[name]
+                                m[name] = function(self, ...)
+                                        local pk = table.pack(...)
+                                        local key = name
+                                        for i = 1, pk.n do key = key .. "|" .. p2dArgKey(pk[i]) end
+                                        local rec = P2D_IDX[key]
+                                        if rec then
+                                                local outs = {}
+                                                for i = 1, #rec[3] do outs[i] = p2dReify(rec[3][i]) end
+                                                return table.unpack(outs, 1, #outs)
+                                        end
+                                        local res = table.pack(fn(self, table.unpack(pk, 1, pk.n)))
+                                        if P2D_RECORD_MODE then
+                                                local r = {}
+                                                for i = 1, res.n do r[i] = p2dEncPair(res[i]) end
+                                                rawPrint("\0" .. MARK .. "-P2D " .. p2dJSON({ name, key, r }))
+                                        end
+                                        return table.unpack(res, 1, res.n)
+                                end
+                        end
                 end
         elseif class == "HttpService" then
                 m.GetAsync = function(self, url, nocache)

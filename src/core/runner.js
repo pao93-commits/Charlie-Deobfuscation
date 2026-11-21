@@ -43,6 +43,28 @@ function luaTableLit(obj) {
   return '{' + parts.join(',') + '}';
 }
 
+// Luau literal for the Path2D replay records (cfg.p2d = { records: [...] }).
+// Record shape (from envlog \0MARK-P2D lines): [method, key, [[kind, value], ...]]
+// with only strings/numbers/arrays inside -- JSON.stringify is a valid Luau
+// string literal for these (pure ASCII, no control characters).
+function luaP2DLit(p2d) {
+  const records = (p2d && Array.isArray(p2d.records)) ? p2d.records : [];
+  const lit = (v) => {
+    if (typeof v === 'number') {
+      if (!Number.isFinite(v)) return '0';
+      // preserve negative zero (String(-0) === '0' would lose the sign)
+      if (v === 0) return Object.is(v, -0) ? '-0' : '0';
+      return String(v);
+    }
+    if (typeof v === 'string') return JSON.stringify(v);
+    if (typeof v === 'boolean') return v ? 'true' : 'false';
+    if (v === null || v === undefined) return 'nil';
+    if (Array.isArray(v)) return '{' + v.map(lit).join(',') + '}';
+    return 'nil';
+  };
+  return '{records={' + records.map(lit).join(',') + '}}';
+}
+
 // Chunk table: { [key]: source }
 function luaChunksTable(chunks) {
   const parts = [];
@@ -90,7 +112,7 @@ function buildHarness({ source, cfg = {}, chunks = {}, mark = RUN_MARK_DEFAULT, 
   h.push(`local __ROBLOX = (function() ${robloxApi} end)()`);
   h.push(`__ROBLOX.datatypes = (function() ${datatypes} end)()`);
   h.push(`local __CFG = ${cfgLit}`);
-  h.push(`local __P2D = ${JSON.stringify(cfg.p2d || {})}`);
+  h.push(`local __P2D = ${luaP2DLit(cfg.p2d)}`);
   h.push(`local __CHUNKS = ${luaChunksTable(chunks)}`);
   h.push(`local __RUN = function(...) ${envlog} end`);
   // shield env: stdlib only (no loadstring/getfenv/setfenv/_G) so the payload
@@ -124,6 +146,7 @@ function parseProtocol(stdout, mark) {
     protos: null, force: null, fetch: null, runtb: null,
     strings: [], urls: [], remotes: [], traceLines: [],
     payloadOut: [], stmts: 0, fails: [], stall: null, stalltb: null,
+    p2d: [], p2dFail: 0,
   };
   const lines = stdout.split('\n');
   let inStrings = false;
@@ -181,6 +204,11 @@ function parseProtocol(stdout, mark) {
         case 'PT': res.probeCalls = (res.probeCalls || 0) + 1; break;
         case 'ENVLOG-STRINGS': inStrings = true; break;
         case 'END-STRINGS': inStrings = false; break;
+        case 'P2D': {
+          // Path2D record: [method, key, [[kind, value], ...]]
+          try { res.p2d.push(JSON.parse(arg)); } catch (e) { res.p2dFail++; }
+          break;
+        }
         case 'FAIL': res.fails.push(arg); break;
         default: break;
       }
