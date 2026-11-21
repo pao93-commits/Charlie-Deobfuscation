@@ -23,8 +23,8 @@ local MAT = {}
 
 local function allocName(fn, kid)
     if fn.nameOf[kid] then return fn.nameOf[kid] end
-    fn.vcount = fn.vcount + 1
-    local sym = Ast.LocalSymbol("v" .. fn.vcount)
+    local n = fn.gvc()
+    local sym = Ast.LocalSymbol("v" .. n)
     fn.nameOf[kid] = sym
     fn.namedOrder[#fn.namedOrder + 1] = kid
     return sym
@@ -39,9 +39,12 @@ end
 
 ------------------------------------------------------------- function context
 
-function MAT.newFnState(M, entryId, fnSet, capVars)
+function MAT.newFnState(M, entryId, fnSet, capVars, parentFn)
+    M.__globalVcount = M.__globalVcount or 0
     return {
         M = M, entry = entryId, set = fnSet,
+        gvc = function() M.__globalVcount = M.__globalVcount + 1; return M.__globalVcount end,
+        parentNameOf = parentFn and parentFn.nameOf or nil,
         visited = {},
         headerInfo = {},
         machinery = {},       -- keyId -> true (stripped boilerplate)
@@ -57,6 +60,7 @@ function MAT.newFnState(M, entryId, fnSet, capVars)
         capVars = capVars or {},
         nameOf = {},          -- keyId -> LocalSymbol
         namedOrder = {},
+        aliasOf = {},         -- keyId -> keyId (loop control register alias)
         usedNames = {},
         vcount = 0,
         forSymbols = {},      -- keyId -> true (for-loop variables)
@@ -73,7 +77,61 @@ end
 
 local matExpr, resolveRegExpr
 
+-- unique def of a register across the function (or globally as fallback)
+local defaultUniqueDef = function(fn, kid, global)
+    local foundRhs, foundBlock, count = nil, nil, 0
+    local ids = {}
+    if global then
+        for id in pairs(fn.M.blocks) do ids[#ids + 1] = id end
+    else
+        for id in pairs(fn.set) do ids[#ids + 1] = id end
+    end
+    for _, id in ipairs(ids) do
+        local blk = fn.M.blocks[id]
+        for _, st in ipairs(blk.stats) do
+            for _, pair in ipairs(statPairs(st)) do
+                if isKind(pair.lhs, Kind.AssignmentVariable)
+                    and not isKind(pair.rhs, Kind.NilExpression) then
+                    local rk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), fn.M)
+                    if rk and keyId(rk) == kid then
+                        count = count + 1
+                        if count == 1 then foundRhs = pair.rhs foundBlock = id end
+                    end
+                end
+            end
+        end
+    end
+    if count == 1 then return foundRhs, foundBlock end
+    if not global and count == 0 then
+        return defaultUniqueDef(fn, kid, true)
+    end
+    return nil, nil
+end
+
+-- is the symbol one of the machinery helpers?
+local function isHelperSym(M, sym)
+    return sym == M.call or sym == M.pack or sym == M.unpackPacked
+        or sym == M.alloc or sym == M.free or sym == M.gcfree or sym == M.proxy
+        or (M.ccSet and M.ccSet[sym]) or sym == M.selectSym
+        or sym == M.tonumberSym or sym == M.errorSym
+end
+
+-- resolve a call base that is a COPY of a machinery helper register
+local function resolveHelperBase(fn, base, depth)
+    local M = fn.M
+    if not isKind(base, Kind.VariableExpression) then return base end
+    if isHelperSym(M, base.symbol) then return base end
+    local rk = regKeyOf(base, M)
+    if not rk then return base end
+    local rhs, bid = defaultUniqueDef(fn, keyId(rk))
+    if rhs and isKind(rhs, Kind.VariableExpression) and isHelperSym(M, rhs.symbol) then
+        return Ast.VariableExpression(rhs.symbol)
+    end
+    return base
+end
+
 resolveRegExpr = function(fn, kid, ctx, depth)
+    kid = (ctx.ctrlAlias and ctx.ctrlAlias[kid]) or kid
     -- SSA read: the current def symbol in this block
     if ctx.ssa[kid] then
         return Ast.VariableExpression(ctx.ssa[kid])
@@ -84,18 +142,43 @@ resolveRegExpr = function(fn, kid, ctx, depth)
     if isVarKey(fn, kid) then
         return Ast.VariableExpression(allocName(fn, kid))
     end
+    -- a closure reading a parent-owned variable register: upvalue reference
+    if fn.parentNameOf and fn.parentNameOf[kid] then
+        return Ast.VariableExpression(fn.parentNameOf[kid])
+    end
     -- temp read before any local write: the def lives in another block
     -- (and/or dance result, loop setup temp); use that block's final SSA
-    local defBlock, count = nil, 0
+    local defBlock, defRhs, count = nil, nil, 0
     for id in pairs(fn.set) do
         local blk = fn.M.blocks[id]
         for _, st in ipairs(blk.stats) do
             for _, pair in ipairs(statPairs(st)) do
-                if isKind(pair.lhs, Kind.AssignmentVariable) then
+                if isKind(pair.lhs, Kind.AssignmentVariable)
+                    and not isKind(pair.rhs, Kind.NilExpression) then
                     local rk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), fn.M)
                     if rk and keyId(rk) == kid then
                         count = count + 1
-                        if count == 1 then defBlock = id end
+                        if count == 1 then defBlock = id defRhs = pair.rhs end
+                    end
+                end
+            end
+        end
+    end
+    if count == 0 then
+        -- global fallback (machinery helper copies live outside fn.set)
+        for id in pairs(fn.M.blocks) do
+            if not fn.set[id] then
+                local blk = fn.M.blocks[id]
+                for _, st in ipairs(blk.stats) do
+                    for _, pair in ipairs(statPairs(st)) do
+                        if isKind(pair.lhs, Kind.AssignmentVariable)
+                            and not isKind(pair.rhs, Kind.NilExpression) then
+                            local rk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), fn.M)
+                            if rk and keyId(rk) == kid then
+                                count = count + 1
+                                if count == 1 then defBlock = id defRhs = pair.rhs end
+                            end
+                        end
                     end
                 end
             end
@@ -103,6 +186,15 @@ resolveRegExpr = function(fn, kid, ctx, depth)
     end
     if count == 1 and fn.blockCtx[defBlock] and fn.blockCtx[defBlock].ssa[kid] then
         return Ast.VariableExpression(fn.blockCtx[defBlock].ssa[kid])
+    end
+    if count == 1 and defRhs and not isKind(defRhs, Kind.NilExpression) then
+        -- the defining block was consumed/never emitted: resolve to the
+        -- defining expression itself
+        return matExpr(fn, defRhs, fn.blockCtx[defBlock] or MAT.newCtx(fn, defBlock), depth + 1)
+    end
+    if os.getenv("DEOB_TRACE_ERR") then
+        error("cffmat: no value for register " .. tostring(kid) ..
+            " (block " .. tostring(ctx.blockId) .. ")\n" .. debug.traceback())
     end
     error("cffmat: no value for register " .. tostring(kid) ..
         " (block " .. tostring(ctx.blockId) .. ")")
@@ -125,6 +217,11 @@ matExpr = function(fn, e, ctx, depth)
         if sym == M.selectSym then return Ast.GlobalVariableExpression("select") end
         if sym == M.tonumberSym then return Ast.GlobalVariableExpression("tonumber") end
         if sym == M.errorSym then return Ast.GlobalVariableExpression("error") end
+        -- machinery helper registers resolve to themselves (their defs live in
+        -- the machinery assignment, not in any dispatcher block)
+        if isHelperSym(M, sym) then
+            return Ast.VariableExpression(sym)
+        end
         local rk = regKeyOf(e, M)
         if not rk then
             if M.allSyms[sym] then
@@ -168,7 +265,9 @@ matExpr = function(fn, e, ctx, depth)
                                         local rk2 = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), fn.M)
                                         if rk2 and keyId(rk2) == kid then
                                             local rv = pair.rhs
-                                            if isStrLit(rv) or isNumLit(rv) then
+                                            if isKind(rv, Kind.NilExpression) then
+                                                -- register clear: not a value def
+                                            elseif isStrLit(rv) or isNumLit(rv) then
                                                 local key2 = tostring(rv.value)
                                                 if not vals[key2] then
                                                     vals[key2] = rv
@@ -232,7 +331,7 @@ matExpr = function(fn, e, ctx, depth)
     end
 
     if k == Kind.FunctionCallExpression then
-        local base = e.base
+        local base = resolveHelperBase(fn, e.base, depth)
         if isKind(base, Kind.VariableExpression) and M.ccSet[base.symbol] then
             -- closure creation in expression position
             return MAT.buildClosure(fn, e)
@@ -282,6 +381,21 @@ matExpr = function(fn, e, ctx, depth)
                         local d = ctx.defs[kid]
                         if d and (d.__kind == "call") then
                             return matExpr(fn, d.expr, ctx, depth + 1)
+                        end
+                        -- unpack(pack(CALL)) / unpack({CALL}) spread the
+                        -- call's returns back into argument position
+                        local rhs2 = (d and d.expr) or defaultUniqueDef(fn, kid)
+                        if rhs2 and isKind(rhs2, Kind.FunctionCallExpression)
+                            and isKind(rhs2.base, Kind.VariableExpression)
+                            and rhs2.base.symbol == M.pack
+                            and isKind(rhs2.args[1], Kind.FunctionCallExpression) then
+                            return matExpr(fn, rhs2.args[1], ctx, depth + 1)
+                        end
+                        if rhs2 and isKind(rhs2, Kind.TableConstructorExpression)
+                            and #rhs2.entries == 1
+                            and isKind(rhs2.entries[1], Kind.TableEntry)
+                            and isKind(rhs2.entries[1].value, Kind.FunctionCallExpression) then
+                            return matExpr(fn, rhs2.entries[1].value, ctx, depth + 1)
                         end
                         local dd = resolveRegExpr(fn, kid, ctx, depth + 1)
                         return dd
@@ -420,6 +534,13 @@ local function matStatement(fn, st, ctx, out, stats, idx, edgeCondReads)
 
             if isKind(lhs, Kind.AssignmentVariable) then
                 -- return-var pack (lhs is machinery, not a register)
+                if os.getenv("DEOB_DEBUG") and ctx.blockId == 11825333 then
+                    print("[retstmt] blk=11825333 lhs=" .. tostring(lhs.symbol.name) ..
+                        " isRet=" .. tostring(lhs.symbol == M.ret) ..
+                        " rhs=" .. tostring(rhs and rhs.kind) ..
+                        " base=" .. (rhs.base and rhs.base.symbol and tostring(rhs.base.symbol.name) or "-") ..
+                        " isPack=" .. tostring(rhs.base and rhs.base.symbol == M.pack))
+                end
                 if lhs.symbol == M.ret then
                     if isKind(rhs, Kind.FunctionCallExpression)
                         and isKind(rhs.base, Kind.VariableExpression)
@@ -542,6 +663,10 @@ local function matStatement(fn, st, ctx, out, stats, idx, edgeCondReads)
                                 fn.ssaCount = fn.ssaCount + 1
                                 sym = Ast.LocalSymbol("t" .. fn.ssaCount)
                             end
+                            if os.getenv("DEOB_ALLOC") and fn.entry == 1698601 then
+                                io.stderr:write("[def] blk=" .. tostring(ctx.blockId) .. " kid=" .. tostring(kid) ..
+                                    " sym=" .. sym.name .. " rhs=" .. tostring(rhs.kind) .. "\n")
+                            end
                             ctx.ssa[kid] = sym
                             local mv = matExpr(fn, rhs, ctx, 0)
                             emits[#emits + 1] = { lhs = Ast.AssignmentVariable(sym),
@@ -549,6 +674,7 @@ local function matStatement(fn, st, ctx, out, stats, idx, edgeCondReads)
                             if isStrLit(rhs) or isNumLit(rhs) then
                                 ctx.litVals[kid] = rhs
                             end
+                            ctx.defs[kid] = { expr = rhs, __kind = rhsKind }
                         end
                     end
                 end
@@ -565,6 +691,10 @@ local function matStatement(fn, st, ctx, out, stats, idx, edgeCondReads)
                         rhs = matExpr(fn, rhs, ctx, 0), kind = "expr" }
                 elseif baseSym == M.upt then
                     local slotExpr = lhs.index
+                    if os.getenv("DEOB_DEBUG") then
+                        print("[uptwrite] blk=" .. tostring(ctx.blockId) .. " slotExpr=" ..
+                            tostring(slotExpr and slotExpr.kind) .. " rhs=" .. tostring(rhs and rhs.kind))
+                    end
                     if isKind(slotExpr, Kind.VariableExpression) then
                         local rk = regKeyOf(slotExpr, M)
                         if rk then
@@ -706,6 +836,10 @@ MAT.collectSymReads = collectSymReads
 ------------------------------------------------------------- block processing
 
 function MAT.matBlock(fn, blockId)
+    if os.getenv("DEOB_DEBUG") and blockId == 11825333 then
+        print("[matBlock-enter 11825333] cached=" .. tostring(fn.blockOut[blockId] ~= nil) ..
+            " stats=" .. #(M0 and 0 or (fn.M.blocks[blockId] and fn.M.blocks[blockId].stats or {})))
+    end
     if fn.blockOut[blockId] then return fn.blockOut[blockId] end
     local M = fn.M
     local blk = M.blocks[blockId]
@@ -725,6 +859,17 @@ function MAT.matBlock(fn, blockId)
     end
 
     local stats = blk.stats
+    local isExitBlk = blk.edge and blk.edge.type == "exit"
+    if os.getenv("DEOB_DEBUG") and blockId == 5412248 then
+        print("[matBlock 5412248] stats=" .. #stats)
+        for i2, st2 in ipairs(stats) do
+            local ldesc = "?"
+            if st2.kind == Kind.AssignmentStatement and st2.lhs[1] then
+                ldesc = st2.lhs[1].kind .. "(" .. tostring(st2.lhs[1].symbol and st2.lhs[1].symbol.name) .. ")"
+            end
+            print("   stat", i2, ldesc, "=", st2.rhs and st2.rhs[1] and st2.rhs[1].kind or "?")
+        end
+    end
     local i = 1
     while i <= #stats do
         local st = stats[i]
@@ -746,6 +891,21 @@ function MAT.matBlock(fn, blockId)
                 matStatement(fn, st, ctx, out, stats, i, edgeCondReads)
                 i = i + 1
             end
+            -- in an exit block everything after the return-register write is
+            -- machine cleanup: the function has already returned
+            if isExitBlk and fn.returnInfo[blockId] then
+                break
+            end
+        end
+    end
+    if os.getenv("DEOB_DEBUG") and blockId == 15363016 then
+        local Unparser2 = require("prometheus.unparser")
+        local up2 = Unparser2:new({ LuaVersion = "Lua51", PrettyPrint = false })
+        print("[matBlock 15363016] stats=" .. #stats .. " out=" .. #out ..
+            " marked=" .. tostring(fn.inlineStated[stats[1] or {}] ~= nil))
+        for i2, s2 in ipairs(out) do
+            local ok2, r2 = pcall(function() return up2:unparseStatement(s2, 0) end)
+            print("   OUT", i2, ok2 and (r2:gsub("%s+", " ")) or ("<fail>" .. tostring(r2)))
         end
     end
     return out
@@ -850,6 +1010,12 @@ function MAT.buildClosure(fn, callExpr)
             end
             local kid = keyId(rk)
             local sym = fn.slotSym[kid] or fn.nameOf[kid]
+            if os.getenv("DEOB_DEBUG") then
+                print("[capture] uid=" .. uid .. " kid=" .. tostring(kid) ..
+                    " sym=" .. (sym and sym.name or "NIL") ..
+                    " slotSym=" .. (fn.slotSym[kid] and fn.slotSym[kid].name or "-") ..
+                    " nameOf=" .. (fn.nameOf[kid] and fn.nameOf[kid].name or "-"))
+            end
             if not sym then
                 sym = allocName(fn, kid)
                 if fn.slotVars[kid] ~= nil then
@@ -876,7 +1042,7 @@ function MAT.buildClosure(fn, callExpr)
                 tostring(entryExpr and entryExpr.kind))
         end
     end
-    local sub = MAT.materializeFunction(fn.M, id, fn.M.fnSets[id], capVars)
+    local sub = MAT.materializeFunction(fn.M, id, fn.M.fnSets[id], capVars, fn)
     local args = {}
     for _, psym in ipairs(sub.params) do
         args[#args + 1] = Ast.VariableExpression(psym)
@@ -887,19 +1053,282 @@ end
 
 ------------------------------------------------------------- tree materialization
 
-function MAT.matCond(fn, blockId, c)
+function MAT.matCond(fn, blockId, c, chainIds, bodyBlocks)
     local ctx = fn.blockCtx[blockId] or MAT.newCtx(fn, blockId)
+    local M = fn.M
+    local condKid
     if isKind(c, Kind.VariableExpression) then
-        local rk = regKeyOf(c, fn.M)
-        if rk then
-            return resolveRegExpr(fn, keyId(rk), ctx, 0)
+        local rk = regKeyOf(c, M)
+        if rk then condKid = keyId(rk) end
+    end
+    if not chainIds or not condKid then
+        -- if-node (or expr edge): the cond block is materialized as a block
+        -- node, so resolve the register symbol
+        if condKid then
+            return resolveRegExpr(fn, condKid, ctx, 0)
+        end
+        return MAT.matExpr(fn, c, ctx, 0)
+    end
+
+    -- while/repeat: the cond block is NOT emitted as a block node; resolve
+    -- the cond register to its defining expression and consume the chain
+    local order = {}
+    for _, cb in ipairs(chainIds or {}) do order[#order + 1] = cb end
+    order[#order + 1] = blockId
+
+    -- last non-nil def of the cond register among chain+condBlock
+    local defLoc, defPi
+    for _, bid in ipairs(order) do
+        local blk = M.blocks[bid]
+        for _, st in ipairs(blk.stats) do
+            if not fn.inlineStated[st] then
+                for pi, pair in ipairs(statPairs(st)) do
+                    if isKind(pair.lhs, Kind.AssignmentVariable) then
+                        local rk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), M)
+                        if rk and keyId(rk) == condKid
+                            and not isKind(pair.rhs, Kind.NilExpression) then
+                            defLoc, defPi = st, pi
+                        end
+                    end
+                end
+            end
         end
     end
-    return MAT.matExpr(fn, c, ctx, 0)
+    if not defLoc then
+        -- cond register defined before the loop: plain symbol read
+        return resolveRegExpr(fn, condKid, ctx, 0)
+    end
+
+    -- statements in execution order up to and including the cond def
+    local seq = {}
+    for _, bid in ipairs(order) do
+        local blk = M.blocks[bid]
+        for _, st in ipairs(blk.stats) do
+            if not fn.inlineStated[st] then seq[#seq + 1] = { bid = bid, st = st } end
+            if st == defLoc then break end
+        end
+        if seq[#seq] and seq[#seq].st == defLoc then break end
+    end
+
+    -- sequential fold map: kid -> { st, pi, rhs } (pure defs only)
+    local foldMap = {}
+    for _, it in ipairs(seq) do
+        for pi, pair in ipairs(statPairs(it.st)) do
+            if isKind(pair.lhs, Kind.AssignmentVariable) then
+                local rk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), M)
+                if rk then
+                    local kid = keyId(rk)
+                    if isKind(pair.rhs, Kind.NilExpression) then
+                        foldMap[kid] = nil
+                    elseif rhsIsPureLocal(pair.rhs) then
+                        foldMap[kid] = { st = it.st, pi = pi, rhs = pair.rhs, bid = it.bid }
+                    else
+                        foldMap[kid] = nil
+                    end
+                end
+            end
+        end
+    end
+
+    -- live-in registers of the loop body (read before write, per block)
+    local liveIn = {}
+    for bid in pairs(bodyBlocks or {}) do
+        local blk = M.blocks[bid]
+        if blk then
+            local seenW = {}
+            for _, st in ipairs(blk.stats) do
+                for _, pair in ipairs(statPairs(st)) do
+                    local reads = {}
+                    collectRegReads(fn, pair.rhs, reads)
+                    for k in pairs(reads) do
+                        if not seenW[k] then liveIn[k] = true end
+                    end
+                    if isKind(pair.lhs, Kind.AssignmentVariable) then
+                        local rk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), M)
+                        if rk then seenW[keyId(rk)] = true end
+                    elseif isKind(pair.lhs, Kind.AssignmentIndexing) then
+                        local r2 = {}
+                        collectRegReads(fn, pair.lhs.base, r2)
+                        collectRegReads(fn, pair.lhs.index, r2)
+                        for k in pairs(r2) do
+                            if not seenW[k] then liveIn[k] = true end
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    local consumedPairs = {}
+    local consumedSt = {}
+
+    -- reads of a register within the remaining statements (after pos)
+    local function readAfter(kid, pos)
+        for j = pos + 1, #seq do
+            local it = seq[j]
+            if it.st ~= defLoc and not consumedSt[it.st] then
+                local reads = {}
+                collectRegReads(fn, it.st, reads)
+                if reads[kid] then return true end
+            end
+        end
+        -- statements after the cond def in the same block (nil residuals etc.)
+        local blk = M.blocks[blockId]
+        local after = false
+        for _, st in ipairs(blk.stats) do
+            if after then
+                if not consumedSt[st] then
+                    local reads = {}
+                    collectRegReads(fn, st, reads)
+                    if reads[kid] then return true end
+                end
+            end
+            if st == defLoc then after = true end
+        end
+        return false
+    end
+
+    local function consume(st, pi)
+        consumedSt[st] = true
+        consumedPairs[st] = consumedPairs[st] or {}
+        consumedPairs[st][pi] = true
+        fn.inlinePair[st] = fn.inlinePair[st] or {}
+        fn.inlinePair[st][pi] = true
+    end
+
+    local depthGuard = 0
+    local function resolveExpr(e, depth)
+        depth = depth or 0
+        depthGuard = depthGuard + 1
+        if depthGuard > 500 then error("cffmat: matCond resolve depth") end
+        if type(e) ~= "table" or not e.kind then return cloneExpr(e) end
+        local reads = {}
+        collectRegReads(fn, e, reads)
+        local repl = {}
+        for rk in pairs(reads) do
+            local fm = foldMap[rk]
+            if fm and not liveIn[rk] and not readAfter(rk, 0) then
+                -- consume on first touch; substitute regardless (an already
+                -- consumed def's value flows through the substitution chain)
+                if not consumedSt[fm.st] then consume(fm.st, fm.pi) end
+                repl[rk] = resolveExpr(fm.rhs, depth + 1)
+            end
+        end
+        if next(repl) then
+            return substituteRegs(fn, e, repl)
+        end
+        return cloneExpr(e)
+    end
+
+    if os.getenv("DEOB_DEBUG") then
+        print("[matCond] block", blockId, "condKid", condKid, "defLoc", tostring(defLoc))
+        for kid, fm in pairs(foldMap) do
+            print("   fold", kid, "liveIn:", tostring(liveIn[kid]), "readAfter:", tostring(readAfter(kid, 0)),
+                "st:", tostring(fm.st))
+        end
+    end
+    local defPair = statPairs(defLoc)[defPi]
+    -- fixpoint: consuming a dep can unblock further deps whose only reads
+    -- were inside the consumed statements
+    local condExpr, prevN = nil, -1
+    for _ = 1, 4 do
+        local n = 0
+        for _ in pairs(consumedSt) do n = n + 1 end
+        if n == prevN then break end
+        prevN = n
+        condExpr = resolveExpr(defPair.rhs, 0)
+    end
+    consume(defLoc, defPi)
+
+    -- consume nil-residual stores in chain/cond blocks (machine register
+    -- hygiene) when nothing reads them afterwards
+    for _, bid in ipairs(order) do
+        local blk = M.blocks[bid]
+        for _, st in ipairs(blk.stats) do
+            if not consumedSt[st] and not fn.inlineStated[st]
+                and isKind(st, Kind.AssignmentStatement) then
+                local allNil = #statPairs(st) > 0
+                local kids = {}
+                for _, pair in ipairs(statPairs(st)) do
+                    if isKind(pair.lhs, Kind.AssignmentVariable)
+                        and isKind(pair.rhs, Kind.NilExpression) then
+                        local rk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), M)
+                        if rk then kids[#kids + 1] = keyId(rk) end
+                    else
+                        allNil = false
+                    end
+                end
+                if allNil then
+                    local readable = false
+                    for _, kid in ipairs(kids) do
+                        if liveIn[kid] or readAfter(kid, 0) then readable = true end
+                    end
+                    if not readable then
+                        for pi in ipairs(statPairs(st)) do consume(st, pi) end
+                    end
+                end
+            end
+        end
+    end
+
+    if os.getenv("DEOB_DEBUG") and blockId == 208976 then
+        local Unparser3 = require("prometheus.unparser")
+        local up3 = Unparser3:new({ LuaVersion = "Lua51", PrettyPrint = false })
+        local ok3, r3 = pcall(function() return up3:unparseExpression(condExpr, 0) end)
+        print("[matCond 208976] condExpr:", ok3 and (r3:gsub("%s+", " ")) or ("<fail>" .. tostring(r3)))
+        print("   consumed:")
+        for st2 in pairs(consumedSt) do print("     -", tostring(st2)) end
+    end
+    return MAT.matExpr(fn, condExpr, ctx, 0)
 end
 
 local function isNilLit(e)
     return isKind(e, Kind.NilExpression)
+end
+
+-- collect all block ids reachable in a node subtree (for live-in analysis)
+function MAT.collectTreeBlocks(fn, nodes, out)
+    out = out or {}
+    for _, node in ipairs(nodes or {}) do
+        if node.id then out[node.id] = true end
+        if node.condBlock then out[node.condBlock] = true end
+        if node.checkBlock then out[node.checkBlock] = true end
+        for _, cb in ipairs(node.chainBlocks or {}) do out[cb] = true end
+        MAT.collectTreeBlocks(fn, node.thenN, out)
+        MAT.collectTreeBlocks(fn, node.elseN, out)
+        MAT.collectTreeBlocks(fn, node.bodyN, out)
+    end
+    return out
+end
+
+-- neutral context used when a node has no pre block
+local ctx0Fallback = { blockId = "virtual", defs = {}, ssa = {}, litVals = {} }
+
+-- deep clone a statement (only the kinds matBlock can produce)
+function MAT.cloneStatement(st)
+    if isKind(st, Kind.AssignmentStatement) then
+        local lhs, rhs = {}, {}
+        for _, l in ipairs(st.lhs) do lhs[#lhs + 1] = cloneExpr(l) end
+        for _, r in ipairs(st.rhs) do rhs[#rhs + 1] = cloneExpr(r) end
+        return Ast.AssignmentStatement(lhs, rhs)
+    end
+    if isKind(st, Kind.FunctionCallStatement) then
+        local args = {}
+        for _, a in ipairs(st.args or {}) do args[#args + 1] = cloneExpr(a) end
+        return Ast.FunctionCallStatement(cloneExpr(st.base), args)
+    end
+    if isKind(st, Kind.LocalVariableDeclaration) then
+        local syms, exprs = {}, {}
+        for _, s in ipairs(st.symbols or {}) do syms[#syms + 1] = s end
+        for _, e in ipairs(st.expressions or {}) do exprs[#exprs + 1] = cloneExpr(e) end
+        return Ast.LocalVariableDeclaration(syms, exprs)
+    end
+    if isKind(st, Kind.ReturnStatement) then
+        local args = {}
+        for _, a in ipairs(st.args or {}) do args[#args + 1] = cloneExpr(a) end
+        return Ast.ReturnStatement(args)
+    end
+    return st
 end
 
 function MAT.matNodes(fn, nodes)
@@ -927,14 +1356,27 @@ function MAT.matNodes(fn, nodes)
             end
             out[#out + 1] = Ast.IfStatement(cond, Ast.Block(thenS), elseifs, elsebody)
         elseif t == "while" then
-            local cond = MAT.matCond(fn, node.condBlock, node.c)
+            local bodyBlocks = MAT.collectTreeBlocks(fn, node.bodyN)
+            bodyBlocks[node.condBlock] = true
+            for _, cb in ipairs(node.chainBlocks or {}) do bodyBlocks[cb] = true end
+            local cond = MAT.matCond(fn, node.condBlock, node.c, node.chainBlocks, bodyBlocks)
+            -- harness/setup statements left in the chain+cond blocks: they run
+            -- before the first check AND at the end of every iteration
+            local pre = {}
             for _, cb in ipairs(node.chainBlocks or {}) do
-                MAT.matBlock(fn, cb)
+                for _, s in ipairs(MAT.matBlock(fn, cb)) do pre[#pre + 1] = s end
             end
+            for _, s in ipairs(MAT.matBlock(fn, node.condBlock)) do pre[#pre + 1] = s end
+            for _, s in ipairs(pre) do out[#out + 1] = s end
             local bodyS = MAT.matNodes(fn, node.bodyN)
+            if #pre > 0 then
+                for _, s in ipairs(pre) do bodyS[#bodyS + 1] = MAT.cloneStatement(s) end
+            end
             out[#out + 1] = Ast.WhileStatement(Ast.Block(bodyS), cond)
         elseif t == "repeat" then
-            local cond = MAT.matCond(fn, node.condBlock, node.c)
+            local bodyBlocks = MAT.collectTreeBlocks(fn, node.bodyN)
+            bodyBlocks[node.condBlock] = true
+            local cond = MAT.matCond(fn, node.condBlock, node.c, {}, bodyBlocks)
             if node.invert then cond = Ast.NotExpression(cond) end
             local bodyS = MAT.matNodes(fn, node.bodyN)
             out[#out + 1] = Ast.RepeatStatement(cond, Ast.Block(bodyS))
@@ -946,18 +1388,51 @@ function MAT.matNodes(fn, nodes)
                 fn.slotVars[node.varKid] = sym.name
                 fn.slotNameOf[node.varKid] = sym.name
             end
+            -- body reads of the loop CONTROL register resolve to the loop var
+            if node.ctrlKid then
+                local bidset = MAT.collectTreeBlocks(fn, node.bodyN)
+                for bid in pairs(bidset) do
+                    local c2 = fn.blockCtx[bid] or MAT.newCtx(fn, bid)
+                    c2.ctrlAlias = c2.ctrlAlias or {}
+                    c2.ctrlAlias[node.ctrlKid] = node.varKid
+                end
+            end
             local bodyS = MAT.matNodes(fn, node.bodyN)
             local step = node.step
             if not step or (isNumLit(step) and step.value == 1) then
                 step = Ast.NumberExpression(1)
             end
-            local preCtx = node.preId and fn.blockCtx[node.preId] or ctx0
+            local preCtx = node.preId and fn.blockCtx[node.preId] or ctx0Fallback
             local initE = MAT.matExpr(fn, node.init, preCtx, 0)
             local limitE = MAT.matExpr(fn, node.limit, preCtx, 0)
             local stepE = MAT.matExpr(fn, step, preCtx, 0)
             out[#out + 1] = Ast.ForStatement(sym, initE, limitE, stepE,
                 Ast.Block(bodyS))
         elseif t == "forin" then
+            -- materialize the iterator expressions BEFORE allocating the loop
+            -- symbols: the setup registers may share slots with the loop vars,
+            -- so temporarily unmark the loop kids during resolution
+            local savedVar = {}
+            for _, kid in ipairs(node.symbols) do
+                savedVar[kid] = fn.varSetFinal[kid]
+                fn.varSetFinal[kid] = nil
+            end
+            local preCtx = node.preId and fn.blockCtx[node.preId] or nil
+            local exprs
+            if node.callExpr then
+                exprs = { MAT.matExpr(fn, node.callExpr, preCtx or ctx0Fallback, 0) }
+            else
+                exprs = { MAT.matExpr(fn, node.iterExpr, preCtx or ctx0Fallback, 0) }
+                if not isNilLit(node.stateExpr) then
+                    exprs[#exprs + 1] = MAT.matExpr(fn, node.stateExpr, preCtx, 0)
+                end
+                if not isNilLit(node.ctrlExpr) then
+                    exprs[#exprs + 1] = MAT.matExpr(fn, node.ctrlExpr, preCtx, 0)
+                end
+            end
+            for _, kid in ipairs(node.symbols) do
+                if savedVar[kid] ~= nil then fn.varSetFinal[kid] = savedVar[kid] end
+            end
             local syms = {}
             for _, kid in ipairs(node.symbols) do
                 local sym = allocName(fn, kid)
@@ -969,18 +1444,14 @@ function MAT.matNodes(fn, nodes)
                 end
                 syms[#syms + 1] = sym
             end
-            local preCtx = node.preId and fn.blockCtx[node.preId] or nil
-            local exprs = { MAT.matExpr(fn, node.iterExpr, preCtx, 0) }
-            if not isNilLit(node.stateExpr) then
-                exprs[#exprs + 1] = MAT.matExpr(fn, node.stateExpr, preCtx, 0)
-            end
-            if not isNilLit(node.ctrlExpr) then
-                exprs[#exprs + 1] = MAT.matExpr(fn, node.ctrlExpr, preCtx, 0)
-            end
             local bodyS = MAT.matNodes(fn, node.bodyN)
             out[#out + 1] = Ast.ForInStatement(syms, exprs, Ast.Block(bodyS))
         elseif t == "return" then
             local sts = MAT.matReturn(fn, node.block)
+            if os.getenv("DEOB_DEBUG") then
+                print("[return] blk=" .. tostring(node.block) .. " sts=" .. #sts ..
+                    " info=" .. tostring(fn.returnInfo[node.block] ~= nil))
+            end
             for _, s in ipairs(sts) do out[#out + 1] = s end
         elseif t == "break" then
             out[#out + 1] = Ast.BreakStatement()
@@ -1288,9 +1759,9 @@ end
 
 ------------------------------------------------------------- function driver
 
-function MAT.materializeFunction(M, entryId, fnSet, capVars)
+function MAT.materializeFunction(M, entryId, fnSet, capVars, parentFn)
     SS.foldAndOr(M, fnSet)
-    local fn = MAT.newFnState(M, entryId, fnSet, capVars)
+    local fn = MAT.newFnState(M, entryId, fnSet, capVars, parentFn)
 
     -- params & vararg from the entry block
     local entryBlk = M.blocks[entryId]
@@ -1335,7 +1806,10 @@ function MAT.materializeFunction(M, entryId, fnSet, capVars)
                             and isKind(pair.rhs.base, Kind.VariableExpression)
                             and pair.rhs.base.symbol == M.alloc then
                             fn.slotVars[kid] = fn.slotVars[kid] or false
-                            consume = true
+                            -- keep the statement in the block (suppressed) so
+                            -- the copy-chain pre-naming pass sees the slot
+                            fn.inlineStated = fn.inlineStated or {}
+                            fn.inlineStated[st] = true
                         elseif isKind(pair.rhs, Kind.VariableExpression)
                             and pair.rhs.symbol == M.args then
                             fn.varargKey = kid
@@ -1345,7 +1819,13 @@ function MAT.materializeFunction(M, entryId, fnSet, capVars)
                 elseif isKind(pair.lhs, Kind.AssignmentIndexing)
                     and isKind(pair.lhs.base, Kind.VariableExpression)
                     and pair.lhs.base.symbol == M.upt then
-                    consume = true -- upvalue param init (or loop-slot junk)
+                    -- consume only param upvalue inits (V[slot] = args[N]);
+                    -- real slot writes (V[slot] = <reg>) are variable inits
+                    if isKind(pair.rhs, Kind.IndexExpression)
+                        and isKind(pair.rhs.base, Kind.VariableExpression)
+                        and pair.rhs.base.symbol == M.args then
+                        consume = true
+                    end
                 end
                 if not consume then keepPairs[#keepPairs + 1] = pair end
             end
@@ -1361,7 +1841,72 @@ function MAT.materializeFunction(M, entryId, fnSet, capVars)
         entryBlk.stats = kept
     end
 
+    -- allocate parameter names NOW with fresh symbols (never inheriting a
+    -- parent's variable for the same register slot): the body's reads and the
+    -- final params list then share one closure-local symbol per parameter
+    do
+        local maxIdx = 0
+        for i in pairs(fn.paramKids) do
+            if i > maxIdx then maxIdx = i end
+        end
+        for i = 1, maxIdx do
+            local kid = fn.paramKids[i]
+            if kid and not fn.nameOf[kid] then
+                fn.nameOf[kid] = Ast.LocalSymbol("v" .. fn.gvc())
+            end
+        end
+    end
+
     SS.quickVarScan(fn)
+
+    -- pre-allocate register names along copy chains (closure target -> holder
+    -- copies) so closures created BEFORE their holder-register copy still see
+    -- the parent's variable name for upvalue reads
+    do
+        local changed, guard = true, 0
+        while changed and guard < 100 do
+            changed = false
+            guard = guard + 1
+            for id in pairs(fn.set) do
+                local blk = M.blocks[id]
+                for _, st in ipairs(blk.stats) do
+                    for _, pair in ipairs(statPairs(st)) do
+                        if isKind(pair.lhs, Kind.AssignmentVariable) then
+                            local lk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), M)
+                            if lk then
+                                local lkid = keyId(lk)
+                                if not fn.nameOf[lkid] then
+                                    local rk
+                                    if isKind(pair.rhs, Kind.VariableExpression) then
+                                        rk = regKeyOf(pair.rhs, M)
+                                    elseif isKind(pair.rhs, Kind.FunctionCallExpression)
+                                        and isKind(pair.rhs.base, Kind.VariableExpression) then
+                                        local b2 = resolveHelperBase(fn, pair.rhs.base, 0)
+                                        if M.ccSet[b2.symbol] or b2.symbol == M.alloc then
+                                            -- closure creation target / upvalue slot: name now
+                                            rk = lk
+                                        end
+                                    end
+                                    if rk then
+                                        local rkid = keyId(rk)
+                                        if fn.nameOf[rkid] or rkid == lkid then
+                                            if os.getenv("DEOB_DEBUG") then
+                                                print("[prename] entry=" .. tostring(fn.entry) .. " round=" .. guard,
+                                                    tostring(lkid:sub(1, 20)), "<-", tostring(rkid:sub(1, 20)))
+                                            end
+                                            allocName(fn, lkid)
+                                            changed = true
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+
     fn.cfg = SS.computeCfg(M, fnSet, entryId)
     fn.headerInfo = fn.cfg.headers
     for _, h in pairs(fn.headerInfo) do h.done = false end

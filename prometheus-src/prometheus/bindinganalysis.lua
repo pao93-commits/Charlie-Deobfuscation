@@ -34,9 +34,23 @@ return function(ast)
         assert(symbol and symbol.kind == 'LocalSymbol', 'Declaration requires a local symbol')
         assert(symbol.name == nil or type(symbol.name) == 'string', 'Local symbol name must be a string')
         if not os.getenv("DEOB_SKIP_BIND") then
-            assert(not analysis.declarations[symbol], 'Local symbol has multiple declarations: ' .. tostring(symbol.name))
+            if analysis.declarations[symbol] then
+                if os.getenv("DEOB_BIND_TRACE") then
+                    print("DUPDECL " .. tostring(symbol.name) .. " @" .. tostring(symbol))
+                    print("FIRST BIND:")
+                    print(analysis.declTraces and analysis.declTraces[symbol] or "?")
+                    print("SECOND BIND:")
+                    print(debug.traceback())
+                    error("STOP")
+                end
+                error('Local symbol has multiple declarations: ' .. tostring(symbol.name))
+            end
         end
         analysis.declarations[symbol] = node
+        if os.getenv("DEOB_BIND_TRACE") then
+            analysis.declTraces = analysis.declTraces or {}
+            analysis.declTraces[symbol] = debug.traceback()
+        end
         local id = #scope.variables + 1
         local name = symbol.name or ('__prometheus_binding_' .. id)
         symbol.scope, symbol.id, symbol.name = scope, id, name

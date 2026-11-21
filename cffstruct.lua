@@ -595,6 +595,32 @@ end
 
 ------------------------------------------------------------- loop classification
 
+-- a marked (suppressed) vararg-capture statement must still publish the
+-- vararg register to the materializer
+local function registerVarargCapture(fn, st)
+    local M = fn.M
+    for _, pair in ipairs(statPairs(st)) do
+        if isKind(pair.lhs, Kind.AssignmentVariable) then
+            local rk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), M)
+            if rk then
+                local kid = keyId(rk)
+                local r = pair.rhs
+                if isKind(r, Kind.VariableExpression) and r.symbol == M.args then
+                    fn.varargKey = kid
+                elseif isKind(r, Kind.FunctionCallExpression)
+                    and isKind(r.base, Kind.VariableExpression) and r.base.symbol == M.pack
+                    and isKind(r.args[1], Kind.FunctionCallExpression)
+                    and isKind(r.args[1].base, Kind.VariableExpression)
+                    and r.args[1].base.symbol == M.selectSym
+                    and isNumLit(r.args[1].args[1]) then
+                    fn.varargKey = kid
+                    fn.varargSelect = r.args[1].args[1].value
+                end
+            end
+        end
+    end
+end
+
 function SS.classifyLoop(fn, H, hdr, prevId)
     local M = fn.M
     local blocks = M.blocks
@@ -603,12 +629,23 @@ function SS.classifyLoop(fn, H, hdr, prevId)
         local te = blocks[t].edge
         if te and te.type == "cond" then
             if te.B == H and fn.set[te.A] and not hdr.body[te.A] then
-                local bodyNodes = buildTree(fn, H, {}, { header = H, bodySet = hdr.body }, nil)
+                local bodyNodes
+                if t == H then
+                    -- self-loop: the latch block's own stats are the body
+                    bodyNodes = { { t = "block", id = H } }
+                else
+                    bodyNodes = buildTree(fn, H, {}, { header = H, bodySet = hdr.body }, nil)
+                end
                 return { t = "repeat", condBlock = t, c = te.c, bodyN = bodyNodes,
                     exitId = te.A }, te.A
             end
             if te.A == H and fn.set[te.B] and not hdr.body[te.B] then
-                local bodyNodes = buildTree(fn, H, {}, { header = H, bodySet = hdr.body }, nil)
+                local bodyNodes
+                if t == H then
+                    bodyNodes = { { t = "block", id = H } }
+                else
+                    bodyNodes = buildTree(fn, H, {}, { header = H, bodySet = hdr.body }, nil)
+                end
                 return { t = "repeat", condBlock = t, c = te.c, bodyN = bodyNodes,
                     exitId = te.B, invert = true }, te.B
             end
@@ -771,7 +808,14 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
 
     local function defBefore(kid, beforeIdx, skipTonumber)
         local list = defList[kid]
-        if not list then return nil, nil end
+        if not list then
+            -- cross-block fallback: enclosing for-loop variables (their defs
+            -- were consumed by the outer loop's own buildFor)
+            if fn.forVarSyms and fn.forVarSyms[kid] then
+                return Ast.VariableExpression(fn.forVarSyms[kid]), "forvar"
+            end
+            return nil, nil
+        end
         for i2 = #list, 1, -1 do
             local dfe = list[i2]
             if dfe.idx < beforeIdx then
@@ -792,6 +836,10 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
                 end
             end
         end
+        -- defs exist but none before the needed index: enclosing loop var
+        if fn.forVarSyms and fn.forVarSyms[kid] then
+            return Ast.VariableExpression(fn.forVarSyms[kid]), "forvar"
+        end
         return nil, nil
     end
 
@@ -807,6 +855,12 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
         if not rhs then
             resolveStack[kid] = nil
             return nil
+        end
+        if idx == "forvar" then
+            -- enclosing loop variable: stop here (its def belongs to the
+            -- outer for; matExpr maps the register to the loop var name)
+            resolveStack[kid] = nil
+            return cloneExpr(rhs)
         end
         if isKind(rhs, Kind.VariableExpression) then
             resolveStack[kid] = nil
@@ -841,6 +895,7 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
     local pending = {}
     for k in pairs(seeds) do pending[k] = math.huge end
     local accepted = {}
+    local pendingAtAccept = {}
     local subPair = nil
 
     for idx = #pre.stats, 1, -1 do
@@ -867,6 +922,11 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
             end
             if isJmp or wanted then
                 accepted[st] = true
+                -- snapshot the pending set: pairs writing these registers are
+                -- harness pairs; sibling pairs survive
+                local snap = {}
+                for w2 in pairs(pending) do snap[w2] = true end
+                pendingAtAccept[st] = snap
                 for w, rhs in pairs(writes) do
                     if pending[w] then
                         pending[w] = nil
@@ -916,19 +976,47 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
         end
         error("cffstruct: for current-register def not found (header " .. tostring(H) .. ")")
     end
-    -- accepted statements are boilerplate
+    -- accepted statements are boilerplate; accept PER PAIR so sibling pairs
+    -- of parallel assignments (e.g. the loop's table initializer) survive
+    fn.inlinePair = fn.inlinePair or {}
+    local harnessPairs = {}
     for st in pairs(accepted) do
-        for _, pair in ipairs(statPairs(st)) do
+        harnessPairs[st] = {}
+        for pi, pair in ipairs(statPairs(st)) do
             if isKind(pair.lhs, Kind.AssignmentVariable) then
                 local rk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), M)
                 if rk then fn.machinery[keyId(rk)] = true end
+                -- a pair is harness iff its register was wanted by the closure
+                -- (in pending at walk time) or it is the pos jump itself
+                local kid = rk and keyId(rk) or nil
+                if kid and (pendingAtAccept[st] and pendingAtAccept[st][kid]) then
+                    harnessPairs[st][pi] = true
+                end
+            elseif pair.lhs.symbol == M.pos then
+                harnessPairs[st][pi] = true
             end
         end
+        registerVarargCapture(fn, st)
     end
     do
         local kept = {}
         for _, st in ipairs(pre.stats) do
-            if not accepted[st] then kept[#kept + 1] = st end
+            local hp = harnessPairs[st]
+            if not hp then
+                kept[#kept + 1] = st
+            else
+                local all = #statPairs(st)
+                local n = 0
+                for pi in pairs(hp) do n = n + 1 end
+                if n == all then
+                    fn.inlineStated = fn.inlineStated or {}
+                    fn.inlineStated[st] = true
+                elseif n > 0 then
+                    fn.inlinePair[st] = fn.inlinePair[st] or {}
+                    for pi in pairs(hp) do fn.inlinePair[st][pi] = true end
+                    kept[#kept + 1] = st -- statement stays with surviving pairs
+                end
+            end
         end
         pre.stats = kept
     end
@@ -979,11 +1067,32 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
     end
     if not varKid then varKid = varSlot end
     if not varKid then error("cffstruct: for loop var not found") end
+    -- publish the loop var register so nested loops can resolve it as their
+    -- limit (e.g. `for c = 1, r` inside `for r = 1, 4`)
     do
+        fn.forVarSyms = fn.forVarSyms or {}
+        local vsym
+        for si, st in ipairs(innerBlk.stats) do
+            for _, pair in ipairs(statPairs(st)) do
+                if isKind(pair.lhs, Kind.AssignmentVariable)
+                    and isKind(pair.rhs, Kind.VariableExpression)
+                    and keyId(regKeyOf(pair.rhs, M)) == subPair.kid then
+                    vsym = pair.lhs.symbol
+                end
+            end
+        end
+        if not vsym then error("cffstruct: for var symbol not found") end
+        fn.forVarSyms[varKid] = vsym
+        fn.forVarSyms[subPair.kid] = vsym
+    end
+    do
+        -- per-pair strip: drop loop-var copies, alloc calls and upvalue
+        -- rebind junk while KEEPING sibling pairs of parallel assignments
         local kept = {}
         for si, st in ipairs(innerBlk.stats) do
-            local drop = false
+            local keptPairs = {}
             for _, pair in ipairs(statPairs(st)) do
+                local drop = false
                 if isKind(pair.lhs, Kind.AssignmentVariable) then
                     local kid = keyId(regKeyOf(Ast.VariableExpression(pair.lhs.symbol), M))
                     if kid == varKid then drop = true end
@@ -998,15 +1107,27 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
                     and pair.lhs.base.symbol == M.upt then
                     drop = true
                 end
+                if not drop then keptPairs[#keptPairs + 1] = pair end
             end
-            if not drop then kept[#kept + 1] = st end
+            local all = #statPairs(st)
+            if #keptPairs == all then
+                kept[#kept + 1] = st
+            elseif #keptPairs > 0 then
+                local lhs2, rhs2 = {}, {}
+                for _, p2 in ipairs(keptPairs) do
+                    lhs2[#lhs2 + 1] = p2.lhs
+                    rhs2[#rhs2 + 1] = p2.rhs
+                end
+                kept[#kept + 1] = Ast.AssignmentStatement(lhs2, rhs2)
+            end
         end
         innerBlk.stats = kept
     end
 
     local bodyNodes = buildTree(fn, e.A, {}, { header = H, bodySet = hdr.body }, C)
     return {
-        t = "for", varKid = varKid, init = initExpr, limit = limitExpr,
+        t = "for", varKid = varKid, ctrlKid = subPair.kid,
+        init = initExpr, limit = limitExpr,
         step = stepExpr, bodyN = bodyNodes, exitId = e.B,
         checkBlock = C, preId = prevId,
     }, e.B
@@ -1187,7 +1308,11 @@ function SS.buildForIn(fn, H, C, e, prevId, hdr, iterStat, iterCall)
                     kid = rk and keyId(rk) or nil
                 end
                 if kid then
-                    defs[kid] = pair.rhs
+                    -- backward scan: the FIRST setter (latest statement in
+                    -- execution order) wins; earlier defs are stale
+                    if defs[kid] == nil or isKind(defs[kid], Kind.NilExpression) then
+                        defs[kid] = pair.rhs
+                    end
                     fn.machinery[kid] = true
                     local reads = {}
                     collectRegReads(fn, pair.rhs, reads)
@@ -1198,9 +1323,13 @@ function SS.buildForIn(fn, H, C, e, prevId, hdr, iterStat, iterCall)
             i = i - 1
         end
         if popped > 0 then
-            local kept = {}
-            for j = 1, i do kept[#kept + 1] = pre.stats[j] end
-            pre.stats = kept
+            -- keep the statements in the block (their register defs stay
+            -- visible to the materializer) but suppress emission
+            fn.inlineStated = fn.inlineStated or {}
+            for j = i + 1, #pre.stats do
+                fn.inlineStated[pre.stats[j]] = true
+                registerVarargCapture(fn, pre.stats[j])
+            end
         end
     end
     if popped == 0 then
@@ -1214,10 +1343,20 @@ function SS.buildForIn(fn, H, C, e, prevId, hdr, iterStat, iterCall)
         if not d then return nil end
         if isKind(d, Kind.IndexExpression)
             and isKind(d.base, Kind.VariableExpression) then
+            -- ENV read: the value is the global (matExpr maps it); do not
+            -- recurse into the env table register
+            if d.base.symbol == M.env then return cloneExpr(d) end
             local bk = keyId(regKeyOf(d.base, M))
             if defs[bk] and isKind(defs[bk], Kind.TableConstructorExpression) then
-                -- {CALL}[i] -> CALL
                 local tbl = defs[bk]
+                -- {CALL} with a single expanding call element: the register
+                -- holds the N-th return of CALL (Lua table-constructor
+                -- expansion) -> marker consumed by the single-call detection
+                if #tbl.entries == 1 and isKind(tbl.entries[1], Kind.TableEntry)
+                    and isKind(tbl.entries[1].value, Kind.FunctionCallExpression)
+                    and isNumLit(d.index) then
+                    return { __callReturn = tbl.entries[1].value, __retIdx = d.index.value }
+                end
                 local en = tbl.entries[d.index.value]
                 if en and isKind(en.value, Kind.FunctionCallExpression) then
                     return cloneExpr(en.value)
@@ -1245,6 +1384,26 @@ function SS.buildForIn(fn, H, C, e, prevId, hdr, iterStat, iterCall)
     local ctrlKid = iterCall.args[2] and keyId(regKeyOf(iterCall.args[2], M)) or nil
     local stateExpr = (stateKid and resolveSetup(stateKid)) or Ast.NilExpression()
     local ctrlExpr = (ctrlKid and resolveSetup(ctrlKid)) or Ast.NilExpression()
+
+    -- single-call form: iter/state/ctrl are returns 1/2/3 of ONE multi-return
+    -- call ({ipairs(t)} expanded into F[1],F[2],F[3]) -> `for k,v in ipairs(t) do`
+    local callExpr = nil
+    do
+        local function sameCall(a, b)
+            return type(a) == "table" and a.__callReturn ~= nil
+                and type(b) == "table" and b.__callReturn ~= nil
+                and a.__callReturn == b.__callReturn
+        end
+        if type(iterExpr) == "table" and iterExpr.__callReturn
+            and sameCall(iterExpr, stateExpr) and sameCall(iterExpr, ctrlExpr)
+            and iterExpr.__retIdx == 1 and stateExpr.__retIdx == 2
+            and ctrlExpr.__retIdx == 3 then
+            callExpr = iterExpr.__callReturn
+            iterExpr = nil
+            stateExpr = nil
+            ctrlExpr = nil
+        end
+    end
 
     -- loop symbols: lhs[2..n] of the iter call + v1 from the body copy
     local bodyBlk = blocks[e.A]
@@ -1274,11 +1433,13 @@ function SS.buildForIn(fn, H, C, e, prevId, hdr, iterStat, iterCall)
         fn.machinery[kid] = true
     end
     -- strip the loop var copies + upvalue rebind junk from the body entry
+    -- (per-pair: keep sibling pairs of parallel assignments)
     do
         local kept = {}
         for si, st in ipairs(bodyBlk.stats) do
-            local drop = false
+            local keptPairs = {}
             for _, pair in ipairs(statPairs(st)) do
+                local drop = false
                 if isKind(pair.lhs, Kind.AssignmentVariable) then
                     local kid = keyId(regKeyOf(Ast.VariableExpression(pair.lhs.symbol), M))
                     for _, sk in ipairs(symbols) do
@@ -1295,15 +1456,62 @@ function SS.buildForIn(fn, H, C, e, prevId, hdr, iterStat, iterCall)
                     and pair.lhs.base.symbol == M.upt then
                     drop = true
                 end
+                if not drop then keptPairs[#keptPairs + 1] = pair end
             end
-            if not drop then kept[#kept + 1] = st end
+            local all = #statPairs(st)
+            if #keptPairs == all then
+                kept[#kept + 1] = st
+            elseif #keptPairs > 0 then
+                local lhs2, rhs2 = {}, {}
+                for _, p2 in ipairs(keptPairs) do
+                    lhs2[#lhs2 + 1] = p2.lhs
+                    rhs2[#rhs2 + 1] = p2.rhs
+                end
+                kept[#kept + 1] = Ast.AssignmentStatement(lhs2, rhs2)
+            end
         end
         bodyBlk.stats = kept
+    end
+
+    -- single-call form: position-aware one-level resolution of the call's
+    -- register arguments against the pre block (loop-var slots are shared
+    -- with setup registers, so resolveRegExpr cannot see their setup values)
+    if callExpr then
+        local preBlk = (prevId and blocks[prevId]) or blocks[H]
+        if preBlk then
+            local posMap = {}
+            for idx, st in ipairs(preBlk.stats) do
+                for _, pair in ipairs(statPairs(st)) do
+                    if isKind(pair.lhs, Kind.AssignmentVariable)
+                        and not isKind(pair.rhs, Kind.NilExpression) then
+                        local rk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), M)
+                        if rk then posMap[keyId(rk)] = { idx = idx, rhs = pair.rhs } end
+                    end
+                end
+            end
+            local newArgs = {}
+            for ai, argx in ipairs(callExpr.args) do
+                local done = false
+                if isKind(argx, Kind.VariableExpression) then
+                    local rk = regKeyOf(argx, M)
+                    if rk then
+                        local pm = posMap[keyId(rk)]
+                        if pm then
+                            newArgs[ai] = cloneExpr(pm.rhs)
+                            done = true
+                        end
+                    end
+                end
+                if not done then newArgs[ai] = argx end
+            end
+            callExpr = Ast.FunctionCallExpression(callExpr.base, newArgs)
+        end
     end
 
     local bodyNodes = buildTree(fn, e.A, {}, { header = H, bodySet = hdr.body }, C)
     return {
         t = "forin", symbols = symbols,
+        callExpr = callExpr,
         iterExpr = iterExpr, stateExpr = stateExpr, ctrlExpr = ctrlExpr,
         bodyN = bodyNodes, exitId = e.B, checkBlock = C, preId = prevId,
     }, e.B

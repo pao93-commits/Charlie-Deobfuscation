@@ -137,32 +137,71 @@ do
     end
 end
 
--- binding repair: canonicalize local names per function scope and hoist
--- one declaration per scope. Guarantees the binding analysis accepts the tree.
+-- binding repair: canonicalize local symbols per function scope and hoist
+-- one declaration per scope. Object-keyed with LIFETIME SPLITTING: the
+-- machine reuses register slots, so one materializer symbol may hold several
+-- program variables at different points. Each for/forin starts a fresh
+-- lifetime for its control variable; uses after the loop get another one.
 local function repairBindings(statements)
     local Kind2 = Kind
-    local function processScope(stats, fnLiteral, ancestorCanonicals)
-        local canonical, all = {}, {}
+    local EXPIRED = {}
+
+    local function processScope(stats, fnLiteral, anc)
+        anc = anc or { syms = {}, names = {} }
+        local symMap = {}          -- original symbol -> current canonical
+        local declared = {}        -- canonical -> true (needs hoist here)
+        local loopOwned = {}       -- canonical -> true (declared by for/forin)
+        local paramOwned = {}      -- canonical -> true (function parameter)
+        local usedNames = {}
+        for nm in pairs(anc.names) do usedNames[nm] = true end
+
+        local function fresh(nm)
+            local chosen = nm
+            if usedNames[nm] then
+                local k = 2
+                while usedNames[nm .. "_x" .. k] do k = k + 1 end
+                chosen = nm .. "_x" .. k
+            end
+            usedNames[chosen] = true
+            return Ast.LocalSymbol(chosen)
+        end
+
         local function canon(sym)
             if not sym or not sym.name then return sym end
-            -- captured parent symbols keep their identity (no shadowing)
-            if ancestorCanonicals and ancestorCanonicals[sym] then
-                return sym
+            if anc.syms[sym] then return anc.syms[sym] end
+            if os.getenv("DEOB_DEBUG") and tostring(sym.name) == "v7" then
+                print("[canon-v7] scope=" .. (fnLiteral and "CLOSURE" or "main") ..
+                    " @" .. tostring(sym):gsub("table: ", "") ..
+                    " anc=" .. tostring(anc.syms[sym] and anc.syms[sym].name or "-") ..
+                    " -> " .. (symMap[sym] and tostring(symMap[sym].name) or "NEW"))
             end
-            local nm = tostring(sym.name)
-            if nm:match("^t%d+") or nm:match("^v%d+") or nm:match("^v%d+_%d+") then
-                if not canonical[nm] then
-                    canonical[nm] = Ast.LocalSymbol(nm)
+            local cur = symMap[sym]
+            if cur == EXPIRED then
+                cur = fresh(tostring(sym.name))
+                symMap[sym] = cur
+                declared[cur] = true
+            elseif cur == nil then
+                local nm = tostring(sym.name)
+                if not (nm:match("^t%d+") or nm:match("^v%d+") or nm:match("^v%d+_%d+")) then
+                    symMap[sym] = sym
+                    return sym
                 end
-                all[nm] = canonical[nm]
-                return canonical[nm]
+                cur = fresh(nm)
+                symMap[sym] = cur
+                declared[cur] = true
             end
-            return sym
+            return cur
         end
+
+        local pendingLits, litSeen = {}, {}
         local function fixExpr(e)
             if type(e) ~= "table" then return end
             if e.kind == Kind2.FunctionLiteralExpression then
-                return -- separate scope: handled by processScope
+                if not litSeen[e] then
+                    litSeen[e] = true
+                    pendingLits[#pendingLits + 1] = { lit = e, snap = nil }
+                end
+                return
             end
             if e.kind == Kind2.VariableExpression or e.kind == Kind2.AssignmentVariable then
                 e.symbol = canon(e.symbol)
@@ -170,19 +209,31 @@ local function repairBindings(statements)
             end
             for k, v in pairs(e) do
                 if k ~= "kind" and type(v) == "table" then
-                    if v.kind then fixExpr(v)
+                    if v.kind then
+                        if v.kind ~= "Block" then fixExpr(v) end
                     else
                         for _, item in ipairs(v) do
-                            if type(item) == "table" then fixExpr(item) end
+                            if type(item) == "table" and item.kind and item.kind ~= "Block" then
+                                fixExpr(item)
+                            end
                         end
                     end
                 end
             end
         end
-        -- nested function bodies handled by processScope at their own level
+        local function snapNow()
+            local snap = {}
+            for k, v in pairs(symMap) do snap[k] = v end
+            return snap
+        end
         local function fixStats(stats2)
             for _, st in ipairs(stats2) do
+                local litBase = #pendingLits
                 fixExpr(st)
+                -- snapshot AFTER the statement's own expressions are canonicalized
+                for li = litBase + 1, #pendingLits do
+                    if not pendingLits[li].snap then pendingLits[li].snap = snapNow() end
+                end
                 if st.kind == Kind2.LocalVariableDeclaration then
                     for si2, s2 in ipairs(st.symbols or {}) do
                         st.symbols[si2] = canon(s2)
@@ -196,42 +247,124 @@ local function repairBindings(statements)
                     if st.elsebody then fixStats(st.elsebody.statements or {}) end
                 elseif st.kind == Kind2.WhileStatement or st.kind == Kind2.RepeatStatement then
                     fixStats(st.body.statements or {})
-                elseif st.kind == Kind2.ForStatement or st.kind == Kind2.ForInStatement then
+                elseif st.kind == Kind2.ForStatement then
+                    local orig = st.symbol
+                    local lc = canon(orig)
+                    if lc ~= orig then declared[lc] = true end
+                    local loopSym = fresh(tostring(orig.name or "v"))
+                    loopOwned[loopSym] = true
+                    symMap[orig] = loopSym
+                    st.symbol = loopSym
                     fixStats(st.body.statements or {})
+                    symMap[orig] = EXPIRED
+                elseif st.kind == Kind2.ForInStatement then
+                    for si2, s2 in ipairs(st.symbols or {}) do
+                        local loopSym = fresh(tostring(s2.name or "v"))
+                        loopOwned[loopSym] = true
+                        symMap[s2] = loopSym
+                        st.symbols[si2] = loopSym
+                    end
+                    fixStats(st.body.statements or {})
+                    for si2, s2 in ipairs(st.symbols or {}) do
+                        symMap[s2] = EXPIRED
+                    end
                 elseif st.kind == Kind2.DoStatement then
                     fixStats(st.body.statements or {})
-                elseif st.kind == Kind2.FunctionLiteralExpression then
-                    processScope(st.body.statements or {}, st, ancestorCanonicals or {})
                 end
             end
         end
         if fnLiteral then
             for ai2, argE in ipairs(fnLiteral.args or {}) do
                 if argE.kind == Kind2.VariableExpression then
-                    argE.symbol = canon(argE.symbol)
+                    local csym = canon(argE.symbol)
+                    argE.symbol = csym
+                    paramOwned[csym] = true
                 end
             end
         end
         fixStats(stats)
-        -- publish this scope's canonicals to nested scopes
-        if ancestorCanonicals then
-            for _, sym in pairs(all) do ancestorCanonicals[sym] = true end
+        -- descend into closures with the scope's FINAL lifetime mapping:
+        -- machine closures read parent registers through stable upvalue
+        -- slots, so the final mapping is the correct one for them
+        do
+            local childAnc = { syms = {}, names = {} }
+            for k, v in pairs(anc.syms) do childAnc.syms[k] = v end
+            for k, v in pairs(symMap) do childAnc.syms[k] = v end
+            for k in pairs(anc.names) do childAnc.names[k] = true end
+            for k in pairs(usedNames) do childAnc.names[k] = true end
+            if os.getenv("DEOB_DEBUG") and not fnLiteral and pendingLits[1] then
+                local n = 0
+                for _ in pairs(childAnc.syms) do n = n + 1 end
+                print("[childAnc] keys=" .. n)
+                local cnt = 0
+                for kk, vv in pairs(childAnc.syms) do
+                    cnt = cnt + 1
+                    if cnt <= 12 then
+                        print("   anc[" .. tostring(kk.name) .. "@" .. tostring(kk):gsub("table: ", "") .. "] = " .. tostring(vv.name))
+                    end
+                end
+            end
+            for _, entry in ipairs(pendingLits) do
+                processScope(entry.lit.body.statements or {}, entry.lit, childAnc)
+            end
         end
         local syms = {}
-        for _, sym in pairs(all) do syms[#syms + 1] = sym end
+        for cs in pairs(declared) do
+            if not paramOwned[cs] and not loopOwned[cs] then syms[#syms + 1] = cs end
+        end
         if #syms > 0 then
             table.insert(stats, 1, Ast.LocalVariableDeclaration(syms, {}))
         end
     end
-    processScope(statements, nil)
+    processScope(statements, nil, nil)
 end
 pcall(repairBindings, statements)
 
+if os.getenv("DEOB_DEBUG") then
+    local function firstFor(list)
+        for _, st in ipairs(list) do
+            if st.kind == Kind.ForStatement then return st end
+        end
+    end
+    local fst = firstFor(statements)
+    if fst then
+        print("[repair] for symbol:", tostring(fst.symbol), tostring(fst.symbol.name))
+        local found = false
+        local function walk2(list)
+            for _, st in ipairs(list) do
+                if st.kind == Kind.AssignmentStatement then
+                    for _, r in ipairs(st.rhs) do
+                        local syms = {}
+                        local function scan(e)
+                            if type(e) ~= "table" then return end
+                            if e.kind == Kind.VariableExpression then
+                                syms[#syms + 1] = tostring(e.symbol) .. ":" .. tostring(e.symbol.name)
+                            end
+                            for k, v in pairs(e) do
+                                if k ~= "kind" and type(v) == "table" then
+                                    if v.kind then scan(v)
+                                    else for _, it in ipairs(v) do if type(it) == "table" then scan(it) end end end
+                                end
+                            end
+                        end
+                        scan(r)
+                        if #syms > 0 then
+                            print("[repair] body read:", table.concat(syms, " "))
+                        end
+                    end
+                end
+            end
+        end
+        walk2(fst.body.statements)
+    end
+end
+
+-- direct printing: the binding-repair pass already yields unique names per
+-- scope chain; the unparser's binding analysis + rename allocator would only
+-- re-shorten names and break upvalue identities
+local Emit2 = require("vm.emit2")
 local outAst = Ast.TopNode(Ast.Block(statements))
-local out = DL.unparsePretty(outAst)
-out = out:gsub(";%s*\n", "\n")
--- drop the explicit step when it equals 1 (original sources omit it)
-out = out:gsub(",%s*1%s*do", " do")
+local out = Emit2.unparse(outAst) .. "\n"
 
 local of = io.open(outputPath, "wb")
 of:write(out)
