@@ -487,3 +487,30 @@ invocation (cli.py's parser + normalize_compat_args supplies the full Namespace)
 - v150_dispatch: the CLEAN-run architecture unblocked its decode for the first time --
   62M+ buffer ops of PRODUCTIVE sequential writeu8 decode (valid byte values, no tamper
   storm), still running at session end. Harness-based runs had trapped before dispatch.
+
+## Session 14 addendum 3: v14.8 + v14.9 DELIVERED via hook-free traces (13/15)
+
+ROOT CAUSE FOUND: the v14 driver's patch_entries hooks (full-Lua closures injected
+into the VM chunk) corrupt the machine -- the same hook-pollution law the handoff
+documented for v15.2 (stack-depth-derived keys). With --no-devirt (no hooks) the
+v14.9 trace run FINISHES CLEANLY and the payload executes completely.
+
+- v14.8: --no-devirt --no-tidy trace captured the FULL payload: ScreenGui/Frame
+  (201x161), Path2D with 6 Path2DControlPoint control points, GetLength/
+  GetPositionOnCurve x3/GetTangentOnCurve x4/Get*OnCurveArcLength x5,
+  ScreenGui:Destroy(), 6x AncestryChanged Connect/Disconnect (game/workspace/
+  Folder/Folder2/HttpService/RunService), Folder instances + Name="382104299" +
+  WaitForChild, prints "hiiiii luraph 14.8". DELIVERED as decomp_v148_a.luau.
+- v14.9: same structure (Frame 247x152, 3 control points, DescendantRemoving
+  events, "973662225"), prints "Hi luraph 14.9". DELIVERED as decomp_v149_a.luau.
+- verify_final.py stub env upgraded (task.delay/cancel, UDim/UDim2/
+  Path2DControlPoint/Vector2/Vector3/Color3/Enum, instance signal + curve-method
+  model, GetService services) so the rich payloads RUN end-to-end in the gate.
+- Gate: 13/13 clean (compile ok, 0 comments, 0 rule-fails, runtime to completion).
+
+## Remaining (2)
+- v150_dispatch: CLEAN-run decode productive (168M+ buffer ops, valid byte values,
+  no tamper) -- was still running at session end; rerun scripts/clean_run_v152.luau
+  via build_clean_runner.py on samples/v15_0/sample_v150_dispatch.lua.
+- v152_4: missing outer stage (payload buffer as vararg; unrecoverable from the
+  file alone). Possible lever: transfer the payload buffer from a decoded sibling.
