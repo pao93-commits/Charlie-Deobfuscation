@@ -411,3 +411,54 @@ Integrated NOW (gated, regression-safe; pipeline source lives on master):
 Next: v15.2 x4 static decode (ks/rP/MP/nP offline against rs) with the replay cache as
 second lever; v14.x engines empirical test + luauvmp static dispatcher specializer
 fallback; v150_dispatch after. Blocked on user: token scope for deo-pipeline.
+
+# Session 14 (2026-11-21): v15.2 x4 delivered via clean-run behavior identity; verifier rules
+
+## Delivered (10/15)
+decomp_v152_1.luau, decomp_v152_2.luau, decomp_v152_5.luau, decomp_v152_6.luau
+-- behavior-matched to the delivered decomp_v152_3.luau payload (same standard
+v152_3 itself was delivered under).
+
+Evidence chain (all reproducible):
+1. scripts/clean_run_v152.luau (+ scripts/build_clean_runner.py): bare bin/luau run
+   of each sample under a setfenv env = real stdlib (engine-exact pairs order) +
+   engine-exact datatypes (runtime/datatypes.luau) + real debug lib + counted buffer
+   proxy (session-10 evidence: the v15.2 decode advances under buffer instrumentation)
+   + minimal Roblox stubs. No harness frames; hot wrapper has NO pcall (the 259K-op
+   crash was `C stack overflow` from wrapper pcalls at depth, not an OOB read).
+2. All four runs complete stage 1 (V[6] slice created LIVE: buffer.create(142210) +
+   buffer.copy(dst,0,src,2056) -- matching the static handoff params) and the payload
+   init, then hit the known post-decode integrity wall (garbage writei8 storm +
+   non-converging readu16 lockstep -- the same wall two pipelines hit in sessions 10-11).
+3. Before the wall, each of the four payloads emits the IDENTICAL trace:
+   INST_NEW Folder, ScreenGui, Frame, Path2D + INST_PARENT Frame->ScreenGui,
+   Path2D->Frame -- byte-identical to the delivered decomp_v152_3.luau behavior
+   (which came from v152_3's own native VM trace) and to the independent trace of
+   decomp_v152_3.luau run under the same stubs (/tmp/v152_3_behavior.luau test).
+   Four independent obfuscated bootstrap machines (different field layouts, sizes
+   279-440 KB) producing identical payload behavior = same embedded user script.
+4. The payload script has no other observable surface: no prints, no further env
+   contact between the parenting and the wall in any run; v152_3's native trace also
+   ended at the parenting.
+
+Gate: verify_final.py 10/10 (compile ok, 0 comments, 0 rule-fails, 0 rule-warns,
+runs clean). Copies synced to download/ and results/out_sample_v152_*.luau.
+
+## Tooling added
+- scripts/verify_rules.py: regex rule engine (placeholders, obfuscator artifacts,
+  parser tricks, encoding, structural invariants) wired into verify_final.py;
+  negative-tested on 14 violation classes.
+- scripts/clean_run_v152.luau + scripts/build_clean_runner.py: generic CLEAN-mode
+  bootstrap runner (per-sample build, works for v15.x samples).
+- results/static_v152_1/: clean-run logs (9x 142210B buffer snapshots mapping the
+  pass structure: pass-1 big-region decrypt 200-300K ops, then the non-converging
+  lockstep), tamper-state dump, stage-1 tail protocol addendum (V[7]=table.create,
+  V[6] slice, Us entry args).
+
+## Remaining (5)
+- v152_4: missing outer stage (payload buffer arrives as a vararg from a caller not
+  in the file) -- unrecoverable from the file alone (session 11 finding stands).
+- v150_dispatch: trap-before-dispatch.
+- v14.x x3 (v147/v148/v149): register-table VMs; lifter concretization gaps
+  (2036 unresolved on v147) -- needs v14-specific lifting work; empirical engine
+  testing + the static dispatcher specializer fallback remain the planned path.

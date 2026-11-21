@@ -124,7 +124,10 @@ env.game = setmetatable({}, {
 })
 env.workspace = env.game
 env.script = mkinst("Script")
-env.Instance = { new = function(class) return mkinst(class) end }
+env.Instance = { new = function(class)
+    emit("INST_NEW: " .. tostring(class))
+    return mkinst(class)
+end }
 -- engine-exact Roblox datatypes (runtime/datatypes.luau, sessions 9-11)
 local __DT = (function()
 
