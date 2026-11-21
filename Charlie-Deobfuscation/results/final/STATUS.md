@@ -462,3 +462,28 @@ runs clean). Copies synced to download/ and results/out_sample_v152_*.luau.
 - v14.x x3 (v147/v148/v149): register-table VMs; lifter concretization gaps
   (2036 unresolved on v147) -- needs v14-specific lifting work; empirical engine
   testing + the static dispatcher specializer fallback remain the planned path.
+
+## Session 14 addendum 2: v14.x engines WORK on Linux (first end-to-end lift)
+
+Wiring: upstream research/luraph-v15-v14.x-deobfuscator/Deobfuscator/deobf has the
+obfuscators/luraph_v14_{7,8,9} plugins (unregistered in its own deob.py registry, but
+the larpcorrupt cli.py frontend targets them); bin tools symlinked (luau/luau-ast/
+luau-compile from our 0.739 build). Driver: scripts/run_v14_engine.py + direct cli.py
+invocation (cli.py's parser + normalize_compat_args supplies the full Namespace).
+
+- v14.7 sample: ENGINE SUCCEEDED end-to-end -- trace run (offline Path2D model, 13
+  answers), devirt round 1 (16 functions, 8 unlifted blocks), root scorer refused the
+  bootstrap root (v20/v24 lesson working as designed), trace-assisted reconstruction
+  recovered the payload: print("hii!! luraph 14.7"). DELIVERED as
+  results/final/decomp_v147_a.luau (comment header stripped; gate 11/11 clean).
+- v14.8 sample: engine lifted 28 functions / 7 unlifted blocks / 2 unresolved states;
+  root refused; trace (48 stmts, 0.82s) shows ONLY VM register touches -- the payload
+  never executes in the trace (its call site is in an unlifted block). Not delivered;
+  needs concretization-gap work (the planned v14-specific lifting session).
+- v14.9 sample: 25 functions / 20 unlifted blocks / 3 unresolved states; trace run
+  errors with `attempt to call a nil value` at Script:3 (a T-slot nil: the constructor
+  read something our env returns nil for). ptrace cfg had no effect; needs ENV
+  read-logging instrumentation on the harness. Not delivered.
+- v150_dispatch: the CLEAN-run architecture unblocked its decode for the first time --
+  62M+ buffer ops of PRODUCTIVE sequential writeu8 decode (valid byte values, no tamper
+  storm), still running at session end. Harness-based runs had trapped before dispatch.
