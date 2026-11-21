@@ -579,30 +579,43 @@ function CffDec.analyze(ast)
             placed[s] = id
             chain[s] = true
         end
-        -- propagate within each maximal unknown run
+        -- propagate within each maximal unknown run: id_i + id_{i+1} =
+        -- 2 * bound_i, so a known value at either end derives the whole run
         for s = 1, n do
             if not chain[s] then
-                -- find run [a..b] of unknowns with known neighbors
+                -- find run [a..b] of unknowns; a-1 and b2+1 are known edges
                 local a = s
                 while a > 1 and not chain[a] do a = a - 1 end
                 local b2 = s
                 while b2 < n and not chain[b2] do b2 = b2 + 1 end
-                if chain[a] and chain[b2] and placed[a] and placed[b2] then
-                    -- forward from a: id_{k+1} = 2*b_k - id_k
-                    local ok = true
-                    local vals = {}
+                local leftOK = chain[a] and placed[a]
+                local rightOK = chain[b2] and placed[b2]
+                local vals, ok = {}, true
+                if leftOK and rightOK then
                     vals[a] = placed[a]
                     for k = a, b2 - 1 do
                         vals[k + 1] = 2 * ub[k] - vals[k]
                     end
                     if vals[b2] ~= placed[b2] then ok = false end
-                    if ok then
-                        for k = a, b2 do
-                            if not chain[k] then
-                                chain[k] = true
-                                placed[k] = vals[k]
-                                M.idSet[vals[k]] = true
-                            end
+                elseif leftOK then
+                    vals[a] = placed[a]
+                    for k = a, b2 - 1 do
+                        vals[k + 1] = 2 * ub[k] - vals[k]
+                    end
+                elseif rightOK then
+                    vals[b2] = placed[b2]
+                    for k = b2 - 1, a, -1 do
+                        vals[k] = 2 * ub[k] - vals[k + 1]
+                    end
+                else
+                    ok = false
+                end
+                if ok then
+                    for k = a, b2 do
+                        if not chain[k] then
+                            chain[k] = true
+                            placed[k] = vals[k]
+                            M.idSet[vals[k]] = true
                         end
                     end
                 end

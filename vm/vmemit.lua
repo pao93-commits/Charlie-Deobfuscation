@@ -898,7 +898,11 @@ function D:buildClosure(childIndex)
         if os.getenv("DBG_CHILD") then
                 io.stderr:write("[child " .. tostring(childIndex) .. "] mode=" .. tostring(childDec.mode) .. "\n")
         end
-        return Ast.FunctionLiteralExpression(childDec.argExprs, Ast.Block(childDec.statements))
+        local childBlk = Ast.Block(childDec.statements)
+        -- dispatcher-fallback output is a faithful pc-interpreter: the
+        -- compaction pass must not touch its register choreography
+        if childDec.mode == "dispatcher" then childBlk.noCompact = true end
+        return Ast.FunctionLiteralExpression(childDec.argExprs, childBlk)
 end
 
 function D:captureParentSym(r)
@@ -2002,6 +2006,14 @@ function VME.decompileProto(proto, fields, opts)
                 local result
                 if structured then
                         local statements, endPc
+                        -- reset register state: stale overrides from a previous
+                        -- child's failed structured attempt otherwise leak into
+                        -- this one (nondeterministic structured/fallback flips)
+                        self.regOverrides = {}
+                        self.regs = {}
+                        for i, p in ipairs(params) do
+                                self.regs[p[1]] = { var = true }
+                        end
                         local ok, err = pcall(function()
                                 statements, endPc = self:parseStatements(1, {})
                         end)

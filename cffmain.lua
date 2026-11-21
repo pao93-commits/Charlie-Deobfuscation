@@ -87,6 +87,13 @@ end)() .. " start=" .. tostring(M.startId)
 local statements = MAT.materializeProgram(M)
 print("[cffmat] statements=" .. #statements)
 
+-- compaction: fold register soup into readable expressions
+local Compact = require("compact")
+if not os.getenv("DEOB_NO_COMPACT") then
+    local okComp, errComp = pcall(function() Compact.compact(statements) end)
+    print("[compact] " .. (okComp and "ok" or ("FAILED: " .. tostring(errComp))))
+end
+
 -- diagnostic: find leaked obfuscator-level symbols before unparse
 do
     local bad = {}
@@ -248,15 +255,16 @@ local function repairBindings(statements)
                 elseif st.kind == Kind2.WhileStatement or st.kind == Kind2.RepeatStatement then
                     fixStats(st.body.statements or {})
                 elseif st.kind == Kind2.ForStatement then
+                    -- one canonical symbol for the whole loop lifetime: the
+                    -- body reads the same register the header declares, so
+                    -- splitting them into fresh names desynchronizes header and
+                    -- body (v64_x2 vs v64). Register reuse after the loop keeps
+                    -- the same canonical name (sequential reuse is valid Lua).
                     local orig = st.symbol
                     local lc = canon(orig)
                     if lc ~= orig then declared[lc] = true end
-                    local loopSym = fresh(tostring(orig.name or "v"))
-                    loopOwned[loopSym] = true
-                    symMap[orig] = loopSym
-                    st.symbol = loopSym
+                    st.symbol = lc
                     fixStats(st.body.statements or {})
-                    symMap[orig] = EXPIRED
                 elseif st.kind == Kind2.ForInStatement then
                     for si2, s2 in ipairs(st.symbols or {}) do
                         local loopSym = fresh(tostring(s2.name or "v"))

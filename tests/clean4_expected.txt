@@ -1,0 +1,13 @@
+A|A|144|610|12|24
+B 3,6,10,13,25,26,28,31,34,38,39,41
+C 1128 9 35
+D alpha:78 beta:5 beta:7 15
+E	-2	9
+F */**/***/****
+G pRoMeThEuS
+H sum=294 rev=41.39.38.34.31.28.26.25.13.10.6.3
+I 19,22;43,50
+J tri=1540
+K mix=prOmeTheUs vowels=4
+L steps7=16 d907=907
+M branch-high	10	12

@@ -2,7 +2,7 @@
 -- Usage: lua51 deobf.lua <input.lua> <output.lua> [--vm-only]
 
 local scriptDir = debug.getinfo(1, "S").source:sub(2):match("(.*[/%\\])") or "./"
-package.path = scriptDir .. "vm/?.lua;" .. package.path
+package.path = scriptDir .. "?.lua;" .. scriptDir .. "vm/?.lua;" .. package.path
 local DL = require("dlib")
 local Ast = DL.Ast
 local Kind = DL.Kind
@@ -301,6 +301,15 @@ if lowerCount > 0 then print("[6c] lowered " .. lowerCount .. " IfElseExpression
 
 repairVarargParams(rootDec.statements)
 print("[5c] vararg param repair done")
+
+-- 6d. compaction: fold register soup into readable expressions
+if not os.getenv("DEOB_NO_COMPACT") then
+        local okC, errC = pcall(function()
+                local Compact = require("compact")
+                Compact.compactVM(rootDec.statements)
+        end)
+        print("[6d] compact " .. (okC and "ok" or ("FAILED: " .. tostring(errC))))
+end
 
 -- 7. build output AST: local main = function(...) ... end; main(...)
 local args = {}

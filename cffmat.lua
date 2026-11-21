@@ -78,8 +78,9 @@ end
 local matExpr, resolveRegExpr
 
 -- unique def of a register across the function (or globally as fallback)
+-- returns rhs, block, stmt, pairIndex
 local defaultUniqueDef = function(fn, kid, global)
-    local foundRhs, foundBlock, count = nil, nil, 0
+    local foundRhs, foundBlock, foundSt, foundPi, count = nil, nil, nil, nil, 0
     local ids = {}
     if global then
         for id in pairs(fn.M.blocks) do ids[#ids + 1] = id end
@@ -89,23 +90,43 @@ local defaultUniqueDef = function(fn, kid, global)
     for _, id in ipairs(ids) do
         local blk = fn.M.blocks[id]
         for _, st in ipairs(blk.stats) do
-            for _, pair in ipairs(statPairs(st)) do
+            for pi, pair in ipairs(statPairs(st)) do
                 if isKind(pair.lhs, Kind.AssignmentVariable)
                     and not isKind(pair.rhs, Kind.NilExpression) then
                     local rk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), fn.M)
                     if rk and keyId(rk) == kid then
                         count = count + 1
-                        if count == 1 then foundRhs = pair.rhs foundBlock = id end
+                        if count == 1 then
+                            foundRhs = pair.rhs foundBlock = id
+                            foundSt = st foundPi = pi
+                        end
                     end
                 end
             end
         end
     end
-    if count == 1 then return foundRhs, foundBlock end
+    if count == 1 then return foundRhs, foundBlock, foundSt, foundPi end
     if not global and count == 0 then
         return defaultUniqueDef(fn, kid, true)
     end
-    return nil, nil
+    return nil, nil, nil, nil
+end
+
+-- count reads of a register kid across the function's blocks, optionally
+-- skipping one statement (the consumer site itself)
+local function countRegReads(fn, kid, skipSt)
+    local n = 0
+    for id in pairs(fn.set) do
+        local blk = fn.M.blocks[id]
+        for _, st in ipairs(blk.stats) do
+            if st ~= skipSt then
+                local reads = {}
+                collectRegReads(fn, st, reads)
+                if reads[kid] then n = n + 1 end
+            end
+        end
+    end
+    return n
 end
 
 -- is the symbol one of the machinery helpers?
@@ -209,8 +230,28 @@ matExpr = function(fn, e, ctx, depth)
 
     if k == Kind.VariableExpression then
         local sym = e.symbol
+        if sym == M.env then
+            -- the machine's env table passed as a value (closure creation
+            -- context); its decompiled meaning is the global table
+            return Ast.GlobalVariableExpression("_G")
+        end
+        if sym == M.args then
+            -- args passed as a value: the vararg list (pack({...}) shapes
+            -- materialize as {...})
+            return Ast.VarargExpression()
+        end
         if sym == M.pos or sym == M.ret or sym == M.args
-            or sym == M.env or sym == M.cu or sym == M.gc or sym == M.spill then
+            or sym == M.cu or sym == M.gc or sym == M.spill then
+            if os.getenv("DEOB_TRACE_M") then
+                io.stderr:write("[machread] sym=" .. tostring(sym.name) ..
+                    " blk=" .. tostring(ctx.blockId) .. " depth=" .. depth ..
+                    " kind=" .. tostring(k) .. "\n")
+                local info = debug.getinfo(2, "Sl")
+                if info then
+                    io.stderr:write("   caller " .. tostring(info.short_src) .. ":" ..
+                        tostring(info.currentline) .. "\n")
+                end
+            end
             error("cffmat: machinery symbol read: " .. tostring(sym.name))
         end
         -- F-level builtin params materialize as their global names
@@ -252,6 +293,29 @@ matExpr = function(fn, e, ctx, depth)
                 if rk then
                     local kid = keyId(rk)
                     local lv = ctx.litVals and ctx.litVals[kid] or nil
+                    if not lv then
+                        -- block-local scan: the most recent string/number def
+                        -- of the name register within this block (register
+                        -- reuse for non-literal values must not veto it)
+                        local blk = fn.M.blocks[ctx.blockId]
+                        if blk then
+                            local lastLit
+                            for _, st in ipairs(blk.stats) do
+                                for _, pair in ipairs(statPairs(st)) do
+                                    if isKind(pair.lhs, Kind.AssignmentVariable) then
+                                        local rk2 = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), fn.M)
+                                        if rk2 and keyId(rk2) == kid then
+                                            local rv = pair.rhs
+                                            if isStrLit(rv) or isNumLit(rv) then
+                                                lastLit = rv
+                                            end
+                                        end
+                                    end
+                                end
+                            end
+                            lv = lastLit
+                        end
+                    end
                     if not lv then
                         -- collect the distinct literal values this register
                         -- holds across the function; a single stable value
@@ -378,23 +442,42 @@ matExpr = function(fn, e, ctx, depth)
                         if kid == fn.varargKey then
                             return Ast.VarargExpression()
                         end
+                        local function consumeDef(dst, dpi)
+                            -- the pack def's ONLY purpose was this unpack: the
+                            -- re-expanded call replaces it, so the def statement
+                            -- must be suppressed (avoids double evaluation and
+                            -- reads of registers the machine already killed)
+                            if dst == nil then return end
+                            if countRegReads(fn, kid, dst) > 0 then return end
+                            fn.inlinePair[dst] = fn.inlinePair[dst] or {}
+                            fn.inlinePair[dst][dpi] = true
+                            fn.inlineStated[dst] = true
+                        end
                         local d = ctx.defs[kid]
                         if d and (d.__kind == "call") then
+                            consumeDef(d.st, d.pi)
                             return matExpr(fn, d.expr, ctx, depth + 1)
                         end
                         -- unpack(pack(CALL)) / unpack({CALL}) spread the
                         -- call's returns back into argument position
-                        local rhs2 = (d and d.expr) or defaultUniqueDef(fn, kid)
+                        local rhs2, bid2, st2, pi2
+                        if d and d.expr then
+                            rhs2, bid2, st2, pi2 = d.expr, d.block, d.st, d.pi
+                        else
+                            rhs2, bid2, st2, pi2 = defaultUniqueDef(fn, kid)
+                        end
                         if rhs2 and isKind(rhs2, Kind.FunctionCallExpression)
                             and isKind(rhs2.base, Kind.VariableExpression)
                             and rhs2.base.symbol == M.pack
                             and isKind(rhs2.args[1], Kind.FunctionCallExpression) then
+                            consumeDef(st2, pi2)
                             return matExpr(fn, rhs2.args[1], ctx, depth + 1)
                         end
                         if rhs2 and isKind(rhs2, Kind.TableConstructorExpression)
                             and #rhs2.entries == 1
                             and isKind(rhs2.entries[1], Kind.TableEntry)
                             and isKind(rhs2.entries[1].value, Kind.FunctionCallExpression) then
+                            consumeDef(st2, pi2)
                             return matExpr(fn, rhs2.entries[1].value, ctx, depth + 1)
                         end
                         local dd = resolveRegExpr(fn, kid, ctx, depth + 1)
@@ -532,6 +615,49 @@ local function matStatement(fn, st, ctx, out, stats, idx, edgeCondReads)
         else
             local lhs, rhs = pair.lhs, pair.rhs
 
+            -- leftover dispatch-prep statements (read or write the pos
+            -- register): the CFG already models them, so drop the statement
+            do
+                -- machinery symbols are not register-keyed, so scan for them
+                -- directly: dispatch-prep statements touching pos/ret/args/env
+                -- are already modeled by the CFG
+                local machineryRead = false
+                local function scanM(e)
+                    if type(e) ~= "table" or machineryRead then return end
+                    if e.kind == Kind.VariableExpression then
+                        -- ONLY pos: dispatch-prep statements read the machine's
+                        -- position register; env/args/cu/gc/spill reads are
+                        -- legitimate machine ops that matExpr resolves
+                        if e.symbol == M.pos then
+                            machineryRead = true
+                        end
+                        return
+                    end
+                    if e.kind == Kind.FunctionLiteralExpression then return end
+                    for kk2, vv2 in pairs(e) do
+                        if kk2 ~= "kind" and type(vv2) == "table" then
+                            if vv2.kind then scanM(vv2)
+                            else
+                                for _, it2 in ipairs(vv2) do
+                                    if type(it2) == "table" then scanM(it2) end
+                                end
+                            end
+                        end
+                    end
+                end
+                for _, pr in ipairs(statPairs(st)) do
+                    scanM(pr.rhs)
+                    if isKind(pr.lhs, Kind.AssignmentIndexing) then
+                        scanM(pr.lhs.base)
+                        scanM(pr.lhs.index)
+                    end
+                end
+                if machineryRead
+                    or (isKind(lhs, Kind.AssignmentVariable) and lhs.symbol == M.pos) then
+                    goto nextPair
+                end
+            end
+
             if isKind(lhs, Kind.AssignmentVariable) then
                 -- return-var pack (lhs is machinery, not a register)
                 if os.getenv("DEOB_DEBUG") and ctx.blockId == 11825333 then
@@ -545,6 +671,21 @@ local function matStatement(fn, st, ctx, out, stats, idx, edgeCondReads)
                     if isKind(rhs, Kind.FunctionCallExpression)
                         and isKind(rhs.base, Kind.VariableExpression)
                         and rhs.base.symbol == M.pack then
+                    do
+                        -- pack(a, b, ...) -> every argument is one return value
+                        if #rhs.args > 1 then
+                            local entries2 = {}
+                            for _, arg2 in ipairs(rhs.args) do
+                                if isKind(arg2, Kind.NilExpression) then
+                                    entries2[#entries2 + 1] = Ast.NilExpression()
+                                else
+                                    entries2[#entries2 + 1] = Ast.TableEntry(
+                                        MAT.matExpr(fn, arg2, ctx, 0))
+                                end
+                            end
+                            fn.returnInfo[ctx.blockId] = Ast.TableConstructorExpression(entries2)
+                            goto retDone
+                        end
                         local arg = rhs.args[1]
                         if isKind(arg, Kind.VariableExpression) then
                             local rk = regKeyOf(arg, M)
@@ -573,6 +714,8 @@ local function matStatement(fn, st, ctx, out, stats, idx, edgeCondReads)
                             fn.returnInfo[ctx.blockId] = Ast.TableConstructorExpression({
                                 Ast.TableEntry(arg) })
                         end
+                    end
+                    ::retDone::
                     elseif isKind(rhs, Kind.NilExpression) then
                         fn.returnInfo[ctx.blockId] = "void"
                     else
@@ -651,9 +794,16 @@ local function matStatement(fn, st, ctx, out, stats, idx, edgeCondReads)
 
                         if rhsKind == "nil" then
                             if isVarKey(fn, kid) and not edgeCondReads[kid] then
+                                -- defer every var-key kill to the function tail:
+                                -- the machine never reads a killed register, but
+                                -- re-expanded pack calls DO read registers the
+                                -- machine freed in an earlier block, so the kill
+                                -- must not precede those reads. The tail kills
+                                -- become dead stores and are dropped by the
+                                -- compaction pass.
                                 local sym = allocName(fn, kid)
-                                emits[#emits + 1] = { lhs = Ast.AssignmentVariable(sym),
-                                    rhs = Ast.NilExpression(), kind = "nil" }
+                                fn.killTail = fn.killTail or {}
+                                fn.killTail[kid] = sym
                             end
                         else
                             local sym
@@ -674,7 +824,7 @@ local function matStatement(fn, st, ctx, out, stats, idx, edgeCondReads)
                             if isStrLit(rhs) or isNumLit(rhs) then
                                 ctx.litVals[kid] = rhs
                             end
-                            ctx.defs[kid] = { expr = rhs, __kind = rhsKind }
+                            ctx.defs[kid] = { expr = rhs, __kind = rhsKind, st = st, pi = pi, block = ctx.blockId }
                         end
                     end
                 end
@@ -753,6 +903,7 @@ local function matStatement(fn, st, ctx, out, stats, idx, edgeCondReads)
                 error("cffmat: unknown lhs kind " .. tostring(lhs.kind))
             end
         end
+        ::nextPair::
     end
 
     -- emit collected pairs (group when they were parallel and interdependent)
@@ -909,6 +1060,16 @@ function MAT.matBlock(fn, blockId)
         end
     end
     return out
+end
+
+-- register kills (X = nil) are NEVER emitted: the machine only kills a
+-- register after its last real read, and re-expanded pack calls read
+-- registers the machine freed in earlier blocks. A kill emitted anywhere
+-- before those reads corrupts them; emitted at the tail it is unobservable.
+-- The var symbols still get declared by the binding-repair pass (nil default).
+function MAT.emitKillTail(fn, statements)
+    fn.killTail = nil
+    return statements
 end
 
 -- fold `r_t = {CALL(...)}` + following `r_x = r_t[k]` into one multi-assign

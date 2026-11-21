@@ -673,13 +673,37 @@ function SS.classifyLoop(fn, H, hdr, prevId)
         for _, pid in ipairs(cands) do
             local saved = {}
             for _, st in ipairs(fn.M.blocks[pid].stats) do saved[#saved + 1] = st end
+            -- snapshot suppression marks: a failed buildFor suppresses the
+            -- setup statements it popped; the marks must roll back too
+            local savedStated, savedPair = {}, {}
+            for stx in pairs(fn.inlineStated or {}) do savedStated[stx] = true end
+            for stx, mp in pairs(fn.inlinePair or {}) do
+                savedPair[stx] = {}
+                for pix in pairs(mp) do savedPair[stx][pix] = true end
+            end
             local ok, node, exitId = pcall(SS.buildFor, fn, H, C, e, pid, hdr)
             if ok then return node, exitId end
             lastErr = node
-            -- restore the block: failed candidates may have mutated it
+            -- restore the block AND the suppression marks
             local restored = {}
             for _, st in ipairs(saved) do restored[#restored + 1] = st end
             fn.M.blocks[pid].stats = restored
+            do
+                local cleared = {}
+                for stx in pairs(fn.inlineStated or {}) do
+                    if not savedStated[stx] then cleared[stx] = true end
+                end
+                for stx in pairs(cleared) do fn.inlineStated[stx] = nil end
+                for stx, mp in pairs(fn.inlinePair or {}) do
+                    if not savedPair[stx] then
+                        fn.inlinePair[stx] = nil
+                    else
+                        for pix in pairs(mp) do
+                            if not savedPair[stx][pix] then mp[pix] = nil end
+                        end
+                    end
+                end
+            end
             if os.getenv("DEOB_DEBUG") then
                 print("for candidate", pid, "failed:", tostring(node))
             end
