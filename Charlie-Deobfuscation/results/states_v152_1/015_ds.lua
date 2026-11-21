@@ -1,0 +1,1 @@
+function(T,I,U,l)local z,w,_=0,l,U;while true do if z<=0 then U=w[-1][_];l=T:Ds(I[1][U],I[2],U,w[-2]);w[_]=l;z,w=1,l;else return 1,w;end;end;return 0;end

@@ -1,0 +1,1 @@
+function(T,I,U,l,z,w,_)if I<=23 then local h=T[99](_,2+U);return 128<=h and 18 or 13,z,w,h;elseif I<=24 then local T,I,U=z[2],z[5],z[4];local _,h=T+I,I<=0;T,I=_>=U,_<=U;U=h and T or not h and I;z[2]=_;if U then return 26,z,_,l;else return 25,z,w,l;end;else return 9,z[1],w,l;end;end
