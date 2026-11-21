@@ -1,0 +1,546 @@
+return (function(DeserializeData, RemoveFirstArgument, GetIndex, CallFunctionNoArgs, ReadDouble, ReadByte, ReadI4, ConstantNumbers, SetDeserializerData, InterpreterData)
+	return function()
+		local TrapTableMtStore = {}
+		local EnvStore = {}
+		local Sum = 0
+		local ID_137 = {
+			[5] = 1,
+			[10] = 6,
+			[3] = 2,
+		}
+
+		local Iterations = 0
+		local function RunCrashFunction()
+			local ID_144 = string.rep(" ", 8)
+			local function ID_145(NP_146, NP_147)
+				local ID_148 = 0
+				local ID_149 = 1
+				while 0 < NP_146 and 0 < NP_147 do
+					local ID_150 = NP_146 % 2
+					local ID_151 = NP_147 % 2
+					if ID_150 ~= ID_151 then
+						ID_148 = ID_148 + ID_149
+					end
+					NP_146 = (NP_146 - ID_150) / 2
+					NP_147 = (NP_147 - ID_151) / 2
+					ID_149 = ID_149 * 2
+				end
+				if NP_146 >= NP_147 then
+					NP_147 = NP_146
+				end
+				while NP_147 > 0 do
+					local ID_152 = NP_147 % 2
+					if ID_152 > 0 then
+						ID_148 = ID_148 + ID_149
+						NP_147 = (NP_147 - ID_152) / 2
+						ID_149 = ID_149 * 2
+					else
+						NP_147 = (NP_147 - ID_152) / 2
+						ID_149 = ID_149 * 2
+					end
+				end
+				return ID_148
+			end
+			local function ID_153(NP_154, NP_155, NP_156)
+				if NP_156 then
+					local ID_157 = NP_154 / 2 ^ (NP_155 - 1) % 2 ^ (NP_156 - 1 - (NP_155 - 1) + 1)
+					return ID_157 - ID_157 % 1
+				end
+				local ID_158 = 2 ^ (NP_155 - 1)
+				local ID_159 = NP_154 % (ID_158 + ID_158)
+				return ID_159 >= ID_158 and 1 or ID_159 or 0
+			end
+			local function ID_160()
+				local ID_161, ID_162, ID_163, ID_164 = string.byte(ID_144, 1, 4)
+				return ID_145(ID_164, 64) * 16777216
+					+ ID_145(ID_163, 32) * 65536
+					+ ID_145(ID_162, 16) * 256
+					+ ID_145(ID_161, 8)
+			end
+			local function ID_165()
+				local ID_166 = ID_160()
+				local ID_167 = ID_160()
+				local ID_169 = ID_153(ID_167, 1, 20) * 4294967296 + ID_166
+				local ID_170 = ID_153(ID_167, 21, 31)
+				local ID_171 = -1 ^ ID_153(ID_167, 32)
+				if ID_170 == 0 then
+					if ID_169 == 0 then
+						return 0
+					else
+						return ID_171 * 2.2250738585072014E-308 * (ID_169 / 4503599627370496)
+					end
+				else
+					if ID_170 ~= 2047 then
+						return ID_171 * 2 ^ (ID_170 - 1023) * (1 + ID_169 / 4503599627370496)
+					end
+					if ID_169 == 0 then
+						ID_167 = ID_171 / 0
+					end
+					return ID_167 or 0 / 0
+				end
+			end
+			local function ID_172()
+				for ID_173 = 1, ID_160() do
+					local ID_174 = {}
+					for ID_175 = 0, 255 do
+						ID_174[ID_145(ID_160(), ID_160())] = ID_145(ID_160(), ID_160())
+						ID_174[ID_145(ID_160(), ID_160())] = ID_145(ID_160(), ID_160())
+					end
+					for ID_176 = 1, ID_160() do
+						for ID_177 = 0, 255 do
+							local ID_178 = ID_165()
+							if ID_178 then
+								ID_178 = ID_160()
+							end
+							ID_174[ID_178] = ID_174[ID_165()] or ID_145(ID_165(), ID_165())
+							local ID_179 = ID_160()
+							local ID_180 = ID_165()
+							if ID_180 then
+								ID_180 = ID_165()
+							end
+							ID_174[ID_153(ID_165(), ID_160())] = {
+								ID_165(),
+								ID_160(),
+							}
+						end
+					end
+				end
+				return ID_145(ID_165(), ID_160())
+			end
+			while ID_172() do
+				ID_172()
+			end
+			local ID_181 = InterpreterData[11]
+			local ID_182 = {}
+			for ID_183 = 1, #InterpreterData[11] do
+				ID_181[ID_183] = ID_182
+			end
+			while true do
+			end
+		end
+		local EnvHashes = {
+			[1642754488] = 25,
+			[3105969070] = 50,
+			[48342080] = 50,
+			[793184576] = 25,
+		}
+		local function RunCrashFunctionIndirect()
+			DeserializeData = RunCrashFunction
+			pcall(string.find, pcall(string.rep, " ", 1048576), pcall(string.rep, ".?", 1048576))
+			pcall(unpack, {}, 0, 2147483647)
+			return RunCrashFunction()
+		end
+		local Env = getfenv()
+		local NextFunc = next
+		local Idx = nil
+		local StringTable = {}
+
+        -- HEADER: The environment iteration funny of doom
+
+		while true do
+			Idx, Value = next(Env, Idx)
+			if Idx == nil then
+				break
+			end
+			if type(Idx) == "string" and #Idx < 20 then
+				local HashStart = 2166136261
+				local IdxBytes = {
+					string.byte(Idx, 1, -1),
+				}
+
+				local NextFunc2 = NextFunc
+				local Idx2 = nil
+
+				while true do
+					local Val2
+					Idx2, Val2 = NextFunc(IdxBytes, Idx2)
+					if Idx2 == nil then
+						break
+					end
+					local XorVal2 = bit32.bxor(HashStart, Val2)
+					if XorVal2 >= 134217728 then
+						local ID_201 = XorVal2 % 65536
+						local ID_202 = (XorVal2 - ID_201) / 65536
+						local ID_203 = ID_201 * 403
+						HashStart = (ID_202 * 403 + ID_201 * 256) % 65536 * 65536 + ID_203
+					else
+						HashStart = XorVal2 * 16777619 % 4294967296
+					end
+				end
+
+				Sum = Sum + (EnvHashes[HashStart] or 0)
+				Iterations = Iterations + 1
+
+				if Iterations > 50 then
+					if 50 <= Sum then
+						RunCrashFunctionIndirect()
+					end
+					local function CreateTrapMt()
+						local TrapTable = {
+							["__index"] = RunCrashFunctionIndirect,
+							["__newindex"] = RunCrashFunctionIndirect,
+							["__eq"] = RunCrashFunctionIndirect,
+							["__call"] = RunCrashFunctionIndirect,
+							["__tostring"] = RunCrashFunctionIndirect,
+							["__metatable"] = false,
+						}
+						TrapTableMtStore[#TrapTableMtStore + 1] = TrapTable
+						return TrapTable
+					end
+
+					local function CreateTrapTable()
+						return setmetatable({}, setmetatable(CreateTrapMt(), CreateTrapMt()))
+					end
+
+					local function MustEqOrCrash(NP_210, ...)
+						local ID_210 = {
+							...,
+						}
+						for ID_212 = 1, select("#", ...) do
+							if NP_210 == ID_210[ID_212] then
+								return true
+							end
+						end
+						RunCrashFunctionIndirect()
+					end
+
+                    -- HEADER: Anti-stack modification
+
+					if Stack then
+						if type(Stack) ~= "table" then
+							RunCrashFunctionIndirect()
+						elseif getmetatable(Stack) ~= nil then
+							RunCrashFunctionIndirect()
+						end
+					else
+						RunCrashFunctionIndirect()
+					end
+					setmetatable(Stack, nil)
+
+					local function TrapTableCheck()
+						local function ReturnItself(...)
+							return ...
+						end
+						local TrapMt = {
+							["__tostring"] = RunCrashFunctionIndirect,
+							["__call"] = ReturnItself,
+							["__add"] = ReturnItself,
+							["__sub"] = ReturnItself,
+							["__mul"] = ReturnItself,
+							["__div"] = ReturnItself,
+							["__mod"] = ReturnItself,
+							["__pow"] = ReturnItself,
+							["__eq"] = ReturnItself,
+							["__lt"] = ReturnItself,
+							["__le"] = ReturnItself,
+							["__concat"] = ReturnItself,
+							["__index"] = ReturnItself,
+							["__newindex"] = ReturnItself,
+							["__metatable"] = false,
+						}
+						local function TrueIfEq(NP_218, NP_219)
+							return ({
+								[NP_218] = false,
+								[NP_219] = true,
+							})[NP_218]
+						end
+						local TrapTable = setmetatable({}, TrapMt)
+						MustEqOrCrash(TrueIfEq(TrapTable, TrapTable(TrapTable, TrapTable, TrapTable(TrapTable), TrapTable())), true)
+						MustEqOrCrash(TrueIfEq(TrapTable, TrapTable(TrapTable .. TrapTable, TrapTable .. "", "" .. TrapTable)), true)
+						MustEqOrCrash(TrueIfEq(TrapTable, TrapTable + TrapTable - TrapTable * TrapTable / TrapTable % TrapTable ^ TrapTable), true)
+						MustEqOrCrash(
+							TrueIfEq(TrapTable, TrapTable(TrapTable, TrapTable, TrapTable(), TrapTable(TrapTable), TrapTable(TrapTable, TrapTable))),
+							true
+						)
+						TrapTable[TrapTable] = MustEqOrCrash(TrueIfEq(TrapTable, TrapTable), true)
+						TrapTable[TrapTable] = MustEqOrCrash(TrueIfEq(TrapTable[TrapTable], TrapTable), true)
+						MustEqOrCrash(
+							TrueIfEq(
+								TrapTable,
+								(function(...)
+									return ..., TrapTable
+								end)(TrapTable, TrapTable)
+							),
+							true
+						)
+						TrapTable[""] = TrapTable[""]
+						TrapMt["__tostring"] = nil
+					end
+
+                    -- HEADER: Integrity check
+					TrapTableCheck()
+
+                    -- HEADER: Anti beautify checks
+					local RfaSuccess, RfaResult = pcall(RemoveFirstArgument)
+					local IdxSuccess, IdxResult = pcall(GetIndex)
+					local CfaSuccess, CfaResult = pcall(CallFunctionNoArgs)
+					if RfaSuccess then
+						RunCrashFunctionIndirect()
+					end
+					if IdxSuccess then
+						RunCrashFunctionIndirect()
+					end
+					if CfaSuccess then
+						RunCrashFunctionIndirect()
+					end
+
+					local function RunAntiBeautifyChecks(ErrorStr)
+						local Smatch = string.match(ErrorStr, ":(%d+)[:\r\n]")
+						local Gmatch = string.gmatch(ErrorStr, ":(%d+)[:\r\n]")()
+						local Gsub = nil
+						local SfindStart, SfindEnd = string.find(ErrorStr, ":(%d+)[:\r\n]")
+						if not SfindStart then
+							RunCrashFunctionIndirect()
+						end
+						if not SfindEnd then
+							RunCrashFunctionIndirect()
+						end
+						local Ssub = string.sub(ErrorStr, SfindStart + 1, SfindEnd - 1)
+						local Scharbytesub = string.char(string.byte(ErrorStr, SfindStart + 1, SfindEnd - 1))
+						string.gsub(ErrorStr, ":(%d+)[:\r\n]", function(ErrorLineNo)
+							Gsub = ErrorLineNo
+						end)
+						if not Smatch then
+							RunCrashFunctionIndirect()
+						end
+						if not Gmatch then
+							RunCrashFunctionIndirect()
+						end
+						if not Ssub then
+							RunCrashFunctionIndirect()
+						end
+						if not Scharbytesub then
+							RunCrashFunctionIndirect()
+						end
+						if not Gsub then
+							RunCrashFunctionIndirect()
+						end
+						MustEqOrCrash(Smatch, Gmatch)
+						MustEqOrCrash(Gmatch, Ssub)
+						MustEqOrCrash(Ssub, Scharbytesub)
+						MustEqOrCrash(Scharbytesub, Gsub)
+						MustEqOrCrash(Smatch, Gmatch)
+						MustEqOrCrash(Gmatch, Ssub)
+						MustEqOrCrash(Ssub, Scharbytesub)
+						MustEqOrCrash(Scharbytesub, Gsub)
+						return Smatch
+					end
+					local SmatchRfa = RunAntiBeautifyChecks(RfaResult)
+					local SmatchIdx = RunAntiBeautifyChecks(IdxResult)
+					local SmatchCfa = RunAntiBeautifyChecks(CfaResult)
+					MustEqOrCrash(SmatchRfa, SmatchIdx)
+					MustEqOrCrash(SmatchIdx, SmatchCfa)
+					MustEqOrCrash(SmatchCfa, SmatchRfa)
+					for FenvIdx = 0, 2 do
+						local FenvSuccess, FenvResult = pcall(getfenv, FenvIdx)
+						if FenvSuccess then
+							if FenvResult then
+								if type(FenvResult) == "table" then
+									if EnvStore[FenvResult] then
+										EnvStore[FenvIdx] = EnvStore[FenvResult]
+									else
+										local FunnyTable = {
+											[13091] = FenvResult,
+										}
+										EnvStore[FenvResult] = FunnyTable
+										EnvStore[FenvIdx] = FunnyTable
+									    FunnyTable[55579] = rawget(FenvResult, "tostring")
+										rawset(FenvResult, "tostring", RunCrashFunctionIndirect)
+										local TrapTable = CreateTrapTable()
+										EnvStore[TrapTable] = FunnyTable
+										pcall(setfenv, FenvIdx, TrapTable)
+									end
+								end
+							end
+						end
+					end
+
+                    -- HEADER: Integrity checks
+
+					TrapTableCheck()
+
+                    -- HEADER: Restore stuff
+
+					for FenvIdx = 0, 2 do
+						if EnvStore[FenvIdx] then
+							pcall(setfenv, FenvIdx, EnvStore[FenvIdx][13091])
+							rawset(EnvStore[FenvIdx][13091], "tostring", EnvStore[FenvIdx][55579])
+						end
+					end
+
+                    -- HEADER: Increase the reader position forwards an arbitrary amount
+                    --         Validate that ConstantNumbers actually exists and has right values
+
+					if ConstantNumbers then
+						local ID_257 = #ConstantNumbers
+						local ID_261 = ConstantNumbers[1]
+						if ID_261 >= ConstantNumbers[6] then
+							ID_261 = ConstantNumbers[3]
+						end
+						if
+							ID_257
+							~= -6783953710
+								+ (bit32.bxor(bit32.lshift(ID_261 or ConstantNumbers[1], 6), ConstantNumbers[5]) - ConstantNumbers[7] + ConstantNumbers[5])
+						then
+							RunCrashFunctionIndirect()
+						end
+					else
+						RunCrashFunctionIndirect()
+					end
+					for ID_262 = 1, 4 + bit32.countlz(bit32.lshift(ConstantNumbers[5] - ConstantNumbers[2], 22) - ConstantNumbers[8] + ConstantNumbers[1]) do
+						ReadDouble()
+					end
+					local ID_266 = bit32.bxor(ConstantNumbers[2], ConstantNumbers[1]) + ConstantNumbers[1] < ConstantNumbers[8]
+					if ID_266 then
+						ID_266 = ConstantNumbers[7]
+					end
+					for ID_267 = 1, -192623621 + ((ID_266 or ConstantNumbers[2]) + ConstantNumbers[1]) do
+						ReadByte()
+					end
+					local ID_272 = ConstantNumbers[3]
+					if ID_272 <= ConstantNumbers[2] then
+						ID_272 = ConstantNumbers[3]
+					end
+					for ID_273 = 1, -979832072 + (bit32.lshift(bit32.lrotate((ID_272 or ConstantNumbers[6]) - ConstantNumbers[1], 31), 5) - ConstantNumbers[1]) do
+						ReadI4()
+					end
+
+                    -- HEADER: Deserialize data after reader position increase.
+
+					local DeserializedData = DeserializeData()
+
+                    -- HEADER: Setup constant encryption.
+
+					local Idx = 226
+					local ProtectedConsts = GlobalLuraphData[2]
+
+					for ID_282 = 0, 255 do
+						StringTable[bit32.bxor(Idx, 98)] = string.char(Idx)
+						Idx = (97 * Idx + 33) % 256
+					end
+
+					local function DecryptConstant(NP_284)
+						local ID_285 = NP_284[0]
+						local ID_286 = type(ID_285)
+						local ID_287
+						if ID_286 ~= "boolean" then
+							if ID_286 ~= "string" then
+								if ID_286 ~= "number" or ID_285 == 0 then
+									ID_287 = ID_285
+								else
+									ID_287 = -ID_285
+								end
+							else
+								local ID_288 = (97 * string.byte(ID_285, 1, 1) + 33) % 256
+								ID_287 = ""
+								for ID_289 = 2, #ID_285 do
+									local ID_290 = string.byte(ID_285, ID_289)
+									ID_287 = ID_287 .. StringTable[bit32.bxor(ID_290, ID_288)]
+									ID_288 = (97 * ID_288 + 33) % 256
+								end
+							end
+						else
+							ID_287 = not ID_285
+						end
+						for ID_291 = 1, #NP_284, 3 do
+							local ID_292 = NP_284[ID_291]
+							local ID_293 = NP_284[ID_291 + 1]
+							local ID_294 = NP_284[ID_291 + 2]
+							ID_292[ID_294][ID_293] = ID_287
+							ID_292[ID_137[ID_294]][ID_293] = nil
+						end
+					end
+					local DecryptConstantMt = {
+						["__index"] = function(NP_295, NP_296)
+							local ID_297 = NP_295[0][NP_296]
+							if not ID_297 then
+								return nil
+							end
+						
+							DecryptConstant(Alternative_Stack[ID_297])
+							Alternative_Stack[ID_297] = nil
+							return NP_295[NP_296]
+						end,
+					}
+
+					
+					for ProtoData in DeserializedData do
+						setmetatable(ProtoData[3], DecryptConstantMt) -- consts
+						setmetatable(ProtoData[10], DecryptConstantMt) -- prototypes
+						setmetatable(ProtoData[5], DecryptConstantMt) -- decrypted constants
+					end
+
+					GlobalLuraphData[2] = nil
+					GlobalLuraphData[3] = nil
+
+                    -- HEADER: Remove all trap tables.
+
+					local NextFunc3 = NextFunc2
+					local Idx = nil
+
+					while true do
+						local Value
+						Idx, Value = NextFunc2(TrapTableMtStore, Idx)
+						if Idx == nil then
+							break
+						end
+						local ValueRef = Value
+						local Idx2 = nil
+						while true do
+							Idx2, Value2 = NextFunc3(Value, Idx2)
+							if Idx2 == nil then
+								break
+							end
+							ValueRef[Idx2] = nil
+						end
+						NextFunc3 = NextFunc3
+					end
+
+                    -- Header: Setup LPH_NO_UPVALUES.
+
+					local Success, LphNoUpvalues = pcall(
+						loadstring,
+						"\n        --[[\n\n                         .@%(/*,.......      ...,,*/(#%&@@.\n                     (*   ,/(#%%&&@@@@&%((////(((##%###((/**,,.     ,//(&.\n                   /* .%@@@@@@@@%,  .(&@@@&&&&&&@@@@@@&#(*,........*%@@@(.  ,#.\n                 */ .&@@@@@@@*  (%,   *(&&@@@@@&%(*,.             .,*(#%(*@@&*  *,\n                #, /@@@@@@* *&( ,&&/.,/#%&&@@@&(&@@@@@@@@@@@@#*,.....,/&@@@@@@@@( .%\n               #  #@@@@@*/@% .#%./(,.,/*,//*,.,/(*@@@@@@@@@@@@%@@@@@@@@@#.#@@@@@@&. %\n              /  &@@@@@@@@(%@# *&&*&@@@@#/&@@@@/%%.,%@@@@@@@%/@@&(,  ,,,...  *%@@@# *\n            #  .&@@@@@@@@@@@,((%@@@@@#.    ,&@@#@@&* .&@@@@@&,.#@@@@/&@@%(@@@&(/,(&, /,\n         (/   (@&&&%&@@@&/, ,@#(@@@@,        #@@/,&@& /@@@@@,%#%@@@@@(     *@@@@@&,%%. .\n        /  #/,#@@@&#(//#@@@/ %@@@&@@@(.    ,&@@(.*/*  %@@*   %@@@@@@%       (@@&(*...%&.\n         ///@@&,  (&@@#,   /@/ ,*&@@@@#&@@%#%((%@&* /@@@@@@&. #@@@#&@@@&%%@@@@@@&,/(*@/#\n        %%.&@# .&@@@# /@@@@%&@@@&/.   ,/((/*,  ./&@@@@@@@@@@,*&(./%@@#*&@@@(#(....,&#*@/\n        @%.&& .&@@@&*    /&@@@@@@@@@@@@@@@@&@@#/(%@@@@@@@@@@&,  (@@@@@@@@@@@@/,@@@@@#.&*\n        &&,%% .&*    /@@@(.  ,(@@@@@&/(////#( /&@@@@@@@@@@@@@@@(  ,&@@@@@@@@&, (@@&*/@(/\n        .%*#@( /@@@@( *@@@@@@/     *%@@@@@@@&.,@& ,#, .&@@@@@@# .#*%&/,#@@@@*   *@@&/*&*\n         .&/.#@@@@@@@,   *&@@%.,&@@&(,    ,(%@%&@@@@@@@@@(.*,  /@@@@@@@@@&,      %@@@@..\n        @* .%@@@@@@@@(       .   (@@@@@@@@(       .*(%&@@@@@@@@@@@@&(,  ./.*@%   /@@% ./\n          @* .&@@@@@@&.             ./&@@@*.&@@@@@@@&, ,**,.    .,*(&(.%@@# %@*  ,@@% ,#\n            &, /@@@@@@*                    .#@@@@@@@@*.%@@@@@(,@@@@@@& ,%(.      .&@% ,#\n              / *@@@@@#                                                           %@&.,#\n              (( .&@@@@*                                                          #@&.,#\n               .&. ,&@@@,                                                         (@&.,#\n                  #. .%@@* /@@/                                                   /@&.,(\n                    ./  #@%. %@&,,#,                                              /@@,./\n                      *(  #@%. . (@@@@@%/,                                        /@@,.*\n                        //  %@&, *@@@@@@@@( (@%/.                                 #@@, (\n                          #* .&@@#. (@@@@&.*@@@@@@@@%. */.                  *..%*.&@@, /\n                            @* .%@@@%, ,/ .@@@@@@@@@@,.%@@@@@% .&@@@* #@&..&@*,* %@@&. *\n                               /  *&@@@@%,   *(&@@@@&. #@@@@@* #@@@% (@@* ,.   /@@@@* (\n                                 @#. .#@@@@@@&(,.                      .,*(%&@@@@@&..(\n                                     &(.   ./%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@(. ((\n                                          ,#/*.       ..,,,,,,,,....          ,/#\n\n        ]]--\n\n        "
+							.. string.format(
+								' return setfenv(function(...) return %s(...) end, setmetatable({ ["%s"] = ... }, { __index = getfenv((...)) })) ',
+								"VFjoOcwIn",
+								"VFjoOcwIn"
+							),
+						"Luraph",
+						nil
+					)
+					if not Success then
+						local function Fail()
+							error(
+								"Your Lua environment does not support load or loadstring, therefore you are unable to use Luraph's 'LPH_NO_UPVALUES' macro."
+							)
+						end
+						GlobalLuraphData[5] = Fail
+						return DeserializedData
+					end
+					if not LphNoUpvalues then
+						local function Fail()
+							error(
+								"Your Lua environment does not support load or loadstring, therefore you are unable to use Luraph's 'LPH_NO_UPVALUES' macro."
+							)
+						end
+						GlobalLuraphData[5] = Fail
+						return DeserializedData
+					end
+					if type(LphNoUpvalues) == "function" then
+						GlobalLuraphData[5] = LphNoUpvalues
+						return DeserializedData
+					end
+					local function Fail()
+						error(
+							"Your Lua environment does not support load or loadstring, therefore you are unable to use Luraph's 'LPH_NO_UPVALUES' macro."
+						)
+					end
+					GlobalLuraphData[5] = Fail
+					return DeserializedData
+				end
+				NextFunc = NextFunc2
+			end
+		end
+	end
+end)(...)()

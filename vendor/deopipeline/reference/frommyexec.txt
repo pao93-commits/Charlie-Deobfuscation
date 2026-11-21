@@ -1,0 +1,577 @@
+
+V	Luau
+
+T	type.game	userdata
+
+T	type.workspace	userdata
+
+T	typeof.game	Instance
+
+T	typeof.part	Instance
+
+T	typeof.svc.Players	absent
+
+T	typeof.svc.ReplicatedStorage	absent
+
+T	typeof.svc.HttpService	absent
+
+T	anchor.type.math	table
+
+T	anchor.type.string	table
+
+T	anchor.typeof.math	table
+
+T	anchor.typeof.string	table
+
+C	getfenv	1
+
+C	setfenv	1
+
+C	loadstring	1
+
+C	load	0
+
+C	bit32	1
+
+C	buffer	1
+
+C	debug	1
+
+C	string.pack	1
+
+C	string.dump	0
+
+C	os.clock	1
+
+C	iscclosure	1
+
+C	islclosure	1
+
+C	newproxy	1
+
+C	gcinfo	1
+
+C	string.unpack	1
+
+S	deinfo_C	1
+
+S	deinfo_name	print
+
+S	tostring_fmt	1
+
+S	jit_builtin	0
+
+S	timing_ms	24.783100001513958
+
+S	gethook	0
+
+S	errmsg	attempt to index nil with 'g3k0'
+
+E	0	
+
+L	math	44	log;e;ldexp;deg;cosh;round;random;frexp;tanh;floor;max;sqrt;modf;huge;sqrt2;pow;isnan;acos;phi;tau;exp;pi;isfinite;tan;cos;isinf;atan;map;sign;ceil;clamp;noise;abs;nan;sinh;asin;min;randomseed;fmod;rad;atan2;log10;sin;lerp
+
+H	math	1210600
+
+L	string	17	split;match;gmatch;upper;gsub;format;lower;sub;pack;find;char;packsize;reverse;byte;unpack;rep;len
+
+H	string	474909
+
+L	table	17	getn;foreachi;foreach;sort;unpack;freeze;clear;pack;move;insert;create;maxn;isfrozen;concat;clone;find;remove
+
+H	table	460843
+
+L	coroutine	8	resume;running;yield;close;status;wrap;create;isyieldable
+
+H	coroutine	227706
+
+L	os	4	clock;difftime;time;date
+
+H	os	106655
+
+L	debug	29	dumpheap;getconstants;getproto;setmemorycategory;profilebegin;loadmodule;traceback;setmetatable;getstack;getcallstack;getmetatable;profileend;getupvalues;getupvalue;getmemorycategory;resetmemorycategory;getinfo;isvalidlevel;getconstant;dumpcodesize;setstack;setupvalue;tracerefs;dumprefs;validlevel;getprotos;setconstant;getregistry;info
+
+H	debug	801010
+
+L	io	MISSING
+
+L	bit32	15	band;extract;byteswap;bor;bnot;countrz;bxor;arshift;rshift;rrotate;replace;lshift;lrotate;btest;countlz
+
+H	bit32	396442
+
+L	buffer	26	readf64;readu32;tostring;readi8;readu16;copy;readu8;writebits;writei16;writeu16;fromstring;writef32;readi32;fill;writeu32;writeu8;create;writestring;writei8;readbits;readi16;writef64;len;writei32;readstring;readf32
+
+H	buffer	759542
+
+L	utf8	9	offset;codepoint;nfdnormalize;char;codes;len;graphemes;nfcnormalize;charpattern
+
+H	utf8	241079
+
+L	task	7	defer;cancel;wait;desynchronize;synchronize;delay;spawn
+
+H	task	192218
+
+M	deinfo
+
+F	string.match	c
+
+F	string.sub	c
+
+F	string.rep	c
+
+F	string.format	c
+
+F	string.byte	c
+
+F	string.char	c
+
+F	string.find	c
+
+F	string.gsub	c
+
+F	string.gmatch	c
+
+F	string.upper	c
+
+F	string.lower	c
+
+F	string.len	c
+
+F	math.floor	c
+
+F	math.abs	c
+
+F	math.sqrt	c
+
+F	math.max	c
+
+F	math.min	c
+
+F	table.concat	c
+
+F	table.insert	c
+
+F	table.remove	c
+
+F	table.sort	c
+
+F	os.time	c
+
+F	os.clock	c
+
+F	os.date	c
+
+F	coroutine.create	c
+
+F	coroutine.resume	c
+
+F	coroutine.yield	c
+
+F	coroutine.wrap	c
+
+F	coroutine.status	c
+
+F	bit32.bxor	c
+
+F	bit32.band	c
+
+F	buffer.create	c
+
+F	buffer.tostream	m
+
+F	debug.info	c
+
+F	debug.traceback	c
+
+F	type	c
+
+F	typeof	c
+
+END
+
+
+--------------------------
+
+
+V	Luau
+
+T	type.game	userdata
+
+T	type.workspace	userdata
+
+T	typeof.game	Instance
+
+T	typeof.part	Instance
+
+T	typeof.svc.Players	absent
+
+T	typeof.svc.ReplicatedStorage	absent
+
+T	typeof.svc.HttpService	absent
+
+T	anchor.type.math	table
+
+T	anchor.type.string	table
+
+T	anchor.typeof.math	table
+
+T	anchor.typeof.string	table
+
+C	getfenv	1
+
+C	setfenv	1
+
+C	loadstring	1
+
+C	load	0
+
+C	bit32	1
+
+C	buffer	1
+
+C	debug	1
+
+C	string.pack	1
+
+C	string.dump	0
+
+C	os.clock	1
+
+C	iscclosure	1
+
+C	islclosure	1
+
+C	newproxy	1
+
+C	gcinfo	1
+
+C	string.unpack	1
+
+S	deinfo_C	1
+
+S	deinfo_name	print
+
+S	tostring_fmt	1
+
+S	jit_builtin	0
+
+S	timing_ms	23.01360000274144
+
+S	gethook	0
+
+S	errmsg	attempt to index nil with 'g3k0'
+
+E	0	
+
+L	math	44	log;e;ldexp;deg;cosh;round;random;frexp;tanh;floor;max;sqrt;modf;huge;sqrt2;pow;isnan;acos;phi;tau;exp;pi;isfinite;tan;cos;isinf;atan;map;sign;ceil;clamp;noise;abs;nan;sinh;asin;min;randomseed;fmod;rad;atan2;log10;sin;lerp
+
+H	math	1210600
+
+L	string	17	split;match;gmatch;upper;gsub;format;lower;sub;pack;find;char;packsize;reverse;byte;unpack;rep;len
+
+H	string	474909
+
+L	table	17	getn;foreachi;foreach;sort;unpack;freeze;clear;pack;move;insert;create;maxn;isfrozen;concat;clone;find;remove
+
+H	table	460843
+
+L	coroutine	8	resume;running;yield;close;status;wrap;create;isyieldable
+
+H	coroutine	227706
+
+L	os	4	clock;difftime;time;date
+
+H	os	106655
+
+L	debug	29	dumpheap;getconstants;getproto;setmemorycategory;profilebegin;loadmodule;traceback;setmetatable;getstack;getcallstack;getmetatable;profileend;getupvalues;getupvalue;getmemorycategory;resetmemorycategory;getinfo;isvalidlevel;getconstant;dumpcodesize;setstack;setupvalue;tracerefs;dumprefs;validlevel;getprotos;setconstant;getregistry;info
+
+H	debug	801010
+
+L	io	MISSING
+
+L	bit32	15	band;extract;byteswap;bor;bnot;countrz;bxor;arshift;rshift;rrotate;replace;lshift;lrotate;btest;countlz
+
+H	bit32	396442
+
+L	buffer	26	readf64;readu32;tostring;readi8;readu16;copy;readu8;writebits;writei16;writeu16;fromstring;writef32;readi32;fill;writeu32;writeu8;create;writestring;writei8;readbits;readi16;writef64;len;writei32;readstring;readf32
+
+H	buffer	759542
+
+L	utf8	9	offset;codepoint;nfdnormalize;char;codes;len;graphemes;nfcnormalize;charpattern
+
+H	utf8	241079
+
+L	task	7	defer;cancel;wait;desynchronize;synchronize;delay;spawn
+
+H	task	192218
+
+M	deinfo
+
+F	string.match	c
+
+F	string.sub	c
+
+F	string.rep	c
+
+F	string.format	c
+
+F	string.byte	c
+
+F	string.char	c
+
+F	string.find	c
+
+F	string.gsub	c
+
+F	string.gmatch	c
+
+F	string.upper	c
+
+F	string.lower	c
+
+F	string.len	c
+
+F	math.floor	c
+
+F	math.abs	c
+
+F	math.sqrt	c
+
+F	math.max	c
+
+F	math.min	c
+
+F	table.concat	c
+
+F	table.insert	c
+
+F	table.remove	c
+
+F	table.sort	c
+
+F	os.time	c
+
+F	os.clock	c
+
+F	os.date	c
+
+F	coroutine.create	c
+
+F	coroutine.resume	c
+
+F	coroutine.yield	c
+
+F	coroutine.wrap	c
+
+F	coroutine.status	c
+
+F	bit32.bxor	c
+
+F	bit32.band	c
+
+F	buffer.create	c
+
+F	buffer.tostream	m
+
+F	debug.info	c
+
+F	debug.traceback	c
+
+F	type	c
+
+F	typeof	c
+
+END
+
+--------------------------
+
+
+V	Luau
+
+T	type.game	userdata
+
+T	type.workspace	userdata
+
+T	typeof.game	Instance
+
+T	typeof.part	Instance
+
+T	typeof.svc.Players	absent
+
+T	typeof.svc.ReplicatedStorage	absent
+
+T	typeof.svc.HttpService	absent
+
+T	anchor.type.math	table
+
+T	anchor.type.string	table
+
+T	anchor.typeof.math	table
+
+T	anchor.typeof.string	table
+
+C	getfenv	1
+
+C	setfenv	1
+
+C	loadstring	1
+
+C	load	0
+
+C	bit32	1
+
+C	buffer	1
+
+C	debug	1
+
+C	string.pack	1
+
+C	string.dump	0
+
+C	os.clock	1
+
+C	iscclosure	1
+
+C	islclosure	1
+
+C	newproxy	1
+
+C	gcinfo	1
+
+C	string.unpack	1
+
+S	deinfo_C	1
+
+S	deinfo_name	print
+
+S	tostring_fmt	1
+
+S	jit_builtin	0
+
+S	timing_ms	22.192199976416305
+
+S	gethook	0
+
+S	errmsg	attempt to index nil with 'g3k0'
+
+E	0	
+
+L	math	44	log;e;ldexp;deg;cosh;round;random;frexp;tanh;floor;max;sqrt;modf;huge;sqrt2;pow;isnan;acos;phi;tau;exp;pi;isfinite;tan;cos;isinf;atan;map;sign;ceil;clamp;noise;abs;nan;sinh;asin;min;randomseed;fmod;rad;atan2;log10;sin;lerp
+
+H	math	1210600
+
+L	string	17	split;match;gmatch;upper;gsub;format;lower;sub;pack;find;char;packsize;reverse;byte;unpack;rep;len
+
+H	string	474909
+
+L	table	17	getn;foreachi;foreach;sort;unpack;freeze;clear;pack;move;insert;create;maxn;isfrozen;concat;clone;find;remove
+
+H	table	460843
+
+L	coroutine	8	resume;running;yield;close;status;wrap;create;isyieldable
+
+H	coroutine	227706
+
+L	os	4	clock;difftime;time;date
+
+H	os	106655
+
+L	debug	29	dumpheap;getconstants;getproto;setmemorycategory;profilebegin;loadmodule;traceback;setmetatable;getstack;getcallstack;getmetatable;profileend;getupvalues;getupvalue;getmemorycategory;resetmemorycategory;getinfo;isvalidlevel;getconstant;dumpcodesize;setstack;setupvalue;tracerefs;dumprefs;validlevel;getprotos;setconstant;getregistry;info
+
+H	debug	801010
+
+L	io	MISSING
+
+L	bit32	15	band;extract;byteswap;bor;bnot;countrz;bxor;arshift;rshift;rrotate;replace;lshift;lrotate;btest;countlz
+
+H	bit32	396442
+
+L	buffer	26	readf64;readu32;tostring;readi8;readu16;copy;readu8;writebits;writei16;writeu16;fromstring;writef32;readi32;fill;writeu32;writeu8;create;writestring;writei8;readbits;readi16;writef64;len;writei32;readstring;readf32
+
+H	buffer	759542
+
+L	utf8	9	offset;codepoint;nfdnormalize;char;codes;len;graphemes;nfcnormalize;charpattern
+
+H	utf8	241079
+
+L	task	7	defer;cancel;wait;desynchronize;synchronize;delay;spawn
+
+H	task	192218
+
+M	deinfo
+
+F	string.match	c
+
+F	string.sub	c
+
+F	string.rep	c
+
+F	string.format	c
+
+F	string.byte	c
+
+F	string.char	c
+
+F	string.find	c
+
+F	string.gsub	c
+
+F	string.gmatch	c
+
+F	string.upper	c
+
+F	string.lower	c
+
+F	string.len	c
+
+F	math.floor	c
+
+F	math.abs	c
+
+F	math.sqrt	c
+
+F	math.max	c
+
+F	math.min	c
+
+F	table.concat	c
+
+F	table.insert	c
+
+F	table.remove	c
+
+F	table.sort	c
+
+F	os.time	c
+
+F	os.clock	c
+
+F	os.date	c
+
+F	coroutine.create	c
+
+F	coroutine.resume	c
+
+F	coroutine.yield	c
+
+F	coroutine.wrap	c
+
+F	coroutine.status	c
+
+F	bit32.bxor	c
+
+F	bit32.band	c
+
+F	buffer.create	c
+
+F	buffer.tostream	m
+
+F	debug.info	c
+
+F	debug.traceback	c
+
+F	type	c
+
+F	typeof	c
+
+END
