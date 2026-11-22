@@ -242,16 +242,6 @@ matExpr = function(fn, e, ctx, depth)
         end
         if sym == M.pos or sym == M.ret or sym == M.args
             or sym == M.cu or sym == M.gc or sym == M.spill then
-            if os.getenv("DEOB_TRACE_M") then
-                io.stderr:write("[machread] sym=" .. tostring(sym.name) ..
-                    " blk=" .. tostring(ctx.blockId) .. " depth=" .. depth ..
-                    " kind=" .. tostring(k) .. "\n")
-                local info = debug.getinfo(2, "Sl")
-                if info then
-                    io.stderr:write("   caller " .. tostring(info.short_src) .. ":" ..
-                        tostring(info.currentline) .. "\n")
-                end
-            end
             error("cffmat: machinery symbol read: " .. tostring(sym.name))
         end
         -- F-level builtin params materialize as their global names

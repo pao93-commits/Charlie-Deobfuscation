@@ -838,6 +838,14 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
             if fn.forVarSyms and fn.forVarSyms[kid] then
                 return Ast.VariableExpression(fn.forVarSyms[kid]), "forvar"
             end
+            -- the register holds a function parameter (never def'd in blocks)
+            if fn.nameOf and fn.nameOf[kid] then
+                for _, pk in pairs(fn.paramKids or {}) do
+                    if pk == kid then
+                        return Ast.VariableExpression(fn.nameOf[kid]), "param"
+                    end
+                end
+            end
             return nil, nil
         end
         for i2 = #list, 1, -1 do
@@ -863,6 +871,14 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
         -- defs exist but none before the needed index: enclosing loop var
         if fn.forVarSyms and fn.forVarSyms[kid] then
             return Ast.VariableExpression(fn.forVarSyms[kid]), "forvar"
+        end
+        -- the register holds a function parameter: resolve to its param symbol
+        if fn.nameOf and fn.nameOf[kid] then
+            for _, pk in pairs(fn.paramKids or {}) do
+                if pk == kid then
+                    return Ast.VariableExpression(fn.nameOf[kid]), "param"
+                end
+            end
         end
         return nil, nil
     end
