@@ -937,3 +937,18 @@ scripts/extract_disp.py; results/decomp_all/v151_5e5dcf/{chunk_1.luau,buf_1_1.bi
   env modes bare/gate/datatypes_min/dt2/minimal. Not needed for 99ba87 (no
   loadstring boundary), kept for future v15.x two-level samples.
 - verify_final.py gate re-run after all changes: 10/10 OK, zero regressions.
+
+## Session 19 final addendum: 99ba87 native run killed at 140.8M calls
+
+- The instrumented WS() deserializer reached 140.8M slot calls in ~5.5 min at
+  ~780k calls/s with the slot mix churning (54/44/28/39/62/53/113/90/12/100) --
+  this is the anti-tamper junk loop running INSIDE deserialization (before any
+  dispatch streams exist). Confirmed: no native capture path for 99ba87 under
+  any env; the static transcription of the WS state machine (l2_loopmap +
+  luau_eval, same machinery as the payload interpreter) is the only path, with
+  env-probe branches taken statically toward the clean path.
+- Round totals: 3 dispatch captures (2153b/6a35e9/5e5dcf, all <7s, validated
+  against session-7 ground truth), 4 interpreter loop op maps with AST nodes,
+  Luau-subset AST evaluator, concrete simulator at 627 real payload steps,
+  machine state fully recovered (slots/keys/permutation/seeds/buffers),
+  capture tool rebuilt, gate 10/10.
