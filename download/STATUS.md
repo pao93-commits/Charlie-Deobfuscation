@@ -816,3 +816,15 @@ and GITHUB_TOKEN= forms both present; file perms 600; never echoed).
 ## Push cadence
 
 main-only pushes with the new token: aab7888, d83e485, 308cab4 + this commit.
+
+## Session 18 addendum: 99ba87 recon (post-recycle verification)
+
+- Sandbox recycle rolled the local repo back to d610920; ALL four session18
+  commits were verified intact on origin/main (16802fa tip) and the local
+  main was fast-forwarded back to them. Token restored in luraph-deob/.env
+  (TOKEN= + GITHUB_TOKEN= forms, perms 600).
+- capture_bufs2.js (hex-dump capture tool) was lost uncommitted; noted.
+- 99ba87 capture matrix re-run: bare fails fast (nil with new), datatypes
+  fails fast (nil with cancel), datatypes_min spins >70s, stale gate harness
+  (pre-fix prelude) errors at compile -- same wall family as 5e5dcf/6a35e9.
+  Static decode path (session18 ground truth) applies to it identically.
