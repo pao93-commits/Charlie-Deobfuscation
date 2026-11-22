@@ -640,3 +640,84 @@ affecting the harness/runtime path this session, all NEW analysis-local code
 - m74: deserialization solved (session 12) + instruction ranges staged;
   full-source lift next round. Same chain applies to v152_1/2/5/6.
 - l032: staged (decode next round).
+
+
+## Session 16 (2026-11-22): d033 artifacts resolved + program-map lift; v150/v152_4 walls sharpened
+
+### d033 deliverable artifacts (user-reported) -- RESOLVED
+
+- The user reported: (a) the final return of decomp_d033_full.luau is a VM
+  loader artifact, (b) p14/p15/p21/p43/p112 never get renamed.
+- BOTH CONFIRMED. The final `return { [14] = p14, ... }` block was the lift
+  pipeline's program-map table (loader-side, not payload). The five protos
+  were emitted as doubly-nested upvalue factories invoked via
+  `p14(nil,nil,nil,nil)(nil, state)`.
+- NEW GENERIC PASS: scripts/defactorize.py (luau-ast driven, no per-sample
+  hand patching): collapses factories, derives names from the binding target
+  (ESP.updateOofArrows / updateNameTags / updateHighlights / updateBoxes /
+  updateBars), rebinds captured env vars to the state literal's elements,
+  drops provably-dead scratch cells (p43's {[4]=1,[5]={}} write is a no-op on
+  a never-escaping literal), removes the loader state decl + pN decls +
+  program-map return table. Safety gates: real body must not resolve to
+  factory params (exact local-resolution via AST), env vars must never be
+  reassigned.
+- DIFFERENTIAL BEHAVIOR TEST: scripts/d033_diff_test.py runs ORIGINAL and
+  DEFACTORIZED variants under the same stub env, drives every registered
+  RenderStepped callback 3x, compares outputs byte-for-byte: BEHAVIOR
+  IDENTICAL (modulo the removed loader return value).
+- 5 NEW OUTPUT RULES wired into the gate (output_rules.py + verify_final.py):
+  RES_PROTO_MAP_RETURN, RES_UNRENAMED_PROTO, RES_FACTORY_CALL,
+  RES_LOADER_STATE, RES_PROTO_DECL. Self-test catches all five artifact
+  shapes; clean deliverables unaffected.
+- Balance-scanner bug fixed: `prev_ch in '=(,{'` evaluated True for the EMPTY
+  string (file-leading if) -- false BALANCE_EXTRA_END on v150_son gone.
+- Quarantined probe-only v152 stubs (1/2/3/5/6) removed from the deliverable
+  dirs (they were still sitting in results/final + download/).
+- GATE: 9/9 OK (d033_full, v147_a, v148_a, v149_a, v150_son, 4x v151).
+
+### Plan B: d033 program-map lift -- DELIVERED
+
+- download/decomp_d033_progmap_lift.luau: all 139 executed [94]-interpreter
+  instructions (protos 1/12/14/18 from the T94 hook program map) lifted
+  instruction-exact: pc-exact records with op + b/Z/L/K/z observed values,
+  canonical op signature, and 113/139 rendered semantic effects (exact operand
+  substitution into the op's dispatch body; nothing guessed).
+- 16 records marked noExactBody: ops 68/85 have NO dedicated handler in the
+  S==13 dispatch tree (fall-through no-ops -- confirmed against the AST:
+  the ~=68 / wide arms explicitly exclude them) + pcall-escaped operands.
+- The op->body map is now computed EXACTLY from the luau-ast parse of the
+  complete chunk VM source (scripts/d033_lift_progmap.py): recursive
+  nm-dispatch walk, runtime-condition arms (elseif q) assigned to the parent's
+  remaining range, sibling-range subtraction, width-1 gate for per-op
+  semantics. This kills the whole family of bugs in the previous token-stream
+  parser (else-arm range restore, for-do double count, expr-if else
+  confusion, empty-string substring gotcha) -- the old parser mapped 0 ops
+  correctly; the AST walk maps 256/256 with width-1 bodies for 28/29 used ops.
+- d033 coverage is now: 5 payload closures (behavior-matched, beautified,
+  delivered in decomp_d033_full.luau) + init/wiring protos lifted
+  instruction-exact (this file) = 100% of the d033 program surface.
+
+### v152_4 / v150_dispatch -- walls sharpened (skip policy applied)
+
+- scripts/v152_4_canon_env_test.py: runs sample_v152_4.lua under the EXACT
+  canonical gate env (roblox_env + verify_final stub additions, vararg-safe
+  loadstring embedding). Result: `:3: invalid argument #1 to 'readu8'
+  (buffer expected, got nil)` -- the SAME wall as the older envs. The gate env
+  passes v152_3's per-build flow but NOT v152_4's: the anti-tamper is
+  per-build. Resume point: identify the probe whose result feeds the buffer
+  state before the DT readu8 (see session 15 analysis).
+- scripts/v150_dispatch_canon_env_test.py: sample_v150_dispatch.lua under the
+  same env spins >120s with no error (trap-before-dispatch / junk loop
+  confirmed under the cleanest env yet). Static decode path for a future
+  round: luau-ast extraction of the v15.0 VM's dispatcher method trees
+  (K:x/K:I/... state-cluster methods) -- the d033 technique transfers.
+
+### envlog.luau change report (standing request)
+
+No changes to envlog.luau (still absent). New analysis-local code this round
+(not copied from any external repo): scripts/defactorize.py,
+scripts/d033_diff_test.py, scripts/d033_lift_progmap.py,
+scripts/v152_4_canon_env_test.py, scripts/v150_dispatch_canon_env_test.py;
+output_rules.py loader-rule family + balance fix; verify_final.py gate
+integration of output_rules; download/decomp_d033_progmap_lift.luau;
+download/decomp_d033_full.luau rewritten by the defactorize pass.
