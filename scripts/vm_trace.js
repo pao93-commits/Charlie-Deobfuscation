@@ -27,11 +27,13 @@ function longBracket(s) {
   return '[' + eq + '[' + s + ']' + eq + ']';
 }
 
-const tailM = /\):([A-Za-z]\w*)\((\.\.\.)\);\s*$/.exec(chunk);
-if (!tailM) { console.error('chunk tail does not match :<main>(...); pattern'); process.exit(1); }
+let tailM = /\):([A-Za-z]\w*)\((\.\.\.)\);\s*$/.exec(chunk);
+let tailShape = 'A';
+if (!tailM) { tailM = /\):([A-Za-z]\w*)\(\)\((\.\.\.)\);\s*$/.exec(chunk); tailShape = 'B'; }
+if (!tailM) { console.error('chunk tail does not match :<main>(...); or :<main>()(...); pattern'); process.exit(1); }
 const MAINFN = tailM[1];
-let body = chunk.replace(/^return /, 'local __T = ').replace(tailM[0], ')');
-console.error(`main fn: ${MAINFN}`);
+let body = chunk.replace(/(?:^|\n)return setmetatable\(/, '\nlocal __T = setmetatable(').replace(tailM[0], ')');
+console.error(`main fn: ${MAINFN} tail=${tailShape}`);
 
 const INSTR = [];
 INSTR.push(`
@@ -56,6 +58,139 @@ local function __sv(v)
   if t == "thread" then return "th" .. __id(v) end
   if t == "vector" then return "vec" end
   return t
+end
+local __CAPD = __CAPDISPATCH == true
+local __DISP = {}
+local __CAPN = 0
+local HX = {}
+for _i = 0, 255 do HX[_i] = string.format("%02x", _i) end
+local function __hexstr(s)
+  local n = #s
+  if n == 0 then return "s0:" end
+  if n > 4194304 then return "s(" .. n .. "):TOOBIG" end
+  local acc = table.create(n)
+  local i = 1
+  while i <= n do
+    local j = i + 4095
+    if j > n then j = n end
+    local vals = table.pack(string.byte(s, i, j))
+    for c = 1, vals.n do acc[i + c - 1] = HX[vals[c]] end
+    i = j + 1
+  end
+  return "s" .. n .. ":" .. table.concat(acc)
+end
+local function __dk(k)
+  local t = type(k)
+  if t == "number" then return "n" .. tostring(k) end
+  if t == "string" then return "s" .. tostring(#k) .. ":" .. k end
+  if t == "boolean" then return "b" .. tostring(k) end
+  return t
+end
+local function __dval(v)
+  local t = type(v)
+  if t == "number" then return tostring(v) end
+  if t == "nil" then return "~" end
+  if t == "boolean" then return tostring(v) end
+  if t == "string" then return __hexstr(v) end
+  if t == "buffer" then return "buf(" .. buffer.len(v) .. ")" end
+  if t == "table" then return "t" .. __id(v) .. "#" .. tostring(#v) end
+  if t == "function" or t == "thread" then return t .. ":f" .. __id(v) end
+  return t
+end
+local __DSEEN = {}
+local function __demit(prefix, v, depth, budget)
+  local t = type(v)
+  if t == "table" then
+    if depth >= 3 then __DISP[#__DISP + 1] = "DK " .. prefix .. "=tdeep" return end
+    if __DSEEN[v] then __DISP[#__DISP + 1] = "DK " .. prefix .. "=t" .. __id(v) .. "#" .. tostring(#v) .. "(rec)" return end
+    __DSEEN[v] = true
+    local cnt = 0
+    for k, vv in pairs(v) do
+      cnt += 1
+      if cnt > 200000 or budget.n <= 0 then __DISP[#__DISP + 1] = "DK " .. prefix .. "=TRUNC" break end
+      if type(vv) == "table" then
+        __demit(prefix .. "." .. __dk(k), vv, depth + 1, budget)
+      elseif type(vv) == "buffer" then
+        local ln = buffer.len(vv)
+        if ln <= 4194304 then
+          __DISP[#__DISP + 1] = "DK " .. prefix .. "." .. __dk(k) .. "=buf" .. ln .. ":" .. __hexstr(buffer.tostring(vv))
+          budget.n -= (ln // 512) + 1
+        else
+          __DISP[#__DISP + 1] = "DK " .. prefix .. "." .. __dk(k) .. "=buf(" .. ln .. "):TOOBIG"
+        end
+      else
+        __DISP[#__DISP + 1] = "DK " .. prefix .. "." .. __dk(k) .. "=" .. __dval(vv)
+        budget.n -= 1
+      end
+    end
+    __DSEEN[v] = nil
+  elseif t == "buffer" then
+    local ln = buffer.len(v)
+    if ln <= 4194304 then
+      __DISP[#__DISP + 1] = "DK " .. prefix .. "=buf" .. ln .. ":" .. __hexstr(buffer.tostring(v))
+      budget.n -= (ln // 512) + 1
+    else
+      __DISP[#__DISP + 1] = "DK " .. prefix .. "=buf(" .. ln .. "):TOOBIG"
+    end
+  else
+    __DISP[#__DISP + 1] = "DK " .. prefix .. "=" .. __dval(v)
+  end
+end
+local function __capdump(name, ...)
+  if not __CAPD or __CAPN > 96 then return end
+  local nargs = select("#", ...)
+  local ntab = 0
+  for i = 1, nargs do
+    if type(select(i, ...)) == "table" then ntab += 1 end
+  end
+  local trig = ntab >= 4
+  if not trig then
+    for i = 1, nargs do
+      local v = select(i, ...)
+      if type(v) == "table" then
+        local c = 0
+        for _ in pairs(v) do c += 1 if c > 1200 then break end end
+        if c >= 1000 then trig = true break end
+      end
+    end
+  end
+  if not trig then return end
+  __CAPN += 1
+  if __CAPN > 96 then __DISP[#__DISP + 1] = "DCOFF" return end
+  local hdr = {}
+  for i = 1, nargs do hdr[i] = __sv((select(i, ...))) end
+  __DISP[#__DISP + 1] = "DC> " .. name .. "|" .. table.concat(hdr, "|")
+  local budget = { n = 1200000 }
+  for k in pairs(__DSEEN) do __DSEEN[k] = nil end
+  for i = 1, nargs do
+    local v = select(i, ...)
+    local t = type(v)
+    if t == "table" then
+      if v == __T then
+        __DISP[#__DISP + 1] = "DT " .. i .. " MACHINE-TABLE skipped"
+        continue
+      end
+      local cnt = 0
+      for _ in pairs(v) do cnt += 1 if cnt > 500000 then break end end
+      __DISP[#__DISP + 1] = "DT " .. i .. " " .. __id(v) .. " #" .. tostring(#v) .. " pairs=" .. cnt
+      if cnt <= 500000 then
+        __demit("T" .. i, v, 0, budget)
+      end
+    elseif t == "buffer" then
+      local ln = buffer.len(v)
+      if ln <= 4194304 then
+        __DISP[#__DISP + 1] = "DB " .. i .. " len=" .. ln .. " " .. __hexstr(buffer.tostring(v))
+        budget.n -= (ln // 512) + 1
+      else
+        __DISP[#__DISP + 1] = "DB " .. i .. " len=" .. ln .. " TOOBIG"
+      end
+    elseif t == "string" then
+      __DISP[#__DISP + 1] = "DS " .. i .. " " .. __hexstr(v)
+    else
+      __DISP[#__DISP + 1] = "DV " .. i .. " " .. __sv(v)
+    end
+  end
+  __DISP[#__DISP + 1] = "DC< " .. name
 end
 local __WLOG = {}
 local __RUNMODE = false
@@ -94,6 +229,7 @@ __RLOG = nil
 local __SKIPLOG = { [6]=1,[7]=1,[38]=1,[43]=1,[85]=1,[114]=1,[51]=1,[120]=1,[84]=1,[21]=1,[36]=1,[26]=1,[77]=1,[40]=1,[80]=1,[24]=1,[88]=1,[3]=1,[93]=1,[118]=1,[119]=1,[106]=1,[45]=1,[10]=1,[15]=1,[87]=1,[103]=1,[97]=1,[123]=1,[59]=1,[76]=1,[82]=1 }
 local function __wrapAPI(f, name)
   return function(...)
+    if __CAPD then __capdump(name, ...) end
     if __TRACEON then
       __RUNCNT += 1
       local nk = tonumber(name)
@@ -191,6 +327,9 @@ local function __dumpAll()
     for i = 1, #__U8LOG do __LOG[#__LOG + 1] = "U8 " .. __U8LOG[i] end
     __LOG[#__LOG + 1] = "U8LOG-END"
   end
+  __LOG[#__LOG + 1] = "DISP-BEGIN " .. #__DISP
+  for i = 1, #__DISP do __LOG[#__LOG + 1] = __DISP[i] end
+  __LOG[#__LOG + 1] = "DISP-END"
   __LOG[#__LOG + 1] = "DUMP-BEGIN"
   __dumpTbl(__T, "T", 1, 4, { n = 400000 })
   __LOG[#__LOG + 1] = "DUMP-END"
@@ -256,7 +395,8 @@ end
 __TRACEON = __LYTRACE and true or false
 __U8LOG = __LYTRACE and {} or nil
 __RLOG = nil
-local __r = table.pack(__T:${MAINFN}(...))
+local __hf = __T:${MAINFN}(${tailShape === 'B' ? '' : '...'})${tailShape === 'B' ? '' : ''}
+local __r = table.pack(${tailShape === 'B' ? '__hf(...)' : '__hf'})
 print("\\0PHASE ly-done ret=" .. (type(__r[1]) or "?") .. string.rep(" ", 4060))
 __TRACEON = true
 if not __U8LOG then __U8LOG = {} end
@@ -491,6 +631,7 @@ if (bufHex) {
   h.push('for i = 1, #__hx, 2 do buffer.writeu8(__buf, (i - 1) / 2, tonumber(__hx:sub(i, i + 1), 16)) end');
 }
 h.push('__DUMPONLY = ' + (process.argv.includes('--dump-only') ? 'true' : 'false'));
+h.push('__CAPDISPATCH = ' + (process.argv.includes('--cap-dispatch') ? 'true' : 'false'));
 h.push('__LYTRACE = ' + (process.argv.includes('--trace-ly') ? 'true' : 'false'));
 h.push('__QUIET = ' + (process.argv.includes('--quiet') ? 'true' : 'false'));
 h.push('print("\\0PHASE harness-start" .. string.rep(" ", 4080))');
