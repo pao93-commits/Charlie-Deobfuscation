@@ -1,0 +1,1 @@
+function(T,I,U,l,z,w,_,h)if l<=2 then local j=I+128*(z-128);return 178,2+h,j;elseif l<=3 then local I=T[99](U,3+h);local T,U,l,j=128*(z-128),(w-128)*2097152,_-128,I%128*16384;local _=(I-I%128)*2097152+(j+l)+U+T;return 169,h+4,_;else return 166>=w and 39 or 95,h,z;end;end

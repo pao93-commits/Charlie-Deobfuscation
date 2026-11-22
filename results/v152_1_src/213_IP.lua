@@ -1,0 +1,1 @@
+function(T,I,U,l,z,w,_,h,j,p,E)if l<=65 then local W=p+128*(w-128);return 139,2+E,W,I;elseif l<=66 then _[-2]=U;_[0]=p;return 34,E,w,I;else local U=T[99](z,w+3);local T,l,z,_,p=(I-128)*128,2097152*(j-128),h-128,U%128*16384,U%128;local I=2097152*(U-p);p=l+T+(I+(z+_));return 160,E,4+w,p;end;end

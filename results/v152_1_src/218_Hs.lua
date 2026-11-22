@@ -1,0 +1,1 @@
+function(T,I,U,l,z,w,_,h,j,p,E,W,Y,q)if I<=166 then local L=Y+(h-128)*128;return 75,w,q,2+U,E,l,L,Y,z,_,W;elseif I<=167 then local I,L,x=(3+E)%256,T[108](p),p-p%4;local p,E=x-1,4+0;local t=0-E;return 52,{p+0,t,nil,E,w},q,U,I,3,209,241,L,50529027,x;else local I=1+U;local p,E,E=T[99](j,I),1+I,2+U;I=T[99](j,E);return 128<=I and 1 or 133,w,p,E,I,l,h,Y,z,_,W;end;end
