@@ -46,6 +46,35 @@ class ProtoClosure:
         self.proto = proto; self.driver = driver; self.upvals = upvals or {}
     def __repr__(self): return f'proto-closure({self.proto})'
 
+class AstClosure:
+    """closure created from an AstExprFunction inside an op body.
+    Captures the defining scope dict by reference (upvalues read live)."""
+    __slots__ = ('fnode', 'scope', 'ev')
+    def __init__(self, fnode, scope, ev):
+        self.fnode = fnode; self.scope = scope; self.ev = ev
+    def __call__(self, *args):
+        return self.call(*args)
+    def call(self, *args):
+        ev = self.ev
+        fnode = self.fnode
+        names = []
+        for a in (fnode.get('args') or []):
+            nm = (a.get('local') or {}).get('name') if a.get('local') else None
+            if nm is None: nm = a.get('name')
+            names.append(nm)
+        sc = dict(self.scope)
+        varg = list(args[len(names):])
+        sc['...'] = varg
+        for i, nm in enumerate(names):
+            sc[nm] = args[i] if i < len(args) else None
+        try:
+            body = ((fnode.get('body') or {}).get('body')) or []
+            ev.exec_block(body, sc)
+            return []
+        except ReturnEx as rx:
+            return rx.vals
+    def __repr__(self): return f'ast-closure({(self.fnode.get("location") or "?")})'
+
 M32 = 0xFFFFFFFF
 
 def to32(x):
@@ -145,7 +174,7 @@ def b_tostring(v):
     if isinstance(v, bool): return 'true' if v else 'false'
     if isinstance(v, float) and v == int(v): return str(int(v))
     if isinstance(v, LuauTable): return 'table: 0x0'
-    if isinstance(v, PyFn) or isinstance(v, ProtoClosure): return 'function: 0x0'
+    if isinstance(v, (PyFn, ProtoClosure, AstClosure)): return 'function: 0x0'
     if v is None: return 'nil'
     return str(v)
 def b_tonumber(v, base=None):
@@ -163,7 +192,7 @@ def b_type(v):
     if isinstance(v, (int, float)): return 'number'
     if isinstance(v, str): return 'string'
     if isinstance(v, LuauTable): return 'table'
-    if isinstance(v, (PyFn, ProtoClosure)): return 'function'
+    if isinstance(v, (PyFn, ProtoClosure, AstClosure)): return 'function'
     return 'userdata'
 
 class Env:
@@ -251,6 +280,8 @@ class Env:
     def set_lib(self, name, lib): self.h[name] = lib
 
 def call_value(f, *args):
+    if isinstance(f, AstClosure):
+        return list(f.call(*args) or ())
     if isinstance(f, PyFn):
         return list(f.fn(*args) or ()) if not isinstance(f.fn.__dict__.get('x', None), list) else f.fn(*args)
     if isinstance(f, ProtoClosure):
@@ -261,6 +292,8 @@ def call_value(f, *args):
 
 # fix call_value for PyFn
 def call_value(f, *args):
+    if isinstance(f, AstClosure):
+        return list(f.call(*args) or ())
     if isinstance(f, PyFn):
         r = f.fn(*args)
         if isinstance(r, list): return r
@@ -346,7 +379,7 @@ class Evaluator:
                 return length_of(v)
             raise NotImplementedError('unary ' + str(op))
         if t == 'AstExprFunction':
-            return PyFn(None, 'inline-closure')  # closures inside op bodies unsupported
+            return AstClosure(node, sc, self)
         if t == 'AstExprTable':
             tbl = LuauTable()
             ai = 0

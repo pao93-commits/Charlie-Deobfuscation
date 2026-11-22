@@ -35,6 +35,54 @@ const MAINFN = tailM[1];
 let body = chunk.replace(/(?:^|\n)return setmetatable\(/, '\nlocal __T = setmetatable(').replace(tailM[0], ')');
 console.error(`main fn: ${MAINFN} tail=${tailShape}`);
 
+// --l2log: inject dispatch probes into the 4 interpreter loops of the L2
+// payload VM (after each opcode fetch), so the native run logs (loop,pc,op).
+const L2PROBES = [
+  ['while true do local rt=K[Z];', 0, 'rt'],
+  ['while true do local T=a[Z];', 1, 'T'],
+  ['while true do local T=z[Z];', 2, 'T'],
+  ['while true do Y=z[Z];', 3, 'Y'],
+];
+const L2LOG = process.argv.includes('--l2log');
+if (L2LOG) {
+  for (const [anchor, loop, varname] of L2PROBES) {
+    const fetch = anchor.slice('while true do '.length);
+    const inj = 'while true do ' + fetch + 'if __L2L then __L2L(' + loop + ',Z,' + varname + ') end;';
+    const parts = body.split(anchor);
+    if (parts.length !== 2) { console.error('l2log anchor bad (' + (parts.length - 1) + '): ' + anchor); process.exit(1); }
+    body = parts.join(inj);
+  }
+  console.error('l2log: 4 dispatch probes injected');
+}
+const L2CAP = process.argv.includes('--l2cap');
+if (L2CAP) {
+  const anchor = 'while true do local rt=K[Z];';
+  const fetch = 'local rt=K[Z];';
+  const inj = 'while true do ' + fetch +
+    'if __L2L then __L2L(0,Z,rt) end;' +
+    'if __L2C then __L2C(K,a,z,S,l,k,I,T,Z,X,P,g,u) end;';
+  const parts = body.split(anchor);
+  if (parts.length !== 2) { console.error('l2cap anchor bad'); process.exit(1); }
+  body = parts.join(inj);
+  console.error('l2cap: first-fetch state probe injected');
+}
+const L2WIN = process.argv.includes('--l2win');
+if (L2WIN) {
+  const sites = [
+    ['while true do local rt=K[Z];', 'rt'],
+    ['while true do local T=a[Z];', 'T'],
+    ['while true do local T=z[Z];', 'T'],
+    ['while true do Y=z[Z];', 'Y'],
+  ];
+  for (const [anchor, varname] of sites) {
+    const parts = body.split(anchor);
+    if (parts.length !== 2) { console.error('l2win anchor bad: ' + anchor); process.exit(1); }
+    const fetch = anchor.slice('while true do '.length);
+    body = parts.join('while true do ' + fetch + 'if __L2W then __L2W(Z,' + varname + ',K,a,z,S,l,k,X,P,g,u) end;');
+  }
+  console.error('l2win: window probes injected at 4 fetch sites');
+}
+
 const INSTR = [];
 INSTR.push(`
 if __SLOTLOG then
@@ -187,6 +235,7 @@ local function __capdump(name, ...)
     end
   end
   if not trig then return end
+  local _capstart = #__DISP + 1
   __CAPN += 1
   if __CAPN > 96 then __DISP[#__DISP + 1] = "DCOFF" return end
   local hdr = {}
@@ -235,6 +284,10 @@ local function __capdump(name, ...)
     end
   end
   __DISP[#__DISP + 1] = "DC< " .. name
+  -- immediate dump (runs may be killed by timeout before the final dump)
+  for _di = _capstart, #__DISP do
+    print("\\0DCL " .. __DISP[_di] .. string.rep(" ", 200 - (#__DISP[_di] % 200)))
+  end
 end
 local __WLOG = {}
 local __RUNMODE = false
@@ -453,6 +506,7 @@ __RLOG = nil
 local __hf = __T:${MAINFN}(${tailShape === 'B' ? '' : '...'})${tailShape === 'B' ? '' : ''}
 local __r = table.pack(${tailShape === 'B' ? '__hf(...)' : '__hf'})
 print("\\0PHASE ly-done ret=" .. (type(__r[1]) or "?") .. string.rep(" ", 4060))
+__CAPD = false
 __TRACEON = true
 if not __U8LOG then __U8LOG = {} end
 local __rr
@@ -465,6 +519,9 @@ elseif type(__r[1]) == "function" then
   __TRACE[#__TRACE + 1] = "RUNRET " .. (function() local a = {} for i = 1, __rr.n do a[i] = type(__rr[i]) == "string" and __fullstr(__rr[i]) or __sv(__rr[i]) end return table.concat(a, "|") end)()
 end
 __TRACEON = false
+if __L2OPS and #__L2OPS > 0 then
+  __LOG[#__LOG + 1] = "OPS " .. (__L2BASE + 1) .. " " .. table.concat(__L2OPS, ",", 1, #__L2OPS)
+end
 __dumpAll()
 __LOG[#__LOG + 1] = "GLG-BEGIN"
 for i = 1, #__GLG do __LOG[#__LOG + 1] = __GLG[i] end
@@ -624,6 +681,27 @@ h.push('__GE2.identifyexecutor = __STUBS.identifyexecutor');
 h.push('__GE2.getexecutorname = __STUBS.getexecutorname');
 h.push('__GE2.hookfunction = __STUBS.hookfunction');
 h.push('__GE2.hookmetamethod = __STUBS.hookmetamethod');
+if (L2LOG) {
+  h.push('__GE2.__L2OPS = {}');
+  h.push('__GE2.__L2BASE = 0');
+  h.push('__GE2.__L2L = function(l, p, o) if __L2DONE then return end local n = #__L2OPS + 1 __L2OPS[n] = l * 1099511627776 + p * 16777216 + o if n >= 500000 then print("\\0OPS " .. (__L2BASE + 1) .. " " .. table.concat(__L2OPS, ",", 1, n)) __L2BASE = __L2BASE + n __L2OPS = {} if __L2BASE >= 2000000 then __L2DONE = true end end end');
+  h.push('__STUBS.__L2L = __GE2.__L2L');
+}
+if (L2CAP) {
+  h.push('__GE2.__HX = (function() local t = {} for i = 0, 255 do t[i] = string.format("%02x", i) end return t end)()');
+  h.push('__GE2.__L2H = function(b) local n = buffer.len(b) local HX = __HX local acc = table.create(n) local i = 1 while i <= n do local j = i + 4095 if j > n then j = n end local vals = table.pack(string.byte(buffer.tostring(b, i, j), 1, j - i + 1)) for c = 1, vals.n do acc[i + c - 1] = HX[vals[c]] end i = j + 1 end return table.concat(acc) end');
+  h.push('__GE2.__L2D = function(t) local mx = 0 for kk in pairs(t) do if type(kk) == "number" and kk > mx then mx = kk end end local acc = table.create(mx + 1) for kk = 0, mx do acc[kk + 1] = tostring(t[kk]) end return "n" .. mx .. ":" .. table.concat(acc, ",") end');
+  h.push('__GE2.__L2CDONE = false');
+  h.push('__GE2.__L2C = function(K, a, z, S, l, k, I, T, Z, X, P, g, u) if __L2CDONE then return end __L2CDONE = true print("\\0L2C I=" .. tostring(I) .. " T=" .. tostring(T) .. " Z0=" .. tostring(Z)) print("\\0L2C K=" .. __L2D(K)) print("\\0L2C a=" .. __L2D(a)) print("\\0L2C z=" .. __L2D(z)) print("\\0L2C S=" .. __L2D(S)) print("\\0L2C l6=" .. __L2D(l[6])) print("\\0L2C l7=" .. __L2D(type(l[7]) == "table" and l[7] or {})) print("\\0L2C k=" .. __L2D(k)) print("\\0L2C blob=" .. __L2H(l[5])) for _pi, _pt in ipairs({{"X", X}, {"P", P}, {"g", g}, {"u", u}}) do local _nm, _tb = _pt[1], _pt[2] local _mt = getmetatable(_tb) local _ix = _mt and _mt.__index or nil print("\\0L2C par " .. _nm .. " type=" .. type(_tb) .. " mt=" .. tostring(_mt ~= nil) .. " ix=" .. type(_ix)) if _ix then for _ui = 1, 24 do local ok2, un, uv = pcall(__lph_getupvalue, _ix, _ui) if not ok2 or un == nil then break end print("\\0L2C up " .. _nm .. " " .. _ui .. " n=" .. tostring(un) .. " v=" .. __SV2(uv)) end end local _cached = {} for _ck, _cv in pairs(_tb) do _cached[#_cached + 1] = tostring(_ck) .. "=" .. __SV2(_cv) end print("\\0L2C cach " .. _nm .. " " .. table.concat(_cached, "; ")) if _mt and type(_ix) == "function" then local _orig = _ix _mt.__index = function(t, k) local v = _orig(t, k) local nm2 = (t == X and "X") or (t == P and "P") or (t == g and "g") or (t == u and "u") or "?" print("\\0L2X " .. nm2 .. "[" .. tostring(k) .. "]=" .. __SV2(v)) return v end end end end');
+  h.push('__STUBS.__L2C = __GE2.__L2C');
+}
+if (L2WIN) {
+  h.push('__GE2.__L2WN = 0');
+  h.push('__GE2.__L2WMAX = 4000');
+  h.push('__GE2.__L2W = function(Z, op, K, a, z, S, l, k, X, P, g, u) if __L2WN >= __L2WMAX then return end __L2WN += 1 local kk = K[Z] local _e = "\\0L2W " .. __L2WN .. " pc=" .. Z .. " op=" .. op .. " K=" .. tostring(kk) .. " a=" .. tostring(a[Z]) .. " z=" .. tostring(z[Z]) .. " S=" .. tostring(S[Z]) .. " ok=" .. tostring(l[6][kk]) .. " kK=" .. tostring(k[kk]) .. " kA=" .. tostring(k[a[Z]]) if op == 83 then local dd = bit32.bxor(l[6][kk], 212796629) _e = _e .. " d=" .. tostring(dd) local HX = __HX local acc = {} for i = 0, 23 do local pp = dd + 1 + i if pp >= 0 and pp < buffer.len(l[5]) then acc[#acc + 1] = HX[buffer.readu8(l[5], pp)] end end _e = _e .. " b=" .. table.concat(acc) end print(_e) end');
+  h.push('__STUBS.__L2W = __GE2.__L2W');
+}
+  h.push("__GE2.__SV2 = function(v) local t = type(v) if t == 'number' or t == 'string' or t == 'boolean' then return t .. ':' .. tostring(v) elseif t == 'nil' then return 'nil' else return t end end");
 h.push('__GE2.newcclosure = __STUBS.newcclosure');
 h.push('__GE2.getcallingscript = __STUBS.getcallingscript');
 h.push('__GE2.getrenv = __STUBS.getrenv');
@@ -743,10 +821,18 @@ const logPath = path.join(wd, 'vm_trace.log');
     let out = '';
     for (const l of parts) {
       if (l.startsWith('\x00L ')) out += l.slice(3) + '\n';
+      else if (l.startsWith('\x00DCL ')) out += l.slice(5) + '\n';
+      else if (l.startsWith('\x00L2C ')) out += l.slice(5) + '\n';
+      else if (l.startsWith('\x00L2W ')) out += l.slice(5) + '\n';
+      else if (l.startsWith('\x00L2X ')) out += l.slice(5) + '\n';
     }
     if (out) fs.writeSync(writeFd, out);
   }
   if (carry.startsWith('\x00L ')) fs.writeSync(writeFd, carry.slice(3) + '\n');
+  else if (carry.startsWith('\x00DCL ')) fs.writeSync(writeFd, carry.slice(5) + '\n');
+  else if (carry.startsWith('\x00L2C ')) fs.writeSync(writeFd, carry.slice(5) + '\n');
+  else if (carry.startsWith('\x00L2W ')) fs.writeSync(writeFd, carry.slice(5) + '\n');
+  else if (carry.startsWith('\x00L2X ')) fs.writeSync(writeFd, carry.slice(5) + '\n');
   fs.closeSync(readFd);
   fs.closeSync(writeFd);
 }

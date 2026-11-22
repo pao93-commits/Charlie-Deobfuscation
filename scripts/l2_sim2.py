@@ -99,7 +99,14 @@ class Sim:
         for kk, v in t4es.items():
             m = re.match(r'^T\d+\.n6\.n(\d+)$', kk)
             if m and re.fullmatch(r'-?\d+', v): raw_pairs[int(m.group(1))] = int(v)
+        # The L2C snapshot (first-fetch live state) proves offsets reach the
+        # interpreter with MIXED polarity exactly as captured; sites handle
+        # both (XOR-read sites hit encrypted entries, direct-read sites hit
+        # plaintext). Load RAW -- no normalization.
         offsets.load_raw(raw_pairs)
+        # NOTE: the dispatch blob IS the interpreter blob (native window probes
+        # match it byte-exactly at op83 decrypt sites). The L2C hexdump had an
+        # off-by-one chunk bug and must not be used.
         self.blob = blob
         self.offsets = offsets
         hdr_parts = disp['hdr'].split('|')[1:]
@@ -279,14 +286,13 @@ class Sim:
         self.lazy = lazy
 
         # interpreter scope
-        streams = {'K': self.Kn, 'S': self.Sn, 'z': self.zn, 'a': self.an}
-        streams['P'] = self.Kn   # wrapper -> opcodes
-        streams['X'] = self.Sn   # wrapper -> S
-        streams['u'] = self.zn   # wrapper -> z
-        streams['g'] = self.an   # wrapper -> a
-        # per-build overrides applied by run()
-        self.stream_names = streams
+        # Only K/S/z/a are real interpreter streams. The vm28 params g/u/X/P
+        # are LAZY tables created by the ly deserializer (stateful __index);
+        # run() binds them from the L2X capture. (The earlier X->S etc.
+        # aliases were wrong and caused the op27/op54 divergence.)
+        self.stream_names = {'K': self.Kn, 'S': self.Sn, 'z': self.zn, 'a': self.an}
         self.sc = sc
+        self.lazy_params = {}
 
     def call_slot_closure(self, num, fnode, args):
         ev = self.ev
@@ -294,6 +300,8 @@ class Sim:
         sc = {'r': self.r, 'k': self.sc['k'], 'Y': self.env, '...': []}
         for nm, st in self.stream_names.items():
             sc[nm] = st
+        for nm, d in getattr(self, 'lazy_params', {}).items():
+            sc[nm] = d
         for i, nm in enumerate(pnames):
             sc[nm] = args[i] if i < len(args) else None
         try:
@@ -306,7 +314,7 @@ class Sim:
         sc = self.sc
         ev = self.ev
         sc.update({
-            'k': {}, 'G': 3801618951, 'O': 2657633538, 'o': 1493721340,
+            'k': (self.k_reg if hasattr(self, 'k_reg') else {}), 'G': 3801618951, 'O': 2657633538, 'o': 1493721340,
             'w': 3751027613, 'D': None, 'i': None, 'm': None, 'C': None, 'B': None,
             'r': self.r, 'x': self.hdr, 'l': self.hdr, 'Y': self.env,
             'n': PyFn(lambda n=None: (LuauTable() if not isinstance(n, (int, float)) else b_create(n)), 'table.create'),
@@ -332,6 +340,19 @@ class Sim:
             sc.update(extra_bindings)
         for nm, st in self.stream_names.items():
             sc[nm] = st
+        # lazy vm28 params (X/P/g/u) from the native L2X capture
+        import os
+        lz = {}
+        for cand in (f'{BASE}/work/l2/{KEY}_lazy.json', f'{BASE}/work/l2/{KEY.split("_")[-1]}_lazy.json'):
+            if os.path.exists(cand):
+                lz = json.load(open(cand)); break
+        self.lazy_params = {}
+        for nm in ('X', 'P', 'g', 'u'):
+            d = {}
+            for kk, vv in lz.get(nm, {}).items():
+                d[int(kk) if re.fullmatch(r'-?\d+', str(kk)) else kk] = vv
+            self.lazy_params[nm] = d
+            sc[nm] = d
         self.alias_restore = {'d': sc.get('d'), 'u': sc.get('u')}
         k = sc['k']
         # loop op maps
@@ -381,6 +402,10 @@ class Sim:
                     else:
                         sc[nm2] = self.alias_restore.get(nm2, sc.get(nm2))
                 self.trace.append((pc, loop, op))
+                if hasattr(self, 'winlog'):
+                    self.winlog.append((self.steps, pc, op,
+                                        self.Kn.get(pc), self.an.get(pc), self.zn.get(pc),
+                                        self.Sn.get(pc), self.offsets.get(self.Kn.get(pc))))
                 try:
                     ev.exec_block(nodes, sc)
                 except BreakEx:
@@ -398,8 +423,8 @@ class Sim:
                     halt = f'Z set to None at pc={pc} op={op} (loop {loop})'
                     break
                 pc = newZ + 1
-        except RuntimeError as e:
-            halt = f'error: {e} at pc={pc} op={op}'
+        except Exception as e:
+            halt = f'error: {e} at pc={pc} op={op} (loop {loop})'
         self.halt = halt
         self.pc = pc
         self.D = D

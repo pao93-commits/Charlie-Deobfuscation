@@ -30,6 +30,47 @@ REPL_PATCHED = '''    static const luaL_Reg funcs[] = {
         {"loadstring", lua_loadstring},
         {"collectgarbage", lua_collectgarbage},
 '''
+GUV_ANCHOR = '''void setupState(lua_State* L)
+{'''
+GUV_FUNC = '''// deobf hook (session20): expose upvalues of a Luau closure so the static
+// simulator can replicate lazy-table __index state without running ly().
+static int lphgetupvalue(lua_State* L)
+{
+    luaL_checktype(L, 1, LUA_TFUNCTION);
+    int n = (int)luaL_checkinteger(L, 2);
+    const char* name = lua_getupvalue(L, 1, n);
+    if (name == NULL)
+    {
+        lua_pushnil(L); // name
+        lua_pushnil(L); // value
+        return 2;
+    }
+    // lua_getupvalue pushed the value; insert the name beneath it
+    lua_pushstring(L, name);
+    lua_insert(L, -2);
+    return 2; // name, value
+}
+
+static int lphsetupvalue(lua_State* L)
+{
+    luaL_checktype(L, 1, LUA_TFUNCTION);
+    int n = (int)luaL_checkinteger(L, 2);
+    luaL_checkany(L, 3);
+    lua_pushvalue(L, 3);
+    const char* name = lua_setupvalue(L, 1, n);
+    if (name == NULL)
+        lua_pop(L, 1);
+    lua_pushstring(L, name ? name : "");
+    return 1;
+}
+
+void setupState(lua_State* L)
+{'''
+GUV_REG_ANCHOR = '        {"__lph_setro", lphsetro},'
+GUV_REG = '''        {"__lph_getupvalue", lphgetupvalue},
+        {"__lph_setupvalue", lphsetupvalue},
+        {"__lph_setro", lphsetro},'''
+
 REPL_SCOPE_ANCHOR = 'void setupState(lua_State* L)\n{'
 REPL_SCOPE_PATCHED = '''// deobf hook: unlock/lock a table (envlog mutates REAL stdlib tables in
 // place -- value replacement preserves pairs() iteration order, a fresh
@@ -115,6 +156,14 @@ def patch_repl(src):
         sys.exit("[!] Repl.cpp changed upstream")
     text = text.replace(REPL_SCOPE_ANCHOR, REPL_SCOPE_PATCHED)
     text = text.replace(REPL_ANCHOR, REPL_PATCHED)
+    if text.count(GUV_ANCHOR) == 1:
+        text = text.replace(GUV_ANCHOR, GUV_FUNC, 1)
+    if text.count(GUV_REG_ANCHOR) == 1:
+        text = text.replace(GUV_REG_ANCHOR, GUV_REG, 1)
+    if "__lph_getupvalue" in text and "lphgetupvalue(lua_State" in text:
+        print("[+] __lph_getupvalue hook present")
+    else:
+        sys.exit("[!] getupvalue patch failed to apply")
     open(path, "w", encoding="utf-8", newline="\n").write(text)
     print("[+] repl patch applied")
 
