@@ -828,3 +828,93 @@ main-only pushes with the new token: aab7888, d83e485, 308cab4 + this commit.
   fails fast (nil with cancel), datatypes_min spins >70s, stale gate harness
   (pre-fix prelude) errors at compile -- same wall family as 5e5dcf/6a35e9.
   Static decode path (session18 ground truth) applies to it identically.
+
+# Session 19 (2026-11-23): dispatch-stream capture + L2 payload-VM static simulator
+
+## Breakthrough 1: native dispatch-stream capture (the four value streams recovered for all three remaining v15.1 L2 samples)
+
+- vm_trace.js --cap-dispatch: wraps all numeric-slot function values; when a call
+  carries >=4 table args (or one >1000-entry table), deep-serializes every arg
+  (bounded recursion, buffer hex, metatables incl. __index/__newindex identity,
+  plus a decoded 0..N read sweep per table) into DISP records.
+- The payload-VM factory call happens DURING ly() and receives the fully built
+  program: 4 value streams + numeric count + header table t4. ly() then returns
+  the interpreter closure; --dump-only skips the payload run. All three
+  captures finish in <7s (1-minute rule satisfied, no payload execution).
+- VALIDATION: 2153b capture reproduces session 7's ground truth EXACTLY
+  (slot 28 args, tables t1979/t1982/t1985/t1990, counts 13186/13189/13187/13185,
+  instruction count 13139).
+- Captured: v151_2153b slot 28 (13139 ins), v151_6a35e9 slot 42 (12792 ins,
+  streams 12877-12880), v151_5e5dcf slot 121 (13349 ins, streams 13358-13360).
+- Program header t4 = {false, buf(N) blob, offsets table, lazy proto table}.
+- Streams extracted to work/l2/<key>_dispatch.json (2.5MB each).
+
+## Breakthrough 2: the payload VM is fully mapped (chunk AST driven)
+
+- The dispatch-slot closure [28]/[42]/[121] = triple-nested factory; innermost
+  interpreter has FOUR while-true loop variants selected by T/D: T=239 (rt=K[Z]),
+  D=33 (T=a[Z]), D=55 (T=z[Z]), D=172 (Y=z[Z]). op7 switches variants mid-run.
+- scripts/l2_loopmap.py: d033 narrowest-range-wins walk over each loop's
+  dispatch tree -> op->body maps WITH AST nodes + pc-shadow tracking
+  (loop0: local d=Z for ops 0-14; loop1: local u=Z for ops 102-105;
+  loop2: local u=Z for ops 0-13). 256 ops mapped per loop for 2153b.
+- scripts/luau_eval.py: Luau-subset AST evaluator (locals, multi-assign,
+  if/while/repeat/for/for-in, compound assign, IfElse, varargs, closures-shaped
+  calls, table constructors, metatable-aware tables, string/table/buffer/bit32/
+  coroutine/math libs, env with recording print). Executes op bodies straight
+  from the luau-ast JSON -- no hand transcription of the ~130-op ISA needed.
+- scripts/l2_sim2.py: concrete simulator. 2153b runs 627 REAL payload steps
+  (entry stub -> D=33 -> D=55 loop variants, 10 blob-decrypt morphs) before the
+  first desync (readu8 OOB at pc 13102).
+
+## Machine semantics recovered (all static, all generic)
+
+- Slot table extraction from the setmetatable first arg (94 slots); slots are
+  REWRITTEN by ly() into fresh runtime closures (identity scan at ly-done shows
+  all 96 numeric slots = functions; semantics = wrapped builtins).
+- Machine sub-tables at ly-done: T.my=256 u32 keys (the L8 key table),
+  T.hy=256-byte permutation, T.h=9 seeds, T.m=input buffer copy, T.Ry=16B state
+  buffer, r[14]=192402 counter.
+- The offsets table t4.n6 is XOR-toggle-encrypted storage (key 212796629):
+  reads decrypt, writes re-encrypt; op11/op83 morph+decrypt blob runs and
+  rewrite their own opcode to 20 + operands (236/177/145 or 148/239/163/22).
+- op10/op82 mutate the four streams in place via a 13/14-bit hash chain
+  (evolving junk args); wy = coroutine-yield proto generator; slot closures
+  70/90/109 mutate call-frame cells via LCG chains (anti-tamper state);
+  slot 39 = string/constant decryptor (varint + XOR); slot 104 = proto decoder.
+- Wrapper tables (u/X/g/P) carry the V-machine __index (188-state decoder using
+  T.my keys + T.Ry buffer) for constant reads; direct stream reads are
+  passthrough (DQ sweep proved raw == decoded at capture time).
+
+## Bugs found and fixed this round
+
+1. vm_trace tail transform did not handle comment-leading chunks (5e5dcf L2
+   chunk reconstruction) or the :main()(...) factory tail (99ba87) -- both
+   fixed (generic tail shapes A/B).
+2. luau-ast coordinate systems: standalone-file re-parse for consistent
+   locations; 0-based cols = byte offsets for single-line files.
+3. Scope shadowing: per-op pc-shadow ranges (local d=Z / local u=Z) now
+   extracted and applied per-op by the driver.
+4. Slot extraction: API table = setmetatable arg 1 (regex false-friends from
+   call-frame tables {[6]=C,[5]=m} had poisoned earlier extraction).
+5. OffsetsDict toggle encryption on write (raw load, encrypted storage).
+6. Env lookups nil-safe (payload probes read env[818] etc. -> nil).
+7. SLOG upvalue aliasing bug in vm_trace dump.
+
+## Resume path (next round)
+
+- Simulator desync at step 627: compare sim blob-decrypt regions vs the real
+  machine's payload-phase readu8 prefix (spin traces / bounded runs capture the
+  clean-path prefix; the junk loop reads no buffers). Wire wrapper V-machine
+  constants (u/X/g/P) via the evaluator + nested proto execution (wy generator
+  + slot-closure helpers 39/70/90/104/109 + call-frame cells).
+- 99ba87 still needs its L2 chunk+buffer capture (capture tool rebuild).
+- v152_1 arith transcription, v152_4, v150_dispatch per plan.
+
+## envlog.luau change report (standing request)
+
+No changes to envlog.luau. Analysis-local code: scripts/vm_trace.js
+(--cap-dispatch/--slotlog/tail shapes), scripts/l2_extract_vm.py,
+scripts/l2_loopmap.py, scripts/luau_eval.py, scripts/l2_sim2.py,
+scripts/extract_disp.py; results/decomp_all/v151_5e5dcf/{chunk_1.luau,buf_1_1.bin}
+(reconstructed/staged); work/l2/* artifacts.

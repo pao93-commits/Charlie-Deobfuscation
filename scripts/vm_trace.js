@@ -37,6 +37,33 @@ console.error(`main fn: ${MAINFN} tail=${tailShape}`);
 
 const INSTR = [];
 INSTR.push(`
+if __SLOTLOG then
+  local __SLOG = {}
+  __GSLOG = __SLOG
+  local __done = 0
+  local function __scanslots()
+    if __done > 0 then return end
+    __done += 1
+    local __cnt = 0
+    for k, v in pairs(__T) do
+      __cnt += 1
+      if type(k) == "number" then
+        local nm = type(v)
+        if type(v) == "function" or type(v) == "table" then
+          for kk, vv in pairs(__T) do
+            if vv == v and type(kk) == "string" then nm = kk; break; end
+          end
+        end
+        __SLOG[#__SLOG + 1] = k .. "=" .. nm
+      end
+    end
+    __SLOG[#__SLOG + 1] = "TOTAL " .. __cnt .. " typemap=" .. type(__T)
+  end
+  __SCANSLOTS = __scanslots
+end
+`);
+
+INSTR.push(`
 local __LOG = {} local __IDS = setmetatable({}, { __mode = "k" }) local __NEXTID = 0 local __MAXLOG = __MAXLOG or 4000000 local __QUIETL = __QUIET
 local __TRACEON = false
 local __U8LOG = nil
@@ -104,6 +131,11 @@ local function __demit(prefix, v, depth, budget)
     if depth >= 3 then __DISP[#__DISP + 1] = "DK " .. prefix .. "=tdeep" return end
     if __DSEEN[v] then __DISP[#__DISP + 1] = "DK " .. prefix .. "=t" .. __id(v) .. "#" .. tostring(#v) .. "(rec)" return end
     __DSEEN[v] = true
+    local mtv = getmetatable(v)
+    if type(mtv) == "table" then
+      __DISP[#__DISP + 1] = "DK " .. prefix .. "=__MT=table"
+      if budget.n > 0 then __demit(prefix .. ".__MT", mtv, depth + 1, budget) end
+    end
     local cnt = 0
     for k, vv in pairs(v) do
       cnt += 1
@@ -175,6 +207,18 @@ local function __capdump(name, ...)
       __DISP[#__DISP + 1] = "DT " .. i .. " " .. __id(v) .. " #" .. tostring(#v) .. " pairs=" .. cnt
       if cnt <= 500000 then
         __demit("T" .. i, v, 0, budget)
+        -- decoded sweep: normal-index reads fire __index metamethods
+        local okd = pcall(function()
+          local hi = #v
+          if hi > 300000 then hi = 300000 end
+          for kk = 0, hi do
+            local dv = v[kk]
+            __DISP[#__DISP + 1] = "DQ " .. i .. " " .. kk .. "=" .. __dval(dv)
+            budget.n -= 1
+            if budget.n <= 0 then break end
+          end
+        end)
+        if not okd then __DISP[#__DISP + 1] = "DQ " .. i .. " ERRORED" end
       end
     elseif t == "buffer" then
       local ln = buffer.len(v)
@@ -327,6 +371,12 @@ local function __dumpAll()
     for i = 1, #__U8LOG do __LOG[#__LOG + 1] = "U8 " .. __U8LOG[i] end
     __LOG[#__LOG + 1] = "U8LOG-END"
   end
+  if __GSLOG and __SCANSLOTS then
+    __SCANSLOTS()
+    __LOG[#__LOG + 1] = "SLOG-BEGIN " .. #__GSLOG
+    for i = 1, #__GSLOG do __LOG[#__LOG + 1] = "SL " .. __GSLOG[i] end
+    __LOG[#__LOG + 1] = "SLOG-END"
+  end
   __LOG[#__LOG + 1] = "DISP-BEGIN " .. #__DISP
   for i = 1, #__DISP do __LOG[#__LOG + 1] = __DISP[i] end
   __LOG[#__LOG + 1] = "DISP-END"
@@ -422,7 +472,6 @@ print("\\0DONE ok=true nlog=" .. #__LOG .. " nwlog=" .. #__WLOG)
 for i = 1, #__LOG do print("\\0L " .. __LOG[i]) end
 return table.unpack(__r, 1, __r.n)
 `);
-
 const datatypes = fs.readFileSync(path.join(ROOT, 'runtime', 'datatypes.luau'), 'latin1');
 const h = [];
 h.push('--!nocheck');
@@ -632,6 +681,7 @@ if (bufHex) {
 }
 h.push('__DUMPONLY = ' + (process.argv.includes('--dump-only') ? 'true' : 'false'));
 h.push('__CAPDISPATCH = ' + (process.argv.includes('--cap-dispatch') ? 'true' : 'false'));
+h.push('__SLOTLOG = ' + (process.argv.includes('--slotlog') ? 'true' : 'false'));
 h.push('__LYTRACE = ' + (process.argv.includes('--trace-ly') ? 'true' : 'false'));
 h.push('__QUIET = ' + (process.argv.includes('--quiet') ? 'true' : 'false'));
 h.push('print("\\0PHASE harness-start" .. string.rep(" ", 4080))');
