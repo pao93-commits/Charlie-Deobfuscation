@@ -209,6 +209,25 @@ TRICK_RULES = [
     ('TRICK_STRAY_UNDERSCORE_NUM', r'\b\d_[0-9]\b', 'underscore inside numeral'),
 ]
 
+# ---- 5b2. VM loader artifacts (session 16) ---------------------------------
+# the lift pipeline's own encoding must never reach a deliverable: un-renamed
+# pN proto names, factory calls, loader state literals, forward decls and the
+# program-map return table are all loader-side artifacts, not payload code.
+LOADER_RULES = [
+    ('RES_PROTO_MAP_RETURN',
+     r'return\s*\{[^{}]*\[\s*\d+\s*\]\s*=\s*p\d+',
+     'program-map return table (VM loader artifact)'),
+    ('RES_UNRENAMED_PROTO', r'\bp\d{1,4}\b',
+     'un-renamed lifter proto name (pN)'),
+    ('RES_FACTORY_CALL', r'\bp\d+\s*\(',
+     'proto factory call pN(...) in output'),
+    ('RES_LOADER_STATE',
+     r'local\s+\w+\s*=\s*\{\s*[\w.]+\s*,\s*\{\s*\[\s*\d+\s*\]\s*=',
+     'VM loader state literal {ENV, {[N]=...}}'),
+    ('RES_PROTO_DECL', r'local\s+p\d+\s*,\s*p\d+',
+     'forward declaration of lifter protos'),
+]
+
 # ---- 5b. anti-tamper passage + deliverable-quality rules -------------------
 # added session 13: outputs must be the PAYLOAD, not VM scaffolding; the
 # anti-tamper probe block alone is an incomplete deliverable; output must be
@@ -265,6 +284,8 @@ for rid, pat, desc, *rest in RESIDUE_RULES:
     sev = 'warn' if rid in ('RES_LOADSTRING', 'RES_GETGENV') else 'error'
     RULES.append(R(rid, sev, desc, pat))
 for rid, pat, desc in TRICK_RULES:
+    RULES.append(R(rid, 'error', desc, pat))
+for rid, pat, desc in LOADER_RULES:
     RULES.append(R(rid, 'error', desc, pat))
 for rid, pat, desc in QUALITY_RULES:
     # empty bodies and handler-key maps are warn-grade (legal idioms exist)
@@ -351,7 +372,7 @@ def scan_balance(code, file, findings):
                 s2 -= 1
             prev_word = code[s2 + 1:p + 1]
             prev_ch = code[p] if p >= 0 else ''
-            if prev_ch in '=(,{':
+            if prev_ch and prev_ch in '=(,{':
                 kind = 'if_expr'
             elif prev_word in ('return', 'and', 'or'):
                 kind = 'if_expr'

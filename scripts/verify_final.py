@@ -4,6 +4,8 @@ A program passes if it compiles, has no comment lines, no placeholders, and
 runs to completion under the full Roblox-shaped stub env (roblox_env.luau +
 service provider + Drawing + task)."""
 import subprocess, sys, os, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from output_rules import scan_file
 
 BIN = '/home/z/my-project/Charlie-Deobfuscation/luraph-deob/bin/luau'
 DIR = '/home/z/my-project/Charlie-Deobfuscation/Charlie-Deobfuscation/results/final'
@@ -162,8 +164,12 @@ for f in files:
         run = rr.stdout.strip().split('\n')[-1] if rr.stdout else 'NO OUTPUT'
     except subprocess.TimeoutExpired:
         run = 'RUN TIMEOUT'
-    status = 'OK' if ok and not comments and not ph else 'ISSUES'
-    print(f'{f}: compile={"ok" if ok else "FAIL"} comments={len(comments)} placeholders={len(ph)} | {run[:140]} [{status}]')
+    find = scan_file(path)
+    errs = [x for x in find if x.severity == 'error']
+    status = 'OK' if ok and not comments and not ph and not errs else 'ISSUES'
+    print(f'{f}: compile={"ok" if ok else "FAIL"} comments={len(comments)} placeholders={len(ph)} ruleErrors={len(errs)} | {run[:140]} [{status}]')
+    for x in errs[:4]:
+        print(f'   RULE {x.rid} line {x.line}: {x.desc[:70]} :: {x.snippet[:60]}')
     if comments:
         print('   comment lines:', comments[:2])
     if ph:
