@@ -1,0 +1,3 @@
+./decomp_capture_datatypes_min.luau:10: attempt to call a nil value
+stacktrace:
+./decomp_capture_datatypes_min.luau:10

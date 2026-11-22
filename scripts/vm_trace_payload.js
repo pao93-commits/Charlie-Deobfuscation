@@ -16,6 +16,9 @@ if (!KEY) { console.error('usage: vm_trace_payload.js <key>'); process.exit(1); 
 const FILES = {
   v152_3: 'samples/v15_2/sample_v152_3.lua',
   v151_2153b: 'samples/v15_1/sample_v151_2153b779fa7a87f2.lua',
+  v151_390ea: 'samples/v15_1/sample_v151_390ea6acb88b8f9f.lua',
+  v151_cf96: 'samples/v15_1/sample_v151_cf96f658de290478.lua',
+  v151_e20f: 'samples/v15_1/sample_v151_e20f3887d419069f.lua',
   v152_4: 'samples/v15_2/sample_v152_4.lua',
   v152_1: 'samples/v15_2/sample_v152_1.lua',
   v152_2: 'samples/v15_2/sample_v152_2.lua',
@@ -70,10 +73,9 @@ local function __sv(v)
 end
 local __WLOG = {}
 local __RUNMODE = false
-local function __mkwatch(n)
-  local t = table.create(n)
+local function __watchtbl(t, tag)
   __IDS[t] = __NEXTID + 1 __NEXTID += 1
-  __WLOG[#__WLOG + 1] = "C " .. __IDS[t] .. "|" .. tostring(n)
+  __WLOG[#__WLOG + 1] = "C " .. __IDS[t] .. "|" .. tostring(tag)
   return setmetatable(t, {
     __newindex = function(tt, k, v)
       local kt = type(k)
@@ -96,6 +98,9 @@ local function __mkwatch(n)
       return v
     end,
   })
+end
+local function __mkwatch(n)
+  return __watchtbl(table.create(n), n)
 end
 local __RUNCNT = 0
 local __BITHOT = { [9]=1,[32]=1,[48]=1,[74]=1,[78]=1,[89]=1,[98]=1,[115]=1,[117]=1,[127]=1,[51]=1,[120]=1,[84]=1 }
@@ -254,9 +259,12 @@ for k, v in pairs(__T) do
       end
     elseif k == 31 then
       local orig31 = v
-      __T[k] = function(n)
-        if __TRACEON then return orig31(n) end
-        return __mkwatch(n)
+      __T[k] = function(n, ...)
+        local r = orig31(n, ...)
+        if not __TRACEON and type(r) == "table" and rawget(__IDS, r) == nil then
+          return __watchtbl(r, n)
+        end
+        return r
       end
     elseif type(k) == "number" and __BITHOT[k] then
       -- hot builtin: leave raw during run; wrap only for parse phase

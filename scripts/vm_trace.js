@@ -258,7 +258,9 @@ __TRACEON = true
 __U8LOG = {}
 __RLOG = nil
 local __rr
-if type(__r[1]) == "function" then
+if __DUMPONLY then
+  print("\\0PHASE dump-only skipping payload run" .. string.rep(" ", 4020))
+elseif type(__r[1]) == "function" then
   print("\\0PHASE run-start" .. string.rep(" ", 4070))
   __rr = table.pack(pcall(__r[1]))
   print("\\0PHASE run-end " .. tostring(__rr[1]) .. string.rep(" ", 4060))
@@ -289,7 +291,8 @@ h.push('__GE.task = { cancel = function() end, defer = function(f, ...) if type(
 h.push('__GE.Instance = { new = function(cn) return setmetatable({}, {}) end }');
 h.push('__GE.identifyexecutor = function() return "Wave" end');
 h.push('__GE.Random = Random or { new = function(seed) return { NextNumber = function(self, a, b) if a then return (a + b) / 2 end return 0.5 end, NextInteger = function(self, a, b) return a end } end }');
-h.push('__MAXLOG = ' + (parseInt(process.argv[process.argv.indexOf('--maxlog') + 1] || '4000000', 10)));
+const _mlIdx = process.argv.indexOf('--maxlog');
+h.push('__MAXLOG = ' + ((parseInt(_mlIdx >= 0 ? process.argv[_mlIdx + 1] : '4000000', 10) || 4000000)));
 h.push('local __CHUNK = ' + longBracket(body + INSTR.join('\n')));
 h.push('local __fn = loadstring(__CHUNK)');
 h.push('local __GE2 = getfenv()');
@@ -418,6 +421,7 @@ if (bufHex) {
   h.push('local __hx = "' + bufHex + '"');
   h.push('for i = 1, #__hx, 2 do buffer.writeu8(__buf, (i - 1) / 2, tonumber(__hx:sub(i, i + 1), 16)) end');
 }
+h.push('__DUMPONLY = ' + (process.argv.includes('--dump-only') ? 'true' : 'false'));
 h.push('print("\\0PHASE harness-start" .. string.rep(" ", 4080))');
 h.push('local __ok, __err = pcall(__fn, __buf)');
 h.push('if not __ok then print("\\0DONE ok=false err=" .. tostring(__err):sub(1, 300)) end');
@@ -426,15 +430,41 @@ fs.writeFileSync(hpath, h.join('\n'), 'latin1');
 if (process.argv.includes('--gen-only')) { console.log('harness written:', hpath); process.exit(0); }
 
 const t0 = Date.now();
-const res = spawnSync(path.join(ROOT, 'bin', 'luau'), [hpath], { cwd: wd, timeout: 540000, maxBuffer: 1 << 30 });
-const raw = res.stdout || Buffer.alloc(0);
-const text = raw.toString('latin1');
-const lines = text.split('\n');
-const done = lines.find(l => l.startsWith('\0DONE'));
-const outLog = [];
-for (const l of lines) if (l.startsWith('\0L ')) outLog.push(l.slice(3));
+const rawOut = path.join(wd, 'vm_raw_out.txt');
+const res = spawnSync('/bin/sh', ['-c', '"' + path.join(ROOT, 'bin', 'luau') + '" "' + hpath + '" > "' + rawOut + '" 2>&1'], { cwd: wd, timeout: 540000, maxBuffer: 1 << 24 });
+// stream-parse raw output (can exceed 512MB): find DONE line, stream \0L lines to log
+let done = null;
+{
+  const scan = fs.readFileSync(rawOut); // buffer scan, no giant string
+  const needle = Buffer.from('\x00DONE');
+  let idx = scan.indexOf(needle);
+  if (idx >= 0) {
+    let end = idx;
+    while (end < scan.length && scan[end] !== 10) end++;
+    done = scan.slice(idx, end).toString('latin1');
+  }
+}
 const logPath = path.join(wd, 'vm_trace.log');
-fs.writeFileSync(logPath, outLog.join('\n'), 'latin1');
+{
+  const readFd = fs.openSync(rawOut, 'r');
+  const writeFd = fs.openSync(logPath, 'w');
+  const buf = Buffer.alloc(1 << 22);
+  let carry = '';
+  let n;
+  while ((n = fs.readSync(readFd, buf, 0, buf.length, null)) > 0) {
+    const text = carry + buf.toString('latin1', 0, n);
+    const parts = text.split('\n');
+    carry = parts.pop();
+    let out = '';
+    for (const l of parts) {
+      if (l.startsWith('\x00L ')) out += l.slice(3) + '\n';
+    }
+    if (out) fs.writeSync(writeFd, out);
+  }
+  if (carry.startsWith('\x00L ')) fs.writeSync(writeFd, carry.slice(3) + '\n');
+  fs.closeSync(readFd);
+  fs.closeSync(writeFd);
+}
 console.log(`[${KEY}] exit=${res.status} ${((Date.now() - t0) / 1000).toFixed(1)}s ${(done || 'NO-DONE').slice(0, 200)}`);
 if (res.stderr && res.stderr.length) console.log('stderr:', res.stderr.toString('latin1').slice(0, 300));
-console.log(`trace lines: ${outLog.length} -> ${logPath}`);
+console.log(`trace log -> ${logPath}`);

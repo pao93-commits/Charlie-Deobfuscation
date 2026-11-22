@@ -38,7 +38,8 @@ if not task then
             if type(co) == "thread" then pcall(coroutine.close, co) end
         end,
     }
-end__GENV = {}
+end
+__GENV = {}
 getfenv().getgenv = function() return __GENV end
 getfenv().getrenv = getfenv
 getfenv().identifyexecutor = function() return "Wave" end

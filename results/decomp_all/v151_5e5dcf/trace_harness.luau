@@ -1211,8 +1211,8 @@ __GE.Instance = { new = function(cn) return setmetatable({}, {}) end }
 __GE.identifyexecutor = function() return "Wave" end
 __GE.Random = Random or { new = function(seed) return { NextNumber = function(self, a, b) if a then return (a + b) / 2 end return 0.5 end, NextInteger = function(self, a, b) return a end } end }
 __MAXLOG = 4000000
-__WSTART = nil
-__WLEN = 4000
+__WSTART = 895000
+__WLEN = 12000
 __DUMPAT = nil
 local __CHUNK = [====[-- This file was protected using Luraph Obfuscator v15.1 [https://lura.ph/]
 
