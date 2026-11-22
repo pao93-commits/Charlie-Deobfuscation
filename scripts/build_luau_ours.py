@@ -45,6 +45,54 @@ void setupState(lua_State* L)
 {'''
 
 
+NUD_ANCHOR = 'static const luaL_Reg base_funcs[] = {'
+NUD_FUNC = '''// deobf hook (session13): REAL userdata with a Luau-controlled metatable.
+// Table-backed stubs can never answer type(x)=="userdata" / typeof(x)==
+// "Instance" / tostring(x)==x.Name -- exactly why v15.2 died at the
+// Folder/ScreenGui/Frame/Path2D probe. The env supplies the metatable
+// (locked, with __type/__tostring/__index behavior); we just wrap a real
+// userdata in it.
+static int lphnewuserdata(lua_State* L)
+{
+    luaL_checktype(L, 1, LUA_TTABLE);
+    lua_newuserdata(L, 1);
+    lua_pushvalue(L, 1);
+    lua_setmetatable(L, -2);
+    return 1;
+}
+
+static const luaL_Reg base_funcs[] = {
+        {"__lph_newuserdata", lphnewuserdata},'''
+
+
+def patch_lbaselib(src):
+    path = os.path.join(src, "VM", "src", "lbaselib.cpp")
+    text = open(path, encoding="utf-8").read()
+    if "__lph_newuserdata" in text:
+        print("[*] lbaselib patch already applied")
+        return
+    if text.count(NUD_ANCHOR) != 1:
+        sys.exit("[!] lbaselib.cpp funcs anchor changed upstream")
+    text = text.replace(NUD_ANCHOR, NUD_FUNC, 1)
+    open(path, "w", encoding="utf-8", newline="\n").write(text)
+    print("[+] lbaselib __lph_newuserdata patch applied")
+
+
+def patch_maxcalls(src):
+    path = os.path.join(src, "VM", "include", "luaconf.h")
+    text = open(path, encoding="utf-8").read()
+    old = "#define LUAI_MAXCALLS 20000"
+    new = "#define LUAI_MAXCALLS 20100"
+    if new in text:
+        print("[*] LUAI_MAXCALLS already 20100")
+        return
+    if old not in text:
+        print("[!] luaconf.h LUAI_MAXCALLS anchor not found (skipping)")
+        return
+    open(path, "w", encoding="utf-8", newline="\n").write(text.replace(old, new, 1))
+    print("[+] LUAI_MAXCALLS 20000 -> 20100")
+
+
 def patch_vector(src):
     path = os.path.join(src, "VM", "src", "lveclib.cpp")
     text = open(path, encoding="utf-8").read()
@@ -74,6 +122,8 @@ def patch_repl(src):
 def main():
     patch_vector(SRC)
     patch_repl(SRC)
+    patch_lbaselib(SRC)
+    patch_maxcalls(SRC)
     build = os.path.join(SRC, "build-ours")
     if not os.path.isdir(os.path.join(build, "CMakeFiles")):
         subprocess.run(["cmake", "-S", SRC, "-B", build, "-DCMAKE_BUILD_TYPE=Release",

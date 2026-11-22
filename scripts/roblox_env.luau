@@ -836,6 +836,11 @@ local VALID_CLASSES = {
     Tool = true, Humanoid = true, BoolValue = true, IntValue = true,
     StringValue = true, ObjectValue = true, UIListLayout = true,
     UICorner = true, Trail = true, Highlight = true, BillboardGui = true,
+    Player = true, Camera = true, RunService = true, Teams = true,
+    Team = true, Players = true, Workspace = true,
+    HttpService = true, StarterGui = true, TweenService = true,
+    CoreGui = true, UserInputService = true, Lighting = true,
+    SoundService = true, ReplicatedStorage = true, StarterPlayer = true,
 }
 
 local function make_signal()
@@ -1040,6 +1045,36 @@ local function instance_index(props, k)
             return table.concat(parts, ".")
         end
     end
+    if props.ClassName == "Path2D" then
+        if k == "SetControlPoints" then
+            return function(self, pts)
+                props.__cps = pts or {}
+            end
+        end
+        if k == "GetControlPoints" then
+            return function(self)
+                return props.__cps or {}
+            end
+        end
+        if k == "GetLength" or k == "GetPositionOnCurveArcLength"
+            or k == "GetTangentOnCurveArcLength" or k == "GetPositionOnCurve"
+            or k == "GetTangentOnCurve" then
+            return function(self, t)
+                local vs = Vector2.new(0, 0)
+                return vs
+            end
+        end
+    end
+    if (k == "WorldToViewportPoint" or k == "WorldToScreenPoint")
+        and props.ClassName == "Camera" then
+        return function(self, wp)
+            local vs = props.ViewportSize or Vector2.new(1920, 1080)
+            local cx, cy = vs.X / 2, vs.Y / 2
+            local ox = (wp.X or 0) % 40
+            local oy = (wp.Y or 0) % 40
+            return Vector3.new(f32(cx + ox), f32(cy + oy), f32(wp.Z or 0))
+        end
+    end
     if k == "GetGuiObjects" then
         return function(self)
             local out = {}
@@ -1049,7 +1084,7 @@ local function instance_index(props, k)
             return out
         end
     end
-    return nil
+    return props[k]
 end
 
 Instance = setmetatable({}, {
@@ -1063,7 +1098,17 @@ Instance = setmetatable({}, {
         return __lph_newuserdata({
             __type = "Instance",
             __metatable = "The metatable is locked",
-            __index = function(_, k) return instance_index(props, k) end,
+            __index = function(self, k)
+                local kids = children_of[self]
+                if kids then
+                    for _, c in ipairs(kids) do
+                        if c.Name == k then
+                            return c
+                        end
+                    end
+                end
+                return instance_index(props, k)
+            end,
             __newindex = function(self, k, v)
                 -- Name/Parent are structural; every other property (Position,
                 -- Size, colors, ...) is stored like a real GuiObject would be

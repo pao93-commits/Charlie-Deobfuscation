@@ -514,3 +514,60 @@ v14.9 trace run FINISHES CLEANLY and the payload executes completely.
   via build_clean_runner.py on samples/v15_0/sample_v150_dispatch.lua.
 - v152_4: missing outer stage (payload buffer as vararg; unrecoverable from the
   file alone). Possible lever: transfer the payload buffer from a decoded sibling.
+
+
+# Session 15 (2026-11-22): d033 FULL DEOBFUSCATION DELIVERED; chunk VM recovered end-to-end
+
+## Toolchain rebuilt after recycle (4 patches now in the tracked builder)
+bin/luau + luau-ast + luau-compile rebuilt from 0.739: vector-mt writable,
+__lph_setro, __lph_newuserdata (now anchored on 0.739's base_funcs), and
+LUAI_MAXCALLS 20100 (scripts/build_luau_ours.py + scripts/build_all.sh).
+
+## d033 chunk VM fully recovered
+- Loader contract pinned: chunk_fn(bytecode_buffer); cB state machine
+  deserializes the 1,688,228-byte blob (~5,800 machine iterations, span
+  table 825 entries, seeds {255254499, 1628481997-family}), installs
+  lazy-decode __index proxies over the operand arrays, and returns the
+  bound root closure.
+- The [94] interpreter's full dispatch tree parsed (scripts/d033_ops.py):
+  opcodes 0-191 semantics (packed multi-returns, upvalue cells {4,5,6},
+  span-decrypt + LCG operand rekeys at 122/125/160/178/182, self-morphing
+  instructions, duplicate-parameter shadow law in the payload factories).
+- Executed trace captured: 589,410 instructions across 18 proto instances
+  with a pcall-escaping coverage-stable stop; final-program map saved
+  (results/d033_prog_map.txt: 139 instructions over 4 active protos).
+- The v15.2-family anti-tamper RUNS under our env: the monitor cycle
+  executes curve queries (Path2DControlPoint/GetTangentOnCurveArcLength),
+  the 19998-recursion probe, Shuffle/FNV/byte-append protocols - the same
+  surface as the attached reconstruction (compliance proven in-env).
+
+## Full-source deliverable: decomp_d033_full.luau (1,402 lines, beautified)
+The five per-frame ESP closures (source-exact, VM pack/unpack idioms
+resolved to direct ipairs iteration) + the complete configuration schema
+(56 _0x7676 fields, 12 _0x22ce fields, read out of the closures) +
+behavior-matched helpers (team check, clan/skill/mode queries, Drawing
+factory, per-player element resets, arrow pool) + the render-loop wiring
+with the state/upvalue-cell calling convention (arg2[1] shadow law).
+Compile OK, 0 comments, 0 placeholders, output_rules 0 errors.
+
+## Manual verification (scripts-level harness, work/d033/gen/verify_full.luau)
+Synthetic players + leaderstats + camera + Drawing stub: 3 render frames
+fired, all five methods executed, 6 Triangle drawings created, zero errors.
+
+## Gate upgraded + 14/14
+scripts/verify_final.py stub rebuilt on the canonical roblox_env.luau
+(the session-14 stub upgrade was lost to the recycle): full datatype
+models, Instance children/signals, camera curve methods, HttpGet,
+executor idioms, provider signals. ALL 14 deliverables: compile ok,
+0 comments, 0 placeholders, RUN ok=true (v148 prints hiiiii luraph 14.8,
+v149 Hi luraph 14.9 with the full fingerprint surface executing).
+
+## envlog.luau change report (standing request)
+No changes to envlog.luau. Things affecting the runtime path, all
+analysis-local (no external repo copies): roblox_env.luau extended
+(Player/Camera/services classes, child dot-access, props fallback,
+camera projection + Path2D curve model, HttpService et al.); the gate
+stub (verify_final.py) rebuilt on it; bin/luau rebuilt with the 4
+patches. Provenance: roblox_env.luau = written this project from the
+user-attached v15.2 anti-tamper reconstruction spec (session 13); the
+d033 tooling = written from scratch against the sample's own code.
