@@ -166,6 +166,7 @@ function sandboxRun(capture) {
     // the trace still records every API interaction; the end-of-run dumpAll
     // captures the payload VM's fully decoded tables.
     chunks[ck] = c.source;
+    fs.writeFileSync(path.join(wd, `chunk_${c.idx}.luau`), c.source, 'latin1');
     const ast = parse(c.source, wd);
     chunkAsts[ck] = ast.json;
     log(`chunk ${c.idx}: key=${ck} len=${c.source.length} served UNPATCHED ast=${ast.json ? 'ok' : 'FAIL'}`);

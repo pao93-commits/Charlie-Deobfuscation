@@ -42,39 +42,68 @@ function longBracket(s) {
 const wd = path.join(OUT, `decomp_${key}`);
 fs.mkdirSync(wd, { recursive: true });
 
-const h = [];
-h.push('--!nocheck');
-h.push('local __CAPTURE = {}');
-h.push('local __realLoadstring = loadstring');
-h.push('local __fnCount = 0');
-h.push('loadstring = function(src, name)');
-h.push('  __CAPTURE[#__CAPTURE + 1] = { src = src, name = name }');
-h.push('  __fnCount = __fnCount + 1');
-h.push('  return function() return nil end');
-h.push('end');
-h.push('local __PAYLOAD = ' + longBracket(src));
-h.push('local __loader = __realLoadstring(__PAYLOAD)');
-h.push('local __ok, __err = pcall(__loader)');
-h.push(`print("RESULT " .. tostring(__ok) .. " " .. tostring(__err):sub(1, 200))`);
-h.push(`print("CAPTURED " .. #__CAPTURE)`);
-h.push('for i, c in __CAPTURE do');
-h.push('  print("CHUNK " .. i .. " LEN " .. #c.src .. " NAME " .. tostring(c.name))');
-h.push('end');
-// dump chunks as raw text after a marker (Node splits on the marker)
-h.push(`print("\\0CHUNK-DATA")`);
-h.push('for i, c in __CAPTURE do');
-h.push(`  print("\\0CHUNK-START " .. i .. " " .. #c.src)`);
-h.push('  print(c.src)');
-h.push(`  print("\\0CHUNK-END")`);
-h.push('end');
+// env modes, tried in order until one yields captured chunks (same matrix as
+// devirt_decomp.js: bare / datatypes / datatypes_min / gate)
+function envPreamble(mode) {
+  const h = [];
+  h.push('--!nocheck');
+  if (mode === 'bare') return h;
+  h.push(`-- [env:${mode}] canonical prelude`);
+  h.push(fs.readFileSync('/home/z/my-project/Charlie-Deobfuscation/scripts/roblox_env.luau', 'latin1'));
+  if (mode === 'gate') {
+    h.push(fs.readFileSync('/home/z/my-project/Charlie-Deobfuscation/scripts/roblox_env_extras.luau', 'latin1'));
+  } else if (mode === 'datatypes_min') {
+    h.push(fs.readFileSync('/home/z/my-project/Charlie-Deobfuscation/scripts/roblox_env_min.luau', 'latin1'));
+  }
+  h.push('-- [env] end prelude');
+  return h;
+}
 
-const hpath = path.join(wd, 'decomp_harness.luau');
-fs.writeFileSync(hpath, h.join('\n'), 'latin1');
+const ENV_MODES = ['bare', 'datatypes', 'datatypes_min', 'gate'];
+let usedMode = null, hpath = null, res = null, stdout = '';
+for (const mode of ENV_MODES) {
+  const h = envPreamble(mode);
+  h.push('local __CAPTURE = {}');
+  h.push('local __realLoadstring = loadstring');
+  h.push('local __fnCount = 0');
+  h.push('loadstring = function(src, name)');
+  h.push('  __CAPTURE[#__CAPTURE + 1] = { src = src, name = name }');
+  h.push('  __fnCount = __fnCount + 1');
+  h.push('  return function() return nil end');
+  h.push('end');
+  h.push('local __PAYLOAD = ' + longBracket(src));
+  h.push('local __loader = __realLoadstring(__PAYLOAD)');
+  h.push('local __ok, __err = pcall(__loader)');
+  h.push(`print("RESULT " .. tostring(__ok) .. " " .. tostring(__err):sub(1, 200))`);
+  h.push(`print("CAPTURED " .. #__CAPTURE)`);
+  h.push('for i, c in __CAPTURE do');
+  h.push('  print("CHUNK " .. i .. " LEN " .. #c.src .. " NAME " .. tostring(c.name))');
+  h.push('end');
+  // dump chunks as raw text after a marker (Node splits on the marker)
+  h.push(`print("\\0CHUNK-DATA")`);
+  h.push('for i, c in __CAPTURE do');
+  h.push(`  print("\\0CHUNK-START " .. i .. " " .. #c.src)`);
+  h.push('  print(c.src)');
+  h.push(`  print("\\0CHUNK-END")`);
+  h.push('end');
+  h.push(`print("\\0CAPTURE-DONE")`);
+  h.push('error("__LPH_CAPTURE_DONE__")');
+  hpath = path.join(wd, `decomp_harness_${mode}.luau`);
+  fs.writeFileSync(hpath, h.join('\n'), 'latin1');
+  const t0 = Date.now();
+  res = spawnSync(path.join(ROOT, 'bin', 'luau'), [hpath], { cwd: wd, timeout: 240000, maxBuffer: 1024 * 1024 * 1024 });
+  stdout = (res.stdout ? res.stdout.toString('latin1') : '');
+  const captured = /CAPTURED (\d+)/.exec(stdout);
+  console.log(`[${key}] capture[${mode}]: exit=${res.status} ${((Date.now() - t0) / 1000).toFixed(1)}s captured=${captured ? captured[1] : '?'}`);
+  if (captured && parseInt(captured[1], 10) > 0) { usedMode = mode; break; }
+  if (res.status !== 0 && res.status !== null) continue;
+  if (captured) break;
+}
+if (!usedMode) { console.error('no env mode captured chunks'); process.exit(2); }
+const mode = usedMode;
 
 const t0 = Date.now();
-const res = spawnSync(path.join(ROOT, 'bin', 'luau'), [hpath], { cwd: wd, timeout: 240000, maxBuffer: 1024 * 1024 * 1024 });
 console.log(`exit=${res.status} killed=${Boolean(res.signal)} ${((Date.now() - t0) / 1000).toFixed(1)}s`);
-const stdout = (res.stdout ? res.stdout.toString('latin1') : '');
 const stderr = (res.stderr ? res.stderr.toString('latin1') : '').slice(0, 2000);
 // split protocol lines from chunk data
 const head = [];

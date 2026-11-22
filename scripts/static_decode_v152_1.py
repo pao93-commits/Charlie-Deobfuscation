@@ -11,9 +11,9 @@ Run: python3 scripts/static_decode_v152_1.py
 """
 import json, math, os, struct, sys
 
-REPO = '/home/z/my-project/luraph-deob'
-STATES = os.path.join(REPO, 'Charlie-Deobfuscation/results/states_v152_1')
-DUMP = os.path.join(REPO, 'Charlie-Deobfuscation/results/dump_v152_1/decoded_w32.bin')
+REPO = '/home/z/my-project/Charlie-Deobfuscation'
+STATES = os.path.join(REPO, 'results/states_v152_1')
+DUMP = os.path.join(REPO, 'results/dump_v152_1/decoded_w32.bin')
 
 
 def load_field(fname):
@@ -514,7 +514,7 @@ if __name__ == '__main__':
     except Stage1Done as e:
         buf = e.buf
         data = bytes(buf.b)
-        out = os.path.join(REPO, 'Charlie-Deobfuscation/results/static_v152_1/stage1_inplace.bin')
+        out = os.path.join(REPO, 'results/static_v152_1/stage1_inplace.bin')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, 'wb') as fh:
             fh.write(data)
@@ -531,7 +531,7 @@ if __name__ == '__main__':
         print('|'.join(str(c) for c in row))
     if isinstance(res, Buf):
         data = res.tostring()
-        out = '/home/z/my-project/luraph-deob/Charlie-Deobfuscation/results/static_v152_1/decoded_static.bin'
+        out = os.path.join(REPO, 'results/static_v152_1/decoded_static.bin')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, 'wb') as fh:
             fh.write(data)
