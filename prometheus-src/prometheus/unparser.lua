@@ -26,780 +26,874 @@ local AstKind = Ast.AstKind;
 
 local Unparser = {}
 
+-- Lua binary operator precedence (higher binds tighter)
+local BIN_PREC = {
+        [AstKind.OrExpression] = 1,
+        [AstKind.AndExpression] = 2,
+        [AstKind.LessThanExpression] = 3,
+        [AstKind.GreaterThanExpression] = 3,
+        [AstKind.LessThanOrEqualsExpression] = 3,
+        [AstKind.GreaterThanOrEqualsExpression] = 3,
+        [AstKind.NotEqualsExpression] = 3,
+        [AstKind.EqualsExpression] = 3,
+        [AstKind.StrCatExpression] = 4,
+        [AstKind.AddExpression] = 5,
+        [AstKind.SubExpression] = 5,
+        [AstKind.MulExpression] = 6,
+        [AstKind.DivExpression] = 6,
+        [AstKind.ModExpression] = 6,
+        [AstKind.PowExpression] = 8,
+}
+local UNARY_PREC = 7;
+local POSTFIX_PREC = 9;
+local RIGHT_ASSOC = {
+        [AstKind.StrCatExpression] = true,
+        [AstKind.PowExpression] = true,
+}
+
+-- precedence of an expression's top-level operator; atoms/postfix constructs
+-- bind tightest (9)
+local function topPrec(e)
+        if e == nil or type(e) ~= "table" or e.kind == nil then return POSTFIX_PREC end
+        local p = BIN_PREC[e.kind]
+        if p then return p end
+        if e.kind == AstKind.NotExpression or e.kind == AstKind.LenExpression
+                or e.kind == AstKind.NegateExpression then
+                return UNARY_PREC;
+        end
+        if e.kind == AstKind.NumberExpression and e.value ~= nil
+                and tonumber(e.value) ~= nil and tonumber(e.value) < 0 then
+                -- `-1 ^ 2` would bind the exponent to 1, not (-1)
+                return UNARY_PREC;
+        end
+        return POSTFIX_PREC;
+end
+
+local function stripParen(e)
+        local inner = {}
+        for k, v in pairs(e) do
+                if k ~= "isParenthesizedExpression" then inner[k] = v end
+        end
+        return inner;
+end
+
 Unparser.SPACE = config.SPACE;
 Unparser.TAB = config.TAB;
 
 local function escapeString(str)
-	str = util.escape(str)
-	return str;
+        str = util.escape(str)
+        return str;
 end
 
 function Unparser:new(settings)
-	local luaVersion = settings.LuaVersion or LuaVersion.LuaU;
-	local conventions = Enums.Conventions[luaVersion];
-	local unparser = {
-		luaVersion = luaVersion;
-		conventions = conventions;
-		identCharsLookup = lookupify(conventions.IdentChars);
-		numberCharsLookup = lookupify(conventions.NumberChars);
-		prettyPrint = settings and settings.PrettyPrint or false;
-		sourceMap = settings and settings.SourceMap or false;
-		includeSources = not settings or settings.SourceMapIncludeSources ~= false;
-		notIdentPattern = "[^" .. table.concat(conventions.IdentChars, "") .. "]";
-		numberPattern = "^[" .. table.concat(conventions.NumberChars, "") .. "]";
-		highlight = settings and settings.Highlight or false;
-		keywordsLookup = lookupify(conventions.Keywords);
-	}
+        local luaVersion = settings.LuaVersion or LuaVersion.LuaU;
+        local conventions = Enums.Conventions[luaVersion];
+        local unparser = {
+                luaVersion = luaVersion;
+                conventions = conventions;
+                identCharsLookup = lookupify(conventions.IdentChars);
+                numberCharsLookup = lookupify(conventions.NumberChars);
+                prettyPrint = settings and settings.PrettyPrint or false;
+                sourceMap = settings and settings.SourceMap or false;
+                includeSources = not settings or settings.SourceMapIncludeSources ~= false;
+                notIdentPattern = "[^" .. table.concat(conventions.IdentChars, "") .. "]";
+                numberPattern = "^[" .. table.concat(conventions.NumberChars, "") .. "]";
+                highlight = settings and settings.Highlight or false;
+                keywordsLookup = lookupify(conventions.Keywords);
+                -- semicolons=false suppresses the pretty-print statement terminator
+                -- (a ";" is still emitted when the next statement starts with "(")
+                semicolons = settings == nil or settings.semicolons ~= false;
+        }
 
-	setmetatable(unparser, self);
-	self.__index = self;
+        setmetatable(unparser, self);
+        self.__index = self;
 
-	return unparser;
+        return unparser;
+end
+
+-- separators between fixed tokens and operand texts (pretty: one space)
+-- sepBefore(text): between a fixed keyword/operator and `text` -- needed when
+--   text STARTS with an identifier character (else `orB` lexes as one name)
+-- sepAfter(text): between `text` and a fixed keyword/operator -- needed when
+--   text ENDS with an identifier character (else `1or` lexes malformed)
+function Unparser:sepBefore(text)
+        if(self.prettyPrint) then
+                return self.SPACE;
+        end
+        if(text and self.identCharsLookup[self:edge(text, false)]) then
+                return self.SPACE;
+        end
+        return "";
+end
+
+function Unparser:sepAfter(text)
+        if(self.prettyPrint) then
+                return self.SPACE;
+        end
+        if(text and self.identCharsLookup[self:edge(text, true)]) then
+                return self.SPACE;
+        end
+        return "";
+end
+
+-- emit a child expression honoring a required minimum precedence; explicit
+-- parens recorded by the parser (isParenthesizedExpression) are kept only
+-- when they are still needed: around calls/varargs (value truncation) or
+-- when the child binds looser than the position requires
+function Unparser:emitChild(e, reqPrec, tabbing)
+        reqPrec = reqPrec or 0;
+        if(e.isParenthesizedExpression) then
+                local inner = stripParen(e);
+                if(inner.kind == AstKind.FunctionCallExpression
+                        or inner.kind == AstKind.VarargExpression) then
+                        return "(" .. self:unparseExpression(inner, tabbing) .. ")";
+                end
+                if(topPrec(inner) >= reqPrec) then
+                        return self:unparseExpression(inner, tabbing);
+                end
+                return "(" .. self:unparseExpression(inner, tabbing) .. ")";
+        end
+        if(topPrec(e) >= reqPrec) then
+                return self:unparseExpression(e, tabbing);
+        end
+        return "(" .. self:unparseExpression(e, tabbing) .. ")";
 end
 
 function Unparser:isValidIdentifier(source)
-	if(string.find(source, self.notIdentPattern)) then
-		return false;
-	end
-	if(string.find(source, self.numberPattern)) then
-		return false;
-	end
-	if self.keywordsLookup[source] then
-		return false;
-	end
-	return #source > 0;
+        if(string.find(source, self.notIdentPattern)) then
+                return false;
+        end
+        if(string.find(source, self.numberPattern)) then
+                return false;
+        end
+        if self.keywordsLookup[source] then
+                return false;
+        end
+        return #source > 0;
 end
 
 function Unparser:setPrettyPrint(prettyPrint)
-	self.prettyPrint = prettyPrint;
+        self.prettyPrint = prettyPrint;
 end
 
 function Unparser:getPrettyPrint()
-	return self.prettyPrint;
+        return self.prettyPrint;
 end
 
 function Unparser:tabs(i, ws_needed)
-	return self.prettyPrint and string.rep(self.TAB, i) or ws_needed and self.SPACE or "";
+        return self.prettyPrint and string.rep(self.TAB, i) or ws_needed and self.SPACE or "";
 end
 
 function Unparser:newline(ws_needed)
-	return self.prettyPrint and "\n" or ws_needed and self.SPACE or "";
+        return self.prettyPrint and "\n" or ws_needed and self.SPACE or "";
 end
 
 function Unparser:whitespaceIfNeeded(following, ws)
-	if(self.prettyPrint or self.identCharsLookup[self:edge(following, false)]) then
-		return ws or self.SPACE;
-	end
-	return "";
+        if(self.prettyPrint or self.identCharsLookup[self:edge(following, false)]) then
+                return ws or self.SPACE;
+        end
+        return "";
 end
 
 function Unparser:whitespaceIfNeeded2(leading, ws)
-	if(self.prettyPrint or self.identCharsLookup[self:edge(leading, true)]) then
-		return ws or self.SPACE;
-	end
-	return "";
+        if(self.prettyPrint or self.identCharsLookup[self:edge(leading, true)]) then
+                return ws or self.SPACE;
+        end
+        return "";
 end
 
 function Unparser:optionalWhitespace(ws)
-	return self.prettyPrint and (ws or self.SPACE) or "";
+        return self.prettyPrint and (ws or self.SPACE) or "";
 end
 
 function Unparser:whitespace(ws)
-	return self.SPACE or ws;
+        return self.SPACE or ws;
 end
 
 -- Lexical checks must see rendered characters, not private provenance tags.
 function Unparser:edge(text, last)
-	if self._sourceSpans then
-		local pattern = last and '%z[^%z]*%z$' or '^%z[^%z]*%z'
-		while text:find(pattern) do text = text:gsub(pattern, '') end
-	end
-	return last and text:sub(-1) or text:sub(1, 1)
+        if self._sourceSpans then
+                local pattern = last and '%z[^%z]*%z$' or '^%z[^%z]*%z'
+                while text:find(pattern) do text = text:gsub(pattern, '') end
+        end
+        return last and text:sub(-1) or text:sub(1, 1)
 end
 
 function Unparser:tagText(text, node)
-	if not self._sourceSpans then return text end
-	local span = node.sourceSpan
-	assert(span, 'Missing source span on ' .. tostring(node.kind))
-	local id = #self._sourceSpans + 1
-	self._sourceSpans[id] = span
-	return '\0' .. id .. '\0' .. text .. '\0/\0'
+        if not self._sourceSpans then return text end
+        local span = node.sourceSpan
+        assert(span, 'Missing source span on ' .. tostring(node.kind))
+        local id = #self._sourceSpans + 1
+        self._sourceSpans[id] = span
+        return '\0' .. id .. '\0' .. text .. '\0/\0'
 end
 
 function Unparser:unparse(ast)
-	if(ast.kind ~= AstKind.TopNode) then
-		logger:error("Unparser:unparse expects a TopNode as first argument")
-	end
-	analyzeBindings(ast);
-	-- Preserve symbol identity even for generated trees whose preferred names
-	-- collide. Keep existing names whenever lexical lookup would be unambiguous.
-	local attempts = {};
-	renameVariables(ast, {
-		Keywords = self.conventions.Keywords,
-		generateName = function(_, scope, originalName)
-			-- Symbol names are preferences. Make them valid identifier spellings
-			-- before resolving collisions and reserved words in the allocator.
-			local base = originalName:gsub(self.notIdentPattern, "_");
-			if #base == 0 or base:find(self.numberPattern) then base = "_" .. base; end
-			attempts[scope] = attempts[scope] or {};
-			local count = attempts[scope][base] or 0;
-			attempts[scope][base] = count + 1;
-			if os.getenv("DEOB_TRACE_RENAME") and count > 0 then
-				io.stderr:write("[rename] scope nvars=" .. tostring(#scope.symbols)
-					.. " base=" .. base .. " count=" .. count .. "\n")
-				local names = {}
-				for _, sym2 in ipairs(scope.symbols) do
-					names[#names + 1] = sym2.name
-				end
-				io.stderr:write("   scope vars: " .. table.concat(names, ",") .. "\n")
-				for kn in pairs(attempts[scope]) do
-					io.stderr:write("   attempts-in-scope: " .. kn .. "\n")
-				end
-				local higher = {}
-				for outer, ids in pairs(scope.variablesFromHigherScopes or {}) do
-					for id, count2 in pairs(ids) do
-						if count2 > 0 then
-							higher[#higher + 1] = tostring(outer.variables[id]) .. "("
-								.. count2 .. ")"
-						end
-					end
-				end
-				io.stderr:write("   higher-used: " .. table.concat(higher, ",") .. "\n")
-			end
-			return count == 0 and base or base .. "_" .. count;
-		end,
-	});
+        if(ast.kind ~= AstKind.TopNode) then
+                logger:error("Unparser:unparse expects a TopNode as first argument")
+        end
+        analyzeBindings(ast);
+        -- Preserve symbol identity even for generated trees whose preferred names
+        -- collide. Keep existing names whenever lexical lookup would be unambiguous.
+        local attempts = {};
+        renameVariables(ast, {
+                Keywords = self.conventions.Keywords,
+                generateName = function(_, scope, originalName)
+                        -- Symbol names are preferences. Make them valid identifier spellings
+                        -- before resolving collisions and reserved words in the allocator.
+                        local base = originalName:gsub(self.notIdentPattern, "_");
+                        if #base == 0 or base:find(self.numberPattern) then base = "_" .. base; end
+                        attempts[scope] = attempts[scope] or {};
+                        local count = attempts[scope][base] or 0;
+                        attempts[scope][base] = count + 1;
+                        if os.getenv("DEOB_TRACE_RENAME") and count > 0 then
+                                io.stderr:write("[rename] scope nvars=" .. tostring(#scope.symbols)
+                                        .. " base=" .. base .. " count=" .. count .. "\n")
+                                local names = {}
+                                for _, sym2 in ipairs(scope.symbols) do
+                                        names[#names + 1] = sym2.name
+                                end
+                                io.stderr:write("   scope vars: " .. table.concat(names, ",") .. "\n")
+                                for kn in pairs(attempts[scope]) do
+                                        io.stderr:write("   attempts-in-scope: " .. kn .. "\n")
+                                end
+                                local higher = {}
+                                for outer, ids in pairs(scope.variablesFromHigherScopes or {}) do
+                                        for id, count2 in pairs(ids) do
+                                                if count2 > 0 then
+                                                        higher[#higher + 1] = tostring(outer.variables[id]) .. "("
+                                                                .. count2 .. ")"
+                                                end
+                                        end
+                                end
+                                io.stderr:write("   higher-used: " .. table.concat(higher, ",") .. "\n")
+                        end
+                        return count == 0 and base or base .. "_" .. count;
+                end,
+        });
 
-	if self.sourceMap then
-		Source.fill(ast, Source.generated('unparser'))
-		self._sourceSpans = {};
-		local ok, code, map = pcall(function()
-			local tagged = self:unparseBlock(ast.body)
-			return SourceMapWriter.render(tagged, self._sourceSpans, self.luaVersion, self.includeSources)
-		end)
-		self._sourceSpans = nil
-		if not ok then error(code, 0) end
-		return code, map
-	end
-	return self:unparseBlock(ast.body);
+        if self.sourceMap then
+                Source.fill(ast, Source.generated('unparser'))
+                self._sourceSpans = {};
+                local ok, code, map = pcall(function()
+                        local tagged = self:unparseBlock(ast.body)
+                        return SourceMapWriter.render(tagged, self._sourceSpans, self.luaVersion, self.includeSources)
+                end)
+                self._sourceSpans = nil
+                if not ok then error(code, 0) end
+                return code, map
+        end
+        return self:unparseBlock(ast.body);
 end
 
 -- Helper to join parts table (optimized string building)
 local function joinParts(parts)
-	return table.concat(parts)
+        return table.concat(parts)
 end
 
 function Unparser:unparseBlock(block, tabbing)
-	if(#block.statements < 1) then
-		return self:whitespace();
-	end
+        if(#block.statements < 1) then
+                return self:whitespace();
+        end
 
-	local parts = {}
+        local entries = {}
+        for _, statement in ipairs(block.statements) do
+                if(statement.kind ~= AstKind.NopStatement) then
+                        entries[#entries + 1] = {
+                                st = statement,
+                                code = self:unparseStatement(statement, tabbing),
+                        };
+                end
+        end
 
-	for i, statement in ipairs(block.statements) do
-		if(statement.kind ~= AstKind.NopStatement) then
-			local statementCode = self:unparseStatement(statement, tabbing);
-			if(not self.prettyPrint and #parts > 0 and self:edge(statementCode, false) == "(") then
-				-- This is so that the following works:
-				-- print("Test");(function() print("Test2") end)();
-				statementCode = self:tagText(";", statement) .. statementCode;
-			end
-			local ws = self:whitespaceIfNeeded2(#parts > 0 and parts[#parts] or "", self:whitespaceIfNeeded(statementCode, self:newline(true)));
-			if i ~= 1 then
-				parts[#parts + 1] = ws;
-			end
-			if(self.prettyPrint) then
-				statementCode = statementCode .. self:tagText(";", statement)
-			end
-			parts[#parts + 1] = statementCode;
-		end
-	end
+        local parts = {}
+        for ci, ent in ipairs(entries) do
+                local statementCode = ent.code
+                if(ci > 1) then
+                        -- a statement must not start with "(" right after another
+                        -- statement: a separator is required (call ambiguity)
+                        if(self:edge(statementCode, false) == "(") then
+                                statementCode = self:tagText(";", ent.st) .. statementCode;
+                        end
+                        local ws = self:whitespaceIfNeeded2(entries[ci - 1].code,
+                                self:whitespaceIfNeeded(statementCode, self:newline(true)));
+                        parts[#parts + 1] = ws;
+                end
+                if(self.prettyPrint) then
+                        local needSemi = self.semicolons ~= false
+                                or (entries[ci + 1] and self:edge(entries[ci + 1].code, false) == "(");
+                        if(needSemi) then
+                                statementCode = statementCode .. self:tagText(";", ent.st);
+                        end
+                end
+                parts[#parts + 1] = statementCode;
+        end
 
-	return joinParts(parts);
+        return joinParts(parts);
 end
 
 function Unparser:unparseStatement(statement, tabbing)
-	tabbing = tabbing and tabbing + 1 or 0;
-	local parts = {};
-	local function push(...) -- Helper to add multiple strings efficiently
-		for i = 1, select('#', ...) do
-			parts[#parts + 1] = select(i, ...)
-		end
-	end
+        tabbing = tabbing and tabbing + 1 or 0;
+        local parts = {};
+        local function push(...) -- Helper to add multiple strings efficiently
+                for i = 1, select('#', ...) do
+                        parts[#parts + 1] = select(i, ...)
+                end
+        end
 
-	if(statement.kind == AstKind.ContinueStatement) then
-		push("continue");
+        if(statement.kind == AstKind.ContinueStatement) then
+                push("continue");
 
-	-- Break Statement
-	elseif(statement.kind == AstKind.BreakStatement) then
-		push("break");
+        -- Break Statement
+        elseif(statement.kind == AstKind.BreakStatement) then
+                push("break");
 
-	-- Do Statement
-	elseif(statement.kind == AstKind.DoStatement) then
-		local bodyCode = self:unparseBlock(statement.body, tabbing);
-		push("do", self:whitespaceIfNeeded(bodyCode, self:newline(true)),
-			bodyCode, self:newline(false),
-			self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
+        -- Do Statement
+        elseif(statement.kind == AstKind.DoStatement) then
+                local bodyCode = self:unparseBlock(statement.body, tabbing);
+                push("do", self:whitespaceIfNeeded(bodyCode, self:newline(true)),
+                        bodyCode, self:newline(false),
+                        self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
 
-	-- While Statement
-	elseif(statement.kind == AstKind.WhileStatement) then
-		local expressionCode = self:unparseExpression(statement.condition, tabbing);
-		local bodyCode = self:unparseBlock(statement.body, tabbing);
-		push("while", self:whitespaceIfNeeded(expressionCode), expressionCode, self:whitespaceIfNeeded2(expressionCode),
-			"do", self:whitespaceIfNeeded(bodyCode, self:newline(true)),
-			bodyCode, self:newline(false),
-			self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
+        -- While Statement
+        elseif(statement.kind == AstKind.WhileStatement) then
+                local expressionCode = self:unparseExpression(statement.condition, tabbing);
+                local bodyCode = self:unparseBlock(statement.body, tabbing);
+                push("while", self:whitespaceIfNeeded(expressionCode), expressionCode, self:whitespaceIfNeeded2(expressionCode),
+                        "do", self:whitespaceIfNeeded(bodyCode, self:newline(true)),
+                        bodyCode, self:newline(false),
+                        self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
 
-	-- Repeat Until Statement
-	elseif(statement.kind == AstKind.RepeatStatement) then
-		local expressionCode = self:unparseExpression(statement.condition, tabbing);
-		local bodyCode = self:unparseBlock(statement.body, tabbing);
-		push("repeat", self:whitespaceIfNeeded(bodyCode, self:newline(true)),
-			bodyCode,
-			self:whitespaceIfNeeded2(bodyCode, self:newline() .. self:tabs(tabbing, true)), "until",
-			self:whitespaceIfNeeded(expressionCode), expressionCode);
+        -- Repeat Until Statement
+        elseif(statement.kind == AstKind.RepeatStatement) then
+                local expressionCode = self:unparseExpression(statement.condition, tabbing);
+                local bodyCode = self:unparseBlock(statement.body, tabbing);
+                push("repeat", self:whitespaceIfNeeded(bodyCode, self:newline(true)),
+                        bodyCode,
+                        self:whitespaceIfNeeded2(bodyCode, self:newline() .. self:tabs(tabbing, true)), "until",
+                        self:whitespaceIfNeeded(expressionCode), expressionCode);
 
-	-- For Statement
-	elseif(statement.kind == AstKind.ForStatement) then
-		local bodyCode = self:unparseBlock(statement.body, tabbing);
-		push("for", self:whitespace(), statement.symbol and statement.symbol.name or statement.name, self:optionalWhitespace(), "=");
-		push(self:optionalWhitespace(), self:unparseExpression(statement.initialValue, tabbing), ",");
-		push(self:optionalWhitespace(), self:unparseExpression(statement.finalValue, tabbing), ",");
-		local incrementByCode = statement.incrementBy and self:unparseExpression(statement.incrementBy, tabbing) or "1";
-		push(self:optionalWhitespace(), incrementByCode, self:whitespaceIfNeeded2(incrementByCode), "do",
-			self:whitespaceIfNeeded(bodyCode, self:newline(true)),
-			bodyCode, self:newline(false),
-			self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
+        -- For Statement
+        elseif(statement.kind == AstKind.ForStatement) then
+                local bodyCode = self:unparseBlock(statement.body, tabbing);
+                push("for", self:whitespace(), statement.symbol and statement.symbol.name or statement.name, self:optionalWhitespace(), "=");
+                push(self:optionalWhitespace(), self:unparseExpression(statement.initialValue, tabbing), ",");
+                push(self:optionalWhitespace(), self:unparseExpression(statement.finalValue, tabbing));
+                local inc = statement.incrementBy;
+                local incIsOne = inc ~= nil and inc.kind == AstKind.NumberExpression
+                        and tonumber(inc.value) == 1;
+                local headerTail = self:unparseExpression(statement.finalValue, tabbing);
+                if inc ~= nil and not incIsOne then
+                        push(",", self:optionalWhitespace(), self:unparseExpression(inc, tabbing));
+                        headerTail = self:unparseExpression(inc, tabbing);
+                end
+                push(self:sepAfter(headerTail), "do", self:whitespaceIfNeeded(bodyCode, self:newline(true)),
+                        bodyCode, self:newline(false),
+                        self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
 
-	-- For In Statement
-	elseif(statement.kind == AstKind.ForInStatement) then
-		push("for", self:whitespace());
-		for i, symbol in ipairs(statement.symbols) do
-			if(i ~= 1) then
-				push(",", self:optionalWhitespace());
-			end
-			push(symbol.name);
-		end
-		push(self:whitespace(), "in");
-		local exprcode = self:unparseExpression(statement.expressions[1], tabbing);
-		push(self:whitespaceIfNeeded(exprcode), exprcode);
-		for i = 2, #statement.expressions, 1 do
-			exprcode = self:unparseExpression(statement.expressions[i], tabbing);
-			push(",", self:optionalWhitespace(), exprcode);
-		end
-		local bodyCode = self:unparseBlock(statement.body, tabbing);
-		push(self:whitespaceIfNeeded2(#parts > 0 and parts[#parts] or ""), "do", self:whitespaceIfNeeded(bodyCode, self:newline(true)),
-			bodyCode, self:newline(false),
-			self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
+        -- For In Statement
+        elseif(statement.kind == AstKind.ForInStatement) then
+                push("for", self:whitespace());
+                for i, symbol in ipairs(statement.symbols) do
+                        if(i ~= 1) then
+                                push(",", self:optionalWhitespace());
+                        end
+                        push(symbol.name);
+                end
+                push(self:whitespace(), "in");
+                local exprcode = self:unparseExpression(statement.expressions[1], tabbing);
+                push(self:whitespaceIfNeeded(exprcode), exprcode);
+                for i = 2, #statement.expressions, 1 do
+                        exprcode = self:unparseExpression(statement.expressions[i], tabbing);
+                        push(",", self:optionalWhitespace(), exprcode);
+                end
+                local bodyCode = self:unparseBlock(statement.body, tabbing);
+                push(self:whitespaceIfNeeded2(#parts > 0 and parts[#parts] or ""), "do", self:whitespaceIfNeeded(bodyCode, self:newline(true)),
+                        bodyCode, self:newline(false),
+                        self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
 
-	-- If Statement
-	elseif(statement.kind == AstKind.IfStatement) then
-		local exprcode = self:unparseExpression(statement.condition, tabbing);
-		local bodyCode = self:unparseBlock(statement.body, tabbing);
-		push("if", self:whitespaceIfNeeded(exprcode), exprcode, self:whitespaceIfNeeded2(exprcode), "then",
-			self:whitespaceIfNeeded(bodyCode, self:newline(true)), bodyCode);
+        -- If Statement
+        elseif(statement.kind == AstKind.IfStatement) then
+                local exprcode = self:unparseExpression(statement.condition, tabbing);
+                local bodyCode = self:unparseBlock(statement.body, tabbing);
+                push("if", self:whitespaceIfNeeded(exprcode), exprcode, self:whitespaceIfNeeded2(exprcode), "then",
+                        self:whitespaceIfNeeded(bodyCode, self:newline(true)), bodyCode);
 
-		for i, eif in ipairs(statement.elseifs) do
-			exprcode = self:unparseExpression(eif.condition, tabbing);
-			bodyCode = self:unparseBlock(eif.body, tabbing);
-			local lastPart = #parts > 0 and parts[#parts] or "";
-			push(self:newline(false), self:whitespaceIfNeeded2(lastPart, self:tabs(tabbing, true)),
-				"elseif", self:whitespaceIfNeeded(exprcode), exprcode, self:whitespaceIfNeeded2(exprcode),
-				"then", self:whitespaceIfNeeded(bodyCode, self:newline(true)), bodyCode);
-		end
+                for i, eif in ipairs(statement.elseifs) do
+                        exprcode = self:unparseExpression(eif.condition, tabbing);
+                        bodyCode = self:unparseBlock(eif.body, tabbing);
+                        local lastPart = #parts > 0 and parts[#parts] or "";
+                        push(self:newline(false), self:whitespaceIfNeeded2(lastPart, self:tabs(tabbing, true)),
+                                "elseif", self:whitespaceIfNeeded(exprcode), exprcode, self:whitespaceIfNeeded2(exprcode),
+                                "then", self:whitespaceIfNeeded(bodyCode, self:newline(true)), bodyCode);
+                end
 
-		if(statement.elsebody) then
-			bodyCode = self:unparseBlock(statement.elsebody, tabbing);
-			local lastPart = #parts > 0 and parts[#parts] or "";
-			push(self:newline(false), self:whitespaceIfNeeded2(lastPart, self:tabs(tabbing, true)),
-				"else", self:whitespaceIfNeeded(bodyCode, self:newline(true)), bodyCode);
-		end
+                if(statement.elsebody) then
+                        bodyCode = self:unparseBlock(statement.elsebody, tabbing);
+                        local lastPart = #parts > 0 and parts[#parts] or "";
+                        push(self:newline(false), self:whitespaceIfNeeded2(lastPart, self:tabs(tabbing, true)),
+                                "else", self:whitespaceIfNeeded(bodyCode, self:newline(true)), bodyCode);
+                end
 
-		push(self:newline(false), self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
+                push(self:newline(false), self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
 
-	-- Function Declaration
-	elseif(statement.kind == AstKind.FunctionDeclaration) then
-		local funcname = statement.symbol and statement.symbol.name or statement.name;
-		for _, index in ipairs(statement.indices) do
-			funcname = funcname .. "." .. index;
-		end
-		push("function", self:whitespace(), funcname, "(");
-		for i, arg in ipairs(statement.args) do
-			if i > 1 then
-				push(",", self:optionalWhitespace());
-			end
-			if(arg.kind == AstKind.VarargExpression) then
-				push("...");
-			else
-				push(self:tagText(arg.symbol.name, arg));
-			end
-		end
-		push(")");
-		local bodyCode = self:unparseBlock(statement.body, tabbing);
-		push(self:newline(false), bodyCode, self:newline(false),
-			self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
+        -- Function Declaration
+        elseif(statement.kind == AstKind.FunctionDeclaration) then
+                local funcname = statement.symbol and statement.symbol.name or statement.name;
+                for _, index in ipairs(statement.indices) do
+                        funcname = funcname .. "." .. index;
+                end
+                push("function", self:whitespace(), funcname, "(");
+                for i, arg in ipairs(statement.args) do
+                        if i > 1 then
+                                push(",", self:optionalWhitespace());
+                        end
+                        if(arg.kind == AstKind.VarargExpression) then
+                                push("...");
+                        else
+                                push(self:tagText(arg.symbol.name, arg));
+                        end
+                end
+                push(")");
+                local bodyCode = self:unparseBlock(statement.body, tabbing);
+                push(self:newline(false), bodyCode, self:newline(false),
+                        self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
 
-	-- Local Function Declaration
-	elseif(statement.kind == AstKind.LocalFunctionDeclaration) then
-		local funcname = statement.symbol and statement.symbol.name or statement.name;
-		push("local", self:whitespace(), "function", self:whitespace(), funcname, "(");
-		for i, arg in ipairs(statement.args) do
-			if i > 1 then
-				push(",", self:optionalWhitespace());
-			end
-			if(arg.kind == AstKind.VarargExpression) then
-				push("...");
-			else
-				push(self:tagText(arg.symbol.name, arg));
-			end
-		end
-		push(")");
-		local bodyCode = self:unparseBlock(statement.body, tabbing);
-		push(self:newline(false), bodyCode, self:newline(false),
-			self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
+        -- Local Function Declaration
+        elseif(statement.kind == AstKind.LocalFunctionDeclaration) then
+                local funcname = statement.symbol and statement.symbol.name or statement.name;
+                push("local", self:whitespace(), "function", self:whitespace(), funcname, "(");
+                for i, arg in ipairs(statement.args) do
+                        if i > 1 then
+                                push(",", self:optionalWhitespace());
+                        end
+                        if(arg.kind == AstKind.VarargExpression) then
+                                push("...");
+                        else
+                                push(self:tagText(arg.symbol.name, arg));
+                        end
+                end
+                push(")");
+                local bodyCode = self:unparseBlock(statement.body, tabbing);
+                push(self:newline(false), bodyCode, self:newline(false),
+                        self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
 
-	-- Local Variable Declaration
-	elseif(statement.kind == AstKind.LocalVariableDeclaration) then
-		push("local", self:whitespace());
-		for i, symbol in ipairs(statement.symbols) do
-			if i > 1 then
-				push(",", self:optionalWhitespace());
-			end
-			push(symbol.name);
-		end
-		if(#statement.expressions > 0) then
-			push(self:optionalWhitespace(), "=", self:optionalWhitespace());
-			for i, expr in ipairs(statement.expressions) do
-				if i > 1 then
-					push(",", self:optionalWhitespace());
-				end
-				push(self:unparseExpression(expr, tabbing + 1));
-			end
-		end
+        -- Local Variable Declaration
+        elseif(statement.kind == AstKind.LocalVariableDeclaration) then
+                push("local", self:whitespace());
+                for i, symbol in ipairs(statement.symbols) do
+                        if i > 1 then
+                                push(",", self:optionalWhitespace());
+                        end
+                        push(symbol.name);
+                end
+                if(#statement.expressions > 0) then
+                        push(self:optionalWhitespace(), "=", self:optionalWhitespace());
+                        for i, expr in ipairs(statement.expressions) do
+                                if i > 1 then
+                                        push(",", self:optionalWhitespace());
+                                end
+                                push(self:unparseExpression(expr, tabbing + 1));
+                        end
+                end
 
-	-- Function Call Statement
-	elseif(statement.kind == AstKind.FunctionCallStatement) then
-		if not (statement.base.kind == AstKind.IndexExpression or statement.base.kind == AstKind.VariableExpression or statement.base.kind == AstKind.GlobalVariableExpression) then
-			push("(", self:unparseExpression(statement.base, tabbing), ")");
-		else
-			push(self:unparseExpression(statement.base, tabbing));
-		end
-		push("(");
-		for i, arg in ipairs(statement.args) do
-			if i > 1 then
-				push(",", self:optionalWhitespace());
-			end
-			push(self:unparseExpression(arg, tabbing));
-		end
-		push(")");
+        -- Function Call Statement
+        elseif(statement.kind == AstKind.FunctionCallStatement) then
+                if not (statement.base.kind == AstKind.IndexExpression or statement.base.kind == AstKind.VariableExpression or statement.base.kind == AstKind.GlobalVariableExpression) then
+                        push("(", self:unparseExpression(statement.base, tabbing), ")");
+                else
+                        push(self:unparseExpression(statement.base, tabbing));
+                end
+                push("(");
+                for i, arg in ipairs(statement.args) do
+                        if i > 1 then
+                                push(",", self:optionalWhitespace());
+                        end
+                        push(self:unparseExpression(arg, tabbing));
+                end
+                push(")");
 
-	-- Pass Self Function Call Statement
-	elseif(statement.kind == AstKind.PassSelfFunctionCallStatement) then
-		if not (statement.base.kind == AstKind.IndexExpression or statement.base.kind == AstKind.VariableExpression or statement.base.kind == AstKind.GlobalVariableExpression) then
-			push("(", self:unparseExpression(statement.base, tabbing), ")");
-		else
-			push(self:unparseExpression(statement.base, tabbing));
-		end
-		push(":", statement.passSelfFunctionName, "(");
-		for i, arg in ipairs(statement.args) do
-			if i > 1 then
-				push(",", self:optionalWhitespace());
-			end
-			push(self:unparseExpression(arg, tabbing));
-		end
-		push(")");
+        -- Pass Self Function Call Statement
+        elseif(statement.kind == AstKind.PassSelfFunctionCallStatement) then
+                if not (statement.base.kind == AstKind.IndexExpression or statement.base.kind == AstKind.VariableExpression or statement.base.kind == AstKind.GlobalVariableExpression) then
+                        push("(", self:unparseExpression(statement.base, tabbing), ")");
+                else
+                        push(self:unparseExpression(statement.base, tabbing));
+                end
+                push(":", statement.passSelfFunctionName, "(");
+                for i, arg in ipairs(statement.args) do
+                        if i > 1 then
+                                push(",", self:optionalWhitespace());
+                        end
+                        push(self:unparseExpression(arg, tabbing));
+                end
+                push(")");
 
-	elseif(statement.kind == AstKind.AssignmentStatement) then
-		for i, primary_expr in ipairs(statement.lhs) do
-			if i > 1 then
-				push(",", self:optionalWhitespace());
-			end
-			push(self:unparseExpression(primary_expr, tabbing));
-		end
-		push(self:optionalWhitespace(), "=", self:optionalWhitespace());
-		for i, expr in ipairs(statement.rhs) do
-			if i > 1 then
-				push(",", self:optionalWhitespace());
-			end
-			push(self:unparseExpression(expr, tabbing + 1));
-		end
+        elseif(statement.kind == AstKind.AssignmentStatement) then
+                for i, primary_expr in ipairs(statement.lhs) do
+                        if i > 1 then
+                                push(",", self:optionalWhitespace());
+                        end
+                        push(self:unparseExpression(primary_expr, tabbing));
+                end
+                push(self:optionalWhitespace(), "=", self:optionalWhitespace());
+                for i, expr in ipairs(statement.rhs) do
+                        if i > 1 then
+                                push(",", self:optionalWhitespace());
+                        end
+                        push(self:unparseExpression(expr, tabbing + 1));
+                end
 
-	-- Return Statement
-	elseif(statement.kind == AstKind.ReturnStatement) then
-		push("return");
-		if(#statement.args > 0) then
-			local exprcode = self:unparseExpression(statement.args[1], tabbing);
-			push(self:whitespaceIfNeeded(exprcode), exprcode);
-			for i = 2, #statement.args, 1 do
-				exprcode = self:unparseExpression(statement.args[i], tabbing);
-				push(",", self:optionalWhitespace(), exprcode);
-			end
-		end
+        -- Return Statement
+        elseif(statement.kind == AstKind.ReturnStatement) then
+                push("return");
+                if(#statement.args > 0) then
+                        local exprcode = self:unparseExpression(statement.args[1], tabbing);
+                        push(self:whitespaceIfNeeded(exprcode), exprcode);
+                        for i = 2, #statement.args, 1 do
+                                exprcode = self:unparseExpression(statement.args[i], tabbing);
+                                push(",", self:optionalWhitespace(), exprcode);
+                        end
+                end
 
-	elseif self.luaVersion == LuaVersion.LuaU then
-		local compoundOperators = {
-			[AstKind.CompoundAddStatement] = "+=",
-			[AstKind.CompoundSubStatement] = "-=",
-			[AstKind.CompoundMulStatement] = "*=",
-			[AstKind.CompoundDivStatement] = "/=",
-			[AstKind.CompoundModStatement] = "%=",
-			[AstKind.CompoundPowStatement] = "^=",
-			[AstKind.CompoundConcatStatement] = "..=",
-		}
+        elseif self.luaVersion == LuaVersion.LuaU then
+                local compoundOperators = {
+                        [AstKind.CompoundAddStatement] = "+=",
+                        [AstKind.CompoundSubStatement] = "-=",
+                        [AstKind.CompoundMulStatement] = "*=",
+                        [AstKind.CompoundDivStatement] = "/=",
+                        [AstKind.CompoundModStatement] = "%=",
+                        [AstKind.CompoundPowStatement] = "^=",
+                        [AstKind.CompoundConcatStatement] = "..=",
+                }
 
-		local operator = compoundOperators[statement.kind]
-		if operator then
-			push(self:unparseExpression(statement.lhs, tabbing), self:optionalWhitespace(), operator,
-				self:optionalWhitespace(), self:unparseExpression(statement.rhs, tabbing));
-		else
-			logger:error(string.format("\"%s\" is not a valid unparseable statement in %s!", statement.kind, self.luaVersion))
-		end
-	end
+                local operator = compoundOperators[statement.kind]
+                if operator then
+                        push(self:unparseExpression(statement.lhs, tabbing), self:optionalWhitespace(), operator,
+                                self:optionalWhitespace(), self:unparseExpression(statement.rhs, tabbing));
+                else
+                        logger:error(string.format("\"%s\" is not a valid unparseable statement in %s!", statement.kind, self.luaVersion))
+                end
+        end
 
-	return self:tabs(tabbing, false) .. joinParts(parts);
+        return self:tabs(tabbing, false) .. joinParts(parts);
 end
 
 function Unparser:unparseExpression(expression, tabbing)
-	if expression.isParenthesizedExpression then
-		local unwrapped = {}
-		for k, v in pairs(expression) do
-			unwrapped[k] = v
-		end
-		unwrapped.isParenthesizedExpression = nil
-		return "(" .. self:unparseExpression(unwrapped, tabbing) .. ")"
-	end
+        if expression.isParenthesizedExpression then
+                local inner = stripParen(expression);
+                if(inner.kind == AstKind.FunctionCallExpression
+                        or inner.kind == AstKind.VarargExpression) then
+                        return "(" .. self:unparseExpression(inner, tabbing) .. ")";
+                end
+                return self:unparseExpression(inner, tabbing);
+        end
 
-	local parts = {};
-	local function push(...)
-		for i = 1, select('#', ...) do
-			parts[#parts + 1] = select(i, ...)
-		end
-	end
+        local parts = {};
+        local function push(...)
+                for i = 1, select('#', ...) do
+                        parts[#parts + 1] = select(i, ...)
+                end
+        end
 
-	if(expression.kind == AstKind.BooleanExpression) then
-		return expression.value and "true" or "false";
-	end
+        if(expression.kind == AstKind.BooleanExpression) then
+                return expression.value and "true" or "false";
+        end
 
-	if(expression.kind == AstKind.NumberExpression) then
-		local value = expression.value;
-		local str = tostring(value);
-		-- Some steps supply numeric source strings rather than numeric values.
-		if(type(value) == "number") then
-			if(value ~= value) then
-				return "(0/0)";
-			end
-			if(value == math.huge) then
-				return "2e1024";
-			end
-			if(value == -math.huge) then
-				return "-2e1024";
-			end
-			-- Keep compact output when it round-trips; doubles can need 17 digits.
-			if(tonumber(str) ~= value) then
-				str = string.format("%.17g", value);
-			end
-		end
-		if(str:sub(1, 2) == "0.") then
-			str = str:sub(2);
-		end
-		return str;
-	end
+        if(expression.kind == AstKind.NumberExpression) then
+                local value = expression.value;
+                local str = tostring(value);
+                -- Some steps supply numeric source strings rather than numeric values.
+                if(type(value) == "number") then
+                        if(value ~= value) then
+                                return "(0/0)";
+                        end
+                        if(value == math.huge) then
+                                return "2e1024";
+                        end
+                        if(value == -math.huge) then
+                                return "-2e1024";
+                        end
+                        -- Keep compact output when it round-trips; doubles can need 17 digits.
+                        if(tonumber(str) ~= value) then
+                                str = string.format("%.17g", value);
+                        end
+                end
+                if(str:sub(1, 2) == "0.") then
+                        str = str:sub(2);
+                end
+                return str;
+        end
 
-	if(expression.kind == AstKind.GlobalVariableExpression or expression.kind == AstKind.AssignmentGlobalVariable) then
-		return expression.name;
-	end
+        if(expression.kind == AstKind.GlobalVariableExpression or expression.kind == AstKind.AssignmentGlobalVariable) then
+                return expression.name;
+        end
 
-	if(expression.kind == AstKind.VariableExpression or expression.kind == AstKind.AssignmentVariable) then
-		return expression.symbol.name;
-	end
+        if(expression.kind == AstKind.VariableExpression or expression.kind == AstKind.AssignmentVariable) then
+                return expression.symbol.name;
+        end
 
-	if(expression.kind == AstKind.StringExpression) then
-		return "\"" .. escapeString(expression.value) .. "\"";
-	end
+        if(expression.kind == AstKind.StringExpression) then
+                return "\"" .. escapeString(expression.value) .. "\"";
+        end
 
-	if(expression.kind == AstKind.NilExpression) then
-		return "nil";
-	end
+        if(expression.kind == AstKind.NilExpression) then
+                return "nil";
+        end
 
-	if(expression.kind == AstKind.VarargExpression) then
-		return "...";
-	end
+        if(expression.kind == AstKind.VarargExpression) then
+                return "...";
+        end
 
-	local k = AstKind.OrExpression;
-	if(expression.kind == k) then
-		local lhs = self:unparseExpression(expression.lhs, tabbing);
-		local rhs = self:unparseExpression(expression.rhs, tabbing);
-		return lhs .. self:whitespaceIfNeeded2(lhs) .. "or" .. self:whitespaceIfNeeded(rhs) .. rhs;
-	end
+        local k = AstKind.OrExpression;
+        if(expression.kind == k) then
+                local lhs = self:emitChild(expression.lhs, BIN_PREC[k], tabbing);
+                local rhs = self:emitChild(expression.rhs, BIN_PREC[k] + 1, tabbing);
+                return lhs .. self:sepAfter(lhs) .. "or" .. self:sepBefore(rhs) .. rhs;
+        end
 
-	k = AstKind.AndExpression;
-	if(expression.kind == k) then
-		local lhs = self:unparseExpression(expression.lhs, tabbing);
-		if(Ast.astKindExpressionToNumber(expression.lhs.kind) >= Ast.astKindExpressionToNumber(k)) then
-			lhs = "(" .. lhs .. ")";
-		end
+        k = AstKind.AndExpression;
+        if(expression.kind == k) then
+                local lhs = self:emitChild(expression.lhs, BIN_PREC[k], tabbing);
+                local rhs = self:emitChild(expression.rhs, BIN_PREC[k] + 1, tabbing);
+                return lhs .. self:sepAfter(lhs) .. "and" .. self:sepBefore(rhs) .. rhs;
+        end
 
-		local rhs = self:unparseExpression(expression.rhs, tabbing);
-		if(Ast.astKindExpressionToNumber(expression.rhs.kind) >= Ast.astKindExpressionToNumber(k)) then
-			rhs = "(" .. rhs .. ")";
-		end
+        local comparisonOps = {
+                [AstKind.LessThanExpression] = "<",
+                [AstKind.GreaterThanExpression] = ">",
+                [AstKind.LessThanOrEqualsExpression] = "<=",
+                [AstKind.GreaterThanOrEqualsExpression] = ">=",
+                [AstKind.NotEqualsExpression] = "~=",
+                [AstKind.EqualsExpression] = "==",
+        }
 
-		return lhs .. self:whitespaceIfNeeded2(lhs) .. "and" .. self:whitespaceIfNeeded(rhs) .. rhs;
-	end
+        local op = comparisonOps[expression.kind]
+        if op then
+                k = expression.kind
+                local lhs = self:emitChild(expression.lhs, BIN_PREC[k], tabbing);
+                local rhs = self:emitChild(expression.rhs, BIN_PREC[k] + 1, tabbing);
+                return lhs .. self:optionalWhitespace() .. op .. self:optionalWhitespace() .. rhs;
+        end
 
-	local comparisonOps = {
-		[AstKind.LessThanExpression] = "<",
-		[AstKind.GreaterThanExpression] = ">",
-		[AstKind.LessThanOrEqualsExpression] = "<=",
-		[AstKind.GreaterThanOrEqualsExpression] = ">=",
-		[AstKind.NotEqualsExpression] = "~=",
-		[AstKind.EqualsExpression] = "==",
-	}
+        k = AstKind.StrCatExpression
+        if expression.kind == k then
+                -- concat is right-associative and associative in value; a same-kind
+                -- lhs chain is safe to emit without parens
+                local lreq = (expression.lhs.kind == k) and BIN_PREC[k] or (BIN_PREC[k] + 1)
+                local lhs = self:emitChild(expression.lhs, lreq, tabbing)
+                local rhs = self:emitChild(expression.rhs, BIN_PREC[k], tabbing)
 
-	local op = comparisonOps[expression.kind]
-	if op then
-		k = expression.kind
-		local lhs = self:unparseExpression(expression.lhs, tabbing);
-		if(Ast.astKindExpressionToNumber(expression.lhs.kind) >= Ast.astKindExpressionToNumber(k)) then
-			lhs = "(" .. lhs .. ")";
-		end
+                -- a NUMBER LITERAL as the lhs needs a space (`1 .. x`, not `1..x`);
+                -- identifiers that merely end in a digit (h2) do not
+                do
+                        local m = lhs:match("(%d+)$")
+                        if m then
+                                local before = lhs:sub(1, #lhs - #m)
+                                local c = before:sub(-1)
+                                if #before == 0 or not c:match("[%w_]") then
+                                        lhs = lhs .. " "
+                                end
+                        end
+                end
 
-		local rhs = self:unparseExpression(expression.rhs, tabbing);
-		if(Ast.astKindExpressionToNumber(expression.rhs.kind) >= Ast.astKindExpressionToNumber(k)) then
-			rhs = "(" .. rhs .. ")";
-		end
+                return lhs .. self:optionalWhitespace() .. (self:edge(rhs, false) == "." and ".. " or "..") .. self:sepBefore(rhs) .. rhs
+        end
 
-		return lhs .. self:optionalWhitespace() .. op .. self:optionalWhitespace() .. rhs;
-	end
+        local arithmeticOps = {
+                [AstKind.AddExpression] = "+",
+                [AstKind.SubExpression] = "-",
+                [AstKind.MulExpression] = "*",
+                [AstKind.DivExpression] = "/",
+                [AstKind.ModExpression] = "%",
+                [AstKind.PowExpression] = "^",
+        }
 
-	k = AstKind.StrCatExpression
-	if expression.kind == k then
-		local lhs = self:unparseExpression(expression.lhs, tabbing)
-		if Ast.astKindExpressionToNumber(expression.lhs.kind) >= Ast.astKindExpressionToNumber(k) then
-			lhs = "(" .. lhs .. ")"
-		end
+        op = arithmeticOps[expression.kind]
+        if op then
+                k = expression.kind
+                local isPow = (op == "^")
+                local lreq = isPow and (BIN_PREC[k] + 1) or BIN_PREC[k]
+                local rreq = isPow and BIN_PREC[k] or (BIN_PREC[k] + 1)
+                local lhs = self:emitChild(expression.lhs, lreq, tabbing);
+                local rhs = self:emitChild(expression.rhs, rreq, tabbing);
 
-		local rhs = self:unparseExpression(expression.rhs, tabbing)
-		if Ast.astKindExpressionToNumber(expression.rhs.kind) >= Ast.astKindExpressionToNumber(k) then
-			rhs = "(" .. rhs .. ")"
-		end
+                if op == "-" and self:edge(rhs, false) == "-" then
+                        rhs = "(" .. rhs .. ")";
+                end
 
-		if self.numberCharsLookup[self:edge(lhs, true)] then
-			lhs = lhs .. " "
-		end
+                return lhs .. self:optionalWhitespace() .. op .. self:optionalWhitespace() .. rhs;
+        end
 
-		return lhs .. self:optionalWhitespace() .. (self:edge(rhs, false) == "." and ".. " or "..") .. self:optionalWhitespace() .. rhs
-	end
+        -- Unary Expressions
+        k = AstKind.NotExpression;
+        if(expression.kind == k) then
+                local rhs = self:emitChild(expression.rhs, UNARY_PREC, tabbing);
+                return "not" .. self:sepBefore(rhs) .. rhs;
+        end
 
-	local arithmeticOps = {
-		[AstKind.AddExpression] = "+",
-		[AstKind.SubExpression] = "-",
-		[AstKind.MulExpression] = "*",
-		[AstKind.DivExpression] = "/",
-		[AstKind.ModExpression] = "%",
-		[AstKind.PowExpression] = "^",
-	}
+        k = AstKind.NegateExpression;
+        if(expression.kind == k) then
+                local rhs = self:emitChild(expression.rhs, UNARY_PREC, tabbing);
 
-	op = arithmeticOps[expression.kind]
-	if op then
-		k = expression.kind
-		local lhs = self:unparseExpression(expression.lhs, tabbing);
-		if(Ast.astKindExpressionToNumber(expression.lhs.kind) >= Ast.astKindExpressionToNumber(k)) then
-			lhs = "(" .. lhs .. ")";
-		end
+                if self:edge(rhs, false) == "-" then
+                        rhs = "(" .. rhs .. ")";
+                end
 
-		local rhs = self:unparseExpression(expression.rhs, tabbing);
-		if(Ast.astKindExpressionToNumber(expression.rhs.kind) >= Ast.astKindExpressionToNumber(k)) then
-			rhs = "(" .. rhs .. ")";
-		end
+                return "-" .. rhs;
+        end
 
-		if op == "-" and self:edge(rhs, false) == "-" then
-			rhs = "(" .. rhs .. ")";
-		end
+        k = AstKind.LenExpression;
+        if(expression.kind == k) then
+                local rhs = self:emitChild(expression.rhs, UNARY_PREC, tabbing);
+                return "#" .. rhs;
+        end
 
-		return lhs .. self:optionalWhitespace() .. op .. self:optionalWhitespace() .. rhs;
-	end
+        k = AstKind.IndexExpression;
+        if(expression.kind == k or expression.kind == AstKind.AssignmentIndexing) then
+                local base = self:emitChild(expression.base, POSTFIX_PREC, tabbing);
+                if(expression.base.kind == AstKind.VarargExpression or Ast.astKindExpressionToNumber(expression.base.kind) > Ast.astKindExpressionToNumber(k) or expression.base.kind == AstKind.StringExpression or expression.base.kind == AstKind.NumberExpression or expression.base.kind == AstKind.NilExpression) then
+                        base = "(" .. base .. ")";
+                end
 
-	-- Unary Expressions
-	k = AstKind.NotExpression;
-	if(expression.kind == k) then
-		local rhs = self:unparseExpression(expression.rhs, tabbing);
-		if(Ast.astKindExpressionToNumber(expression.rhs.kind) >= Ast.astKindExpressionToNumber(k)) then
-			rhs = "(" .. rhs .. ")";
-		end
+                -- Identifier Indexing e.g: x.y instead of x["y"];
+                if(expression.index.kind == AstKind.StringExpression and self:isValidIdentifier(expression.index.value)) then
+                        return base .. "." .. self:tagText(expression.index.value, expression.index);
+                end
 
-		return "not" .. self:whitespaceIfNeeded(rhs) .. rhs;
-	end
+                -- Index never needs parens
+                local index = self:unparseExpression(expression.index, tabbing);
+                return base .. "[" .. index .. "]";
+        end
 
-	k = AstKind.NegateExpression;
-	if(expression.kind == k) then
-		local rhs = self:unparseExpression(expression.rhs, tabbing);
-		if(Ast.astKindExpressionToNumber(expression.rhs.kind) >= Ast.astKindExpressionToNumber(k)) then
-			rhs = "(" .. rhs .. ")";
-		end
+        k = AstKind.FunctionCallExpression;
+        if(expression.kind == k) then
+                if not (expression.base.kind == AstKind.IndexExpression or expression.base.kind == AstKind.VariableExpression or expression.base.kind == AstKind.GlobalVariableExpression) then
+                        push("(", self:unparseExpression(expression.base, tabbing), ")");
+                else
+                        push(self:unparseExpression(expression.base, tabbing));
+                end
+                push("(");
+                for i, arg in ipairs(expression.args) do
+                        if i > 1 then
+                                push(",", self:optionalWhitespace());
+                        end
+                        push(self:emitChild(arg, 0, tabbing));
+                end
+                push(")");
+                return joinParts(parts);
+        end
 
-		if self:edge(rhs, false) == "-" then
-			rhs = "(" .. rhs .. ")";
-		end
+        k = AstKind.PassSelfFunctionCallExpression;
+        if(expression.kind == k) then
+                if not (expression.base.kind == AstKind.IndexExpression or expression.base.kind == AstKind.VariableExpression or expression.base.kind == AstKind.GlobalVariableExpression) then
+                        push("(", self:unparseExpression(expression.base, tabbing), ")");
+                else
+                        push(self:unparseExpression(expression.base, tabbing));
+                end
+                push(":", expression.passSelfFunctionName, "(");
+                for i, arg in ipairs(expression.args) do
+                        if i > 1 then
+                                push(",", self:optionalWhitespace());
+                        end
+                        push(self:emitChild(arg, 0, tabbing));
+                end
+                push(")");
+                return joinParts(parts);
+        end
 
-		return "-" .. rhs;
-	end
+        k = AstKind.FunctionLiteralExpression;
+        if(expression.kind == k) then
+                push("function", "(");
+                for i, arg in ipairs(expression.args) do
+                        if i > 1 then
+                                push(",", self:optionalWhitespace());
+                        end
+                        if(arg.kind == AstKind.VarargExpression) then
+                                push("...");
+                        else
+                                push(self:tagText(arg.symbol.name, arg));
+                        end
+                end
+                push(")");
+                local bodyCode = self:unparseBlock(expression.body, tabbing);
+                push(self:newline(false), bodyCode, self:newline(false),
+                        self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
+                return joinParts(parts);
+        end
 
-	k = AstKind.LenExpression;
-	if(expression.kind == k) then
-		local rhs = self:unparseExpression(expression.rhs, tabbing);
-		if(Ast.astKindExpressionToNumber(expression.rhs.kind) >= Ast.astKindExpressionToNumber(k)) then
-			rhs = "(" .. rhs .. ")";
-		end
+        k = AstKind.TableConstructorExpression;
+        if(expression.kind == k) then
+                if(#expression.entries == 0) then return "{}" end;
 
-		return "#" .. rhs;
-	end
+                local inlineTable = #expression.entries <= 3;
+                local tableTabbing = tabbing + 1;
 
-	k = AstKind.IndexExpression;
-	if(expression.kind == k or expression.kind == AstKind.AssignmentIndexing) then
-		local base = self:unparseExpression(expression.base, tabbing);
-		if(expression.base.kind == AstKind.VarargExpression or Ast.astKindExpressionToNumber(expression.base.kind) > Ast.astKindExpressionToNumber(k) or expression.base.kind == AstKind.StringExpression or expression.base.kind == AstKind.NumberExpression or expression.base.kind == AstKind.NilExpression) then
-			base = "(" .. base .. ")";
-		end
+                push("{");
+                if inlineTable then
+                        push(self:optionalWhitespace());
+                else
+                        push(self:optionalWhitespace(self:newline() .. self:tabs(tableTabbing)));
+                end
 
-		-- Identifier Indexing e.g: x.y instead of x["y"];
-		if(expression.index.kind == AstKind.StringExpression and self:isValidIdentifier(expression.index.value)) then
-			return base .. "." .. self:tagText(expression.index.value, expression.index);
-		end
+                local p = false;
+                for i, entry in ipairs(expression.entries) do
+                        p = true;
+                        local sep = self.prettyPrint and "," or (math.random(1, 2) == 1 and "," or ";");
+                        if i > 1 and not inlineTable then
+                                push(sep, self:optionalWhitespace(self:newline() .. self:tabs(tableTabbing)));
+                        elseif i > 1 then
+                                push(sep, self:optionalWhitespace());
+                        end
+                        if(entry.kind == AstKind.KeyedTableEntry) then
+                                if(entry.key.kind == AstKind.StringExpression and self:isValidIdentifier(entry.key.value)) then
+                                        push(self:tagText(entry.key.value, entry.key));
+                                else
+                                        push("[", self:unparseExpression(entry.key, tableTabbing), "]");
+                                end
+                                push(self:optionalWhitespace(), "=", self:optionalWhitespace(), self:unparseExpression(entry.value, tableTabbing));
+                        else
+                                push(self:unparseExpression(entry.value, tableTabbing));
+                        end
+                end
 
-		-- Index never needs parens
-		local index = self:unparseExpression(expression.index, tabbing);
-		return base .. "[" .. index .. "]";
-	end
+                if inlineTable then
+                        return joinParts(parts) .. self:optionalWhitespace() .. "}";
+                end
 
-	k = AstKind.FunctionCallExpression;
-	if(expression.kind == k) then
-		if not (expression.base.kind == AstKind.IndexExpression or expression.base.kind == AstKind.VariableExpression or expression.base.kind == AstKind.GlobalVariableExpression) then
-			push("(", self:unparseExpression(expression.base, tabbing), ")");
-		else
-			push(self:unparseExpression(expression.base, tabbing));
-		end
-		push("(");
-		for i, arg in ipairs(expression.args) do
-			if i > 1 then
-				push(",", self:optionalWhitespace());
-			end
-			push(self:unparseExpression(arg, tabbing));
-		end
-		push(")");
-		return joinParts(parts);
-	end
+                return joinParts(parts) .. self:optionalWhitespace((p and "," or "") .. self:newline() .. self:tabs(tabbing)) .. "}";
+        end
 
-	k = AstKind.PassSelfFunctionCallExpression;
-	if(expression.kind == k) then
-		if not (expression.base.kind == AstKind.IndexExpression or expression.base.kind == AstKind.VariableExpression or expression.base.kind == AstKind.GlobalVariableExpression) then
-			push("(", self:unparseExpression(expression.base, tabbing), ")");
-		else
-			push(self:unparseExpression(expression.base, tabbing));
-		end
-		push(":", expression.passSelfFunctionName, "(");
-		for i, arg in ipairs(expression.args) do
-			if i > 1 then
-				push(",", self:optionalWhitespace());
-			end
-			push(self:unparseExpression(arg, tabbing));
-		end
-		push(")");
-		return joinParts(parts);
-	end
+        if (self.luaVersion == LuaVersion.LuaU) then
+                k = AstKind.IfElseExpression
+                if(expression.kind == k) then
+                        push("if ");
+                        push(self:unparseExpression(expression.condition));
+                        push(" then ");
+                        push(self:unparseExpression(expression.true_value));
+                        for _, elseifexp in pairs(expression.elseifs) do
+                                push(" elseif ");
+                                push(self:unparseExpression(elseifexp.condition));
+                                push(" then ");
+                                push(self:unparseExpression(elseifexp.value));
+                        end
+                        push(" else ");
+                        push(self:unparseExpression(expression.false_value));
+                        return joinParts(parts);
+                end
+        end
 
-	k = AstKind.FunctionLiteralExpression;
-	if(expression.kind == k) then
-		push("function", "(");
-		for i, arg in ipairs(expression.args) do
-			if i > 1 then
-				push(",", self:optionalWhitespace());
-			end
-			if(arg.kind == AstKind.VarargExpression) then
-				push("...");
-			else
-				push(self:tagText(arg.symbol.name, arg));
-			end
-		end
-		push(")");
-		local bodyCode = self:unparseBlock(expression.body, tabbing);
-		push(self:newline(false), bodyCode, self:newline(false),
-			self:whitespaceIfNeeded2(bodyCode, self:tabs(tabbing, true)), "end");
-		return joinParts(parts);
-	end
-
-	k = AstKind.TableConstructorExpression;
-	if(expression.kind == k) then
-		if(#expression.entries == 0) then return "{}" end;
-
-		local inlineTable = #expression.entries <= 3;
-		local tableTabbing = tabbing + 1;
-
-		push("{");
-		if inlineTable then
-			push(self:optionalWhitespace());
-		else
-			push(self:optionalWhitespace(self:newline() .. self:tabs(tableTabbing)));
-		end
-
-		local p = false;
-		for i, entry in ipairs(expression.entries) do
-			p = true;
-			local sep = self.prettyPrint and "," or (math.random(1, 2) == 1 and "," or ";");
-			if i > 1 and not inlineTable then
-				push(sep, self:optionalWhitespace(self:newline() .. self:tabs(tableTabbing)));
-			elseif i > 1 then
-				push(sep, self:optionalWhitespace());
-			end
-			if(entry.kind == AstKind.KeyedTableEntry) then
-				if(entry.key.kind == AstKind.StringExpression and self:isValidIdentifier(entry.key.value)) then
-					push(self:tagText(entry.key.value, entry.key));
-				else
-					push("[", self:unparseExpression(entry.key, tableTabbing), "]");
-				end
-				push(self:optionalWhitespace(), "=", self:optionalWhitespace(), self:unparseExpression(entry.value, tableTabbing));
-			else
-				push(self:unparseExpression(entry.value, tableTabbing));
-			end
-		end
-
-		if inlineTable then
-			return joinParts(parts) .. self:optionalWhitespace() .. "}";
-		end
-
-		return joinParts(parts) .. self:optionalWhitespace((p and "," or "") .. self:newline() .. self:tabs(tabbing)) .. "}";
-	end
-
-	if (self.luaVersion == LuaVersion.LuaU) then
-		k = AstKind.IfElseExpression
-		if(expression.kind == k) then
-			push("if ");
-			push(self:unparseExpression(expression.condition));
-			push(" then ");
-			push(self:unparseExpression(expression.true_value));
-			for _, elseifexp in pairs(expression.elseifs) do
-				push(" elseif ");
-				push(self:unparseExpression(elseifexp.condition));
-				push(" then ");
-				push(self:unparseExpression(elseifexp.value));
-			end
-			push(" else ");
-			push(self:unparseExpression(expression.false_value));
-			return joinParts(parts);
-		end
-	end
-
-	logger:error(string.format("\"%s\" is not a valid unparseable expression", expression.kind));
+        logger:error(string.format("\"%s\" is not a valid unparseable expression", expression.kind));
 end
 
 -- Reuse the established grammar renderer. Nested annotations supply origins
 -- for punctuation/operators from their enclosing node and for child tokens
 -- from the child node; the writer removes them before tokenizing the result.
 for _, method in ipairs({'unparseBlock', 'unparseStatement', 'unparseExpression'}) do
-	local render = Unparser[method]
-	Unparser[method] = function(self, node, ...)
-		return self:tagText(render(self, node, ...), node)
-	end
+        local render = Unparser[method]
+        Unparser[method] = function(self, node, ...)
+                return self:tagText(render(self, node, ...), node)
+        end
 end
 
 return Unparser

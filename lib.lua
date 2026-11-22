@@ -2,6 +2,11 @@
 local Ast = require("prometheus.ast")
 local Kind = Ast.AstKind
 local visitast = require("prometheus.visitast")
+
+local function isVarNode(e)
+    return type(e) == "table" and e.kind == Kind.VariableExpression
+        and e.symbol ~= nil
+end
 local analyzeBindings = require("prometheus.bindinganalysis")
 
 local Lib = {}
@@ -321,6 +326,344 @@ function Lib.unwrapTopFunction(ast)
         n = n + 1
     end
     return n
+end
+
+-- Execute the encrypted string pool preamble in a sandbox and inline the
+-- decoded values. Machine variants ship arbitrary decoders (custom base64,
+-- LCG, byte shuffle, rotation); running the actual preamble is robust
+-- against every variant because it is plain Lua over the stdlib.
+-- Returns the number of inlined reads, or 0 when the shape is not matched.
+function Lib.executeStringPool(ast)
+    local stats = ast.body.statements
+
+    -- 1. find the pool declaration: local x = { "s1", "s2", ... } (strings)
+    local poolIdx, poolSym, poolTbl
+    for i, st in ipairs(stats) do
+        if st.kind == Kind.LocalVariableDeclaration and #st.symbols == 1
+            and #st.expressions == 1
+            and st.expressions[1].kind == Kind.TableConstructorExpression then
+            local entries = st.expressions[1].entries
+            local allStr = #entries > 0
+            for _, e in ipairs(entries) do
+                if e.kind ~= Kind.TableEntry or e.value == nil
+                    or (e.value.kind ~= Kind.StringExpression
+                        and e.value.kind ~= Kind.NumberExpression) then
+                    allStr = false; break
+                end
+            end
+            if allStr then
+                poolIdx, poolSym, poolTbl = i, st.symbols[1], st.expressions[1]
+                break
+            end
+        end
+    end
+    if not poolSym then return 0 end
+
+    -- 2. find the pool reader: local function R(a) return pool[a + OFF] end
+    local readerSym, readerOff, readerIdx
+    for i, st in ipairs(stats) do
+        if st.kind == Kind.LocalFunctionDeclaration and #st.args == 1 then
+            local body = st.body and st.body.statements or {}
+            if #body == 1 and body[1].kind == Kind.ReturnStatement
+                and body[1].args[1] and body[1].args[1].kind == Kind.IndexExpression then
+                local idx = body[1].args[1]
+                if idx.base.kind == Kind.VariableExpression
+                    and idx.base.symbol == poolSym then
+                    local off = 0
+                    local ii = idx.index
+                    if ii.kind == Kind.NumberExpression then
+                        off = 0 -- reader(a) = pool[a]; offset unused
+                    elseif ii.kind == Kind.AddExpression
+                        and isVarNode(ii.lhs) and ii.lhs.symbol == st.args[1].symbol
+                        and ii.rhs.kind == Kind.NumberExpression then
+                        off = Lib.numval(ii.rhs) or 0
+                    elseif ii.kind == Kind.SubExpression
+                        and isVarNode(ii.lhs) and ii.lhs.symbol == st.args[1].symbol
+                        and ii.rhs.kind == Kind.NumberExpression then
+                        off = -(Lib.numval(ii.rhs) or 0)
+                    else
+                        off = nil
+                    end
+                    if off ~= nil then
+                        readerSym, readerOff, readerIdx = st.symbol, off, i
+                        break
+                    end
+                end
+            end
+        end
+    end
+
+    -- 3. collect the preamble: consecutive statements from the pool decl that
+    -- reference poolSym or region-locals AND whose runtime calls only hit
+    -- stdlib globals (never region-local function values)
+    local regionSyms = { [poolSym] = true }
+    local regionNames = { [tostring(poolSym.name)] = true }
+    -- dangerous statements run the MACHINE itself: they consume the chunk
+    -- vararg (`select(l[4], ...)` in the dispatch call) or carry the big
+    -- machinery closure. Preamble statements never do either.
+    local function isMachineryScale(st)
+        local bad = false
+        Lib.walk(st, function(n)
+            if n.kind == Kind.VarargExpression then bad = true end
+            if n.kind == Kind.FunctionLiteralExpression and #n.args >= 3 then
+                bad = true
+            end
+            if n.kind == Kind.AssignmentStatement and #n.lhs >= 8 then
+                bad = true
+            end
+        end)
+        return bad
+    end
+    local function touchesRegion(st)
+        local hit = false
+        Lib.walk(st, function(n)
+            if hit then return end
+            if n.kind == Kind.VariableExpression or n.kind == Kind.AssignmentVariable then
+                if n.symbol and (regionSyms[n.symbol]
+                    or regionNames[tostring(n.symbol.name)]) then
+                    hit = true
+                end
+            elseif n.kind == Kind.IndexExpression or n.kind == Kind.AssignmentIndexing then
+                if n.base and n.base.kind == Kind.VariableExpression
+                    and n.base.symbol and (regionSyms[n.base.symbol]
+                    or regionNames[tostring(n.base.symbol.name)]) then
+                    hit = true
+                end
+            end
+        end)
+        return hit
+    end
+    -- dependency closure: repeatedly include statements that reference any
+    -- region local (machine decoders may have been flattened to top level,
+    -- so the preamble is no longer contiguous). Machinery-scale statements
+    -- are never included; gaps inside the final range are filled so the
+    -- executed chunk sees every local it references.
+    local included = {}
+    local maxInc = poolIdx
+    for _ = 1, 8 do
+        local changed = false
+        for i = poolIdx + 1, #stats do
+            if not included[i] and not isMachineryScale(stats[i])
+                and touchesRegion(stats[i]) then
+                included[i] = true
+                maxInc = math.max(maxInc, i)
+                changed = true
+                local st = stats[i]
+                if st.kind == Kind.LocalFunctionDeclaration then
+                    regionSyms[st.symbol] = true
+                    regionNames[tostring(st.symbol.name)] = true
+                end
+                if st.kind == Kind.LocalVariableDeclaration then
+                    for _, s2 in ipairs(st.symbols or {}) do
+                        regionSyms[s2] = true
+                        regionNames[tostring(s2.name)] = true
+                    end
+                end
+            end
+        end
+        if not changed then break end
+    end
+    local lastIdx = maxInc
+    -- fill gaps: statements between poolIdx and lastIdx that were not pulled
+    -- in by the closure (e.g. pure stdlib bindings) are still needed at
+    -- runtime unless they are machinery scale
+    for i = poolIdx + 1, lastIdx do
+        if not included[i] and isMachineryScale(stats[i]) then
+            -- the machinery sits inside the candidate range: refuse to
+            -- execute through it
+            lastIdx = i - 1
+            break
+        end
+    end
+    -- the reader must be inside the region
+    if readerIdx and (readerIdx < poolIdx or readerIdx > lastIdx) then
+        readerSym = nil
+    end
+
+    -- 4. run the region in a sandbox and capture EVERY top-level region
+    -- local (the pool itself plus derived constant tables like
+    -- `local l = { S(...), ... }` that the machinery reads)
+    local regionLocals = {}
+    do
+        local seen = {}
+        local function note(sym)
+            if sym and not seen[sym] then
+                seen[sym] = true
+                regionLocals[#regionLocals + 1] = sym
+            end
+        end
+        for i = poolIdx, lastIdx do
+            local st = stats[i]
+            if st.kind == Kind.LocalVariableDeclaration then
+                for _, s2 in ipairs(st.symbols or {}) do note(s2) end
+            elseif st.kind == Kind.LocalFunctionDeclaration then
+                note(st.symbol)
+            end
+        end
+    end
+    local Up = require("prometheus.unparser")
+    local Enums = require("prometheus.enums")
+    local up = Up:new({ LuaVersion = Enums.LuaVersion.Lua51, PrettyPrint = false })
+    local srcParts = {}
+    for i = poolIdx, lastIdx do
+        srcParts[#srcParts + 1] = up:unparseStatement(stats[i], 0)
+    end
+    local retNames = {}
+    for _, s2 in ipairs(regionLocals) do
+        retNames[#retNames + 1] = tostring(s2.name)
+    end
+    srcParts[#srcParts + 1] = "return " .. table.concat(retNames, ", ")
+    local src = table.concat(srcParts, "\n")
+    local chunk, cerr = loadstring(src, "pool_preamble")
+    if not chunk then
+        if os.getenv("DEOB_DEBUG") then
+            io.stderr:write("[pool-exec] loadstring failed: " .. tostring(cerr)
+                .. "\n--- src (lines 10-18) ---\n")
+            local li = 0
+            for line in src:gmatch("([^\n]*)\n") do
+                li = li + 1
+                if li >= 12 and li <= 16 then
+                    io.stderr:write(li .. ": " .. line .. "\n")
+                end
+            end
+            io.stderr:write("---\n")
+        end
+        return 0
+    end
+    local sandbox = setmetatable({}, {
+        __index = function(_, k)
+            local wl = { string = string, table = table, math = math,
+                tostring = tostring, tonumber = tonumber, ipairs = ipairs,
+                pairs = pairs, select = select, unpack = unpack,
+                setmetatable = setmetatable, getmetatable = getmetatable,
+                type = type, rawget = rawget, rawset = rawset,
+                next = next, error = error, assert = assert, pcall = pcall }
+            return wl[k]
+        end,
+    })
+    local results = { pcall(setfenv(chunk, sandbox)) }
+    if not results[1] then
+        if os.getenv("DEOB_DEBUG") then
+            io.stderr:write("[pool-exec] run failed: " .. tostring(results[2])
+                .. "\n--- src ---\n" .. src:sub(1, 400) .. "\n---\n")
+        end
+        return 0
+    end
+    -- map symbol -> captured value
+    local captured = {}
+    for si, sym in ipairs(regionLocals) do
+        captured[sym] = results[si + 1]
+    end
+    local pool = captured[poolSym]
+    if type(pool) ~= "table" then
+        if os.getenv("DEOB_DEBUG") then
+            io.stderr:write("[pool-exec] pool capture is "
+                .. type(pool) .. "\n")
+        end
+        return 0
+    end
+    if os.getenv("DEOB_DEBUG") then
+        io.stderr:write("[pool-exec] region locals: " .. #regionLocals
+            .. " lastIdx=" .. lastIdx .. " poolIdx=" .. poolIdx .. "\n")
+        for _, sym in ipairs(regionLocals) do
+            local v = captured[sym]
+            local tv = type(v)
+            io.stderr:write("  " .. tostring(sym.name) .. " = " .. tv)
+            if tv == "table" then io.stderr:write(" (#" .. #v .. ")") end
+            io.stderr:write("\n")
+        end
+    end
+
+    -- 5. inline reads across the whole tree
+    local values = {}
+    for i, v in ipairs(pool) do values[i] = v end
+    -- const tables: region locals holding tables of only strings/numbers
+    local constTables = {}
+    for sym, val in pairs(captured) do
+        if sym ~= poolSym and type(val) == "table" then
+            local okConst = true
+            for _, item in pairs(val) do
+                local tv = type(item)
+                if tv ~= "string" and tv ~= "number" then okConst = false break end
+            end
+            if okConst then constTables[sym] = val end
+        end
+    end
+    local replaced = 0
+    local function poolLiteral(idx, tbl)
+        local i = tonumber(idx)
+        local v = i and tbl[i]
+        if v == nil then return nil end
+        if type(v) == "number" then return Ast.NumberExpression(v) end
+        return Ast.StringExpression(tostring(v))
+    end
+    -- pool aliases: locals whose every def is a direct pool/alias copy
+    -- (`l = q` inside the machinery). Their numeric reads resolve to the
+    -- same values.
+    local aliases = {}
+    local function scanAliases()
+        local newAliases = 0
+        visitast(ast, function(n)
+            if n.kind == Kind.AssignmentStatement and #n.lhs == 1
+                and n.lhs[1].kind == Kind.AssignmentVariable
+                and n.rhs[1] and n.rhs[1].kind == Kind.VariableExpression then
+                local src = n.rhs[1].symbol
+                local dst = n.lhs[1].symbol
+                if src == poolSym or aliases[src] then
+                    if dst ~= poolSym and not aliases[dst] then
+                        aliases[dst] = true
+                        newAliases = newAliases + 1
+                    end
+                end
+            elseif n.kind == Kind.LocalVariableDeclaration
+                and #n.symbols == 1 and #n.expressions == 1
+                and n.expressions[1].kind == Kind.VariableExpression then
+                local src = n.expressions[1].symbol
+                local dst = n.symbols[1]
+                if src == poolSym or aliases[src] then
+                    if dst ~= poolSym and not aliases[dst] then
+                        aliases[dst] = true
+                        newAliases = newAliases + 1
+                    end
+                end
+            end
+        end)
+        return newAliases
+    end
+    for _ = 1, 8 do
+        if scanAliases() == 0 then break end
+    end
+    visitast(ast, nil, function(n)
+        if readerSym and n.kind == Kind.FunctionCallExpression
+            and n.base.kind == Kind.VariableExpression
+            and n.base.symbol == readerSym and #n.args == 1
+            and n.args[1].kind == Kind.NumberExpression then
+            local e = poolLiteral((Lib.numval(n.args[1]) or 0) + readerOff, values)
+            if e then replaced = replaced + 1; return e end
+        end
+        if n.kind == Kind.IndexExpression
+            and n.base.kind == Kind.VariableExpression
+            and n.index.kind == Kind.NumberExpression then
+            local bs = n.base.symbol
+            if bs == poolSym or aliases[bs] then
+                local e = poolLiteral(Lib.numval(n.index), values)
+                if e then replaced = replaced + 1; return e end
+            end
+            local ct = constTables[bs]
+            if ct then
+                local e = poolLiteral(Lib.numval(n.index), ct)
+                if e then replaced = replaced + 1; return e end
+            end
+        end
+        return nil
+    end)
+    if replaced == 0 then return 0 end
+
+    -- 6. drop the preamble statements
+    for i = lastIdx, poolIdx, -1 do
+        stats[i] = Ast.NopStatement()
+    end
+    return replaced
 end
 
 return Lib

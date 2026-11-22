@@ -414,9 +414,8 @@ matExpr = function(fn, e, ctx, depth)
                 for _, en in ipairs(tbl.entries) do
                     if isKind(en, Kind.TableEntry) then
                         entries[#entries + 1] = Ast.TableEntry(matExpr(fn, en.value, ctx, depth + 1))
-                    elseif isKind(en, Kind.KeyedTableEntry) and isStrLit(en.key)
-                        and en.key.value == "n" then
-                        -- pack count: dropped
+                    elseif isKind(en, Kind.KeyedTableEntry) then
+                        -- pack count bookkeeping (key "n" or dynamic): dropped
                     else
                         entries[#entries + 1] = Ast.TableEntry(matExpr(fn, en.value, ctx, depth + 1))
                     end
@@ -708,6 +707,54 @@ local function matStatement(fn, st, ctx, out, stats, idx, edgeCondReads)
                     ::retDone::
                     elseif isKind(rhs, Kind.NilExpression) then
                         fn.returnInfo[ctx.blockId] = "void"
+                    elseif isKind(rhs, Kind.FunctionCallExpression)
+                        and isKind(rhs.base, Kind.VariableExpression)
+                        and rhs.base.symbol == M.unpackPacked then
+                        -- ret = unpack(t): the machine spread a packed table
+                        -- (or the vararg register) into the return register;
+                        -- resolve the packed source and record its entries
+                        local arg = rhs.args[1]
+                        if isKind(arg, Kind.VariableExpression) then
+                            local rk = regKeyOf(arg, M)
+                            if rk and keyId(rk) == fn.varargKey then
+                                fn.returnInfo[ctx.blockId] = Ast.TableConstructorExpression({
+                                    Ast.TableEntry(Ast.FunctionCallExpression(
+                                        Ast.VariableExpression(M.unpackPacked),
+                                        { Ast.VariableExpression(arg) })) })
+                            else
+                                local kid = rk and keyId(rk)
+                                local packed = nil
+                                local d = kid and ctx.defs[kid]
+                                if d and d.__kind == "call"
+                                    and isKind(d.expr, Kind.FunctionCallExpression)
+                                    and isKind(d.expr.base, Kind.VariableExpression)
+                                    and d.expr.base.symbol == M.pack then
+                                    packed = d.expr.args[1]
+                                end
+                                if not packed and kid then
+                                    packed = MAT.findPackDef(fn, kid)
+                                end
+                                if packed == nil then
+                                    -- keep the unpack call; matReturn knows how
+                                    -- to splice nested unpack calls
+                                    fn.returnInfo[ctx.blockId] = Ast.TableConstructorExpression({
+                                        Ast.TableEntry(Ast.FunctionCallExpression(
+                                            Ast.VariableExpression(M.unpackPacked),
+                                            { Ast.VariableExpression(arg) })) })
+                                elseif isKind(packed, Kind.TableConstructorExpression) then
+                                    fn.returnInfo[ctx.blockId] = packed
+                                else
+                                    -- pack(x): single value
+                                    fn.returnInfo[ctx.blockId] = Ast.TableConstructorExpression({
+                                        Ast.TableEntry(packed) })
+                                end
+                            end
+                        elseif isKind(arg, Kind.TableConstructorExpression) then
+                            fn.returnInfo[ctx.blockId] = arg
+                        else
+                            error("cffmat: unexpected return-unpack shape arg=" ..
+                                tostring(arg and arg.kind or "?"))
+                        end
                     else
                         error("cffmat: unexpected return-var assignment rhs=" ..
                             tostring(rhs and rhs.kind) ..

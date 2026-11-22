@@ -75,6 +75,28 @@ if okPool then print("[pool] resolved " .. tostring(poolN) .. " string reads") e
 pcall(function() S.inlineConstTables(ast) end)
 pcall(function() Lib.flattenDo(ast.body) end)
 pcall(function() Lib.foldConstants(ast) end)
+-- encrypted string pools (Weak/Cff presets ship a decoder closure that
+-- rewrites the pool in place): the materializer cannot execute it, so the
+-- static undo must run before block-graph analysis or machinery reads of the
+-- pool table / decoder symbol leak into the output
+local okES, errES = pcall(function() return select(2, S.undoEncryptStrings(ast)) end)
+print("[encstrings] " .. tostring(okES and errES or ("FAILED: " .. tostring(errES))))
+if okES then
+    pcall(function() Lib.resolveStringPool(ast) end)
+    pcall(function() Lib.foldConstants(ast) end)
+end
+pcall(function() S.undoAntiTamper(ast) end)
+-- last resort for exotic decoder variants: run the pool preamble in a
+-- sandbox and inline the decoded values
+do
+    local okX, nX = pcall(function() return Lib.executeStringPool(ast) end)
+    if okX and nX and nX > 0 then
+        print("[pool-exec] inlined " .. tostring(nX) .. " pool reads")
+        pcall(function() Lib.foldConstants(ast) end)
+    elseif not okX then
+        print("[pool-exec] FAILED: " .. tostring(nX))
+    end
+end
 
 local M = CffDec.analyze(ast)
 print("[cffdec] blocks=" .. (function()

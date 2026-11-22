@@ -42,12 +42,17 @@ for pair in "Weak:cffmain.lua" "Cff:cffmain.lua" "Vmify:vmdecomp.lua" "Medium:vm
 done
 
 echo "=== Strong ==="
+BASES="/home/z/my-project/work/charlie-prometheus/deliverables/deobfuscated/final_Strong.lua $OUT/deobfuscated_Strong.lua"
 ok=0
-for try in 1 2 3; do
-    $LJ compactfile.lua "$OUT/deobfuscated_Strong.lua" /tmp/strong_compact.lua vm >/dev/null 2>&1 || continue
-    if verify /tmp/strong_compact.lua; then
-        mv /tmp/strong_compact.lua "$OUT/deobfuscated_Strong.lua"; ok=1; break
-    fi
+for BASE in $BASES; do
+    [ -f "$BASE" ] || continue
+    for try in 1 2 3; do
+        $LJ compactfile.lua "$BASE" /tmp/strong_compact.lua >/dev/null 2>&1 || continue
+        if verify /tmp/strong_compact.lua; then
+            cp /tmp/strong_compact.lua "$OUT/deobfuscated_Strong.lua"; ok=1; break
+        fi
+    done
+    [ $ok = 1 ] && break
 done
 if [ $ok = 1 ]; then
     echo "written + verified ($(wc -l < "$OUT/deobfuscated_Strong.lua") lines)"

@@ -105,8 +105,12 @@ local function matchMachinery(F, M)
                         "keyval:", keyed and keyed.key and keyed.key.value or "-",
                         "nentries:", #tbl.entries)
                 end
-                if isKind(keyed, Kind.KeyedTableEntry) and isStrLit(keyed.key)
-                    and keyed.key.value == "n" then
+                -- pack candidate: `function(...) return {[<count key>] = cnt, ...} end`.
+                -- The count entry key may be the string "n" OR a dynamic
+                -- expression (machine variants index it through a helper
+                -- register); any KeyedTableEntry as the first entry marks the
+                -- bookkeeping slot, the rest is the packed vararg spread.
+                if isKind(keyed, Kind.KeyedTableEntry) then
                     M.pack = sym
                 else
                     M.unknown[#M.unknown + 1] = sym
