@@ -153,6 +153,7 @@ function Parser:new(settings)
 		tokens = {};
 		length = 0;
 		index = 0;
+		sourceSpansEnabled = settings ~= nil and settings.SourceSpans == true;
 	};
 
 	setmetatable(parser, self);
@@ -184,15 +185,21 @@ local function get(self)
 end
 
 local function is(self, kind, sourceOrN, n)
-	local token = peek(self, n);
-
+	-- hot path: token checks run millions of times on large inputs; resolve
+	-- the token index inline instead of calling peek()
 	local source = nil;
 	if(type(sourceOrN) == "string") then
 		source = sourceOrN;
 	else
 		n = sourceOrN;
 	end
-	n = n or 0;
+	local i = self.index + (n or 0) + 1;
+	local token;
+	if(i <= self.length) then
+		token = self.tokens[i];
+	else
+		token = Tokenizer.EOF_TOKEN;
+	end
 
 	if(token.kind == kind) then
 		if(source == nil or token.source == source) then
@@ -1155,6 +1162,11 @@ local spanProductions = {
 local function wrapSpanProduction(name)
 	local production = Parser[name]
 	Parser[name] = function(self, ...)
+		-- span tracking is only needed for SourceMap output; skip entirely
+		-- for the deobfuscator pipeline (a measurable win on large inputs)
+		if not self.sourceSpansEnabled then
+			return production(self, ...)
+		end
 		local firstIndex = self.index + 1
 		if name == "statement" then
 			while self.tokens[firstIndex]

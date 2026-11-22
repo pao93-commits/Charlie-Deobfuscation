@@ -1578,6 +1578,16 @@ function MAT.matNodes(fn, nodes)
             if node.invert then cond = Ast.NotExpression(cond) end
             local bodyS = MAT.matNodes(fn, node.bodyN)
             out[#out + 1] = Ast.RepeatStatement(cond, Ast.Block(bodyS))
+        elseif t == "loop" then
+            -- infinite loop: header stats run once per iteration, the header
+            -- condition is an INTERNAL branch (carried by bodyN), and the
+            -- exit happens via break statements inside the body
+            local pre = {}
+            for _, s in ipairs(MAT.matBlock(fn, node.condBlock)) do pre[#pre + 1] = s end
+            for _, s in ipairs(pre) do out[#out + 1] = s end
+            local bodyS = MAT.matNodes(fn, node.bodyN)
+            out[#out + 1] = Ast.WhileStatement(Ast.Block(bodyS),
+                Ast.BooleanExpression(true))
         elseif t == "for" then
             local sym = allocName(fn, node.varKid)
             fn.varSetFinal[node.varKid] = true

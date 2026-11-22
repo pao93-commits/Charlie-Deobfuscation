@@ -410,6 +410,12 @@ function VM.buildOpcodeMap(leaves, templates)
 		table.insert(groups[skel], name)
 		groupOf[name] = skel
 	end
+	-- NOTE: pairs() order varies per process, so when several templates share
+	-- one skeleton the chosen semantic (sem[1]) varies too. The dispatcher
+	-- decompile retries on failure (see regen2.sh) until a consistent
+	-- semantic assignment is found; sorting the groups is NOT correct here
+	-- because the positional opcode order, not the name order, decides the
+	-- true semantics.
 	local map = {}
 	local matchedGroups = {}
 	for id, body in pairs(leaves) do

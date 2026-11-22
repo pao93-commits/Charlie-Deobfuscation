@@ -37,14 +37,15 @@ end
 ----------------------------------------------------------------- walking
 
 -- iterate sub-expressions of an expression node (skips function literals)
+-- the field list is a module-level constant: these walkers run millions of
+-- times on large inputs, so per-call table allocation is measurable overhead
+local CHILD_EXPR_FIELDS = { "lhs", "rhs", "base", "index", "condition", "value",
+    "expression", "true_value", "false_value" }
 local function eachChildExpr(e, fn)
     if type(e) ~= "table" then return end
-    local k = e.kind
-    if k == Kind.FunctionLiteralExpression then return end
-    local fields = { "lhs", "rhs", "base", "index", "condition", "value",
-        "expression", "true_value", "false_value" }
-    for _, f in ipairs(fields) do
-        local c = e[f]
+    if e.kind == Kind.FunctionLiteralExpression then return end
+    for fi = 1, #CHILD_EXPR_FIELDS do
+        local c = e[CHILD_EXPR_FIELDS[fi]]
         if type(c) == "table" and c.kind then fn(c) end
     end
     if e.args then
@@ -61,17 +62,57 @@ local function eachChildExpr(e, fn)
     end
 end
 
--- collect symbols read by an expression (closure bodies skipped)
+-- collect symbols read by an expression (closure bodies skipped).
+-- iterative with an explicit stack: no per-call closure allocation, these
+-- run millions of times on large inputs
 local function collectReads(e, out, count)
     count = count or 0
     if type(e) ~= "table" then return count end
-    if isVar(e) then
-        out[e.symbol] = (out[e.symbol] or 0) + 1
-        return count + 1
+    local stack = { e }
+    local top = 1
+    while top > 0 do
+        local cur = stack[top]
+        stack[top] = nil
+        top = top - 1
+        if type(cur) == "table" then
+            if isVar(cur) then
+                out[cur.symbol] = (out[cur.symbol] or 0) + 1
+                count = count + 1
+            elseif cur.kind ~= Kind.FunctionLiteralExpression then
+                if cur.args then
+                    for ai = 1, #cur.args do
+                        top = top + 1
+                        stack[top] = cur.args[ai]
+                    end
+                end
+                if cur.expressions then
+                    for xi = 1, #cur.expressions do
+                        top = top + 1
+                        stack[top] = cur.expressions[xi]
+                    end
+                end
+                if cur.entries then
+                    for ei = 1, #cur.entries do
+                        local en = cur.entries[ei]
+                        if en.key then
+                            top = top + 1
+                            stack[top] = en.key
+                        end
+                        top = top + 1
+                        stack[top] = en.value
+                    end
+                end
+                for fi = 1, #CHILD_EXPR_FIELDS do
+                    local c = cur[CHILD_EXPR_FIELDS[fi]]
+                    if type(c) == "table" and c.kind then
+                        top = top + 1
+                        stack[top] = c
+                    end
+                end
+            end
+        end
     end
-    local n = count
-    eachChildExpr(e, function(c) n = collectReads(c, out, n) end)
-    return n
+    return count
 end
 
 -- is the expression free of calls/varargs (safe to reorder/duplicate)?
@@ -89,13 +130,146 @@ local function isPureExpr(e)
     return pure
 end
 
+-- hazard scan used when inlining a def whose RHS reads mutable state (table
+-- fields / globals): a statement subtree may invalidate such a read when it
+-- (a) writes a table field or a global, or (b) calls anything (a call can run
+-- arbitrary code that mutates the observed table/global). Nested bodies and
+-- function-literal bodies are included: any of them may execute in the window.
+local function collectHazardsIn(st, out)
+    if type(st) ~= "table" then return end
+    local k = st.kind
+    if k == Kind.AssignmentStatement or k == Kind.CompoundAddStatement
+        or k == Kind.CompoundSubStatement or k == Kind.CompoundMulStatement
+        or k == Kind.CompoundDivStatement or k == Kind.CompoundModStatement
+        or k == Kind.CompoundPowStatement or k == Kind.CompoundConcatStatement then
+        for _, l in ipairs(st.lhs or {}) do
+            if isKind(l, Kind.AssignmentIndexing) then out.indexWrite = true end
+            if isKind(l, Kind.AssignmentGlobalVariable) then out.globalWrite = true end
+        end
+    end
+    if k == Kind.FunctionCallStatement then out.call = true end
+    -- nested statement bodies
+    local bodies = {}
+    if k == Kind.IfStatement then
+        for _, ei in ipairs(st.elseifs or {}) do bodies[#bodies + 1] = ei.body end
+        if st.elsebody then bodies[#bodies + 1] = st.elsebody end
+        bodies[#bodies + 1] = st.body
+    elseif k == Kind.WhileStatement or k == Kind.RepeatStatement
+        or k == Kind.DoStatement
+        or k == Kind.ForStatement or k == Kind.ForInStatement
+        or k == Kind.LocalFunctionDeclaration then
+        bodies[#bodies + 1] = st.body
+    end
+    for _, b in ipairs(bodies) do
+        if type(b) == "table" and b.statements then
+            for _, s2 in ipairs(b.statements) do collectHazardsIn(s2, out) end
+        end
+    end
+    -- expressions (including function literal bodies)
+    local exprs = {}
+    if k == Kind.AssignmentStatement or k == Kind.CompoundAddStatement
+        or k == Kind.CompoundSubStatement or k == Kind.CompoundMulStatement
+        or k == Kind.CompoundDivStatement or k == Kind.CompoundModStatement
+        or k == Kind.CompoundPowStatement or k == Kind.CompoundConcatStatement then
+        for _, r in ipairs(st.rhs or {}) do exprs[#exprs + 1] = r end
+        for _, l in ipairs(st.lhs or {}) do
+            if isKind(l, Kind.AssignmentIndexing) then
+                exprs[#exprs + 1] = l.base
+                exprs[#exprs + 1] = l.index
+            end
+        end
+    elseif k == Kind.FunctionCallStatement then
+        exprs[#exprs + 1] = st.base
+        for _, a in ipairs(st.args or {}) do exprs[#exprs + 1] = a end
+    elseif k == Kind.LocalFunctionDeclaration then
+        for _, a in ipairs(st.args or {}) do exprs[#exprs + 1] = a end
+    elseif k == Kind.ReturnStatement then
+        for _, a in ipairs(st.args or {}) do exprs[#exprs + 1] = a end
+    elseif k == Kind.IfStatement then
+        exprs[#exprs + 1] = st.condition
+        for _, ei in ipairs(st.elseifs or {}) do exprs[#exprs + 1] = ei.condition end
+    elseif k == Kind.WhileStatement or k == Kind.RepeatStatement then
+        exprs[#exprs + 1] = st.condition
+    elseif k == Kind.ForStatement then
+        exprs[#exprs + 1] = st.initialValue
+        exprs[#exprs + 1] = st.finalValue
+        if st.incrementBy then exprs[#exprs + 1] = st.incrementBy end
+    elseif k == Kind.ForInStatement then
+        for _, x in ipairs(st.expressions or {}) do exprs[#exprs + 1] = x end
+    elseif k == Kind.LocalVariableDeclaration then
+        for _, x in ipairs(st.expressions or {}) do exprs[#exprs + 1] = x end
+    end
+    local function scanExpr(e)
+        if type(e) ~= "table" then return end
+        if e.kind == Kind.FunctionCallExpression
+            or e.kind == Kind.PassSelfFunctionCallExpression then
+            out.call = true
+        end
+        if e.kind == Kind.FunctionLiteralExpression then
+            for _, s2 in ipairs(e.body and e.body.statements or {}) do
+                collectHazardsIn(s2, out)
+            end
+            return
+        end
+        eachChildExpr(e, scanExpr)
+        if e.base and type(e.base) == "table" and e.base.kind then scanExpr(e.base) end
+        if e.index and type(e.index) == "table" and e.index.kind then scanExpr(e.index) end
+    end
+    for _, e in ipairs(exprs) do scanExpr(e) end
+end
+
+-- does this expression read mutable state (a table field or a global)? A def
+-- whose RHS has such reads may only be inlined across hazard-free statements
+local function hasVolatileRead(e)
+    if type(e) ~= "table" then return false end
+    local k = e.kind
+    if k == Kind.IndexExpression or k == Kind.GlobalVariableExpression then
+        return true
+    end
+    local found = false
+    eachChildExpr(e, function(c)
+        if not found and hasVolatileRead(c) then found = true end
+    end)
+    if not found and e.base and type(e.base) == "table" and e.base.kind then
+        found = hasVolatileRead(e.base)
+    end
+    if not found and e.index and type(e.index) == "table" and e.index.kind then
+        found = hasVolatileRead(e.index)
+    end
+    return found
+end
+
+-- expression-level walker for collectAssignsIn: module-level so the hot
+-- path allocates no closures per call (forward declaration: the scanner
+-- recurses back into collectAssignsIn for function-literal bodies)
+local collectAssignsIn
+local function scanExprAssigns(e, out)
+    if type(e) ~= "table" then return end
+    if e.kind == Kind.FunctionLiteralExpression then
+        for _, s2 in ipairs(e.body and e.body.statements or {}) do
+            collectAssignsIn(s2, out)
+        end
+        return
+    end
+    eachChildExpr(e, scanExprAssigns)
+end
+
 -- collect symbols ASSIGNED in a statement subtree (nested bodies AND nested
 -- function literals included: closures mutate upvalues when they run, so any
 -- assignment they contain is a potential interleaved write)
-local function collectAssignsIn(st, out)
+local COMPOUND_KINDS = nil  -- populated after Kind table is fully built
+local function isCompoundKind(k)
+    if COMPOUND_KINDS then return COMPOUND_KINDS[k] end
+    return k == Kind.AssignmentStatement or k == Kind.CompoundAddStatement
+        or k == Kind.CompoundSubStatement or k == Kind.CompoundMulStatement
+        or k == Kind.CompoundDivStatement or k == Kind.CompoundModStatement
+        or k == Kind.CompoundPowStatement or k == Kind.CompoundConcatStatement
+end
+
+collectAssignsIn = function(st, out)
     if type(st) ~= "table" then return end
     local k = st.kind
-    if k == Kind.AssignmentStatement then
+    if isCompoundKind(k) then
         for _, l in ipairs(st.lhs) do
             if isKind(l, Kind.AssignmentVariable) then
                 out[l.symbol] = true
@@ -131,7 +305,7 @@ local function collectAssignsIn(st, out)
     end
     -- expressions (including function literal bodies)
     local exprs = {}
-    if k == Kind.AssignmentStatement then
+    if isCompoundKind(k) then
         for _, r in ipairs(st.rhs) do exprs[#exprs + 1] = r end
     elseif k == Kind.FunctionCallStatement then
         exprs[#exprs + 1] = st.base
@@ -154,19 +328,7 @@ local function collectAssignsIn(st, out)
     elseif k == Kind.LocalVariableDeclaration then
         for _, x in ipairs(st.expressions or {}) do exprs[#exprs + 1] = x end
     end
-    local function scanExpr(e)
-        if type(e) ~= "table" then return end
-        if e.kind == Kind.FunctionLiteralExpression then
-            for _, s2 in ipairs(e.body and e.body.statements or {}) do
-                collectAssignsIn(s2, out)
-            end
-            return
-        end
-        eachChildExpr(e, scanExpr)
-        if e.base and type(e.base) == "table" and e.base.kind then scanExpr(e.base) end
-        if e.index and type(e.index) == "table" and e.index.kind then scanExpr(e.index) end
-    end
-    for _, e in ipairs(exprs) do scanExpr(e) end
+    for _, e in ipairs(exprs) do scanExprAssigns(e, out) end
 end
 
 -- collect symbols ASSIGNED in a statement subtree (nested bodies included,
@@ -361,10 +523,12 @@ local function replaceSymIn(st, sym, expr)
         bodies[#bodies + 1] = st.body
     elseif k == Kind.WhileStatement or k == Kind.RepeatStatement
         or k == Kind.DoStatement
-        or k == Kind.ForStatement or k == Kind.ForInStatement
-        or k == Kind.LocalFunctionDeclaration then
+        or k == Kind.ForStatement or k == Kind.ForInStatement then
         bodies[#bodies + 1] = st.body
     end
+    -- NOTE: LocalFunctionDeclaration bodies are deliberately NOT walked: a
+    -- closure body is call-time code, and a def-value substitution is only
+    -- valid for reads that observe the def in linear execution order
     for _, b in ipairs(bodies) do
         if type(b) == "table" and b.statements then
             for _, s2 in ipairs(b.statements) do replaceSymIn(s2, sym, expr) end
@@ -2313,7 +2477,14 @@ local function passInlineClassic(stats, ctx)
                 consumed = true
             elseif useCount == 1 and useSt and not ctx.closureReads[sym]
                 and not hasObject
-                and not (ctx.externalReads and ctx.externalReads[sym]) then
+                and not (ctx.externalReads and ctx.externalReads[sym])
+                and (function()
+                    -- the single use must be LINEAR: a read inside a closure
+                    -- body executes at call time and cannot be substituted
+                    local linR = {}
+                    collectStatReads(useSt, linR, true)
+                    return (linR[sym] or 0) > 0
+                end)() then
                 -- impure rhs: only into the immediately following statement's
                 -- own expressions (not nested bodies, not loop conditions)
                 local ok = true
@@ -2502,6 +2673,7 @@ local function analyzePurity(stats)
     local callDeps = {}   -- sym -> set of callee syms
     local globalCalls = {}-- sym -> set of global names called
     local upvalWrites = {}-- sym -> true (writes something from outside)
+    local upvalReads = {} -- fnSym -> { sym = true } upvalues the fn reads
     local localDefs = {}  -- fnSym -> calleeSym -> { rhs nodes } (defs inside
                           -- that function's body; rhs false = nil initializer)
 
@@ -2550,6 +2722,17 @@ local function analyzePurity(stats)
             end
             walkStats(child, e.body and e.body.statements or {}, ownSym or ownerSym)
             return
+        end
+        if ownerSym and k == Kind.VariableExpression and e.symbol then
+            -- an upvalue read observes mutable captured state: if that symbol
+            -- is assigned anywhere in the analyzed tree, the read result may
+            -- change between calls, so the function is not pure
+            local host2 = lookup(sc, e.symbol)
+            if host2 and host2.fnOwner ~= sc.fnOwner then
+                local ur = upvalReads[ownerSym] or {}
+                ur[e.symbol] = true
+                upvalReads[ownerSym] = ur
+            end
         end
         if ownerSym and (k == Kind.FunctionCallExpression
             or k == Kind.FunctionCallStatement) then
@@ -2799,6 +2982,12 @@ local function analyzePurity(stats)
     -- globals, or calls impure local functions
     local pure = {}
     for s2 in pairs(fns) do pure[s2] = true end
+    -- symbols assigned anywhere in the analyzed tree (closures included):
+    -- an upvalue read of one of these observes mutable state
+    local mutatedSyms = {}
+    for _, st2 in ipairs(stats) do
+        collectAssignsIn(st2, mutatedSyms)
+    end
     for _ = 1, 24 do
         local changed = false
         for s2 in pairs(fns) do
@@ -2810,6 +2999,19 @@ local function analyzePurity(stats)
                             .. " false: upvalWrites\n")
                     end
                 else
+                    for uv in pairs(upvalReads[s2] or {}) do
+                        if mutatedSyms[uv] then
+                            pure[s2] = false changed = true
+                            if os.getenv("DEOB_TRACE_PURITY") then
+                                io.stderr:write("[purity] " .. tostring(s2.name)
+                                    .. " false: mutated upvalue read "
+                                    .. tostring(uv.name) .. "\n")
+                            end
+                            break
+                        end
+                    end
+                end
+                if pure[s2] then
                     for g in pairs(globalCalls[s2] or {}) do
                         if not PURE_GLOBALS[g] then
                             pure[s2] = false changed = true
@@ -3081,7 +3283,14 @@ local function passInline(stats, ctx, frames, inBranch)
                 consumed = true
             elseif useCount == 1 and useSt and not ctx.closureReads[sym]
                 and not (ctx.externalReads and ctx.externalReads[sym])
-                and not hasObject then
+                and not hasObject
+                and (function()
+                    -- the single use must be LINEAR: a read inside a closure
+                    -- body executes at call time and cannot be substituted
+                    local linR = {}
+                    collectStatReads(useSt, linR, true)
+                    return (linR[sym] or 0) > 0
+                end)() then
                 if os.getenv("DEOB_TRACE_INLINE") == "2" then
                     io.stderr:write("[inline-1u] def of " .. tostring(sym.name) .. " at " .. i .. "\n")
                 end
@@ -3111,6 +3320,11 @@ local function passInline(stats, ctx, frames, inBranch)
                 collectReads(rhs, freeVars)
                 local why = nil
                 if freeVars[sym] then ok = false why = "self-update" end
+                -- a RHS that reads mutable state (table field / global) may only
+                -- cross statements that cannot invalidate the read: no table or
+                -- global writes, no calls. This is what keeps swap triples
+                -- (tmp = t[i]; t[i] = t[j]; t[j] = tmp) intact.
+                local volatileRhs = hasVolatileRead(rhs)
                 if ok then
                     local stop2 = (windowEnd or useIdx) - 1
                     for j2 = i + 1, stop2 do
@@ -3120,6 +3334,15 @@ local function passInline(stats, ctx, frames, inBranch)
                             if assigns2[fv] then ok = false why = "freevar-clobber" end
                         end
                         if assigns2[sym] then ok = false why = "sym-def-between" end
+                        if ok and volatileRhs then
+                            local hz = {}
+                            collectHazardsIn(stats[j2], hz)
+                            if hz.indexWrite or hz.globalWrite or hz.call then
+                                ok = false
+                                why = "volatile-read-hazard"
+                            end
+                        end
+                        if not ok then break end
                     end
                 end
                 -- downstream liveness: after the window (or if the window never
@@ -3129,11 +3352,13 @@ local function passInline(stats, ctx, frames, inBranch)
                         -- an unconditional def closes the window; everything
                         -- after reads the new value - safe
                     else
-                        -- precise path analysis over the continuation: sibling
-                        -- defs and loop re-definitions are honored by
-                        -- framesTouch (a read after a redefinition does not
-                        -- observe this def's value)
-                        if framesTouch(frames, sym, st, useSt) then
+                        if volatileRhs then
+                            -- the value flows into the continuation frames: a
+                            -- table/global write or call anywhere in there may
+                            -- invalidate the read, so keep the local
+                            ok = false
+                            why = "volatile-read-frames"
+                        elseif framesTouch(frames, sym, st, useSt) then
                             ok = false
                             why = "frames-touch"
                         end
@@ -3382,6 +3607,7 @@ local function passConstProp(stats, ctx, frames)
             -- something other than this literal)
             local readStmts = {}
             local windowEnd = nil
+            local hasClosureRead = false
             for j = i + 1, #stats do
                 local sj = stats[j]
                 local a2 = {}
@@ -3405,6 +3631,14 @@ local function passConstProp(stats, ctx, frames)
                 collectStatReads(sj, r2)
                 if (r2[sym] or 0) > 0 then
                     readStmts[#readStmts + 1] = sj
+                    -- a read that lives inside a closure body is call-time
+                    -- code: the closure may run after other defs, so the
+                    -- literal can be neither substituted there nor dropped
+                    local linR = {}
+                    collectStatReads(sj, linR, true)
+                    if (r2[sym] or 0) > (linR[sym] or 0) then
+                        hasClosureRead = true
+                    end
                 end
             end
             local canDrop = false
@@ -3472,6 +3706,12 @@ local function passConstProp(stats, ctx, frames)
                     canDrop = not liveOut
                 end
             end
+            if hasClosureRead then
+                -- a closure reads sym at call time: the def must stay (the
+                -- closure may observe a re-def or the literal itself) and the
+                -- literal must not be folded into the closure body
+                canDrop = false
+            end
             -- LEN-operand guard: a number/bool/nil literal can never be a
             -- valid # operand, so substituting it there can only create
             -- broken code (the machine's register choreography lost the
@@ -3500,6 +3740,15 @@ local function passConstProp(stats, ctx, frames)
                 end
                 for _, rst in ipairs(readStmts) do
                     if not lenBlocked then
+                    -- skip statements whose sym reads are all inside closure
+                    -- bodies (call-time code, may run after later defs)
+                    local fullR = {}
+                    collectStatReads(rst.cond or rst, fullR)
+                    local linR = {}
+                    collectStatReads(rst.cond or rst, linR, true)
+                    if (fullR[sym] or 0) > (linR[sym] or 0) then
+                        -- closure-only read entry: no substitution
+                    else
                     if os.getenv("DEOB_TRACE_CP") and tostring(sym.name) == os.getenv("DEOB_TRACE_CP") then
                         local UpT4 = require("prometheus.unparser")
                         local upT4 = UpT4:new({ LuaVersion = "Lua51", PrettyPrint = false })
@@ -3524,6 +3773,7 @@ local function passConstProp(stats, ctx, frames)
                         replaceSymIn(rst.cond, sym, fresh)
                     else
                         replaceSymIn(rst, sym, fresh)
+                    end
                     end
                     end
                 end
@@ -3730,6 +3980,10 @@ end
 ----------------------------------------------------------------- P2d: swap / merge
 
 -- t = x; x = e; y = t   =>   y, x = x, e        (old-value save idiom)
+-- tmp = E1; X = E2; Y = tmp  =>  Y, X = E1, E2   (generalized: X and Y may be
+--                                                 index targets, E1 == X,
+--                                                 Y == E2; multi-assign keeps
+--                                                 the read-before-write order)
 -- a = e; b = e          =>   a, b = e           (same-rhs merge, pure e)
 local function passSwap(stats, ctx, frames)
     __tracePass("passSwap", stats)
@@ -3743,6 +3997,41 @@ local function passSwap(stats, ctx, frames)
     local function single(st)
         return isKind(st, Kind.AssignmentStatement) and #st.lhs == 1 and #st.rhs == 1
             and isKind(st.lhs[1], Kind.AssignmentVariable)
+    end
+    local function singleAny(st)
+        return isKind(st, Kind.AssignmentStatement) and #st.lhs == 1 and #st.rhs == 1
+            and (isKind(st.lhs[1], Kind.AssignmentVariable)
+                or isKind(st.lhs[1], Kind.AssignmentIndexing))
+    end
+    -- structural equality restricted to the shapes that may appear in a swap
+    -- triple (variables by symbol identity, index chains, literals)
+    local function sameExpr(a, b)
+        if type(a) ~= "table" or type(b) ~= "table" then return a == b end
+        if a == b then return true end
+        local k = a.kind
+        if k ~= b.kind then return false end
+        if isVar(a) then return a.symbol == b.symbol end
+        if k == Kind.IndexExpression or k == Kind.AssignmentIndexing then
+            return sameExpr(a.base, b.base) and sameExpr(a.index, b.index)
+        end
+        if k == Kind.NumberExpression or k == Kind.StringExpression
+            or k == Kind.BooleanExpression or k == Kind.NilExpression then
+            return a.value == b.value
+        end
+        return false
+    end
+    -- s1 may be a 1:1 local declaration or a single-variable assignment
+    local function defOf(st)
+        if type(st) ~= "table" then return nil end
+        if isKind(st, Kind.AssignmentStatement) and #st.lhs == 1 and #st.rhs == 1
+            and isKind(st.lhs[1], Kind.AssignmentVariable) then
+            return st.lhs[1].symbol, st.rhs[1]
+        end
+        if isKind(st, Kind.LocalVariableDeclaration)
+            and #st.symbols == 1 and #(st.expressions or {}) == 1 then
+            return st.symbols[1], st.expressions[1]
+        end
+        return nil
     end
     local i = 1
     while i <= #stats do
@@ -3772,7 +4061,7 @@ local function passSwap(stats, ctx, frames)
                     local e = s2.rhs[1]
                     local eReads = {}
                     collectReads(e, eReads)
-                    if not eReads[t] then
+                    if not eReads[t] and not ctx.closureReads[t] then
                         -- t's value flows only into s3
                         local fReads = frameCount(frames)
                         local other = 0
@@ -3790,6 +4079,52 @@ local function passSwap(stats, ctx, frames)
                             local newSt = Ast.AssignmentStatement(
                                 { s3.lhs[1], s2.lhs[1] },
                                 { Ast.VariableExpression(x), e })
+                            stats[i] = newSt
+                            table.remove(stats, i + 1)
+                            table.remove(stats, i + 1)
+                            changed = true
+                            goto continue
+                        end
+                    end
+                end
+            end
+        end
+        -- generalized swap triple with index targets:
+        --   tmp = E1 ; X = E2 ; Y = tmp   where E1 == X and Y == E2
+        --   =>   Y, X = E1, E2
+        -- multi-assign evaluates both RHS before any write, which preserves the
+        -- exact read-before-write choreography of the triple
+        do
+            local s3 = stats[i + 2]
+            local t, e1 = defOf(s1)
+            if t and s2 and singleAny(s2) and s3 and singleAny(s3) then
+                local xN = s2.lhs[1]
+                local yN = s3.lhs[1]
+                local e2 = s2.rhs[1]
+                local pureChain = isPureExpr(e1) and isPureExpr(e2)
+                if pureChain
+                    and isVar(s3.rhs[1]) and s3.rhs[1].symbol == t
+                    and sameExpr(e1, xN) and sameExpr(yN, e2)
+                    and not sameExpr(xN, yN) then
+                    local eReads = {}
+                    collectReads(e2, eReads)
+                    local e1Reads = {}
+                    collectReads(e1, e1Reads)
+                    if not eReads[t] and not e1Reads[t] and not ctx.closureReads[t] then
+                        -- t's value flows only into s3
+                        local other = 0
+                        for j = i + 3, #stats do
+                            local r2 = {}
+                            collectStatReads(stats[j], r2)
+                            other = other + (r2[t] or 0)
+                            local a2 = {}
+                            collectLinearAssigns(stats[j], a2, true)
+                            if a2[t] then break end
+                        end
+                        if other == 0 and not framesTouch(frames, t) then
+                            local newSt = Ast.AssignmentStatement(
+                                { s3.lhs[1], s2.lhs[1] },
+                                { e1, e2 })
                             stats[i] = newSt
                             table.remove(stats, i + 1)
                             table.remove(stats, i + 1)

@@ -145,6 +145,7 @@ function Unparser:emitChild(e, reqPrec, tabbing)
         if(e.isParenthesizedExpression) then
                 local inner = stripParen(e);
                 if(inner.kind == AstKind.FunctionCallExpression
+                        or inner.kind == AstKind.PassSelfFunctionCallExpression
                         or inner.kind == AstKind.VarargExpression) then
                         return "(" .. self:unparseExpression(inner, tabbing) .. ")";
                 end
@@ -583,6 +584,7 @@ function Unparser:unparseExpression(expression, tabbing)
         if expression.isParenthesizedExpression then
                 local inner = stripParen(expression);
                 if(inner.kind == AstKind.FunctionCallExpression
+                        or inner.kind == AstKind.PassSelfFunctionCallExpression
                         or inner.kind == AstKind.VarargExpression) then
                         return "(" .. self:unparseExpression(inner, tabbing) .. ")";
                 end

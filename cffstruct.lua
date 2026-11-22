@@ -730,6 +730,31 @@ function SS.classifyLoop(fn, H, hdr, prevId)
             bodyN = bodyNodes, exitId = e.B, chainBlocks = chain2,
         }, e.B
     end
+    if e and e.type == "cond" and hdr.body[e.A] and hdr.body[e.B] then
+        -- both conditional targets stay inside the loop: the header condition
+        -- is an internal branch, not the exit test (classic mid-body break
+        -- shape: `while true do local i, j = s:find(...); if not i then
+        -- ... break end ... end`). Emit an infinite loop whose body carries
+        -- the branch; the exit is the break block(s) inside.
+        local thenNodes, elseNodes
+        local okA, errA = pcall(function()
+            thenNodes = buildTree(fn, e.A, {}, { header = H, bodySet = hdr.body }, C)
+        end)
+        local okB, errB = pcall(function()
+            elseNodes = buildTree(fn, e.B, {}, { header = H, bodySet = hdr.body }, C)
+        end)
+        if okA and okB then
+            local ifNode = {
+                t = "if", condBlock = C, c = e.c,
+                thenN = thenNodes, elseN = elseNodes,
+            }
+            return { t = "loop", condBlock = C, bodyN = { ifNode } }, nil
+        end
+        if os.getenv("DEOB_DEBUG") then
+            print("DEBUG loop-in-loop build failed", tostring(errA), tostring(errB))
+        end
+        -- fall through to the standard classification attempts
+    end
     if e and e.type == "cond" then
         -- for-in shape: check block starts with the iterator call
         local iterStat, iterCall
@@ -1411,6 +1436,14 @@ function SS.buildForIn(fn, H, C, e, prevId, hdr, iterStat, iterCall)
             local bk = keyId(regKeyOf(d, M))
             if defs[bk] then return resolveSetup(bk, depth + 1) end
         end
+        -- register holds a creator table {CALL} built from one expanding
+        -- call: the for-in protocol consumes the call's returns directly
+        -- (T[1] = iter, T[2] = state, T[3] = ctrl), so emit the call itself
+        if isKind(d, Kind.TableConstructorExpression)
+            and #d.entries == 1 and isKind(d.entries[1], Kind.TableEntry)
+            and isKind(d.entries[1].value, Kind.FunctionCallExpression) then
+            return { __callReturn = d.entries[1].value, __retIdx = 1 }
+        end
         return cloneExpr(d)
     end
 
@@ -1435,9 +1468,13 @@ function SS.buildForIn(fn, H, C, e, prevId, hdr, iterStat, iterCall)
                 and a.__callReturn == b.__callReturn
         end
         if type(iterExpr) == "table" and iterExpr.__callReturn
-            and sameCall(iterExpr, stateExpr) and sameCall(iterExpr, ctrlExpr)
-            and iterExpr.__retIdx == 1 and stateExpr.__retIdx == 2
-            and ctrlExpr.__retIdx == 3 then
+            and iterExpr.__retIdx == 1
+            and (sameCall(iterExpr, stateExpr) and sameCall(iterExpr, ctrlExpr)
+                or (stateExpr == nil or stateExpr.__callReturn == nil)
+                    and (ctrlExpr == nil or ctrlExpr.__callReturn == nil)) then
+            -- either the full F[1]/F[2]/F[3] expansion of ONE call, or the
+            -- creator-table form {CALL} (T[i] = i-th return): both reconstruct
+            -- to `for ... in CALL do`
             callExpr = iterExpr.__callReturn
             iterExpr = nil
             stateExpr = nil
@@ -1517,6 +1554,22 @@ function SS.buildForIn(fn, H, C, e, prevId, hdr, iterStat, iterCall)
     -- register arguments against the pre block (loop-var slots are shared
     -- with setup registers, so resolveRegExpr cannot see their setup values)
     if callExpr then
+        -- the call's BASE register shares a slot with the creator table
+        -- (register reuse); resolve it through the setup defs so the generic
+        -- block-wide def search cannot pick the table construction instead
+        if isKind(callExpr.base, Kind.VariableExpression) then
+            local bk = keyId(regKeyOf(callExpr.base, M))
+            if bk then
+                local okB, d2 = pcall(resolveSetup, bk)
+                if okB and type(d2) == "table" then
+                    if d2.__callReturn then
+                        callExpr.base = d2.__callReturn.base
+                    elseif d2.kind then
+                        callExpr.base = d2
+                    end
+                end
+            end
+        end
         local preBlk = (prevId and blocks[prevId]) or blocks[H]
         if preBlk then
             local posMap = {}

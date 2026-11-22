@@ -18,7 +18,10 @@ RULES = [
     (r"\\x[0-9a-fA-F]{2}", "hex-escaped string data"),
     (r"\\[0-9]{3}", "octal-escaped string data"),
     (r"\bLPH_[A-Za-z0-9]+", "LPH obfuscator labels"),
-    (r"\bwhile\s+true\s+do\b", "while true dispatch loop"),
+    # `while true do` alone is legitimate user code (mid-body break loops);
+    # flag only the dispatcher idiom: a state variable compared against
+    # consecutive numeric literals inside the loop head region
+    (r"\bwhile\s+true\s+do\b(?s:.{0,400}?\bif\s+\w+\s*[<>=]=?\s*\d+\s*then)", "while-true dispatcher (numeric state)"),
     (r"::\w+::", "goto label (dispatcher)"),
     (r"\bgoto\s+\w+", "goto statement (dispatcher)"),
     (r"\bEnum\b", "Roblox Enum probing"),
