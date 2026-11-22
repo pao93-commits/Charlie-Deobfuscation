@@ -251,7 +251,10 @@ local function scanExprAssigns(e, out)
         end
         return
     end
-    eachChildExpr(e, scanExprAssigns)
+    -- eachChildExpr invokes the callback with the child only; bind `out`
+    -- explicitly or the recursion reaches collectAssignsIn with a nil sink
+    -- and crashes on the first assignment inside a nested closure
+    eachChildExpr(e, function(c) scanExprAssigns(c, out) end)
 end
 
 -- collect symbols ASSIGNED in a statement subtree (nested bodies AND nested
@@ -689,7 +692,58 @@ end
 -- linear def (respecting statement and nesting order) is live-in from the
 -- parent -> its defs in this closure are observable writes
 local function scanUpvals(stats, seenDefs, params2, ext2)
+    -- symbols DECLARED anywhere in this body (params, local decls, for
+    -- headers, local functions): writes to anything else are UPVALUE writes
+    -- whose effect is observable by the outer scopes and sibling closures
+    -- (e.g. a `reset` closure that only assigns `sum = 0` has no reads of
+    -- `sum` at all — the write must still be kept)
+    local declared = {}
+    for s3 in pairs(params2 or {}) do declared[s3] = true end
+    local function noteDeclared(sts)
+        for _, st in ipairs(sts) do
+            local k = st.kind
+            if k == Kind.LocalVariableDeclaration then
+                for _, s4 in ipairs(st.symbols or {}) do declared[s4] = true end
+            elseif k == Kind.ForStatement then
+                if st.symbol then declared[st.symbol] = true end
+            elseif k == Kind.ForInStatement then
+                for _, s4 in ipairs(st.symbols or {}) do declared[s4] = true end
+            elseif k == Kind.LocalFunctionDeclaration then
+                if st.symbol then declared[st.symbol] = true end
+            elseif k == Kind.FunctionLiteralExpression then
+                for _, p4 in ipairs(st.args or {}) do
+                    if isVar(p4) then declared[p4.symbol] = true end
+                end
+            end
+            local bodies2 = {}
+            if k == Kind.IfStatement then
+                for _, ei in ipairs(st.elseifs or {}) do
+                    bodies2[#bodies2 + 1] = ei.body
+                end
+                if st.elsebody then bodies2[#bodies2 + 1] = st.elsebody end
+                bodies2[#bodies2 + 1] = st.body
+            elseif k == Kind.WhileStatement or k == Kind.RepeatStatement
+                or k == Kind.DoStatement or k == Kind.ForStatement
+                or k == Kind.ForInStatement or k == Kind.LocalFunctionDeclaration then
+                bodies2[#bodies2 + 1] = st.body
+            end
+            for _, b2 in ipairs(bodies2) do
+                if type(b2) == "table" and b2.statements then
+                    noteDeclared(b2.statements)
+                end
+            end
+        end
+    end
+    noteDeclared(stats)
+    local function noteUpvalWrites(st)
+        local writes = {}
+        collectAssignsIn(st, writes)
+        for s3 in pairs(writes) do
+            if not declared[s3] then ext2[s3] = true end
+        end
+    end
     for _, st in ipairs(stats) do
+        noteUpvalWrites(st)
         local own = {}
         collectStatReads(st, own, true)
         for s3 in pairs(own) do
@@ -915,17 +969,45 @@ local function framesTouch(frames, sym, skipSt, skipSt2)
     while f and not definedAll and not readD do
         if f.wrap then
             local body = f.wrap.body and f.wrap.body.statements or {}
-            readD, definedAll = seqTouch(body, sym, readD, definedAll, skipSt,
-                skipSt2)
-            if os.getenv("DEOB_TRACE_FT") then
-                io.stderr:write("[ft] wrap scan -> readD=" .. tostring(readD)
-                    .. " definedAll=" .. tostring(definedAll)
-                    .. " bodyN=" .. tostring(#body) .. "\n")
+            -- positional wrap scan: a def inside a loop body is followed by
+            -- (1) the rest of THIS iteration, (2) the condition, (3) the body
+            -- prefix of the NEXT iteration. The old whole-body scan ran the
+            -- body prefix BEFORE the condition, so a body redefinition (e.g.
+            -- `len = #s` at the loop tail with `len = (c == " ")` earlier in
+            -- the body) masked the condition read and killed the tail def.
+            local defIdx, skip2Idx = nil, nil
+            for bi, bst in ipairs(body) do
+                if bst == skipSt then defIdx = bi end
+                if bst == skipSt2 then skip2Idx = bi end
             end
-            if f.cond and not definedAll then
-                local condRd = {}
-                collectReads(f.cond, condRd)
-                if condRd[sym] then readD = true end
+            if defIdx then
+                local suffix = {}
+                for bi = defIdx + 1, #body do
+                    if bi ~= skip2Idx then suffix[#suffix + 1] = body[bi] end
+                end
+                readD, definedAll = seqTouch(suffix, sym, readD, definedAll)
+                if f.cond and not definedAll then
+                    local condRd = {}
+                    collectReads(f.cond, condRd)
+                    if condRd[sym] then readD = true end
+                end
+                if not definedAll and not readD then
+                    local prefix = {}
+                    for bi = 1, defIdx - 1 do
+                        if bi ~= skip2Idx then prefix[#prefix + 1] = body[bi] end
+                    end
+                    readD, definedAll = seqTouch(prefix, sym, readD, definedAll)
+                end
+            else
+                -- def not at the top level of this body (nested block):
+                -- conservative legacy whole-body scan
+                readD, definedAll = seqTouch(body, sym, readD, definedAll, skipSt,
+                    skipSt2)
+                if f.cond and not definedAll then
+                    local condRd = {}
+                    collectReads(f.cond, condRd)
+                    if condRd[sym] then readD = true end
+                end
             end
         end
         if f.preCond and not definedAll and not readD then
@@ -2258,6 +2340,21 @@ local function passWhileCond(stats)
             end
             if K > 0 then
                 local tailStart = #body - K + 1
+                -- the fold only handles simple single-variable tail defs;
+                -- any other statement shape (call statements, indexed writes,
+                -- multi-assigns) in the matched tail bails out of the fold
+                local shapeOk = true
+                for bi = tailStart, #body do
+                    local bst = body[bi]
+                    if not (bst.kind == Kind.AssignmentStatement and #bst.lhs == 1
+                        and bst.lhs[1].kind == Kind.AssignmentVariable
+                        and bst.lhs[1].symbol
+                        and bst.rhs[1] and bst.rhs[1].kind) then
+                        shapeOk = false
+                        break
+                    end
+                end
+                if shapeOk then
                 -- boolean (comparison) defs in the tail = short-circuit components
                 local comps = {}
                 local tailSyms = {}
@@ -2383,6 +2480,7 @@ local function passWhileCond(stats)
                         changed = true
                         si = si - 1 -- rescan this position
                     end
+                end
                 end
             end
         end
@@ -4622,11 +4720,36 @@ function C.compactList(stats, ctx, frames, inBranch)
     -- loops)
     if not C.vmMode and not os.getenv("DEOB_NO_P01") then
         for _ = 1, 8 do
-            local c1 = passNumericFor(stats)
-            local c2 = passWhileCond(stats)
-            local c3 = passLenCopyRepair(stats)
-            local c4 = passEmptyIf(stats)
-            local c5 = passRepeatCond(stats, ctx)
+            local c1 = false
+            if not os.getenv("DEOB_NO_NUMFOR") then
+                c1 = passNumericFor(stats)
+            end
+            if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(stats, "P01a-numFor") end
+            local c2 = false
+            if not os.getenv("DEOB_NO_WCOND") then
+                c2 = passWhileCond(stats)
+            end
+            if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(stats, "P01b-whileCond") end
+            local c3 = false
+            if not os.getenv("DEOB_NO_LREP") then
+                c3 = passLenCopyRepair(stats)
+            end
+            if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(stats, "P01c-lenRepair") end
+            local c4 = false
+            if not os.getenv("DEOB_NO EIF") then
+                c4 = passEmptyIf(stats)
+            end
+            if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(stats, "P01d-emptyIf") end
+            local c5 = false
+            if not os.getenv("DEOB_NO_RCOND") then
+                c5 = passRepeatCond(stats, ctx)
+            end
+            if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(stats, "P01e-repeatCond") end
+            if os.getenv("DEOB_COMPACT_PROBE") then
+                probeFns2(stats, "P01 c1=" .. tostring(c1) .. " c2=" .. tostring(c2)
+                    .. " c3=" .. tostring(c3) .. " c4=" .. tostring(c4)
+                    .. " c5=" .. tostring(c5))
+            end
             if not (c1 or c2 or c3 or c4 or c5) then break end
         end
     end
@@ -4657,15 +4780,25 @@ function C.compactList(stats, ctx, frames, inBranch)
                 if passInline(stats, ctx, frames, inBranch) then c = true end
             else
                 if passInline(stats, ctx, frames, inBranch) then c = true end
-                if passCopyProp(stats, ctx, frames) then c = true end
-                if passCopyForward(stats, ctx, frames) then c = true end
-                if passConstProp(stats, ctx, frames) then c = true end
+                if os.getenv("DEOB_COMPACT_PROBE") then
+                    probeFns2(stats, "P2-inline")
+                end
+                if not os.getenv("DEOB_NO_CP") and passCopyProp(stats, ctx, frames) then c = true end
+                if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(stats, "P2b-copyProp") end
+                if not os.getenv("DEOB_NO_CF") and passCopyForward(stats, ctx, frames) then c = true end
+                if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(stats, "P2c-copyFwd") end
+                if not os.getenv("DEOB_NO_CPROP") and passConstProp(stats, ctx, frames) then c = true end
+                if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(stats, "P2d-constProp") end
                 if not C.disableStringMethods and not os.getenv("DEOB_NO_STRM") then
                     if passStringMethods(stats) then c = true end
                 end
-                if passFnProxy(stats, ctx, frames) then c = true end
-                if passSwap(stats, ctx, frames) then c = true end
-                if passForinCopies(stats, ctx, frames) then c = true end
+                if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(stats, "P2e-strMethods") end
+                if not os.getenv("DEOB_NO_FNP") and passFnProxy(stats, ctx, frames) then c = true end
+                if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(stats, "P2f-fnProxy") end
+                if not os.getenv("DEOB_NO_SWAP") and passSwap(stats, ctx, frames) then c = true end
+                if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(stats, "P2g-swap") end
+                if not os.getenv("DEOB_NO_FIC") and passForinCopies(stats, ctx, frames) then c = true end
+                if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(stats, "P2h-forinCopies") end
             end
             if not c then break end
         end
@@ -5433,29 +5566,161 @@ end
 
 -- compact a whole materialized function (top-level statement list)
 function C.compact(statements)
+    if os.getenv("DEOB_COMPACT_PROBE") then
+        local function probeFns(tag)
+            local names = {}
+            for _, st in ipairs(statements) do
+                if st.kind == Kind.AssignmentStatement and #st.lhs >= 1
+                    and st.rhs[1] and st.rhs[1].kind == Kind.FunctionLiteralExpression then
+                    names[#names + 1] = tostring(st.lhs[1].symbol and st.lhs[1].symbol.name)
+                end
+            end
+            print("[compact-probe] " .. tag .. " fns=" .. #names
+                .. " [" .. table.concat(names, ",") .. "]")
+        end
+        probeFns("entry")
+        local _probe = probeFns
+    end
     local closureReads = {}
     for _, st in ipairs(statements) do
         collectClosureReads(st, closureReads)
     end
-    local pureOk, pureFns, pureAlias = pcall(analyzePurity, statements)
+    if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "after-closureReads") end
+    if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "pre-purity") end
+    local pureOk, pureFns, pureAlias = false, nil, nil
+    if not os.getenv('DEOB_NO_PURITY') then
+        pureOk, pureFns, pureAlias = true, nil, nil
+        if os.getenv('DEOB_PURITY_RAW') then
+            pureFns, pureAlias = analyzePurity(statements)
+            pureOk = true
+        else
+            pureOk, pureFns, pureAlias = pcall(analyzePurity, statements)
+        end
+    end
+    if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "post-purity") end
+    if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "after-purity") end
     C.compactList(statements, { closureReads = closureReads,
         pureFns = pureOk and { p = pureFns, a = pureAlias } or nil,
         refreshPurity = statements }, nil, false)
+    if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "after-compactList") end
     pcall(function() C.unwrapMain(statements) end)
+    if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "after-unwrapMain") end
     pcall(C.localizeAll, statements)
+    if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "after-localizeAll") end
     -- structural cleanup: merge machine function splits and drop dead
     -- spill declarations (iterate: merging opens new dead locals)
     for _ = 1, 4 do
         local c1 = pcall(passAliasMerge, statements) and passAliasMerge(statements)
+        if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "it-aliasMerge") end
         local c2 = passDeadLocals(statements)
+        if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "it-deadLocals") end
         local c3 = passBreakElse(statements)
+        if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "it-breakElse") end
         local c4 = pcall(passRescopePool, statements) and passRescopePool(statements)
+        if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "it-rescopePool") end
         local c5 = pcall(passFnDecl, statements) and passFnDecl(statements)
+        if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "it-fnDecl") end
         local c6 = pcall(passElseIfMerge, statements) and passElseIfMerge(statements)
+        if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "it-elseIfMerge") end
+        if os.getenv("DEOB_COMPACT_PROBE") then
+            probeFns2(statements, "iter c1=" .. tostring(c1) .. " c2=" .. tostring(c2)
+                .. " c3=" .. tostring(c3) .. " c4=" .. tostring(c4)
+                .. " c5=" .. tostring(c5) .. " c6=" .. tostring(c6))
+        end
         if not (c1 or c2 or c3 or c4 or c5 or c6) then break end
     end
     pcall(C.localizeAll, statements)
+    if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "final") end
     return statements
+end
+
+function probeFns2(statements, tag)
+    local names = {}
+    for si, st in ipairs(statements) do
+        if st.kind == Kind.AssignmentStatement then
+            for ri, r2 in ipairs(st.rhs) do
+                if r2 and r2.kind == Kind.FunctionLiteralExpression then
+                    names[#names + 1] = tostring(st.lhs[ri] and st.lhs[ri].symbol
+                        and st.lhs[ri].symbol.name) .. "@" .. si
+                end
+            end
+        elseif st.kind == Kind.LocalVariableDeclaration then
+            for ri, r2 in ipairs(st.expressions) do
+                if r2 and r2.kind == Kind.FunctionLiteralExpression then
+                    names[#names + 1] = "L:" .. tostring(st.symbols[ri]
+                        and st.symbols[ri].name) .. "@" .. si
+                end
+            end
+        end
+    end
+    -- search for the tokenizer's distinctive string anywhere in the tree
+    local found = false
+    local seenW = {}
+    local function walkE(e)
+        if type(e) ~= "table" or found then return end
+        if seenW[e] then return end
+        seenW[e] = true
+        if e.kind == Kind.StringExpression and e.value == "bad char at " then
+            found = true
+        end
+        for k, v in pairs(e) do
+            if k ~= "kind" and type(v) == "table" then
+                if v.kind then walkE(v)
+                else
+                    for _, it in ipairs(v) do
+                        if type(it) == "table" then walkE(it) end
+                    end
+                end
+            end
+        end
+    end
+    -- count sound loop-tail defs: AssignmentStatement `sym = #expr` directly
+    -- inside a WhileStatement body whose condition reads sym
+    local tails, tailsSound = 0, 0
+    local function checkLoops(sts)
+        for _, st2 in ipairs(sts) do
+            if st2.kind == Kind.WhileStatement then
+                local condRd = {}
+                pcall(function() collectReads(st2.condition, condRd) end)
+                for _, bs in ipairs(st2.body and st2.body.statements or {}) do
+                    if bs.kind == Kind.AssignmentStatement and #bs.lhs == 1
+                        and bs.lhs[1].kind == Kind.AssignmentVariable
+                        and bs.rhs[1] and bs.rhs[1].kind == Kind.LenExpression then
+                        tails = tails + 1
+                        if condRd[bs.lhs[1].symbol] then tailsSound = tailsSound + 1 end
+                    end
+                end
+            elseif st2.kind == Kind.IfStatement then
+                pcall(function()
+                    checkLoops(st2.body.statements or {})
+                    if st2.elsebody then checkLoops(st2.elsebody.statements or {}) end
+                    for _, ei in ipairs(st2.elseifs or {}) do checkLoops(ei.body.statements or {}) end
+                end)
+            elseif st2.kind == Kind.WhileStatement or st2.kind == Kind.RepeatStatement
+                or st2.kind == Kind.ForStatement or st2.kind == Kind.ForInStatement
+                or st2.kind == Kind.DoStatement or st2.kind == Kind.LocalFunctionDeclaration then
+                pcall(function() checkLoops(st2.body.statements or {}) end)
+            elseif st2.kind == Kind.AssignmentStatement then
+                for _, r3 in ipairs(st2.rhs or {}) do
+                    if r3.kind == Kind.FunctionLiteralExpression then
+                        pcall(function() checkLoops(r3.body.statements or {}) end)
+                    end
+                end
+            elseif st2.kind == Kind.LocalVariableDeclaration then
+                for _, r3 in ipairs(st2.expressions or {}) do
+                    if r3.kind == Kind.FunctionLiteralExpression then
+                        pcall(function() checkLoops(r3.body.statements or {}) end)
+                    end
+                end
+            end
+        end
+    end
+    pcall(function() checkLoops(statements) end)
+    for _, st in ipairs(statements) do walkE(st) end
+    print("[compact-probe] " .. tag .. " fns=" .. #names
+        .. " tok=" .. tostring(found)
+        .. " tails=" .. tails .. "/" .. tailsSound
+        .. " [" .. table.concat(names, ",") .. "]")
 end
 
 -- conservative variant for the VM-decompiler path: no P3 global-proxy pass
@@ -5488,4 +5753,6 @@ function C.compactVM(statements, raw)
 end
 
 C.analyzePurity = analyzePurity
+C.collectClosureReadsForTest = collectClosureReads
+C.analyzePurityForTest = analyzePurity
 return C

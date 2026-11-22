@@ -17,16 +17,23 @@ Each source was obfuscated with upstream Prometheus (seed 42) at all six
 presets (Strong = 1.08 MB from 433 lines) and driven through the two-phase
 pipeline (raw devirtualization -> compactfile).
 
-## Bugs found by the stress run and FIXED in this session
+## Session 3 (current): bugs found by the stress runs and FIXED
 
 | # | Bug | Fix |
 |---|-----|-----|
-| 1 | Truncation paren `return (s:gsub(...))` lost at PARSE->unparse round-trip: the parser marks `Q:gsub(...)` as `PassSelfFunctionCallExpression`, and the unparser's paren-preservation only covered `FunctionCallExpression`/`VarargExpression` -> extra multiple-return value leaked into callers (camelToSnake printed 2 values) | prometheus-src `unparser.lua`: preserve recorded parens around `PassSelfFunctionCallExpression` too (both `emitChild` and `unparseExpression`) |
-| 2 | Unsound inline across table writes: `tmp = t[i]; t[i] = t[j]; t[j] = tmp` had `tmp` inlined across the write `t[i] = t[j]` (the def RHS reads a table field; intervening table writes invalidate it) -> quicksort produced unsorted output | compact.lua: new `collectHazardsIn`/`hasVolatileRead` walkers; volatile-RHS inlines refuse across index/global writes and calls (`volatile-read-hazard`), and refuse when the value flows into continuation frames (`volatile-read-frames`) |
-| 3 | Same unsoundness lost compactness: swap triples stayed as 3 statements | compact.lua `passSwap`: generalized swap-triple rewrite `tmp = E1; X = E2; Y = tmp  =>  Y, X = E1, E2` (multi-assign keeps read-before-write order; X/Y may be index targets; structural `sameExpr` with symbol identity) |
-| 4 | Const-prop substituted a literal into CLOSURE bodies: `local pos = 1` folded `tokens[pos]` -> `tokens[1]` inside `peek()` while sibling closures mutated `pos` | compact.lua: closure-body reads are never substituted (full-vs-linear read split in passConstProp, `hasClosureRead` keeps the def); `replaceSymIn` no longer walks LocalFunctionDeclaration bodies |
-| 5 | Single-use inline targeted a closure-body read; purity analysis treated closures reading MUTATED upvalues as pure (evaluator `peek()` inlined across `pos = pos + 1`) | compact.lua: single-use inline requires the use to be linear; `analyzePurity` records `upvalReads` and marks a function impure when it reads an upvalue that is assigned anywhere in the analyzed tree |
-| 6 | CFF structurer: `unclassified loop at header` on loops whose header condition branches INSIDE the body (classic `while true do ... if not s then ... break end ... end` shape) -> Weak/Cff crashed, no raw output at all | cffstruct.lua: classify both-targets-in-body conds as an infinite loop carrying the internal branch (`{t = "loop"}`); cffmat.lua materializes it as `while true do ... end` with the branch inside |
+| 1 | For-in creator-slot aliasing: the iterator/argument registers of the creator call were resolved by the materializer at END-of-block register values, producing `{gmatch(s,p)}(s,"%a+")` (raw did not parse) and `10 - 4 / 2({...})` | cffstruct.lua `buildForIn`: positional resolution — locate the creator-call statement, snapshot the pre block's defs before each statement index, resolve every register read inside the call at its defining position (value-shaped defs only: literals, index reads, arithmetic, tables — no calls/closures) |
+| 2 | Break-path statement loss: the first block outside a loop body on a break path emitted only `{t="break"}`; its own statements (e.g. `parts[#parts+1] = s:sub(start)` right before the break jump) were dropped — strsplit lost the final segment AND its return | cffstruct.lua `buildTree`: emit `{t="block"}` + `{t="break"}` (or `{t="return"}` for machine-exit blocks) and mark the block visited |
+| 3 | `findPackDef` treated ANY table constructor as a machine pack: `return parts` (a table built incrementally) resolved to the empty `{}` -> zero-entry returnInfo -> `return` vanished (strsplit returned nil) | cffmat.lua `findPackDef`: a machine pack is count-entry-FIRST (KeyedTableEntry) followed by positional entries; plain tables return nil so the `{TableEntry(arg)}` fallback emits `return <table>` |
+| 4 | Numeric-for recovery failed when the limit register resolves through a closure PARAMETER (`defBefore` -> "param" marker was chased as a register and returned nil) — strrepeat/reverse fell back to `while 2122303 do` garbage | cffstruct.lua `resolveAt`: stop at "param" (and other markers) returning the parameter variable |
+| 5 | `visitast` crashed on materializer-built IfStatements with nil `elseifs` (ipairs(nil)); `analyzePurity`'s pcall swallowed the crash mid-visit — `visitBlock`'s remove/reinsert loop left the statement list HALF-REBUILT and whole closures (the tokenizer) vanished from the output | visitast.lua: `ipairs(statement.elseifs or {})`; cffmat.lua: guard IfStatements carry `{}`; the crash source is gone so the pcall no longer corrupts |
+| 6 | Continuation wrap-scan ordering: `framesTouch` scanned the whole loop body BEFORE the condition, so a body redefinition (e.g. `len = (c == " ")` earlier in the body) masked the condition read and killed the loop-tail `len = #s` re-evaluation — while loops compared against a stale boolean | compact.lua `framesTouch`: positional wrap scan — statements AFTER the def, then the condition, then the next-iteration prefix |
+| 7 | Infinite-loop internal-branch shape nested the shared JOIN block inside the THEN arm (empty stop sets): the or-diamond's false arm skipped the join's check entirely — the evaluator's `while peek() == "*" or peek() == "/" do` hung forever | cffstruct.lua: the internal-branch path now builds both arms with reach-based stop sets and materializes the join block ONCE after the branch |
+| 8 | The `t="loop"` node emitted the header block's statements only ONCE (before the loop) — the machine re-runs them every iteration; the evaluator's re-comparisons went stale | cffmat.lua: clone the header statements at the end of every iteration (like the while node) |
+| 9 | Machine-exit blocks reached from inside a loop body materialized as `break` (mid-loop `return v` became a loop exit) | cffstruct.lua: exit-edge blocks emit `{t="return"}` regardless of the loop's exitId (the infinite internal-branch loop has exitId = nil) |
+| 10 | `collectAssignsIn`'s expression scanner lost its sink argument through `eachChildExpr` (the callback receives the child only) — crashed on the first assignment inside a closure nested in an EXPRESSION (stress2) | compact.lua: bind `out` explicitly in the callback |
+| 11 | Upvalue WRITES without in-body reads (a `reset` closure assigning `sum = 0; count = 0`) were dropped as dead stores — the accumulator stopped resetting | compact.lua `scanUpvals`: track symbols DECLARED anywhere in the closure; writes to non-declared symbols are upvalue writes and are live |
+| 12 | `unpack(pack(CALL))` / `unpack({CALL})` as a call argument materialized as element 1 only — multi-return spreads truncated (`print("E", bounds(...))` printed one value) | cffmat.lua: inline the wrapped/creator call resolved in the DEF's block context and consume the pack def |
+| 13 | matReturn iterated the pack table's count slot (KeyedTableEntry) -> "unexpected return entry" crash (stress3) | cffmat.lua `matReturn`: skip KeyedTableEntry bookkeeping slots |
 
 ## Performance work (explicit goal: less resources, faster)
 
@@ -40,33 +47,37 @@ Profiling (hook-based sampler, `work/stress/perf_sample.lua`):
   - `collectAssignsIn` / `eachChildExpr`: module-level expression scanner, hoisted field-list constant, compound-kind lookup table
 - No output changes from the optimization (diff-verified identical).
 
-## Remaining capability gaps (documented, not regressions)
+## Scoreboard (standard 125-line big sample)
 
-- **VM opcode-map nondeterminism**: when several templates share one
-  skeleton, `sem[1]` varies per process (LuaJIT hash seed) and a dispatcher
-  may decompile differently run-to-run (`void call inside expression region`
-  in `vm/vmemit.lua` ~37 % of runs on stress inputs). Handled by retries
-  (same pattern as regen2.sh, which needed 7 attempts for Medium). A proper
-  fix needs positional leaf-to-template matching, tracked separately.
-- **VM while-head register choreography**: the structured decompiler
-  misassigns peek/op registers for nested closure protocols (the expression
-  evaluator shape) -> nil arithmetic in the raw output. Affects
-  Vmify/Medium/Strong on all three stress sources.
-- **CFF forin creator-slot aliasing**: `for w in s:gmatch("%a+")` with the
-  creator-table setup materializes a mangled iterator expression
-  (`{gmatch(s,p)}(s,p)`) -> Weak/Cff raw does not parse. The call-arg
-  resolution works; the call-base slot aliasing remains.
+All six presets regenerate and verify STDOUT_MATCH, artifact scan CLEAN
+(Weak/Cff recovered this session — they were RUN_ERROR after session 2).
 
-## Scoreboard (stress1, this session)
+## Scoreboard (stress corpus, current)
 
-| preset  | before session | after session |
-|---------|----------------|---------------|
-| Minify  | STDOUT_DIFF (wrong sort + extra return value) | STDOUT_MATCH (404 lines, scan CLEAN) |
-| Weak    | GEN-FAIL (crash in cffstruct)                  | raw produced; COMPACT-FAIL on the forin gap |
-| Cff     | GEN-FAIL (same crash)                          | raw produced; COMPACT-FAIL on the forin gap |
-| Vmify   | RUN_ERROR (nil arithmetic in raw output)       | raw produced (retries); RUN_ERROR (same gap) |
-| Medium  | GEN-FAIL (nondeterministic)                    | raw produced (retries); RUN_ERROR (same gap) |
-| Strong  | GEN-FAIL                                       | GEN-FAIL (raw VM stage, same family) |
+| preset  | stress1 | stress2 | stress3 |
+|---------|---------|---------|---------|
+| Minify  | STDOUT_MATCH | STDOUT_MATCH | STDOUT_MATCH |
+| Weak    | full output; last `while` division arg reads a stale register (loop-carried copy propagation) | closures returning closures lose their return statement | full output until `math.min` register clobber (same stale-register family) |
+| Cff     | same as Weak | same as Weak | same as Weak |
+| Vmify   | hangs in the evaluator (VM while-head register choreography) | hangs in the evaluator | raw stage fails |
+| Medium  | hangs in the evaluator | hangs in the evaluator | raw stage fails |
+| Strong  | raw VM stage fails | raw VM stage fails | raw stage fails |
 
-The standard 125-line big sample: all six presets regenerate and verify
-STDOUT_MATCH, artifact scan CLEAN.
+The CFF-path gaps above are narrowed but not closed: the loop-carried copy
+propagation needs the continuation frames to model "the def feeds the NEXT
+iteration" distinctly from same-iteration uses; the closure-return loss needs
+the machine's shared-epilogue returns attributed per closure.
+
+The VM-path gaps remain the documented ones: the opcode-map template sharing
+needs positional leaf-to-template matching, and the while-head register
+choreography misassigns peek/op registers for nested closure protocols.
+
+## Debug switches added this session
+
+`DEOB_FORIN_DBG` (for-in struct/materialize dumps), `DEOB_FOR_DBG` /
+`DEOB_FOR_DEFALL` / `DEOB_FOR_HARNESS` (numeric-for recovery), `DEOB_MACH_DBG`
+(machinery symbol table), `DEOB_CC_DBG` (closure creations), `DEOB_COMPACT_PROBE`
+(compaction stage probes incl. loop-tail soundness counter), and pass gates
+`DEOB_NO_PURITY`, `DEOB_NO_NUMFOR`, `DEOB_NO_WCOND`, `DEOB_NO_LREP`, `DEOB_NO_RCOND`,
+`DEOB_NO_CP`, `DEOB_NO_CF`, `DEOB_NO_CPROP`, `DEOB_NO_FNP`, `DEOB_NO_SWAP`,
+`DEOB_NO_FIC`, `DEOB_NO_JOIN`, `DEOB_NO_RENAME`.

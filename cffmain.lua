@@ -106,6 +106,23 @@ print("[cffdec] blocks=" .. (function()
 end)() .. " start=" .. tostring(M.startId)
     .. " fns=" .. #M.fnEntries)
 
+if os.getenv("DEOB_ST1_PROBE") then
+    for id, blk in pairs(M.blocks) do
+        local st1 = blk.stats[1]
+        if st1 and st1.kind == Kind.AssignmentStatement and st1.rhs[1]
+            and st1.rhs[1].kind == Kind.TableConstructorExpression
+            and #st1.lhs >= 2 then
+            local names = {}
+            for _, l in ipairs(st1.lhs) do
+                names[#names + 1] = l.kind == Kind.AssignmentVariable
+                    and tostring(l.symbol.name) or l.kind
+            end
+            print("[st1-probe] block " .. tostring(id) .. " npairs=" .. #st1.lhs
+                .. " lhs=[" .. table.concat(names, ",") .. "]")
+        end
+    end
+end
+
 local statements = MAT.materializeProgram(M)
 print("[cffmat] statements=" .. #statements)
 

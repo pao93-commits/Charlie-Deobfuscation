@@ -29,9 +29,12 @@ elseif mode == "rename" then
 else
     Compact.compact(stats)
     -- scope-aware readability rename on every compaction pipeline
-    local okR, errR = pcall(function()
-        require("renamer").renameFile(ast)
-    end)
+    local okR, errR = true, nil
+    if not os.getenv("DEOB_NO_RENAME") then
+        okR, errR = pcall(function()
+            require("renamer").renameFile(ast)
+        end)
+    end
     if not okR then
         io.stderr:write("[renamer] failed: " .. tostring(errR) .. "\n")
     end

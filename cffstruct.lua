@@ -112,6 +112,23 @@ local function foldAndOr(M, set)
                         -- temp defs feeding the copy may move into P
                         local resRhs, ok = nil, true
                         local movers = {}
+                        -- registers already defined in P before the copy: a
+                        -- moved def of one of them would land AFTER that def
+                        -- and clobber the value the copy reads (the machine
+                        -- recycles registers across or-chain arms, e.g. N
+                        -- holding "e" in P and junk in B1)
+                        local pDefs = {}
+                        for pi2 = 1, copyIdx - 1 do
+                            local pst = P.stats[pi2]
+                            if isKind(pst, Kind.AssignmentStatement) then
+                                for _, pr2 in ipairs(statPairs(pst)) do
+                                    if isKind(pr2.lhs, Kind.AssignmentVariable) then
+                                        local rk2 = regKeyOf(Ast.VariableExpression(pr2.lhs.symbol), M)
+                                        if rk2 then pDefs[keyId(rk2)] = true end
+                                    end
+                                end
+                            end
+                        end
                         for _, st in ipairs(B1.stats) do
                             local matched = false
                             for pi, pair in ipairs(statPairs(st)) do
@@ -130,7 +147,13 @@ local function foldAndOr(M, set)
                                         local isTemp = kid and not fnTempCheck(M, kid)
                                         if isTemp and pair.rhs
                                             and rhsIsPure(pair.rhs) then
-                                            movers[#movers + 1] = pair
+                                            if kid and pDefs[kid] then
+                                                -- moving would clobber P's
+                                                -- existing def of this register
+                                                ok = false
+                                            else
+                                                movers[#movers + 1] = pair
+                                            end
                                         elseif isKind(pair.rhs, Kind.NilExpression) then
                                             -- cleanup: dropped
                                         else
@@ -144,7 +167,21 @@ local function foldAndOr(M, set)
                             end
                         end
                         if ok and resRhs and not isKind(resRhs, Kind.NilExpression) then
-                            local lhsExpr = Ast.VariableExpression(resSym)
+                            if os.getenv("DEOB_FOLD_DBG") then
+                                print("[fold] P=" .. tostring(id) .. " B1=" .. tostring(b1Id)
+                                    .. " merge=" .. tostring(mergeId)
+                                    .. " res=" .. tostring(resSym and resSym.name)
+                                    .. " isAnd=" .. tostring(isAnd)
+                                    .. " rhs=" .. tostring(resRhs.kind)
+                                    .. " copyIdx=" .. tostring(copyIdx))
+                            end
+                            -- the left operand is the CONDITION register (the
+                            -- copy statement reads it: res = Var(condReg)) —
+                            -- NOT the res register: the machine computes the
+                            -- or/and into a scratch res and copies the tested
+                            -- register (`T = UC; cond(UC) ... => T = UC or RHS`)
+                            local lhsExpr = isKind(e.c, Kind.VariableExpression)
+                                and cloneExpr(e.c) or Ast.VariableExpression(resSym)
                             local combined = isAnd
                                 and Ast.AndExpression(lhsExpr, cloneExpr(resRhs))
                                 or Ast.OrExpression(lhsExpr, cloneExpr(resRhs))
@@ -491,7 +528,27 @@ local function buildTree(fn, startId, stopSet, loop, prevId)
         if loop then
             if cur == loop.header then break end
             if not loop.bodySet[cur] then
-                out[#out + 1] = { t = "break" }
+                -- crossing out of the loop body. If the outside block is a
+                -- machine RETURN block (edge=exit) that is NOT the loop's own
+                -- exit, the machine returns HERE (e.g. `return mid` inside
+                -- the search loop) — materialize the block + its return.
+                -- Otherwise it is a break: the first outside block's own
+                -- statements still execute on this path (break-path cleanup,
+                -- e.g. `parts[#parts+1] = s:sub(start)` right before the
+                -- break jump), so emit them, then the break. Mark visited so
+                -- a later path converging here cannot re-materialize it.
+                fn.visited[cur] = true
+                out[#out + 1] = { t = "block", id = cur }
+                local eOut = fn.M.blocks[cur].edge
+                if eOut and eOut.type == "exit" then
+                    -- machine RETURN block (also when the enclosing loop is
+                    -- the infinite internal-branch form, whose exitId is nil:
+                    -- e.g. the factor's or-diamond false arm returns the
+                    -- accumulated value from inside the loop)
+                    out[#out + 1] = { t = "return", block = cur }
+                else
+                    out[#out + 1] = { t = "break" }
+                end
                 break
             end
         end
@@ -724,36 +781,167 @@ function SS.classifyLoop(fn, H, hdr, prevId)
         if os.getenv("DEOB_DEBUG") then
             print("[for-fallback] header " .. tostring(H) .. ": " .. tostring(lastErr))
         end
-        local bodyNodes = buildTree(fn, e.A, {}, { header = H, bodySet = hdr.body }, C)
+        local bodyNodes = buildTree(fn, e.A, {}, { header = H, bodySet = hdr.body, exitId = e.B }, C)
         return {
             t = "while", condBlock = C, c = e.c,
             bodyN = bodyNodes, exitId = e.B, chainBlocks = chain2,
         }, e.B
     end
     if e and e.type == "cond" and hdr.body[e.A] and hdr.body[e.B] then
+        -- compound while condition (`while a and b do ... end` spread across
+        -- blocks): the header cond's true-path follows gotos to a SECOND
+        -- condition block M that BOTH paths share; M's true-path is the body
+        -- (chains back to the header), M's false-path exits the loop. Emit a
+        -- while whose body starts with the second-condition computation and a
+        -- guard break; the exit continues at M's false-path.
+        do
+            local function chainTo(startId)
+                local ids, cur = {}, startId
+                for _ = 1, 10 do
+                    if not cur or not blocks[cur] then return nil, nil end
+                    local ed = blocks[cur].edge
+                    if ed and ed.type == "goto" and hdr.body[ed.t] and ed.t ~= H then
+                        ids[#ids + 1] = cur
+                        cur = ed.t
+                    else
+                        return ids, cur
+                    end
+                end
+                return nil, nil
+            end
+            local function allKills(ids, extraId)
+                local function blkKillsOnly(bid)
+                    local blkX = blocks[bid]
+                    if not blkX then return false end
+                    for _, stX in ipairs(blkX.stats) do
+                        for _, prX in ipairs(statPairs(stX)) do
+                            if not isKind(prX.rhs, Kind.NilExpression) then
+                                return false
+                            end
+                        end
+                    end
+                    return true
+                end
+                for _, bid in ipairs(ids or {}) do
+                    if not blkKillsOnly(bid) then return false end
+                end
+                if extraId and not blkKillsOnly(extraId) then return false end
+                return true
+            end
+            local chainA, mA = chainTo(e.A)
+            local chainB, mB = chainTo(e.B)
+            if mA and mA == mB and mA ~= H and hdr.body[mA] then
+                local me = blocks[mA].edge
+                if me and me.type == "cond" and not hdr.body[me.B] and me.B ~= mA then
+                    local bodyEntry = me.A
+                    local reachesBack = false
+                    if bodyEntry and blocks[bodyEntry] then
+                        local rs = reachSet(fn, bodyEntry, nil)
+                        reachesBack = rs[H] or bodyEntry == H
+                    end
+                    -- the merge block and the short-circuit path must carry
+                    -- only kills (their statements have no other home)
+                    if reachesBack and allKills(chainB, mA) then
+                        fn.visited[mA] = true
+                        for _, gb in ipairs(chainA or {}) do fn.visited[gb] = true end
+                        local bodyNodes = buildTree(fn, me.A, {},
+                            { header = H, bodySet = hdr.body }, mA)
+                        return {
+                            t = "while", condBlock = H, c = e.c,
+                            bodyN = bodyNodes, exitId = me.B,
+                            guardBlocks = chainA or {},
+                            guardCond = mA, guardC = me.c,
+                        }, me.B
+                    end
+                end
+            end
+        end
         -- both conditional targets stay inside the loop: the header condition
         -- is an internal branch, not the exit test (classic mid-body break
         -- shape: `while true do local i, j = s:find(...); if not i then
         -- ... break end ... end`). Emit an infinite loop whose body carries
         -- the branch; the exit is the break block(s) inside.
+        --
+        -- The branch builds use REACH-BASED stop sets (like the regular if
+        -- region): a branch that reaches the sibling's blocks must stop at
+        -- them so the shared JOIN block materializes once AFTER the branch,
+        -- not nested inside one arm (nesting it inside the then-arm made the
+        -- or-diamond's false arm skip the join's check entirely and hang).
         local thenNodes, elseNodes
-        local okA, errA = pcall(function()
-            thenNodes = buildTree(fn, e.A, {}, { header = H, bodySet = hdr.body }, C)
-        end)
-        local okB, errB = pcall(function()
-            elseNodes = buildTree(fn, e.B, {}, { header = H, bodySet = hdr.body }, C)
-        end)
-        if okA and okB then
-            local ifNode = {
-                t = "if", condBlock = C, c = e.c,
-                thenN = thenNodes, elseN = elseNodes,
-            }
-            return { t = "loop", condBlock = C, bodyN = { ifNode } }, nil
+        local joinNodes, joinId = nil, nil
+        do
+            if os.getenv("DEOB_NO_JOIN") then
+                local okA, errA = pcall(function()
+                    thenNodes = buildTree(fn, e.A, {}, { header = H, bodySet = hdr.body }, C)
+                end)
+                local okB, errB = pcall(function()
+                    elseNodes = buildTree(fn, e.B, {}, { header = H, bodySet = hdr.body }, C)
+                end)
+                if okA and okB then
+                    local ifNode = { t = "if", condBlock = C, c = e.c,
+                        thenN = thenNodes, elseN = elseNodes }
+                    return { t = "loop", condBlock = C, bodyN = { ifNode } }, nil
+                end
+            end
+            local reachB3 = reachSet(fn, e.B, nil)
+            local stopA3 = {}
+            for k in pairs(reachB3) do stopA3[k] = true end
+            for k in pairs(stopSet or {}) do stopA3[k] = true end
+            local exitsA3, exitsB3 = {}, {}
+            local okA, errA = pcall(function()
+                thenNodes, exitsA3 = buildTree(fn, e.A, stopA3,
+                    { header = H, bodySet = hdr.body }, C)
+            end)
+            local stopB3 = {}
+            for k in pairs(exitsA3 or {}) do stopB3[k] = true end
+            for k in pairs(stopSet or {}) do stopB3[k] = true end
+            local okB, errB = pcall(function()
+                elseNodes, exitsB3 = buildTree(fn, e.B, stopB3,
+                    { header = H, bodySet = hdr.body }, C)
+            end)
+            if okA and okB then
+                -- merge point: a block both branch chains converge on
+                local merge
+                for m in pairs(exitsA3 or {}) do
+                    if (exitsB3 or {})[m] then merge = m break end
+                end
+                if not merge then
+                    local nA, nB = 0, 0
+                    for _ in pairs(exitsA3 or {}) do nA = nA + 1 end
+                    for _ in pairs(exitsB3 or {}) do nB = nB + 1 end
+                    if nA == 1 and nB == 0 then
+                        for m in pairs(exitsA3) do merge = m end
+                    elseif nB == 1 and nA == 0 then
+                        for m in pairs(exitsB3) do merge = m end
+                    end
+                end
+                if merge and merge ~= H and fn.set[merge] then
+                    local okJ, errJ = pcall(function()
+                        joinNodes, joinId = buildTree(fn, merge, stopSet or {},
+                            { header = H, bodySet = hdr.body }, C)
+                    end)
+                    if not okJ then
+                        if os.getenv("DEOB_DEBUG") then
+                            print("DEBUG loop join build failed", tostring(errJ))
+                        end
+                        joinNodes, joinId = nil, nil
+                    end
+                end
+                local ifNode = {
+                    t = "if", condBlock = C, c = e.c,
+                    thenN = thenNodes, elseN = elseNodes,
+                }
+                local bodyN = { ifNode }
+                if joinNodes then
+                    for _, jn in ipairs(joinNodes) do bodyN[#bodyN + 1] = jn end
+                end
+                return { t = "loop", condBlock = C, bodyN = bodyN }, nil
+            end
+            if os.getenv("DEOB_DEBUG") then
+                print("DEBUG loop-in-loop build failed", tostring(errA), tostring(errB))
+            end
+            -- fall through to the standard classification attempts
         end
-        if os.getenv("DEOB_DEBUG") then
-            print("DEBUG loop-in-loop build failed", tostring(errA), tostring(errB))
-        end
-        -- fall through to the standard classification attempts
     end
     if e and e.type == "cond" then
         -- for-in shape: check block starts with the iterator call
@@ -781,12 +969,18 @@ function SS.classifyLoop(fn, H, hdr, prevId)
                     for _, st in ipairs(saved) do restored[#restored + 1] = st end
                     fn.M.blocks[pid].stats = restored
                 end
-                error(lastErr)
+                -- the iterator setup could not be resolved (e.g. its defs live
+                -- in a block outside every candidate pre block): fall through
+                -- to the generic while classification instead of failing the
+                -- whole function — a correct while-loop output beats no output
+                if os.getenv("DEOB_DEBUG") then
+                    print("[forin-fallback] header " .. tostring(H) .. ": " .. tostring(lastErr))
+                end
             end
         end
         -- while: A in body, B outside
         if hdr.body[e.A] and not hdr.body[e.B] then
-            local bodyNodes = buildTree(fn, e.A, {}, { header = H, bodySet = hdr.body }, C)
+            local bodyNodes = buildTree(fn, e.A, {}, { header = H, bodySet = hdr.body, exitId = e.B }, C)
             for _, cid in ipairs(chain) do
                 fn.machineryAll = fn.machineryAll or {}
             end
@@ -842,6 +1036,20 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
 
     -- position-aware def list over the pre block (resolution + closure)
     local defList = {}
+    if os.getenv("DEOB_FOR_DBG") and os.getenv("DEOB_FOR_DEFALL") then
+        print("[pre-probe] header " .. tostring(H) .. " pre=" .. tostring(prevId)
+            .. " nstats=" .. #pre.stats)
+        for idx3, st3 in ipairs(pre.stats) do
+            local prs = statPairs(st3)
+            local names = {}
+            for _, pr in ipairs(prs) do
+                names[#names + 1] = isKind(pr.lhs, Kind.AssignmentVariable)
+                    and tostring(pr.lhs.symbol.name) .. "=" .. tostring(pr.rhs and pr.rhs.kind or pr.rhs)
+                    or "IDX=" .. tostring(pr.rhs and pr.rhs.kind or pr.rhs)
+            end
+            print("   st#" .. idx3 .. " npairs=" .. #prs .. " [" .. table.concat(names, " | ") .. "]")
+        end
+    end
     for idx, st in ipairs(pre.stats) do
         for _, pair in ipairs(statPairs(st)) do
             if isKind(pair.lhs, Kind.AssignmentVariable) then
@@ -854,10 +1062,25 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
             end
         end
     end
+    if os.getenv("DEOB_FOR_DBG") and os.getenv("DEOB_FOR_DEFALL") then
+        print("[defList] header-walk " .. tostring(H) .. " pre=" .. tostring(prevId)
+            .. " nstats=" .. #pre.stats)
+        for kid, lst in pairs(defList) do
+            for _, dfe in ipairs(lst) do
+                print("   dl kid=" .. tostring(kid) .. " @" .. tostring(dfe.idx)
+                    .. " = " .. tostring(dfe.rhs and dfe.rhs.kind or dfe.rhs))
+            end
+        end
+    end
 
     local function defBefore(kid, beforeIdx, skipTonumber)
         local list = defList[kid]
         if not list then
+            if os.getenv("DEOB_FOR_DBG") then
+                print("[defBefore] kid=" .. tostring(kid) .. "<" .. tostring(beforeIdx)
+                    .. " NO DEFLIST (param=" .. tostring(fn.nameOf and fn.nameOf[kid] and fn.nameOf[kid].name or "-")
+                    .. " forvar=" .. tostring(fn.forVarSyms and fn.forVarSyms[kid] ~= nil) .. ")")
+            end
             -- cross-block fallback: enclosing for-loop variables (their defs
             -- were consumed by the outer loop's own buildFor)
             if fn.forVarSyms and fn.forVarSyms[kid] then
@@ -870,6 +1093,140 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
                         return Ast.VariableExpression(fn.nameOf[kid]), "param"
                     end
                 end
+            end
+            -- cross-block unique-def fallback: the register was defined in a
+            -- block BEFORE the pre block (e.g. `n = math.min(#a, #b)` computed
+            -- earlier); resolve through that definition — nested reads
+            -- resolve at materialization time (resolveRegExpr has the same
+            -- cross-block search). When the register has several defs, prefer
+            -- the one in a block that DOMINATES the loop header (executed on
+            -- every path before the header); other defs are later reuse in
+            -- sibling/loop-body blocks
+            local foundRhs, foundSym, countX = nil, nil, 0
+            local domDefs, domSyms, domBlocks, domPos = {}, {}, {}, {}
+            for id in pairs(fn.set) do
+                local blkX = fn.M.blocks[id]
+                for siX, stX in ipairs(blkX.stats) do
+                    for piX, pairX in ipairs(statPairs(stX)) do
+                        if isKind(pairX.lhs, Kind.AssignmentVariable)
+                            and not isKind(pairX.rhs, Kind.NilExpression) then
+                            local rkX = regKeyOf(Ast.VariableExpression(pairX.lhs.symbol), M)
+                            if rkX and keyId(rkX) == kid then
+                                countX = countX + 1
+                                if countX == 1 then
+                                    foundRhs = pairX.rhs
+                                    foundSym = pairX.lhs.symbol
+                                end
+                                if fn.cfg and fn.cfg.dom and fn.cfg.dom[H]
+                                    and fn.cfg.dom[H][id] then
+                                    domDefs[#domDefs + 1] = pairX.rhs
+                                    domSyms[#domSyms + 1] = pairX.lhs.symbol
+                                    domBlocks[#domBlocks + 1] = id
+                                    domPos[#domPos + 1] = { si = siX, pi = piX }
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+            -- a var-key register (assigned in several blocks) reaching the
+            -- loop header holds a BRANCH MERGE (e.g. `n = #a; if #b < n then
+            -- n = #b end`): inlining any single def would freeze one branch,
+            -- so emit a read of the variable — its pre-loop assignments
+            -- materialize before the loop and carry the merged value
+            local isVarKeyReg = fn.varSet0 and fn.varSet0[kid] or false
+            if #domDefs == 1 then
+                if isVarKeyReg and domSyms[1] then
+                    if os.getenv("DEOB_FOR_DBG") then
+                        print("[defBefore] kid=" .. tostring(kid)
+                            .. " crossblock var-key -> variable read")
+                    end
+                    return Ast.VariableExpression(domSyms[1]), "varread"
+                end
+                if os.getenv("DEOB_FOR_DBG") then
+                    print("[defBefore] kid=" .. tostring(kid)
+                        .. " crossblock dominant def: " .. tostring(domDefs[1].kind))
+                end
+                return domDefs[1], "crossblock"
+            end
+            if countX == 1 and foundRhs then
+                if isVarKeyReg and foundSym then
+                    if os.getenv("DEOB_FOR_DBG") then
+                        print("[defBefore] kid=" .. tostring(kid)
+                            .. " crossblock unique var-key -> variable read")
+                    end
+                    return Ast.VariableExpression(foundSym), "varread"
+                end
+                if os.getenv("DEOB_FOR_DBG") then
+                    print("[defBefore] kid=" .. tostring(kid) .. " crossblock unique def: "
+                        .. tostring(foundRhs.kind))
+                end
+                return foundRhs, "crossblock"
+            end
+            -- several dominant defs: the machine recycles registers across
+            -- loops in the same chain (e.g. the i-loop's limit and the k-loop's
+            -- limit share one register, both defs dominate the inner header).
+            -- The live value at the header comes from the def CLOSEST to it:
+            -- the block deepest in the dominator tree (dominated by every
+            -- other def block), tie-broken by statement position. Only accept
+            -- when that block is unambiguous; sibling blocks (neither
+            -- dominating the other) stay unresolved -> candidate fails
+            if #domDefs > 1 and fn.cfg and fn.cfg.dom then
+                local bestIdx, bestUnique = nil, true
+                for di = 1, #domBlocks do
+                    local dominatedByAll = true
+                    local tie = false
+                    for dj = 1, #domBlocks do
+                        if dj ~= di and domBlocks[di] ~= domBlocks[dj] then
+                            local domOf = fn.cfg.dom[domBlocks[di]]
+                            if domOf and domOf[domBlocks[dj]] then
+                                -- dj dominates di: fine (di deeper)
+                            else
+                                local domRev = fn.cfg.dom[domBlocks[dj]]
+                                if domRev and domRev[domBlocks[di]] then
+                                    -- di dominates dj: di shallower -> not best
+                                    dominatedByAll = false
+                                else
+                                    -- siblings: ambiguous
+                                    tie = true
+                                end
+                            end
+                        end
+                    end
+                    if dominatedByAll and not tie then
+                        if bestIdx == nil
+                            or domBlocks[di] == domBlocks[bestIdx]
+                            or (domPos[di].si > domPos[bestIdx].si)
+                            or (domPos[di].si == domPos[bestIdx].si
+                                and domPos[di].pi > domPos[bestIdx].pi) then
+                            if bestIdx ~= nil and domBlocks[di] ~= domBlocks[bestIdx] then
+                                -- two distinct deepest blocks: ambiguous
+                                bestUnique = false
+                            end
+                            bestIdx = di
+                        end
+                    end
+                end
+                if bestIdx and bestUnique then
+                    if isVarKeyReg and domSyms[bestIdx] then
+                        if os.getenv("DEOB_FOR_DBG") then
+                            print("[defBefore] kid=" .. tostring(kid)
+                                .. " crossblock deepest var-key -> variable read")
+                        end
+                        return Ast.VariableExpression(domSyms[bestIdx]), "varread"
+                    end
+                    if os.getenv("DEOB_FOR_DBG") then
+                        print("[defBefore] kid=" .. tostring(kid)
+                            .. " crossblock deepest def: " .. tostring(domDefs[bestIdx].kind)
+                            .. " @" .. tostring(domPos[bestIdx].si) .. "/"
+                            .. tostring(domPos[bestIdx].pi))
+                    end
+                    return domDefs[bestIdx], "crossblock"
+                end
+            end
+            if os.getenv("DEOB_FOR_DBG") then
+                print("[defBefore] kid=" .. tostring(kid) .. " crossblock count="
+                    .. tostring(countX) .. " dominant=" .. tostring(#domDefs))
             end
             return nil, nil
         end
@@ -917,15 +1274,28 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
         end
         resolveStack[kid] = true
         local rhs, idx = defBefore(kid, beforeIdx, true)
+        if os.getenv("DEOB_FOR_DBG") then
+            print("[resolveAt] kid=" .. tostring(kid) .. "<" .. tostring(beforeIdx)
+                .. " -> rhs=" .. tostring(rhs and rhs.kind or "NIL")
+                .. " idx=" .. tostring(idx) .. " d=" .. depth)
+        end
         if not rhs then
             resolveStack[kid] = nil
             return nil
         end
-        if idx == "forvar" then
-            -- enclosing loop variable: stop here (its def belongs to the
-            -- outer for; matExpr maps the register to the loop var name)
+        if idx == "forvar" or idx == "param" or idx == "crossblock"
+            or idx == "varread" then
+            -- enclosing loop variable / function parameter / def from an
+            -- earlier block / branch-merged variable read: stop here (the
+            -- def belongs to the outer for, to the parameter list, or to a
+            -- prior block; matExpr maps symbols and resolves nested reads)
             resolveStack[kid] = nil
-            return cloneExpr(rhs)
+            local cl = cloneExpr(rhs)
+            if os.getenv("DEOB_FOR_DBG") then
+                print("[resolveAt] marker " .. tostring(idx) .. " kid=" .. tostring(kid)
+                    .. " -> clone kind=" .. tostring(cl and cl.kind or cl))
+            end
+            return cl
         end
         if isKind(rhs, Kind.VariableExpression) then
             resolveStack[kid] = nil
@@ -995,7 +1365,13 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
                 for w, rhs in pairs(writes) do
                     if pending[w] then
                         pending[w] = nil
-                        if isKind(rhs, Kind.SubExpression) then
+                        if isKind(rhs, Kind.SubExpression) and not subPair then
+                            -- the ctrl adjustment (ctrl = init - step) is the
+                            -- LAST for-setup statement, so the first Sub write
+                            -- found in the backward scan is it. Earlier Sub
+                            -- writes (user `i = lo - 1`, limit `hi - 1`) are
+                            -- re-pended through copy chains and must NOT
+                            -- replace the captured pair
                             subPair = { kid = w, lhs = rhs.lhs, rhs = rhs.rhs, idx = idx }
                         end
                         local rr = {}
@@ -1074,6 +1450,16 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
                 local n = 0
                 for pi in pairs(hp) do n = n + 1 end
                 if n == all then
+                    if os.getenv("DEOB_FOR_DBG") and os.getenv("DEOB_FOR_HARNESS") then
+                        local nm = {}
+                        for _, l in ipairs(st.lhs) do
+                            nm[#nm + 1] = l.kind == Kind.AssignmentVariable
+                                and tostring(l.symbol.name) or "IDX"
+                        end
+                        print("[harness] header=" .. tostring(H)
+                            .. " SUPPRESS stmt lhs=[" .. table.concat(nm, ",")
+                            .. "] rhs=" .. tostring(st.rhs[1] and st.rhs[1].kind))
+                    end
                     fn.inlineStated = fn.inlineStated or {}
                     fn.inlineStated[st] = true
                 elseif n > 0 then
@@ -1104,10 +1490,42 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
             and not isKind(defList[k][#defList[k]].rhs, Kind.NotExpression)
             and not isKind(defList[k][#defList[k]].rhs, Kind.NilExpression) then
             limitKid = k
+            if os.getenv("DEOB_FOR_DBG") then
+                print("[for-limit] candidate kid=" .. tostring(k)
+                    .. " lastdef=" .. tostring(defList[k][#defList[k]].rhs.kind)
+                    .. " ndefs=" .. #defList[k])
+            end
         end
     end
     if not limitKid then error("cffstruct: for limit register not found") end
     local limitExpr = resolveAt(limitKid, subPair.idx)
+    if os.getenv("DEOB_FOR_DBG") then
+        print("[for-limit] header=" .. tostring(H) .. " limitKid=" .. tostring(limitKid)
+            .. " idx=" .. tostring(subPair.idx)
+            .. " expr=" .. tostring(limitExpr and limitExpr.kind or limitExpr))
+        local listD = defList[limitKid]
+        if listD then
+            for _, dfe in ipairs(listD) do
+                print("   def@" .. tostring(dfe.idx) .. " = "
+                    .. tostring(dfe.rhs and dfe.rhs.kind or dfe.rhs))
+            end
+        end
+        -- dump ALL pre-block def pairs for kids mentioned by the loop reads
+        for idx2, st2 in ipairs(pre.stats) do
+            for _, pair2 in ipairs(statPairs(st2)) do
+                if isKind(pair2.lhs, Kind.AssignmentVariable) then
+                    local rk2 = regKeyOf(Ast.VariableExpression(pair2.lhs.symbol), M)
+                    if rk2 then
+                        print("   predef @" .. idx2 .. " kid=" .. tostring(keyId(rk2))
+                            .. " rhs=" .. tostring(pair2.rhs and pair2.rhs.kind or pair2.rhs))
+                    else
+                        print("   predef @" .. idx2 .. " kid=NOREG lhs=" ..
+                            tostring(pair2.lhs.symbol and pair2.lhs.symbol.name))
+                    end
+                end
+            end
+        end
+    end
     if not limitExpr then
         error("cffstruct: for limit unresolved (header " .. tostring(H) .. ")")
     end
@@ -1189,7 +1607,7 @@ function SS.buildFor(fn, H, C, e, prevId, hdr)
         innerBlk.stats = kept
     end
 
-    local bodyNodes = buildTree(fn, e.A, {}, { header = H, bodySet = hdr.body }, C)
+    local bodyNodes = buildTree(fn, e.A, {}, { header = H, bodySet = hdr.body, exitId = e.B }, C)
     return {
         t = "for", varKid = varKid, ctrlKid = subPair.kid,
         init = initExpr, limit = limitExpr,
@@ -1554,54 +1972,235 @@ function SS.buildForIn(fn, H, C, e, prevId, hdr, iterStat, iterCall)
     -- register arguments against the pre block (loop-var slots are shared
     -- with setup registers, so resolveRegExpr cannot see their setup values)
     if callExpr then
-        -- the call's BASE register shares a slot with the creator table
-        -- (register reuse); resolve it through the setup defs so the generic
-        -- block-wide def search cannot pick the table construction instead
-        if isKind(callExpr.base, Kind.VariableExpression) then
-            local bk = keyId(regKeyOf(callExpr.base, M))
-            if bk then
-                local okB, d2 = pcall(resolveSetup, bk)
-                if okB and type(d2) == "table" then
-                    if d2.__callReturn then
-                        callExpr.base = d2.__callReturn.base
-                    elseif d2.kind then
-                        callExpr.base = d2
+        -- positional resolution: locate the statement that built the creator
+        -- call and resolve every register read inside it as of that position.
+        -- Registers are recycled inside the pre block; materialization-time
+        -- resolution (last def wins) can grab an unrelated value — e.g. the
+        -- creator table itself for the iterator-function slot, or a dead
+        -- string store over the iterator source
+        local resolvedPos = false
+        do
+            local preBlk0 = (prevId and blocks[prevId]) or blocks[H]
+            local creatorIdx = nil
+            if preBlk0 then
+                for idx, st in ipairs(preBlk0.stats) do
+                    for _, pair in ipairs(statPairs(st)) do
+                        if pair.rhs == callExpr then creatorIdx = idx end
+                        if isKind(pair.rhs, Kind.TableConstructorExpression) then
+                            for _, en in ipairs(pair.rhs.entries) do
+                                if en.value == callExpr then creatorIdx = idx end
+                            end
+                        end
                     end
+                    if creatorIdx then break end
                 end
+            end
+            if creatorIdx then
+                -- snap[i] = register defs active BEFORE statement i (a def
+                -- recorded at statement j becomes visible at j+1: parallel
+                -- assignment semantics, rhs reads see the previous values)
+                local snap = {}
+                local acc = {}
+                for idx, st in ipairs(preBlk0.stats) do
+                    snap[idx] = acc
+                    local nxt = {}
+                    for k, v in pairs(acc) do nxt[k] = v end
+                    for _, pair in ipairs(statPairs(st)) do
+                        if isKind(pair.lhs, Kind.AssignmentVariable)
+                            and type(pair.rhs) == "table"
+                            and not isKind(pair.rhs, Kind.NilExpression) then
+                            local rk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), M)
+                            if rk then nxt[keyId(rk)] = { rhs = pair.rhs, idx = idx } end
+                        end
+                    end
+                    acc = nxt
+                end
+                local function posResolve(expr, idx, depth)
+                    depth = depth or 0
+                    if depth > 10 or type(expr) ~= "table" then return expr end
+                    if isKind(expr, Kind.FunctionLiteralExpression) then
+                        -- closure bodies have their own scope/upvalues
+                        return expr
+                    end
+                    if isKind(expr, Kind.VariableExpression) then
+                        local rk = regKeyOf(expr, M)
+                        local kid = rk and keyId(rk) or nil
+                        local d = kid and snap[idx] and snap[idx][kid] or nil
+                        if d and d.idx < idx then
+                            local r2 = d.rhs
+                            -- only value-shaped defs are safe to move: no
+                            -- calls (side effects) and no closures (identity)
+                            if isKind(r2, Kind.StringExpression)
+                                or isKind(r2, Kind.NumberExpression)
+                                or isKind(r2, Kind.BooleanExpression)
+                                or isKind(r2, Kind.VariableExpression)
+                                or isKind(r2, Kind.IndexExpression)
+                                or isKind(r2, Kind.AddExpression)
+                                or isKind(r2, Kind.SubExpression)
+                                or isKind(r2, Kind.MulExpression)
+                                or isKind(r2, Kind.DivExpression)
+                                or isKind(r2, Kind.ModExpression)
+                                or isKind(r2, Kind.StrCatExpression)
+                                or isKind(r2, Kind.TableConstructorExpression) then
+                                return posResolve(cloneExpr(r2), d.idx, depth + 1)
+                            end
+                        end
+                        return expr
+                    end
+                    for k, v in pairs(expr) do
+                        if k ~= "kind" and k ~= "symbol" and k ~= "isConstant"
+                            and type(v) == "table" then
+                            if v.kind then
+                                expr[k] = posResolve(v, idx, depth + 1)
+                            else
+                                for i, it in ipairs(v) do
+                                    if type(it) == "table" and it.kind then
+                                        v[i] = posResolve(it, idx, depth + 1)
+                                    end
+                                end
+                            end
+                        end
+                    end
+                    return expr
+                end
+                callExpr = posResolve(cloneExpr(callExpr), creatorIdx, 0)
+                resolvedPos = true
             end
         end
-        local preBlk = (prevId and blocks[prevId]) or blocks[H]
-        if preBlk then
-            local posMap = {}
-            for idx, st in ipairs(preBlk.stats) do
-                for _, pair in ipairs(statPairs(st)) do
-                    if isKind(pair.lhs, Kind.AssignmentVariable)
-                        and not isKind(pair.rhs, Kind.NilExpression) then
-                        local rk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), M)
-                        if rk then posMap[keyId(rk)] = { idx = idx, rhs = pair.rhs } end
-                    end
-                end
-            end
-            local newArgs = {}
-            for ai, argx in ipairs(callExpr.args) do
-                local done = false
-                if isKind(argx, Kind.VariableExpression) then
-                    local rk = regKeyOf(argx, M)
-                    if rk then
-                        local pm = posMap[keyId(rk)]
-                        if pm then
-                            newArgs[ai] = cloneExpr(pm.rhs)
-                            done = true
+        if not resolvedPos then
+            -- fallback: the call's BASE register shares a slot with the
+            -- creator table (register reuse); resolve it through the setup
+            -- defs so the generic block-wide def search cannot pick the table
+            -- construction instead
+            if isKind(callExpr.base, Kind.VariableExpression) then
+                local bk = keyId(regKeyOf(callExpr.base, M))
+                if bk then
+                    local okB, d2 = pcall(resolveSetup, bk)
+                    if okB and type(d2) == "table" then
+                        if d2.__callReturn then
+                            callExpr.base = d2.__callReturn.base
+                        elseif d2.kind then
+                            callExpr.base = d2
                         end
                     end
                 end
-                if not done then newArgs[ai] = argx end
             end
-            callExpr = Ast.FunctionCallExpression(callExpr.base, newArgs)
+            local preBlk = (prevId and blocks[prevId]) or blocks[H]
+            if preBlk then
+                local posMap = {}
+                for idx, st in ipairs(preBlk.stats) do
+                    for _, pair in ipairs(statPairs(st)) do
+                        if isKind(pair.lhs, Kind.AssignmentVariable)
+                            and not isKind(pair.rhs, Kind.NilExpression) then
+                            local rk = regKeyOf(Ast.VariableExpression(pair.lhs.symbol), M)
+                            if rk then posMap[keyId(rk)] = { idx = idx, rhs = pair.rhs } end
+                        end
+                    end
+                end
+                local newArgs = {}
+                for ai, argx in ipairs(callExpr.args) do
+                    local done = false
+                    if isKind(argx, Kind.VariableExpression) then
+                        local rk = regKeyOf(argx, M)
+                        if rk then
+                            local pm = posMap[keyId(rk)]
+                            if pm then
+                                newArgs[ai] = cloneExpr(pm.rhs)
+                                done = true
+                            end
+                        end
+                    end
+                    if not done then newArgs[ai] = argx end
+                end
+                callExpr = Ast.FunctionCallExpression(callExpr.base, newArgs)
+            end
         end
     end
 
-    local bodyNodes = buildTree(fn, e.A, {}, { header = H, bodySet = hdr.body }, C)
+    local bodyNodes = buildTree(fn, e.A, {}, { header = H, bodySet = hdr.body, exitId = e.B }, C)
+    if os.getenv("DEOB_FORIN_DBG") then
+        local function kn(x)
+            local s = tostring(type(x) == "table" and x.kind or x)
+            return s
+        end
+        local function dumpE(x, ind)
+            ind = ind or "  "
+            if type(x) == "table" and x.__callReturn then
+                print(ind .. "[marker retIdx=" .. tostring(x.__retIdx) .. "]")
+                dumpE(x.__callReturn, ind .. "  ")
+                return
+            end
+            if not (type(x) == "table" and x.kind) then print(ind .. tostring(x)) return end
+            local desc = kn(x)
+            if isKind(x, Kind.FunctionCallExpression) then
+                print(ind .. "call:")
+                dumpE(x.base, ind .. "  ")
+                for _, a in ipairs(x.args) do dumpE(a, ind .. "  arg:") end
+            elseif isKind(x, Kind.VariableExpression) then
+                print(ind .. "var " .. tostring(x.symbol and x.symbol.name))
+            elseif isKind(x, Kind.StringExpression) then
+                print(ind .. "str " .. tostring(x.value))
+            elseif isKind(x, Kind.NumberExpression) then
+                print(ind .. "num " .. tostring(x.value))
+            elseif isKind(x, Kind.BinaryExpression) then
+                io.write(ind .. "bin(" .. tostring(x.operation) .. ") ")
+                dumpE(x.lhs, "")
+                io.write(" , ")
+                dumpE(x.rhs, "")
+                print("")
+            elseif isKind(x, Kind.TableConstructorExpression) then
+                print(ind .. "tbl:")
+                for _, en in ipairs(x.entries) do dumpE(en.value, ind .. "  e:") end
+            elseif isKind(x, Kind.IndexExpression) then
+                print(ind .. "index:")
+                dumpE(x.base, ind .. "  ")
+                dumpE(x.index, ind .. "  ")
+            else
+                print(ind .. desc)
+            end
+        end
+        local function dumpSt(st, ind)
+            ind = ind or "  "
+            if isKind(st, Kind.AssignmentStatement) then
+                io.write(ind .. "ASSIGN ")
+                for i, l in ipairs(st.lhs) do
+                    if isKind(l, Kind.AssignmentVariable) then
+                        io.write(tostring(l.symbol.name) .. (i < #st.lhs and ", " or " "))
+                    elseif isKind(l, Kind.AssignmentIndexing) then
+                        io.write("IDX[")
+                        dumpE(l.base, "")
+                        io.write("][")
+                        dumpE(l.index, "")
+                        io.write("] ")
+                    end
+                end
+                io.write("= ")
+                for i, r in ipairs(st.rhs) do
+                    dumpE(r, "")
+                    io.write(" ")
+                end
+                print("")
+            elseif isKind(st, Kind.LocalVariableDeclaration) then
+                print(ind .. "LOCAL x" .. #st.variables)
+            else
+                print(ind .. kn(st))
+            end
+        end
+        print("[forin @" .. tostring(H) .. "] callExpr=" .. tostring(callExpr ~= nil)
+            .. " iterKind=" .. (iterExpr and tostring(iterExpr.kind) or tostring(iterExpr)))
+        print("  check block " .. tostring(C) .. " stats:")
+        for _, st in ipairs(blocks[C].stats) do dumpSt(st, "    ") end
+        print("  pre block " .. tostring(prevId) .. " stats:")
+        if prevId then
+            for si, st in ipairs(blocks[prevId].stats) do
+                io.write("    #" .. si .. " ")
+                dumpSt(st, "")
+            end
+        end
+        if callExpr then dumpE(callExpr, "  callExpr>") end
+        if iterExpr and not callExpr then dumpE(iterExpr, "  iterExpr>") end
+        if stateExpr and not callExpr then dumpE(stateExpr, "  stateExpr>") end
+    end
     return {
         t = "forin", symbols = symbols,
         callExpr = callExpr,

@@ -150,7 +150,7 @@ function visitStatement(statement, previsit, postvisit, data)
 	elseif(statement.kind == AstKind.IfStatement) then
 		statement.condition = visitExpression(statement.condition, previsit, postvisit, data);
 		statement.body = visitBlock(statement.body, previsit, postvisit, data, false);
-		for i, eif in ipairs(statement.elseifs) do
+		for i, eif in ipairs(statement.elseifs or {}) do
 			eif.condition = visitExpression(eif.condition, previsit, postvisit, data);
 			eif.body = visitBlock(eif.body, previsit, postvisit, data, false);
 		end
