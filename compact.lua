@@ -130,6 +130,55 @@ local function isPureExpr(e)
     return pure
 end
 
+-- descriptor of an alias VALUE: a read whose result is identical at the def
+-- site and at any later read site. Covers plain global reads (print) and
+-- constant-keyed indexes of globals (table.concat, string.format). Calls,
+-- operator expressions and indexes of non-global bases are excluded: their
+-- value depends on evaluation time.
+local function aliasDesc(e)
+    if type(e) ~= "table" then return nil end
+    local k = e.kind
+    if k == Kind.GlobalVariableExpression and type(e.name) == "string" then
+        return { tag = "global", name = e.name }
+    end
+    if k == Kind.IndexExpression
+        and isKind(e.base, Kind.GlobalVariableExpression)
+        and type(e.base.name) == "string"
+        and isKind(e.index, Kind.StringExpression) then
+        return { tag = "index", base = e.base.name, keyType = "string",
+            keyVal = e.index.value }
+    end
+    if k == Kind.IndexExpression
+        and isKind(e.base, Kind.GlobalVariableExpression)
+        and type(e.base.name) == "string"
+        and isKind(e.index, Kind.NumberExpression) then
+        return { tag = "index", base = e.base.name, keyType = "number",
+            keyVal = e.index.value }
+    end
+    return nil
+end
+
+local function descEq(a, b)
+    if type(a) ~= "table" or type(b) ~= "table" then return false end
+    if a.tag ~= b.tag then return false end
+    if a.tag == "global" then return a.name == b.name end
+    return a.base == b.base and a.keyType == b.keyType and a.keyVal == b.keyVal
+end
+
+-- fresh alias expression per read site (factories keep the sites independent)
+local function descExpr(d)
+    if d.tag == "global" then
+        return Ast.GlobalVariableExpression(d.name)
+    end
+    local keyNode
+    if d.keyType == "string" then
+        keyNode = Ast.StringExpression(d.keyVal)
+    else
+        keyNode = Ast.NumberExpression(d.keyVal)
+    end
+    return Ast.IndexExpression(Ast.GlobalVariableExpression(d.base), keyNode)
+end
+
 -- hazard scan used when inlining a def whose RHS reads mutable state (table
 -- fields / globals): a statement subtree may invalidate such a read when it
 -- (a) writes a table field or a global, or (b) calls anything (a call can run
@@ -336,6 +385,112 @@ end
 
 -- collect symbols ASSIGNED in a statement subtree (nested bodies included,
 -- function literals EXCLUDED: closure writes are not linear defs)
+-- collect names written as plain globals (AssignmentGlobalVariable, global
+-- function declarations) and whether any global FIELD is written (t.k = x
+-- with global t) anywhere in a statement list, nested bodies and closure
+-- literals included. Returns the field-write flag; `out` receives the names.
+-- A def whose alias value reads one of these names (or any global field, for
+-- index aliases) must not be treated as a stable value.
+local function collectGlobalWrites(stats, out)
+    local fieldWrote = false
+    local function scanList(list)
+        for _, st in ipairs(list) do
+            local k = st.kind
+            if isCompoundKind(k) then
+                for _, l in ipairs(st.lhs) do
+                    if isKind(l, Kind.AssignmentGlobalVariable) then
+                        out[l.name] = true
+                    elseif isKind(l, Kind.AssignmentIndexing)
+                        and isKind(l.base, Kind.GlobalVariableExpression) then
+                        fieldWrote = true
+                        out[l.base.name] = true
+                    end
+                end
+            end
+            if k == Kind.FunctionDeclaration then
+                if st.symbol == nil and type(st.name) == "string" then
+                    out[st.name] = true
+                end
+                if st.indices and #st.indices > 0 then
+                    fieldWrote = true
+                    if st.symbol == nil and type(st.name) == "string" then
+                        out[st.name] = true
+                    end
+                end
+            end
+            local bodies = {}
+            if k == Kind.IfStatement then
+                for _, ei in ipairs(st.elseifs or {}) do
+                    bodies[#bodies + 1] = ei.body
+                end
+                if st.elsebody then bodies[#bodies + 1] = st.elsebody end
+                bodies[#bodies + 1] = st.body
+            elseif k == Kind.WhileStatement or k == Kind.RepeatStatement
+                or k == Kind.DoStatement or k == Kind.ForStatement
+                or k == Kind.ForInStatement or k == Kind.LocalFunctionDeclaration
+                or k == Kind.FunctionDeclaration then
+                bodies[#bodies + 1] = st.body
+            end
+            for _, b in ipairs(bodies) do
+                if type(b) == "table" and b.statements then scanList(b.statements) end
+            end
+            -- closure literals in expressions
+            local exprs = {}
+            if isCompoundKind(k) then
+                for _, r in ipairs(st.rhs) do exprs[#exprs + 1] = r end
+            elseif k == Kind.FunctionCallStatement then
+                exprs[#exprs + 1] = st.base
+                for _, a in ipairs(st.args or {}) do exprs[#exprs + 1] = a end
+            elseif k == Kind.LocalFunctionDeclaration then
+                for _, a in ipairs(st.args or {}) do exprs[#exprs + 1] = a end
+            elseif k == Kind.ReturnStatement then
+                for _, a in ipairs(st.args or {}) do exprs[#exprs + 1] = a end
+            elseif k == Kind.LocalVariableDeclaration then
+                for _, x in ipairs(st.expressions or {}) do exprs[#exprs + 1] = x end
+            elseif k == Kind.IfStatement then
+                exprs[#exprs + 1] = st.condition
+                for _, ei in ipairs(st.elseifs or {}) do
+                    exprs[#exprs + 1] = ei.condition
+                end
+            elseif k == Kind.WhileStatement or k == Kind.RepeatStatement then
+                exprs[#exprs + 1] = st.condition
+            elseif k == Kind.ForStatement then
+                exprs[#exprs + 1] = st.initialValue
+                exprs[#exprs + 1] = st.finalValue
+                if st.incrementBy then exprs[#exprs + 1] = st.incrementBy end
+            elseif k == Kind.ForInStatement then
+                for _, x in ipairs(st.expressions or {}) do exprs[#exprs + 1] = x end
+            end
+            local function findLits(e)
+                if type(e) ~= "table" or not e.kind then return end
+                if e.kind == Kind.FunctionLiteralExpression then
+                    if e.body and e.body.statements then scanList(e.body.statements) end
+                    return
+                end
+                for _, fld in ipairs({ "lhs", "rhs", "base", "index", "condition",
+                    "value", "expression", "true_value", "false_value" }) do
+                    findLits(e[fld])
+                end
+                if e.args then
+                    for _, a in ipairs(e.args) do findLits(a) end
+                end
+                if e.expressions then
+                    for _, x in ipairs(e.expressions) do findLits(x) end
+                end
+                if e.entries then
+                    for _, en in ipairs(e.entries) do
+                        if en.key then findLits(en.key) end
+                        findLits(en.value)
+                    end
+                end
+            end
+            for _, e in ipairs(exprs) do findLits(e) end
+        end
+    end
+    scanList(stats)
+    return fieldWrote
+end
+
 local function collectLinearAssigns(st, out, skipNested)
     if type(st) ~= "table" then return end
     local k = st.kind
@@ -699,20 +854,21 @@ local function scanUpvals(stats, seenDefs, params2, ext2)
     -- `sum` at all — the write must still be kept)
     local declared = {}
     for s3 in pairs(params2 or {}) do declared[s3] = true end
-    local function noteDeclared(sts)
+    local function noteDeclared(sts, sink)
+        sink = sink or declared
         for _, st in ipairs(sts) do
             local k = st.kind
             if k == Kind.LocalVariableDeclaration then
-                for _, s4 in ipairs(st.symbols or {}) do declared[s4] = true end
+                for _, s4 in ipairs(st.symbols or {}) do sink[s4] = true end
             elseif k == Kind.ForStatement then
-                if st.symbol then declared[st.symbol] = true end
+                if st.symbol then sink[st.symbol] = true end
             elseif k == Kind.ForInStatement then
                 for _, s4 in ipairs(st.symbols or {}) do declared[s4] = true end
             elseif k == Kind.LocalFunctionDeclaration then
-                if st.symbol then declared[st.symbol] = true end
+                if st.symbol then sink[st.symbol] = true end
             elseif k == Kind.FunctionLiteralExpression then
                 for _, p4 in ipairs(st.args or {}) do
-                    if isVar(p4) then declared[p4.symbol] = true end
+                    if isVar(p4) then sink[p4.symbol] = true end
                 end
             end
             local bodies2 = {}
@@ -735,15 +891,129 @@ local function scanUpvals(stats, seenDefs, params2, ext2)
         end
     end
     noteDeclared(stats)
-    local function noteUpvalWrites(st)
-        local writes = {}
-        collectAssignsIn(st, writes)
-        for s3 in pairs(writes) do
-            if not declared[s3] then ext2[s3] = true end
+    -- upvalue-observable writes: an assignment inside a closure literal only
+    -- targets an upvalue when the closure does not declare the symbol itself
+    -- (closure-local writes are invisible to the outer scopes). Walking with
+    -- collectAssignsIn would mark closure-local symbols as upvalue writes and
+    -- poison the closure's OWN externalReads, which then blocks its copy
+    -- propagation for every `local x = param` register copy.
+    local function noteUpvalWritesSt(st, declaredSet)
+        local k = st.kind
+        if isCompoundKind(k) then
+            for _, l in ipairs(st.lhs) do
+                if isKind(l, Kind.AssignmentVariable) and not declaredSet[l.symbol] then
+                    ext2[l.symbol] = true
+                end
+            end
+        elseif k == Kind.AssignmentStatement then
+            for _, l in ipairs(st.lhs) do
+                if isKind(l, Kind.AssignmentVariable) and not declaredSet[l.symbol] then
+                    ext2[l.symbol] = true
+                end
+            end
+        elseif k == Kind.LocalVariableDeclaration then
+            for _, s4 in ipairs(st.symbols or {}) do
+                if not declaredSet[s4] then ext2[s4] = true end
+            end
+        end
+        -- nested statement bodies (same declared set: their own locals were
+        -- noted by noteDeclared); LocalFunctionDeclaration bodies execute at
+        -- call time, so their writes stay observable
+        local bodies = {}
+        if k == Kind.IfStatement then
+            for _, ei in ipairs(st.elseifs or {}) do
+                bodies[#bodies + 1] = ei.body
+            end
+            if st.elsebody then bodies[#bodies + 1] = st.elsebody end
+            bodies[#bodies + 1] = st.body
+        elseif k == Kind.WhileStatement or k == Kind.RepeatStatement
+            or k == Kind.DoStatement or k == Kind.ForStatement
+            or k == Kind.ForInStatement or k == Kind.LocalFunctionDeclaration then
+            bodies[#bodies + 1] = st.body
+        end
+        for _, b in ipairs(bodies) do
+            if type(b) == "table" and b.statements then
+                for _, s2 in ipairs(b.statements) do
+                    noteUpvalWritesSt(s2, declaredSet)
+                end
+            end
+        end
+        -- closure literals in expressions get their own declared set
+        local function noteClosureWrites(e, declaredC)
+            if type(e) ~= "table" or not e.kind then return end
+            if e.kind == Kind.FunctionLiteralExpression then
+                -- ONLY the closure's own declarations: writes to inherited
+                -- (upvalue) symbols stay observable and must be marked in the
+                -- enclosing body's ext2
+                local declaredLit = {}
+                for _, p4 in ipairs(e.args or {}) do
+                    if isVar(p4) then declaredLit[p4.symbol] = true end
+                end
+                if e.body and e.body.statements then
+                    noteDeclared(e.body.statements, declaredLit)
+                    for _, s2 in ipairs(e.body.statements) do
+                        noteUpvalWritesSt(s2, declaredLit)
+                    end
+                end
+                return
+            end
+            for _, fld in ipairs({ "lhs", "rhs", "base", "index", "condition",
+                "value", "expression", "true_value", "false_value" }) do
+                if e[fld] then noteClosureWrites(e[fld], declaredC) end
+            end
+            if e.args then
+                for _, a in ipairs(e.args or {}) do
+                    noteClosureWrites(a, declaredC)
+                end
+            end
+            if e.expressions then
+                for _, x in ipairs(e.expressions or {}) do
+                    noteClosureWrites(x, declaredC)
+                end
+            end
+            if e.entries then
+                for _, en in ipairs(e.entries or {}) do
+                    if en.key then noteClosureWrites(en.key, declaredC) end
+                    noteClosureWrites(en.value, declaredC)
+                end
+            end
+        end
+        if k == Kind.AssignmentStatement then
+            for _, r in ipairs(st.rhs) do noteClosureWrites(r, declaredSet) end
+        elseif k == Kind.FunctionCallStatement then
+            noteClosureWrites(st.base, declaredSet)
+            for _, a in ipairs(st.args or {}) do
+                noteClosureWrites(a, declaredSet)
+            end
+        elseif k == Kind.ReturnStatement then
+            for _, a in ipairs(st.args or {}) do
+                noteClosureWrites(a, declaredSet)
+            end
+        elseif k == Kind.LocalVariableDeclaration then
+            for _, x in ipairs(st.expressions or {}) do
+                noteClosureWrites(x, declaredSet)
+            end
+        elseif k == Kind.IfStatement then
+            noteClosureWrites(st.condition, declaredSet)
+            for _, ei in ipairs(st.elseifs or {}) do
+                noteClosureWrites(ei.condition, declaredSet)
+            end
+        elseif k == Kind.WhileStatement or k == Kind.RepeatStatement then
+            noteClosureWrites(st.condition, declaredSet)
+        elseif k == Kind.ForStatement then
+            noteClosureWrites(st.initialValue, declaredSet)
+            noteClosureWrites(st.finalValue, declaredSet)
+            if st.incrementBy then
+                noteClosureWrites(st.incrementBy, declaredSet)
+            end
+        elseif k == Kind.ForInStatement then
+            for _, x in ipairs(st.expressions or {}) do
+                noteClosureWrites(x, declaredSet)
+            end
         end
     end
     for _, st in ipairs(stats) do
-        noteUpvalWrites(st)
+        noteUpvalWritesSt(st, declared)
         local own = {}
         collectStatReads(st, own, true)
         for s3 in pairs(own) do
@@ -1846,23 +2116,105 @@ end
 
 local frameCollectDefs -- forward (defined with the flow frames)
 
--- copy propagation for VARIABLE sources: X = V (V a plain variable, not
--- redefined in the window) -> substitute V at every read of X and drop the
--- def. Machine register copies (a = i2; t[a] = ...) collapse to direct uses.
+-- copy propagation for VARIABLE and ALIAS sources: X = V (V a plain variable,
+-- not redefined in the window) or X = <stable value> (print, table.concat, a
+-- literal) -> substitute the source at every read of X in the window and drop
+-- the def. Machine register copies (a = i2; t[a] = ...) and the repeated
+-- `local a3 = print; a3(...); a3 = print` wrapper chains collapse to direct
+-- uses.
 local function passCopyProp(stats, ctx, frames)
     local changed = false
     local i = 1
+    -- global-write observatory, computed lazily: only defs whose value reads
+    -- a global (print) or a global field (table.concat) need it
+    local gWriteNames, gFieldWrite = nil, nil
+    local function ensureGW()
+        if gWriteNames then return end
+        gWriteNames = {}
+        gFieldWrite = collectGlobalWrites(stats, gWriteNames)
+    end
     while i <= #stats do
         local st = stats[i]
+        -- def shapes: `x = expr` and `local x = expr` (single pair only)
+        local sym, srcExpr, isDecl = nil, nil, false
         if isKind(st, Kind.AssignmentStatement) and #st.lhs == 1 and #st.rhs == 1
-            and isKind(st.lhs[1], Kind.AssignmentVariable)
-            and isKind(st.rhs[1], Kind.VariableExpression) then
-            local sym = st.lhs[1].symbol
-            local src = st.rhs[1].symbol
-            if sym ~= src and not ctx.closureReads[sym]
+            and isKind(st.lhs[1], Kind.AssignmentVariable) then
+            sym = st.lhs[1].symbol
+            srcExpr = st.rhs[1]
+        elseif isKind(st, Kind.LocalVariableDeclaration) and #st.symbols == 1
+            and #st.expressions == 1 then
+            sym = st.symbols[1]
+            srcExpr = st.expressions[1]
+            isDecl = true
+        end
+        if sym then
+            -- value shapes: a local read (copy) or an alias value (stable)
+            local src = nil
+            local srcDesc = nil
+            if isKind(srcExpr, Kind.VariableExpression) then
+                src = srcExpr.symbol
+            else
+                srcDesc = aliasDesc(srcExpr)
+                if srcDesc and srcDesc.tag ~= "global" and srcDesc.tag ~= "index" then
+                    srcDesc = nil
+                end
+            end
+            if srcDesc then
+                -- ALIAS path: the value is time-invariant (constants and
+                -- global/library reads that are never re-bound), so every
+                -- read in the window observes it; no frame continuation
+                -- analysis is needed
+                ensureGW()
+                local baseName = (srcDesc.tag == "global") and srcDesc.name or srcDesc.base
+                if os.getenv("DEOB_TRACE_CP2") then
+                    io.stderr:write("[cp2] alias? " .. tostring(sym.name) .. " base="
+                        .. tostring(baseName) .. " blocked="
+                        .. tostring(ctx.closureReads[sym] ~= nil or gWriteNames[baseName] ~= nil
+                            or (srcDesc.tag == "index" and gFieldWrite) or false) .. "\n")
+                end
+                if not ctx.closureReads[sym]
+                    and not (ctx.externalReads and ctx.externalReads[sym])
+                    and not gWriteNames[baseName]
+                    and not (srcDesc.tag == "index" and gFieldWrite) then
+                    -- window: all reads of sym until its next def (any depth)
+                    local readStmts = {}
+                    local winEnd = nil
+                    for j = i + 1, #stats do
+                        local sj = stats[j]
+                        local a2 = {}
+                        collectAssignsIn(sj, a2)
+                        if a2[sym] then winEnd = j break end
+                        local r2 = {}
+                        collectStatReads(sj, r2)
+                        if (r2[sym] or 0) > 0 then readStmts[#readStmts + 1] = sj end
+                    end
+                    if #readStmts > 0 then
+                        for _, rst in ipairs(readStmts) do
+                            replaceSymIn(rst, sym, function()
+                                return descExpr(srcDesc)
+                            end)
+                        end
+                        -- a declaration must survive while later defs of the
+                        -- symbol exist, otherwise they would write a global
+                        if not isDecl or winEnd == nil then
+                            table.remove(stats, i)
+                            if os.getenv("DEOB_TRACE_CP2") then
+                                io.stderr:write("[cp2] alias " .. tostring(sym.name)
+                                    .. " inlined+removed (reads=" .. #readStmts .. ")\n")
+                            end
+                        elseif os.getenv("DEOB_TRACE_CP2") then
+                            io.stderr:write("[cp2] alias " .. tostring(sym.name)
+                                .. " inlined, decl kept (later defs)\n")
+                        end
+                        changed = true
+                        goto continue1
+                    end
+                end
+            elseif src ~= nil and src ~= sym and not ctx.closureReads[sym]
                 and not (ctx.externalReads and ctx.externalReads[sym]) then
-                -- window: reads of sym until its next def; src must not be
-                -- redefined in the window (its value would differ)
+                -- COPY path: local-to-local copy; the source must hold the
+                -- same value until every propagated read, including across
+                -- loop re-entry (frames)
                 local ok = true
                 local readStmts = {}
                 local winEnd = nil
@@ -1882,19 +2234,7 @@ local function passCopyProp(stats, ctx, frames)
                     collectAssignsIn(sj, nested)
                     if nested[src] then ok = false break end
                 end
-                -- continuation: frames must not redefine src before a read of
-                -- sym, and must not read sym without src being intact
                 if ok and frames then
-                    -- positional continuation analysis for the copy:
-                    --   * wrap (loop re-entry): the def re-executes at the top
-                    --     of the body, so reads AFTER it observe src (safe);
-                    --     reads BEFORE it observe the stale value (refuse)
-                    --   * wrap conditions (while/repeat) evaluate after the
-                    --     body ran, so the def already re-executed (safe)
-                    --   * f.next (after the loop): reads of sym before a
-                    --     redefinition observe the last def's value, which is
-                    --     NOT src's post-loop value (loop vars are scoped to
-                    --     the loop) - refuse
                     local f = frames
                     local seenDef = false
                     while f and ok do
@@ -1914,12 +2254,9 @@ local function passCopyProp(stats, ctx, frames)
                                 if a6[sym] then seenDef = true end
                             end
                         end
-                        -- wrap condition reads: the def re-executed already
                         if ok and f.wrap and f.wrap.cond then
                             local cr = {}
                             collectReads(f.wrap.cond, cr)
-                            -- a while-condition read on a body that may run
-                            -- ZERO times sees the pre-loop value: refuse
                             if (cr[sym] or 0) > 0
                                 and f.wrap.kind == Kind.WhileStatement then
                                 ok = false
@@ -1956,10 +2293,17 @@ local function passCopyProp(stats, ctx, frames)
                             return Ast.VariableExpression(src)
                         end)
                     end
-                    table.remove(stats, i)
+                    if not isDecl or winEnd == nil then
+                        table.remove(stats, i)
+                    end
                     changed = true
                     goto continue1
                 end
+            elseif src ~= nil and os.getenv("DEOB_TRACE_CP2") then
+                io.stderr:write("[cp2] copy? " .. tostring(sym.name) .. " src="
+                    .. tostring(src.name) .. " blocked closureReads="
+                    .. tostring(ctx.closureReads[sym] ~= nil) .. " externalReads="
+                    .. tostring(ctx.externalReads and ctx.externalReads[sym] ~= nil) .. "\n")
             end
         end
         i = i + 1
@@ -2509,6 +2853,88 @@ end
 ----------------------------------------------------------------- P2 classic (raw VM emitter path)
 
 
+-- does the (single) read of sym inside statement st sit in a slot where an
+-- inlined call would expand to multiple values? Lua expands the LAST
+-- expression of a return, of a call's arguments, of a table constructor and
+-- of an assignment rhs; the def's original assignment truncated those to a
+-- single value, so moving the call there changes arity.
+local function readInMultretSlot(st, sym)
+    local found, expanded = false, false
+    local function walkE(e, lastSlot)
+        if found or type(e) ~= "table" or not e.kind then return end
+        if isVar(e) then
+            if e.symbol == sym then
+                found = true
+                expanded = lastSlot
+            end
+            return
+        end
+        if e.kind == Kind.FunctionLiteralExpression then return end
+        if e.kind == Kind.FunctionCallExpression then
+            walkE(e.base, false)
+            local n = #e.args
+            for ai = 1, n do walkE(e.args[ai], ai == n) end
+            return
+        end
+        if e.kind == Kind.IndexExpression then
+            walkE(e.base, false)
+            walkE(e.index, false)
+            return
+        end
+        for _, fld in ipairs({ "lhs", "rhs", "condition", "value", "expression",
+            "true_value", "false_value" }) do
+            local c = e[fld]
+            if type(c) == "table" and c.kind then walkE(c, false) end
+        end
+        if e.expressions then
+            local n = #e.expressions
+            for xi = 1, n do walkE(e.expressions[xi], xi == n) end
+        end
+        if e.entries then
+            local n = #e.entries
+            for ei = 1, n do
+                local en = e.entries[ei]
+                if en.key then walkE(en.key, false) end
+                walkE(en.value, ei == n)
+            end
+        end
+    end
+    local k = st.kind
+    if k == Kind.ReturnStatement then
+        local n = #st.args
+        for ai = 1, n do walkE(st.args[ai], ai == n) end
+    elseif k == Kind.AssignmentStatement or isCompoundKind(k) then
+        for _, l in ipairs(st.lhs) do
+            if isKind(l, Kind.AssignmentIndexing) then
+                walkE(l.base, false)
+                walkE(l.index, false)
+            end
+        end
+        local n = #st.rhs
+        for ri = 1, n do walkE(st.rhs[ri], ri == n) end
+    elseif k == Kind.FunctionCallStatement then
+        walkE(st.base, false)
+        local n = #st.args
+        for ai = 1, n do walkE(st.args[ai], ai == n) end
+    elseif k == Kind.LocalVariableDeclaration then
+        local n = #st.expressions
+        for xi = 1, n do walkE(st.expressions[xi], xi == n) end
+    elseif k == Kind.IfStatement then
+        walkE(st.condition, false)
+        for _, ei in ipairs(st.elseifs or {}) do walkE(ei.condition, false) end
+    elseif k == Kind.WhileStatement or k == Kind.RepeatStatement then
+        walkE(st.condition, false)
+    elseif k == Kind.ForStatement then
+        walkE(st.initialValue, false)
+        walkE(st.finalValue, false)
+        if st.incrementBy then walkE(st.incrementBy, false) end
+    elseif k == Kind.ForInStatement then
+        -- the iterator/table slots expand (the first may yield 3 values)
+        for _, x in ipairs(st.expressions or {}) do walkE(x, true) end
+    end
+    return found and expanded
+end
+
 local function passInlineClassic(stats, ctx)
     local changed = false
     local i = 1
@@ -2566,6 +2992,9 @@ local function passInlineClassic(stats, ctx)
                 and isKind(rhs, Kind.TableConstructorExpression)
                 and #rhs.entries == 1
                 and isKind(rhs.entries[1], Kind.TableEntry)
+                -- NOTE: a call entry value is safe here: the machine return
+                -- protocol packs exactly one value, and the caller-side unpack
+                -- folds rely on this fold firing in lockstep
                 and not isKind(rhs.entries[1].value, Kind.VarargExpression) then
                 -- machine return protocol: ret = pack(value) materializes as
                 -- X = {value}; return X -> return value
@@ -2660,6 +3089,14 @@ local function passInlineClassic(stats, ctx)
                             if assigns2[sym] and stats[j2] ~= stats[i] then ok = false end
                         end
                     end
+                end
+                -- multi-return expansion: a call/vararg rhs moved into a
+                -- slot where Lua expands the last expression would leak the
+                -- extra returns the def's original assignment truncated
+                if ok and (isKind(rhs, Kind.FunctionCallExpression)
+                    or isKind(rhs, Kind.VarargExpression))
+                    and readInMultretSlot(useSt, sym) then
+                    ok = false
                 end
                 if ok then
                     replaceSymIn(useSt, sym, rhs)
@@ -3369,6 +3806,9 @@ local function passInline(stats, ctx, frames, inBranch)
                 and isKind(rhs, Kind.TableConstructorExpression)
                 and #rhs.entries == 1
                 and isKind(rhs.entries[1], Kind.TableEntry)
+                -- NOTE: a call entry value is safe here: the machine return
+                -- protocol packs exactly one value, and the caller-side unpack
+                -- folds rely on this fold firing in lockstep
                 and not isKind(rhs.entries[1].value, Kind.VarargExpression) then
                 -- NOTE: hasObject does NOT gate this branch - the pack table
                 -- itself is discarded, only its single entry moves into the
@@ -3469,6 +3909,15 @@ local function passInline(stats, ctx, frames, inBranch)
                     and symReadsInLenOperand(useSt, sym) then
                     ok = false
                     why = "len-operand"
+                end
+                -- multi-return expansion: a call/vararg rhs moved into a
+                -- slot where Lua expands the last expression would leak the
+                -- extra returns the def's original assignment truncated
+                if ok and (isKind(rhs, Kind.FunctionCallExpression)
+                    or isKind(rhs, Kind.VarargExpression))
+                    and readInMultretSlot(useSt, sym) then
+                    ok = false
+                    why = "multret-slot"
                 end
                 if ok then
                     if os.getenv("DEOB_TRACE_INLINE") then
@@ -4494,10 +4943,16 @@ end
 -- level is the same global and X has no closure reads, replace reads of X
 -- with the global. Copies of LOCALS (loop vars, parameters, upvalues) are
 -- NEVER treated as globals - they are handled by the inline passes.
+----------------------------------------------------------------- global alias proxies
+
 local function passGlobals(stats, ctx)
     local changed = false
-    local defInfo = {}   -- sym -> global name
+    local defInfo = {}   -- sym -> alias descriptor
     local bad = {}
+    -- global-write observatory: a write to the aliased global name anywhere
+    -- (or any global field write, for index aliases) invalidates the proxy
+    local gWriteNames = {}
+    local gFieldWrite = false
     -- local names declared anywhere (shadowing guard)
     local localNames = {}
     local function noteSym(s)
@@ -4509,27 +4964,67 @@ local function passGlobals(stats, ctx)
     local function walk(list)
         for _, st in ipairs(list) do
             local k = st.kind
+            if isCompoundKind(k) then
+                -- observatory: compound statements carry assignment targets;
+                -- a compound op always mutates the value, so it kills the
+                -- proxy outright
+                for _, l in ipairs(st.lhs) do
+                    if isKind(l, Kind.AssignmentGlobalVariable) then
+                        gWriteNames[l.name] = true
+                    elseif isKind(l, Kind.AssignmentIndexing)
+                        and isKind(l.base, Kind.GlobalVariableExpression) then
+                        gFieldWrite = true
+                        gWriteNames[l.base.name] = true
+                    elseif isKind(l, Kind.AssignmentVariable)
+                        and k ~= Kind.AssignmentStatement then
+                        bad[l.symbol] = true
+                    end
+                end
+            end
             if k == Kind.AssignmentStatement then
                 for li, l in ipairs(st.lhs) do
                     if isKind(l, Kind.AssignmentVariable) then
-                        local r = st.rhs[li]
-                        if isKind(r, Kind.GlobalVariableExpression)
-                            and type(r.name) == "string" then
+                        local d = aliasDesc(st.rhs[li])
+                        if d then
                             local info = defInfo[l.symbol]
                             if not info then
-                                defInfo[l.symbol] = r.name
-                            elseif info == r.name then
-                                -- repeated same-global def: fine
+                                defInfo[l.symbol] = d
+                            elseif descEq(info, d) then
+                                -- repeated same-alias def: fine
                             else
                                 bad[l.symbol] = true
                             end
                         else
                             bad[l.symbol] = true
                         end
+                    elseif isKind(l, Kind.AssignmentGlobalVariable) then
+                        gWriteNames[l.name] = true
+                    elseif isKind(l, Kind.AssignmentIndexing)
+                        and isKind(l.base, Kind.GlobalVariableExpression) then
+                        gFieldWrite = true
+                        gWriteNames[l.base.name] = true
                     end
                 end
             elseif k == Kind.LocalVariableDeclaration then
                 for _, s in ipairs(st.symbols or {}) do noteSym(s) end
+                -- a single-value declaration is a def like any other: an alias
+                -- rhs makes the symbol a proxy candidate; anything else makes
+                -- it ineligible (its value differs from a later def's)
+                if #st.symbols == 1 and #st.expressions == 1 then
+                    local d = aliasDesc(st.expressions[1])
+                    if d then
+                        local info = defInfo[st.symbols[1]]
+                        if not info then
+                            defInfo[st.symbols[1]] = d
+                        elseif descEq(info, d) then
+                            -- same alias again: fine
+                        else
+                            bad[st.symbols[1]] = true
+                        end
+                    else
+                        bad[st.symbols[1]] = true
+                    end
+                end
             elseif k == Kind.ForStatement then
                 noteSym(st.symbol)
             elseif k == Kind.ForInStatement then
@@ -4538,6 +5033,17 @@ local function passGlobals(stats, ctx)
                 noteSym(st.symbol)
                 for _, a in ipairs(st.args or {}) do
                     if isVar(a) then noteSym(a.symbol) end
+                end
+            elseif k == Kind.FunctionDeclaration then
+                -- global function definitions write globals/fields
+                if st.symbol == nil and type(st.name) == "string" then
+                    gWriteNames[st.name] = true
+                end
+                if st.indices and #st.indices > 0 then
+                    gFieldWrite = true
+                    if st.symbol == nil and type(st.name) == "string" then
+                        gWriteNames[st.name] = true
+                    end
                 end
             end
             -- nested statement bodies
@@ -4550,7 +5056,8 @@ local function passGlobals(stats, ctx)
                 bodies[#bodies + 1] = st.body
             elseif k == Kind.WhileStatement or k == Kind.RepeatStatement
                 or k == Kind.DoStatement or k == Kind.ForStatement
-                or k == Kind.ForInStatement or k == Kind.LocalFunctionDeclaration then
+                or k == Kind.ForInStatement or k == Kind.LocalFunctionDeclaration
+                or k == Kind.FunctionDeclaration then
                 bodies[#bodies + 1] = st.body
             end
             for _, b in ipairs(bodies) do
@@ -4620,53 +5127,197 @@ local function passGlobals(stats, ctx)
         end
     end
     walk(stats)
-    for sym in pairs(bad) do defInfo[sym] = nil end
-    -- the global name must not be shadowed by any local declaration
-    for sym, gname in pairs(defInfo) do
-        if localNames[gname] then defInfo[sym] = nil end
+    -- snapshot candidates for tracing before any filter removes them
+    local traceCand
+    if os.getenv("DEOB_TRACE_P3") and #stats >= 40 then
+        traceCand = {}
+        for sym, d in pairs(defInfo) do traceCand[sym] = d end
+    end
+    -- proxy candidacy requires a def at THIS list's top level: a def only in
+    -- a nested conditional or a closure does not dominate the reads here, so
+    -- substituting them would observe a value the def never produced. Reads
+    -- of the symbol before its first top-level def observe an outer value and
+    -- refuse the proxy as well. Only defs that actually produce the alias
+    -- value count here - a valueless spill declaration does not establish it.
+    local function isTopAliasDef(st, sym)
+        local k = st.kind
+        if k == Kind.AssignmentStatement then
+            for li, l in ipairs(st.lhs) do
+                if isKind(l, Kind.AssignmentVariable) and l.symbol == sym
+                    and defInfo[sym] then
+                    local d = aliasDesc(st.rhs[li])
+                    if d and descEq(d, defInfo[sym]) then return true end
+                end
+            end
+        elseif k == Kind.LocalVariableDeclaration then
+            if #st.symbols == 1 and #st.expressions == 1
+                and st.symbols[1] == sym and defInfo[sym] then
+                local d = aliasDesc(st.expressions[1])
+                if d and descEq(d, defInfo[sym]) then return true end
+            end
+        end
+        return false
+    end
+    local firstDefIdx = {}
+    for i, st in ipairs(stats) do
+        local r2 = {}
+        collectStatReads(st, r2)
+        for sym in pairs(r2) do
+            if defInfo[sym] and (firstDefIdx[sym] == nil or firstDefIdx[sym] > i) then
+                bad[sym] = true
+            end
+        end
+        for sym in pairs(defInfo) do
+            if firstDefIdx[sym] == nil and isTopAliasDef(st, sym) then
+                firstDefIdx[sym] = i
+            end
+        end
+    end
+    for sym in pairs(defInfo) do
+        if firstDefIdx[sym] == nil then bad[sym] = true end
+    end
+    -- refusal reasons for tracing (symbol -> why it was rejected)
+    local refuse = {}
+    for sym in pairs(bad) do refuse[sym] = "mixed-or-invalid-defs" end
+    for sym in pairs(defInfo) do
+        if firstDefIdx[sym] == nil and not refuse[sym] then
+            refuse[sym] = "no-top-level-def"
+        end
+    end
+    for sym, d in pairs(defInfo) do
+        if not refuse[sym] then
+            local baseName = (d.tag == "global") and d.name or d.base
+            -- the alias base must not be shadowed by any local declaration,
+            -- and the aliased global must never be re-bound anywhere: a
+            -- global write (or any global field write, for index aliases)
+            -- changes the observed value
+            if localNames[baseName] then
+                refuse[sym] = "shadowed:" .. baseName
+            elseif gWriteNames[baseName] then
+                refuse[sym] = "gwrite:" .. baseName
+            elseif d.tag == "index" and gFieldWrite then
+                refuse[sym] = "gfield-write"
+            end
+        end
     end
     -- a closure may observe the proxy variable at any call time; its def must
     -- stay, so the substitution is refused
     for sym in pairs(defInfo) do
-        if ctx and ctx.closureReads and ctx.closureReads[sym] then
-            defInfo[sym] = nil
+        if not refuse[sym] and ctx and ctx.closureReads and ctx.closureReads[sym] then
+            refuse[sym] = "closure-reads"
         end
     end
+    for sym in pairs(refuse) do defInfo[sym] = nil end
+    if traceCand then
+        local function d2s(d)
+            if d == nil then return "nil" end
+            if d.tag == "global" then return "global:" .. d.name end
+            return "index:" .. d.base .. "." .. tostring(d.keyVal)
+        end
+        local nAcc = 0
+        for sym, d in pairs(traceCand) do
+            if defInfo[sym] then
+                io.stderr:write("[p3]   accept " .. tostring(sym.name) .. " = " .. d2s(d) .. "\n")
+                nAcc = nAcc + 1
+            else
+                io.stderr:write("[p3]   refuse " .. tostring(sym.name) .. " = " .. d2s(d)
+                    .. " (" .. tostring(refuse[sym] or "?") .. ")\n")
+            end
+        end
+        io.stderr:write("[p3] list " .. #stats .. " accepted " .. nAcc
+            .. "/" .. (function() local n = 0 for _ in pairs(traceCand) do n = n + 1 end return n end)()
+            .. " candidates\n")
+    end
     if not next(defInfo) then return false end
+    -- apply to this list and its nested control-flow bodies; closure bodies
+    -- are separate scopes (guarded above, and they get their own P3 run)
+    local function applyNested(list, fn)
+        for _, st in ipairs(list) do
+            fn(st)
+            local k = st.kind
+            local bodies = {}
+            if k == Kind.IfStatement then
+                for _, ei in ipairs(st.elseifs or {}) do
+                    bodies[#bodies + 1] = ei.body
+                end
+                if st.elsebody then bodies[#bodies + 1] = st.elsebody end
+                bodies[#bodies + 1] = st.body
+            elseif k == Kind.WhileStatement or k == Kind.RepeatStatement
+                or k == Kind.DoStatement or k == Kind.ForStatement
+                or k == Kind.ForInStatement then
+                bodies[#bodies + 1] = st.body
+            end
+            for _, b in ipairs(bodies) do
+                if type(b) == "table" and b.statements and not b.noCompact then
+                    applyNested(b.statements, fn)
+                end
+            end
+        end
+    end
     -- mark the def rhs with a nil marker, then replace all remaining reads
-    for _, st in ipairs(stats) do
+    applyNested(stats, function(st)
         if isKind(st, Kind.AssignmentStatement) then
             for li, l in ipairs(st.lhs) do
                 if isKind(l, Kind.AssignmentVariable) and defInfo[l.symbol] then
-                    local r = st.rhs[li]
-                    if isKind(r, Kind.GlobalVariableExpression)
-                        and r.name == defInfo[l.symbol] then
+                    local d = aliasDesc(st.rhs[li])
+                    if d and descEq(d, defInfo[l.symbol]) then
                         st.rhs[li] = Ast.NilExpression() -- marker; dropped below
                     end
                 end
             end
         end
-    end
-    for _, st in ipairs(stats) do
-        for sym, gname in pairs(defInfo) do
-            replaceSymIn(st, sym, Ast.GlobalVariableExpression(gname))
+    end)
+    applyNested(stats, function(st)
+        for sym, d in pairs(defInfo) do
+            replaceSymIn(st, sym, function() return descExpr(d) end)
         end
-    end
-    -- drop the def statements whose rhs is now the nil marker
-    local out = {}
-    for _, st in ipairs(stats) do
-        local drop = false
-        if isKind(st, Kind.AssignmentStatement) then
-            drop = #st.lhs > 0
-            for li, l in ipairs(st.lhs) do
-                if not (isKind(l, Kind.AssignmentVariable) and defInfo[l.symbol]
-                    and isKind(st.rhs[li], Kind.NilExpression)) then
-                    drop = false
+    end)
+    -- drop the def statements whose rhs is now the nil marker, and the
+    -- single-value declarations that defined a proxy symbol directly
+    local function dropDefs(list)
+        local out = {}
+        for _, st in ipairs(list) do
+            local drop = false
+            if isKind(st, Kind.AssignmentStatement) then
+                drop = #st.lhs > 0
+                for li, l in ipairs(st.lhs) do
+                    if not (isKind(l, Kind.AssignmentVariable) and defInfo[l.symbol]
+                        and isKind(st.rhs[li], Kind.NilExpression)) then
+                        drop = false
+                    end
+                end
+            elseif isKind(st, Kind.LocalVariableDeclaration) then
+                if #st.symbols == 1 and #st.expressions == 1
+                    and defInfo[st.symbols[1]] then
+                    local d = aliasDesc(st.expressions[1])
+                    drop = d ~= nil and descEq(d, defInfo[st.symbols[1]])
                 end
             end
+            if not drop then
+                local k = st.kind
+                local bodies = {}
+                if k == Kind.IfStatement then
+                    for _, ei in ipairs(st.elseifs or {}) do
+                        bodies[#bodies + 1] = ei.body
+                    end
+                    if st.elsebody then bodies[#bodies + 1] = st.elsebody end
+                    bodies[#bodies + 1] = st.body
+                elseif k == Kind.WhileStatement or k == Kind.RepeatStatement
+                    or k == Kind.DoStatement or k == Kind.ForStatement
+                    or k == Kind.ForInStatement then
+                    bodies[#bodies + 1] = st.body
+                end
+                for _, b in ipairs(bodies) do
+                    if type(b) == "table" and b.statements and not b.noCompact then
+                        b.statements = dropDefs(b.statements)
+                    end
+                end
+                out[#out + 1] = st
+            end
         end
-        if not drop then out[#out + 1] = st end
+        return out
     end
+    local out = dropDefs(stats)
     if #out ~= #stats then changed = true end
     for k, st in ipairs(out) do stats[k] = st end
     for k = #out + 1, #stats do stats[k] = nil end
@@ -5622,12 +6273,18 @@ function C.compact(statements)
         if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "it-fnDecl") end
         local c6 = pcall(passElseIfMerge, statements) and passElseIfMerge(statements)
         if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "it-elseIfMerge") end
+        -- another P3 round: substituted proxies expose new alias shapes
+        -- (local b = a; local f = t.concat chains collapse one level per run)
+        local okP3, cP3 = pcall(passGlobals, statements,
+            { closureReads = closureReads })
+        local c7 = (okP3 and cP3) or false
         if os.getenv("DEOB_COMPACT_PROBE") then
             probeFns2(statements, "iter c1=" .. tostring(c1) .. " c2=" .. tostring(c2)
                 .. " c3=" .. tostring(c3) .. " c4=" .. tostring(c4)
-                .. " c5=" .. tostring(c5) .. " c6=" .. tostring(c6))
+                .. " c5=" .. tostring(c5) .. " c6=" .. tostring(c6)
+                .. " c7=" .. tostring(c7))
         end
-        if not (c1 or c2 or c3 or c4 or c5 or c6) then break end
+        if not (c1 or c2 or c3 or c4 or c5 or c6 or c7) then break end
     end
     pcall(C.localizeAll, statements)
     if os.getenv("DEOB_COMPACT_PROBE") then probeFns2(statements, "final") end
