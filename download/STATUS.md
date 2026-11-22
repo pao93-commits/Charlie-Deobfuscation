@@ -721,3 +721,98 @@ scripts/v152_4_canon_env_test.py, scripts/v150_dispatch_canon_env_test.py;
 output_rules.py loader-rule family + balance fix; verify_final.py gate
 integration of output_rules; download/decomp_d033_progmap_lift.luau;
 download/decomp_d033_full.luau rewritten by the defactorize pass.
+
+# Session 18 (2026-11-22): pipeline bug sweep + L2 decode ground truth recovered
+
+## Pipeline bugs found and fixed (user request: optimize + find bugs)
+
+1. scripts/roblox_env_extras.luau line 41: `end__GENV = {}` -- a lost newline
+   fused the `end` keyword with `__GENV`, so the FILE DID NOT COMPILE and every
+   harness that concatenates it (gate env mode) died with "Expected 'end'".
+   Gate mode has been silently broken since the file was last edited. Fixed.
+2. scripts/vm_trace_payload.js: slot 31 was HARDCODED as table.create and the
+   wrap REPLACED the machine's slot-31 result with a fresh watch table. Slot
+   numbering is per-build: on v151_390ea slot 31 is a different builtin, so the
+   wrap corrupted machine semantics and crashed the loader fast ("invalid
+   argument #1 to 'create' (number expected, got table)" was OUR instrumentation,
+   not the sample). Fixed: call the original, wrap a real table result.
+3. scripts/vm_trace.js: `__MAXLOG = parseInt(process.argv[indexOf('--maxlog')+1] || '4000000')`
+   without the flag read argv[0] (the node path) -> NaN -> `__MAXLOG = NaN`
+   (nil global). Fixed with an explicit guard.
+4. **Machine env-snapshot writes clobber instrumentation globals.** The L2
+   chunk framework enumerates and rewrites environment globals (seen: __U8CNT,
+   __U8LOG, __MAXLOG, __TRACEON). Any instrumented run silently lost its trace
+   mid-parse. Fixed: instrumentation state (TRACEON/U8LOG/TRACE/GLG/U8CNT/
+   RUNCNT) is now LOCAL to the instrumented chunk -- global writes cannot
+   touch it. This bug class also explains several historical "frozen counters".
+5. scripts/vm_trace.js run section: stdout could exceed node's 512MB string
+   limit (ERR_STRING_TOO_LONG on 6a35e9). Fixed: stream-parse via /bin/sh
+   redirect + chunked readSync (also scans raw output as a Buffer).
+6. vm_trace.js harness: executor stubs existed only as __STUBS (reachable via
+   watch-table __index, NOT as globals). The L2 chunk framework probes
+   islclosure/checkcaller/debug/etc. as globals and junk-looped when absent.
+   Fixed: full executor surface installed as real globals.
+
+## Optimizations (user rule: decode/run within 1 minute)
+
+- vm_trace.js flags: --dump-only (skip payload run, dump deserialized state),
+  --quiet (suppress the 8KB-per-call padded prints -- a 1.5GB I/O binder),
+  --trace-ly (log API+U8 during the ly() decode phase), --to N (run timeout).
+- capture_bufs2.js: hex-dump loadstring capture (raw binary through stdout
+  corrupts chunk/buffer parsing), env modes bare/envlog/datatypes_min/gate.
+- verify gate re-run after all changes: 10/10 OK, zero regressions.
+
+## L2 chunk decode: ground truth recovered (the wall map's resume path, unblocked)
+
+- 6a35e9: level-1 loader completes in bare mode; chunk (249705B) + buffer
+  (1,270,741B) captured byte-exact (cb_chunk_bare_1.luau / cb_buf_bare_1_1.bin).
+  L2 ly() PASSES deserialization under the proxy-stub env: --dump-only run
+  finishes in 8.2s (DONE ok=true). State after ly(): L8=255u32 keys, Y8=255B
+  permutation, K=buffer, P8=16B buffer, u=9 seeds, 5 numeric constants.
+- 2153b: full ly() decode traced (--trace-ly + locals fix): 67,844 readstring
+  entries. RECOVERED from the trace, byte-exact:
+  * decoded_blob_b3.bin -- the 64,682-byte decoded blob (head
+    1c d3 66 c4 | 01 b5 b2 03 | 35 00*10 | 2c 41 ...). Record marker family
+    01 XX XX 03/04 == 5e5dcf's buf3 head (01 c3 bc 04) -- SAME format.
+  * decode_buf_b1.bin -- the input buffer head copy (3,158B).
+- The parse output confirmed: final dispatch call carries the FOUR parallel
+  value streams (13185/13186/13187/13189 entries -- exactly session 7's
+  t1979/t1982/t1985/t1990) + the key table. The four streams ARE the payload
+  program data.
+- Varint record law re-verified against the chunk handler source (handler f):
+  value = (u-128)*2097152 + (i-i%128)*2097152 + (i%128)*16384 + (X-128)*128
+  + (g-128), stream order g,X,u,i; session 7's worked example (bytes
+  217,213,154,74 -> 55,749,337) reproduces exactly under this form.
+- Key-stream handler (6a35e9 `l8`): writeu32(dst,pos,bxor(readu32(src,pos),D,
+  L8[v])) with self-morphing keys L8[Y]=(o*16777216+D*65536+256*Z+l) from the
+  (Y*y+V)%256 chain -- fully deterministic, statically transcribable.
+
+## Walls that remain (per-sample, unchanged semantics)
+
+- L2 payload junk loop (2153b/390ea/cf96/e20f/6a35e9 L2 chunks + v15.2
+  payloads): the framework's first proto probes the environment and falls into
+  an infinite evolving-arg bit32 junk loop under our envs. It is NOT the
+  bin/luau patches (stock luau grinds identically), NOT the buffer (sha256
+  identical across runs), NOT runner args. 190M+ handler calls observed with
+  zero buffer reads after entry.
+- Resume path (now unblocked): transcribe the blob parse machine from the L2
+  chunk AST (d033_lift_progmap technique) -> decode the four value streams
+  from decoded_blob_b3.bin -> reconstruct chunk text / lift instruction-exact.
+  Applies to 5e5dcf (buf3 already dumped by the machine), 6a35e9, 99ba87 and
+  generalizes to the v15.2 family (session 17: one full static decode
+  generalizes; payloads behavior-identical across v152_2/5/6).
+- v152_4: per-build readu8(nil) anti-tamper (session 16 wall stands).
+- v150_dispatch: spins >120s trap-before-dispatch (session 16 wall stands);
+  1-minute rule makes the static dispatcher-tree extraction the only path.
+
+## envlog.luau change report (standing request)
+
+No changes to envlog.luau. Analysis-local changes affecting the runtime path:
+roblox_env_extras.luau (keyword fix), vm_trace.js (instrumentation locals,
+flags, streaming, stub globals), vm_trace_payload.js (slot-31 wrap),
+scripts/git-cred-helper.sh now reads the token from luraph-deob/.env (TOKEN=
+and GITHUB_TOKEN= forms both present; file perms 600; never echoed).
+
+## Push cadence
+
+main-only pushes with the new token: aab7888, d83e485, 308cab4 + this commit.
