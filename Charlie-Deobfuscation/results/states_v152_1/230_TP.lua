@@ -1,0 +1,1 @@
+function(T,I,U,l,z,w,_,h,j,p)if l<=100 then return w==103 and 42 or 71,p,j,z,_;elseif l<=101 then local l,w=T[28](I),1+0;return 182,{nil,p,1-w,w,I+0},j,l,_;else local T=128*(_-128);local I=16384*(h-128)+(T+U);return 160,p,3+j,z,I;end;end

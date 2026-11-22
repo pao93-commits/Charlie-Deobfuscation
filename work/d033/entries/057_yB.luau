@@ -1,0 +1,1 @@
+function(n,Q,G,x,K,Z,_,S,L,I,O,k)if k<=1 then if k<=0 then return 1;else local b=Z-128;local z=L*128+b;return 2,4,Q,_,2+x,z,L,K,S,G;end;elseif k<=2 then local k,b,z,r=(_+x)%256,n[60](I),16843009*x,I-I%4;local I,E=r-1,4+0;local y=0-E;return 2,24,{I+0,Q,y,nil,E},k,x,105,25,b,z,r;else return 2,23,Q,_,n[68](O),Z,L,K,S,G;end;end,

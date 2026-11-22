@@ -1,0 +1,143 @@
+{
+  "input": "samples/v15_2/sample_v152_1.lua",
+  "startedAt": "2026-11-19T22:58:36.678Z",
+  "stages": {
+    "detect": {
+      "detection": {
+        "obfuscator": "luraph",
+        "version": "v15.2",
+        "id": "v15_2",
+        "confidence": 1,
+        "reasons": [
+          "header: \"Luraph Obfuscator v15.2\""
+        ]
+      },
+      "profile": "v15_2"
+    },
+    "profile": {
+      "id": "v15_2",
+      "label": "Luraph 15.2"
+    },
+    "instrument": {
+      "dispatchers": 102,
+      "entries": 38,
+      "makers": 19,
+      "ok": true
+    },
+    "run1": {
+      "exitCode": null,
+      "killed": true,
+      "stmts": 0,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": null,
+      "runtb": null,
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": []
+    },
+    "run2": {
+      "exitCode": null,
+      "killed": true,
+      "stmts": 0,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": null,
+      "runtb": null,
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": []
+    },
+    "trace": {
+      "stmts": 0,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": null,
+      "payloadOut": [],
+      "strings": 0
+    },
+    "constants": {
+      "rounds": 0,
+      "decoded": 0,
+      "requests": 96
+    },
+    "devirt": {
+      "vmClosures": 18,
+      "liftedStates": 6045,
+      "irStatements": 16186,
+      "realStatements": 7616,
+      "unresolved": 9,
+      "unresolvedList": [
+        "nil index [-1] at 2,3906 - 2,3911",
+        "nil index [1] at 2,3922 - 2,3926",
+        "nil index [2] at 2,3930 - 2,3934",
+        "nil index [2] at 2,8902 - 2,8906",
+        "nil index [2] at 2,9105 - 2,9109",
+        "nil index [1] at 2,9123 - 2,9127",
+        "nil index [2] at 2,9075 - 2,9079",
+        "unsupported stmt AstStatFor at 2,30185 - 2,30408",
+        "unsupported stmt AstStatFor at 2,30185 - 2,30408",
+        "unsupported stmt AstStatFor at 2,30185 - 2,30408",
+        "nil index [null] at 2,53283 - 2,53293",
+        "nil index [7] at 2,680 - 2,684",
+        "nil index [6] at 2,688 - 2,692",
+        "nil index [6] at 2,4973 - 2,4977",
+        "nil index [null] at 2,272276 - 2,272283"
+      ],
+      "droppedClosures": [
+        {
+          "vmIndex": 6,
+          "ir": 387,
+          "real": 64,
+          "ratio": 0.165
+        },
+        {
+          "vmIndex": 16,
+          "ir": 7995,
+          "real": 3,
+          "ratio": 0
+        }
+      ],
+      "bestOfN": null
+    },
+    "compile": {
+      "ok": true
+    },
+    "behavior": {
+      "attempted": true,
+      "equivalent": false,
+      "original": {
+        "prints": [],
+        "runerr": null,
+        "ret": null,
+        "urls": [],
+        "remotes": [],
+        "stmts": 0
+      },
+      "output": {
+        "prints": [
+          "HARNESS-DONE"
+        ],
+        "runerr": "plugin_rt:26: attempt to index nil with number",
+        "ret": null,
+        "urls": [],
+        "remotes": [],
+        "stmts": 0
+      }
+    }
+  },
+  "warnings": [
+    "constant oracle armed with 96 force requests (lazy decoder slots under captured VM state)",
+    "stub-slot healing: 222 lf:0 slots resolved from source constructors",
+    "partial recovery: 2/18 VM closure(s) dropped from output -- register/state not concretized from the dump (VM mechanics stay symbolic)",
+    "dropped closures (vmIndex: ir/real): #6: 387/64, #16: 7995/3"
+  ],
+  "errors": [],
+  "finishedAt": "2026-11-19T23:01:22.592Z",
+  "mode": "devirt"
+}

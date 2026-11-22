@@ -1,0 +1,1 @@
+function(n,n,Q,G,x,K,Z)if x<=2 then local x=(Q-128)*128+(Z-128+16384*K);return 15,n+3,x;else local x,K,Z=G[4],G[1],G[2];local _,S=x+K,K<=0;K,x=_>=Z,_<=Z;Z=S and K or not S and x;G[4]=_;if Z then return 11,_,Q;else return 25,n,Q;end;end;end,

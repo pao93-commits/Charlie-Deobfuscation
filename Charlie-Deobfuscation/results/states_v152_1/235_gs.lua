@@ -1,0 +1,1 @@
+function(T,I,U,l)local z=T[106];z();for T,w in I,U,l do z(true,T,w);end;end

@@ -1,0 +1,1 @@
+function(n,Q,G,x,K,Z,_,S,L)if K<=22 then local K=n[53](Q,Z+3);local I,O,k,b,z=16384*(_-128),S-128,2097152*(G-128),128*(K%128),K%128;local G=2097152*(K-z);z=O+k+b+I+G;return 15,Q,4+Z,z;else local G=n[60](S);n[17](G,0,Q,Z,S);local Q=S+Z;L[x]=G;n[89]=Q;return 21,n:pB(L,_,27)(nil,n.p,nil),Z,_;end;end,

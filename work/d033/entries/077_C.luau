@@ -1,0 +1,1 @@
+function(n,Q,G,x,K,Z,_,S,L,I)if _<=112 then local O=n[53](I,2+L);return O>=128 and 62 or 37,K,O,G,x;elseif _<=113 then local _=n[53](I,3+K);local L,O,k,b,z=(x-128)*16384,S-128,(Q-128)*2097152,128*(_%128),_%128;local Q=(_-z)*2097152;z=k+L+b+(O+Q);return 140,K+4,Z,G,z;else local Q=n[53](I,2+K);return Q<128 and 156 or 18,K,Z,Q,x;end;end,

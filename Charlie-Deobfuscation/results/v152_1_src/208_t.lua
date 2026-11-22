@@ -1,0 +1,1 @@
+function(T,T,I,U,l,z,w,_,h,j)if h<=16 then if h<=15 then return 1;else l[_]=I;return 2,141,j,w,T,I;end;elseif h<=17 then return 2,93,j[1],w,U,T;elseif h<=18 then return 2,139,j[4],w,T,I;else local U,l=128*(w-128),(T-128)*16384;return 2,24,j,z+U+l,T,I;end;end

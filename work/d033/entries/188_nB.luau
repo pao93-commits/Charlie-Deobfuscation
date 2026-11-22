@@ -1,0 +1,1 @@
+function(n,Q,G,x,K,Z,_,S,L,I)if x<=5 then if x<=4 then local O=n[53](_,1+S);return O<128 and 10 or 28,Q,S,O,L;else return 7,Q,S+1,K,L;end;elseif x<=6 then local n,_=128*(L-128),I-128;local I=16384*G+(_+n);return 7,Q,S+3,K,I;elseif x<=7 then Z[K]=L;return 13,Q,S,K,L;else return 30,Q[3],S,K,L;end;end,

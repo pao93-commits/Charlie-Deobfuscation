@@ -1,0 +1,1 @@
+function(T,I,U,l,z,w,_)if _<=118 then return 160,l+1,w;elseif _<=119 then local _=T[99](w,3+l);local T,h,j,p,E=(z-128)*128,2097152*(U-128),I-128,_%128*16384,_%128;local I=2097152*(_-E);_,E=h+(p+j+(T+I)),4+l;return 81,l,_;else return 245<z and 157 or 162,l,w;end;end

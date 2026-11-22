@@ -1,0 +1,1 @@
+function(T,I,U,l,z,w,_,h)if z<=107 then if z<=106 then local j=T[99](I,_);return j<128 and 96 or 35,I,l,j,_;else local j=128*(h-128);return 152,(w-128)*16384+I+j,l,U,_+3;end;elseif z<=108 then return 1,I,l,U,1+_;elseif z<=109 then return 152,I,l,U,_+1;else local l=T[99](I,1+_);return l>=128 and 87 or 111,I,l,U,_;end;end

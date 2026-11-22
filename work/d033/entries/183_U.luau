@@ -1,0 +1,1 @@
+function(n,Q,G,x,K,Z,_,S,L)if x<=53 then local x=n[53](K,3+Z);local n,K,I,O=(_-128)*16384,Q-128,2097152*(L-128),128*(x%128);local Q=K+2097152*(x-x%128)+I+(O+n);return 21,G,Z+4,Q;else local n=Z-128+128*S;return 94,G+2,n,_;end;end,

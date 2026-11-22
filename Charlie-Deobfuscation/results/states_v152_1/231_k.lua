@@ -1,0 +1,1 @@
+function(T,I,U,l,z,w,_,h)if z<=25 then local z=T[99](_,l+3);local T,_,j,p=128*(U-128),2097152*(w-128),h-128,z%128*16384;local w=_+((z-z%128)*2097152+(j+p+T));return 37,I,4+l,w;else return 157,I[3],l,U;end;end

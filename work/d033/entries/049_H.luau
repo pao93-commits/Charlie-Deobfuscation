@@ -1,0 +1,1 @@
+function(n,Q,G,x,K,Z,_,S)if G<=162 then local G=n[53](Z,3+x);local L,I,O,k,b=(Q-128)*16384,S-128,(_-128)*2097152,G%128*128,G%128;local _=(G-b)*2097152;G=L+I+k+_+O;return 55,x+4,K,G;else local G=n[53](Z,1);return G>=128 and 172 or 84,x,G,Q;end;end,
