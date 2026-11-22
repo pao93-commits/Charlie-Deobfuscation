@@ -306,7 +306,7 @@ print("[5c] vararg param repair done")
 if not os.getenv("DEOB_NO_COMPACT") then
         local okC, errC = pcall(function()
                 local Compact = require("compact")
-                Compact.compactVM(rootDec.statements)
+                Compact.compactVM(rootDec.statements, true) -- raw emitter output
         end)
         print("[6d] compact " .. (okC and "ok" or ("FAILED: " .. tostring(errC))))
 end

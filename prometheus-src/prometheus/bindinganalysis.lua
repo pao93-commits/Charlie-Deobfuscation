@@ -110,6 +110,20 @@ return function(ast)
         target.referenceCounts[id] = (target.referenceCounts[id] or 0) + 1
         local current = scope
         while current and current ~= target do
+            if os.getenv("DEOB_TRACE_HIGHER") then
+                local nm = refSym and refSym.name or node.name or "?"
+                if nm == "v15" then
+                    local depth, c2 = 0, scope
+                    while c2 do depth = depth + 1; c2 = c2.parentScope end
+                    local tdepth, t2 = 0, target
+                    while t2 do tdepth = tdepth + 1; t2 = t2.parentScope end
+                    io.stderr:write("[higher] ref to v15: refdepth=" .. depth
+                        .. " targetdepth=" .. tdepth
+                        .. " same=" .. tostring(scope == target)
+                        .. " symScopeIsRefScope=" .. tostring(refSym and refSym.scope == scope)
+                        .. "\n")
+                end
+            end
             local refs = current.variablesFromHigherScopes[target] or {}
             current.variablesFromHigherScopes[target] = refs
             refs[id] = (refs[id] or 0) + 1

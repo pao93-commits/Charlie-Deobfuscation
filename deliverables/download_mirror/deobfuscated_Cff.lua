@@ -1,189 +1,168 @@
-local v45, v67, v81, v66, v74, v78, v1, v77, v64, v73, v79, v68, v75, v76, v3, v72, v71, v70, v6, v5, v46, v2, v47, v7, v65, v4, v63, v69, v8
-v2 = function(v9) local v10, v11
-v10 = 2
-v11 = v9<v10
-if v11 then
-	return v9
-else
-	return v1(v9-1)+v1(v9-2)
-end end
-v1 = v2
-v3 = function(v16, v17) local v19, v18
-while v17~=0 do
-	v18 = v17
-	v19 = v16%v17
-	v17 = v19
-	v19 = v18
-	v16 = v19
-end
-return v16 end
-v2 = v3
-v3 = function(v20, v21) return (v20*v21)/v2(v20, v21) end
-v4 = function(...) local v33, v27, v28, v31
-v27 = true
-for v29, v30 in ipairs({...}) do
-	if v27 then
-		v31 = v30
-		v28 = v30
-		v33 = v31
-		v31 = false
-		v27 = v31
+local v82, v1, v84, v71, v66, v83, v74, v80, v70, v81, v85, v77, v79, v75, v73, v78, v68;
+local function v2(v9)
+	local v15, v14, v13, v12;
+	local v10 = 2;
+	local v11 = v9 < v10;
+	if v11 then
+		return v9;
 	else
-		v31 = v30<v33
-		if v31 then
-			v33 = v30
-		end
-		v31 = v30>v28
-		if v31 then
-			v28 = v30
-		end
-	end
-end
-return v33, v28 end
-v5 = 0
-v6 = function(v36) local v38, v37
-v37 = 0
-v38 = function(v39) v37 = v37+v39
-v5 = v5+1
-return v36..(":"..v37) end
-return v38 end
-v46 = v6("alpha")
-v45 = v6("beta")
-v47 = {}
-v7 = function(v48, ...) local v49
-v49 = {...}
-return table.concat(v49, v48) end
-v8 = function(v52) local v58, v57, v54, v56, v53, v59
-for v56 = 2, #v52 do
-	v57 = v52[v56]
-	v53 = 1
-	v54 = v56-v53
-	while (v54>=1) and v52[v54]>v57 do
-		v59 = 1
-		v58 = v54+v59
-		v53 = v52
-		v59 = v52[v54]
-		v53[v58] = v59
-		v58 = 1
-		v53 = v54-v58
-		v54 = v53
-	end
-	v59 = 1
-	v58 = v54+v59
-	v53 = v52
-	v59 = v57
-	v53[v58] = v59
-end
-return v52 end
-for v64 = 1, 10 do
-	v65 = 37
-	v66 = v64*v65
-	v68 = v47
-	v65 = 41
-	v69 = v66%v65
-	v70 = 7
-	v66 = v1
-	v71 = v64%v70
-	v65 = v66(v71)
-	v72 = v69+v65
-	v68[v64] = v72
-	v68 = v46(v64)
-end
-v8(v47)
-v63 = 0
-v64 = 1
-while v64<=#v47 do
-	v74 = v47[v64]
-	v75 = v74*v64
-	v73 = v63+v75
-	v63 = v73
-	v75 = 900
-	v73 = v63>v75
+		return v1(v9 - 1) + v1(v9 - 2);
+	end;
+end;
+v1 = v2;
+v2 = function(v16, v17)
+		local v19, v18;
+		while v17 ~= 0 do
+			v16, v17 = v17, v16 % v17;
+		end;
+		return v16;
+	end;
+local function v3(v20, v21)
+	local v25, v24, v22, v23;
+	return (v20 * v21) / v2(v20, v21);
+end;
+local function v4(...)
+	local v33, v28, v26, v31, v32;
+	local v27 = true;
+	for v29, v30 in ipairs({ ... }) do
+		if v27 then
+			v32 = v30;
+			v28 = v32;
+			v33 = v30;
+			v31 = false;
+			v27 = v31;
+		else
+			v31 = v30 < v33;
+			if v31 then
+				v31 = v30;
+				v33 = v31;
+			end;
+			v31 = v30 > v28;
+			if v31 then
+				v31 = v30;
+				v28 = v31;
+			end;
+		end;
+	end;
+	return v33, v28;
+end;
+local v5 = 0;
+local function v6(v36)
+	local v37 = 0;
+	local function v38(v39)
+		local v44, v43, v41, v40, v42;
+		v37 = v37 + v39;
+		v5 = v5 + 1;
+		return v36  .. (":" .. v37);
+	end;
+	return v38;
+end;
+local v46 = v6("alpha");
+local v45 = v6("beta");
+local v47 = {};
+local function v7(v48, ...)
+	local v51, v50;
+	local v49 = { ... };
+	return table.concat(v49, v48);
+end;
+local function v8(v52)
+	local v58, v59, v54, v56, v57, v53;
+	for v56 = 2, #v52, 1 do
+		v57 = v52[v56];
+		v53 = 1;
+		v54 = v56 - v53;
+		while v54 >= 1 and v52[v54] > v57 do
+			v52[v54 + 1] = v52[v54];
+			v54 = v54 - 1;
+		end;
+		v52[v54 + 1] = v57;
+	end;
+	return v52;
+end;
+for v64 = 1, 10, 1 do
+	v47[v64] = (v64 * 37) % 41 + v1(v64 % 7);
+	v68 = v46(v64);
+end;
+v8(v47);
+local v63 = 0;
+local v64 = 1;
+while v64 <= #v47 do
+	v63 = v63 + v47[v64] * v64;
+	v75 = 900;
+	v73 = v63 > v75;
 	if v73 then
-		break
+		break;
 	else
-		v75 = 1
-		v73 = v64+v75
-		v64 = v73
-	end
-end
-v73 = 0
+		v75 = 1;
+		v73 = v64 + v75;
+		v64 = v73;
+	end;
+end;
+v73 = 0;
 repeat
-	v74 = 7
-	v75 = v73+v74
-	v73 = v75
-	v74 = 30
-until v73>=v74
-v75 = {}
-for v68 = 1, 4 do
-	v66 = ""
-	for v71 = 1, v68 do
-		v76 = "*"
-		v77 = v66..v76
-		v66 = v77
-	end
-	v70 = v66
-	v75[v68] = v70
-end
-v74 = "prometheus"
-v68 = ""
-for v72 = 1, #"prometheus" do
-	v71 = "sub"
-	v78 = 2
-	v71 = v74[v71]
-	v71 = v71(v74, v72, v72)
-	v79 = v72%v78
-	v78 = 0
-	v70 = v79==v78
+	v73 = v73 + 7;
+	v74 = 30;
+until v73 >= v74;
+v75 = {};
+for v68 = 1, 4, 1 do
+	v66 = "";
+	for v71 = 1, v68, 1 do
+		v66 = v66  .. "*";
+	end;
+	v75[v68] = v66;
+end;
+v74 = "prometheus";
+v68 = "";
+for v72 = 1, 10, 1 do
+	v71 = v74.sub(v74, v72, v72);
+	v79 = v72 % 2;
+	v78 = 0;
+	v70 = v79 == v78;
 	if v70 then
-		v77 = "string"
-		v78 = string
-		v77 = "upper"
-		v79 = v78[v77]
-		v78 = v79(v71)
-		v70 = v68..v78
-		v68 = v70
+		v77 = "upper";
+		v79 = string[v77];
+		v78 = v79(v71);
+		v70 = v68  .. v78;
+		v68 = v70;
 	else
-		v70 = v68..v71
-		v68 = v70
-	end
-end
-v66 = "|"
-v70 = v1(12)
-v65 = "A"
-v79 = v1(15)
-v78 = v2(48, 36)
-v76 = 8
-v77 = 6
-v71 = {v3(v77, v76)}
-v69 = {v7(v66, v65, v70, v79, v78, v3(v77, v76))}
-print(v7(v66, v65, v70, v79, v78, v3(v77, v76)))
-print("B "..table.concat(v47, ","))
-print("C "..(v63..(" "..(v64..(" "..v73)))))
-v71 = v46(0)
-v77 = v45(5)
-v81 = v45(2)
-print("D "..(v71..(" "..(v77..(" "..(v81..(" "..v5)))))))
-v79 = 7
-v65 = 4
-v71 = -2
-v70 = 9
-v66 = {v4(v65, v71, v70, v79)}
-print("E", v4(v65, v71, v70, v79))
-print("F "..table.concat(v75, "/"))
-v66 = "G "
-v69 = v66..v68
-print(v69)
-v72 = 900
-v67 = v63>v72
+		v70 = v68  .. v71;
+		v68 = v70;
+	end;
+end;
+v70 = v1(12);
+v79 = v1(15);
+v78 = v2(48, 36);
+local v76 = 8;
+v71 = { v3(6, v76) };
+local v69 = { v7("|", "A", v70, v79, v78, v3(6, v76)) };
+print(v7("|", "A", v70, v79, v78, v3(6, v76)));
+print("B " .. table.concat(v47, ","));
+print("C " .. (v63  .. (" " .. (v64  .. (" " .. v73)))));
+v69 = "D " .. (v46(0) .. (" " .. (v45(5) .. (" " .. (v45(2) .. (" " .. v5))))));
+print(v69);
+v79 = 7;
+local v65 = 4;
+v71 = -2;
+v70 = 9;
+v66 = { v4(v65, v71, v70, v79) };
+print("E", v4(v65, v71, v70, v79));
+print("F " .. table.concat(v75, "/"));
+v66 = "G ";
+v69 = v66  .. v68;
+print(v69);
+local v72 = 900;
+local v67 = v63 > v72;
 if v67 then
-	print("H branch-high", #v68)
+	v69 = "H branch-high";
+	v72 = print(v69, #v68);
 else
-	v69 = 10
-	v67 = #v47==v69
+	v72 = #v47;
+	v69 = 10;
+	v67 = v72 == v69;
 	if v67 then
-		print("H branch-mid")
+		v69 = "H branch-mid";
+		print(v69);
 	else
-		print("H branch-low")
-	end
-end
+		print("H branch-low");
+	end;
+end;

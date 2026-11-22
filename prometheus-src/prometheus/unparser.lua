@@ -144,6 +144,28 @@ function Unparser:unparse(ast)
 			attempts[scope] = attempts[scope] or {};
 			local count = attempts[scope][base] or 0;
 			attempts[scope][base] = count + 1;
+			if os.getenv("DEOB_TRACE_RENAME") and count > 0 then
+				io.stderr:write("[rename] scope nvars=" .. tostring(#scope.symbols)
+					.. " base=" .. base .. " count=" .. count .. "\n")
+				local names = {}
+				for _, sym2 in ipairs(scope.symbols) do
+					names[#names + 1] = sym2.name
+				end
+				io.stderr:write("   scope vars: " .. table.concat(names, ",") .. "\n")
+				for kn in pairs(attempts[scope]) do
+					io.stderr:write("   attempts-in-scope: " .. kn .. "\n")
+				end
+				local higher = {}
+				for outer, ids in pairs(scope.variablesFromHigherScopes or {}) do
+					for id, count2 in pairs(ids) do
+						if count2 > 0 then
+							higher[#higher + 1] = tostring(outer.variables[id]) .. "("
+								.. count2 .. ")"
+						end
+					end
+				end
+				io.stderr:write("   higher-used: " .. table.concat(higher, ",") .. "\n")
+			end
 			return count == 0 and base or base .. "_" .. count;
 		end,
 	});

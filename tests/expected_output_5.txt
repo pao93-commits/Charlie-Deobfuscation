@@ -1,0 +1,21 @@
+A 3,6,10,13,25,26,28,31,34,38,39,41
+B fib(10)=55 gcd(84,132)=12 lcm(6,8)=24
+C sum=574 idx=7
+D alpha:78 beta:5 beta:7 calls=0
+E	-2	9
+F	3	100
+G */**/***/****
+H pRoMeThEuS len=10 vowels=4
+I jumps-fox-brown-quick-the
+J 1,2,3 x|y|z
+K deep=28
+L 1,2,3,4,5,6,8,9
+M 2,2,3
+N 35
+O calls=0 traced=42
+P noitacsufboed uppercase=DEOBFUSCATION len=13
+Q 385
+R -+++++|--++++|---+++|----++|-----+
+S 2 2 4 6 10 16 26 42
+T total=108 calls=1
+U branch-high 4
