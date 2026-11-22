@@ -918,3 +918,22 @@ No changes to envlog.luau. Analysis-local code: scripts/vm_trace.js
 scripts/l2_loopmap.py, scripts/luau_eval.py, scripts/l2_sim2.py,
 scripts/extract_disp.py; results/decomp_all/v151_5e5dcf/{chunk_1.luau,buf_1_1.bin}
 (reconstructed/staged); work/l2/* artifacts.
+
+## Session 19 addendum: 99ba87 structure discovered; native ly exceeds 1-minute rule
+
+- The v151_99ba87 "sample" IS the L2 chunk (no separate loader level): line 3 is
+  the machine table + `):WS()(...)` factory tail, and the 1,389,075-byte input
+  data is EMBEDDED as a long-bracket string field (ZS=[==[...]==]) inside the
+  chunk. Staged verbatim as results/decomp_all/v151_99ba87/chunk_1.luau.
+- Native run (bare luau + datatype stubs): the WS() deserializer does NOT
+  complete within 280s (millions of slot calls: ~700k buffer.fromstring calls
+  plus per-constant slot-39 decrypt bursts observed via the API counter).
+  The 1-minute rule therefore rules out native capture for this sample --
+  its deserializer must be transcribed statically (same l2_loopmap +
+  luau_eval machinery as the payload interpreter; the WS machine is the same
+  state-machine shape over the embedded buffer).
+- scripts/capture_bufs2.js rebuilt (lost in the recycle): inline capture
+  printing at loadstring time (survives loader spins), hex-encoded buffers,
+  env modes bare/gate/datatypes_min/dt2/minimal. Not needed for 99ba87 (no
+  loadstring boundary), kept for future v15.x two-level samples.
+- verify_final.py gate re-run after all changes: 10/10 OK, zero regressions.

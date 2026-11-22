@@ -271,8 +271,13 @@ local __BUFIDS = {}
 local __RCNT = {}
 __RLOG = nil
 local __SKIPLOG = { [6]=1,[7]=1,[38]=1,[43]=1,[85]=1,[114]=1,[51]=1,[120]=1,[84]=1,[21]=1,[36]=1,[26]=1,[77]=1,[40]=1,[80]=1,[24]=1,[88]=1,[3]=1,[93]=1,[118]=1,[119]=1,[106]=1,[45]=1,[10]=1,[15]=1,[87]=1,[103]=1,[97]=1,[123]=1,[59]=1,[76]=1,[82]=1 }
+local __APICNT = 0
 local function __wrapAPI(f, name)
   return function(...)
+    __APICNT += 1
+    if __APICNT % 100000 == 0 then
+      print("\\0P apicnt=" .. __APICNT .. " slot=" .. tostring(name) .. " t=" .. os.clock())
+    end
     if __CAPD then __capdump(name, ...) end
     if __TRACEON then
       __RUNCNT += 1
