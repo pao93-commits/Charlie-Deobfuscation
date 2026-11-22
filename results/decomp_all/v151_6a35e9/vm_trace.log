@@ -525386,8 +525386,6 @@ GLG-END
 <k6|fnt958
 U8META 
 U8CNT 0
-RLOG-BEGIN 0
-RLOG-END
 U8LOG-BEGIN 0
 U8LOG-END
 DUMP-BEGIN
@@ -526134,15 +526132,15 @@ DUMP-END
 WLOG-BEGIN
 WLOG-END
 GLG-BEGIN
-G=__U8CNT=0
-G=__U8LOG=nil
-G=__RLOG=nil
-G=__BUFID=tbl
-G=__BUFIDS=tbl
-G=__RCNT=tbl
-G=__U8LOG=tbl
-G=__RLOG=nil
-G?__RLOG
+G= __U8CNT = number
+G= __U8LOG = nil
+G= __RLOG = nil
+G= __BUFID = table
+G= __BUFIDS = table
+G= __RCNT = table
+G= __U8LOG = table
+G= __RLOG = nil
+G? __RLOG
 TRACE-BEGIN
 TRACE-END
 LYRET fnt958

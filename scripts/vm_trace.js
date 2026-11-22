@@ -35,7 +35,13 @@ console.error(`main fn: ${MAINFN}`);
 
 const INSTR = [];
 INSTR.push(`
-local __LOG = {} local __IDS = setmetatable({}, { __mode = "k" }) local __NEXTID = 0 local __MAXLOG = __MAXLOG or 4000000
+local __LOG = {} local __IDS = setmetatable({}, { __mode = "k" }) local __NEXTID = 0 local __MAXLOG = __MAXLOG or 4000000 local __QUIETL = __QUIET
+local __TRACEON = false
+local __U8LOG = nil
+local __TRACE = {}
+local __GLG = {}
+local __U8CNT = 0
+local __RUNCNT = 0
 local function __id(v) local i = __IDS[v] if not i then __NEXTID += 1 i = __NEXTID __IDS[v] = i end return "t" .. i end
 local __fullstr = function(v) return string.format("%q", v) end
 local function __sv(v)
@@ -80,16 +86,11 @@ local function __mkwatch(n)
     end,
   })
 end
-local __RUNCNT = 0
 local __BITHOT = { [9]=1,[32]=1,[48]=1,[74]=1,[78]=1,[89]=1,[98]=1,[115]=1,[117]=1,[127]=1,[51]=1,[120]=1,[84]=1 }
-local __TRACE = {}
-local __TRACEON = false
-__U8CNT = 0
-__U8LOG = nil
+local __BUFID = {}
+local __BUFIDS = {}
+local __RCNT = {}
 __RLOG = nil
-__BUFID = {}
-__BUFIDS = {}
-__RCNT = {}
 local __SKIPLOG = { [6]=1,[7]=1,[38]=1,[43]=1,[85]=1,[114]=1,[51]=1,[120]=1,[84]=1,[21]=1,[36]=1,[26]=1,[77]=1,[40]=1,[80]=1,[24]=1,[88]=1,[3]=1,[93]=1,[118]=1,[119]=1,[106]=1,[45]=1,[10]=1,[15]=1,[87]=1,[103]=1,[97]=1,[123]=1,[59]=1,[76]=1,[82]=1 }
 local function __wrapAPI(f, name)
   return function(...)
@@ -101,13 +102,13 @@ local function __wrapAPI(f, name)
         for i = 1, select("#", ...) do a[i] = __sv((select(i, ...))) end
         local line1 = ">A " .. name .. "|" .. table.concat(a, "|")
         __TRACE[#__TRACE + 1] = line1
-        print(line1 .. string.rep(" ", 4100 - (#line1 % 4100)))
+        if not __QUIETL then print(line1 .. string.rep(" ", 4100 - (#line1 % 4100))) end
         local r = table.pack(f(...))
         local b = {}
         for i = 1, r.n do b[i] = __sv(r[i]) end
         local line2 = "<A " .. name .. "|" .. table.concat(b, "|")
         __TRACE[#__TRACE + 1] = line2
-        print(line2 .. string.rep(" ", 4100 - (#line2 % 4100)))
+        if not __QUIETL then print(line2 .. string.rep(" ", 4100 - (#line2 % 4100))) end
       end
       return f(...)
     end
@@ -213,7 +214,7 @@ for k, v in pairs(__T) do
         if __TRACEON then
           if __RUNCNT % 150000 == 0 then
             local m = "\\0P " .. __RUNCNT .. " tr=" .. #__TRACE .. " u8=" .. __U8CNT
-            print(m .. string.rep(" ", 4100 - #m))
+            if not __QUIETL then print(m .. string.rep(" ", 4100 - #m)) end
           end
           return orig(...)
         end
@@ -226,12 +227,12 @@ for k, v in pairs(__T) do
         local r = orig(buf, pos)
         __U8CNT += 1
         __LASTU8 = pos
-        if __TRACEON and __U8LOG and #__U8LOG < 120000 then
+        if __TRACEON and __U8LOG and #__U8LOG < 4000000 then
           local id = __BUFID[buf]
           if not id then __BUFIDS_N = (__BUFIDS_N or 0) + 1 __BUFID[buf] = "b" .. __BUFIDS_N end
           local line = (id or "?") .. "|" .. pos .. "=" .. r
           __U8LOG[#__U8LOG + 1] = line
-          if #__U8LOG % 200 == 0 then
+          if not __QUIETL and #__U8LOG % 200 == 0 then
             print(table.concat(__U8LOG, ";", #__U8LOG - 199, #__U8LOG) .. string.rep(" ", 200))
           end
         end
@@ -252,11 +253,13 @@ for k, v in pairs(__T) do
     end
   end
 end
+__TRACEON = __LYTRACE and true or false
+__U8LOG = __LYTRACE and {} or nil
+__RLOG = nil
 local __r = table.pack(__T:${MAINFN}(...))
 print("\\0PHASE ly-done ret=" .. (type(__r[1]) or "?") .. string.rep(" ", 4060))
 __TRACEON = true
-__U8LOG = {}
-__RLOG = nil
+if not __U8LOG then __U8LOG = {} end
 local __rr
 if __DUMPONLY then
   print("\\0PHASE dump-only skipping payload run" .. string.rep(" ", 4020))
@@ -297,6 +300,72 @@ h.push('local __CHUNK = ' + longBracket(body + INSTR.join('\n')));
 h.push('local __fn = loadstring(__CHUNK)');
 h.push('local __GE2 = getfenv()');
 h.push('__STUBS = {}');
+h.push('-- install executor stubs as REAL globals (payload probes read them directly)');
+h.push('__GE.islclosure = function() return true end');
+h.push('__GE.iscclosure = function() return true end');
+h.push('__GE.is_l_closure = function() return true end');
+h.push('__GE.is_c_closure = function() return true end');
+h.push('__GE.checkcaller = function() return true end');
+h.push('__GE.isexecutorfunction = function() return true end');
+h.push('__GE.getexecutorname = function() return "Wave" end');
+h.push('__GE.hookfunction = function(old, new) return new end');
+h.push('__GE.hookmetamethod = function() return function() end end');
+h.push('__GE.newcclosure = function(f) return f end');
+h.push('__GE.getcallingscript = function() return nil end');
+h.push('__GE.getgenv = function() return __GE end');
+h.push('__GE.getrenv = function() return __GE end');
+h.push('__GE.getrawmetatable = function(o) return getmetatable(o) end');
+h.push('__GE.setrawmetatable = function() end');
+h.push('__GE.setreadonly = function() end');
+h.push('__GE.getreadonly = function() return false end');
+h.push('__GE.setclipboard = function() end');
+h.push('__GE.setrbxclipboard = function() end');
+h.push('__GE.request = function() return { StatusCode = 200, Body = "{}", Success = true } end');
+h.push('__GE.http_request = __GE.request');
+h.push('__GE.httpget = function() return "{}" end');
+h.push('__GE.gethttpproxy = function() return nil end');
+h.push('__GE.writefile = function() end');
+h.push('__GE.readfile = function() return "" end');
+h.push('__GE.isfile = function() return false end');
+h.push('__GE.listfiles = function() return {} end');
+h.push('__GE.queue_on_teleport = function() end');
+h.push('__GE.getfunctions = function() return {} end');
+h.push('__GE.getloadedmodules = function() return {} end');
+h.push('__GE.messagebox = function() end');
+h.push('__GE.fireclickdetector = function() end');
+h.push('__GE.firetouchinterest = function() end');
+h.push('__GE.getconnections = function() return {} end');
+h.push('__GE.crypt = { hash = function() return "" end, base64 = { encode = function() return "" end, decode = function() return "" end } }');
+h.push('__GE.websocket = { connect = function() return nil end }');
+h.push('__GE.cache = { replace = function() end, invalidate = function() end, iscached = function() return false end }');
+h.push('__GE.getreg = function() return {} end');
+h.push('__GE.getgc = function() return {} end');
+h.push('__GE.getsenv = function() return {} end');
+h.push('__GE.loadstring = loadstring');
+h.push('__GE.bit = bit32');
+h.push('__GE.rgb = function() return Color3.new(0, 0, 0) end');
+h.push('__GE.wait = function() end');
+h.push('__GE.tick = function() return 0 end');
+h.push('__GE.shared = {}');
+h.push('__GE.debug = setmetatable({}, { __index = function(_, k)');
+h.push('  local defs = {');
+h.push('    info = function() return {} end,');
+h.push('    traceback = function() return "stack traceback:" end,');
+h.push('    getinfo = function(f, what) return { source = "=[C]", short_src = "[C]", what = "C", currentline = 0, nparams = 0, linedefined = 0, lastlinedefined = 0, isvararg = true, namewhat = "", name = "", func = f, nups = 0, nvals = 0, maxstack = 0 } end,');
+h.push('    getlocal = function() return nil end,');
+h.push('    setlocal = function() return nil end,');
+h.push('    getupvalue = function() return nil end,');
+h.push('    setupvalue = function() return nil end,');
+h.push('    getregistry = function() return {} end,');
+h.push('    getconstants = function() return {} end,');
+h.push('    getproto = function() return nil end,');
+h.push('    getprotos = function() return {} end,');
+h.push('    getstack = function() return nil end,');
+h.push('    setstack = function() end,');
+h.push('    getcallbacks = function() return {} end,');
+h.push('  };');
+h.push('  return defs[k]');
+h.push('end })');
 h.push('local function __stubfn(name) return function() return true end end');
 h.push('__STUBS.islclosure = function() return true end');
 h.push('__STUBS.iscclosure = function() return true end');
@@ -422,7 +491,27 @@ if (bufHex) {
   h.push('for i = 1, #__hx, 2 do buffer.writeu8(__buf, (i - 1) / 2, tonumber(__hx:sub(i, i + 1), 16)) end');
 }
 h.push('__DUMPONLY = ' + (process.argv.includes('--dump-only') ? 'true' : 'false'));
+h.push('__LYTRACE = ' + (process.argv.includes('--trace-ly') ? 'true' : 'false'));
+h.push('__QUIET = ' + (process.argv.includes('--quiet') ? 'true' : 'false'));
 h.push('print("\\0PHASE harness-start" .. string.rep(" ", 4080))');
+h.push('__GLG = {}');
+h.push('local __PROXY = setmetatable({}, {');
+h.push('  __index = function(t, k)');
+h.push('    local v = __GE[k]');
+h.push('    if v == nil and type(k) == "string" then');
+h.push('      if #__GLG < 3000 then __GLG[#__GLG + 1] = "G? " .. tostring(k) end');
+h.push('      v = __STUBS[k]');
+h.push('      if v == nil then v = nil end');
+h.push('    end');
+h.push('    rawset(t, k, v)');
+h.push('    return v');
+h.push('  end,');
+h.push('  __newindex = function(t, k, v)');
+h.push('    if #__GLG < 3000 then __GLG[#__GLG + 1] = "G= " .. tostring(k) .. " = " .. type(v) end');
+h.push('    rawset(t, k, v)');
+h.push('  end,');
+h.push('})');
+h.push("if setfenv then setfenv(__fn, __PROXY) end");
 h.push('local __ok, __err = pcall(__fn, __buf)');
 h.push('if not __ok then print("\\0DONE ok=false err=" .. tostring(__err):sub(1, 300)) end');
 const hpath = path.join(wd, 'trace_harness.luau');
@@ -431,7 +520,7 @@ if (process.argv.includes('--gen-only')) { console.log('harness written:', hpath
 
 const t0 = Date.now();
 const rawOut = path.join(wd, 'vm_raw_out.txt');
-const res = spawnSync('/bin/sh', ['-c', '"' + path.join(ROOT, 'bin', 'luau') + '" "' + hpath + '" > "' + rawOut + '" 2>&1'], { cwd: wd, timeout: 540000, maxBuffer: 1 << 24 });
+const res = spawnSync('/bin/sh', ['-c', '"' + path.join(ROOT, 'bin', 'luau') + '" "' + hpath + '" > "' + rawOut + '" 2>&1'], { cwd: wd, timeout: (parseInt(process.argv[process.argv.indexOf('--to') + 1] || '540000', 10) || 540000), maxBuffer: 1 << 24 });
 // stream-parse raw output (can exceed 512MB): find DONE line, stream \0L lines to log
 let done = null;
 {
