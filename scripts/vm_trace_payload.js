@@ -25,8 +25,12 @@ const FILES = {
   v148: 'samples/v14_8/sample_v148_a.lua',
   v149: 'samples/v14_9/sample_v149_a.lua',
   v150_dispatch: 'samples/v15_0/sample_v150_dispatch.lua',
+  v151_5e5dcf: 'samples/v15_1/sample_v151_5e5dcf27e9390a08.lua',
+  v151_6a35e9: 'samples/v15_1/sample_v151_6a35e90516a17661.lua',
+  v151_99ba87: 'samples/v15_1/sample_v151_99ba879f8b2ec51c.lua',
 };
 const wd = path.join(CAP, KEY);
+fs.mkdirSync(wd, { recursive: true });
 const chunk = fs.readFileSync(path.join(ROOT, FILES[KEY]), 'latin1');
 const bufHex = '';
 
@@ -50,6 +54,7 @@ local __INDIRECT = true;
 local __LOG = {} local __IDS = setmetatable({}, { __mode = "k" }) local __NEXTID = 0 local __MAXLOG = __MAXLOG or 4000000
 local function __id(v) local i = __IDS[v] if not i then __NEXTID += 1 i = __NEXTID __IDS[v] = i end return "t" .. i end
 local __fullstr = function(v) return string.format("%q", v) end
+local __DUMPFIRED = false
 local function __sv(v)
   local t = type(v)
   if t == "number" then return tostring(v) end
@@ -145,6 +150,27 @@ local function __wrap(f, name)
       end
       return f(...)
     end
+    __RUNCNT += 1
+    if not __DUMPFIRED and type(__DUMPAT) == "number" and __RUNCNT >= __DUMPAT then
+      __DUMPFIRED = true
+      __dumpBufs()
+    end
+    if __RUNCNT % 150000 == 0 then
+      local m = "\\0P ph1 slot=" .. name .. " n=" .. __RUNCNT
+      print(m .. string.rep(" ", 4100 - (#m % 4100)))
+    end
+    if type(__WSTART) == "number" and __RUNCNT > __WSTART and __RUNCNT < __WSTART + (type(__WLEN) == "number" and __WLEN or 4000) then
+      local a = {}
+      for i = 1, math.min(select("#", ...), 4) do a[i] = __sv((select(i, ...))) end
+      local m2 = "\\0D " .. name .. "|" .. table.concat(a, "|")
+      print(m2 .. string.rep(" ", 4100 - (#m2 % 4100)))
+    end
+    if __RUNCNT % 10000 == 0 then
+      local a = {}
+      for i = 1, math.min(select("#", ...), 3) do a[i] = __sv((select(i, ...))) end
+      local m2 = "\\0C " .. name .. "|" .. table.concat(a, "|")
+      print(m2 .. string.rep(" ", 4100 - (#m2 % 4100)))
+    end
     if #__LOG < __MAXLOG then
       local a = {}
       for i = 1, select("#", ...) do a[i] = __sv((select(i, ...))) end
@@ -211,7 +237,22 @@ local function __dumpAll()
 end
 for k, v in pairs(__T) do
   if type(v) == "function" then
-    if k == 31 then
+    if false then
+    elseif k == 115 then
+    elseif k == 115 then
+      local origw = v
+      __W32N = 0 __W32MIN = math.huge __W32MAX = -1
+      __T[k] = function(buf, pos, val)
+        __W32N += 1
+        if pos < __W32MIN then __W32MIN = pos end
+        if pos > __W32MAX then __W32MAX = pos end
+        if __W32N % 2000000 == 0 then
+          local m = "\\0W32 n=" .. __W32N .. " min=" .. __W32MIN .. " max=" .. __W32MAX .. " bufsz=" .. tostring(buffer.len and buffer.len(buf) or "?")
+          print(m .. string.rep(" ", 4100 - (#m % 4100)))
+        end
+        return origw(buf, pos, val)
+      end
+    elseif k == 31 then
       local orig31 = v
       __T[k] = function(n)
         if __TRACEON then return orig31(n) end
@@ -257,11 +298,46 @@ for k, v in pairs(__T) do
         end
         return origx(a, b, ...)
       end
+    elseif k == 16 or k == 3 then
+      -- buffer.create / buffer.fromstring: register every buffer for dumps
+      local origb = v
+      __T[k] = function(...)
+        local r = origb(...)
+        if type(r) == "userdata" or type(r) == "buffer" then
+          __BUFREG_N = (__BUFREG_N or 0) + 1
+          __BUFREG[r] = __BUFREG_N
+        end
+        return r
+      end
     elseif type(k) == "number" then
       __T[k] = __wrapAPI(v, tostring(k))
     else
       __T[k] = __wrap(v, tostring(k))
     end
+  end
+end
+__BUFREG = {}
+__BUFREG_N = 0
+__dumpBufs = function()
+  local hexs = {"0","1","2","3","4","5","6","7","8","9","a","b","c","d","e","f"}
+  for buf, id in pairs(__BUFREG) do
+    local len = buffer.len(buf)
+    print("\\0BUFREG " .. id .. " " .. len .. string.rep(" ", 4080))
+    local chars = {}
+    for i = 0, len - 1 do
+      local v = buffer.readu8(buf, i)
+      chars[#chars + 1] = hexs[(v // 16) + 1] .. hexs[(v % 16) + 1]
+      if #chars == 200 then
+        local line = table.concat(chars)
+        print("\\0BX " .. line .. string.rep(" ", 4100 - (410 + #line)))
+        chars = {}
+      end
+    end
+    if #chars > 0 then
+      local line = table.concat(chars)
+      print("\\0BX " .. line .. string.rep(" ", 4100 - (410 + #line)))
+    end
+    print("\\0BUFEND " .. id .. string.rep(" ", 4080))
   end
 end
 local __lyok, __lyres
@@ -306,12 +382,18 @@ h.push('local __GE = getfenv()');
 h.push('local __DT_SRC = ' + longBracket(datatypes));
 h.push('pcall(function() local __DT = loadstring(__DT_SRC)() for k, v in __DT do if type(k) == "string" then __GE[k] = v end end end)');
 h.push('if not __GE.Vector3 then __GE.Vector3 = { new = function(x, y, z) return vector.create(x or 0, y or 0, z or 0) end } end');
-h.push('__GE.task = { cancel = function() end, defer = function(f, ...) if type(f) == "function" then return f(...) end end, spawn = function(f, ...) if type(f) == "function" then return f(...) end end, wait = function() end, delay = function(d, f) if type(f) == "function" then return f() end end }');
+h.push('__GE.task = { spawn = function(f, ...) local a = table.pack(...) local co = coroutine.create(function() f(table.unpack(a, 1, a.n)) end) coroutine.resume(co) return co end, defer = function(f, ...) local a = table.pack(...) local co = coroutine.create(function() f(table.unpack(a, 1, a.n)) end) coroutine.resume(co) return co end, delay = function(d, f, ...) local a = table.pack(...) local co = coroutine.create(function() f(table.unpack(a, 1, a.n)) end) coroutine.resume(co) return co end, wait = function() if coroutine.isyieldable() then coroutine.yield() end return 0 end, cancel = function(co) if type(co) == "thread" then pcall(coroutine.close, co) end end }');
 h.push('__GE.Instance = { new = function(cn) return setmetatable({}, {}) end }');
 h.push('__GE.identifyexecutor = function() return "Wave" end');
 h.push('__GE.Random = Random or { new = function(seed) return { NextNumber = function(self, a, b) if a then return (a + b) / 2 end return 0.5 end, NextInteger = function(self, a, b) return a end } end }');
 const _mlIdx = process.argv.indexOf('--maxlog');
 h.push('__MAXLOG = ' + (parseInt(_mlIdx >= 0 ? process.argv[_mlIdx + 1] : '4000000', 10) || 4000000));
+const _wsIdx = process.argv.indexOf('--wstart');
+h.push('__WSTART = ' + (_wsIdx >= 0 ? parseInt(process.argv[_wsIdx + 1], 10) : 'nil'));
+const _wlIdx = process.argv.indexOf('--wlen');
+h.push('__WLEN = ' + (_wlIdx >= 0 ? parseInt(process.argv[_wlIdx + 1], 10) : '4000'));
+const _daIdx = process.argv.indexOf('--dumpat');
+h.push('__DUMPAT = ' + (_daIdx >= 0 ? parseInt(process.argv[_daIdx + 1], 10) : 'nil'));
 h.push('local __CHUNK = ' + longBracket(body + INSTR.join('\n')));
 h.push('local __fn = loadstring(__CHUNK)');
 h.push('local __GE2 = getfenv()');
@@ -410,16 +492,18 @@ h.push('__GE2.firetouchinterest = __STUBS.firetouchinterest');
 h.push('__GE2.getconnections = __STUBS.getconnections');
 h.push('__GE2.debug = __STUBS.debug');
 h.push('__GLG = {}');
+h.push('__GREC = 0');
 h.push('local __PROXYENV = setmetatable({}, {');
 h.push('  __index = function(t, k)');
 h.push('    local v = __GE2[k]');
 h.push('    if v == nil then v = __STUBS[k] end');
 h.push('    if v == nil and type(k) == "string" then');
-h.push('      if #__GLG < 400 then __GLG[#__GLG + 1] = "G?" .. tostring(k) local _l = "G? " .. tostring(k) print(_l .. string.rep(" ", 4100 - (#_l % 4100))) end');
+h.push('      if #__GLG < 400 then __GLG[#__GLG + 1] = "G?" .. tostring(k) end');
+h.push('      if type(k) == "string" and __GREC < 4000 then __GREC += 1 local _l = "G? " .. tostring(k) print(_l .. string.rep(" ", 4100 - (#_l % 4100))) end');
 h.push('      v = __AUTOPROXY("g:" .. tostring(k))');
 h.push('    elseif type(k) == "string" and type(v) == "function" then');
 h.push('      local f = v');
-h.push('      v = function(...) if __TRACEON and #__GLG < 400 then local a = {} for i = 1, select("#", ...) do a[i] = __SVF((select(i, ...))) end local _l = "G> " .. k .. "|" .. table.concat(a, "|") __GLG[#__GLG + 1] = _l print(_l .. string.rep(" ", 4100 - (#_l % 4100))) end return f(...) end');
+h.push('      v = function(...) if type(k) == "string" and __GREC < 4000 then __GREC += 1 local a = {} for i = 1, math.min(select("#", ...), 3) do a[i] = __SVF((select(i, ...))) end local _l = "G> " .. k .. "|" .. table.concat(a, "|") print(_l .. string.rep(" ", 4100 - (#_l % 4100))) end return f(...) end');
 h.push('    end');
 h.push('    rawset(t, k, v)');
 h.push('    return v');

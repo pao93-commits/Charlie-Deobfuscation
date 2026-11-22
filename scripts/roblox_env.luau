@@ -1187,3 +1187,22 @@ do
     G.game = game
     G.workspace = workspace
 end
+
+-- ============================== Rect / Color3 ==============================
+-- Added 2026-11-22 (session17): v15.1 loaders construct Rect/Color3 constants
+-- at deserialization time; shapes match the verify_final gate stubs.
+
+if not Rect then
+    Rect = { new = function(...) return { __rect = true, ... } end }
+end
+if not Color3 then
+    Color3 = {
+        new = function(r, g, b) return { __c3 = true, r = r, g = g, b = b } end,
+        fromRGB = function(r, g, b) return { __c3 = true, r = r, g = g, b = b } end,
+    }
+end
+do
+    local G = getfenv()
+    G.Rect = Rect
+    G.Color3 = Color3
+end

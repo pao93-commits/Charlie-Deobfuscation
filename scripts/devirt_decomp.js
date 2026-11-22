@@ -38,6 +38,9 @@ const SAMPLES = {
   v151_390ea: ['samples/v15_1/sample_v151_390ea6acb88b8f9f.lua', 'v15_1'],
   v151_cf96: ['samples/v15_1/sample_v151_cf96f658de290478.lua', 'v15_1'],
   v151_e20f: ['samples/v15_1/sample_v151_e20f3887d419069f.lua', 'v15_1'],
+  v151_5e5dcf: ['samples/v15_1/sample_v151_5e5dcf27e9390a08.lua', 'v15_1'],
+  v151_6a35e9: ['samples/v15_1/sample_v151_6a35e90516a17661.lua', 'v15_1'],
+  v151_99ba87: ['samples/v15_1/sample_v151_99ba879f8b2ec51c.lua', 'v15_1'],
   v150_son: ['samples/v15_0/sample_v150_son.lua', 'v15_0'],
   v150_dispatch: ['samples/v15_0/sample_v150_dispatch.lua', 'v15_0'],
   v147: ['samples/v14_7/sample_v147_a.lua', 'v14_7'],
@@ -65,9 +68,28 @@ const log = (...a) => console.log(`[${key}]`, ...a);
 
 // ---------------------------------------------------------------- stage 1
 // offline decompression capture (unpatched main + loadstring shim)
-function decompCapture() {
+// env modes, tried in order until one yields captured chunks:
+//   bare         - nothing (delivered v15.1/v15.0 loaders complete here)
+//   datatypes    - roblox-shaped datatype prelude only
+//   datatypes_min- prelude + minimal Rect/Color3/task/Drawing stubs
+//   gate         - prelude + full executor/service stub set (verify gate env)
+function envPreamble(mode) {
   const h = [];
   h.push('--!nocheck');
+  if (mode === 'bare') return h;
+  h.push(`-- [env:${mode}] canonical prelude`);
+  h.push(fs.readFileSync(path.join(__dirname, 'roblox_env.luau'), 'latin1'));
+  if (mode === 'gate') {
+    h.push(fs.readFileSync(path.join(__dirname, 'roblox_env_extras.luau'), 'latin1'));
+  } else if (mode === 'datatypes_min') {
+    h.push(fs.readFileSync(path.join(__dirname, 'roblox_env_min.luau'), 'latin1'));
+  }
+  h.push('-- [env] end prelude');
+  return h;
+}
+
+function decompCapture(mode) {
+  const h = envPreamble(mode);
   h.push('local __CAPTURE = {}');
   h.push('local __realLoadstring = loadstring');
   h.push('loadstring = function(src, name)');
@@ -96,7 +118,11 @@ function decompCapture() {
   h.push(`  print("\\0BUF-END")`);
   h.push('  end');
   h.push('end');
-  const hpath = path.join(wd, 'decomp_capture.luau');
+  h.push('print("\\0CAPTURE-DONE")');
+  h.push('-- watchdog coroutines from anti-tamper probes can keep the process');
+  h.push('-- alive after the loader finished; hard-terminate here.');
+  h.push('error("__LPH_CAPTURE_DONE__")');
+  const hpath = path.join(wd, `decomp_capture_${mode}.luau`);
   fs.writeFileSync(hpath, h.join('\n'), 'latin1');
   const t0 = Date.now();
   const res = spawnSync(path.join(ROOT, 'bin', 'luau'), [hpath], { cwd: wd, timeout: 120000, maxBuffer: 1024 * 1024 * 1024 });
@@ -123,7 +149,7 @@ function decompCapture() {
     c.source = c.body.join('\n');
     for (const b of c.bufs) b.bytes = Buffer.from(b.body.join('\n'), 'latin1');
   }
-  log(`decomp capture: exit=${res.status} ${((Date.now() - t0) / 1000).toFixed(1)}s result=${out.result} chunks=${out.chunks.length}`);
+  log(`decomp capture[${mode}]: exit=${res.status} ${((Date.now() - t0) / 1000).toFixed(1)}s result=${out.result} chunks=${out.chunks.length}`);
   return out;
 }
 
@@ -195,8 +221,17 @@ function devirt(cap) {
 
 // ---------------------------------------------------------------- main
 const t0 = Date.now();
-const capture = decompCapture();
-if (!capture.chunks.length) { log('FATAL: no chunks captured'); process.exit(2); }
+const ENV_MODES = ['bare', 'datatypes', 'datatypes_min', 'gate'];
+let capture = null, usedMode = null;
+const modeLog = [];
+for (const mode of ENV_MODES) {
+  const cap = decompCapture(mode);
+  modeLog.push(`${mode}=${cap.chunks.length}chunks`);
+  if (cap.chunks.length) { capture = cap; usedMode = mode; break; }
+  capture = cap;
+}
+log(`env modes tried: ${modeLog.join(' ')} -> using ${usedMode || 'NONE'}`);
+if (!capture || !capture.chunks.length) { log('FATAL: no chunks captured in any env mode'); process.exit(2); }
 const cap = sandboxRun(capture);
 if (!cap.last) { log('FATAL: sandbox failed'); process.exit(2); }
 fs.writeFileSync(path.join(wd, 'protos.json'), cap.last.protos || '', 'latin1');
