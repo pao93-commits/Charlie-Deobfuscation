@@ -10,12 +10,51 @@ composes the minimal datatype prelude.
 Output: results/ptrace_99ba87/runner.luau
 Run:    luraph-deob/bin/luau results/ptrace_99ba87/runner.luau
 """
-import os, sys
+import os, re, sys
 
 REPO = '/home/z/my-project/Charlie-Deobfuscation'
-MAXPC = int(sys.argv[1]) if len(sys.argv) > 1 else 20000
-RSNAP = int(sys.argv[2]) if len(sys.argv) > 2 else 0   # snapshot every N steps (0=off)
-RSN = int(sys.argv[3]) if len(sys.argv) > 3 else 0     # stop snapshots after this step (0=unbounded)
+PROBEMAP_LOG = None
+if '--probemap' in sys.argv:
+    PROBEMAP_LOG = sys.argv[sys.argv.index('--probemap') + 1]
+_argv = [a for a in sys.argv[1:] if a != PROBEMAP_LOG and not a.startswith('--')]
+MAXPC = int(_argv[0]) if len(_argv) > 0 else 20000
+RSNAP = int(_argv[1]) if len(_argv) > 1 else 0   # snapshot every N steps (0=off)
+RSN = int(_argv[2]) if len(_argv) > 2 else 0     # stop snapshots after this step (0=unbounded)
+
+PROBE_MAP_LUA = 'nil'
+PROBE_SEQ_LUA = 'nil'
+if PROBEMAP_LOG:
+    sm_ref = {}
+    wr_idx = {}
+    wr_seq = []   # ordered (mt, i) pairs in native read order
+    with open(PROBEMAP_LOG, encoding='latin1', errors='replace') as fh:
+        for line in fh:
+            if line.startswith('\x00'):
+                line = line[1:]
+            line = line.rstrip('\n')
+            m = re.match(r'SM (\d+) ref=(table: 0x[0-9a-f]+) idx=function', line)
+            if m:
+                # __DECMTS index = count of SM rows with idx=function so far
+                sm_ref[m.group(2)] = len(sm_ref) + 1
+                continue
+            m = re.match(r'WR \d+ step=\d+ ref=(table: 0x[0-9a-f]+) i=(-?\d+) ->', line)
+            if m:
+                mi = sm_ref.get(m.group(1))
+                if mi is not None:
+                    wr_idx.setdefault(mi, set()).add(int(m.group(2)))
+                    wr_seq.append((mi, int(m.group(2))))
+    parts = []
+    for mi in sorted(wr_idx):
+        idxs = ','.join(str(i) for i in sorted(wr_idx[mi]))
+        parts.append(f'[{mi}]={{{idxs}}}')
+    PROBE_MAP_LUA = '{' + ','.join(parts) + '}'
+    seq_parts = []
+    for mi, ii in wr_seq:
+        seq_parts.append(f'{{{mi},{ii}}}')
+    PROBE_SEQ_LUA = '{' + ','.join(seq_parts) + '}'
+    print(f'probe map: {len(wr_idx)} mts, '
+          f'{sum(len(v) for v in wr_idx.values())} indices, '
+          f'{len(wr_seq)} ordered reads')
 
 harness = open(f'{REPO}/results/deser_99ba87/chunk_deser.luau', encoding='latin1').read()
 
@@ -86,6 +125,12 @@ BS = chr(92)
 payload_call = (
     'print("\\0PHASE deser-done payload=" .. type(__P))\n'
     'print("\\0PHASE payload-start")\n'
+    '-- NOTE: no probe sweep here. The lazy decoders behind the wrapper\n'
+    '-- metatables are STATEFUL and the VM streams they read are\n'
+    '-- self-modifying during the run, so out-of-run probing can never\n'
+    '-- reproduce in-run values. The __WR rows (logged live by the\n'
+    '-- setmetatable instrumentation, full string content) are the only\n'
+    '-- valid capture of decoder behavior.\n'
     f'local __r2 = table.pack(pcall(__P))\n'
     f'print("\\0PHASE payload-done ok=" .. tostring(__r2[1]) .. " n=" .. __r2.n ..'
     f' " r1=" .. tostring(__r2[2]):sub(1, 160))\n'
@@ -127,6 +172,51 @@ task = setmetatable({}, {
 })
 Instance = setmetatable({}, { __index = function() return function() return nil end end })
 game = setmetatable({}, { __index = function() return setmetatable({}, { __index = function() return function() return nil end end }) end })
+
+-- generic wrapper capture: the payload VM builds {0=ref}-style alias tables
+-- with lazy-decoder metatables via the global setmetatable (machine slot 78).
+-- Wrap it transparently: record every (table, mt) pair, and log every
+-- decoder __index invocation (wrapper ref | index | result class).
+__SMCALLS = {}
+__WRAPLOG = {}
+do
+  local __real_sm = setmetatable
+  local __seen_mt = setmetatable({}, { __mode = "k" })
+  setmetatable = function(t, mt)
+    local r = __real_sm(t, mt)
+    local n = #__SMCALLS + 1
+    if n <= 400 then
+      __SMCALLS[n] = { t, mt }
+      local __ref = nil
+      if type(t) == "table" then __ref = rawget(t, 0) end
+      local __ids = "?"
+      if type(mt) == "table" then __ids = type(mt.__index) end
+      print("\0SM " .. n .. " ref=" .. tostring(__ref) .. " idx=" .. __ids
+        .. " tkeys=" .. tostring(type(t) == "table" and rawget(t, "n") or "-"))
+    end
+    if type(mt) == "table" and type(mt.__index) == "function" and not __seen_mt[mt] then
+      __seen_mt[mt] = true
+      local __orig = mt.__index
+      __DECMTS = __DECMTS or {}
+      __DECMTS[#__DECMTS + 1] = { t, __orig, mt }
+      mt.__index = function(w, i)
+        local rv = __orig(w, i)
+        local m = #__WRAPLOG + 1
+        if m <= 4000 then
+          local __ts
+          if type(rv) == "number" then __ts = string.format("%.17g", rv)
+          elseif type(rv) == "string" then __ts = "s:" .. tostring(#rv) .. ":" .. string.format("%q", rv:sub(1, 20000))
+          else __ts = type(rv) end
+          __WRAPLOG[m] = { tostring(rawget(w, 0)), tostring(i), __ts }
+          print("\0WR " .. m .. " step=" .. tostring(__PC) .. " ref=" .. tostring(rawget(w, 0))
+            .. " i=" .. tostring(i) .. " -> " .. __ts)
+        end
+        return rv
+      end
+    end
+    return r
+  end
+end
 '''
 head = (
     '--!nocheck\n'
