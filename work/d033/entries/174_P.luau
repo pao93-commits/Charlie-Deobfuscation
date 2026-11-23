@@ -1,1 +1,0 @@
-function(n,n,Q,G,x,K,Z,_)if G<=167 then return 105,x[1],_,K,Z;elseif G<=168 then local G,S,L=x[5],x[2],x[4];local I,O=G+S,S<=0;S,G=I>=L,I<=L;L=O and S or not O and G;x[5]=I;if L then return 72,x,_,K,I;else return 76,x,_,K,Z;end;else local G,S=(K-128)*128,n-128;local n=16384*Q+G+S;return 21,x,_+3,n,Z;end;end,

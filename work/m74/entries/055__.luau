@@ -1,1 +1,0 @@
-9] = bit32.rshift

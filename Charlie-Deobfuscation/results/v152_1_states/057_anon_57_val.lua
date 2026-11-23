@@ -1,1 +1,0 @@
-l;end;elseif E<=22 then local I

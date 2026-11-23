@@ -1,1 +1,0 @@
-function(n,n,Q)return n[5][n[4]+Q];end,

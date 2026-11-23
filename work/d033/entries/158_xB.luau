@@ -1,1 +1,0 @@
-function(n,Q,G,x,K,Z,_,S,L)if G<=0 then local G=n[53](Z,3+_);local n,I,O,k,b=(x-128)*16384,K-128,2097152*(L-128),128*(G%128),G%128;local K=2097152*(G-b);b=n+k+(I+(O+K));return 7,S,Z,Q,4+_,b;else local n=1+0;local Q=0-n;return 3,{n,255+0,nil,Q,S},105,25,_,x;end;end,

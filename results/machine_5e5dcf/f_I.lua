@@ -1,1 +1,0 @@
-function(q,b,N,Q,P,F,X,U)if U<=35 then local U=q[89](Q,3+b);local q,b,Q,o,L=F-128,16384*(P-128),(X-128)*128,U%128*2097152,U%128;local P,X=2097152*(U-L),o+Q+(b+q);return 29,N,X+P;else return 156,N[2],F;end;end

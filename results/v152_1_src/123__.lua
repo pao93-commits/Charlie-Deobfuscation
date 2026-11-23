@@ -1,1 +1,0 @@
-function(T)return true,23,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil;end

@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_)if I<=37 then return 2;elseif I<=38 then local I=T[99](z,U+1);return 1,128>I and 2 or 5,l,I;else local T,I,U=w[4],w[3],w[1];local z,h=T+I,I<=0;T,I=z>=U,z<=U;U=h and T or not h and I;w[4]=z;if U then return 1,8,z,_;else return 1,16,l,_;end;end;end

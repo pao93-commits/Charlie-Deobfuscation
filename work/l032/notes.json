@@ -1,7 +1,0 @@
-{
- "entry": "OT",
- "payload_literal": "yT (196094 chars, header LPH/)",
- "decode_chain": "gsub(sub(yT,5), BT, iT) -> buffer.fromstring -> stride-5 base85 (digit offset 32, mult 614125/7225/52200625/85/1) -> nested LPH: marker check -> arith decode",
- "references": "aP[108]=string.sub aP[1]=string.gsub aP.BT/iT=gsub pair aP[31]=buffer.fromstring",
- "vm_style": "numeric-opcode register VM (441 opcode compares), 13 LCG moduli (268435456), trap-before-dispatch per STATUS v150_dispatch"
-}

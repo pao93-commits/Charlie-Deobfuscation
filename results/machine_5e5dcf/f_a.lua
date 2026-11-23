@@ -1,1 +1,0 @@
-function(q,b,N,Q,P,F,X)if X<=148 then if X<=147 then local U=q[89](P,Q);if U<128 then return 16,N,U,Q,F,b;else return 139,N,P,Q,U,b;end;else return 133,N,P,1+Q,F,b;end;elseif X<=149 then return 67,N,P,Q+1,F,b;elseif X<=150 then return 142,N[1],P,Q,F,b;else local b=q[89](P,2+Q);return not(b<128)and 35 or 34,N,P,Q,F,b;end;end

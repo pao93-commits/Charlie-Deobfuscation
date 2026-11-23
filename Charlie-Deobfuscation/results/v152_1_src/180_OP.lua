@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h,j)if _<=26 then local p=T[99](l,I+3);local l,E,W,Y=(w-128)*128,(U-128)*2097152,z-128,16384*(p%128);local U=E+(p-p%128)*2097152+(Y+W+l);return 75,4+I,U;elseif _<=27 then local U=T[99](j,h+2);return 128>U and 135 or 0,I,U;else return 127,I-4294967296,w;end;end

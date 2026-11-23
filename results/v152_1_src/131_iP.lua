@@ -1,1 +1,0 @@
-function(T,T,I,U,l,z)if T<=62 then return 103<U and 51 or 175,l,z;elseif T<=63 then return 40<U and 100 or 185,l,z;else local T=128*(z-128)+I;return 188,l+2,T;end;end

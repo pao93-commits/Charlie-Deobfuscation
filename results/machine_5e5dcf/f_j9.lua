@@ -1,1 +1,0 @@
-function(q,b,N,Q,P,F,X)if F<=10 then if F<=9 then local U=X-128+N*128;return 2,b+2,U,N;else return 2,1+b,X,N;end;elseif F<=11 then return 33,b,X,N;else local N=q[89](P,Q);return not(128<=N)and 32 or 24,b,X,N;end;end

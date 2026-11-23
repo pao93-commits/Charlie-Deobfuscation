@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h,j)if j<=145 then local p,E=(h-1)*3,T[99](l,_);return 128>E and 21 or 170,w,U,z,p,E;elseif j<=146 then return 208<z and 84 or 149,w,U,z,h,I;else local l,z=0,w[6];local j,p=T[99](z,_),1+_;if 139>=j then return 62,w,U,l,z,j;else return 146,l,z,j,h,I;end;end;end

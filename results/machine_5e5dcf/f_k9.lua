@@ -1,1 +1,0 @@
-function(q,b,N,Q,P)local F,X,U,o=(P+Q)%256,q[16](N),Q*16843009,N-N%4;P,N=o-1,4+0;return 20,{nil,b,N,0-N,P+0},F,1,77,X,U,o;end

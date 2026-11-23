@@ -1,1 +1,0 @@
-function(n,Q,G,x,K,Z,_,S)if K<=2 then return 149,Z,_,1+Q;elseif K<=3 then local K,L,I,O=n[53](G,Q+3),(_-128)*16384,x-128,(S-128)*2097152;return 75,Z,I+(K%128*128+(2097152*(K-K%128)+O+L)),Q+4;else local x=n[53](G,0);return 128>x and 34 or 163,nil,x,Q;end;end,

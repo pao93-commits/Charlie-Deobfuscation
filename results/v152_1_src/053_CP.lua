@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_)if w<=30 then return l>=128 and 29 or 5,z,_;else local w=T[99](U,z+3);local T,U,h,j,p=(_-128)*128,(I-128)*2097152,l-128,w%128*16384,w%128;local I=2097152*(w-p);p=U+(T+(h+j+I));return 11,4+z,p;end;end

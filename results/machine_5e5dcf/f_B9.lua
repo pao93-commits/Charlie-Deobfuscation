@@ -1,1 +1,0 @@
-function(q,b,N,Q,P,F)if P<=10 then local P=q[89](N,1+Q);return not not(128<=P)and 24 or 13,P,F;else local P=q[89](N,Q+2);return not(128<=P)and 28 or 30,b,P;end;end

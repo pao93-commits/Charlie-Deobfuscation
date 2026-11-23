@@ -1,1 +1,0 @@
-function(T,...)return(...)[...];end

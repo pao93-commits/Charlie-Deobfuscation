@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h,j,p)if I<=142 then local E=T[99](h,3+w);local W,Y,q,L,x=(l-128)*128,2097152*(z-128),_-128,16384*(E%128),E%128;local z=2097152*(E-x);E=L+q+(Y+W+z);return 35,j,U,w+4,E;elseif I<=143 then local I,z=l-1,1+0;return 33,{j,p-z,I+0,nil,z},U,w,l;else local I,z=j[1],T[99](h,U);return 128<=z and 141 or 70,I,z,w,l;end;end

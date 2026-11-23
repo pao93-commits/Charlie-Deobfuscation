@@ -1,1 +1,0 @@
-function(n,Q)return n[96](Q,1,Q.n);end,

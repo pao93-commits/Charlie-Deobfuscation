@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h,j,p)if U<=31 then if U<=30 then return 122,_[5],w,l,z,I;else return 70,_[2],w,l,z,I;end;elseif U<=32 then local E=(l-128)*128;local W=16384*(h-128)+(j+E);return 14,_,w+3,W,z,I;elseif U<=33 then local U=T[99](p,1+w);return U>=128 and 74 or 45,_,w,l,U,I;else local I=T[99](p,w+2);return 128<=I and 0 or 150,_,w,l,z,I;end;end

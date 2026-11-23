@@ -1,1 +1,0 @@
-function(q,b,N,Q,P,F,X,U)if U<=32 then return 63,X+1,b,Q;elseif U<=33 then local U,o,L,i=q[89](F,X+3),Q-128,(N-128)*16384,(P-128)*128;local q=2097152*(U%128)+(i+(U-U%128)*2097152+o)+L;return 5,X+4,b,q;else local q,P=b-128,(Q-128)*128;local b=q+(N*16384+P);return 67,3+X,b,Q;end;end

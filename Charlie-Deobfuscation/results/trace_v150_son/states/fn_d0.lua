@@ -1,1 +1,0 @@
-d0=function(v,v)return v%4294967296;end

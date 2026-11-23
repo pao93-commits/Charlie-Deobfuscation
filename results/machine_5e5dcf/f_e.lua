@@ -1,1 +1,0 @@
-function(q,b,N,Q,P,F,X)if N<=86 then local N,U,o=F[1],F[5],F[2];local L,i=N+U,U<=0;N,U=L>=o,L<=o;o=i and N or not i and U;F[1]=L;if o then return 101,P,X,L;else return 7,P,X,Q;end;else local N=q[89](P,2+b);if not not(128<=N)then return 112,P,N,Q;else return 119,N,X,Q;end;end;end

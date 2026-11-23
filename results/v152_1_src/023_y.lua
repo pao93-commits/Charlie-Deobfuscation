@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_)if I<=97 then if I<=96 then return 51,z+1,w;else local h=T[99](U,z);return 128>h and 124 or 28,z,h;end;elseif I<=98 then local h=T[99](U,_);return 128<=h and 2 or 161,h,w;elseif I<=99 then local T=128*(w-128)+l;return 137,z+2,T;else return 123,1+z,w;end;end

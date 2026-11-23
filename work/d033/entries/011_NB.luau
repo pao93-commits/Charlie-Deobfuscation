@@ -1,1 +1,0 @@
-function(n,Q,G,x,K,Z,_,S,L)if L<=14 then if L<=13 then local I,O=(_-128)*128,G-128;local k=x*16384+O+I;return 29,K,3+Q,k,Z;else return 8,K[2],Q,_,Z;end;elseif L<=15 then local x=n[53](S,2+Q);return 128>x and 9 or 21,K,Q,_,x;elseif L<=16 then return 4,K,1+Q,_,Z;else local n=_-128;local x=128*G+n;return 29,K,Q+2,x,Z;end;end,

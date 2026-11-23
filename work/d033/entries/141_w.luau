@@ -1,1 +1,0 @@
-function(n,Q,G,x,K,Z,_,S,L,I)if G<=165 then local G=n[53](Q,I+3);local O,k,b,z,r=16384*(x-128),S-128,(L-128)*2097152,G%128*128,G%128;local S=2097152*(G-r);G=b+O+(S+z)+k;return 43,I+4,K,G;else local G=n[53](Q,3+I);local n,Q,S,L,O=(K-128)*16384,Z-128,2097152*(_-128),128*(G%128),G%128;local K=2097152*(G-O);G=L+n+K+(Q+S);return 171,4+I,G,x;end;end,

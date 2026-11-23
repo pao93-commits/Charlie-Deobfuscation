@@ -1,1 +1,0 @@
-x0=function(v,R,g,t)local o=v[98];o();local N=v.C0;for v,y in R,g,t do o(N,v,y);end;end

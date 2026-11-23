@@ -1,1 +1,0 @@
-function(q)return true,42,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil;end

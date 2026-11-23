@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h,j)if _<=1 then if _<=0 then h[U]=I;return 24,j,l,w,I;else local U=1+0;return 15,{nil,0-U,j,255+0,U},209,241,I;end;elseif _<=2 then local U=z+(I-128)*128;return 0,j,l,w+2,U;elseif _<=3 then local U=T[99](l,1+w);return U>=128 and 23 or 42,j,l,w,U;else return 6,j,l,w+1,I;end;end

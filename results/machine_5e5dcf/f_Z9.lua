@@ -1,1 +1,0 @@
-function(q,b,N,Q)local P=q[60];P();for q,F in b,N,Q do P(true,q,F);end;end

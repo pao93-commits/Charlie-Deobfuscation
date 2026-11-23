@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_)if U<=20 then return 126,_[4],w,z;elseif U<=21 then return 75,_,1+w,z;else local U,h,j=1+w,(z+67)%256,0;T[121](T.ys,0,(T[123](T[101](I,0+U),1128481603,T.Is[h])));U=T.ps[h];return 96,_,w,(T[101](T.ys,l));end;end

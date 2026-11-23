@@ -1,1 +1,0 @@
-function(n,Q,G,x,K,Z,_,S,L,I)if Q<=37 then local O,k=(Z-128)*128,K-128;local K=16384*x+(k+O);return 94,L,3+_,K,S;elseif Q<=38 then local Q=n[53](G,3+Z);local x,K,O,k,b=16384*(L-128),_-128,(I-128)*2097152,Q%128*128,2097152*(Q-Q%128);return 49,k+K+x+(b+O),4+Z,Z,S;else local Q=n[53](G,Z);return Q<128 and 125 or 116,L,_,Z,Q;end;end,

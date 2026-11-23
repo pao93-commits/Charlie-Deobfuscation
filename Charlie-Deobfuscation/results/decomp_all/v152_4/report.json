@@ -1,8 +1,0 @@
-{
- "key": "v152_4",
- "exit": 0,
- "killed": false,
- "tookSec": "0.0",
- "result": "false [string \"-- This file was protected using Luraph Obfuscator v15.2 [https://lura.ph/]...\"]:3: invalid argument #1 to 'create' (size out of range)",
- "chunks": []
-}

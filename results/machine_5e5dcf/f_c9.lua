@@ -1,1 +1,0 @@
-function(q,b,N,Q,P,F,X)if F<=12 then local U=q[89](N,X+3);local o,L,i,S=b-128,(P-128)*16384,128*(Q-128),2097152*(U%128);local n=o+2097152*(U-U%128)+L+i+S;return 23,4+X,n,P;elseif F<=13 then local F=P-128+128*Q;return 20,X+2,b,F;else local Q=q[89](N,X+1);return not(128<=Q)and 0 or 18,X,b,Q;end;end

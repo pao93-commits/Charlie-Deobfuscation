@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h)if w<=68 then local j,p,E=U[2],U[3],U[5];local W,Y=j+p,p<=0;j,p=W>=E,W<=E;E=Y and j or not Y and p;U[2]=W;if E then return 11,_,z,W;else return 173,_,z,l;end;elseif w<=69 then local U=T[99](h,2+I);return 128<=U and 59 or 78,_,U,l;else return 14,1,z,l;end;end

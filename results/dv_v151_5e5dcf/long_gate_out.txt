@@ -1,2 +1,0 @@
-./decomp_capture_gate.luau:1361: Expected 'end' (to close 'then' at line 1232), got <eof>; did you forget to close 'do' at line 1352?
-stacktrace:

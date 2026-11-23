@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h,j,p,E)if U<=17 then if U<=16 then return 21,j,w,1+E,p,h,_,I,l,z;else local W=128*(h-128)+_;return 21,j,w,E+2,p,W,_,I,l,z;end;elseif U<=18 then local U,W,Y,q=(E+w)%256,T[108](p),E*16843009,p-p%4;local T,L=q-1,4+0;local x=0-L;return 27,{nil,j,L,T+0,x},U,E,p,209,241,W,Y,q;else local T=128*(p-128)+h;return 11,j,w,2+E,T,h,_,I,l,z;end;end

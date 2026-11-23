@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_)if U<=40 then local U,h,j=_[2],_[3],_[5];local p,E=U+h,h<=0;U,h=p>=j,p<=j;j=E and U or not E and h;_[2]=p;if j then return 90,p,l;else return 18,w,l;end;else local U=T[99](z,1+I);return 128>U and 113 or 77,w,U;end;end

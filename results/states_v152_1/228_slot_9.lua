@@ -1,1 +1,0 @@
-function(T,T,T,T,T)return function(T)local I=T[1];local U=T[2];local l=T[3];return function()local T=1;while true do if T<=0 then return;else I[6][I[5]]=true;U[6][U[5]]=U[6][U[5]]-U[6][U[5]]%2+1;l[6][l[5]],T=(318693*l[6][l[5]]+118452139)%268435456,0;end;end;end;end;end

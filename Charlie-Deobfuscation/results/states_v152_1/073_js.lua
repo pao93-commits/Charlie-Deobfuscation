@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h)if w<=148 then local j,p,p=I+1,0,(241+209*((z+166)%256))%256;T[100](T.ys,0,(T[123](T[99](h,0+j),p,166)));return 96,-T[99](T.ys,_);elseif w<=149 then return U>163 and 4 or 25,z;else return 133>=l and 93 or 134,z;end;end

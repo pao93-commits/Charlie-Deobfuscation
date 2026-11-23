@@ -1,1 +1,0 @@
-function(n,n,n,n,n)return function(n,n,Q)local Q=n[1];local G=n[2];return function()local n=1;while true do if n<=0 then return;else Q[5][Q[4]](G[5][G[4]]);n=0;end;end;end;end;end,

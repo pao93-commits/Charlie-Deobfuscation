@@ -1,1 +1,0 @@
-function(T,T,I,U,l,z,w)if z<=157 then return 249~=w and 180 or 154,U,I,w;elseif z<=158 then local z=l+(w-128)*128;return 167,2+U,I,z;else local z,_=128*(w-128),(l-128)*16384;local l,h=I+z+_,T+3;return 138,U,l,w;end;end

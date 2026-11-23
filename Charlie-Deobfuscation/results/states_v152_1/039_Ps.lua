@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h)if z<=40 then local j=(w-128)*128+U;return 41,l,2+I,j,U;elseif z<=41 then local z=w-35492;local j=T[28](z);h[7]=j;local T=1+0;return 24,{l,1-T,nil,z+0,T},I,j,U;else local T=(U-128)*128+_;return 33,l,I+2,w,T;end;end

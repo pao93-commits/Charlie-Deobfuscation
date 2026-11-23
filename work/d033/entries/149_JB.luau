@@ -1,1 +1,0 @@
-function(n)return true,1,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil;end,

@@ -1,1 +1,0 @@
-Y0=function(v,v,R,g,t,o,N,y)if R<=1 then if R<=0 then local Z,U=N-128,(t-128)*128;local i=Z+(y*16384+U);return 2,33,g,v+3,i,t;else local Z,U=t-128,128*(y-128);local y=Z+(16384*o+U);return 2,26,g,3+v,N,y;end;elseif R<=2 then return 2,23,g[1],v,N,t;else return 1;end;end

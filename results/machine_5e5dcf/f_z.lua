@@ -1,1 +1,0 @@
-function(q,b,N,Q,P,F,X)if P<=16 then if P<=15 then local U=q[89](F,N+1);return 128>U and 124 or 146,N,b,U,Q;else return 122,1+N,b,X,Q;end;elseif P<=17 then return 86,N,b,X,Q+1;elseif P<=18 then return 74,N,1,X,Q;else return 22,1+N,b,X,Q;end;end

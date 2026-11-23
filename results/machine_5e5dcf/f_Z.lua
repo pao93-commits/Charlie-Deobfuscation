@@ -1,1 +1,0 @@
-function(q,b,N,Q,P,F,X,U,o,L,i)if U<=78 then local S=o-128;local n=(X-128)*128+(S+b*16384);return 105,P,3+L,n,Q;elseif U<=79 then return 122,i-128+128*P,L+2,o,Q;else local b=q[89](P,3+L);local q,X,U,i,S=Q-128,16384*(F-128),(N-128)*128,b%128*2097152,b%128;local N=2097152*(b-S);b=U+i+(N+(q+X));return 22,P,4+L,o,b;end;end

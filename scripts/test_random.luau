@@ -1,3 +1,0 @@
--- test_random.luau -- verify the envlog Random PCG32 against the Roblox oracle
--- usage: bin/luau test_random.luau  (envlog is loaded via dofile-free inline:
--- we re-implement the test by extracting ENV.Random through a harness stub)

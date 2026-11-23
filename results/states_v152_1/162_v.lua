@@ -1,1 +1,0 @@
-function(T,T,I,U,l,z,w,_,h)if T<=112 then if T<=111 then return 143,128*(U-128)+h,I+2,I,w,z;else return 37,U,h,I+1,w,z;end;elseif T<=113 then local j=(z-128)*128+_;return 37,U,h,2+I,w,j;elseif T<=114 then local T=_+128*(z-128);return 44,U,h,I+2,w,T;else local T=l+128*(w-128);return 14,U,h,2+I,T,z;end;end

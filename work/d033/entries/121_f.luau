@@ -1,1 +1,0 @@
-function(n,n,Q,G,x)if n<=123 then return 171,1+G,Q;elseif n<=124 then local n=Q-128+128*x;return 21,G+2,n;else return 9,1+G,Q;end;end,

@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h,j,p,E)if h<=47 then local W=(E*w+_)%256;T[100](U,j,(T[123](W,p,(T[99](I,l+j)))));return 43,l,z,W;elseif h<=48 then return 167,l,1+z,w;else local T=128*(l-128);return 14,(z-128)*16384+T+w,3,w;end;end

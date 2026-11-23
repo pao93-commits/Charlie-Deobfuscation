@@ -1,1 +1,0 @@
-function(q,q,b,N,Q,P,F)if q<=0 then local q=Q-128;local X=128*F+q;return 121,N+2,X,b;else local q,F,X=P[5],P[4],P[2];local U,o=q+F,F<=0;q,F=U>=X,U<=X;X=o and q or not o and F;P[5]=U;if X then return 118,N,Q,U;else return 157,N,Q,b;end;end;end

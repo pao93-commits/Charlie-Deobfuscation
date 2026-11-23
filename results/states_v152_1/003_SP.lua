@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h,j,p,E,W)if E<=21 then if E<=20 then local Y=I+(l-128)*128;return 18,w,W,j+2,Y;else local Y,q=T[99](_,z),z+1;T[57](W,l+j,Y,I);return 12,w,W,j,l;end;elseif E<=22 then local I,z=T[121],T[101](W,j+U);I(_,U,(T[123](T.Is[w],z,p)));return 27,T.ps[w],W,j,l;else local I,U=h[7][w],h[6];local l=1+I;I=T[99](U,l);return 128>I and 2 or 8,w,U,l,I;end;end

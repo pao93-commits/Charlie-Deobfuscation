@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h,j,p,E)if E<=1 then if E<=0 then local W=(w+h*j)%256;T[100](z,I,(T[123](l,W,(T[99](p,U+I)))));return 9,W,l,U,j;else return 11,h,l+1,U,j;end;elseif E<=2 then return 18,h,l,U+1,j;else local T=(j-128)*128;local I=_+(16384*(w-128)+T);return 21,h,l+3,U,I;end;end

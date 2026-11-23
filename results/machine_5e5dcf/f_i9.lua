@@ -1,1 +1,0 @@
-function(q,b,N,Q,P,F,X,U)if N<=27 then local N=q[89](X,P+3);local o,L,i,S,n=b-128,16384*(F-128),128*(U-128),2097152*(N%128),N%128;local y=(N-n)*2097152;n=o+S+(L+(y+i));return 12,4+P,n,F;else local N=q[89](X,P+3);local q,X,o,L=F-128,16384*(U-128),(Q-128)*128,2097152*(N%128);local Q=q+((N-N%128)*2097152+L)+o+X;return 26,P+4,b,Q;end;end

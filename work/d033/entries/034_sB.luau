@@ -1,1 +1,0 @@
-function(n,Q,G,x,K,Z,_,S)if G<=28 then if G<=27 then local L=n[53](_,1+K);return L<128 and 36 or 14,K,Z,x,L,S;else local L=n[53](_,K+2);return L>=128 and 22 or 2,K,Z,x,L,S;end;elseif G<=29 then local L=n[53](_,K+2);return L>=128 and 0 or 6,K,Z,x,Q,L;elseif G<=30 then local G=n[53](_,K);return 128>G and 24 or 27,K,6,G,Q,S;else return 15,1+K,Z,x,Q,S;end;end,

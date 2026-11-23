@@ -1,1 +1,0 @@
-function(n,Q,G,x,K,Z,_,S,L)if G<=55 then _[K]=x;return 155,Z,S;elseif G<=56 then local G,x,K=Q[3],Q[5],Q[2];local I,O=G+x,x<=0;G,x=I>=K,I<=K;K=O and G or not O and x;Q[3]=I;if K then return 61,Z,I;else return 167,Z,S;end;else local Q=n[53](L,_+1);return 128>Q and 120 or 114,Q,S;end;end,

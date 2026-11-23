@@ -1,1 +1,0 @@
-[125]=buffer.readstring

@@ -1,1 +1,0 @@
-function(q,b,N,Q,P,F,X,U)if N<=26 then if N<=25 then local o=X-128;local L=P*128+o;return 133,2+F,L,b,Q;else return 111,1+F,X,b,Q;end;elseif N<=27 then local P=q[89](U,F+2);return not(P<128)and 152 or 107,F,X,b,P;elseif N<=28 then local N=q[89](U,2+F);return not(128>N)and 73 or 116,F,X,N,Q;else return 67,F+4,X,b,Q;end;end

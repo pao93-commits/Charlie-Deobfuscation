@@ -1,1 +1,0 @@
-i=function(v,R,g,t,o,N,y,Z,U,i)if y<=124 then local Q=v[18](t,R+1);local v,R=128>Q and 12 or 111,N[1];return v,N[2],R,g,Q,Z;elseif y<=125 then Z[i]=U;local v=N[1];return 89,N[2],v,g,o,Z;else local v,R=Z-128,128*(i-128);local t,y,Z=v+U*16384+R,g+3,N[1];return 167,N[2],Z,y,o,t;end;end

@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h,j,p)if U<=151 then local E=128*(l-128)+z;return 160,2+_,I,h,E;elseif U<=152 then local U=T[99](w,1+j);return U>=128 and 27 or 64,_,U,h,l;else local T=(h-128)*128;local U=16384*(p-128)+l+T;return 75,3+_,I,U,l;end;end

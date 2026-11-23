@@ -1,1 +1,0 @@
-function(n,Q,G,x,K,Z,_,S,L,I,O)if O<=31 then local O=(L+Q*x)%256;n[46](_,K,(n[120](n[53](S,I+K),O,Z)));return 32,O,K;else local n,x,Z=G[5],G[4],G[2];local _,S=n+x,x<=0;x,n=_>=Z,_<=Z;Z=S and x or not S and n;G[5]=_;if Z then return 31,Q,_;else return 18,Q,K;end;end;end,

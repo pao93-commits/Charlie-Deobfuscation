@@ -1,1 +1,0 @@
-function(q,b,N,Q,P,F,X,U,o,L,i)if Q<=123 then if Q<=122 then i[0]=U;q[116](i,F);return 94,o,U,q[b](q,i,nil),N,X;else local q=X-128;local b=128*P+q;return 22,2+o,U,i,N,b;end;elseif Q<=124 then local q=N-128;local b=128*L+q;return 155,2+o,U,i,b,X;elseif Q<=125 then return 74,o-128+128*U,2,i,N,X;else return 57,1+U,U,i,N,X;end;end

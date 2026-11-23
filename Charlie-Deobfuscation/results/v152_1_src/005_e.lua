@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h)if I<=147 then local I=T[99](h,3+U);local T,h,j,p=128*(l-128),(w-128)*2097152,z-128,16384*(I%128);local z=2097152*(I-I%128)+(j+T+(h+p));return 39,_,U+4,z;else return 8,_[2],U,l;end;end

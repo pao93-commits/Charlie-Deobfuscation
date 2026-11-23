@@ -1,1 +1,0 @@
-function(n,Q,G,x,K,Z,_,S,L)if G<=87 then if G<=86 then Q[Z]=L-L%1;return 19,x,S,_;else local Q=n[53](K,2+x);return 128>Q and 96 or 3,x,Q,_;end;elseif G<=88 then return 10,x+1,S,_;elseif G<=89 then local Q=n[53](K,x+2);return Q>=128 and 107 or 161,x,S,Q;else return 140,1+x,S,_;end;end,

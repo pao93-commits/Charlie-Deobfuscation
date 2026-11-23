@@ -1,1 +1,0 @@
-function(n,Q,G,x,K,Z,_,S)if Q<=20 then return 2,G,_+1,Z;else local Q,L,I,O=n[53](K,G+3),(Z-128)*16384,x-128,2097152*(S-128);local n=I+(128*(Q%128)+(Q-Q%128)*2097152)+L+O;return 4,4+G,_,n;end;end,

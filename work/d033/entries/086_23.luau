@@ -1,1 +1,0 @@
-function(n,n,n,n,n,n)return function(n,n)local Q=n[1];local G=n[2];return function()local n=1;while true do if n<=0 then return;else Q[5][Q[4]]=Q[5][Q[4]]-Q[5][Q[4]]%2+1;G[5][G[4]]=(1048321*G[5][G[4]]+238070475)%268435456;G[5][G[4]],n=(667453*G[5][G[4]]+202740199)%268435456,0;end;end;end;end;end,

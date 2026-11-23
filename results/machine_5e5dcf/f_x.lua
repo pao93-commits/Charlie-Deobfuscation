@@ -1,1 +1,0 @@
-function(q,b,N,Q,P,F)if P<=10 then local P=q[89](F,1+Q);return P<128 and 143 or 64,b,P;else local b=q[89](F,Q+2);return not not(b>=128)and 9 or 88,b,N;end;end

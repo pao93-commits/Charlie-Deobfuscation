@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h)if z<=86 then local j,p,E=_[5],_[1],_[4];local W,Y=j+p,p<=0;p,j=W>=E,W<=E;E=Y and p or not Y and j;_[5]=W;if E then return 156,_,I,W,w;else return 40,_,I,U,w;end;elseif z<=87 then local z=_[2];h[l]=U;return 72,z,I,U,w;else local z=T[99](I,2+l);if z>=128 then return 55,_,I,U,z;else return 159,_,z,U,w;end;end;end

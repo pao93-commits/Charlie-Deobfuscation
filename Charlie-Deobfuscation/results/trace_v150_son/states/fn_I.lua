@@ -1,1 +1,0 @@
-I=function(v,v,R,g,t,o,N,y,Z)if N<=89 then local U,i,Q=Z[1],Z[3],Z[4];local f,D=U+i,i<=0;local F,m,W=not D,f>=Q,f<=Q;i=D and m or F and W;Z[1]=f;if i then D=g[1];return 80,g[2],D,t,v,f;else U=g[1];return 24,g[2],U,t,v,y;end;elseif N<=90 then local N,Z,U=t-128+R*128,v+2,g[1];return 164,g[2],U,N,Z,y;else local R,N=not(0~=o[2])and 43 or 97,g[1];return R,g[2],N,t,v,y;end;end

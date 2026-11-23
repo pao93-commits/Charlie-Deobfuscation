@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w)if l<=10 then local l=(w+z*U)%256;local _=(w+l*z)%256;local h=(_*z+w)%256;local j,p,E,W=(w+z*h)%256,T.Is,_*256,h*65536;p[U]=16777216*j+l+E+W;T.ps[U]=j;return 15,I;else local I=T[99](z,w+2);return I>=128 and 34 or 31,I;end;end

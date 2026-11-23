@@ -1,1 +1,0 @@
-function(q,b,N,Q,P,F,X,U,o,L)if N<=111 then X[L]=b;return 14,P,U;else local b,N,X,L=q[89](P,U+3),Q-128,16384*(o-128),128*(F-128);return 122,2097152*(b%128)+(L+(b-b%128)*2097152)+(X+N),U+4;end;end

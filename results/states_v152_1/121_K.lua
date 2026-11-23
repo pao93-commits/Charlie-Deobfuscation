@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h,j,p,E)if h<=5 then if h<=4 then local W,Y=E-1,1+0;local q=p-Y;return 9,{nil,W+0,Y,q,_},z,j,E,I;else local p,W=128*(E-128),(I-128)*16384;local Y=p+l+W;return 18,_,z,3+j,Y,I;end;elseif h<=6 then local h=T[99](U,z+3);local T,U,p,W,Y=128*(I-128),(l-128)*2097152,w-128,h%128*16384,2097152*(h-h%128);return 7,_,z,j,E,T+W+(p+U+Y);else return 21,_,4+z,j,E,I;end;end

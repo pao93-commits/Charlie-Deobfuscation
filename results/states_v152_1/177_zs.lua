@@ -1,1 +1,0 @@
-function(T,I,U,l,z,w,_,h)if l<=21 then local l=T[99](_,h+1);return l>=128 and 7 or 40,h,l,I;else local l=T[99](_,h+3);local T,_,j,p=(I-128)*128,2097152*(z-128),U-128,l%128*16384;local I=j+((l-l%128)*2097152+p+(_+T));return 0,h+4,w,I;end;end

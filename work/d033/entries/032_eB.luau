@@ -1,1 +1,0 @@
-function(n,n,Q,G,x,K,Z,_)if Q<=19 then if Q<=18 then local S,L,I=(n-128)*128,G-128,x*16384;local O=L+S+I;return 2,17,3+_,O,x;else local S=n-128+G*128;return 2,17,_+2,S,x;end;elseif Q<=20 then local Q=(x-128)*128;local G=K-128+16384*Z+Q;return 2,23,_+3,n,G;else return 1;end;end,
