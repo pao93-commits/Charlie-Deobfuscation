@@ -1025,3 +1025,51 @@ scripts/make_loader_luau.py, scripts/lua_mini.py, scripts/luraph_decomp.py,
 scripts/lz_crosscheck.py, scripts/loader_run.py, scripts/make_payload_trace.py,
 scripts/slot121_opmap.py, scripts/extract_machine.py,
 scripts/extract_l2_chunks.py.
+
+## Session 21 (2026-11-23): token restored; threads merged; 99ba87 simulator EXECUTING
+
+- Token re-pasted and installed (luraph-deob/.env, TOKEN= + GITHUB_TOKEN=,
+  perms 600); dead global credential helper removed (it shadowed the local
+  helper with an empty password); pushes to main + master working again.
+- Local session-19 branch rebased onto origin/main (which carried the parallel
+  thread's session19/20: dispatch captures, l2_loopmap/luau_eval/l2_sim2,
+  native 503/503 sim match). STATUS.md conflict resolved keeping both reports.
+  Pushed: 64dd1bc (merge), 0c485e0 (sim milestone).
+- 99ba87 simulator artifacts built: chunk AST + vm38 interpreter closure
+  extracted (35201 chars; l2_extract_vm multi-line location slicing fixed:
+  line-start table + 0-based cols + end+1), all 4 loop op maps, pc-shadow
+  detection generalized to the `local Z=c` pattern (loop0 shadows Z for ops
+  0-9, loop1 f for 75-78, loop2 f for 95-96).
+- convert_dispatch.py bridges the session-19 deser graphs into the l2_sim2
+  dispatch format: 4 streams by count, header-table blob detection (t194[7],
+  193017 bytes -- NOT the raw ZS string, NOT the factory-flow buffer), wrapper
+  unwrap ({0: REF:tX} passthrough), full-graph emission, kept registry.
+- scripts/l2_sim99.py: 99ba87 driver EXECUTING the payload VM statically --
+  mode var K (49->loop0, 146->loop1, 14->loop2, 117->loop3), pc var `c` with
+  the loop-tail `c=c+1`, streams h=t197 (opcodes loops 0-2), X=t199 (loop 3),
+  G=t204/N=t202 operands, header k=t194 {4=offsets t193 raw, 7=blob}, offsets
+  decrypt bxor 223337262, seeds 623362456/1214077504/1492159306/557501614.
+  Sim runs 8 real steps (ops 51/60/14/22-jump/68/68/109) to the first payload
+  CALL (pc=13100 op109) with a nil register.
+- Payload calling convention pinned: the machine does NOT call the factory
+  closure during ly (FR/FX capture = 0 lines); the chunk tail calls it with
+  the chunk's own varargs; the middle closure's params are shadowed by its
+  locals except H (arg1 = the loader's upvalue table).
+- Resume path (exact): wire H's cell materialization + the constant decoder
+  into l2_sim99 via the evaluator. Decoder chain identified in the 99ba87
+  capture: t195={__index=f196} (the lazy proto/constant decoder, same
+  generation as 6a35e9's L2 wrapper V-machine), keys t122 (256 u32, the L8
+  analog), permutation t186 (256, arithmetic +17 series, the Y8 analog),
+  seeds t121 (9, the u analog), state t127 (empty). Machine helper f127
+  (slot 127) = the 188-state-class decoder factory. The 2153b machinery
+  (luau_eval AstClosure + slot-closure calls) transfers directly; the native
+  L2X capture step for 99ba87 can be skipped because the deser state comes
+  from the static deser capture instead.
+
+### envlog.luau change report (standing request)
+
+No changes to envlog.luau. New analysis-local code this round:
+scripts/l2_sim99.py, scripts/convert_dispatch.py; modified
+scripts/l2_loopmap.py (shadow generalization), scripts/l2_extract_vm.py
+(multi-line slicing), scripts/make_deser_dump.py (function-return wrapping),
+scripts/make_payload_trace.py (entry parameterization, generic mode).

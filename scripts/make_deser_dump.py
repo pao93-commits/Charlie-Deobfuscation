@@ -229,6 +229,27 @@ local function __wrap(key, fn, log)
       parts[1] = "R" parts[2] = tostring(key) parts[3] = tostring(r.n)
       for i = 1, r.n do parts[3 + i] = __sv(r[i]) end
       __LOG[#__LOG + 1] = table.concat(parts, " ")
+      -- wrap function returns with a call logger: captures the machine's
+      -- internal invocations of factory-produced closures (payload calling
+      -- convention ground truth)
+      for i = 1, r.n do
+        if type(r[i]) == "function" then
+          local __orig = r[i]
+          r[i] = function(...)
+            local n2 = select("#", ...)
+            local p2 = table.create(n2 + 4)
+            p2[1] = "FR" p2[2] = tostring(key) p2[3] = tostring(i) p2[4] = tostring(n2)
+            for j = 1, n2 do p2[4 + j] = __sv((select(j, ...))) end
+            __LOG[#__LOG + 1] = table.concat(p2, " ")
+            local rr = table.pack(__orig(...))
+            local p3 = table.create(rr.n + 3)
+            p3[1] = "FX" p3[2] = tostring(key) p3[3] = tostring(i) p3[4] = tostring(rr.n)
+            for j = 1, rr.n do p3[4 + j] = __sv(rr[j]) end
+            __LOG[#__LOG + 1] = table.concat(p3, " ")
+            return table.unpack(rr, 1, rr.n)
+          end
+        end
+      end
     end
     return table.unpack(r, 1, r.n)
   end
