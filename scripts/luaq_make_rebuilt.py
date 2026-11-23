@@ -72,6 +72,17 @@ local function __tostr(v)
     local t = type(v)
     if t == 'string' then
         local n = #v
+        if n > 0 and __FULLHEX and n <= 700000 then
+            local pre = __HEXCACHE
+            if not pre then
+                pre = {{}}
+                for i = 0, 255 do pre[i + 1] = __fmt("%02x", i) end
+                __HEXCACHE = pre
+            end
+            local out = {{}}
+            for i = 1, n do out[i] = pre[__byte(v, i) + 1] end
+            return "s(" .. n .. ")h" .. __concat(out)
+        end
         if n > 24 then
             if __FULLHEX and n <= 700000 then
                 local pre = __HEXCACHE
@@ -181,10 +192,21 @@ local __sha = (function()
 @@SHA256@@
 end)()
 
+local __CRYPTLOG = {}
 local crypt_tbl = {
     hash = function(data, algo)
         crypt_calls = crypt_calls + 1
-        return __sha.sha256(data)
+        local d = __sha.sha256(data)
+        if crypt_calls <= 2600 then
+            local hx = {}
+            local n = #data
+            local lim = n < 300 and n or 300
+            for i = 1, lim do hx[i] = string.format("%02x", string.byte(data, i)) end
+            __CRYPTLOG[crypt_calls] = string.format("CR %d len=%d hex=%s%s algo=%s dig=%s",
+                crypt_calls, n, table.concat(hx), n > 200 and "..." or "", tostring(algo),
+                __sha.tohex(d))
+        end
+        return d
     end,
 }
 
@@ -234,6 +256,7 @@ local dt = os.clock() - t0
 print("=== rebuilt module call:", tostring(ok), "res1:", tostring(r1), "elapsed:", dt)
 print("=== env reads:", reads_n, "task.wait:", task_calls, "cloneref:", cloneref_calls,
       "crypt.hash:", crypt_calls, "svc probes:", #svc_calls)
+for i = 1, #__CRYPTLOG do print(__CRYPTLOG[i]) end
 if __KITLOG.n then
     for i = 1, math.min(#__KITLOG, 400000) do print(__KITLOG[i]) end
 end
