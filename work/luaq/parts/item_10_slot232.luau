@@ -1,0 +1,1 @@
+function(p,o,b,k,u,t,e,l,i,g,j,n,G,P,V,E)return n.move;end

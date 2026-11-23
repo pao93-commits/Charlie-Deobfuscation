@@ -1,0 +1,1 @@
+function(p,o,b,k,u,t,e,l,G,P,V,E)return u.lshift;end

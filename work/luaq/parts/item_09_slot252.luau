@@ -1,0 +1,1 @@
+function(p,o,G,P,V,E)return V.band;end

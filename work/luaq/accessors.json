@@ -1,0 +1,342 @@
+{
+ "187": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "k",
+   "u",
+   "t",
+   "e",
+   "l",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 5,
+  "lib": null,
+  "member": "lshift",
+  "param_name": "u"
+ },
+ "160": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "k",
+   "u",
+   "t",
+   "e",
+   "l",
+   "i",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 11,
+  "lib": null,
+  "member": "isfrozen",
+  "param_name": "P"
+ },
+ "155": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "k",
+   "u",
+   "t",
+   "e",
+   "l",
+   "i",
+   "g",
+   "j",
+   "n",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 16,
+  "lib": null,
+  "member": "sub",
+  "param_name": "E"
+ },
+ "213": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "k",
+   "u",
+   "t",
+   "e",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 2,
+  "lib": null,
+  "member": "rep",
+  "param_name": "o"
+ },
+ "181": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "k",
+   "u",
+   "t",
+   "e",
+   "l",
+   "i",
+   "g",
+   "j",
+   "n",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 11,
+  "lib": null,
+  "member": "bxor",
+  "param_name": "j"
+ },
+ "194": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "k",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 5,
+  "lib": null,
+  "member": "bnot",
+  "param_name": "G"
+ },
+ "180": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "k",
+   "u",
+   "t",
+   "e",
+   "l",
+   "i",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 12,
+  "lib": null,
+  "member": "unpack",
+  "param_name": "V"
+ },
+ "242": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 3,
+  "lib": null,
+  "member": "freeze",
+  "param_name": "b"
+ },
+ "182": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "k",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 1,
+  "lib": null,
+  "member": "lrotate",
+  "param_name": "p"
+ },
+ "252": {
+  "params": [
+   "p",
+   "o",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 5,
+  "lib": null,
+  "member": "band",
+  "param_name": "V"
+ },
+ "232": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "k",
+   "u",
+   "t",
+   "e",
+   "l",
+   "i",
+   "g",
+   "j",
+   "n",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 12,
+  "lib": null,
+  "member": "move",
+  "param_name": "n"
+ },
+ "217": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "k",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 8,
+  "lib": null,
+  "member": "running",
+  "param_name": "E"
+ },
+ "167": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "k",
+   "u",
+   "t",
+   "e",
+   "l",
+   "i",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 12,
+  "lib": null,
+  "member": "rrotate",
+  "param_name": "V"
+ },
+ "230": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 5,
+  "lib": null,
+  "member": "floor",
+  "param_name": "P"
+ },
+ "131": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "k",
+   "u",
+   "t",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 2,
+  "lib": null,
+  "member": "byte",
+  "param_name": "o"
+ },
+ "142": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "k",
+   "u",
+   "t",
+   "e",
+   "l",
+   "i",
+   "g",
+   "j",
+   "n",
+   "d",
+   "x",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 13,
+  "lib": null,
+  "member": "bor",
+  "param_name": "d"
+ },
+ "149": {
+  "params": [
+   "p",
+   "o",
+   "b",
+   "k",
+   "u",
+   "t",
+   "e",
+   "l",
+   "i",
+   "g",
+   "j",
+   "n",
+   "d",
+   "x",
+   "G",
+   "P",
+   "V",
+   "E"
+  ],
+  "lib_pos": 5,
+  "lib": null,
+  "member": "create",
+  "param_name": "u"
+ },
+ "29": {
+  "raw": "function(p,o,b,k,u,t,e,l,i,g,j,n,d,x,y,m,q,G,P,V,E)local I=getfenv();local W={a=[=[LUAQ%6pRwyab}98sg@yW^2Z2r_Eg+n&@4G~vq",
+  "note": "non-simple accessor"
+ }
+}

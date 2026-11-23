@@ -1,0 +1,1 @@
+function(p,o,b,k,G,P,V,E)return G.bnot;end

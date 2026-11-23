@@ -1,0 +1,230 @@
+[
+ {
+  "index": 0,
+  "kind": "slot",
+  "slot": 187,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   97,
+   149
+  ],
+  "len": 52,
+  "file": "item_00_slot187.luau"
+ },
+ {
+  "index": 1,
+  "kind": "slot",
+  "slot": 160,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   156,
+   212
+  ],
+  "len": 56,
+  "file": "item_01_slot160.luau"
+ },
+ {
+  "index": 2,
+  "kind": "slot",
+  "slot": 155,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   219,
+   276
+  ],
+  "len": 57,
+  "file": "item_02_slot155.luau"
+ },
+ {
+  "index": 3,
+  "kind": "slot",
+  "slot": 213,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   283,
+   330
+  ],
+  "len": 47,
+  "file": "item_03_slot213.luau"
+ },
+ {
+  "index": 4,
+  "kind": "slot",
+  "slot": 181,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   337,
+   395
+  ],
+  "len": 58,
+  "file": "item_04_slot181.luau"
+ },
+ {
+  "index": 5,
+  "kind": "slot",
+  "slot": 194,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   402,
+   444
+  ],
+  "len": 42,
+  "file": "item_05_slot194.luau"
+ },
+ {
+  "index": 6,
+  "kind": "slot",
+  "slot": 180,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   451,
+   505
+  ],
+  "len": 54,
+  "file": "item_06_slot180.luau"
+ },
+ {
+  "index": 7,
+  "kind": "slot",
+  "slot": 242,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   512,
+   554
+  ],
+  "len": 42,
+  "file": "item_07_slot242.luau"
+ },
+ {
+  "index": 8,
+  "kind": "slot",
+  "slot": 182,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   561,
+   606
+  ],
+  "len": 45,
+  "file": "item_08_slot182.luau"
+ },
+ {
+  "index": 9,
+  "kind": "slot",
+  "slot": 252,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   613,
+   651
+  ],
+  "len": 38,
+  "file": "item_09_slot252.luau"
+ },
+ {
+  "index": 10,
+  "kind": "slot",
+  "slot": 232,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   658,
+   716
+  ],
+  "len": 58,
+  "file": "item_10_slot232.luau"
+ },
+ {
+  "index": 11,
+  "kind": "slot",
+  "slot": 217,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   723,
+   768
+  ],
+  "len": 45,
+  "file": "item_11_slot217.luau"
+ },
+ {
+  "index": 12,
+  "kind": "slot",
+  "slot": 167,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   775,
+   830
+  ],
+  "len": 55,
+  "file": "item_12_slot167.luau"
+ },
+ {
+  "index": 13,
+  "kind": "slot",
+  "slot": 230,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   837,
+   878
+  ],
+  "len": 41,
+  "file": "item_13_slot230.luau"
+ },
+ {
+  "index": 14,
+  "kind": "named",
+  "slot": "H",
+  "valtype": "AstExprFunction",
+  "src_span": [
+   881,
+   314132
+  ],
+  "len": 313251,
+  "file": "item_14_H.luau"
+ },
+ {
+  "index": 15,
+  "kind": "slot",
+  "slot": 131,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   314139,
+   314185
+  ],
+  "len": 46,
+  "file": "item_15_slot131.luau"
+ },
+ {
+  "index": 16,
+  "kind": "slot",
+  "slot": 142,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   314192,
+   314253
+  ],
+  "len": 61,
+  "file": "item_16_slot142.luau"
+ },
+ {
+  "index": 17,
+  "kind": "slot",
+  "slot": 149,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   314260,
+   314324
+  ],
+  "len": 64,
+  "file": "item_17_slot149.luau"
+ },
+ {
+  "index": 18,
+  "kind": "slot",
+  "slot": 29,
+  "valtype": "AstExprFunction",
+  "src_span": [
+   314330,
+   606109
+  ],
+  "len": 291779,
+  "file": "item_18_slot29.luau"
+ }
+]

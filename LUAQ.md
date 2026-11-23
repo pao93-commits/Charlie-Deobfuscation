@@ -1,0 +1,168 @@
+# Luaq Obfuscator v2.8.1 — architecture notes (branch `luaq`)
+
+Companion to `work/luaq/STATUS.md` (session 1 report). This file is the
+reference layer: exact mappings, formats and constants recovered from
+`upload/luaq_sample.txt` (606 KB). Everything here is static-analysis ground
+truth unless marked "live-confirmed" (observed in the sandboxed recon run).
+
+## 1. Module shape
+
+```lua
+return ({ [N]=accessor..., ["H"]=bootstrap, [29]=kitFactory }):H()(  ...varargs... )
+```
+
+- 18 numeric slots: env accessor closures (`function(p,o,b,...) return PARAM.MEMBER; end`).
+- `H` (313 KB): serialiser + crypto + VM bootstrap.
+- `[29]` (292 KB): the "kit factory" — builds the 59-value runtime kit
+  (stdlib functions + crypto + anti-tamper probes + the payload container).
+- `H(table)` returns the module function; it is called with the chunk varargs.
+- `H` and `[29]` delete themselves from the table while running;
+  `function()M=nil end` (kit value) is the finalizer.
+
+## 2. Accessor map (18 slots)
+
+| slot | arg# | library | member | runtime call in kit factory |
+| ---: | ---: | --- | --- | --- |
+| 182 | 1 | bit32 | lrotate | `p[182](bit32)` |
+| 213 | 2 | string | rep | `p[213](nil, string)` |
+| 131 | 2 | string | byte | `p[131](nil, string)` |
+| 242 | 3 | table | freeze | `p[242](nil, nil, table)` |
+| 187 | 5 | bit32 | lshift | `p[187](nil×4, bit32)` |
+| 194 | 5 | bit32 | bnot | `p[194](nil×4, bit32)` |
+| 252 | 5 | bit32 | band | `p[252](nil×4, bit32)` |
+| 230 | 5 | math | floor | `p[230](nil×4, math)` |
+| 149 | 5 | table | create | `p[149](nil×4, table)` |
+| 217 | 8 | coroutine | running | `p[217](nil×7, coroutine)` |
+| 160 | 11 | table | isfrozen | `p[160](nil×10, table)` |
+| 181 | 11 | bit32 | bxor | `p[181](nil×10, bit32)` |
+| 180 | 12 | table | unpack | `p[180](nil×11, table)` |
+| 232 | 12 | table | move | `p[232](nil×11, table)` |
+| 167 | 12 | bit32 | rrotate | `p[167](nil×11, bit32)` |
+| 155 | 16 | string | sub | `p[155](nil×15, string)` |
+| 142 | 13 | bit32 | bor | `p[142](nil×12, bit32)` |
+
+Plain globals complete the kit (38 values): math.max, getmetatable, pcall,
+math.min, select, pairs, table.concat, type, rawequal, setmetatable,
+tonumber, math.ceil, setfenv, bit32.rshift, getfenv, string.char, next,
+error, unpack, tostring, rawget.
+
+## 3. Kit map (59 values, positional)
+
+`H`'s destructure `local q,pE,G,...,w = I(p)` aligns 1:1 with the kit
+factory's return `return z,R,V,...,W`:
+
+```
+ 1 q←z(coroutine.running)   31 pE←R(select)          61 (59 values total; see
+ 2 pE...                                                           kitfactory.luau
+                                                                  return stmt)
+```
+
+Key identities used by the bootstrap `H` (position → H-local → identity):
+
+| H-local | kit value | identity | role in H |
+| --- | --- | --- | --- |
+| p | b | error | `p(nil,0)` = fail everywhere |
+| e | k | kit string decoder | `e(N)` = decrypted string (k(N)) |
+| E | a | table.move | arg shuffle |
+| l | pV | (kit) | key deriv |
+| w | W | payload table {a, N, Y, e, [26],[34],[88],[119],[41]} | VM boot |
+| P | O | (watchdog) | called in all loops |
+| G | V | (base93 decoder) | `r(...)` in boot |
+| d | po | 4-byte XOR cipher | payload combine |
+| H | X | kit cipher | group decrypt |
+| K | e | pcall | digest gate |
+| J | Y | constant-time-equal | auth compare |
+| U | g | LZSS/decompress | payload expansion |
+| A,Q | pu,pF | coroutine adapters | VM re-entry |
+| R | n | unpack | result spread |
+| N | p | table.unpack | module return |
+| pp | Z | (sentinel) | `pp(po)` = {n=0} marker |
+
+(The full 59-name alignment is in `work/luaq/parts/manifest.json` +
+`pretty/kitfactory.luau` tail; names shadow per scope, so per-scope
+resolution is required when reading — the table above lists the verified
+call-level identities.)
+
+## 4. Kit string constants (60, all decrypted)
+
+Scheme: `plain = xor(base93decode(entry[1]), (entry[3] + i*entry[2]) % 256)`
+with the 93-char alphabet `"8wW'du`3~U4yh?a-<Los/:iN^>\\7]X!OS2Gr#ZF{9PVY6qMI|e%@.+kBnRg0H$},=j1cbETpQlC5;_f*DKJ)z&vAt(x"`.
+Full listing: `work/luaq/kit_strings.json`. Highlights:
+
+```
+k(2)='crypt'            k(4)='hash'            k(3)='hmac'
+k(5)='ComputeStringHash' k(6)='HashAlgorithm'  k(8)='Sha256'
+k(20)='EncodingService' k(7)='Enum'            k(21)='sha256' k(26)='SHA256'
+k(12)=SHA256('')        k(15)=SHA256('abc')     (raw 32-byte digests)
+k(33)='LUAQ_LOCAL_AUTHENTICATION_KEY_V3\0'     k(47)='LUAQ_LOCAL_ENCRYPTION_KEY_V3\0'
+k(60)='LUAQ_LOCAL_PAYLOAD_V3\0'                 k(35)='LUAQ_ACCESS_V2\0'
+k(55)='LUAQ_GUARD_CREDENTIAL_V1\0 9122f83d-7807-4dc8-961d-1730899feffe\0'
+k(59)='LUAQ_GUARD_CAPABILITY_V1\09122f83d-...    k(57)='LUAQ_REGION_V1\0'
+k(41)='LUAQ%'           k(38)='invalid numeric for bounds'
+k(40)='__iter' k(48)='__call' k(56)='__metatable' k(53)='kv'
+k(43/44/58) = '-Infinity'/'NaN'/'Infinity'
+```
+
+## 5. Payload container `W`
+
+| field | content |
+| --- | --- |
+| `a` | `[=[LUAQ%...]=]` — 271,140-byte encrypted blob (prefix `LUAQ%`, char 6 = base93 seed) |
+| `N`, `[88]` | base93 keys, XOR-combined (`d`) into boot key `G` |
+| `[34]` | base93 key `b` (auth + decrypt) |
+| `Y` | base93 auth signature (constant-time compared at boot) |
+| `e`, `[26]` | base93 pair, XOR-combined into key 1 |
+| `[119]` | base93 value, combined with a digest-derived string into key 2 |
+| `[41]` | `9122f83d-7807-4dc8-961d-1730899feffe` (guard UUID) |
+
+## 6. Anti-tamper battery (kit factory)
+
+- **Hash backends** tried in order: `crypt.hash`, `crypt.hmac.hash`,
+  `EncodingService:ComputeStringHash(data, Enum.HashAlgorithm.Sha256)`;
+  each verified against SHA-256 raw-digest test vectors; constant-time compare.
+- **Reference pinning**: pinned global/member references re-checked with
+  `rawequal` before AND after every use (anti-hooking); any mismatch → `error(nil,0)`.
+- **Watchdog**: `os.clock` + 16 ms budget + `task.wait` yield + `coroutine.isyieldable` — `P()` sprinkled in every loop.
+- **cloneref** probing (executor fingerprint).
+- Silent-failure design: the digest gate at boot returns an EMPTY FUNCTION on
+  mismatch (no error surface for the caller).
+
+## 7. VM (in `H`)
+
+- Register machine `p[1..]`, per-proto state in `b` with decoded-instruction
+  cache `b.D[pc]`, protos `b.C`, constants `b.K` (+ `a` flags + `pc` pairs),
+  groups `v` (constants, ≤64/group) and `op` (upvalues, ≤64/group) with
+  per-group `{8-char id → 32-char key}` maps + seeds, closure descriptors
+  `B`, dispatch seed `oV`, register map config `oG/oP/ob`.
+- Dispatch: `g = ARX(oV, 1148507319)`, `r = S + g`, binary tree (201 nodes),
+  leaf guards `Z==MAGIC and P==R and k==Y and P[1]==Z`; advance
+  `S = w[d]-g`, `d = g%3+1`, `w = {4216844485, 411778302, 1647722310}`;
+  fetch state `3692194423-g`; **rekey handler** `1647722310` remixes `g`
+  mid-run (`(51461*p+675479552*G+3011634458) % 2^32`).
+- **202 opcodes** (magic 350..64581); instructions lazily decrypted per pc
+  via `V(n, seed1, proto, stream, pc, seed2)` — 198 distinct call sites.
+- Arithmetic opcode sub-table (handler `Z==40304`): 41 `+`, 10 `-`, 114 `*`,
+  84 `/`, 80 `//`, 63 `%`, 67 `^`, 99 `..`, 126 `==`, 9 `~=`, 49 `<`,
+  108 `<=`, 103 `>`, 85 `>=`.
+- Closure calls re-enter the VM through the `E` iterator protocol
+  (`oU/oO/oN/ot/oA` states), same family as Luraph's closure factories.
+
+## 8. Repo layout for this family
+
+```
+upload/luaq_sample.txt            the sample
+work/luaq/parts/                 19 exact source slices + manifest.json
+work/luaq/pretty/H.luau          bootstrap, beautified (23,586 lines)
+work/luaq/pretty/kitfactory.luau kit factory, beautified (1,049 lines)
+work/luaq/kit_strings.json       60 decrypted kit strings
+work/luaq/payload_fields.json    the W container fields
+work/luaq/gen/runner.luau        sandboxed recon harness (generated)
+scripts/luaq_extract.py          structure extractor
+scripts/luaq_beautify.py         whitespace-only beautifier + token check
+scripts/luaq_kitstrings.py       offline kit-string decryptor
+scripts/luaq_make_runner.py      harness generator
+```
+
+See `work/luaq/STATUS.md` for the session narrative, sandbox-run transcript
+and the ordered milestone list (SHA-256 harness → instruction dump → offline
+blob decryptor → opcode table + lifter).
