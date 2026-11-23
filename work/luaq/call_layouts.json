@@ -1,0 +1,684 @@
+{
+ "2372": {
+  "magic": 2372,
+  "reads": {
+   "2": "G"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {
+    "1": "p"
+   }
+  },
+  "pair_mode": true
+ },
+ "5154": {
+  "magic": 5154,
+  "reads": {
+   "2": "I",
+   "3": "E",
+   "4": "F"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "5177": {
+  "magic": 5177,
+  "reads": {
+   "2": "I",
+   "3": "O",
+   "4": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "5": "p"
+   },
+   "E_assign": {
+    "3": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "6763": {
+  "magic": 6763,
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "6803": {
+  "magic": 6803,
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "9768": {
+  "magic": 9768,
+  "reads": {},
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "10502": {
+  "magic": 10502,
+  "reads": {
+   "2": "O",
+   "3": "H",
+   "4": "i",
+   "5": "t",
+   "6": "G"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "10966": {
+  "magic": 10966,
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "11309": {
+  "magic": 11309,
+  "reads": {
+   "2": "I",
+   "3": "Q",
+   "4": "G"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {
+    "3": "p"
+   }
+  },
+  "pair_mode": true
+ },
+ "12254": {
+  "magic": 12254,
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {
+    "2": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "14274": {
+  "magic": 14274,
+  "reads": {
+   "2": "E",
+   "3": "F",
+   "4": "I"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "15139": {
+  "magic": 15139,
+  "reads": {},
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "18196": {
+  "magic": 18196,
+  "reads": {
+   "2": "F",
+   "3": "E"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "20007": {
+  "magic": 20007,
+  "reads": {},
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "20959": {
+  "magic": 20959,
+  "reads": {
+   "2": "Q",
+   "3": "A",
+   "4": "U",
+   "5": "O",
+   "6": "N",
+   "7": "t",
+   "8": "u",
+   "9": "p"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "26148": {
+  "magic": 26148,
+  "reads": {},
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "26915": {
+  "magic": 26915,
+  "reads": {
+   "2": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "3": "p"
+   },
+   "E_assign": {
+    "1": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "28894": {
+  "magic": 28894,
+  "reads": {
+   "2": "E",
+   "3": "I",
+   "4": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "5": "p"
+   },
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "28963": {
+  "magic": 28963,
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {
+    "2": "p"
+   }
+  },
+  "pair_mode": true
+ },
+ "31700": {
+  "magic": 31700,
+  "reads": {},
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "34517": {
+  "magic": 34517,
+  "reads": {
+   "2": "E",
+   "3": "I",
+   "4": "F"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "34953": {
+  "magic": 34953,
+  "reads": {
+   "2": "I",
+   "3": "u",
+   "4": "Q",
+   "5": "p"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "36185": {
+  "magic": 36185,
+  "reads": {},
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "37314": {
+  "magic": 37314,
+  "reads": {
+   "2": "I",
+   "3": "u",
+   "4": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "5": "p"
+   },
+   "E_assign": {
+    "3": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "39660": {
+  "magic": 39660,
+  "reads": {
+   "2": "p",
+   "3": "I",
+   "4": "u",
+   "5": "Q"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "39745": {
+  "magic": 39745,
+  "reads": {
+   "2": "G"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {
+    "1": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "40286": {
+  "magic": 40286,
+  "reads": {
+   "2": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "3": "p"
+   },
+   "E_assign": {
+    "1": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "42334": {
+  "magic": 42334,
+  "reads": {},
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "42716": {
+  "magic": 42716,
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {
+    "2": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "46570": {
+  "magic": 46570,
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "4": "p"
+   },
+   "E_assign": {
+    "2": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "47020": {
+  "magic": 47020,
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "4": "p"
+   },
+   "E_assign": {
+    "2": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "47303": {
+  "magic": 47303,
+  "reads": {
+   "2": "g",
+   "3": "G"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "48814": {
+  "magic": 48814,
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "50462": {
+  "magic": 50462,
+  "reads": {
+   "2": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "3": "p"
+   },
+   "E_assign": {
+    "1": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "52585": {
+  "magic": 52585,
+  "reads": {
+   "2": "E"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "55572": {
+  "magic": 55572,
+  "reads": {
+   "2": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "3": "p"
+   },
+   "E_assign": {
+    "1": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "55777": {
+  "magic": 55777,
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "4": "p"
+   },
+   "E_assign": {
+    "2": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "55945": {
+  "magic": 55945,
+  "reads": {},
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "55964": {
+  "magic": 55964,
+  "reads": {
+   "2": "I",
+   "3": "O",
+   "4": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "5": "p"
+   },
+   "E_assign": {
+    "3": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "56240": {
+  "magic": 56240,
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "4": "p"
+   },
+   "E_assign": {
+    "2": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "56716": {
+  "magic": 56716,
+  "reads": {
+   "2": "G"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {
+    "1": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "58675": {
+  "magic": 58675,
+  "reads": {
+   "2": "I",
+   "3": "O",
+   "4": "G"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {
+    "3": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "59574": {
+  "magic": 59574,
+  "reads": {
+   "2": "G"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {
+    "1": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "59993": {
+  "magic": 59993,
+  "reads": {
+   "2": "p",
+   "3": "I",
+   "4": "u",
+   "5": "Q"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "60425": {
+  "magic": 60425,
+  "reads": {
+   "2": "E",
+   "3": "I",
+   "4": "u"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "60816": {
+  "magic": 60816,
+  "reads": {
+   "2": "F",
+   "3": "E"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "61001": {
+  "magic": 61001,
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "4": "p"
+   },
+   "E_assign": {
+    "2": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "61702": {
+  "magic": 61702,
+  "reads": {
+   "2": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "3": "p"
+   },
+   "E_assign": {
+    "1": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "61948": {
+  "magic": 61948,
+  "reads": {
+   "2": "E",
+   "3": "I",
+   "4": "u",
+   "5": "G"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {}
+  },
+  "pair_mode": false
+ },
+ "61973": {
+  "magic": 61973,
+  "reads": {
+   "2": "u",
+   "3": "G"
+  },
+  "lists": {
+   "loop_starts": {},
+   "E_assign": {
+    "2": "o"
+   }
+  },
+  "pair_mode": false
+ },
+ "64581": {
+  "magic": 64581,
+  "reads": {
+   "2": "G"
+  },
+  "lists": {
+   "loop_starts": {
+    "3": "p"
+   },
+   "E_assign": {
+    "1": "o"
+   }
+  },
+  "pair_mode": false
+ }
+}

@@ -1,0 +1,3174 @@
+{
+ "350": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[E]][1]=p[o[F]]; end ; end ;"
+ },
+ "772": {
+  "readprog": [
+   [
+    "zz",
+    2,
+    "p[1]"
+   ]
+  ],
+  "scratch": [
+   "p"
+  ],
+  "lists": [],
+  "core": "end ; do k=k+p[1]; end ; end ;"
+ },
+ "1085": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "read",
+    3,
+    "u"
+   ],
+   [
+    "read",
+    4,
+    "Q"
+   ],
+   [
+    "read",
+    5,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; u=o[u]; Q=o[Q]; E=o[E]; do local o,G=p[Q],p[u]; local P=I; local b; if P==41 then b=o+G; elseif P==10 then b=o-G; elseif P==114 then b=o*G; elseif P==84 then b=o/G; elseif P==80 then b=o//G; elseif P==63 then b=o%G; elseif P==67 then b=o^G; elseif P==99 then b=o .. G; elseif P==126 then b=o==G; elseif P==9 then b=o~=G; elseif P==49 then b=o<G; elseif P==108 then b=o<=G; elseif P==103 then b=o>G; elseif P==85 then b=o>=G; else F.f( nil ,0); end ; p[E]=b; end ; end ;"
+ },
+ "2372": {
+  "readprog": [
+   [
+    "list",
+    2,
+    3,
+    2,
+    "E[1]"
+   ],
+   [
+    "cursor",
+    "I",
+    0
+   ],
+   [
+    "cursor",
+    "Q",
+    0
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 2,
+    "start": 3,
+    "step": 2,
+    "slot": "E[1]"
+   }
+  ],
+  "core": "end ; do local p=E[1]; for G=1,#p do local p=p[G]; if p[1]==45 then p[2]=o[p[2]]; end ; end ; end ; Q=o[Q]; do local P=E[1]; local o={}; for G=1,#P do local P=P[G]; if P[1]==45 then o[G]=p[P[2]]; else o[G]=O[P[2]]; end ; end ; p[Q]=t(b,I,G,o,u); end ; end ;"
+ },
+ "2731": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "read",
+    3,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; do p[F]=u[I(b,E,G)]; end ; end ;"
+ },
+ "3453": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "read",
+    3,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; do p[F]=u[I(b,E,G)]; end ; end ;"
+ },
+ "5154": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "read",
+    3,
+    "E"
+   ],
+   [
+    "read",
+    4,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; I=o[I]; E=o[E]; F=o[F]; do local o=p[I]; p[E]=p[F](N(o,1,o.n)); if p[F]==Q then u=A(1); end ; end ; end ;"
+ },
+ "5177": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "read",
+    3,
+    "O"
+   ],
+   [
+    "list",
+    4,
+    5,
+    1,
+    "E[3]"
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 4,
+    "start": 5,
+    "step": 1,
+    "slot": "E[3]"
+   }
+  ],
+  "core": "end ; I=o[I]; O=o[O]; do local p=E[3]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[3]; local G=#o; if G==0 then p[I]=p[O](); elseif G==1 then p[I]=p[O](p[o[1]]); elseif G==2 then p[I]=p[O](p[o[1]],p[o[2]]); elseif G==3 then p[I]=p[O](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[I]=p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[I]=p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); elseif G==6 then p[I]=p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]); else local P={n=G}; for G=1,G do P[G]=p[o[G]]; end ; p[I]=p[O](N(P,1,G)); end ; if p[O]==Q then u=A(1); end ; end ; end ;"
+ },
+ "6763": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; F=o[F]; do p[E]=p[E]+p[F]; end ; end ;"
+ },
+ "6803": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; F=o[F]; do local o=p[F]; return p[E](N(o,1,o.n)); end ; end ;"
+ },
+ "7251": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; F=o[F]; do p[E][1]=p[F]; end ; end ;"
+ },
+ "7438": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[F]][1]=p[o[E]]; end ; end ;"
+ },
+ "7697": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ],
+   [
+    "read",
+    4,
+    "I"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; F=o[F]; I=o[I]; do p[I][p[F]]=p[E]; end ; end ;"
+ },
+ "9348": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "read",
+    3,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[F]]=O[E][1]; end ; end ;"
+ },
+ "9768": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "n"
+   ],
+   [
+    "read",
+    3,
+    "O"
+   ],
+   [
+    "read",
+    4,
+    "U[3]"
+   ],
+   [
+    "read",
+    5,
+    "U[4]"
+   ],
+   [
+    "read",
+    6,
+    "d"
+   ],
+   [
+    "read",
+    7,
+    "B"
+   ],
+   [
+    "read",
+    8,
+    "x"
+   ],
+   [
+    "read",
+    9,
+    "y"
+   ],
+   [
+    "read",
+    10,
+    "N"
+   ],
+   [
+    "read",
+    11,
+    "Z"
+   ],
+   [
+    "read",
+    12,
+    "t"
+   ],
+   [
+    "read",
+    13,
+    "R"
+   ],
+   [
+    "read",
+    14,
+    "m"
+   ],
+   [
+    "read",
+    15,
+    "q"
+   ],
+   [
+    "read",
+    16,
+    "Y"
+   ],
+   [
+    "read",
+    17,
+    "w"
+   ],
+   [
+    "read",
+    18,
+    "e"
+   ],
+   [
+    "read",
+    19,
+    "r"
+   ],
+   [
+    "read",
+    20,
+    "l"
+   ],
+   [
+    "read",
+    21,
+    "K"
+   ],
+   [
+    "read",
+    22,
+    "h"
+   ],
+   [
+    "read",
+    23,
+    "v"
+   ],
+   [
+    "read",
+    25,
+    "G[1]"
+   ],
+   [
+    "read",
+    26,
+    "G[2]"
+   ],
+   [
+    "read",
+    27,
+    "G[3]"
+   ],
+   [
+    "read",
+    28,
+    "z"
+   ],
+   [
+    "read",
+    29,
+    "a"
+   ],
+   [
+    "read",
+    30,
+    "D"
+   ],
+   [
+    "read",
+    31,
+    "L"
+   ],
+   [
+    "read",
+    32,
+    "H"
+   ],
+   [
+    "read",
+    33,
+    "T"
+   ],
+   [
+    "read",
+    34,
+    "C"
+   ],
+   [
+    "read",
+    35,
+    "i"
+   ],
+   [
+    "read",
+    36,
+    "M"
+   ],
+   [
+    "read",
+    37,
+    "f"
+   ],
+   [
+    "read",
+    38,
+    "J"
+   ],
+   [
+    "read",
+    39,
+    "g"
+   ],
+   [
+    "read",
+    41,
+    "G[1]"
+   ],
+   [
+    "read",
+    42,
+    "S"
+   ],
+   [
+    "read",
+    43,
+    "X"
+   ],
+   [
+    "read",
+    44,
+    "s"
+   ],
+   [
+    "read",
+    45,
+    "W"
+   ],
+   [
+    "read",
+    46,
+    "c"
+   ],
+   [
+    "read",
+    47,
+    "pp"
+   ],
+   [
+    "read",
+    49,
+    "G[1]"
+   ],
+   [
+    "read",
+    50,
+    "G[2]"
+   ],
+   [
+    "read",
+    51,
+    "G[3]"
+   ],
+   [
+    "read",
+    52,
+    "po"
+   ],
+   [
+    "read",
+    53,
+    "pG"
+   ],
+   [
+    "read",
+    54,
+    "pP"
+   ],
+   [
+    "zz",
+    55,
+    "U[63]"
+   ],
+   [
+    "read",
+    56,
+    "pb"
+   ],
+   [
+    "read",
+    57,
+    "pV"
+   ],
+   [
+    "read",
+    58,
+    "pk"
+   ],
+   [
+    "read",
+    59,
+    "pE"
+   ],
+   [
+    "read",
+    60,
+    "pF"
+   ],
+   [
+    "read",
+    61,
+    "j"
+   ],
+   [
+    "read",
+    62,
+    "pI"
+   ],
+   [
+    "read",
+    64,
+    "G[1]"
+   ],
+   [
+    "read",
+    65,
+    "U[57]"
+   ],
+   [
+    "read",
+    66,
+    "U[58]"
+   ],
+   [
+    "read",
+    68,
+    "G[1]"
+   ],
+   [
+    "read",
+    69,
+    "G[2]"
+   ],
+   [
+    "read",
+    70,
+    "U[64]"
+   ],
+   [
+    "read",
+    71,
+    "U[59]"
+   ],
+   [
+    "zz",
+    72,
+    "U[55]"
+   ],
+   [
+    "read",
+    73,
+    "U[60]"
+   ],
+   [
+    "zz",
+    74,
+    "U[56]"
+   ],
+   [
+    "read",
+    75,
+    "U[36]"
+   ],
+   [
+    "read",
+    76,
+    "U[70]"
+   ],
+   [
+    "read",
+    77,
+    "U[68]"
+   ],
+   [
+    "read",
+    78,
+    "U[66]"
+   ],
+   [
+    "read",
+    79,
+    "U[69]"
+   ],
+   [
+    "read",
+    80,
+    "U[67]"
+   ],
+   [
+    "read",
+    81,
+    "U[65]"
+   ],
+   [
+    "listdirect",
+    24,
+    "G",
+    "U[23]"
+   ],
+   [
+    "listdirect",
+    40,
+    "G",
+    "U[61]"
+   ],
+   [
+    "listdirect",
+    48,
+    "G",
+    "U[43]"
+   ],
+   [
+    "listdirect",
+    63,
+    "G",
+    "U[47]"
+   ],
+   [
+    "listdirect",
+    67,
+    "G",
+    "U[62]"
+   ]
+  ],
+  "scratch": [
+   "U"
+  ],
+  "lists": [],
+  "core": "end ; n=o[n]; O=o[O]; d=o[d]; B=o[B]; x=o[x]; y=o[y]; N=o[N]; Z=o[Z]; t=o[t]; R=o[R]; m=o[m]; q=o[q]; Y=o[Y]; w=o[w]; e=o[e]; r=o[r]; l=o[l]; K=o[K]; h=o[h]; v=o[v]; do local p=U[23]; p[1]=o[p[1]]; p[2]=o[p[2]]; p[3]=o[p[3]]; end ; z=o[z]; a=o[a]; D=o[D]; L=o[L]; H=o[H]; T=o[T]; C=o[C]; i=o[i]; M=o[M]; f=o[f]; J=o[J]; g=o[g]; U[61][1]=o[U[61][1]]; S=o[S]; X=o[X]; s=o[s]; W=o[W]; c=o[c]; pp=o[pp]; do local p=U[43]; p[1]=o[p[1]]; p[2]=o[p[2]]; p[3]=o[p[3]]; end ; po=o[po]; pG=o[pG]; pP=o[pP]; pb=o[pb]; pV=o[pV]; pk=o[pk]; pE=o[pE]; pF=o[pF]; j=o[j]; pI=o[pI]; U[47][1]=o[U[47][1]]; U[57]=o[U[57]]; U[58]=o[U[58]]; do local p=U[62]; p[1]=o[p[1]]; p[2]=o[p[2]]; end ; U[64]=o[U[64]]; U[36]=o[U[36]]; U[70]=o[U[70]]; U[66]=o[U[66]]; U[69]=o[U[69]]; U[67]=o[U[67]]; U[65]=o[U[65]]; local P=U[3]; local V=U[4]; local F=U[23]; local pu=U[61]; local pQ=U[43]; local o=U[63]; local pA=U[47]; local pU=U[57]; local pO=U[58]; local pN=U[62]; local pt=U[64]; local pe=U[59]; local o=U[55]; local pl=U[60]; local pL=U[56]; local pH=U[36]; local pL=U[70]; local pi=U[68]; local pg=U[66]; local pS=U[69]; local pW=U[67]; local U=U[65]; local pj,pn= nil , false ; local pd,pB= nil , false ; local px,py= nil , false ; local pZ,pR= nil , false ; local pm,pq= nil , false ; while E do do local p,G,P=p[y],p[pU],p[pF]; if not ((P>0 and p<=G) or ( not (P>0) and p>=G)) then k=o; break ; end ; end ; if not E then return ; end ; do end ; if not E then return ; end ; do local o=pN; p[j]=p[H](p[o[1]],p[o[2]]); if p[H]==Q then u=A(1); end ; end ; if not E then return ; end ; do p[f]=#p[Y]; end ; if not E then return ; end ; do if not pn then pj=I(b,pi,G); pn= true ; end ; p[pg]=pj; end ; if not E then return ; end ; do p[pS]=p[K]+p[pO]; end ; if not E then return ; end ; do if not pB then pd=I(b,pl,G); pB= true ; end ; p[w]=u[pd]; end ; if not E then return ; end ; do if not py then px=I(b,V,G); py= true ; end ; p[c]=px; end ; if not E then return ; end ; do p[pI]=p[pH][p[pk]]; end ; if not E then return ; end ; do if not pR then pZ=I(b,pe,G); pR= true ; end ; p[h]=pZ; end ; if not E then return ; end ; do p[pV]=p[M]/p[v]; end ; if not E then return ; end ; do local o=pA; p[S]=p[l](p[o[1]]); if p[l]==Q then u=A(1); end ; end ; if not E then return ; end ; do p[z]=p[pp]+p[n]; end ; if not E then return ; end ; do if not pq then pm=I(b,P,G); pq= true ; end ; p[pW]=u[pm]; end ; if not E then return ; end ; do p[pP]=p[po][p[B]]; end ; if not E then return ; end ; do p[a]=p[J]/p[m]; end ; if not E then return ; end ; do local o=pu; p[N]=p[e](p[o[1]]); if p[e]==Q then u=A(1); end ; end ; if not E then return ; end ; do p[x]=p[r]+p[pt]; end ; if not E then return ; end ; do local o=F; p[t]=p[i](p[o[1]],p[o[2]],p[o[3]]); if p[i]==Q then u=A(1); end ; end ; if not E then return ; end ; do local o=p[pb]%p[d]; if not E then return ; end ; p[g]=o+p[L]; end ; if not E then return ; end ; do local o=p[R]%p[X]; if not E then return ; end ; p[W]=o+p[pL]; end ; if not E then return ; end ; do local o=pQ; p[U]=p[O](p[o[1]],p[o[2]],p[o[3]]); if p[O]==Q then u=A(1); end ; end ; if not E then return ; end ; do p[q]=p[pE] .. p[T]; end ; if not E then return ; end ; do p[Z][p[s]]=p[D]; end ; if not E then return ; end ; do p[C]=p[C]+p[pG]; end ; if not E then return ; end ; do end ; end ; end ;"
+ },
+ "10502": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "O"
+   ],
+   [
+    "read",
+    3,
+    "H"
+   ],
+   [
+    "read",
+    4,
+    "i"
+   ],
+   [
+    "read",
+    5,
+    "t"
+   ],
+   [
+    "list",
+    6,
+    7,
+    1,
+    "I[5]"
+   ]
+  ],
+  "scratch": [
+   "I"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 6,
+    "start": 7,
+    "step": 1,
+    "slot": "I[5]"
+   }
+  ],
+  "core": "end ; O=o[O]; H=o[H]; i=o[i]; t=o[t]; do local p=I[5]; for G=1,#p do p[G]=o[p[G]]; end ; end ; k=k+1; do local o=I[5]; local G=#o; if G==0 then p[O]=p[t](); elseif G==1 then p[O]=p[t](p[o[1]]); elseif G==2 then p[O]=p[t](p[o[1]],p[o[2]]); elseif G==3 then p[O]=p[t](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[O]=p[t](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[O]=p[t](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); elseif G==6 then p[O]=p[t](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]); else local P={n=G}; for G=1,G do P[G]=p[o[G]]; end ; p[O]=p[t](N(P,1,G)); end ; if p[t]==Q then u=A(1); end ; end ; if not E then return ; end ; do p[i][1]=p[H]; end ; end ;"
+ },
+ "10863": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "read",
+    3,
+    "I"
+   ],
+   [
+    "read",
+    4,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; I=o[I]; do p[F]=p[I][E]; end ; end ;"
+ },
+ "10966": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; F=o[F]; do local o=p[F]; p[E](N(o,1,o.n)); if p[E]==Q then u=A(1); end ; end ; end ;"
+ },
+ "11309": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "read",
+    3,
+    "Q"
+   ],
+   [
+    "list",
+    4,
+    5,
+    2,
+    "E[3]"
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 4,
+    "start": 5,
+    "step": 2,
+    "slot": "E[3]"
+   }
+  ],
+  "core": "end ; Q=o[Q]; do local p=E[3]; for G=1,#p do local p=p[G]; if p[1]==45 then p[2]=o[p[2]]; end ; end ; end ; do local P=E[3]; local o={}; for G=1,#P do local P=P[G]; if P[1]==45 then o[G]=p[P[2]]; else o[G]=O[P[2]]; end ; end ; p[Q]=t(b,I,G,o,u); end ; end ;"
+ },
+ "12254": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "list",
+    3,
+    4,
+    1,
+    "E[2]"
+   ],
+   [
+    "cursor",
+    "O",
+    0
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 3,
+    "start": 4,
+    "step": 1,
+    "slot": "E[2]"
+   }
+  ],
+  "core": "end ; I=o[I]; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; O=o[O]; do local o=E[2]; local G=#o; if G==0 then p[O]=H(p[I]()); elseif G==1 then p[O]=H(p[I](p[o[1]])); elseif G==2 then p[O]=H(p[I](p[o[1]],p[o[2]])); elseif G==3 then p[O]=H(p[I](p[o[1]],p[o[2]],p[o[3]])); elseif G==4 then p[O]=H(p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]])); elseif G==5 then p[O]=H(p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]])); elseif G==6 then p[O]=H(p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]])); else local P={n=G}; for G=1,G do P[G]=p[o[G]]; end ; p[O]=H(p[I](N(P,1,G))); end ; if p[I]==Q then u=A(1); end ; end ; end ;"
+ },
+ "13000": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ],
+   [
+    "read",
+    4,
+    "I"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[F]][p[o[E]]]=p[o[I]]; end ; end ;"
+ },
+ "14274": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ],
+   [
+    "read",
+    4,
+    "I"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; F=o[F]; I=o[I]; do local o=p[I]; p[E]=p[F](N(o,1,o.n)); if p[F]==Q then u=A(1); end ; end ; end ;"
+ },
+ "14369": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "read",
+    3,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; do p[F]=u[I(b,E,G)]; end ; end ;"
+ },
+ "15139": {
+  "readprog": [],
+  "scratch": [
+   "p"
+  ],
+  "lists": [],
+  "core": "end ; do E= false ; if B[F.Z() or m] then q(); end ; return ; end ; end ;"
+ },
+ "15370": {
+  "readprog": [
+   [
+    "zz",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do if not p[o[F]] then k=k+E; end ; end ; end ;"
+ },
+ "15569": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "p[1]"
+   ],
+   [
+    "zz",
+    3,
+    "p[2]"
+   ],
+   [
+    "read",
+    4,
+    "p[3]"
+   ]
+  ],
+  "scratch": [
+   "p"
+  ],
+  "lists": [],
+  "core": "end ; do if l(p[3],k-1)~=p[1] then k=k+p[2]; end ; end ; end ;"
+ },
+ "15803": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "read",
+    3,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; do O[E][1]=p[F]; end ; end ;"
+ },
+ "18196": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "read",
+    3,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; E=o[E]; do local o=p[F]; p[E](N(o,1,o.n)); if p[E]==Q then u=A(1); end ; end ; end ;"
+ },
+ "19055": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; F=o[F]; do p[F]=p[F]+p[E]; end ; end ;"
+ },
+ "19941": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "p[1]"
+   ],
+   [
+    "read",
+    3,
+    "p[2]"
+   ],
+   [
+    "read",
+    4,
+    "p[3]"
+   ]
+  ],
+  "scratch": [
+   "p"
+  ],
+  "lists": [],
+  "core": "end ; do local P=p[2]; local o=o(I(b,p[1],G),P); if o<1 or o>b.oI or l(P,o)~=p[3] then E= false ; F.f( nil ,0); end ; k=o; end ; end ;"
+ },
+ "20007": {
+  "readprog": [],
+  "scratch": [
+   "p"
+  ],
+  "lists": [],
+  "core": "end ; do E= false ; if B[F.Z() or m] then q(); end ; return ; end ; end ;"
+ },
+ "20031": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; F=o[F]; do p[F]=p[E]; end ; end ;"
+ },
+ "20364": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[F]]=p[o[E]][1]; end ; end ;"
+ },
+ "20959": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "Q"
+   ],
+   [
+    "read",
+    3,
+    "A"
+   ],
+   [
+    "read",
+    4,
+    "U"
+   ],
+   [
+    "read",
+    5,
+    "O"
+   ],
+   [
+    "read",
+    6,
+    "N"
+   ],
+   [
+    "read",
+    7,
+    "t"
+   ],
+   [
+    "read",
+    8,
+    "u"
+   ],
+   [
+    "zz",
+    9,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; Q=o[Q]; A=o[A]; U=o[U]; O=o[O]; N=o[N]; t=o[t]; k=k+3; do p[N]=#p[U]; end ; if not E then return ; end ; do p[A]=I(b,u,G); end ; if not E then return ; end ; do p[Q]=p[t]~=p[O]; end ; if not E then return ; end ; do k=k+F; end ; end ;"
+ },
+ "21539": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; do p[F]=I(b,E,G); end ; end ;"
+ },
+ "21873": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; do p[F]=I(b,E,G); end ; end ;"
+ },
+ "22020": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "read",
+    3,
+    "E"
+   ],
+   [
+    "read",
+    4,
+    "I"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; I=o[I]; do p[I]=p[F][E]; end ; end ;"
+ },
+ "23726": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[F]]=p[o[E]][1]; end ; end ;"
+ },
+ "24744": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[E]]={}; end ; end ;"
+ },
+ "26148": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "O"
+   ],
+   [
+    "read",
+    3,
+    "N"
+   ],
+   [
+    "read",
+    4,
+    "t"
+   ],
+   [
+    "read",
+    5,
+    "e"
+   ],
+   [
+    "read",
+    6,
+    "l"
+   ],
+   [
+    "read",
+    7,
+    "L"
+   ],
+   [
+    "read",
+    8,
+    "U[8]"
+   ],
+   [
+    "read",
+    10,
+    "H"
+   ],
+   [
+    "read",
+    11,
+    "i"
+   ],
+   [
+    "read",
+    12,
+    "g"
+   ],
+   [
+    "read",
+    13,
+    "S"
+   ],
+   [
+    "read",
+    14,
+    "W"
+   ],
+   [
+    "read",
+    15,
+    "j"
+   ],
+   [
+    "read",
+    17,
+    "n"
+   ],
+   [
+    "read",
+    18,
+    "d"
+   ],
+   [
+    "read",
+    19,
+    "B"
+   ],
+   [
+    "zz",
+    20,
+    "U[19]"
+   ],
+   [
+    "read",
+    21,
+    "x"
+   ],
+   [
+    "read",
+    22,
+    "y"
+   ]
+  ],
+  "scratch": [
+   "U"
+  ],
+  "lists": [],
+  "core": "end ; O=o[O]; N=o[N]; t=o[t]; e=o[e]; l=o[l]; L=o[L]; H=o[H]; i=o[i]; g=o[g]; S=o[S]; W=o[W]; j=o[j]; n=o[n]; d=o[d]; B=o[B]; x=o[x]; y=o[y]; k=k+8; do p[e]=p[S](); if p[S]==Q then u=A(1); end ; end ; if not E then return ; end ; do p[B]=p[l](); if p[l]==Q then u=A(1); end ; end ; if not E then return ; end ; do p[t]=p[N]; end ; if not E then return ; end ; do p[n]=p[i]; end ; if not E then return ; end ; do p[L]=#p[y]; end ; if not E then return ; end ; do p[O]=I(b,U[8],G); end ; if not E then return ; end ; do p[g]=p[x]~=p[j]; end ; if not E then return ; end ; do p[d]=p[H]; end ; if not E then return ; end ; do if p[W] then k=k+U[19]; end ; end ; end ;"
+ },
+ "26425": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "read",
+    3,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; do O[E][1]=p[F]; end ; end ;"
+ },
+ "26915": {
+  "readprog": [
+   [
+    "list",
+    2,
+    3,
+    1,
+    "E[1]"
+   ],
+   [
+    "cursor",
+    "I",
+    0
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 2,
+    "start": 3,
+    "step": 1,
+    "slot": "E[1]"
+   }
+  ],
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local o=E[1]; local G=#o; if G==2 then p[I]={p[o[1]],p[o[2]]}; elseif G==3 then p[I]={p[o[1]],p[o[2]],p[o[3]]}; elseif G==4 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]]}; elseif G==5 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]}; elseif G==6 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]}; elseif G==7 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]],p[o[7]]}; elseif G==8 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]],p[o[7]],p[o[8]]}; else F.f( nil ,0); end ; end ; end ;"
+ },
+ "27006": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "I"
+   ],
+   [
+    "read",
+    4,
+    "u"
+   ],
+   [
+    "read",
+    5,
+    "Q"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do local G,P=p[o[Q]],p[o[u]]; local b=I; local V; if b==41 then V=G+P; elseif b==10 then V=G-P; elseif b==114 then V=G*P; elseif b==84 then V=G/P; elseif b==80 then V=G//P; elseif b==63 then V=G%P; elseif b==67 then V=G^P; elseif b==99 then V=G .. P; elseif b==126 then V=G==P; elseif b==9 then V=G~=P; elseif b==49 then V=G<P; elseif b==108 then V=G<=P; elseif b==103 then V=G>P; elseif b==85 then V=G>=P; else F.f( nil ,0); end ; p[o[E]]=V; end ; end ;"
+ },
+ "27808": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "zz",
+    3,
+    "E"
+   ],
+   [
+    "read",
+    4,
+    "I"
+   ],
+   [
+    "read",
+    5,
+    "u"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do local p,o,G=p[o[u]],p[o[F]],p[o[I]]; if not ((G>0 and p<=o) or ( not (G>0) and p>=o)) then k=k+E; end ; end ; end ;"
+ },
+ "28332": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "p[1]"
+   ],
+   [
+    "read",
+    3,
+    "p[2]"
+   ],
+   [
+    "read",
+    4,
+    "p[3]"
+   ]
+  ],
+  "scratch": [
+   "p"
+  ],
+  "lists": [],
+  "core": "end ; do local P=p[1]; local o=o(I(b,p[3],G),P); if o<1 or o>b.oI or l(P,o)~=p[2] then E= false ; F.f( nil ,0); end ; k=o; end ; end ;"
+ },
+ "28790": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[F]]=O[E][1]; end ; end ;"
+ },
+ "28894": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "I"
+   ],
+   [
+    "list",
+    4,
+    5,
+    1,
+    "Q[3]"
+   ],
+   [
+    "cursor",
+    "u",
+    0
+   ]
+  ],
+  "scratch": [
+   "Q"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 4,
+    "start": 5,
+    "step": 1,
+    "slot": "Q[3]"
+   }
+  ],
+  "core": "end ; E=o[E]; I=o[I]; do local p=Q[3]; for G=1,#p do p[G]=o[p[G]]; end ; end ; u=o[u]; do local o=Q[3]; local o,G,P=F.s(p[o[1]]),F.s(p[o[2]]),F.s(p[o[3]]); if o== nil or G== nil or P== nil then F.f(e(38),0); end ; p[u],p[I],p[E]=o,G,P; end ; end ;"
+ },
+ "28963": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "list",
+    3,
+    4,
+    2,
+    "E[2]"
+   ],
+   [
+    "cursor",
+    "Q",
+    0
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 3,
+    "start": 4,
+    "step": 2,
+    "slot": "E[2]"
+   }
+  ],
+  "core": "end ; do local p=E[2]; for G=1,#p do local p=p[G]; if p[1]==45 then p[2]=o[p[2]]; end ; end ; end ; Q=o[Q]; do local P=E[2]; local o={}; for G=1,#P do local P=P[G]; if P[1]==45 then o[G]=p[P[2]]; else o[G]=O[P[2]]; end ; end ; p[Q]=t(b,I,G,o,u); end ; end ;"
+ },
+ "29016": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "read",
+    3,
+    "I"
+   ],
+   [
+    "read",
+    4,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; I=o[I]; do p[I]=p[F][E]; end ; end ;"
+ },
+ "30363": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; do p[E]={}; end ; end ;"
+ },
+ "31700": {
+  "readprog": [
+   [
+    "zz",
+    2,
+    "O"
+   ],
+   [
+    "read",
+    3,
+    "L"
+   ],
+   [
+    "read",
+    4,
+    "e"
+   ],
+   [
+    "read",
+    5,
+    "H"
+   ],
+   [
+    "read",
+    6,
+    "i"
+   ],
+   [
+    "read",
+    8,
+    "G[1]"
+   ],
+   [
+    "read",
+    9,
+    "G[2]"
+   ],
+   [
+    "read",
+    10,
+    "g"
+   ],
+   [
+    "read",
+    11,
+    "l"
+   ],
+   [
+    "read",
+    12,
+    "N"
+   ],
+   [
+    "listdirect",
+    7,
+    "G",
+    "U[8]"
+   ]
+  ],
+  "scratch": [
+   "U"
+  ],
+  "lists": [],
+  "core": "end ; L=o[L]; H=o[H]; i=o[i]; do local p=U[8]; p[1]=o[p[1]]; p[2]=o[p[2]]; end ; g=o[g]; N=o[N]; k=k+4; do p[g]=p[L][1]; end ; if not E then return ; end ; do p[i]=I(b,l,G); end ; if not E then return ; end ; do p[H]=I(b,e,G); end ; if not E then return ; end ; do local o=U[8]; p[N](p[o[1]],p[o[2]]); if p[N]==Q then u=A(1); end ; end ; if not E then return ; end ; do k=k+O; end ; end ;"
+ },
+ "33714": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[E]]=p[o[F]]; end ; end ;"
+ },
+ "34517": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "I"
+   ],
+   [
+    "read",
+    4,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; I=o[I]; F=o[F]; do local o=p[I]; p[F]=p[E](N(o,1,o.n)); if p[E]==Q then u=A(1); end ; end ; end ;"
+ },
+ "34953": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "read",
+    3,
+    "u"
+   ],
+   [
+    "read",
+    4,
+    "Q"
+   ],
+   [
+    "zz",
+    5,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; I=o[I]; u=o[u]; Q=o[Q]; k=k+1; do p[Q]=p[I]; end ; if not E then return ; end ; do if p[u] then k=k+F; end ; end ; end ;"
+ },
+ "36185": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "e"
+   ],
+   [
+    "read",
+    3,
+    "L"
+   ],
+   [
+    "read",
+    4,
+    "H"
+   ],
+   [
+    "zz",
+    5,
+    "O"
+   ],
+   [
+    "read",
+    6,
+    "i"
+   ],
+   [
+    "read",
+    7,
+    "N"
+   ],
+   [
+    "read",
+    8,
+    "g"
+   ],
+   [
+    "read",
+    9,
+    "l"
+   ],
+   [
+    "read",
+    11,
+    "G[1]"
+   ],
+   [
+    "read",
+    12,
+    "G[2]"
+   ],
+   [
+    "listdirect",
+    10,
+    "G",
+    "U[9]"
+   ]
+  ],
+  "scratch": [
+   "U"
+  ],
+  "lists": [],
+  "core": "end ; L=o[L]; H=o[H]; i=o[i]; N=o[N]; g=o[g]; do local p=U[9]; p[1]=o[p[1]]; p[2]=o[p[2]]; end ; k=k+4; do p[L]=p[i][1]; end ; if not E then return ; end ; do p[g]=I(b,e,G); end ; if not E then return ; end ; do p[H]=I(b,l,G); end ; if not E then return ; end ; do local o=U[9]; p[N](p[o[1]],p[o[2]]); if p[N]==Q then u=A(1); end ; end ; if not E then return ; end ; do k=k+O; end ; end ;"
+ },
+ "36681": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; F=o[F]; do p[F]=p[E]; end ; end ;"
+ },
+ "36932": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ],
+   [
+    "read",
+    4,
+    "I"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[I]]=p[o[F]][p[o[E]]]; end ; end ;"
+ },
+ "37314": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "read",
+    3,
+    "u"
+   ],
+   [
+    "list",
+    4,
+    5,
+    1,
+    "E[3]"
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 4,
+    "start": 5,
+    "step": 1,
+    "slot": "E[3]"
+   }
+  ],
+  "core": "end ; I=o[I]; if u~=0 then u=o[u]; end ; do local p=E[3]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local G=E[3]; local o={n=#G}; for P=1,#G do o[P]=p[G[P]]; end ; local G=u; if G~=0 then local p=p[G]; for G=1,p.n do o[o.n+G]=p[G]; end ; o.n=o.n+p.n; end ; p[I]=o; end ; end ;"
+ },
+ "37669": {
+  "readprog": [
+   [
+    "zz",
+    2,
+    "p[1]"
+   ],
+   [
+    "read",
+    3,
+    "p[2]"
+   ],
+   [
+    "read",
+    4,
+    "p[3]"
+   ]
+  ],
+  "scratch": [
+   "p"
+  ],
+  "lists": [],
+  "core": "end ; do if l(p[2],k-1)~=p[3] then k=k+p[1]; end ; end ; end ;"
+ },
+ "38032": {
+  "readprog": [
+   [
+    "zz",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do if p[o[F]] then k=k+E; end ; end ; end ;"
+ },
+ "38971": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; do p[E]=W; end ; end ;"
+ },
+ "39660": {
+  "readprog": [
+   [
+    "zz",
+    2,
+    "F"
+   ],
+   [
+    "read",
+    3,
+    "I"
+   ],
+   [
+    "read",
+    4,
+    "u"
+   ],
+   [
+    "read",
+    5,
+    "Q"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; k=k+1; do p[o[Q]]=p[o[I]]; end ; if not E then return ; end ; do if p[o[u]] then k=k+F; end ; end ; end ;"
+ },
+ "39668": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "zz",
+    3,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do if p[o[F]] then k=k+E; end ; end ; end ;"
+ },
+ "39745": {
+  "readprog": [
+   [
+    "list",
+    2,
+    3,
+    1,
+    "E[1]"
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 2,
+    "start": 3,
+    "step": 1,
+    "slot": "E[1]"
+   }
+  ],
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[1]; local P=#o; if P==0 then return ; elseif P==1 then return p[o[1]]; elseif P==2 then return p[o[1]],p[o[2]]; elseif P==3 then return p[o[1]],p[o[2]],p[o[3]]; else local G={}; for P=1,P do G[P]=p[o[P]]; end ; return N(G,1,P); end ; end ; end ;"
+ },
+ "40286": {
+  "readprog": [
+   [
+    "list",
+    2,
+    3,
+    1,
+    "E[1]"
+   ],
+   [
+    "cursor",
+    "I",
+    0
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 2,
+    "start": 3,
+    "step": 1,
+    "slot": "E[1]"
+   }
+  ],
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local o=E[1]; local G=#o; if G==2 then p[I]={p[o[1]],p[o[2]]}; elseif G==3 then p[I]={p[o[1]],p[o[2]],p[o[3]]}; elseif G==4 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]]}; elseif G==5 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]}; elseif G==6 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]}; elseif G==7 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]],p[o[7]]}; elseif G==8 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]],p[o[7]],p[o[8]]}; else F.f( nil ,0); end ; end ; end ;"
+ },
+ "40304": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "A"
+   ],
+   [
+    "read",
+    3,
+    "u"
+   ],
+   [
+    "read",
+    4,
+    "Q"
+   ],
+   [
+    "read",
+    5,
+    "U"
+   ],
+   [
+    "read",
+    6,
+    "I"
+   ],
+   [
+    "read",
+    7,
+    "O"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do local G,P=p[o[O]],p[o[U]]; local b=A; local V; if b==41 then V=G+P; elseif b==10 then V=G-P; elseif b==114 then V=G*P; elseif b==84 then V=G/P; elseif b==80 then V=G//P; elseif b==63 then V=G%P; elseif b==67 then V=G^P; elseif b==99 then V=G .. P; elseif b==126 then V=G==P; elseif b==9 then V=G~=P; elseif b==49 then V=G<P; elseif b==108 then V=G<=P; elseif b==103 then V=G>P; elseif b==85 then V=G>=P; else F.f( nil ,0); end ; if not E then return ; end ; P=p[o[u]]; b=I; if b==41 then V=V+P; elseif b==10 then V=V-P; elseif b==114 then V=V*P; elseif b==84 then V=V/P; elseif b==80 then V=V//P; elseif b==63 then V=V%P; elseif b==67 then V=V^P; elseif b==99 then V=V .. P; elseif b==126 then V=V==P; elseif b==9 then V=V~=P; elseif b==49 then V=V<P; elseif b==108 then V=V<=P; elseif b==103 then V=V>P; elseif b==85 then V=V>=P; else F.f( nil ,0); end ; p[o[Q]]=V; end ; end ;"
+ },
+ "41058": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ],
+   [
+    "read",
+    4,
+    "I"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[E]][p[o[I]]]=p[o[F]]; end ; end ;"
+ },
+ "42334": {
+  "readprog": [],
+  "scratch": [
+   "p"
+  ],
+  "lists": [],
+  "core": "end ; do E= false ; if B[F.Z() or m] then q(); end ; return ; end ; end ;"
+ },
+ "42716": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "list",
+    3,
+    4,
+    1,
+    "E[2]"
+   ],
+   [
+    "cursor",
+    "O",
+    0
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 3,
+    "start": 4,
+    "step": 1,
+    "slot": "E[2]"
+   }
+  ],
+  "core": "end ; I=o[I]; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; O=o[O]; do local o=E[2]; local G=#o; if G==0 then p[O]=p[I](); elseif G==1 then p[O]=p[I](p[o[1]]); elseif G==2 then p[O]=p[I](p[o[1]],p[o[2]]); elseif G==3 then p[O]=p[I](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[O]=p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[O]=p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); elseif G==6 then p[O]=p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]); else local P={n=G}; for G=1,G do P[G]=p[o[G]]; end ; p[O]=p[I](N(P,1,G)); end ; if p[I]==Q then u=A(1); end ; end ; end ;"
+ },
+ "42735": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "u"
+   ],
+   [
+    "read",
+    3,
+    "I"
+   ],
+   [
+    "read",
+    4,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; u=o[u]; E=o[E]; do local o=p[u]; local G=I; if G==53 then p[E]=-o; elseif G==24 then p[E]= not o; elseif G==26 then p[E]=#o; else F.f( nil ,0); end ; end ; end ;"
+ },
+ "43724": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "u"
+   ],
+   [
+    "read",
+    4,
+    "I"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; do local o=p[o[u]]; local G=I; if G==53 then p[E]=-o; elseif G==24 then p[E]= not o; elseif G==26 then p[E]=#o; else F.f( nil ,0); end ; end ; end ;"
+ },
+ "44716": {
+  "readprog": [
+   [
+    "zz",
+    2,
+    "p[1]"
+   ]
+  ],
+  "scratch": [
+   "p"
+  ],
+  "lists": [],
+  "core": "end ; do k=k+p[1]; end ; end ;"
+ },
+ "45670": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ],
+   [
+    "read",
+    4,
+    "I"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[E]]=p[o[I]][p[o[F]]]; end ; end ;"
+ },
+ "46226": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[F]]=O[E][1]; end ; end ;"
+ },
+ "47020": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "list",
+    3,
+    4,
+    1,
+    "E[2]"
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 3,
+    "start": 4,
+    "step": 1,
+    "slot": "E[2]"
+   }
+  ],
+  "core": "end ; I=o[I]; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[2]; local P=#o; if P==0 then return p[I](); elseif P==1 then return p[I](p[o[1]]); elseif P==2 then return p[I](p[o[1]],p[o[2]]); elseif P==3 then return p[I](p[o[1]],p[o[2]],p[o[3]]); elseif P==4 then return p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif P==5 then return p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); elseif P==6 then return p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]); else local G={n=P}; for P=1,P do G[P]=p[o[P]]; end ; return p[I](N(G,1,P)); end ; end ; end ;"
+ },
+ "47303": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "g"
+   ],
+   [
+    "list",
+    3,
+    4,
+    1,
+    "I[2]"
+   ],
+   [
+    "cursor",
+    "t",
+    0
+   ],
+   [
+    "cursor",
+    "e",
+    0
+   ],
+   [
+    "cursor",
+    "i",
+    0
+   ]
+  ],
+  "scratch": [
+   "I"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 3,
+    "start": 4,
+    "step": 1,
+    "slot": "I[2]"
+   }
+  ],
+  "core": "end ; g=o[g]; do local p=I[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; t=o[t]; e=o[e]; k=k+1; do local o=I[2]; local G=#o; if G==0 then p[e]=p[t](); elseif G==1 then p[e]=p[t](p[o[1]]); elseif G==2 then p[e]=p[t](p[o[1]],p[o[2]]); elseif G==3 then p[e]=p[t](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[e]=p[t](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[e]=p[t](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); elseif G==6 then p[e]=p[t](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]); else local P={n=G}; for G=1,G do P[G]=p[o[G]]; end ; p[e]=p[t](N(P,1,G)); end ; if p[t]==Q then u=A(1); end ; end ; if not E then return ; end ; do O[i][1]=p[g]; end ; end ;"
+ },
+ "48661": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; do p[F]=I(b,E,G); end ; end ;"
+ },
+ "49027": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "read",
+    3,
+    "I"
+   ],
+   [
+    "read",
+    4,
+    "u"
+   ],
+   [
+    "zz",
+    5,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; I=o[I]; u=o[u]; do local p,o,G=p[F],p[u],p[I]; if not ((G>0 and p<=o) or ( not (G>0) and p>=o)) then k=k+E; end ; end ; end ;"
+ },
+ "49735": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "read",
+    3,
+    "E"
+   ],
+   [
+    "read",
+    4,
+    "u"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; u=o[u]; do local o=p[u]; local G=I; if G==53 then p[E]=-o; elseif G==24 then p[E]= not o; elseif G==26 then p[E]=#o; else F.f( nil ,0); end ; end ; end ;"
+ },
+ "49774": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; do p[E]=W; end ; end ;"
+ },
+ "50462": {
+  "readprog": [
+   [
+    "list",
+    2,
+    3,
+    1,
+    "E[1]"
+   ],
+   [
+    "cursor",
+    "I",
+    0
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 2,
+    "start": 3,
+    "step": 1,
+    "slot": "E[1]"
+   }
+  ],
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local o=E[1]; local G=#o; if G==0 then p[I](); elseif G==1 then p[I](p[o[1]]); elseif G==2 then p[I](p[o[1]],p[o[2]]); elseif G==3 then p[I](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); elseif G==6 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]); else local P={n=G}; for G=1,G do P[G]=p[o[G]]; end ; p[I](N(P,1,G)); end ; if p[I]==Q then u=A(1); end ; end ; end ;"
+ },
+ "51114": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "zz",
+    3,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do if not p[o[F]] then k=k+E; end ; end ; end ;"
+ },
+ "51566": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do O[E][1]=p[o[F]]; end ; end ;"
+ },
+ "52585": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; do local p=p[E]; return N(p,1,p.n); end ; end ;"
+ },
+ "54016": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "p[1]"
+   ],
+   [
+    "zz",
+    3,
+    "p[2]"
+   ],
+   [
+    "read",
+    4,
+    "p[3]"
+   ]
+  ],
+  "scratch": [
+   "p"
+  ],
+  "lists": [],
+  "core": "end ; do if l(p[1],k-1)~=p[3] then k=k+p[2]; end ; end ; end ;"
+ },
+ "54061": {
+  "readprog": [
+   [
+    "zz",
+    2,
+    "p[1]"
+   ]
+  ],
+  "scratch": [
+   "p"
+  ],
+  "lists": [],
+  "core": "end ; do k=k+p[1]; end ; end ;"
+ },
+ "54352": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[E]]={}; end ; end ;"
+ },
+ "54396": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "u"
+   ],
+   [
+    "read",
+    3,
+    "I"
+   ],
+   [
+    "read",
+    4,
+    "E"
+   ],
+   [
+    "read",
+    5,
+    "Q"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do local G,P=p[o[u]],p[o[Q]]; local b=I; local V; if b==41 then V=G+P; elseif b==10 then V=G-P; elseif b==114 then V=G*P; elseif b==84 then V=G/P; elseif b==80 then V=G//P; elseif b==63 then V=G%P; elseif b==67 then V=G^P; elseif b==99 then V=G .. P; elseif b==126 then V=G==P; elseif b==9 then V=G~=P; elseif b==49 then V=G<P; elseif b==108 then V=G<=P; elseif b==103 then V=G>P; elseif b==85 then V=G>=P; else F.f( nil ,0); end ; p[o[E]]=V; end ; end ;"
+ },
+ "55408": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ],
+   [
+    "read",
+    4,
+    "I"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[F]]=p[o[E]][p[o[I]]]; end ; end ;"
+ },
+ "55572": {
+  "readprog": [
+   [
+    "list",
+    2,
+    3,
+    1,
+    "E[1]"
+   ],
+   [
+    "cursor",
+    "I",
+    0
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 2,
+    "start": 3,
+    "step": 1,
+    "slot": "E[1]"
+   }
+  ],
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local o=E[1]; local G=#o; if G==2 then p[I]={p[o[1]],p[o[2]]}; elseif G==3 then p[I]={p[o[1]],p[o[2]],p[o[3]]}; elseif G==4 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]]}; elseif G==5 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]}; elseif G==6 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]}; elseif G==7 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]],p[o[7]]}; elseif G==8 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]],p[o[7]],p[o[8]]}; else F.f( nil ,0); end ; end ; end ;"
+ },
+ "55777": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "list",
+    3,
+    4,
+    1,
+    "E[2]"
+   ],
+   [
+    "cursor",
+    "O",
+    0
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 3,
+    "start": 4,
+    "step": 1,
+    "slot": "E[2]"
+   }
+  ],
+  "core": "end ; I=o[I]; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; O=o[O]; do local o=E[2]; local G=#o; if G==0 then p[I]=p[O](); elseif G==1 then p[I]=p[O](p[o[1]]); elseif G==2 then p[I]=p[O](p[o[1]],p[o[2]]); elseif G==3 then p[I]=p[O](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[I]=p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[I]=p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); elseif G==6 then p[I]=p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]); else local P={n=G}; for G=1,G do P[G]=p[o[G]]; end ; p[I]=p[O](N(P,1,G)); end ; if p[O]==Q then u=A(1); end ; end ; end ;"
+ },
+ "55945": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "e"
+   ],
+   [
+    "zz",
+    3,
+    "I[2]"
+   ],
+   [
+    "read",
+    4,
+    "l"
+   ],
+   [
+    "read",
+    5,
+    "N"
+   ],
+   [
+    "zz",
+    6,
+    "I[5]"
+   ],
+   [
+    "zz",
+    7,
+    "I[6]"
+   ],
+   [
+    "read",
+    8,
+    "I[7]"
+   ],
+   [
+    "read",
+    9,
+    "t"
+   ],
+   [
+    "read",
+    10,
+    "L"
+   ],
+   [
+    "read",
+    11,
+    "H"
+   ],
+   [
+    "read",
+    12,
+    "i"
+   ],
+   [
+    "read",
+    13,
+    "g"
+   ],
+   [
+    "read",
+    14,
+    "S"
+   ],
+   [
+    "read",
+    15,
+    "W"
+   ],
+   [
+    "read",
+    16,
+    "j"
+   ],
+   [
+    "read",
+    17,
+    "n"
+   ],
+   [
+    "read",
+    18,
+    "d"
+   ],
+   [
+    "read",
+    20,
+    "G[1]"
+   ],
+   [
+    "read",
+    21,
+    "B"
+   ],
+   [
+    "listdirect",
+    19,
+    "G",
+    "I[18]"
+   ]
+  ],
+  "scratch": [
+   "I"
+  ],
+  "lists": [],
+  "core": "end ; e=o[e]; l=o[l]; N=o[N]; t=o[t]; L=o[L]; H=o[H]; i=o[i]; g=o[g]; S=o[S]; W=o[W]; j=o[j]; n=o[n]; d=o[d]; I[18][1]=o[I[18][1]]; B=o[B]; local o=I[2]; local o=I[5]; local G=I[6]; local G=I[7]; local P=I[18]; while E do do local p,G,P=p[e],p[l],p[d]; if not ((P>0 and p<=G) or ( not (P>0) and p>=G)) then k=o; break ; end ; end ; if not E then return ; end ; do end ; if not E then return ; end ; do p[i]=O[G][1]; end ; if not E then return ; end ; do p[j]=p[H][p[S]]; end ; if not E then return ; end ; do local o=P; p[t]=p[N](p[o[1]]); if p[N]==Q then u=A(1); end ; end ; if not E then return ; end ; do p[W][p[n]]=p[B]; end ; if not E then return ; end ; do p[g]=p[g]+p[L]; end ; if not E then return ; end ; do end ; end ; end ;"
+ },
+ "55964": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "read",
+    3,
+    "O"
+   ],
+   [
+    "list",
+    4,
+    5,
+    1,
+    "E[3]"
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 4,
+    "start": 5,
+    "step": 1,
+    "slot": "E[3]"
+   }
+  ],
+  "core": "end ; I=o[I]; O=o[O]; do local p=E[3]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[3]; local G=#o; if G==0 then p[I]=H(p[O]()); elseif G==1 then p[I]=H(p[O](p[o[1]])); elseif G==2 then p[I]=H(p[O](p[o[1]],p[o[2]])); elseif G==3 then p[I]=H(p[O](p[o[1]],p[o[2]],p[o[3]])); elseif G==4 then p[I]=H(p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]])); elseif G==5 then p[I]=H(p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]])); elseif G==6 then p[I]=H(p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]])); else local P={n=G}; for G=1,G do P[G]=p[o[G]]; end ; p[I]=H(p[O](N(P,1,G))); end ; if p[O]==Q then u=A(1); end ; end ; end ;"
+ },
+ "56223": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "p[1]"
+   ],
+   [
+    "read",
+    3,
+    "p[2]"
+   ],
+   [
+    "read",
+    4,
+    "p[3]"
+   ]
+  ],
+  "scratch": [
+   "p"
+  ],
+  "lists": [],
+  "core": "end ; do local P=p[3]; local o=o(I(b,p[2],G),P); if o<1 or o>b.oI or l(P,o)~=p[1] then E= false ; F.f( nil ,0); end ; k=o; end ; end ;"
+ },
+ "56240": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "list",
+    3,
+    4,
+    1,
+    "E[2]"
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 3,
+    "start": 4,
+    "step": 1,
+    "slot": "E[2]"
+   }
+  ],
+  "core": "end ; I=o[I]; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[2]; local G=#o; if G==0 then p[I](); elseif G==1 then p[I](p[o[1]]); elseif G==2 then p[I](p[o[1]],p[o[2]]); elseif G==3 then p[I](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); elseif G==6 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]); else local P={n=G}; for G=1,G do P[G]=p[o[G]]; end ; p[I](N(P,1,G)); end ; if p[I]==Q then u=A(1); end ; end ; end ;"
+ },
+ "56716": {
+  "readprog": [
+   [
+    "list",
+    2,
+    3,
+    1,
+    "E[1]"
+   ],
+   [
+    "cursor",
+    "I",
+    0
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 2,
+    "start": 3,
+    "step": 1,
+    "slot": "E[1]"
+   }
+  ],
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local o=E[1]; local P=#o; if P==0 then return p[I](); elseif P==1 then return p[I](p[o[1]]); elseif P==2 then return p[I](p[o[1]],p[o[2]]); elseif P==3 then return p[I](p[o[1]],p[o[2]],p[o[3]]); elseif P==4 then return p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif P==5 then return p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); elseif P==6 then return p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]); else local G={n=P}; for P=1,P do G[P]=p[o[P]]; end ; return p[I](N(G,1,P)); end ; end ; end ;"
+ },
+ "58672": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[E]]={p[o[F]]}; end ; end ;"
+ },
+ "58675": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "read",
+    3,
+    "O"
+   ],
+   [
+    "list",
+    4,
+    5,
+    1,
+    "E[3]"
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 4,
+    "start": 5,
+    "step": 1,
+    "slot": "E[3]"
+   }
+  ],
+  "core": "end ; I=o[I]; O=o[O]; do local p=E[3]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[3]; local G=#o; if G==0 then p[O]=H(p[I]()); elseif G==1 then p[O]=H(p[I](p[o[1]])); elseif G==2 then p[O]=H(p[I](p[o[1]],p[o[2]])); elseif G==3 then p[O]=H(p[I](p[o[1]],p[o[2]],p[o[3]])); elseif G==4 then p[O]=H(p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]])); elseif G==5 then p[O]=H(p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]])); elseif G==6 then p[O]=H(p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]])); else local P={n=G}; for G=1,G do P[G]=p[o[G]]; end ; p[O]=H(p[I](N(P,1,G))); end ; if p[I]==Q then u=A(1); end ; end ; end ;"
+ },
+ "58909": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; F=o[F]; do p[F]={p[E]}; end ; end ;"
+ },
+ "59193": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; F=o[F]; do p[F]=p[F]+p[E]; end ; end ;"
+ },
+ "59574": {
+  "readprog": [
+   [
+    "list",
+    2,
+    3,
+    1,
+    "E[1]"
+   ],
+   [
+    "cursor",
+    "I",
+    0
+   ],
+   [
+    "cursor",
+    "u",
+    0
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 2,
+    "start": 3,
+    "step": 1,
+    "slot": "E[1]"
+   }
+  ],
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; if u~=0 then u=o[u]; end ; do local G=E[1]; local o={n=#G}; for P=1,#G do o[P]=p[G[P]]; end ; local G=u; if G~=0 then local p=p[G]; for G=1,p.n do o[o.n+G]=p[G]; end ; o.n=o.n+p.n; end ; p[I]=o; end ; end ;"
+ },
+ "59993": {
+  "readprog": [
+   [
+    "zz",
+    2,
+    "F"
+   ],
+   [
+    "read",
+    3,
+    "I"
+   ],
+   [
+    "read",
+    4,
+    "u"
+   ],
+   [
+    "read",
+    5,
+    "Q"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; I=o[I]; u=o[u]; Q=o[Q]; k=k+1; do p[I]=p[u]; end ; if not E then return ; end ; do if p[Q] then k=k+F; end ; end ; end ;"
+ },
+ "60425": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "I"
+   ],
+   [
+    "read",
+    4,
+    "u"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; I=o[I]; u=o[u]; do local p,o=p[u],p[I]; local G=E; F.j(o,1,o.n,G,p); end ; end ;"
+ },
+ "60649": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; E=o[E]; F=o[F]; do p[E]=p[F][1]; end ; end ;"
+ },
+ "60816": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "read",
+    3,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; E=o[E]; do local o=p[F]; p[E](N(o,1,o.n)); if p[E]==Q then u=A(1); end ; end ; end ;"
+ },
+ "61001": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "I"
+   ],
+   [
+    "list",
+    3,
+    4,
+    1,
+    "E[2]"
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 3,
+    "start": 4,
+    "step": 1,
+    "slot": "E[2]"
+   }
+  ],
+  "core": "end ; I=o[I]; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[2]; local G=#o; if G==0 then p[I](); elseif G==1 then p[I](p[o[1]]); elseif G==2 then p[I](p[o[1]],p[o[2]]); elseif G==3 then p[I](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); elseif G==6 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]); else local P={n=G}; for G=1,G do P[G]=p[o[G]]; end ; p[I](N(P,1,G)); end ; if p[I]==Q then u=A(1); end ; end ; end ;"
+ },
+ "61702": {
+  "readprog": [
+   [
+    "list",
+    2,
+    3,
+    1,
+    "E[1]"
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 2,
+    "start": 3,
+    "step": 1,
+    "slot": "E[1]"
+   }
+  ],
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[1]; local P=#o; if P==0 then return ; elseif P==1 then return p[o[1]]; elseif P==2 then return p[o[1]],p[o[2]]; elseif P==3 then return p[o[1]],p[o[2]],p[o[3]]; else local G={}; for P=1,P do G[P]=p[o[P]]; end ; return N(G,1,P); end ; end ; end ;"
+ },
+ "61948": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "I"
+   ],
+   [
+    "read",
+    4,
+    "u"
+   ],
+   [
+    "list",
+    5,
+    6,
+    1,
+    "Q[4]"
+   ]
+  ],
+  "scratch": [
+   "Q"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 5,
+    "start": 6,
+    "step": 1,
+    "slot": "Q[4]"
+   }
+  ],
+  "core": "end ; E=o[E]; I=o[I]; u=o[u]; do local p=Q[4]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=Q[4]; local o,G,P=F.s(p[o[1]]),F.s(p[o[2]]),F.s(p[o[3]]); if o== nil or G== nil or P== nil then F.f(e(38),0); end ; p[I],p[E],p[u]=o,G,P; end ; end ;"
+ },
+ "61973": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "u"
+   ],
+   [
+    "list",
+    3,
+    4,
+    1,
+    "E[2]"
+   ],
+   [
+    "cursor",
+    "I",
+    0
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 3,
+    "start": 4,
+    "step": 1,
+    "slot": "E[2]"
+   }
+  ],
+  "core": "end ; if u~=0 then u=o[u]; end ; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local G=E[2]; local o={n=#G}; for P=1,#G do o[P]=p[G[P]]; end ; local G=u; if G~=0 then local p=p[G]; for G=1,p.n do o[o.n+G]=p[G]; end ; o.n=o.n+p.n; end ; p[I]=o; end ; end ;"
+ },
+ "62038": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do p[o[F]]={p[o[E]]}; end ; end ;"
+ },
+ "62427": {
+  "readprog": [
+   [
+    "read",
+    2,
+    "F"
+   ],
+   [
+    "zz",
+    3,
+    "E"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; F=o[F]; do if not p[F] then k=k+E; end ; end ; end ;"
+ },
+ "64112": {
+  "readprog": [
+   [
+    "zz",
+    2,
+    "E"
+   ],
+   [
+    "read",
+    3,
+    "F"
+   ]
+  ],
+  "scratch": [],
+  "lists": [],
+  "core": "end ; do if p[o[F]] then k=k+E; end ; end ; end ;"
+ },
+ "64581": {
+  "readprog": [
+   [
+    "list",
+    2,
+    3,
+    1,
+    "E[1]"
+   ]
+  ],
+  "scratch": [
+   "E"
+  ],
+  "lists": [
+   {
+    "cnt_pos": 2,
+    "start": 3,
+    "step": 1,
+    "slot": "E[1]"
+   }
+  ],
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[1]; local P=#o; if P==0 then return ; elseif P==1 then return p[o[1]]; elseif P==2 then return p[o[1]],p[o[2]]; elseif P==3 then return p[o[1]],p[o[2]],p[o[3]]; else local G={}; for P=1,P do G[P]=p[o[P]]; end ; return N(G,1,P); end ; end ; end ;"
+ }
+}
