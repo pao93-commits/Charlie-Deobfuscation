@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
-"""l2_sim99.py -- l2_sim2-style driver adapted to v151_99ba87's vm38
-interpreter (mode var K: 49->loop0, 146->loop1, 14->loop2, 117->loop3;
-streams h=t197 (opcodes for loops 0-2), X=t199 (opcodes for loop 3);
-pc starts at 1; registers = table.create(238)).
+"""l2_sim99.py (v2) -- v151_99ba87 payload-VM simulator, correct semantics.
 
-usage: python3 scripts/l2_sim99.py [--maxsteps N] [--log FILE]
+Ground truth (native runner, 2M operand-traced steps, 6.7s):
+  chunk tail `:WS()(...)` -> WS deser -> slot38(U,nil,238,1,h,m,t15,49,X,A,G,N,nil,v,k,O)
+    -> middle f16(nil,nil,machine) -> inner f18 -> WS returns inner -> tail calls
+    inner(chunk varargs) -> payload VM runs.
+  vm38 dispatcher: if f==49 -> loop0; then sequentially `if K==146` -> loop1,
+  `if K==14` -> loop2, `if K==117` -> loop3.  Loop tail is UNCONDITIONAL c=c+1
+  (break skips it).  op0 = mode switch: K=X[Z]; c=G[Z]+1; break.
+  Only 4 distinct streams: h, X, N, G (A/O/v/m are {0=REF} alias wrappers).
+  Streams are SELF-MODIFYING (morph ops rewrite h/X/G/N in place).
+  Inner locals: seeds y=623362456 e=1214077504 B=1492159306 j=557501614.
 """
-import json, os, re, sys, struct
+import json, os, re, struct, sys, binascii
 
 sys.path.insert(0, '/home/z/my-project/Charlie-Deobfuscation/scripts')
 from luau_eval import (Evaluator, Env, LuauTable, PyFn, Sym,
-                       BreakEx, ReturnEx, truthy, index_get)
+                       BreakEx, ReturnEx, truthy, index_get, index_set,
+                       band, bxor, lshift, rshift)
 
 BASE = '/home/z/my-project/Charlie-Deobfuscation'
 KEY = 'v151_99ba87'
-MAXSTEPS = 200000
-LOGF = None
-a2 = sys.argv[1:]
-if '--maxsteps' in a2:
-    MAXSTEPS = int(a2[a2.index('--maxsteps') + 1])
-if '--log' in a2:
-    LOGF = a2[a2.index('--log') + 1]
+M32 = 0xFFFFFFFF
 
 
 class PyBuf:
@@ -43,167 +44,97 @@ class PyBuf:
 
     def w8(self, p, v):
         p = int(p)
-        if p < 0:
-            raise RuntimeError(f'writeu8 neg {p}')
         if p >= len(self.b):
             self.b.extend(bytes(p + 1 - len(self.b)))
         self.b[p] = int(v) & 0xFF
 
     def w32(self, p, v):
         p = int(p)
-        if p < 0:
-            raise RuntimeError(f'writeu32 neg {p}')
         if p + 4 > len(self.b):
             self.b.extend(bytes(p + 4 - len(self.b)))
-        self.b[p:p + 4] = struct.pack('<I', int(v) & 0xFFFFFFFF)
+        self.b[p:p + 4] = struct.pack('<I', int(v) & M32)
 
     def len(self):
         return len(self.b)
 
 
-def band(a, b):
-    return int(a) & int(b) & 0xFFFFFFFF
+def load_streams():
+    d = json.load(open(f'{BASE}/work/l2/{KEY}_dispatch.json'))
+    t = d['tables']
+    def nums(gid):
+        out = {}
+        for kk, vv in t.get(gid, {}).get('entries', {}).items():
+            if '.n' in kk:
+                try:
+                    out[int(kk.split('.n')[1])] = int(vv)
+                except Exception:
+                    pass
+        return out
+    h = nums('t197')      # opcodes loops 0-2
+    X = nums('t199')      # opcodes loop 3
+    N = nums('t202')
+    G = nums('t204')
+    offsets = nums('t193')
+    blob = None
+    for kk, vv in t.get('THDR', {}).get('entries', {}).items():
+        if kk.endswith('.n5') and str(vv).startswith('buf'):
+            blob = PyBuf(binascii.unhexlify(str(vv)[3:]))
+    return h, X, N, G, offsets, blob
 
 
-def bxor(a, b):
-    return int(a) ^ int(b) & 0xFFFFFFFF
-
-
-def lshift(a, b):
-    return (int(a) << (int(b) & 31)) & 0xFFFFFFFF
-
-
-def rshift(a, b):
-    return (int(a) >> (int(b) & 31)) & 0xFFFFFFFF
+def load_machine_ast():
+    a = json.load(open(f'{BASE}/work/l2/{KEY}_chunk_ast.json'))
+    tbl = a['root']['body'][0]['list'][0]['func']['func']['expr']['args'][0]
+    items = []
+    for it in tbl['items']:
+        k = it.get('key')
+        if k is None:
+            items.append(('<arr>', it.get('value')))
+            continue
+        kt = k.get('type')
+        if kt == 'AstExprConstantNumber':
+            key = int(k.get('value'))
+        elif kt == 'AstExprConstantString':
+            key = k.get('value')
+        else:
+            key = ('?', kt)
+        items.append((key, it.get('value')))
+    return items
 
 
 def main():
-    disp = json.load(open(f'{BASE}/work/l2/{KEY}_dispatch.json'))
-    t = disp['tables']
-    # streams by count
-    cands = []
-    for tid, tb in t.items():
-        es = tb['entries']
-        cnt = sum(1 for kk in es if re.match(r'^[Tt]\w*\.n\d+$', kk) and re.fullmatch(r'-?\d+', es[kk]))
-        if cnt > 1000:
-            cands.append((tid, cnt, {int(kk.split('.n')[1]): int(v) for kk, v in es.items()
-                                     if re.match(r'^[Tt]\w*\.n\d+$', kk) and re.fullmatch(r'-?\d+', v)}))
-    cands.sort(key=lambda x: -x[1])
-    bytid = {tid: nums for tid, _, nums in cands}
-    # log-id -> graph-id mapping from the kept registry (t0 table)
-    t0 = t.get('t0', {}).get('entries', {})
-    kept = {}
-    for kk, vv in t0.items():
-        kk = kk.replace('t0.', '').strip()
-        vv = vv.strip()
-        m = re.match(r'kept(\d+)$', kk)
-        if m and vv.startswith('REF:'):
-            kept[int(m.group(1))] = vv[4:]
-        elif m and re.fullmatch(r't\d+', vv):
-            kept[int(m.group(1))] = vv
-    print('kept map:', kept)
-    # slot38 arg bindings (log ids): h=5, m=6, X=7, A=12, G=13, N=11, v=8, k=3, O=14
-    def K(nm, logid):
-        gid = kept.get(logid)
-        return bytid.get(gid, {})
+    maxsteps = 2000
+    diffpath = None
+    av = sys.argv[1:]
+    if '--maxsteps' in av:
+        maxsteps = int(av[av.index('--maxsteps') + 1])
+    if '--diff' in av:
+        diffpath = av[av.index('--diff') + 1]
 
-    # raw streams (from converter T-blocks)
-    def stream_of(gid):
-        return bytid.get(gid, {})
-
-    # resolve wrappers: a table whose only content is {0: REF:tX} passes
-    # through to tX's numeric stream
-    raw_entries = {tid: tb.get('entries', {}) for tid, tb in t.items()}
-    all_tables = {}
-    for tid, tb in t.items():
-        nums = {}
-        for kk, vv in tb.get('entries', {}).items():
-            if re.match(r'^[Tt]\w*\.n\d+$', kk) and re.fullmatch(r'-?\d+', vv):
-                nums[int(kk.split('.n')[1])] = int(vv)
-        all_tables[tid] = nums
-
-    def unwrap(gid):
-        cur = gid
-        for _ in range(5):
-            es = raw_entries.get(cur, {})
-            key0 = cur + '.n0'
-            v0 = es.get(key0, es.get('t' + key0[1:] + '.n0', '') if False else '')
-            if not v0:
-                # keys may be stored with the original prefix; scan
-                for ek, ev2 in es.items():
-                    if ek.endswith('.n0') or ek.endswith('.0'):
-                        v0 = ev2
-                        break
-            v0 = v0.strip()
-            if re.fullmatch(r't\d+', v0):
-                cur = v0
-                continue
-            break
-        return all_tables.get(cur, {})
-
-    h_s = unwrap(kept.get(5, ''))     # t197 raw
-    m_s = h_s                          # t198 wrapper{0=t197}
-    X_s = unwrap(kept.get(7, ''))     # t199 raw
-    A_s = unwrap(kept.get(12, ''))    # t203 wrapper{0=t202}
-    G_s = unwrap(kept.get(13, ''))    # t204 raw
-    N_s = unwrap(kept.get(11, ''))    # t202 raw
-    v_s = unwrap(kept.get(8, ''))     # t200 wrapper{0=t199}
-    O_s = unwrap(kept.get(14, ''))    # t205 wrapper{0=t204}
-    print('stream sizes:', {k: len(v) for k, v in
-                            [('h', h_s), ('m', m_s), ('X', X_s), ('A', A_s),
-                             ('G', G_s), ('N', N_s), ('v', v_s), ('O', O_s)]})
-    # header table k = t194: {4: t193 offsets, 5: t195, 6: false, 7: blob}
-    # offsets: from the header table's [4] REF (THDR.n4)
-    offs_gid = None
-    for kk, vv in t.get('THDR', {}).get('entries', {}).items():
-        if kk.endswith('.n4') and vv.startswith('REF:'):
-            offs_gid = vv[4:]
-    offsets = all_tables.get(offs_gid, {}) if offs_gid else bytid.get(kept.get(1, ''), {})
-    blob = None
-    import binascii
-    # find t194's [7] buffer from the converter THDR (kept as n5) or re-scan
-    for kk, vv in t.get('THDR', {}).get('entries', {}).items():
-        if kk.endswith('.n5') and vv.startswith('buf'):
-            blob = PyBuf(binascii.unhexlify(vv[3:]))
-    print('offsets:', len(offsets), 'blob:', len(blob.b) if blob else None)
-
-    env = Env(None)
+    h_s, X_s, N_s, G_s, offsets, blob = load_streams()
+    items = load_machine_ast()
     ev = Evaluator(None)
+    env = ev.env if hasattr(ev, 'env') else Env(None)
 
-    # header table k: {4: offsets, 5: lazy protos, 6: false, 7: blob}
-    k_hdr = LuauTable()
-    k_hdr.h[4] = offsets          # raw encrypted offsets (ops decrypt with 223337262)
-    k_hdr.h[5] = Sym('lazy-protos')
-    k_hdr.h[6] = False
-    k_hdr.h[7] = blob
+    # ---- environment libraries -------------------------------------------
+    def b_move(a1, f, e2, t22, a2=None):
+        f, e2, t22 = int(f), int(e2), int(t22)
+        d = a2 if a2 is not None else a1
+        i = 0
+        while f + i <= e2:
+            d.h[int(t22) + i] = a1.h.get(int(f) + i)
+            i += 1
+        return d
 
-    # wrapper streams as plain dicts (values already raw per the DQ sweep)
-    def wdict(d):
-        return dict(d)
-
-    # registers
-    a_reg = LuauTable()
-    # machine table fields (U.xxx / U[N])
-    U = LuauTable()
-    for nm in ('A', 'C', 'D', 'E', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O',
-               'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '_',
-               'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'k', 'l', 'm',
-               'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'):
-        U.h[nm] = Sym('U.' + nm)
-    U.h['ES'] = Sym('U.ES')
-    U.h['F'] = blob
-
-    def s_unpack(t2, i=1, j=None):
-        # unpack(t, i, j) -> list
+    def b_unpack(t2, i=1, j=None):
         i = int(i if i is not None else 1)
-        j = int(j) if j is not None else None
         out = []
-        n = 1
+        n = i
         while True:
             v = t2.h.get(n)
-            if v is None and (j is None or n > j):
+            if v is None and (j is None or n > int(j)):
                 break
-            if j is not None and n > j:
+            if j is not None and n > int(j):
                 break
             out.append(v)
             if j is None and v is None:
@@ -211,175 +142,324 @@ def main():
             n += 1
         return out
 
-    def s_pack(*args):
+    def b_pack(*args):
         t2 = LuauTable()
         for i, vv in enumerate(args):
             t2.h[i + 1] = vv
         t2.h['n'] = len(args)
         return t2
 
-    def s_move(a1, f, e2, t22, a2=None):
-        f, e2, t22 = int(f), int(e2), int(t22)
-        d = a2 if a2 is not None else a1
-        i = 0
-        while f + i <= e2:
-            d.h[t22 + i] = a1.h.get(f + i)
-            i += 1
-        return d
+    def table_create(n=None, v=None):
+        t2 = LuauTable()
+        if isinstance(n, (int, float)) and n and n > 0:
+            t2.h['n'] = int(n)
+        return t2
 
-    # lazy upvalue env H: cells materialized as {4=name?,5=ENV,6=0}
-    class LazyUpvals(LuauTable):
-        pass
+    lib_table = LuauTable()
+    for nm, f in [('create', table_create), ('move', b_move), ('pack', b_pack),
+                  ('unpack', b_unpack), ('clear', lambda t: t.h.clear()),
+                  ('insert', lambda t, p, v=None: t.h.__setitem__(int(p) if p else len(t.h) + 1, v if v is not None else p)),
+                  ('concat', lambda t, s=',': ','.join(str(t.h.get(i)) for i in range(1, (t.h.get('n') or 0) + 1))),
+                  ('getn', lambda t: t.h.get('n') or 0)]:
+        lib_table.h[nm] = PyFn(f, 'table.' + nm)
+    lib_buffer = LuauTable()
+    for nm, f in [('readu8', lambda b, p: b.u8(int(p))), ('readu32', lambda b, p: b.u32(int(p))),
+                  ('writeu8', lambda b, p, v: b.w8(int(p), v)), ('writeu32', lambda b, p, v: b.w32(int(p), v)),
+                  ('len', lambda b: b.len()), ('create', lambda n: PyBuf(bytes(int(n)))),
+                  ('fromstring', lambda s: PyBuf(str(s).encode('latin1'))),
+                  ('tostring', lambda b, i=1, j=None: bytes(b.b[int(i) - 1:(int(j) if j else len(b.b))]).decode('latin1')),
+                  ('fill', lambda b, v, i=1, j=None: b.b.__setitem__(slice(int(i) - 1, int(j) if j else len(b.b)), bytes([int(v) & 0xFF]) * ((int(j) if j else len(b.b)) - int(i) + 1))),
+                  ('copy', lambda src, dst, ds, ss, se: dst.b.__setitem__(slice(int(ds) - 1, int(ds) - 1 + (int(se) - int(ss) + 1)), src.b[int(ss) - 1:int(se)])),
+                  ('readi8', lambda b, p: struct.unpack('<b', b.b[int(p):int(p) + 1])[0]),
+                  ('readi16', lambda b, p: struct.unpack('<h', b.b[int(p):int(p) + 2])[0]),
+                  ('readi32', lambda b, p: struct.unpack('<i', b.b[int(p):int(p) + 4])[0]),
+                  ('readu16', lambda b, p: struct.unpack('<H', b.b[int(p):int(p) + 2])[0]),
+                  ('readf32', lambda b, p: struct.unpack('<f', b.b[int(p):int(p) + 4])[0]),
+                  ('readf64', lambda b, p: struct.unpack('<d', b.b[int(p):int(p) + 8])[0]),
+                  ('writei8', lambda b, p, v: b.b.__setitem__(int(p), struct.pack('<b', int(v)))),
+                  ('writei16', lambda b, p, v: b.b.__setitem__(slice(int(p), int(p) + 2), struct.pack('<h', int(v)))),
+                  ('writei32', lambda b, p, v: b.b.__setitem__(slice(int(p), int(p) + 4), struct.pack('<i', int(v)))),
+                  ('writeu16', lambda b, p, v: b.b.__setitem__(slice(int(p), int(p) + 2), struct.pack('<H', int(v) & 0xFFFF))),
+                  ('writef32', lambda b, p, v: b.b.__setitem__(slice(int(p), int(p) + 4), struct.pack('<f', float(v)))),
+                  ('writef64', lambda b, p, v: b.b.__setitem__(slice(int(p), int(p) + 8), struct.pack('<d', float(v)))),
+                  ('readstring', lambda b, i, j: bytes(b.b[int(i) - 1:int(j)]).decode('latin1')),
+                  ('writestring', lambda b, p, s: b.b.__setitem__(slice(int(p) - 1, int(p) - 1 + len(str(s))), str(s).encode('latin1')))]:
+        lib_buffer.h[nm] = PyFn(f, 'buffer.' + nm)
+    lib_string = LuauTable()
+    for nm, f in [('sub', lambda s, i, j=None: str(s)[int(i) - 1:(int(j) if j else len(str(s)))]),
+                  ('byte', lambda s, i=1: ord(str(s)[int(i) - 1])),
+                  ('char', lambda *a: ''.join(chr(int(x) & 0xFF) for x in a)),
+                  ('rep', lambda s, n: str(s) * int(n)),
+                  ('len', lambda s: len(str(s))),
+                  ('format', lambda f2, *a: f2.replace('%d', str(a[0]) if a else '') if a else f2),
+                  ('find', lambda s, p: None), ('gmatch', lambda s, p: []),
+                  ('match', lambda s, p: None), ('gsub', lambda s, p, r: [str(s), 0]),
+                  ('unpack', b_unpack), ('upper', lambda s: str(s).upper()),
+                  ('lower', lambda s: str(s).lower()), ('reverse', lambda s: str(s)[::-1])]:
+        lib_string.h[nm] = PyFn(f, 'string.' + nm)
+    lib_coro = LuauTable()
+    lib_coro.h['wrap'] = PyFn(lambda f: PyFn(lambda *a: [], 'coro-wrap'), 'coroutine.wrap')
+    lib_coro.h['yield'] = PyFn(lambda *a: [], 'coroutine.yield')
+    lib_coro.h['close'] = PyFn(lambda t: None, 'coroutine.close')
+    lib_coro.h['create'] = PyFn(lambda f: PyFn(lambda *a: [], 'coro-main'), 'coroutine.create')
+    lib_coro.h['resume'] = PyFn(lambda t, *a: [True], 'coroutine.resume')
+    lib_coro.h['status'] = PyFn(lambda t: 'suspended', 'coroutine.status')
+    lib_coro.h['running'] = PyFn(lambda *a: ['main'], 'coroutine.running')
+    lib_coro.h['isyieldable'] = PyFn(lambda: False, 'coroutine.isyieldable')
+    lib_math = LuauTable()
+    for nm, f in [('floor', lambda x: float(int(x // 1))), ('ceil', lambda x: float(-((-x) // 1))),
+                  ('abs', abs), ('sqrt', lambda x: x ** 0.5), ('max', max), ('min', min),
+                  ('huge', float('inf')), ('pi', 3.141592653589793),
+                  ('fmod', lambda a, b: a - int(a / b) * b), ('random', lambda a=None, b=None: 0.5)]:
+        lib_math.h[nm] = f if not callable(f) else PyFn(f, 'math.' + nm)
+    env.set_lib('table', lib_table)
+    env.set_lib('buffer', lib_buffer)
+    env.set_lib('string', lib_string)
+    env.set_lib('bit32', ev.bit32_table())
+    env.set_lib('coroutine', lib_coro)
+    env.set_lib('math', lib_math)
 
-    H = LuauTable()
-    Hmt = LuauTable()
-    Hmt.h['__index'] = PyFn(lambda t2, kk: _mkcell(kk), 'H-index')
-    H.mt = Hmt
+    def dt_stub(nm):
+        def ctor(*a):
+            t2 = LuauTable()
+            for i, vv in enumerate(a):
+                t2.h[i + 1] = vv
+            t2.h['__dt'] = nm
+            return t2
+        return PyFn(ctor, nm)
 
-    ENV = LuauTable()  # the VM env (globals)
-    ENVmt = LuauTable()
-    ENVmt.h['__index'] = PyFn(lambda t2, kk: Sym('global:' + str(kk)), 'ENV-index')
-    ENV.mt = ENVmt
+    lib_dt = LuauTable()
+    for nm in ('Vector2', 'Vector3', 'Color3', 'UDim', 'UDim2', 'Rect', 'vector'):
+        sub = LuauTable()
+        sub.h['new'] = dt_stub(nm)
+        sub.h['create'] = dt_stub(nm)
+        lib_dt.h[nm] = sub
 
-    def _mkcell(kk):
-        c = LuauTable()
-        c.h[4] = kk       # variable slot (name/index; refined later)
-        c.h[5] = ENV      # enclosing env table
-        c.h[6] = 0
-        return c
+    def glob_idx(name):
+        for libname, lib in (('table', lib_table), ('buffer', lib_buffer),
+                             ('string', lib_string), ('bit32', None),
+                             ('coroutine', lib_coro), ('math', lib_math)):
+            if name == libname:
+                return lib if lib is not None else ev.bit32_table()
+        if name in ('Vector2', 'Vector3', 'Color3', 'UDim', 'UDim2', 'Rect', 'vector'):
+            return lib_dt.h[name]
+        if name == 'task':
+            tk = LuauTable()
+            for nm2 in ('cancel', 'defer', 'spawn', 'wait', 'delay'):
+                tk.h[nm2] = PyFn(lambda *a, _n=nm2: (None) if _n not in ('wait', 'defer', 'delay') else 0, 'task.' + nm2)
+            return tk
+        if name == 'Instance':
+            ik = LuauTable()
+            ik.h['new'] = PyFn(lambda *a: LuauTable(), 'Instance.new')
+            return ik
+        if name == 'game':
+            gk = LuauTable()
+            gk.mt = LuauTable()
+            gk.mt.h['__index'] = PyFn(lambda t, k2: LuauTable(), 'game-index')
+            return gk
+        v = env.h.get(name)
+        if v is not None:
+            return v
+        return Sym('global:' + str(name))
+
+    # ---- machine table U from the static AST -----------------------------
+    U = LuauTable()
+    closures = {}
+    for key, val in items:
+        if isinstance(key, int):
+            if not isinstance(val, dict):
+                continue
+            vt = val.get('type')
+            if vt == 'AstExprFunction':
+                U.h[key] = Sym('closure:%d' % key)
+                closures[key] = val
+            elif vt == 'AstExprIndexName':
+                e = val.get('expr', {})
+                en = e.get('global') or e.get('name')
+                idx = val.get('index')
+                g = glob_idx(en) if en else None
+                mv = index_get(g, idx, ev) if g is not None else None
+                U.h[key] = mv if mv is not None else Sym('slot:%s.%s' % (en, idx))
+            elif vt == 'AstExprGlobal':
+                U.h[key] = glob_idx(val.get('global') or val.get('name'))
+            elif vt == 'AstExprGroup':
+                inner = val.get('expr')
+                U.h[key] = ev.eval(inner, {}) if inner is not None else None
+        elif isinstance(key, str):
+            if not isinstance(val, dict):
+                continue
+            vt = val.get('type')
+            if vt == 'AstExprFunction':
+                U.h[key] = Sym('closure:' + key)
+                closures[key] = val
+            elif vt == 'AstExprTable':
+                t2 = LuauTable()
+                for it2 in val.get('items', []):
+                    k2 = it2.get('key')
+                    v2 = it2.get('value')
+                    if isinstance(v2, dict) and v2.get('type') == 'AstExprConstantNumber':
+                        kk2 = int(k2.get('value')) if isinstance(k2, dict) and k2.get('type') == 'AstExprConstantNumber' else len(t2.h) + 1
+                        t2.h[kk2] = v2.get('value')
+                U.h[key] = t2
+
+    # ---- scope ------------------------------------------------------------
+    a_reg = LuauTable()
+    k_hdr = LuauTable()
+    k_hdr.h[4] = offsets
+    lazy = LuauTable()
+    lazy.h[5] = Sym('lazy-protos')
+    k_hdr.h[5] = lazy
+    k_hdr.h[6] = False
+    k_hdr.h[7] = blob
 
     sc = {
-        'a': a_reg, 'c': 1, 'Z': 1,
-        'h': h_s, 'm': m_s, 'X': X_s, 'A': A_s, 'G': G_s, 'N': N_s,
-        'v': v_s, 'O': O_s,
-        'f': 49, 's': 1,
-        'y': 623362456, 'e': 1214077504, 'B': 1492159306, 'j': 557501614,
-        'w': None, 'Q': None, 'i': None, 'd': None, 'g': None, 'V': None,
-        'I': None, 'q': None, 'R': None, 'C': None, 'p': None, '_': None,
-        'b': None, 'P': None,
-        'S': PyFn(band, 'band'), 'F': PyFn(rshift, 'rshift'),
-        'J': PyFn(lshift, 'lshift'), 'D': PyFn(bxor, 'bxor'),
-        'z': PyFn(lambda n=None: LuauTable(), 'table.create'),
-        'K': 49,
-        'M': PyFn(s_pack, 'table.pack'),
-        '__alias_Z': PyFn(lambda i, *a2: list(a2[int(i) - 1:]) if not isinstance(i, str) else a2, 'select'),
-        '__alias_f': 49,
-        '...': (),
-        'E': PyFn(s_unpack, 'unpack'),
-        'l': PyFn(lambda b, p: b.u8(int(p)), 'readu8'),
-        'n': PyFn(lambda b, p, v2: b.w32(int(p), v2), 'writeu32'),
-        'x': PyFn(lambda b, p: b.u32(int(p)), 'readu32'),
-        'u': PyFn(lambda b, p, v2: b.w8(int(p), v2), 'writeu8'),
+        'a': a_reg, 'c': 1, 'K': 49,
+        'h': h_s, 'X': X_s, 'G': G_s, 'N': N_s,
+        'A': N_s, 'O': G_s, 'v': X_s, 'm': h_s,
+        'k': k_hdr, 'U': U, 'H': U,
+        'S': band, 'F': rshift, 'J': lshift, 'D': bxor,
+        'z': table_create, 'M': b_pack, 'E': b_unpack, 't': b_move,
+        'l': lambda b, p: b.u8(int(p)), 'n': lambda b, p, v2: b.w32(int(p), v2),
+        'x': lambda b, p: b.u32(int(p)), 'u': lambda b, p, v2: b.w8(int(p), v2),
+        'o': PyFn(lambda f, e2=None: None, 'setfenv'),
         'L': PyFn(lambda f: PyFn(lambda *a2: [], 'coro'), 'coroutine.wrap'),
         'W': PyFn(lambda t2, k2=None: None, 'next'),
-        'o': PyFn(lambda f, e2=None: None, 'setfenv'),
-        't': PyFn(s_move, 'table.move'),
         'r': Sym('U.ES'),
-        'U': U,
-        'H': H, 'k': k_hdr,
-        'T': None,
-        'UE': None,
-        'Y': None,
-        'k_reg': {},
-        'blob': blob,
+        'Z': PyFn(lambda i, *a2: list(a2[int(i) - 1:]) if not isinstance(i, str) else list(a2), 'select'),
+        'f': 49,
+        'y': 623362456, 'e': 1214077504, 'B': 1492159306, 'j': 557501614,
+        'w': None, 'Q': None, 'i': None, 'd': None, 'g': None, 'V': None,
+        'I': None, 'q': None, 'R': None, 'Y': None, 'C': None, 'p': None,
+        '_': None, 'b': None, 'P': None,
+        '...': (),
+        'T': env,
         'select': PyFn(lambda i, *a2: list(a2[int(i) - 1:]), 'select'),
-        'tonumber': PyFn(lambda x: float(x) if isinstance(x, (int, float, str)) and str(x).replace('.', '', 1).lstrip('-').isdigit() else None, 'tonumber'),
+        'typeof': PyFn(lambda v: type(v).__name__, 'typeof'),
+        'tonumber': PyFn(lambda x: float(x) if isinstance(x, (int, float)) else None, 'tonumber'),
+        'tostring': PyFn(lambda x: str(x), 'tostring'),
+        'pcall': PyFn(lambda f, *a2: [True], 'pcall'),
+        'error': PyFn(lambda *a2: (_ for _ in ()).throw(RuntimeError(str(a2[0])[:80])), 'error'),
     }
 
-    # loop op maps
+    # closure caller: execute a machine-table closure AST with the machine scope
+    def call_closure(num, fnode, args):
+        pnames = [x.get('local', {}).get('name') or x.get('name') for x in (fnode.get('args') or [])]
+        csc = dict(sc)
+        csc['...'] = tuple(args[len(pnames):])
+        for i2, nm in enumerate(pnames):
+            csc[nm] = args[i2] if i2 < len(args) else None
+        try:
+            ev.exec_block(fnode.get('body', {}).get('body', []), csc)
+            return []
+        except ReturnEx as rx:
+            return rx.vals
+
+    for num, fnode in closures.items():
+        nm = str(num)
+        if isinstance(num, int):
+            def mk(num=num, fnode=fnode):
+                def fn(*args):
+                    return call_closure(num, fnode, args)
+                return PyFn(fn, 'closure%d' % num)
+            U.h[num] = mk()
+        else:
+            def mk(num=num, fnode=fnode):
+                def fn(*args):
+                    return call_closure(num, fnode, args)
+                return PyFn(fn, 'closure_' + nm)
+            U.h[num] = mk()
+    sc['r'] = U.h.get('ES', Sym('U.ES'))
+
+    # ---- loop op maps -----------------------------------------------------
     loops = {}
     for li in range(4):
-        try:
-            loops[li] = json.load(open(f'{BASE}/work/l2/{KEY}_loop{li}_ops.json'))
-        except FileNotFoundError:
-            pass
+        loops[li] = json.load(open(f'{BASE}/work/l2/{KEY}_loop%d_ops.json' % li))
+    MODE_LOOP = {49: (0, 'UE', h_s), 146: (1, 's', h_s), 14: (2, 's', h_s), 117: (3, 'T', X_s)}
 
-    MODE_LOOP = {49: (0, 'UE', h_s), 146: (1, 's', h_s),
-                 14: (2, 's', h_s), 117: (3, 'T', X_s)}
+    # native oracle for diffing
+    oracle = None
+    if diffpath:
+        import gzip
+        op = gzip.open if diffpath.endswith('.gz') else open
+        with op(diffpath, 'rt') as f2:
+            oracle = []
+            for line in f2:
+                if line.startswith('\0PT ') or line.startswith('PT '):
+                    parts = line.strip().split(' ')
+                    oracle.append((parts[2], int(parts[3]), int(parts[4]),
+                                   parts[5], parts[6], parts[7]))
 
     mode = 49
     pc = 1
     steps = 0
     halt = None
     trace = []
-    visits = {}
+    mism = 0
     try:
-        while steps < MAXSTEPS:
-            steps += 1
+        while steps < maxsteps:
             if mode not in MODE_LOOP:
-                halt = f'unknown mode {mode} at pc={pc}'
+                halt = f'K={mode} matches no loop -- dispatcher exit at pc={pc}'
                 break
             loop, opvar, stream = MODE_LOOP[mode]
-            mp = loops.get(loop)
-            if mp is None:
-                halt = f'no op map for loop {loop}'
-                break
             op = stream.get(pc)
             if op is None:
-                halt = f'pc={pc} opcode nil (loop {loop}, stream len {len(stream)})'
+                halt = f'pc={pc} opcode nil (loop {loop})'
                 break
             op = int(op)
-            nodes = mp.get('nodes', {}).get(str(op))
+            nodes = loops[loop].get('nodes', {}).get(str(op))
             if nodes is None:
-                halt = f'pc={pc} op={op} has no AST nodes (loop {loop})'
-                break
-            visits[pc] = visits.get(pc, 0) + 1
-            if visits[pc] > 3000:
-                halt = f'junk-cycle pc={pc}'
-                break
+                # compound-branch fall-through (e.g. loop2 op37 = empty `else`)
+                # compiles to a no-op: advance by one, same as the native run
+                nodes = []
+            steps += 1
             sc['c'] = pc
             sc[opvar] = op
-            # apply pc-shadow locals for this op's range (e.g. local Z=c)
-            select_fn = sc.get('__alias_Z')
-            f_alias = sc.get('__alias_f')
-            shadowed = False
-            for nm2, lo2, hi2, sv2 in (mp.get('shadows') or []):
+            # per-op shadow locals (loop0: Z=c for ops 0-9; loop1: f=c for 75-78;
+            # loop2/loop3 shadows from the op map metadata)
+            for nm2, lo2, hi2, sv2 in (loops[loop].get('shadows') or []):
                 if lo2 <= op <= hi2:
                     sc[nm2] = pc if sv2 == 'c' else sc.get(sv2)
-                    shadowed = True
-                else:
-                    if nm2 == 'Z' and select_fn is not None:
-                        sc['Z'] = select_fn
-                    if nm2 == 'f' and f_alias is not None:
-                        sc['f'] = f_alias
-            trace.append((pc, loop, op))
+            if oracle is not None and steps <= len(oracle):
+                o = oracle[steps - 1]
+                got = ('L%d' % loop, pc, op, str(G_s.get(pc)), str(N_s.get(pc)), str(X_s.get(pc)))
+                if got != o:
+                    mism += 1
+                    if mism <= 5:
+                        print(f'MISMATCH step {steps}: sim {got} vs native {o}')
+            trace.append((loop, pc, op))
             try:
                 ev.exec_block(nodes, sc)
             except BreakEx:
                 newK = sc.get('K')
-                newpc = sc.get('c')
-                if newK != mode and newK in MODE_LOOP:
-                    mode = newK
-                elif newK != mode:
-                    halt = f'mode switch to unknown K={newK} at pc={pc}'
+                pc = sc.get('c')
+                if pc is None:
+                    halt = f'c None after break at pc={pc}'
                     break
-                pc = newpc if newpc is not None else pc
-                continue
-            except ReturnEx:
-                halt = f'return at pc={pc} (loop {loop})'
+                if newK in MODE_LOOP:
+                    mode = newK
+                    sc['f'] = newK
+                    continue
+                halt = f'K={newK} no loop -- dispatcher exit at c={pc}'
                 break
-            # 99ba87's pc var is `c`; the loop tail is `c=c+1` (not part of
-            # the op bodies), so: jump ops set c -> follow it; plain ops
-            # leave c unchanged -> advance by one.
+            except ReturnEx:
+                halt = f'return at pc={pc} (loop {loop}) -- VM returned'
+                break
             newc = sc.get('c')
             if newc is None:
                 halt = f'c None at pc={pc} op={op}'
                 break
-            pc = newc if newc != pc else pc + 1
+            pc = int(newc) + 1
     except Exception as ex:
         halt = f'error: {ex} at pc={pc} (loop {loop}, op {op})'
         if os.environ.get('SIM99_TB'):
             import traceback
             traceback.print_exc()
-    print(f'steps={steps} pc={pc} mode={mode} halt={halt}')
+    print(f'steps={steps} pc={pc} mode={mode} halt={halt} mismatches={mism}')
     from collections import Counter
-    print('op histogram:', dict(sorted(Counter(t2[2] for t2 in trace).items())))
-    print('loop usage:', dict(Counter(t2[1] for t2 in trace)))
-    if LOGF:
-        with open(LOGF, 'w') as f2:
-            for t3 in trace:
-                f2.write(f'{t3[0]} L{t3[1]} op{t3[2]}\n')
-        print('trace written', LOGF)
+    print('loop usage:', dict(Counter(t2[0] for t2 in trace)))
+    if diffpath:
+        print('oracle rows:', len(oracle))
+    return trace
 
 
 if __name__ == '__main__':

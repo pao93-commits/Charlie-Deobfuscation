@@ -81,6 +81,8 @@ def to32(x):
     return int(x) & M32
 
 def truthy(v):
+    if isinstance(v, list):
+        v = v[0] if v else None
     return v is not None and v is not False
 
 # ---------- builtins ----------
@@ -349,7 +351,7 @@ class Evaluator:
                 if isinstance(s, dict) and '...' in s: return s['...']
             return []
         if t == 'AstExprIndexName':
-            obj = self.eval(node['expr'], sc)
+            obj = self._scalar(self.eval(node['expr'], sc))
             idx = node['index']
             nm = idx['name'] if isinstance(idx, dict) else idx
             return index_get(obj, nm, self)
@@ -357,8 +359,8 @@ class Evaluator:
             gname = node.get('global') or node.get('name')
             return self.env.h.get(gname, Sym('global:' + str(gname)))
         if t == 'AstExprIndexExpr':
-            obj = self.eval(node['expr'], sc)
-            key = self.eval(node['index'], sc)
+            obj = self._scalar(self.eval(node['expr'], sc))
+            key = self._scalar(self.eval(node['index'], sc))
             return index_get(obj, key, self)
         if t == 'AstExprCall':
             return self.eval_call(node, sc)
@@ -395,19 +397,26 @@ class Evaluator:
                     else:
                         tbl.h[ai] = rv
                 else:
-                    kv = self.eval(item['key'], sc)
-                    tbl.h[kv] = self.eval(item['value'], sc)
+                    kv = self._scalar(self.eval(item['key'], sc))
+                    tbl.h[kv] = self._scalar(self.eval(item['value'], sc))
             return tbl
         if t == 'AstExprGroup':
-            return self.eval(node['expr'], sc)
+            rv = self.eval(node['expr'], sc)
+            # Luau: parens truncate a multi-return to exactly one value; the
+            # evaluator represents call results as lists, so a group around a
+            # call must yield the first element, not the list itself.
+            inner = node.get('expr') or {}
+            if isinstance(rv, list) and isinstance(inner, dict) and inner.get('type') in ('AstExprCall', 'AstExprVararg', 'AstExprVarargs'):
+                return rv[0] if rv else None
+            return rv
         if t == 'AstExprTypeAssertion':
             return self.eval(node['expr'], sc)
         raise NotImplementedError('expr ' + str(t))
 
     def eval_binary(self, node, sc):
         op = node['op']
-        a = self.eval(node['left'], sc)
-        b = self.eval(node['right'], sc)
+        a = self._scalar(self.eval(node['left'], sc))
+        b = self._scalar(self.eval(node['right'], sc))
         return self.binop(op, a, b)
 
     def binop(self, op, a, b):
@@ -435,6 +444,15 @@ class Evaluator:
         if op == 'And': return a if not truthy(a) else b
         if op == 'Or': return a if truthy(a) else b
         raise NotImplementedError('binop ' + str(op))
+
+
+    @staticmethod
+    def _scalar(v):
+        """Truncate a call result (list) to its first value for contexts that
+        take exactly one value (binary operands, indices, conditions)."""
+        if isinstance(v, list):
+            return v[0] if v else None
+        return v
 
     def multi_values(self, vals, sc):
         out = []
@@ -500,12 +518,14 @@ class Evaluator:
             resolved = self.multi_values(vals, sc)
             for i, v in enumerate(vs):
                 val = resolved[i] if i < len(resolved) else None
-                self.assign_to(v, val, sc)
+                if isinstance(val, list) and not (isinstance(v, dict) and v.get('type') in ('AstExprCall', 'AstExprVararg', 'AstExprVarargs')):
+                    pass
+                self.assign_to(v, self._scalar(val), sc)
             return
         if t == 'AstStatCompoundAssign':
             op = st['op']
-            cur = self.eval(st['var'], sc)
-            val = self.eval(st['value'], sc)
+            cur = self._scalar(self.eval(st['var'], sc))
+            val = self._scalar(self.eval(st['value'], sc))
             opm = {'Add': 'Add', 'Sub': 'Sub', 'Mul': 'Mul', 'Div': 'Div', 'IDiv': 'IDiv', 'Mod': 'Mod', 'Pow': 'Pow', 'Concat': 'Concat'}
             nv = self.binop(opm.get(op, op), cur, val)
             self.assign_to(st['var'], nv, sc)
