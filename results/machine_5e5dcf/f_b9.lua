@@ -1,0 +1,1 @@
+function(q,b,N,Q,P,F,X,U,o)if N<=23 then local L,i=Q-11859,q[89](P,U);return not(128<=i)and 26 or 10,L,i,b,F;elseif N<=24 then local N=q[89](P,U+2);return N<128 and 9 or 29,Q,X,b,N;else local q,N,P=o[1],o[2],o[3];local U,L=q+N,N<=0;N,q=U>=P,U<=P;P=L and N or not L and q;o[1]=U;if P then return 19,Q,X,U,F;else return 38,Q,X,b,F;end;end;end

@@ -16,10 +16,11 @@ REPO = '/home/z/my-project/Charlie-Deobfuscation'
 PROBEMAP_LOG = None
 if '--probemap' in sys.argv:
     PROBEMAP_LOG = sys.argv[sys.argv.index('--probemap') + 1]
-_argv = [a for a in sys.argv[1:] if a != PROBEMAP_LOG and not a.startswith('--')]
+_argv = [a for a in sys.argv[1:] if a not in (PROBEMAP_LOG,) and not a.startswith('--')]
 MAXPC = int(_argv[0]) if len(_argv) > 0 else 20000
 RSNAP = int(_argv[1]) if len(_argv) > 1 else 0   # snapshot every N steps (0=off)
 RSN = int(_argv[2]) if len(_argv) > 2 else 0     # stop snapshots after this step (0=unbounded)
+FTRACE = 1 if '--ftrace' in sys.argv else 0
 
 PROBE_MAP_LUA = 'nil'
 PROBE_SEQ_LUA = 'nil'
@@ -70,7 +71,31 @@ do
       local __s2
       if __t=="number" then __s2=string.format("%.17g",__rv)
       elseif __t=="string" then __s2=string.format("%q",__rv:sub(1,60))
-      elseif __t=="table" then __s2="tbl#"..tostring(__rv):sub(1,10)
+      elseif __t=="table" then
+        -- dump numeric + boolean-keyed content to identify the table
+        local __tv = {}
+        local __tn = 0
+        for __ti = 1, 12 do
+          local __tvv = rawget(__rv, __ti)
+          if __tvv == nil then break end
+          __tn = __ti
+          if type(__tvv) == "number" then
+            __tv[__ti] = string.format("%.17g", __tvv)
+          elseif type(__tvv) == "boolean" then
+            __tv[__ti] = __tvv and "b1" or "b0"
+          else
+            __tv[__ti] = type(__tvv)
+          end
+        end
+        local __bk = {}
+        for __ti, __tvv in pairs(__rv) do
+          if type(__ti) == "boolean" then
+            __bk[#__bk + 1] = (__ti and "b1" or "b0") .. "=" ..
+              (type(__tvv) == "boolean" and (__tvv and "b1" or "b0") or type(__tvv))
+          end
+        end
+        __s2 = "tbl#" .. tostring(__rv):sub(15, 22) .. " n" .. __tn ..
+          (#__bk > 0 and (" boolkeys[" .. table.concat(__bk, ",") .. "]") or "")
       elseif __t=="function" then __s2="fn#"..tostring(__rv):sub(1,10)
       elseif __t=="buffer" then __s2="buf"..buffer.len(__rv)
       else __s2=__t end
@@ -106,7 +131,7 @@ for needle, lid, opvar in LOOP_HEADS:
     probe = (
         f'__PC=(__PC or 0)+1;'
         f'if __PC<=__MAXPC then __PLOG[__PC]={{"{lid}",c,{opvar},'
-        f'G[c],N[c],X[c]}} end;'
+        f'G[c],N[c],X[c],G[c+1],N[c+1],X[c+1]}} end;'
         f'if __PC>__MAXPC then error("__PTRACEEND pc="..c) end;'
         f'if (c>=__PROBELO and c<=__PROBEHI) and (__REGN or 0)<8 then __REGPC=c;' + REGDUMP + ' end;'
         f'if __PC%__RSNAP==0 and (__RSN<=0 or __PC<=__RSN) then __REGPC=__PC;' + REGDUMP + ' end;'
@@ -147,7 +172,8 @@ do
     local __row = __PLOG[__ti]
     if __row then
       print("\0PT " .. __ti .. " " .. __row[1] .. " " .. tostring(__row[2]) .. " " .. tostring(__row[3])
-        .. " " .. tostring(__row[4]) .. " " .. tostring(__row[5]) .. " " .. tostring(__row[6]))
+        .. " " .. tostring(__row[4]) .. " " .. tostring(__row[5]) .. " " .. tostring(__row[6])
+        .. " " .. tostring(__row[7]) .. " " .. tostring(__row[8]) .. " " .. tostring(__row[9]))
     end
   end
 end
@@ -179,6 +205,48 @@ game = setmetatable({}, { __index = function() return setmetatable({}, { __index
 -- decoder __index invocation (wrapper ref | index | result class).
 __SMCALLS = {}
 __WRAPLOG = {}
+__FTRACE = {FTRACE}
+__FWN = 0
+__WRAPPED = setmetatable({}, {__mode='k'})  -- weak keys
+local __pack = table.pack
+local __unpack = table.unpack
+do
+  -- identity-trace coroutine.wrap/create results (payload-held functions)
+  -- the library table itself is read-only, so rebind the GLOBAL to a
+  -- forwarding table with the two traced constructors overridden
+  local __real_coro = coroutine
+  local __rcw = __real_coro.wrap
+  local __rcc = __real_coro.create
+  local __coro2 = setmetatable({}, { __index = __real_coro })
+  __coro2.wrap = function(f)
+    local __co = __rcw(f)
+    __FWN = __FWN + 1
+    local __id = __FWN
+    if __FTRACE then print("\0FW2 coro-w#" .. __id) end
+    return function(...)
+      if __FTRACE then print("\0FC2 coro-w#" .. __id .. " n=" .. select("#", ...)) end
+      return __co(...)
+    end
+  end
+  __coro2.create = function(f)
+    local __co = __rcc(f)
+    __FWN = __FWN + 1
+    local __id = __FWN
+    if __FTRACE then print("\0FW2 coro-c#" .. __id) end
+    return __co
+  end
+  coroutine = __coro2
+  local __rls = loadstring
+  loadstring = function(s, chunk)
+    local __f = __rls(s, chunk)
+    -- log only; wrapping the returned closure would break setfenv/env identity
+    if type(__f) == "function" and __FTRACE then
+      __FWN = __FWN + 1
+      print("\0FW2 ls#" .. __FWN .. " len=" .. tostring(#s))
+    end
+    return __f
+  end
+end
 do
   local __real_sm = setmetatable
   local __seen_mt = setmetatable({}, { __mode = "k" })
@@ -193,6 +261,111 @@ do
       if type(mt) == "table" then __ids = type(mt.__index) end
       print("\0SM " .. n .. " ref=" .. tostring(__ref) .. " idx=" .. __ids
         .. " tkeys=" .. tostring(type(t) == "table" and rawget(t, "n") or "-"))
+    end
+    if type(t) == "table" and __FTRACE then
+      -- machine-table dump: log every function-valued slot with its address
+      local __num = 0
+      for _k, _v in pairs(t) do
+        if type(_k) == "number" then __num = __num + 1 end
+      end
+      if __num >= 50 then
+        for _k, _v in pairs(t) do
+          if type(_v) == "function" then
+            print("\0USLOT " .. tostring(_k) .. " addr=" .. tostring(_v))
+          end
+        end
+        -- hook slot 38 (__VM): every call = one VM instance launch (root or
+        -- per-proto factory creation). Log the 16 args (the proto's streams!)
+        -- and the returned middle closure's address. Full raw stream dumps
+        -- feed the offline simulator.
+        local __o38 = rawget(t, 38)
+        if type(__o38) == "function" then
+          rawset(t, 38, function(...)
+            __VMCALLN = (__VMCALLN or 0) + 1
+            local __calln = __VMCALLN
+            local __n = select("#", ...)
+            local __parts = {}
+            for __ai = 1, __n do
+              local __av = select(__ai, ...)
+              local __at = type(__av)
+              if __at == "number" then
+                __parts[__ai] = string.format("%.17g", __av)
+              elseif __at == "table" then
+                __parts[__ai] = "tbl#" .. tostring(__av):sub(10, 22)
+              else
+                __parts[__ai] = __at
+              end
+            end
+            print("\0VMCALL n=" .. __n .. " args=" .. table.concat(__parts, " | "))
+            -- full dumps
+            for __ai = 1, __n do
+              local __av = select(__ai, ...)
+              if type(__av) == "table" then
+                local __iswrap = (rawget(__av, 0) ~= nil and type(rawget(__av, 0)) == "table")
+                local __keys = {}
+                local __maxi = 0
+                for _k2, _v2 in pairs(__av) do
+                  if type(_k2) == "number" then
+                    __keys[#__keys + 1] = _k2
+                    if _k2 > __maxi then __maxi = _k2 end
+                  end
+                end
+                if __iswrap then
+                  local __ref = rawget(__av, 0)
+                  print("\0VMDUMP c" .. __calln .. " a" .. __ai .. " WRAP ref=" .. tostring(__ref):sub(10, 22) .. " nkeys=" .. #__keys)
+                  local __bk = {}
+                  local __bkmax = 0
+                  for _k2, _v2 in pairs(__ref) do
+                    if type(_k2) == "number" then
+                      __bk[#__bk + 1] = _k2
+                      if _k2 > __bkmax then __bkmax = _k2 end
+                    end
+                  end
+                  local __vals = {}
+                  for __ei = 1, math.min(__bkmax, 260000) do
+                    local __ev = __ref[__ei]
+                    if __ev == nil then
+                      __vals[__ei] = "?"
+                    elseif type(__ev) == "number" then
+                      __vals[__ei] = string.format("%.17g", __ev)
+                    else
+                      __vals[__ei] = type(__ev)
+                    end
+                  end
+                  print("\0VMDUMP c" .. __calln .. " a" .. __ai .. " REF len=" .. __bkmax .. " vals=" .. table.concat(__vals, ","))
+                else
+                  local __vals = {}
+                  for __ei = 1, math.min(__maxi, 260000) do
+                    local __ev = rawget(__av, __ei)
+                    if __ev == nil then
+                      __vals[__ei] = "?"
+                    elseif type(__ev) == "number" then
+                      __vals[__ei] = string.format("%.17g", __ev)
+                    else
+                      __vals[__ei] = type(__ev)
+                    end
+                  end
+                  print("\0VMDUMP c" .. __calln .. " a" .. __ai .. " TBL len=" .. __maxi .. " nkeys=" .. #__keys .. " vals=" .. table.concat(__vals, ","))
+                end
+              elseif type(__av) == "buffer" then
+                local __bl = buffer.len(__av)
+                local __h2 = {}
+                for __bi = 0, math.min(__bl, 63) - 1 do
+                  local __bv = buffer.readu8(__av, __bi)
+                  __h2[#__h2 + 1] = string.format("%02x", __bv)
+                end
+                print("\0VMDUMP c" .. __calln .. " a" .. __ai .. " BUF len=" .. __bl .. " id=" .. tostring(__av):sub(10, 22) .. " head=" .. table.concat(__h2, ""))
+              end
+            end
+            local __r = __pack(__o38(...))
+            if type(__r[1]) == "function" then
+              print("\0VMRET c" .. __calln .. " addr=" .. tostring(__r[1]))
+            end
+            return __unpack(__r, 1, __r.n)
+          end)
+          print("\0VMHOOK ok")
+        end
+      end
     end
     if type(mt) == "table" and type(mt.__index) == "function" and not __seen_mt[mt] then
       __seen_mt[mt] = true
@@ -211,10 +384,46 @@ do
               return string.format("%02x", ch:byte())
             end)
             __ts = "s:" .. tostring(#rv) .. ":h:" .. __h
+          elseif type(rv) == "boolean" then
+            __ts = rv and "b:1" or "b:0"
+          elseif type(rv) == "table" then
+            -- dump numeric entries (upvalue descriptor arrays etc.)
+            local __tv = {}
+            local __tn = 0
+            for __ti = 1, 300 do
+              local __tvv = rawget(rv, __ti)
+              if __tvv == nil then break end
+              if type(__tvv) == "number" then
+                __tn = __ti
+                __tv[__ti] = string.format("%.17g", __tvv)
+              else
+                __tv[__ti] = type(__tvv)
+              end
+            end
+            __ts = "t:" .. __tn .. ":h:" .. table.concat(__tv, ",")
           else __ts = type(rv) end
           __WRAPLOG[m] = { tostring(rawget(w, 0)), tostring(i), __ts }
           print("\0WR " .. m .. " step=" .. tostring(__PC) .. " ref=" .. tostring(rawget(w, 0))
             .. " i=" .. tostring(i) .. " -> " .. __ts)
+        end
+        if __FTRACE and type(rv) == "function" then
+          local __ref = tostring(rawget(w, 0))
+          local __idx = tostring(i)
+          local __of = rv
+          rv = function(...)
+            print("\0FC dec[" .. __ref .. "][" .. __idx .. "] n=" .. select("#", ...)
+              .. " factory=" .. tostring(__of))
+            local __r = __pack(__of(...))
+            -- NOTE: never wrap the RETURN value (the materialized payload
+            -- closure): op75 setfenv's it to the VM env, and a wrapper layer
+            -- would swallow that, breaking the nested VM's environment.
+            if type(__r[1]) == "function" then
+              __FWN = __FWN + 1
+              print("\0FW2 matc#" .. __FWN .. " from dec[" .. __ref .. "][" .. __idx .. "] addr=" .. tostring(__r[1]))
+            end
+            return __unpack(__r, 1, __r.n)
+          end
+          __WRAPPED[rv] = true
         end
         return rv
       end
@@ -241,7 +450,7 @@ head = (
     'UDim2 = __DT.UDim2\n'
     'Rect = __DT.Rect\n'
     'typeof = __DT.typeOf\n'
-    + task_stub
+    + task_stub.replace('{FTRACE}', '1' if FTRACE else '0')
 )
 src = head + src
 

@@ -1,0 +1,1 @@
+function(q,b,N,Q,P,F,X,U)if X<=51 then if X<=50 then return 5,F,U,N+1,b,Q;else local o=U-59923;local L,i,S=q[67](o),q[67](o),1+0;return 24,{F,1-S,S,o+0,nil},L,N,i,Q;end;elseif X<=52 then return 121,F,U,1+N,b,Q;elseif X<=53 then local Q=q[89](P,N);return 128>Q and 149 or 131,F,U,N,b,Q;else local Q=q[89](P,2);return not(Q<128)and 30 or 38,F,U,N,b,Q;end;end
