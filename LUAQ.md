@@ -166,3 +166,36 @@ scripts/luaq_make_runner.py      harness generator
 See `work/luaq/STATUS.md` for the session narrative, sandbox-run transcript
 and the ordered milestone list (SHA-256 harness → instruction dump → offline
 blob decryptor → opcode table + lifter).
+
+
+## 9. Session 2: the complete offline devirtualization (branch `luaq`)
+
+See `work/luaq/STATUS2.md` for the full narrative. Highlights:
+
+- **All kit crypto replicated in Python** (`scripts/luaq_crypto.py`), every
+  primitive validated against the native kit-call trace:
+  `pV` ARX, `pG` lane-hash with ipad/opad pads,
+  `S(key,data)=sha256(h2..sha256(h1..data))` (166/166), `po` XOR (173/173),
+  ChaCha20 (counter=1), base93 (bit-exact over the 271 KB blob), LZSS.
+- **Boot chain offline** (`scripts/luaq_boot.py`): auth verify PASSES, the
+  decrypted + decompressed 221,239-byte serialized chunk is byte-exact.
+- **Group decryption** (`scripts/luaq_groups.py` + `luaq_devirt.py`):
+  `E_str='LUAQ_ACCESS_V2\0'+kind+'\0'+str(g)+'\0'+LE32(key)` →
+  `map_id=S(ok,E_str+'\0')[:8]` → map lookup → `derived=po(V,S(ok,E_str+'\x01'))`
+  → region string → MAC (verified) → ChaCha → (LZSS for op/v; raw for B).
+  Keys: op-group-1 = `pV(oV,0)`; later groups = instruction G keys (group N+1
+  ← last instruction of group N); constants ← first constant-user's G;
+  children ← closure-creating instruction's G (76/76 verified).
+- **Instruction decoder** (`scripts/luaq_decode.py`) — 1226/1226 native-dump
+  bit-exact: streams are per-pc varint sources; E[1] transforms to the opcode
+  magic via `((bxor(raw,pV(oV,pc))-ob)*oP)%65536`; operands whiten with
+  rolling keys `V=pV(bxor(oV,seed1),pc)`, `V=bxor(rotl(V,n),elem,seed2)`,
+  `G=bxor(rotl(G,7),val)`; regmap selector `R=bxor(V,E[#E-1])`.
+- **Program tree** (`work/luaq/dump/program.json`): 59 protos, 3,932
+  instructions, 132/134 op-groups, 147/148 constant groups, 58/61 children.
+- **Lifted source** (`work/luaq/deobfuscated_payload.luau`): 59 functions with
+  resolved registers, inlined constants, goto control flow — the payload is a
+  stdlib-pinning + wrapped-function runtime (single-element tables as the
+  __call indirection layer).
+- The kit-string table in section 4 remains valid; kinds: op='P',
+  const='C', child='F' (kit strings 52/51/36).

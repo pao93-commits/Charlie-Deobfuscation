@@ -1,0 +1,1241 @@
+{
+ "350": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; do p[o[E]][1]=p[o[F]]; end ; end ;"
+ },
+ "772": {
+  "reads": {
+   "2": "o"
+  },
+  "roles": {
+   "2": "N"
+  },
+  "core": "end ; do k=k+p[1]; end ; end ;"
+ },
+ "1085": {
+  "reads": {
+   "2": "I",
+   "3": "u",
+   "4": "Q",
+   "5": "E"
+  },
+  "roles": {
+   "2": "SUB",
+   "3": "R",
+   "4": "R",
+   "5": "R"
+  },
+  "core": "end ; u=o[u]; Q=o[Q]; E=o[E]; do local o,G=p[Q],p[u]; local P=I; local b; if P==41 then b=o+G; elseif P==10 then b=o-G; elseif P==114 then b=o*G; elseif P==84 then b=o/G; elseif P==80 then b=o//G; elseif P==63 then b=o%G; elseif P==67 then b=o^G; elseif P==99 then b=o .. G; elseif P==126 then b=o==G; elseif P==9 then b=o~=G; elseif P==49 then b=o<G; elseif P==108 then b=o<=G; elseif P==103 then b="
+ },
+ "2372": {
+  "reads": {
+   "2": "G"
+  },
+  "roles": {
+   "2": "R"
+  },
+  "core": "end ; do local p=E[1]; for G=1,#p do local p=p[G]; if p[1]==45 then p[2]=o[p[2]]; end ; end ; end ; Q=o[Q]; do local P=E[1]; local o={}; for G=1,#P do local P=P[G]; if P[1]==45 then o[G]=p[P[2]]; else o[G]=O[P[2]]; end ; end ; p[Q]=t(b,I,G,o,u); end ; end ;"
+ },
+ "2731": {
+  "reads": {
+   "2": "F",
+   "3": "E"
+  },
+  "roles": {
+   "2": "R",
+   "3": "K"
+  },
+  "core": "end ; F=o[F]; do p[F]=u[I(b,E,G)]; end ; end ;"
+ },
+ "3453": {
+  "reads": {
+   "2": "F",
+   "3": "E"
+  },
+  "roles": {
+   "2": "R",
+   "3": "K"
+  },
+  "core": "end ; F=o[F]; do p[F]=u[I(b,E,G)]; end ; end ;"
+ },
+ "5154": {
+  "reads": {
+   "2": "I",
+   "3": "E",
+   "4": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; I=o[I]; E=o[E]; F=o[F]; do local o=p[I]; p[E]=p[F](N(o,1,o.n)); if p[F]==Q then u=A(1); end ; end ; end ;"
+ },
+ "5177": {
+  "reads": {
+   "2": "I",
+   "3": "O",
+   "4": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; I=o[I]; O=o[O]; do local p=E[3]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[3]; local G=#o; if G==0 then p[I]=p[O](); elseif G==1 then p[I]=p[O](p[o[1]]); elseif G==2 then p[I]=p[O](p[o[1]],p[o[2]]); elseif G==3 then p[I]=p[O](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[I]=p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[I]=p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); e"
+ },
+ "6763": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; E=o[E]; F=o[F]; do p[E]=p[E]+p[F]; end ; end ;"
+ },
+ "6803": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; E=o[E]; F=o[F]; do local o=p[F]; return p[E](N(o,1,o.n)); end ; end ;"
+ },
+ "7251": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; E=o[E]; F=o[F]; do p[E][1]=p[F]; end ; end ;"
+ },
+ "7438": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; do p[o[F]][1]=p[o[E]]; end ; end ;"
+ },
+ "7697": {
+  "reads": {
+   "2": "E",
+   "3": "F",
+   "4": "I"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; E=o[E]; F=o[F]; I=o[I]; do p[I][p[F]]=p[E]; end ; end ;"
+ },
+ "9348": {
+  "reads": {
+   "2": "F",
+   "3": "E"
+  },
+  "roles": {
+   "2": "R",
+   "3": "N"
+  },
+  "core": "end ; do p[o[F]]=O[E][1]; end ; end ;"
+ },
+ "9768": {
+  "reads": {},
+  "roles": {},
+  "core": "end ; n=o[n]; O=o[O]; d=o[d]; B=o[B]; x=o[x]; y=o[y]; N=o[N]; Z=o[Z]; t=o[t]; R=o[R]; m=o[m]; q=o[q]; Y=o[Y]; w=o[w]; e=o[e]; r=o[r]; l=o[l]; K=o[K]; h=o[h]; v=o[v]; do local p=U[23]; p[1]=o[p[1]]; p[2]=o[p[2]]; p[3]=o[p[3]]; end ; z=o[z]; a=o[a]; D=o[D]; L=o[L]; H=o[H]; T=o[T]; C=o[C]; i=o[i]; M=o[M]; f=o[f]; J=o[J]; g=o[g]; U[61][1]=o[U[61][1]]; S=o[S]; X=o[X]; s=o[s]; W=o[W]; c=o[c]; pp=o[pp]; "
+ },
+ "10502": {
+  "reads": {
+   "2": "O",
+   "3": "H",
+   "4": "i",
+   "5": "t",
+   "6": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R",
+   "5": "R",
+   "6": "R"
+  },
+  "core": "end ; O=o[O]; H=o[H]; i=o[i]; t=o[t]; do local p=I[5]; for G=1,#p do p[G]=o[p[G]]; end ; end ; k=k+1; do local o=I[5]; local G=#o; if G==0 then p[O]=p[t](); elseif G==1 then p[O]=p[t](p[o[1]]); elseif G==2 then p[O]=p[t](p[o[1]],p[o[2]]); elseif G==3 then p[O]=p[t](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[O]=p[t](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[O]=p[t](p[o[1]],p[o[2]],p[o["
+ },
+ "10863": {
+  "reads": {
+   "2": "F",
+   "3": "I",
+   "4": "E"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "N"
+  },
+  "core": "end ; F=o[F]; I=o[I]; do p[F]=p[I][E]; end ; end ;"
+ },
+ "10966": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; E=o[E]; F=o[F]; do local o=p[F]; p[E](N(o,1,o.n)); if p[E]==Q then u=A(1); end ; end ; end ;"
+ },
+ "11309": {
+  "reads": {
+   "2": "I",
+   "3": "Q",
+   "4": "G"
+  },
+  "roles": {
+   "2": "N",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; Q=o[Q]; do local p=E[3]; for G=1,#p do local p=p[G]; if p[1]==45 then p[2]=o[p[2]]; end ; end ; end ; do local P=E[3]; local o={}; for G=1,#P do local P=P[G]; if P[1]==45 then o[G]=p[P[2]]; else o[G]=O[P[2]]; end ; end ; p[Q]=t(b,I,G,o,u); end ; end ;"
+ },
+ "12254": {
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; I=o[I]; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; O=o[O]; do local o=E[2]; local G=#o; if G==0 then p[O]=H(p[I]()); elseif G==1 then p[O]=H(p[I](p[o[1]])); elseif G==2 then p[O]=H(p[I](p[o[1]],p[o[2]])); elseif G==3 then p[O]=H(p[I](p[o[1]],p[o[2]],p[o[3]])); elseif G==4 then p[O]=H(p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]])); elseif G==5 then p[O]=H(p[I](p[o[1]],p[o[2]],p[o[3]],p["
+ },
+ "13000": {
+  "reads": {
+   "2": "E",
+   "3": "F",
+   "4": "I"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; do p[o[F]][p[o[E]]]=p[o[I]]; end ; end ;"
+ },
+ "14274": {
+  "reads": {
+   "2": "E",
+   "3": "F",
+   "4": "I"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; E=o[E]; F=o[F]; I=o[I]; do local o=p[I]; p[E]=p[F](N(o,1,o.n)); if p[F]==Q then u=A(1); end ; end ; end ;"
+ },
+ "14369": {
+  "reads": {
+   "2": "F",
+   "3": "E"
+  },
+  "roles": {
+   "2": "R",
+   "3": "K"
+  },
+  "core": "end ; F=o[F]; do p[F]=u[I(b,E,G)]; end ; end ;"
+ },
+ "15139": {
+  "reads": {},
+  "roles": {},
+  "core": "end ; do E= false ; if B[F.Z() or m] then q(); end ; return ; end ; end ;"
+ },
+ "15370": {
+  "reads": {
+   "2": "p",
+   "3": "F"
+  },
+  "roles": {
+   "2": "N",
+   "3": "R"
+  },
+  "core": "end ; do if not p[o[F]] then k=k+E; end ; end ; end ;"
+ },
+ "15569": {
+  "reads": {
+   "3": "o"
+  },
+  "roles": {
+   "3": "N"
+  },
+  "core": "end ; do if l(p[3],k-1)~=p[1] then k=k+p[2]; end ; end ; end ;"
+ },
+ "15803": {
+  "reads": {
+   "2": "F",
+   "3": "E"
+  },
+  "roles": {
+   "2": "R",
+   "3": "N"
+  },
+  "core": "end ; F=o[F]; do O[E][1]=p[F]; end ; end ;"
+ },
+ "18196": {
+  "reads": {
+   "2": "F",
+   "3": "E"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; F=o[F]; E=o[E]; do local o=p[F]; p[E](N(o,1,o.n)); if p[E]==Q then u=A(1); end ; end ; end ;"
+ },
+ "19055": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; E=o[E]; F=o[F]; do p[F]=p[F]+p[E]; end ; end ;"
+ },
+ "19941": {
+  "reads": {},
+  "roles": {},
+  "core": "end ; do local P=p[2]; local o=o(I(b,p[1],G),P); if o<1 or o>b.oI or l(P,o)~=p[3] then E= false ; F.f( nil ,0); end ; k=o; end ; end ;"
+ },
+ "20007": {
+  "reads": {},
+  "roles": {},
+  "core": "end ; do E= false ; if B[F.Z() or m] then q(); end ; return ; end ; end ;"
+ },
+ "20031": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; E=o[E]; F=o[F]; do p[F]=p[E]; end ; end ;"
+ },
+ "20364": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; do p[o[F]]=p[o[E]][1]; end ; end ;"
+ },
+ "20959": {
+  "reads": {
+   "2": "Q",
+   "3": "A",
+   "4": "U",
+   "5": "O",
+   "6": "N",
+   "7": "t",
+   "8": "u",
+   "9": "p"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R",
+   "5": "R",
+   "6": "R",
+   "7": "R",
+   "8": "K",
+   "9": "N"
+  },
+  "core": "end ; Q=o[Q]; A=o[A]; U=o[U]; O=o[O]; N=o[N]; t=o[t]; k=k+3; do p[N]=#p[U]; end ; if not E then return ; end ; do p[A]=I(b,u,G); end ; if not E then return ; end ; do p[Q]=p[t]~=p[O]; end ; if not E then return ; end ; do k=k+F; end ; end ;"
+ },
+ "21539": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "K",
+   "3": "R"
+  },
+  "core": "end ; F=o[F]; do p[F]=I(b,E,G); end ; end ;"
+ },
+ "21873": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "K",
+   "3": "R"
+  },
+  "core": "end ; F=o[F]; do p[F]=I(b,E,G); end ; end ;"
+ },
+ "22020": {
+  "reads": {
+   "2": "F",
+   "3": "E",
+   "4": "I"
+  },
+  "roles": {
+   "2": "R",
+   "3": "N",
+   "4": "R"
+  },
+  "core": "end ; F=o[F]; I=o[I]; do p[I]=p[F][E]; end ; end ;"
+ },
+ "23726": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; do p[o[F]]=p[o[E]][1]; end ; end ;"
+ },
+ "24744": {
+  "reads": {
+   "2": "E"
+  },
+  "roles": {
+   "2": "R"
+  },
+  "core": "end ; do p[o[E]]={}; end ; end ;"
+ },
+ "26148": {
+  "reads": {},
+  "roles": {},
+  "core": "end ; O=o[O]; N=o[N]; t=o[t]; e=o[e]; l=o[l]; L=o[L]; H=o[H]; i=o[i]; g=o[g]; S=o[S]; W=o[W]; j=o[j]; n=o[n]; d=o[d]; B=o[B]; x=o[x]; y=o[y]; k=k+8; do p[e]=p[S](); if p[S]==Q then u=A(1); end ; end ; if not E then return ; end ; do p[B]=p[l](); if p[l]==Q then u=A(1); end ; end ; if not E then return ; end ; do p[t]=p[N]; end ; if not E then return ; end ; do p[n]=p[i]; end ; if not E then return"
+ },
+ "26425": {
+  "reads": {
+   "2": "F",
+   "3": "E"
+  },
+  "roles": {
+   "2": "R",
+   "3": "N"
+  },
+  "core": "end ; F=o[F]; do O[E][1]=p[F]; end ; end ;"
+ },
+ "26915": {
+  "reads": {
+   "2": "G"
+  },
+  "roles": {
+   "2": "N"
+  },
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local o=E[1]; local G=#o; if G==2 then p[I]={p[o[1]],p[o[2]]}; elseif G==3 then p[I]={p[o[1]],p[o[2]],p[o[3]]}; elseif G==4 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]]}; elseif G==5 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]}; elseif G==6 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]}; elseif G==7 then p["
+ },
+ "27006": {
+  "reads": {
+   "2": "E",
+   "3": "I",
+   "4": "u",
+   "5": "Q"
+  },
+  "roles": {
+   "2": "R",
+   "3": "N",
+   "4": "R",
+   "5": "R"
+  },
+  "core": "end ; do local G,P=p[o[Q]],p[o[u]]; local b=I; local V; if b==41 then V=G+P; elseif b==10 then V=G-P; elseif b==114 then V=G*P; elseif b==84 then V=G/P; elseif b==80 then V=G//P; elseif b==63 then V=G%P; elseif b==67 then V=G^P; elseif b==99 then V=G .. P; elseif b==126 then V=G==P; elseif b==9 then V=G~=P; elseif b==49 then V=G<P; elseif b==108 then V=G<=P; elseif b==103 then V=G>P; elseif b==85 "
+ },
+ "27808": {
+  "reads": {
+   "2": "F",
+   "3": "p",
+   "4": "I",
+   "5": "u"
+  },
+  "roles": {
+   "2": "R",
+   "3": "N",
+   "4": "R",
+   "5": "R"
+  },
+  "core": "end ; do local p,o,G=p[o[u]],p[o[F]],p[o[I]]; if not ((G>0 and p<=o) or ( not (G>0) and p>=o)) then k=k+E; end ; end ; end ;"
+ },
+ "28332": {
+  "reads": {},
+  "roles": {},
+  "core": "end ; do local P=p[1]; local o=o(I(b,p[3],G),P); if o<1 or o>b.oI or l(P,o)~=p[2] then E= false ; F.f( nil ,0); end ; k=o; end ; end ;"
+ },
+ "28790": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "N",
+   "3": "R"
+  },
+  "core": "end ; do p[o[F]]=O[E][1]; end ; end ;"
+ },
+ "28894": {
+  "reads": {
+   "2": "E",
+   "3": "I",
+   "4": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "N"
+  },
+  "core": "end ; E=o[E]; I=o[I]; do local p=Q[3]; for G=1,#p do p[G]=o[p[G]]; end ; end ; u=o[u]; do local o=Q[3]; local o,G,P=F.s(p[o[1]]),F.s(p[o[2]]),F.s(p[o[3]]); if o== nil or G== nil or P== nil then F.f(e(38),0); end ; p[u],p[I],p[E]=o,G,P; end ; end ;"
+ },
+ "28963": {
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "roles": {
+   "2": "N",
+   "3": "R"
+  },
+  "core": "end ; do local p=E[2]; for G=1,#p do local p=p[G]; if p[1]==45 then p[2]=o[p[2]]; end ; end ; end ; Q=o[Q]; do local P=E[2]; local o={}; for G=1,#P do local P=P[G]; if P[1]==45 then o[G]=p[P[2]]; else o[G]=O[P[2]]; end ; end ; p[Q]=t(b,I,G,o,u); end ; end ;"
+ },
+ "29016": {
+  "reads": {
+   "2": "F",
+   "3": "I",
+   "4": "E"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "N"
+  },
+  "core": "end ; F=o[F]; I=o[I]; do p[I]=p[F][E]; end ; end ;"
+ },
+ "30363": {
+  "reads": {
+   "2": "E"
+  },
+  "roles": {
+   "2": "R"
+  },
+  "core": "end ; E=o[E]; do p[E]={}; end ; end ;"
+ },
+ "31700": {
+  "reads": {},
+  "roles": {},
+  "core": "end ; L=o[L]; H=o[H]; i=o[i]; do local p=U[8]; p[1]=o[p[1]]; p[2]=o[p[2]]; end ; g=o[g]; N=o[N]; k=k+4; do p[g]=p[L][1]; end ; if not E then return ; end ; do p[i]=I(b,l,G); end ; if not E then return ; end ; do p[H]=I(b,e,G); end ; if not E then return ; end ; do local o=U[8]; p[N](p[o[1]],p[o[2]]); if p[N]==Q then u=A(1); end ; end ; if not E then return ; end ; do k=k+O; end ; end ;"
+ },
+ "33714": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; do p[o[E]]=p[o[F]]; end ; end ;"
+ },
+ "34517": {
+  "reads": {
+   "2": "E",
+   "3": "I",
+   "4": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; E=o[E]; I=o[I]; F=o[F]; do local o=p[I]; p[F]=p[E](N(o,1,o.n)); if p[E]==Q then u=A(1); end ; end ; end ;"
+ },
+ "34953": {
+  "reads": {
+   "2": "I",
+   "3": "u",
+   "4": "Q",
+   "5": "p"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R",
+   "5": "N"
+  },
+  "core": "end ; I=o[I]; u=o[u]; Q=o[Q]; k=k+1; do p[Q]=p[I]; end ; if not E then return ; end ; do if p[u] then k=k+F; end ; end ; end ;"
+ },
+ "36185": {
+  "reads": {},
+  "roles": {},
+  "core": "end ; L=o[L]; H=o[H]; i=o[i]; N=o[N]; g=o[g]; do local p=U[9]; p[1]=o[p[1]]; p[2]=o[p[2]]; end ; k=k+4; do p[L]=p[i][1]; end ; if not E then return ; end ; do p[g]=I(b,e,G); end ; if not E then return ; end ; do p[H]=I(b,l,G); end ; if not E then return ; end ; do local o=U[9]; p[N](p[o[1]],p[o[2]]); if p[N]==Q then u=A(1); end ; end ; if not E then return ; end ; do k=k+O; end ; end ;"
+ },
+ "36681": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; E=o[E]; F=o[F]; do p[F]=p[E]; end ; end ;"
+ },
+ "36932": {
+  "reads": {
+   "2": "E",
+   "3": "F",
+   "4": "I"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; do p[o[I]]=p[o[F]][p[o[E]]]; end ; end ;"
+ },
+ "37314": {
+  "reads": {
+   "2": "I",
+   "3": "u",
+   "4": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "N"
+  },
+  "core": "end ; I=o[I]; if u~=0 then u=o[u]; end ; do local p=E[3]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local G=E[3]; local o={n=#G}; for P=1,#G do o[P]=p[G[P]]; end ; local G=u; if G~=0 then local p=p[G]; for G=1,p.n do o[o.n+G]=p[G]; end ; o.n=o.n+p.n; end ; p[I]=o; end ; end ;"
+ },
+ "37669": {
+  "reads": {
+   "2": "o"
+  },
+  "roles": {
+   "2": "N"
+  },
+  "core": "end ; do if l(p[2],k-1)~=p[3] then k=k+p[1]; end ; end ; end ;"
+ },
+ "38032": {
+  "reads": {
+   "2": "p",
+   "3": "F"
+  },
+  "roles": {
+   "2": "N",
+   "3": "R"
+  },
+  "core": "end ; do if p[o[F]] then k=k+E; end ; end ; end ;"
+ },
+ "38971": {
+  "reads": {
+   "2": "E"
+  },
+  "roles": {
+   "2": "R"
+  },
+  "core": "end ; E=o[E]; do p[E]=W; end ; end ;"
+ },
+ "39660": {
+  "reads": {
+   "2": "p",
+   "3": "I",
+   "4": "u",
+   "5": "Q"
+  },
+  "roles": {
+   "2": "N",
+   "3": "R",
+   "4": "R",
+   "5": "R"
+  },
+  "core": "end ; k=k+1; do p[o[Q]]=p[o[I]]; end ; if not E then return ; end ; do if p[o[u]] then k=k+F; end ; end ; end ;"
+ },
+ "39668": {
+  "reads": {
+   "2": "F",
+   "3": "p"
+  },
+  "roles": {
+   "2": "R",
+   "3": "N"
+  },
+  "core": "end ; do if p[o[F]] then k=k+E; end ; end ; end ;"
+ },
+ "39745": {
+  "reads": {
+   "2": "G"
+  },
+  "roles": {
+   "2": "N"
+  },
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[1]; local P=#o; if P==0 then return ; elseif P==1 then return p[o[1]]; elseif P==2 then return p[o[1]],p[o[2]]; elseif P==3 then return p[o[1]],p[o[2]],p[o[3]]; else local G={}; for P=1,P do G[P]=p[o[P]]; end ; return N(G,1,P); end ; end ; end ;"
+ },
+ "40286": {
+  "reads": {
+   "2": "G"
+  },
+  "roles": {
+   "2": "N"
+  },
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local o=E[1]; local G=#o; if G==2 then p[I]={p[o[1]],p[o[2]]}; elseif G==3 then p[I]={p[o[1]],p[o[2]],p[o[3]]}; elseif G==4 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]]}; elseif G==5 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]}; elseif G==6 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]}; elseif G==7 then p["
+ },
+ "40304": {
+  "reads": {
+   "2": "A",
+   "3": "u",
+   "4": "Q",
+   "5": "U",
+   "6": "I",
+   "7": "O"
+  },
+  "roles": {
+   "2": "N",
+   "3": "R",
+   "4": "R",
+   "5": "R",
+   "6": "N",
+   "7": "R"
+  },
+  "core": "end ; do local G,P=p[o[O]],p[o[U]]; local b=A; local V; if b==41 then V=G+P; elseif b==10 then V=G-P; elseif b==114 then V=G*P; elseif b==84 then V=G/P; elseif b==80 then V=G//P; elseif b==63 then V=G%P; elseif b==67 then V=G^P; elseif b==99 then V=G .. P; elseif b==126 then V=G==P; elseif b==9 then V=G~=P; elseif b==49 then V=G<P; elseif b==108 then V=G<=P; elseif b==103 then V=G>P; elseif b==85 "
+ },
+ "41058": {
+  "reads": {
+   "2": "E",
+   "3": "F",
+   "4": "I"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; do p[o[E]][p[o[I]]]=p[o[F]]; end ; end ;"
+ },
+ "42334": {
+  "reads": {},
+  "roles": {},
+  "core": "end ; do E= false ; if B[F.Z() or m] then q(); end ; return ; end ; end ;"
+ },
+ "42716": {
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; I=o[I]; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; O=o[O]; do local o=E[2]; local G=#o; if G==0 then p[O]=p[I](); elseif G==1 then p[O]=p[I](p[o[1]]); elseif G==2 then p[O]=p[I](p[o[1]],p[o[2]]); elseif G==3 then p[O]=p[I](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[O]=p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[O]=p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); e"
+ },
+ "42735": {
+  "reads": {
+   "2": "u",
+   "3": "I",
+   "4": "E"
+  },
+  "roles": {
+   "2": "R",
+   "3": "N",
+   "4": "R"
+  },
+  "core": "end ; u=o[u]; E=o[E]; do local o=p[u]; local G=I; if G==53 then p[E]=-o; elseif G==24 then p[E]= not o; elseif G==26 then p[E]=#o; else F.f( nil ,0); end ; end ; end ;"
+ },
+ "43724": {
+  "reads": {
+   "2": "E",
+   "3": "u",
+   "4": "I"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "N"
+  },
+  "core": "end ; E=o[E]; do local o=p[o[u]]; local G=I; if G==53 then p[E]=-o; elseif G==24 then p[E]= not o; elseif G==26 then p[E]=#o; else F.f( nil ,0); end ; end ; end ;"
+ },
+ "44716": {
+  "reads": {
+   "2": "o"
+  },
+  "roles": {
+   "2": "N"
+  },
+  "core": "end ; do k=k+p[1]; end ; end ;"
+ },
+ "45670": {
+  "reads": {
+   "2": "E",
+   "3": "F",
+   "4": "I"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; do p[o[E]]=p[o[I]][p[o[F]]]; end ; end ;"
+ },
+ "46226": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "N",
+   "3": "R"
+  },
+  "core": "end ; do p[o[F]]=O[E][1]; end ; end ;"
+ },
+ "47020": {
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "N"
+  },
+  "core": "end ; I=o[I]; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[2]; local P=#o; if P==0 then return p[I](); elseif P==1 then return p[I](p[o[1]]); elseif P==2 then return p[I](p[o[1]],p[o[2]]); elseif P==3 then return p[I](p[o[1]],p[o[2]],p[o[3]]); elseif P==4 then return p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif P==5 then return p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]"
+ },
+ "47303": {
+  "reads": {
+   "2": "g",
+   "3": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; g=o[g]; do local p=I[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; t=o[t]; e=o[e]; k=k+1; do local o=I[2]; local G=#o; if G==0 then p[e]=p[t](); elseif G==1 then p[e]=p[t](p[o[1]]); elseif G==2 then p[e]=p[t](p[o[1]],p[o[2]]); elseif G==3 then p[e]=p[t](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[e]=p[t](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[e]=p[t](p[o[1]],p[o[2]],p[o[3]],p[o["
+ },
+ "48661": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "K",
+   "3": "R"
+  },
+  "core": "end ; F=o[F]; do p[F]=I(b,E,G); end ; end ;"
+ },
+ "49027": {
+  "reads": {
+   "2": "F",
+   "3": "I",
+   "4": "u",
+   "5": "p"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R",
+   "5": "N"
+  },
+  "core": "end ; F=o[F]; I=o[I]; u=o[u]; do local p,o,G=p[F],p[u],p[I]; if not ((G>0 and p<=o) or ( not (G>0) and p>=o)) then k=k+E; end ; end ; end ;"
+ },
+ "49735": {
+  "reads": {
+   "2": "I",
+   "3": "E",
+   "4": "u"
+  },
+  "roles": {
+   "2": "N",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; E=o[E]; u=o[u]; do local o=p[u]; local G=I; if G==53 then p[E]=-o; elseif G==24 then p[E]= not o; elseif G==26 then p[E]=#o; else F.f( nil ,0); end ; end ; end ;"
+ },
+ "49774": {
+  "reads": {
+   "2": "E"
+  },
+  "roles": {
+   "2": "R"
+  },
+  "core": "end ; E=o[E]; do p[E]=W; end ; end ;"
+ },
+ "50462": {
+  "reads": {
+   "2": "G"
+  },
+  "roles": {
+   "2": "R"
+  },
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local o=E[1]; local G=#o; if G==0 then p[I](); elseif G==1 then p[I](p[o[1]]); elseif G==2 then p[I](p[o[1]],p[o[2]]); elseif G==3 then p[I](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); elseif G==6 then p[I](p[o[1]],p[o[2]],p"
+ },
+ "51114": {
+  "reads": {
+   "2": "F",
+   "3": "p"
+  },
+  "roles": {
+   "2": "R",
+   "3": "N"
+  },
+  "core": "end ; do if not p[o[F]] then k=k+E; end ; end ; end ;"
+ },
+ "51566": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "N",
+   "3": "R"
+  },
+  "core": "end ; do O[E][1]=p[o[F]]; end ; end ;"
+ },
+ "52585": {
+  "reads": {
+   "2": "E"
+  },
+  "roles": {
+   "2": "R"
+  },
+  "core": "end ; E=o[E]; do local p=p[E]; return N(p,1,p.n); end ; end ;"
+ },
+ "54016": {
+  "reads": {
+   "3": "o"
+  },
+  "roles": {
+   "3": "N"
+  },
+  "core": "end ; do if l(p[1],k-1)~=p[3] then k=k+p[2]; end ; end ; end ;"
+ },
+ "54061": {
+  "reads": {
+   "2": "o"
+  },
+  "roles": {
+   "2": "N"
+  },
+  "core": "end ; do k=k+p[1]; end ; end ;"
+ },
+ "54352": {
+  "reads": {
+   "2": "E"
+  },
+  "roles": {
+   "2": "R"
+  },
+  "core": "end ; do p[o[E]]={}; end ; end ;"
+ },
+ "54396": {
+  "reads": {
+   "2": "u",
+   "3": "I",
+   "4": "E",
+   "5": "Q"
+  },
+  "roles": {
+   "2": "R",
+   "3": "N",
+   "4": "R",
+   "5": "R"
+  },
+  "core": "end ; do local G,P=p[o[u]],p[o[Q]]; local b=I; local V; if b==41 then V=G+P; elseif b==10 then V=G-P; elseif b==114 then V=G*P; elseif b==84 then V=G/P; elseif b==80 then V=G//P; elseif b==63 then V=G%P; elseif b==67 then V=G^P; elseif b==99 then V=G .. P; elseif b==126 then V=G==P; elseif b==9 then V=G~=P; elseif b==49 then V=G<P; elseif b==108 then V=G<=P; elseif b==103 then V=G>P; elseif b==85 "
+ },
+ "55408": {
+  "reads": {
+   "2": "E",
+   "3": "F",
+   "4": "I"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; do p[o[F]]=p[o[E]][p[o[I]]]; end ; end ;"
+ },
+ "55572": {
+  "reads": {
+   "2": "G"
+  },
+  "roles": {
+   "2": "N"
+  },
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local o=E[1]; local G=#o; if G==2 then p[I]={p[o[1]],p[o[2]]}; elseif G==3 then p[I]={p[o[1]],p[o[2]],p[o[3]]}; elseif G==4 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]]}; elseif G==5 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]}; elseif G==6 then p[I]={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]],p[o[6]]}; elseif G==7 then p["
+ },
+ "55777": {
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; I=o[I]; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; O=o[O]; do local o=E[2]; local G=#o; if G==0 then p[I]=p[O](); elseif G==1 then p[I]=p[O](p[o[1]]); elseif G==2 then p[I]=p[O](p[o[1]],p[o[2]]); elseif G==3 then p[I]=p[O](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[I]=p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[I]=p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); e"
+ },
+ "55945": {
+  "reads": {},
+  "roles": {},
+  "core": "end ; e=o[e]; l=o[l]; N=o[N]; t=o[t]; L=o[L]; H=o[H]; i=o[i]; g=o[g]; S=o[S]; W=o[W]; j=o[j]; n=o[n]; d=o[d]; I[18][1]=o[I[18][1]]; B=o[B]; local o=I[2]; local o=I[5]; local G=I[6]; local G=I[7]; local P=I[18]; while E do do local p,G,P=p[e],p[l],p[d]; if not ((P>0 and p<=G) or ( not (P>0) and p>=G)) then k=o; break ; end ; end ; if not E then return ; end ; do end ; if not E then return ; end ; d"
+ },
+ "55964": {
+  "reads": {
+   "2": "I",
+   "3": "O",
+   "4": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; I=o[I]; O=o[O]; do local p=E[3]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[3]; local G=#o; if G==0 then p[I]=H(p[O]()); elseif G==1 then p[I]=H(p[O](p[o[1]])); elseif G==2 then p[I]=H(p[O](p[o[1]],p[o[2]])); elseif G==3 then p[I]=H(p[O](p[o[1]],p[o[2]],p[o[3]])); elseif G==4 then p[I]=H(p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]])); elseif G==5 then p[I]=H(p[O](p[o[1]],p[o[2]],p[o[3]],p["
+ },
+ "56223": {
+  "reads": {},
+  "roles": {},
+  "core": "end ; do local P=p[3]; local o=o(I(b,p[2],G),P); if o<1 or o>b.oI or l(P,o)~=p[1] then E= false ; F.f( nil ,0); end ; k=o; end ; end ;"
+ },
+ "56240": {
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; I=o[I]; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[2]; local G=#o; if G==0 then p[I](); elseif G==1 then p[I](p[o[1]]); elseif G==2 then p[I](p[o[1]],p[o[2]]); elseif G==3 then p[I](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); elseif G==6 then p[I](p[o[1]],p[o[2]],p"
+ },
+ "56716": {
+  "reads": {
+   "2": "G"
+  },
+  "roles": {
+   "2": "N"
+  },
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local o=E[1]; local P=#o; if P==0 then return p[I](); elseif P==1 then return p[I](p[o[1]]); elseif P==2 then return p[I](p[o[1]],p[o[2]]); elseif P==3 then return p[I](p[o[1]],p[o[2]],p[o[3]]); elseif P==4 then return p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif P==5 then return p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]"
+ },
+ "58672": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; do p[o[E]]={p[o[F]]}; end ; end ;"
+ },
+ "58675": {
+  "reads": {
+   "2": "I",
+   "3": "O",
+   "4": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; I=o[I]; O=o[O]; do local p=E[3]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[3]; local G=#o; if G==0 then p[O]=H(p[I]()); elseif G==1 then p[O]=H(p[I](p[o[1]])); elseif G==2 then p[O]=H(p[I](p[o[1]],p[o[2]])); elseif G==3 then p[O]=H(p[I](p[o[1]],p[o[2]],p[o[3]])); elseif G==4 then p[O]=H(p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]])); elseif G==5 then p[O]=H(p[I](p[o[1]],p[o[2]],p[o[3]],p["
+ },
+ "58909": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; E=o[E]; F=o[F]; do p[F]={p[E]}; end ; end ;"
+ },
+ "59193": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; E=o[E]; F=o[F]; do p[F]=p[F]+p[E]; end ; end ;"
+ },
+ "59574": {
+  "reads": {
+   "2": "G"
+  },
+  "roles": {
+   "2": "N"
+  },
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; if u~=0 then u=o[u]; end ; do local G=E[1]; local o={n=#G}; for P=1,#G do o[P]=p[G[P]]; end ; local G=u; if G~=0 then local p=p[G]; for G=1,p.n do o[o.n+G]=p[G]; end ; o.n=o.n+p.n; end ; p[I]=o; end ; end ;"
+ },
+ "59993": {
+  "reads": {
+   "2": "p",
+   "3": "I",
+   "4": "u",
+   "5": "Q"
+  },
+  "roles": {
+   "2": "N",
+   "3": "R",
+   "4": "R",
+   "5": "R"
+  },
+  "core": "end ; I=o[I]; u=o[u]; Q=o[Q]; k=k+1; do p[I]=p[u]; end ; if not E then return ; end ; do if p[Q] then k=k+F; end ; end ; end ;"
+ },
+ "60425": {
+  "reads": {
+   "2": "E",
+   "3": "I",
+   "4": "u"
+  },
+  "roles": {
+   "2": "N",
+   "3": "R",
+   "4": "R"
+  },
+  "core": "end ; I=o[I]; u=o[u]; do local p,o=p[u],p[I]; local G=E; F.j(o,1,o.n,G,p); end ; end ;"
+ },
+ "60649": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; E=o[E]; F=o[F]; do p[E]=p[F][1]; end ; end ;"
+ },
+ "60816": {
+  "reads": {
+   "2": "F",
+   "3": "E"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; F=o[F]; E=o[E]; do local o=p[F]; p[E](N(o,1,o.n)); if p[E]==Q then u=A(1); end ; end ; end ;"
+ },
+ "61001": {
+  "reads": {
+   "2": "I",
+   "3": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; I=o[I]; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[2]; local G=#o; if G==0 then p[I](); elseif G==1 then p[I](p[o[1]]); elseif G==2 then p[I](p[o[1]],p[o[2]]); elseif G==3 then p[I](p[o[1]],p[o[2]],p[o[3]]); elseif G==4 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]]); elseif G==5 then p[I](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]); elseif G==6 then p[I](p[o[1]],p[o[2]],p"
+ },
+ "61702": {
+  "reads": {
+   "2": "G"
+  },
+  "roles": {
+   "2": "N"
+  },
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[1]; local P=#o; if P==0 then return ; elseif P==1 then return p[o[1]]; elseif P==2 then return p[o[1]],p[o[2]]; elseif P==3 then return p[o[1]],p[o[2]],p[o[3]]; else local G={}; for P=1,P do G[P]=p[o[P]]; end ; return N(G,1,P); end ; end ; end ;"
+ },
+ "61948": {
+  "reads": {
+   "2": "E",
+   "3": "I",
+   "4": "u",
+   "5": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R",
+   "4": "R",
+   "5": "N"
+  },
+  "core": "end ; E=o[E]; I=o[I]; u=o[u]; do local p=Q[4]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=Q[4]; local o,G,P=F.s(p[o[1]]),F.s(p[o[2]]),F.s(p[o[3]]); if o== nil or G== nil or P== nil then F.f(e(38),0); end ; p[I],p[E],p[u]=o,G,P; end ; end ;"
+ },
+ "61973": {
+  "reads": {
+   "2": "u",
+   "3": "G"
+  },
+  "roles": {
+   "2": "R",
+   "3": "N"
+  },
+  "core": "end ; if u~=0 then u=o[u]; end ; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local G=E[2]; local o={n=#G}; for P=1,#G do o[P]=p[G[P]]; end ; local G=u; if G~=0 then local p=p[G]; for G=1,p.n do o[o.n+G]=p[G]; end ; o.n=o.n+p.n; end ; p[I]=o; end ; end ;"
+ },
+ "62038": {
+  "reads": {
+   "2": "E",
+   "3": "F"
+  },
+  "roles": {
+   "2": "R",
+   "3": "R"
+  },
+  "core": "end ; do p[o[F]]={p[o[E]]}; end ; end ;"
+ },
+ "62427": {
+  "reads": {
+   "2": "F",
+   "3": "p"
+  },
+  "roles": {
+   "2": "R",
+   "3": "N"
+  },
+  "core": "end ; F=o[F]; do if not p[F] then k=k+E; end ; end ; end ;"
+ },
+ "64112": {
+  "reads": {
+   "2": "p",
+   "3": "F"
+  },
+  "roles": {
+   "2": "N",
+   "3": "R"
+  },
+  "core": "end ; do if p[o[F]] then k=k+E; end ; end ; end ;"
+ },
+ "64581": {
+  "reads": {
+   "2": "G"
+  },
+  "roles": {
+   "2": "N"
+  },
+  "core": "end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[1]; local P=#o; if P==0 then return ; elseif P==1 then return p[o[1]]; elseif P==2 then return p[o[1]],p[o[2]]; elseif P==3 then return p[o[1]],p[o[2]],p[o[3]]; else local G={}; for P=1,P do G[P]=p[o[P]]; end ; return N(G,1,P); end ; end ; end ;"
+ }
+}

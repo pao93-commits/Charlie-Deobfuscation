@@ -5,3 +5,6 @@ node_modules/
 *.env
 tool-results/
 work/luaq/ast.json
+work/luaq/gen/*.luau
+work/luaq/dump/boot_trace.txt
+work/luaq/dump/boot_trace2.txt
