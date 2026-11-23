@@ -1,12 +1,12 @@
 --!nocheck
-__MAXPC = 300000
+__MAXPC = 2000000
 __PLOG = {}
 __PC = 0
 __REGN = 0
 __PROBELO = 13085
 __PROBEHI = 13115
-__RSNAP = 64
-__RSN = 300000
+__RSNAP = 0
+__RSN = 0
 local __DT = (function()
 --!nocheck
 -- Offline models of Roblox datatypes that are pure math (bundled into the
@@ -1236,6 +1236,56 @@ task = setmetatable({}, {
 })
 Instance = setmetatable({}, { __index = function() return function() return nil end end })
 game = setmetatable({}, { __index = function() return setmetatable({}, { __index = function() return function() return nil end end }) end })
+
+-- generic wrapper capture: the payload VM builds {0=ref}-style alias tables
+-- with lazy-decoder metatables via the global setmetatable (machine slot 78).
+-- Wrap it transparently: record every (table, mt) pair, and log every
+-- decoder __index invocation (wrapper ref | index | result class).
+__SMCALLS = {}
+__WRAPLOG = {}
+do
+  local __real_sm = setmetatable
+  local __seen_mt = setmetatable({}, { __mode = "k" })
+  setmetatable = function(t, mt)
+    local r = __real_sm(t, mt)
+    local n = #__SMCALLS + 1
+    if n <= 400 then
+      __SMCALLS[n] = { t, mt }
+      local __ref = nil
+      if type(t) == "table" then __ref = rawget(t, 0) end
+      local __ids = "?"
+      if type(mt) == "table" then __ids = type(mt.__index) end
+      print("\0SM " .. n .. " ref=" .. tostring(__ref) .. " idx=" .. __ids
+        .. " tkeys=" .. tostring(type(t) == "table" and rawget(t, "n") or "-"))
+    end
+    if type(mt) == "table" and type(mt.__index) == "function" and not __seen_mt[mt] then
+      __seen_mt[mt] = true
+      local __orig = mt.__index
+      __DECMTS = __DECMTS or {}
+      __DECMTS[#__DECMTS + 1] = { t, __orig, mt }
+      mt.__index = function(w, i)
+        local rv = __orig(w, i)
+        local m = #__WRAPLOG + 1
+        if m <= 4000 then
+          local __ts
+          if type(rv) == "number" then __ts = string.format("%.17g", rv)
+          elseif type(rv) == "string" then
+            -- hex-encode: single-line-safe (strings may contain newlines/quotes)
+            local __h = (rv:sub(1, 20000)):gsub('.', function(ch)
+              return string.format("%02x", ch:byte())
+            end)
+            __ts = "s:" .. tostring(#rv) .. ":h:" .. __h
+          else __ts = type(rv) end
+          __WRAPLOG[m] = { tostring(rawget(w, 0)), tostring(i), __ts }
+          print("\0WR " .. m .. " step=" .. tostring(__PC) .. " ref=" .. tostring(rawget(w, 0))
+            .. " i=" .. tostring(i) .. " -> " .. __ts)
+        end
+        return rv
+      end
+    end
+    return r
+  end
+end
 --!nocheck
 -- deserializer-only dump harness for 99ba87 (entry :WS)
 -- This file was protected using Luraph Obfuscator v15.1 [https://lura.ph/]
@@ -1564,6 +1614,12 @@ print("\0PHASE deser-start")
 local __P = __M:WS()
 print("\0PHASE deser-done payload=" .. type(__P))
 print("\0PHASE payload-start")
+-- NOTE: no probe sweep here. The lazy decoders behind the wrapper
+-- metatables are STATEFUL and the VM streams they read are
+-- self-modifying during the run, so out-of-run probing can never
+-- reproduce in-run values. The __WR rows (logged live by the
+-- setmetatable instrumentation, full string content) are the only
+-- valid capture of decoder behavior.
 local __r2 = table.pack(pcall(__P))
 print("\0PHASE payload-done ok=" .. tostring(__r2[1]) .. " n=" .. __r2.n .. " r1=" .. tostring(__r2[2]):sub(1, 160))
 print("\0PSTEPS " .. tostring(__PC))

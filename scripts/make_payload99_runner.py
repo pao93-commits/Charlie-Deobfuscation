@@ -205,7 +205,12 @@ do
         if m <= 4000 then
           local __ts
           if type(rv) == "number" then __ts = string.format("%.17g", rv)
-          elseif type(rv) == "string" then __ts = "s:" .. tostring(#rv) .. ":" .. string.format("%q", rv:sub(1, 20000))
+          elseif type(rv) == "string" then
+            -- hex-encode: single-line-safe (strings may contain newlines/quotes)
+            local __h = (rv:sub(1, 20000)):gsub('.', function(ch)
+              return string.format("%02x", ch:byte())
+            end)
+            __ts = "s:" .. tostring(#rv) .. ":h:" .. __h
           else __ts = type(rv) end
           __WRAPLOG[m] = { tostring(rawget(w, 0)), tostring(i), __ts }
           print("\0WR " .. m .. " step=" .. tostring(__PC) .. " ref=" .. tostring(rawget(w, 0))

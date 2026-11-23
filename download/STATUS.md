@@ -1148,3 +1148,87 @@ scripts/make_payload_trace.py (entry parameterization, generic mode).
   rewrite); modified: scripts/luau_eval.py (group-truncation + scalar fixes),
   scripts/make_payload_trace.py untouched; gate not re-run this session
   (verify_final.py re-run queued for next commit round).
+
+## Session 23 (2026-11-23): wrapper-decoder ground truth captured; sim 288 -> 1384 exact steps; evaluator Luau-position semantics fixed
+
+- Environment rebuild after the recycle: PAT re-installed verbatim into
+  luraph-deob/.env (TOKEN= + GITHUB_TOKEN=, perms 600, never echoed);
+  scripts/git-cred-helper.sh re-pointed at that file; git
+  credential.helper rewired to the helper (the global helper with empty
+  $GH_USER/$GH_TOKEN had shadowed it). Local clone was stale at session-17
+  (recycle) while origin/main carried sessions 18-22: verified d610920 is an
+  ancestor of origin/main, moved pre-recycle untracked files aside, hard-reset
+  master to origin/main 436fa4d, set remote.origin.push=master:main. The
+  backed-up local copies of session-19 scripts were PRE-FIX drafts (NUL-escape
+  bug); the tracked versions are canonical -- nothing lost.
+- Runner instrumentation (scripts/make_payload99_runner.py): generic global
+  setmetatable wrapper (transparent, weak-keyed seen-mt registry) captures
+  every {0=ref} wrapper table + decoder mt the payload builds (machine slot
+  78 = setmetatable; member u binds y/O/k/V via U[78](y,I) x4 -- ONE shared
+  mt, so naive per-call wrapping chains 4x and quadruple-logs). Per-read WR
+  rows are step-aligned (step=__PC) and carry FULL values; strings are
+  hex-encoded (s:len:h:HEX) because decoded strings contain newlines/quotes
+  that split %q rows across physical lines. Payload ran 2M steps undisturbed
+  (PSTEPS 2000001).
+- Wrapper/decoder architecture pinned: 16 decoder instances in the captured
+  run (4 VM-stream wrappers + 12 lazy-proto decoders); decoder mt =
+  t197-class {__index=FN} built by machine member o at H>34 (member o IS the
+  deserializer setup machine: H=26 -> jS/FS/SS/hS/bS/BS/pS/YS/iS/gS/NS
+  helper chain -> s={__index=<188-state closure>}); wrappers = {[0]=stream-ref}
+  tables; the deser dump keeps the whole chain (t199/201/204/206 streams,
+  t200/202/205/207 wrappers, t196 header {4=offsets,5=decoder-mt,6=false,7=
+  blob}, t123 seeds x9, t124/t188 256-entry keys/permutation, t148 10-char
+  keytable, U.F=1389075B blob, U.ZS=carrier, U.LS=char-class, U.j/U.m/U.X/U.Y
+  named state fields).
+- KEY SEMANTICS CORRECTED: loop2 op49 = a[G[c]]=v[c] (wrapper-decoded
+  register write); the v[10031] read at step 283 returns 750493002 (direct
+  native capture) -- session22's bit-propagated a[4]=1824167242 was WRONG;
+  ops 34/54/110 (steps 284-286) never touch a[4], so a[4]=750493002 survives
+  to op89's B=a[N[c]] at step 287 and drives the op117 self-modifying fetch.
+- PROBING IS PROVABLY IMPOSSIBLE for these decoders: they are STATEFUL
+  (order-dependent) AND the streams they read are self-modifying during the
+  run. Evidence: (a) full-index sweep OOMs (unread index ~1339 explodes);
+  (b) map-driven probes return values that differ from the in-run values
+  (i=1469: probed 26-char string vs payload's 5-char one); (c) ordered
+  replay probing (exact WR order) still diverges (i=10100: number vs the
+  payload's 2311-char string) AND corrupts the subsequent payload run
+  (PSTEPS 2M -> 1072, band error at step 330-class op). The in-run WR rows
+  are the ONLY valid decoder-behavior capture.
+- Sim milestone (scripts/l2_sim99.py): ReplayWrapper objects bound as
+  v/A/O/m -- reads replay the captured WR rows matched by (step, idx) with
+  the wrapper<->native-ref mapping auto-learned via unambiguous-match +
+  cross-wrapper elimination (step 316 reads two wrappers at the SAME step
+  with the SAME index: O[c]="B" vs v[c]=2311-char payload blob). Log-only
+  task stub in scope + env (the payload reads globals via T[A[c]] -- loop2
+  op0 a[G[c]]=T[A[c]] -- and calls task.cancel at step 330 op29
+  a[N[c]]=a[X[c]][O[c]] with O[c]="cancel").
+- luau_eval.py fixes (all required by the payload's real op mix):
+  (1) Luau call-position semantics -- a call/vararg expands to multiple
+  values ONLY in the last argument/assignment position; non-last call
+  values truncate to one (multi_values + eval_call args previously extended
+  EVERY call arg, leaking multi-return lists into binary operands: op97's
+  local r,UE=S(Z,m),S(L,m) stored lists -> band(iterating args) crashed);
+  (2) FloorDiv binop (Luau // floor division) added.
+- l2_sim99.py handler scoping: each op handler now executes in a child
+  scope (dict(sc)) and merges back only writes to names NOT declared via
+  AstStatLocal in the handler's statement tree (collect_decls walker,
+  cached per handler). Without it, op88's `local k` scratch clobbered the
+  header-table binding k and op112 then indexed a number.
+- RESULT: sim matches the native 2M-step operand trace EXACTLY (0
+  mismatches) for 1384 steps -- past the step-289 seed divergence AND the
+  step-330 task.cancel death point. New wall at step 1384 (loop2 op75 = the
+  PROTO MATERIALIZATION op): `local Z,L=O[c]; ... C=v[c](nil,nil,L);
+  o(C,T); a[N[c]]=C` -- the v-decoded value is a FACTORY CLOSURE (decoded
+  type=function), O[c] is the upvalue-descriptor table (decoded type=table),
+  the factory call materializes a real payload closure and later ops call
+  it -- the payload's actual program logic begins. Replay cannot fake
+  decoded functions; the next milestone is executing the machine's own
+  proto/factory machinery via the evaluator (member-o setup chain +
+  AstClosure), with the WR rows + native trace as the validation oracle.
+- verify_final.py re-run after all changes: 10/10 OK, zero regressions.
+- envlog.luau change report (standing request): NO changes to envlog.luau
+  (still absent). New this round: scripts/l2_sim99.py replay-wrapper layer +
+  collect_decls, scripts/make_payload99_runner.py setmetatable/WR
+  instrumentation (--probemap infrastructure kept, probing disabled with
+  rationale), results/ptrace_99ba87/wr_capture.txt (272 native reads, full
+  values); modified: scripts/luau_eval.py (position semantics + FloorDiv).

@@ -434,6 +434,7 @@ class Evaluator:
         if op == 'Mul': return a * b
         if op == 'Div': return a / b
         if op == 'IDiv': return a // b
+        if op == 'FloorDiv': return float(a) // float(b) if b else None
         if op == 'Mod': return a - (a // b) * b if b else None
         if op == 'Pow': return a ** b
         if op == 'CompareLt': return a < b
@@ -459,8 +460,13 @@ class Evaluator:
         n = len(vals)
         for i, v in enumerate(vals):
             rv = self.eval(v, sc)
-            if isinstance(rv, list) and isinstance(v, dict) and v.get('type') in ('AstExprCall', 'AstExprVararg', 'AstExprVarargs') and i == n - 1:
-                out.extend(rv)
+            is_call = isinstance(v, dict) and v.get('type') in (
+                'AstExprCall', 'AstExprVararg', 'AstExprVarargs')
+            if isinstance(rv, list) and is_call:
+                if i == n - 1:
+                    out.extend(rv)      # last-position call expands
+                else:
+                    out.append(rv[0] if rv else None)  # non-last truncates
             else:
                 out.append(rv)
         return out
@@ -470,10 +476,17 @@ class Evaluator:
         args = []
 
         argnodes = node.get('args') or []
-        for a in (argnodes if isinstance(argnodes, list) else argnodes.get('list', [])):
+        arglist = argnodes if isinstance(argnodes, list) else argnodes.get('list', [])
+        n_args = len(arglist)
+        for i, a in enumerate(arglist):
             rv = self.eval(a, sc)
-            if isinstance(a, dict) and a.get('type') in ('AstExprCall', 'AstExprVararg', 'AstExprVarargs') and isinstance(rv, list):
-                args.extend(rv)
+            is_call = isinstance(a, dict) and a.get('type') in (
+                'AstExprCall', 'AstExprVararg', 'AstExprVarargs')
+            if isinstance(rv, list) and is_call:
+                if i == n_args - 1:
+                    args.extend(rv)     # last-position call expands
+                else:
+                    args.append(rv[0] if rv else None)  # non-last truncates
             else:
                 args.append(rv)
         if fnode.get('type') == 'AstExprIndexName':
@@ -682,6 +695,8 @@ def index_get(obj, key, ev):
         return obj.get(key)
     if isinstance(obj, list):
         return obj[int(key) - 1] if isinstance(key, (int, float)) else None
+    if hasattr(obj, 'read'):
+        return obj.read(key)
     raise RuntimeError('index ' + str(key) + ' on ' + repr(obj))
 
 def index_set(obj, key, val, ev):

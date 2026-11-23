@@ -24,6 +24,42 @@ KEY = 'v151_99ba87'
 M32 = 0xFFFFFFFF
 
 
+def collect_decls(nodes):
+    """Names declared via AstStatLocal anywhere in a handler's statement tree.
+    Branch-local declarations shadow the interpreter's locals and die at the
+    branch end; the sim must not merge their writes back into the shared
+    interpreter scope."""
+    out = set()
+    stack = list(nodes)
+    while stack:
+        st = stack.pop()
+        if not isinstance(st, dict):
+            continue
+        if st.get('type') == 'AstStatLocal':
+            for v in st.get('vars', []) or []:
+                if isinstance(v, dict) and v.get('name'):
+                    out.add(v['name'])
+        if st.get('type') == 'AstStatLocalFunction':
+            nm = st.get('name')
+            if isinstance(nm, dict):
+                out.add(nm.get('name'))
+        if st.get('type') == 'AstStatFor':
+            for v in st.get('vars', []) or []:
+                if isinstance(v, dict) and v.get('name'):
+                    out.add(v['name'])
+        if st.get('type') == 'AstStatForIn':
+            for v in st.get('vars', []) or []:
+                if isinstance(v, dict) and v.get('name'):
+                    out.add(v['name'])
+        for k2 in ('body', 'elseBody'):
+            b = st.get(k2)
+            if isinstance(b, dict):
+                stack.extend(b.get('body', []) or [])
+            elif isinstance(b, list):
+                stack.extend(b)
+    return out
+
+
 class PyBuf:
     __slots__ = ('b',)
 
@@ -102,14 +138,99 @@ def load_machine_ast():
     return items
 
 
+def load_wr_capture(path):
+    """Parse the runner's WR rows: ordered native wrapper-decoder reads.
+    Row: WR <seq> step=<step> ref=<addr> i=<idx> -> <n:NUM | s:LEN:"..." | type>"""
+    import re as _re
+    rows = []
+    pat = _re.compile(
+        r'WR (\d+) step=(\d+) ref=(table: 0x[0-9a-f]+) i=(-?\d+) -> (.*)$')
+    with open(path, encoding='latin1') as fh:
+        for line in fh:
+            if line.startswith('\x00'):
+                line = line[1:]
+            line = line.rstrip('\n')
+            m = pat.match(line)
+            if not m:
+                continue
+            seq, step, ref, idx, val = (int(m.group(1)), int(m.group(2)),
+                                        m.group(3), int(m.group(4)), m.group(5))
+            if _re.match(r'^-?\d+(\.\d+)?([eE][+-]?\d+)?$', val):
+                value = float(val)
+                if value.is_integer() and abs(value) < 2 ** 53:
+                    value = int(value)
+            elif val.startswith('s:'):
+                # s:<len>:h:<hexbytes>  (hex-encoded, single-line-safe)
+                parts = val[2:].split(':', 2)
+                ln = int(parts[0])
+                assert parts[1] == 'h', f'bad WR string format {val[:40]}'
+                hexs = parts[2]
+                value = bytes.fromhex(hexs).decode('latin1')
+                assert len(value) == ln, \
+                    f'WR string length mismatch seq={seq}: {len(value)} != {ln}'
+            else:
+                value = ('?', val)
+            rows.append({'seq': seq, 'step': step, 'ref': ref,
+                         'idx': idx, 'value': value})
+    return rows
+
+
+class ReplayWrapper:
+    """Stands in for a native {0=ref} wrapper table. Reads replay the
+    captured native decoder outputs, matched by (step, idx) with the
+    wrapper<->native-ref mapping auto-learned on unambiguous reads
+    (cross-wrapper elimination: a candidate whose ref is already claimed
+    by another wrapper is excluded)."""
+    __slots__ = ('name', 'state', 'learned_ref')
+
+    def __init__(self, name, state):
+        self.name = name
+        self.state = state
+        self.learned_ref = None
+        state.setdefault('wrappers', []).append(self)
+
+    def read(self, idx):
+        st = self.state
+        step = st['step']
+        others = [w.learned_ref for w in st.get('wrappers', [])
+                  if w is not self and w.learned_ref]
+        cand = [r for r in st['rows']
+                if r['step'] == step and r['idx'] == int(idx)
+                and r['ref'] not in others
+                and (self.learned_ref is None or r['ref'] == self.learned_ref)]
+        if not cand:
+            avail = [r for r in st['rows'] if r['step'] == step]
+            raise RuntimeError(
+                f'wrapper {self.name}: no native read at step={step} i={idx} '
+                f'(native reads at this step: '
+                f'{[(r["ref"][-6:], r["idx"]) for r in avail]})')
+        if len(cand) > 1 and self.learned_ref is None:
+            raise RuntimeError(
+                f'wrapper {self.name}: ambiguous read at step={step} i={idx} '
+                f'({len(cand)} candidates)')
+        r = cand[0]
+        if self.learned_ref is None:
+            self.learned_ref = r['ref']
+            print(f'[wrap] {self.name} -> native ref ...{r["ref"][-6:]}'
+                  f' (seq {r["seq"]})')
+        st['cursor'] = max(st['cursor'], r['seq'])
+        return r['value']
+
+
 def main():
     maxsteps = 2000
     diffpath = None
+    wrpath = f'{BASE}/results/ptrace_99ba87/wr_capture.txt'
     av = sys.argv[1:]
     if '--maxsteps' in av:
         maxsteps = int(av[av.index('--maxsteps') + 1])
     if '--diff' in av:
         diffpath = av[av.index('--diff') + 1]
+    if '--wrlog' in av:
+        wrpath = av[av.index('--wrlog') + 1]
+
+    wr_state = {'rows': load_wr_capture(wrpath), 'step': 0, 'cursor': 0}
+    print(f'wr capture: {len(wr_state["rows"])} native reads loaded')
 
     h_s, X_s, N_s, G_s, offsets, blob = load_streams()
     items = load_machine_ast()
@@ -212,12 +333,29 @@ def main():
                   ('huge', float('inf')), ('pi', 3.141592653589793),
                   ('fmod', lambda a, b: a - int(a / b) * b), ('random', lambda a=None, b=None: 0.5)]:
         lib_math.h[nm] = f if not callable(f) else PyFn(f, 'math.' + nm)
+    # log-only task stub (mirrors the runner's: payload calls task.cancel
+    # at step 330 in the canonical env; the stub keeps the VM alive)
+    task_stub = LuauTable()
+    task_stub.mt = LuauTable()
+    task_stub.mt.h['__index'] = PyFn(
+        lambda t, k2: PyFn(lambda *a2: None, 'task.' + str(k2)), 'task-index')
+
     env.set_lib('table', lib_table)
     env.set_lib('buffer', lib_buffer)
     env.set_lib('string', lib_string)
     env.set_lib('bit32', ev.bit32_table())
     env.set_lib('coroutine', lib_coro)
     env.set_lib('math', lib_math)
+    # the payload reads globals through the T env table (loop2 op0:
+    # a[G[c]]=T[A[c]] -- A[c] is the wrapper-decoded global name).  Log-only
+    # task stub mirrors the runner's (the payload calls task.cancel at the
+    # step-330 op29 field access).
+    task_stub.h['cancel'] = PyFn(lambda *a2: None, 'task.cancel')
+    task_stub.h['defer'] = PyFn(lambda *a2: 0, 'task.defer')
+    task_stub.h['spawn'] = PyFn(lambda *a2: None, 'task.spawn')
+    task_stub.h['wait'] = PyFn(lambda *a2: 0, 'task.wait')
+    task_stub.h['delay'] = PyFn(lambda *a2: 0, 'task.delay')
+    env.h['task'] = task_stub
 
     def dt_stub(nm):
         def ctor(*a):
@@ -315,8 +453,10 @@ def main():
     sc = {
         'a': a_reg, 'c': 1, 'K': 49,
         'h': h_s, 'X': X_s, 'G': G_s, 'N': N_s,
-        'A': N_s, 'O': G_s, 'v': X_s, 'm': h_s,
+        'A': ReplayWrapper('A', wr_state), 'O': ReplayWrapper('O', wr_state),
+        'v': ReplayWrapper('v', wr_state), 'm': ReplayWrapper('m', wr_state),
         'k': k_hdr, 'U': U, 'H': U,
+        'task': task_stub,
         'S': band, 'F': rshift, 'J': lshift, 'D': bxor,
         'z': table_create, 'M': b_pack, 'E': b_unpack, 't': b_move,
         'l': lambda b, p: b.u8(int(p)), 'n': lambda b, p, v2: b.w32(int(p), v2),
@@ -395,6 +535,7 @@ def main():
     halt = None
     trace = []
     mism = 0
+    decl_cache = {}
     try:
         while steps < maxsteps:
             if mode not in MODE_LOOP:
@@ -412,6 +553,7 @@ def main():
                 # compiles to a no-op: advance by one, same as the native run
                 nodes = []
             steps += 1
+            wr_state['step'] = steps
             sc['c'] = pc
             sc[opvar] = op
             # per-op shadow locals (loop0: Z=c for ops 0-9; loop1: f=c for 75-78;
@@ -427,9 +569,23 @@ def main():
                     if mism <= 5:
                         print(f'MISMATCH step {steps}: sim {got} vs native {o}')
             trace.append((loop, pc, op))
+            # handlers run in a child scope: branch-local `local` declarations
+            # (e.g. op88's `local k` shadowing the header table) must NOT leak
+            # into the interpreter scope; plain assignments persist.
+            decl = decl_cache.get(id(nodes))
+            if decl is None:
+                decl = collect_decls(nodes) if nodes else set()
+                decl_cache[id(nodes)] = decl
+            csc = dict(sc)
+            ctl = None
             try:
-                ev.exec_block(nodes, sc)
-            except BreakEx:
+                ev.exec_block(nodes, csc)
+            except (BreakEx, ReturnEx) as ex2:
+                ctl = ex2
+            for nm, vv in csc.items():
+                if nm not in decl and sc.get(nm) is not vv:
+                    sc[nm] = vv
+            if isinstance(ctl, BreakEx):
                 newK = sc.get('K')
                 pc = sc.get('c')
                 if pc is None:
@@ -441,7 +597,7 @@ def main():
                     continue
                 halt = f'K={newK} no loop -- dispatcher exit at c={pc}'
                 break
-            except ReturnEx:
+            if isinstance(ctl, ReturnEx):
                 halt = f'return at pc={pc} (loop {loop}) -- VM returned'
                 break
             newc = sc.get('c')
