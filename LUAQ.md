@@ -199,3 +199,32 @@ See `work/luaq/STATUS2.md` for the full narrative. Highlights:
   __call indirection layer).
 - The kit-string table in section 4 remains valid; kinds: op='P',
   const='C', child='F' (kit strings 52/51/36).
+
+## 10. Session 3 (3b-3f): complete reconstruction
+
+See `work/luaq/STATUS3.md`. Reference-level additions:
+
+- **Proto C map**: the VM reads `P.C[o] = b() + 1` (H.luau:151-157);
+  the serialized value needs +1 to become the register index. Params
+  bind `r{c+1}` in the reconstruction.
+- **Wrapped-constant cells**: the constants array O is per-proto and
+  every constant is boxed in a one-element table; `O[i][1]` reads a
+  constant, `O[i][1] = v` REPLACES it (the `__call` indirection layer
+  and persistent state cells). 13 write sites (magics 15803/26425/51566).
+- **Conditional jumps**: the jump family (`if not p[F] then k=k+E`)
+  numbers 244 instructions across 15 magics; the mega 59993/34953/39660
+  forms carry a register MOVE before the conditional jump.
+- **Payload**: a Luaq remote licensing/session client
+  (`https://lol.sillyfa.de:5959`, `/v4/session/open`, `/v4/session/read`,
+  `challenge_expired`, `context_rejected`, "Luaq stream transport"
+  messages) over a stdlib-pinning `{fn}`-wrapper runtime.
+- **Anti-tamper**: isolated in `work/luaq/luaq_antitamper.luau` with
+  the full battery: silent error(nil,0), constant-time compare, the
+  watchdog (coroutine-identity pinning + 16 ms budget + task.wait),
+  crypt.hash / EncodingService backend probes (FIPS vectors, cloneref
+  fingerprint, performance-based selection, rawequal re-pinning before
+  and after every use), format/auth/digest gates (silent empty-function
+  failure).
+- **Final outputs**: `work/luaq/restructured.luau` (goto-free structured
+  source) and `work/luaq/renamed.luau` (semantic names, execution-
+  validated).

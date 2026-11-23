@@ -20,9 +20,19 @@ This branch contains only the Luaq work line. Everything unrelated
 | Opcode table | `scripts/luaq_handlers.py`, `scripts/luaq_optable.py` | 202 handler bodies parsed, operand roles |
 | Disassembly | `scripts/luaq_disasm.py` | `work/luaq/dump/disasm.txt` |
 | Source lift | `scripts/luaq_lift.py` | `work/luaq/deobfuscated_payload.luau` |
-| Reconstruction | `scripts/luaq_reconstruct.py` | structured, comment-free source |
-| Auto-rename | `scripts/luaq_rename.py` | semantic variable/function names |
-| Final output | `work/luaq/reconstructed.luau` | the reconstructed payload |
+| Instruction lifter (complete) | `scripts/luaq_lift2.py` | `work/luaq/lifted2.luau` + `lifted_ir.json` — all 3,932 instructions, conditional jumps and wrapped-constant cells included |
+| CFG structurer | `scripts/luaq_structure2.py` | goto/label elimination — loops, if-lifts, exact state-machine fallback |
+| Reconstruction | `scripts/luaq_reconstruct.py` | `work/luaq/restructured.luau` — 59 protos, parse-clean, zero gotos/labels/comments |
+| Auto-rename | `scripts/luaq_autorename.py` | `work/luaq/renamed.luau` — semantic names by usage/content |
+| Validation | `scripts/luaq_make_validate.py` + `work/luaq/gen/validate_restructured.luau` | execution-equivalence harness (passes on both outputs) |
+| Anti-tamper isolation | `work/luaq/luaq_antitamper.luau` | the loader's anti-tamper battery as a standalone self-testing module |
+| Final output | `work/luaq/renamed.luau` | the reconstructed, renamed payload (execution-validated) |
+
+The payload reconstructs to a Luaq remote licensing / session client
+(`https://lol.sillyfa.de:5959`, `/v4/session/open|read`, the "Luaq
+stream transport" message family) built on a stdlib-pinning runtime
+where every function is wrapped in a single-element `{fn}` table (the
+`__call` indirection anti-tamper layer).
 
 See `LUAQ.md` for the full technical reference and `work/luaq/STATUS*.md`
 for per-session progress reports.
