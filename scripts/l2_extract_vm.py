@@ -50,7 +50,15 @@ def loc_span(loc):
     return la, ca, lb, cb
 
 la, ca, lb, cb = loc_span(node['location'])
-text = src[la + ca - 1:lb + cb]   # luau-ast lines/cols are 1-based
+# luau-ast locations are 1-based (line, col); build line starts for
+# multi-line chunks (the staged chunk files have banner + data lines)
+_LINE_STARTS = [0]
+for _i, _c in enumerate(src):
+    if _c == '\n':
+        _LINE_STARTS.append(_i + 1)
+_a = (_LINE_STARTS[la - 1] if la - 1 < len(_LINE_STARTS) else len(src)) + ca
+_b = (_LINE_STARTS[lb - 1] if lb - 1 < len(_LINE_STARTS) else len(src)) + cb + 1
+text = src[_a:_b]
 os.makedirs(OUTD, exist_ok=True)
 standalone = 'local __VM' + text
 sp = f'{OUTD}/{KEY}_vm{SLOT}.luau'
