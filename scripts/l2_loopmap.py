@@ -79,8 +79,10 @@ class OpMap:
                     if len(vs) == 1 and len(vl) == 1:
                         nm = vs[0].get('name') or (vs[0].get('local') or {}).get('name')
                         v0 = vl[0]
-                        if nm and isinstance(v0, dict) and v0.get('type') == 'AstExprLocal'                            and (v0.get('local') or {}).get('name') == 'Z':
-                            self.shadows.append([nm, lo, hi])
+                        if nm and isinstance(v0, dict) and v0.get('type') == 'AstExprLocal':
+                            sv = (v0.get('local') or {}).get('name')
+                            if sv:
+                                self.shadows.append([nm, lo, hi, sv])
         width = hi - lo + 1
         for op in range(max(lo, 0), min(hi, 255) + 1):
             old = self.out.get(op)

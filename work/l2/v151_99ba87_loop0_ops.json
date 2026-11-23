@@ -5,7 +5,14 @@
   "local UE=h[c];",
   "c=c+1;"
  ],
- "shadows": [],
+ "shadows": [
+  [
+   "Z",
+   0,
+   9,
+   "c"
+  ]
+ ],
  "ops": {
   "0": {
    "width": 1,

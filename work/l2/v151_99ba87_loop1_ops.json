@@ -5,7 +5,14 @@
   "local s=h[c];",
   "c=c+1;"
  ],
- "shadows": [],
+ "shadows": [
+  [
+   "f",
+   75,
+   78,
+   "c"
+  ]
+ ],
  "ops": {
   "0": {
    "width": 1,
