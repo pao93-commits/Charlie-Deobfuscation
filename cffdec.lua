@@ -185,6 +185,15 @@ local function matchMachinery(F, M)
         end
     end
     if not M.container then error("cffdec: container function not found") end
+    if os.getenv("DEOB_MACH_DBG") then
+        local nm = function(s) return s and s.name or "-" end
+        print("[mach] call=" .. nm(M.call) .. " pack=" .. nm(M.pack)
+            .. " unpack=" .. nm(M.unpackPacked) .. " ccVararg=" .. nm(M.ccVararg)
+            .. " alloc=" .. nm(M.alloc) .. " proxy=" .. nm(M.proxy)
+            .. " free=" .. nm(M.free) .. " gcfree=" .. nm(M.gcfree)
+            .. " unknown=" .. #M.unknown)
+        for _, s2 in ipairs(M.unknown) do print("[mach] unknown:", s2.name) end
+    end
 
     local cargs = M.container.args
     M.pos = cargs[1].symbol

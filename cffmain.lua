@@ -112,8 +112,26 @@ print("[cffmat] statements=" .. #statements)
 -- compaction: fold register soup into readable expressions
 local Compact = require("compact")
 if not os.getenv("DEOB_NO_COMPACT") then
+    if os.getenv("DEOB_DUMP_PRE") then
+        local AstD = require("prometheus.ast")
+        local UpT = require("prometheus.unparser")
+        local upT = UpT:new({LuaVersion = Enums.LuaVersion.Lua51, PrettyPrint = true})
+        pcall(function()
+            io.open(os.getenv("DEOB_DUMP_PRE"), "w"):write(
+                upT:unparse(AstD.TopNode(AstD.Block(statements))))
+        end)
+    end
     local okComp, errComp = pcall(function() Compact.compact(statements) end)
     print("[compact] " .. (okComp and "ok" or ("FAILED: " .. tostring(errComp))))
+    if os.getenv("DEOB_DUMP_POST") then
+        local AstD = require("prometheus.ast")
+        local UpT2 = require("prometheus.unparser")
+        local upT2 = UpT2:new({LuaVersion = Enums.LuaVersion.Lua51, PrettyPrint = true})
+        pcall(function()
+            io.open(os.getenv("DEOB_DUMP_POST"), "w"):write(
+                upT2:unparse(AstD.TopNode(AstD.Block(statements))))
+        end)
+    end
 end
 
 -- diagnostic: find leaked obfuscator-level symbols before unparse

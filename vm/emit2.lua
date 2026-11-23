@@ -89,6 +89,12 @@ exprP = function(e, prec)
     end
     if k == "IndexExpression" then
         local s = exprP(e.base, POSTFIX_PREC)
+        -- a table constructor or function literal cannot be indexed directly
+        -- in Lua: `({ ... })[1]` needs the parentheses
+        if e.base.kind == "TableConstructorExpression"
+            or e.base.kind == "FunctionLiteralExpression" then
+            s = "(" .. s .. ")"
+        end
         local idx = e.index
         if idx.kind == "StringExpression" and idx.value:match("^[A-Za-z_][A-Za-z0-9_]*$") then
             return s .. "." .. idx.value
@@ -98,7 +104,12 @@ exprP = function(e, prec)
     if k == "FunctionCallExpression" then
         local args = {}
         for _, a in ipairs(e.args or {}) do args[#args + 1] = exprC(a, 0) end
-        return exprP(e.base, POSTFIX_PREC) .. "(" .. table.concat(args, ", ") .. ")"
+        local bs = exprP(e.base, POSTFIX_PREC)
+        if e.base.kind == "TableConstructorExpression"
+            or e.base.kind == "FunctionLiteralExpression" then
+            bs = "(" .. bs .. ")"
+        end
+        return bs .. "(" .. table.concat(args, ", ") .. ")"
     end
     if k == "TableConstructorExpression" then
         local parts = {}
