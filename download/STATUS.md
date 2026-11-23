@@ -1232,3 +1232,24 @@ scripts/make_payload_trace.py (entry parameterization, generic mode).
   instrumentation (--probemap infrastructure kept, probing disabled with
   rationale), results/ptrace_99ba87/wr_capture.txt (272 native reads, full
   values); modified: scripts/luau_eval.py (position semantics + FloorDiv).
+
+### Session 23 addendum: sim 1527 -> 1768 exact steps; two anti-tamper surfaces decoded
+
+- With proto-factory stubs (decoded type=function -> PyFn returning
+  Sym('materialized-closure#N'); decoded type=table -> empty LuauTable for
+  the op75 upvalue-descriptor slot) the sim advances to 1527 exact steps.
+- NEW WALL at step 1527: the payload itself asserts the debug library
+  ("assertion failed: The debug library is required on Luau platforms.
+  Please open a support ticket." -- a Luraph-runtime anti-tamper surface
+  decoded from the payload constants; the native runner passes because
+  bin/luau ships a real debug table). Sim fix: log-only debug stub
+  (info/traceback/getinfo) in env.
+- With the debug stub: 1768 exact steps (0 mismatches vs the native 2M-step
+  operand trace). FINAL WALL of this round at step 1768: the first CALL of a
+  materialized closure (loop2 op48 at pc=5207 calls
+  Sym('materialized-closure#117') with register args) -- the payload's real
+  program logic begins. Executing it requires the machine's own
+  proto/factory machinery via the evaluator (member-o setup chain ->
+  decoder -> factory -> proto vm38 sub-run with lazily-decoded streams --
+  those reads are already in the WR capture through step 335327). That is
+  the next session's core milestone.

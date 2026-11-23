@@ -168,6 +168,19 @@ def load_wr_capture(path):
                 value = bytes.fromhex(hexs).decode('latin1')
                 assert len(value) == ln, \
                     f'WR string length mismatch seq={seq}: {len(value)} != {ln}'
+            elif val in ('function', 'table', 'nil', 'boolean'):
+                # decoded non-data types: function = a lazy-proto factory
+                # closure (called by op75 to materialize a payload closure);
+                # table = an upvalue-descriptor table. Stubbed until the
+                # proto/factory machinery executes via the evaluator.
+                if val == 'function':
+                    def _factory(*a, _seq=seq):
+                        return [Sym('materialized-closure#%d' % _seq)]
+                    value = PyFn(_factory, 'proto-factory#%d' % seq)
+                elif val == 'table':
+                    value = LuauTable()
+                else:
+                    value = Sym('decoded-' + val)
             else:
                 value = ('?', val)
             rows.append({'seq': seq, 'step': step, 'ref': ref,
@@ -356,6 +369,17 @@ def main():
     task_stub.h['wait'] = PyFn(lambda *a2: 0, 'task.wait')
     task_stub.h['delay'] = PyFn(lambda *a2: 0, 'task.delay')
     env.h['task'] = task_stub
+    # debug-library stub: the Luraph runtime asserts debug availability on
+    # Luau platforms ("The debug library is required on Luau platforms",
+    # decoded constant read at sim step 1527). The native runner passes
+    # because bin/luau ships a real debug table.
+    debug_stub = LuauTable()
+    debug_stub.h['info'] = PyFn(
+        lambda lvl, what=None: ['?', '?', '?'][: (len(str(what or '')) and 3) or 1],
+        'debug.info')
+    debug_stub.h['traceback'] = PyFn(lambda msg=None: str(msg or ''), 'debug.traceback')
+    debug_stub.h['getinfo'] = PyFn(lambda f, what=None: {}, 'debug.getinfo')
+    env.h['debug'] = debug_stub
 
     def dt_stub(nm):
         def ctor(*a):
