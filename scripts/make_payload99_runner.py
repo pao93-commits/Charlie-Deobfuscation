@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""make_payload99_runner.py -- payload-phase runner for v151_99ba87.
+
+Takes the regenerated deser harness (results/deser_99ba87/chunk_deser.luau),
+injects step counters + register probes into the four vm38 dispatch loops,
+inserts the payload call (the machine-returned inner closure invoked the way
+the chunk tail does, with the chunk's zero varargs) BEFORE the state dump, and
+composes the minimal datatype prelude.
+
+Output: results/ptrace_99ba87/runner.luau
+Run:    luraph-deob/bin/luau results/ptrace_99ba87/runner.luau
+"""
+import os, sys
+
+REPO = '/home/z/my-project/Charlie-Deobfuscation'
+MAXPC = int(sys.argv[1]) if len(sys.argv) > 1 else 20000
+
+harness = open(f'{REPO}/results/deser_99ba87/chunk_deser.luau', encoding='latin1').read()
+
+# register-dump snippet (runs inside the dispatch loop; a/c/H in scope)
+REGDUMP = r'''
+do
+  __REGN=(__REGN or 0)+1
+  print("\0RGDUMP pc="..c.." n="..__REGN)
+  for __ri=0,260 do
+    local __rv=a[__ri]
+    if __rv~=nil then
+      local __t=type(__rv)
+      local __s2
+      if __t=="number" then __s2=string.format("%.17g",__rv)
+      elseif __t=="string" then __s2=string.format("%q",__rv:sub(1,60))
+      elseif __t=="table" then __s2="tbl#"..tostring(__rv):sub(1,10)
+      elseif __t=="function" then __s2="fn#"..tostring(__rv):sub(1,10)
+      elseif __t=="buffer" then __s2="buf"..buffer.len(__rv)
+      else __s2=__t end
+      print("\0RG "..__REGPC.." "..__ri.." "..__t.." "..__s2)
+    end
+  end
+  local __pv=a[11]
+  if type(__pv)=="table" then
+    print("\0VARARG n="..tostring(__pv.n))
+    for __vi=1,12 do
+      local __vv=__pv[__vi]
+      if __vv~=nil then print("\0VA "..__vi.." "..type(__vv).." "..tostring(__vv):sub(1,60)) end
+    end
+  end
+end
+'''
+
+# --- 1. instrument the four dispatch loops -------------------------------
+LOOP_HEADS = [
+    ('while true do local UE=h[c];', 'L0', 'UE'),
+    ('while true do local s=h[c];', 'L1', 's'),
+    ('while true do local s=h[c];', 'L2', 's'),
+    ('while true do T=X[c];', 'L3', 'T'),
+]
+out = []
+pos = 0
+for needle, lid, opvar in LOOP_HEADS:
+    i = harness.find(needle, pos)
+    if i < 0:
+        sys.exit(f'loop head not found: {needle!r} after {pos}')
+    out.append(harness[pos:i])
+    out.append(needle)
+    probe = (
+        f'__PC=(__PC or 0)+1;'
+        f'if __PC<=__MAXPC then __PLOG[__PC]={{"{lid}",c,{opvar}}} end;'
+        f'if __PC>__MAXPC then error("__PTRACEEND pc="..c) end;'
+        f'if (c>=__PROBELO and c<=__PROBEHI) and (__REGN or 0)<8 then __REGPC=c;' + REGDUMP + ' end;'
+    )
+    out.append(probe)
+    pos = i + len(needle)
+out.append(harness[pos:])
+src = ''.join(out)
+
+# --- 2. insert the payload call before the state dump ---------------------
+tail_marker = 'print("\\0PHASE deser-done payload=" .. type(__P))'
+k = src.find(tail_marker)
+if k < 0:
+    sys.exit('tail marker not found')
+BS = chr(92)
+payload_call = (
+    'print("\\0PHASE deser-done payload=" .. type(__P))\n'
+    'print("\\0PHASE payload-start")\n'
+    f'local __r2 = table.pack(pcall(__P))\n'
+    f'print("\\0PHASE payload-done ok=" .. tostring(__r2[1]) .. " n=" .. __r2.n ..'
+    f' " r1=" .. tostring(__r2[2]):sub(1, 160))\n'
+    'print("\\0PSTEPS " .. tostring(__PC))\n'
+)
+src = src[:k] + payload_call + src[k + len(tail_marker):]
+
+# --- 3. append the trace dump at the very end (after \0DONE) --------------
+trace_dump = r'''
+print("\0PTN " .. tostring(__PC or 0))
+do
+  local __lim = math.min(__PC or 0, __MAXPC)
+  for __ti = 1, __lim do
+    local __row = __PLOG[__ti]
+    if __row then print("\0PT " .. __ti .. " " .. __row[1] .. " " .. tostring(__row[2]) .. " " .. tostring(__row[3])) end
+  end
+end
+'''
+src = src + trace_dump
+
+# --- 4. head: globals + counters + minimal datatype prelude ---------------
+dt = open(f'{REPO}/luraph-deob/runtime/datatypes.luau').read()
+head = (
+    '--!nocheck\n'
+    f'__MAXPC = {MAXPC}\n'
+    '__PLOG = {}\n'
+    '__PC = 0\n'
+    '__REGN = 0\n'
+    '__PROBELO = 13085\n'
+    '__PROBEHI = 13115\n'
+    'local __DT = (function()\n' + dt + '\nend)()\n'
+    'Vector2 = __DT.Vector2\n'
+    'Vector3 = __DT.Vector3\n'
+    'Color3 = __DT.Color3\n'
+    'UDim = __DT.UDim\n'
+    'UDim2 = __DT.UDim2\n'
+    'Rect = __DT.Rect\n'
+    'typeof = __DT.typeOf\n'
+)
+src = head + src
+
+outdir = f'{REPO}/results/ptrace_99ba87'
+os.makedirs(outdir, exist_ok=True)
+outp = f'{outdir}/runner.luau'
+open(outp, 'w', encoding='latin1').write(src)
+print('->', outp, 'maxsteps', MAXPC, 'size', len(src))
