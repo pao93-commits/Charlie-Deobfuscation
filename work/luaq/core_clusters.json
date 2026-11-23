@@ -1,0 +1,1051 @@
+{
+ "clusters": [
+  {
+   "sig": "end ; do E= false ; if B[F.Z() or m] then q(); end ; return ; end ; end ;",
+   "magics": [
+    15139,
+    20007,
+    42334
+   ]
+  },
+  {
+   "sig": "end ; do local p=E[N]; for G=N,#p do p[G]=o[p[G]]; end ; end ; do local o=E[N]; local P=#o; if P==N then return ; elseif P==N then return p[o[N]]; elseif P==N then return p[o[N]],p[o[N]]; elseif P==N then return p[o[N]],p[o[N]],p[o[N]]; else local G={}; for P=N,P do G[P]=p[o[P]]; end ; return N(G,N,P); end ; end ; end ;",
+   "magics": [
+    39745,
+    61702,
+    64581
+   ]
+  },
+  {
+   "sig": "end ; F=o[F]; do p[F]=I(b,E,G); end ; end ;",
+   "magics": [
+    21539,
+    21873,
+    48661
+   ]
+  },
+  {
+   "sig": "end ; F=o[F]; do p[F]=u[I(b,E,G)]; end ; end ;",
+   "magics": [
+    2731,
+    3453,
+    14369
+   ]
+  },
+  {
+   "sig": "end ; do p[o[F]]=O[E][N]; end ; end ;",
+   "magics": [
+    9348,
+    28790,
+    46226
+   ]
+  },
+  {
+   "sig": "end ; do if p[o[F]] then k=k+E; end ; end ; end ;",
+   "magics": [
+    38032,
+    39668,
+    64112
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; do p[E]=W; end ; end ;",
+   "magics": [
+    17069,
+    38971,
+    49774
+   ]
+  },
+  {
+   "sig": "end ; do k=k+p[N]; end ; end ;",
+   "magics": [
+    772,
+    44716,
+    54061
+   ]
+  },
+  {
+   "sig": "do local p=l(N,k); k=o(p,N); E= false ; return ; end ;",
+   "magics": [
+    1828,
+    13819,
+    32487
+   ]
+  },
+  {
+   "sig": "end ; do if l(p[N],k-N)~=p[N] then k=k+p[N]; end ; end ; end ;",
+   "magics": [
+    15569,
+    37669,
+    54016
+   ]
+  },
+  {
+   "sig": "end ; do local P=p[N]; local o=o(I(b,p[N],G),P); if o<N or o>b.oI or l(P,o)~=p[N] then E= false ; F.f( nil ,N); end ; k=o; end ; end ;",
+   "magics": [
+    19941,
+    28332,
+    56223
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; F=o[F]; do p[F]=p[E]; end ; end ;",
+   "magics": [
+    20031,
+    36681
+   ]
+  },
+  {
+   "sig": "end ; do p[o[F]]=p[o[E]][N]; end ; end ;",
+   "magics": [
+    20364,
+    23726
+   ]
+  },
+  {
+   "sig": "end ; F=o[F]; do O[E][N]=p[F]; end ; end ;",
+   "magics": [
+    15803,
+    26425
+   ]
+  },
+  {
+   "sig": "end ; F=o[F]; E=o[E]; do local o=p[F]; p[E](N(o,N,o.n)); if p[E]==Q then u=A(N); end ; end ; end ;",
+   "magics": [
+    18196,
+    60816
+   ]
+  },
+  {
+   "sig": "end ; F=o[F]; I=o[I]; do p[I]=p[F][E]; end ; end ;",
+   "magics": [
+    22020,
+    29016
+   ]
+  },
+  {
+   "sig": "end ; do if not p[o[F]] then k=k+E; end ; end ; end ;",
+   "magics": [
+    15370,
+    51114
+   ]
+  },
+  {
+   "sig": "end ; do p[o[E]]={}; end ; end ;",
+   "magics": [
+    24744,
+    54352
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; F=o[F]; do p[F]=p[F]+p[E]; end ; end ;",
+   "magics": [
+    19055,
+    59193
+   ]
+  },
+  {
+   "sig": "end ; do local p=E[N]; for G=N,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local o=E[N]; local G=#o; if G==N then p[I]={p[o[N]],p[o[N]]}; elseif G==N then p[I]={p[o[N]],p[o[N]],p[o[N]]}; elseif G==N then p[I]={p[o[N]],p[o[N]],p[o[N]],p[o[N]]}; elseif G==N then p[I]={p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]]}; elseif G==N then p[I]={p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]]}; elseif G==N then p[I]={p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]]}; elseif G==N then p[I]={p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]]}; else F.f( nil ,N); end ; end ; end ;",
+   "magics": [
+    26915,
+    40286
+   ]
+  },
+  {
+   "sig": "end ; do local p=p[o[E]]; return N(p,N,p.n); end ; end ;",
+   "magics": [
+    15386,
+    60316
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; F=o[F]; do local o=p[F]; return p[E](N(o,N,o.n)); end ; end ;",
+   "magics": [
+    6803,
+    48814
+   ]
+  },
+  {
+   "sig": "do local I,O; local E=U; for p=#E,N,-N do E[p]= nil ; end ; local i=k-N; local l=b.D[i]; local U=l and l[N]==P and l[N]==b and l[N]==i and l[N]==N and l[N] and l[N]; local t=U and l[N]; local k; local e,L; if not U then e,L=V(N,N,b,P,i,N); end ; if U then I=o(t[N],P[N],U); O=o(t[N],P[N],U); do local G=o(t[N],P[N],U); if G>#P-N then F.f( nil ,N); end ; local p=E.oe[N]; if not p then p={}; E.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; k=N; for G=N,G do p[G]=o(t[k],P[k],U); k=k+N; end ; E[N]=p; end ; else I=e(); O=e(",
+   "magics": [
+    58675
+   ]
+  },
+  {
+   "sig": "do local I; local E=U; for p=#E,N,-N do E[p]= nil ; end ; local N=k-N; local U=b.D[N]; local u=U and U[N]==P and U[N]==b and U[N]==N and U[N]==N and U[N] and U[N]; local Q=u and U[N]; local k; local A,O; if not u then A,O=V(N,N,b,P,N,N); end ; if u then do local G=o(P[N],Q[N],u); if G>#P-N then F.f( nil ,N); end ; local p=E.oe[N]; if not p then p={}; E.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; k=N; for G=N,G do p[G]=o(P[k],Q[k],u); k=k+N; end ; E[N]=p; end ; I=o(P[k],Q[k],u); k=k+N; else do local p=A(); if p>#P-N then F.f( nil",
+   "magics": [
+    55572
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local I,u; local E=U; for p=#E,N,-N do E[p]= nil ; end ; local t=k-N; local O=b.D[t]; local Q=O and O[N]==P and O[N]==b and O[N]==t and O[N]==N and O[N] and O[N]; local A=Q and O[N]; local k; local U,N; if not Q then U,N=V(N,N,b,P,t,N); end ; if Q then I=o(P[N],A[N],Q); u=o(P[N],A[N],Q); do local G=o(P[N],A[N],Q); if G>#P-N then F.f( nil ,N); end ; local p=E.oe[N]; if not p then p={}; E.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; k=N; for G=N,G do p[G]=o(P[k],A[k],Q); k=k+N; end ; E[N]=p; end ; else I=U(); u=U(); do local p=U();",
+   "magics": [
+    37314
+   ]
+  },
+  {
+   "sig": "do local e,l,O,L,H,N,i,g,S,W,j,n,d,B; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local m=k-N; local Z=b.D[m]; local t=Z and Z[N]==P and Z[N]==b and Z[N]==m and Z[N]==N and Z[N] and Z[N]; local x=t and Z[N]; local y,R; if not t then y,R=V(N,N,b,P,m,N); end ; e=(t and o(x[N],P[N],t) or y()); l=(t and o(x[N],P[N],t) or y()); do local p=(t and o(x[N],P[N],t) or y()); U[N]=p%N==N and p/N or -(p+N)/N; end ; U[N]=(t and o(x[N],P[N],t) or y()); O=(t and o(x[N],P[N],t) or y()); L=(t and o(x[N],P[N],t) or y()); H=(t and o(x[N],P[N],t) or y()); N=(t and o(x[N],P[N],t) or y()); i=(t and o(x[N],P[N],t) or y()); U[N]=(t and o(x[N],P[N],t) or y()); g=(t and o(x[N],P[N],t) or y()); S=(t and o(x[N],P[N],t) or y()); W=(t and o(x[N],P[N],t) or y()); do local p=(t and o(x[N],P[N],t) or y()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then",
+   "magics": [
+    45364
+   ]
+  },
+  {
+   "sig": "do local l,L,H,N,i,g,S,W,j,n,d,B,x,y,Z,R,m,q,t,Y,w,r,K,h,v,z,a; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local f=k-N; local C=b.D[f]; local e=C and C[N]==P and C[N]==b and C[N]==f and C[N]==N and C[N] and C[N]; local D=e and C[N]; local T,M; if not e then T,M=V(N,N,b,P,f,N); end ; l=(e and o(D[N],P[N],e) or T()); L=(e and o(D[N],P[N],e) or T()); H=(e and o(D[N],P[N],e) or T()); N=(e and o(D[N],P[N],e) or T()); i=(e and o(D[N],P[N],e) or T()); U[N]=(e and o(D[N],P[N],e) or T()); g=(e and o(D[N],P[N],e) or T()); U[N]=(e and o(D[N],P[N],e) or T()); do local p=(e and o(D[N],P[N],e) or T()); U[N]=p%N==N and p/N or -(p+N)/N; end ; S=(e and o(D[N],P[N],e) or T()); W=(e and o(D[N],P[N],e) or T()); U[N]=(e and o(D[N],P[N],e) or T()); j=(e and o(D[N],P[N],e) or T()); n=(e and o(D[N],P[N],e) or T()); U[N]=(e and o(D[N],P[N],e) or T()); d=(e and o(D[N],P[N],e) or T()); B=(e and o(D[N],P[N],e) or T()); x=(e and o(D[N],P[N],e) or T()); U[N]=(e and o(D[N],P[N],e) or T()); y=(e and o(D[N],P[N],e) or T()); Z=(e",
+   "magics": [
+    60549
+   ]
+  },
+  {
+   "sig": "end ; Q=o[Q]; A=o[A]; U=o[U]; k=k+N; do p[Q]=p[U]; end ; if not E then return ; end ; do p[A]=I(b,u,G); end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    27107
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; F=o[F]; do p[E]=p[F][N]; end ; end ;",
+   "magics": [
+    60649
+   ]
+  },
+  {
+   "sig": "end ; L=o[L]; H=o[H]; i=o[i]; N=o[N]; g=o[g]; do local p=U[N]; p[N]=o[p[N]]; p[N]=o[p[N]]; end ; k=k+N; do p[L]=p[i][N]; end ; if not E then return ; end ; do p[g]=I(b,e,G); end ; if not E then return ; end ; do p[H]=I(b,l,G); end ; if not E then return ; end ; do local o=U[N]; p[N](p[o[N]],p[o[N]]); if p[N]==Q then u=A(N); end ; end ; if not E then return ; end ; do k=k+O; end ; end ;",
+   "magics": [
+    36185
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local O,n,d,N,B,x,y,Z,R,t,e,m,q,l,Y,w,r,K,h,v,z,a,D,L,T,C,H,M,i,g,f,J,S,X,s,c,pp,po,pG,W,pP,pb,pV,pk,j,pE,pF,pI; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local pN=k-N; local pU=b.D[pN]; local pu=pU and pU[N]==P and pU[N]==b and pU[N]==pN and pU[N]==N and pU[N] and pU[N]; local pQ=pu and pU[N]; local pA,pO; if not pu then pA,pO=V(N,N,b,P,pN,N); end ; local V=U.oe; O=(pu and o(pQ[N],P[N],pu) or pA()); n=(pu and o(pQ[N],P[N],pu) or pA()); d=(pu and o(pQ[N],P[N],pu) or pA()); N=(pu and o(pQ[N],P[N],pu) or pA()); B=(pu and o(pQ[N],P[N],pu) or pA()); x=(pu and o(pQ[N],P[N],pu) or pA()); do local p=(pu and o(pQ[N],P[N],pu) or pA()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=V[N]; if not G then G={}; V[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(pu and o(pQ[N],P[N],pu) or pA()); G[N]=(pu and o(pQ[N],P[N],pu) or pA()); G[N]=(pu and o(pQ[N],P[N],pu) or pA()); U[N]=G; end ; y=(pu and o(pQ[N],P[N],pu) or pA()); Z=(pu and o(pQ[N],P[N],pu) or pA()); U[N]=(pu and o(pQ[N],P[N],pu) or pA());",
+   "magics": [
+    44970
+   ]
+  },
+  {
+   "sig": "do local O,j,N,n,d,B,x,t,y,Z,R,m,q,Y,w,r,K,h,e,v,l,z,a,L,D,T,C,M,f,H,J,i,X,s,g,c,pp,S,po,pG,pP,pb,pV,W,pk,pE,pF,pI; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local pN=k-N; local pU=b.D[pN]; local pu=pU and pU[N]==P and pU[N]==b and pU[N]==pN and pU[N]==N and pU[N] and pU[N]; local pQ=pu and pU[N]; local pA,pO; if not pu then pA,pO=V(N,N,b,P,pN,N); end ; local V=U.oe; O=(pu and o(pQ[N],P[N],pu) or pA()); j=(pu and o(pQ[N],P[N],pu) or pA()); N=(pu and o(pQ[N],P[N],pu) or pA()); n=(pu and o(pQ[N],P[N],pu) or pA()); d=(pu and o(pQ[N],P[N],pu) or pA()); U[N]=(pu and o(pQ[N],P[N],pu) or pA()); B=(pu and o(pQ[N],P[N],pu) or pA()); x=(pu and o(pQ[N],P[N],pu) or pA()); t=(pu and o(pQ[N],P[N],pu) or pA()); y=(pu and o(pQ[N],P[N],pu) or pA()); do local p=(pu and o(pQ[N],P[N],pu) or pA()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=V[N]; if not G then G={}; V[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(pu and o(pQ[N],P[N],pu) or pA()); G[N]=(pu and o(pQ[N],P[N],pu) or pA()); U[N]=G;",
+   "magics": [
+    25185
+   ]
+  },
+  {
+   "sig": "do local u,Q,A,N,t,e,l,L,H,i,g,S,W,j,n,d; local F=U; for p=#F,N,-N do F[p]= nil ; end ; local y=k-N; local U=b.D[y]; local B=U and U[N]==P and U[N]==b and U[N]==y and U[N]==N and U[N] and U[N]; local Z=B and U[N]; local R,x; if not B then R,x=V(N,N,b,P,y,N); end ; u=(B and o(P[N],Z[N],B) or R()); F[N]=(B and o(P[N],Z[N],B) or R()); Q=(B and o(P[N],Z[N],B) or R()); A=(B and o(P[N],Z[N],B) or R()); N=(B and o(P[N],Z[N],B) or R()); t=(B and o(P[N],Z[N],B) or R()); e=(B and o(P[N],Z[N],B) or R()); l=(B and o(P[N],Z[N],B) or R()); L=(B and o(P[N],Z[N],B) or R()); H=(B and o(P[N],Z[N],B) or R()); F[N]=(B and o(P[N],Z[N],B) or R()); i=(B and o(P[N],Z[N],B) or R()); g=(B and o(P[N],Z[N],B) or R()); do local p=(B and o(P[N],Z[N],B) or R()); F[N]=p%N==N and p/N or -(p+N)/N; end ; S=(B and o(P[N],Z[N],B) or R()); W=(B and o(P[N],Z[N],B) or R()); j=(B and o(P[N],Z[N],B) or R()); n=(B and o(P[N],Z[N],B) or R()); d=(B and o(P[N],Z[N],B) or R()); F[N]=(B and o(P[N],Z[N],B) or R()); F[N]=(B and o(P[N],Z[N],B) or R",
+   "magics": [
+    44692
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local l,L,H,i,g,N,S,W,j,n,d,t,B,x,y,Z,R,m,q,Y,w,r,K,h,v,z,a; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local f=k-N; local C=b.D[f]; local e=C and C[N]==P and C[N]==b and C[N]==f and C[N]==N and C[N] and C[N]; local D=e and C[N]; local T,M; if not e then T,M=V(N,N,b,P,f,N); end ; l=(e and o(P[N],D[N],e) or T()); L=(e and o(P[N],D[N],e) or T()); H=(e and o(P[N],D[N],e) or T()); i=(e and o(P[N],D[N],e) or T()); g=(e and o(P[N],D[N],e) or T()); U[N]=(e and o(P[N],D[N],e) or T()); N=(e and o(P[N],D[N],e) or T()); U[N]=(e and o(P[N],D[N],e) or T()); S=(e and o(P[N],D[N],e) or T()); U[N]=(e and o(P[N],D[N],e) or T()); W=(e and o(P[N],D[N],e) or T()); do local p=(e and o(P[N],D[N],e) or T()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then G={}; U.oe[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(e and o(P[N],D[N],e) or T()); G[N]=(e and o(P[N],D[N],e) or T()); U[N]=G; end ; j=(e and o(P[N],D[N],e) or T());",
+   "magics": [
+    63528
+   ]
+  },
+  {
+   "sig": "end ; do local p=E[N]; for G=N,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; if u~=N then u=o[u]; end ; do local G=E[N]; local o={n=#G}; for P=N,#G do o[P]=p[G[P]]; end ; local G=u; if G~=N then local p=p[G]; for G=N,p.n do o[o.n+G]=p[G]; end ; o.n=o.n+p.n; end ; p[I]=o; end ; end ;",
+   "magics": [
+    59574
+   ]
+  },
+  {
+   "sig": "end ; do local G,P=p[o[O]],p[o[U]]; local b=A; local V; if b==N then V=G+P; elseif b==N then V=G-P; elseif b==N then V=G*P; elseif b==N then V=G/P; elseif b==N then V=G//P;",
+   "magics": [
+    40304
+   ]
+  },
+  {
+   "sig": "end ; I=o[I]; do local p=E[N]; for G=N,#p do p[G]=o[p[G]]; end ; end ; do local o=E[N]; local P=#o; if P==N then return p[I](); elseif P==N then return p[I](p[o[N]]); elseif P==N then return p[I](p[o[N]],p[o[N]]); elseif P==N then return p[I](p[o[N]],p[o[N]],p[o[N]]); elseif P==N then return p[I](p[o[N]],p[o[N]],p[o[N]],p[o[N]]); elseif P==N then return p[I](p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]]); elseif P==N then return p[I](p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]]); else local G={n=P}; for P=N,P do G[P]=p[o[P]]; end ; return p[I](N(G,N,P)); end ; end ; end ;",
+   "magics": [
+    47020
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; do local o=p[o[u]]; local G=I; if G==N then p[E]=-o; elseif G==N then p[E]= not o; elseif G==N then p[E]=#o; else F.f( nil ,N); end ; end ; end ;",
+   "magics": [
+    43724
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local l,L,H,i,g,S,N,W,j,n,d,B,x,y,Z,R,m,t,q,Y,w,r,K,h,v,z,a,D,T,C,M; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local c=k-N; local X=b.D[c]; local e=X and X[N]==P and X[N]==b and X[N]==c and X[N]==N and X[N] and X[N]; local f=e and X[N]; local J,s; if not e then J,s=V(N,N,b,P,c,N); end ; l=(e and o(f[N],P[N],e) or J()); U[N]=(e and o(f[N],P[N],e) or J()); L=(e and o(f[N],P[N],e) or J()); H=(e and o(f[N],P[N],e) or J()); i=(e and o(f[N],P[N],e) or J()); g=(e and o(f[N],P[N],e) or J()); S=(e and o(f[N],P[N],e) or J()); U[N]=(e and o(f[N],P[N],e) or J()); N=(e and o(f[N],P[N],e) or J()); W=(e and o(f[N],P[N],e) or J()); j=(e and o(f[N],P[N],e) or J()); U[N]=(e and o(f[N],P[N],e) or J()); n=(e and o(f[N],P[N],e) or J()); U[N]=(e and o(f[N],P[N],e) or J()); U[N]=(e and o(f[N],P[N],e) or J()); d=(e and o(f[N],P[N],e) or J()); U[N]=(e and o(f[N],P[N],e) or J()); B=(e and o(f[N],P[N],e) or J()); x=(e and o(f[N],P[N],e) or J()); y=(e and o(f[N],P[N],e) or J()); Z=(e and o(f[N],P[N],e) or J()); R=(e and o(f[N],P[N],e) or J()); m=(e and o(f[N],P[N],e) or J()); t=(e and o(f[N],P[N],e) or J()); q=(e and o(f[N],P[N],e) or J()); U[N]=(e and o(f[N],P[N],e) or J()); do local p=(e and o(f[N],P[N],e) or J()); if p~=N or p>#P-N then F.f( nil ,N);",
+   "magics": [
+    19578
+   ]
+  },
+  {
+   "sig": "end ; k=k+N; do p[o[A]]=p[o[U]]; end ; if not E then return ; end ; do p[o[t]]=p[o[e]]; end ; if not E then return ; end ; do p[o[N]]=I(b,u,G); end ; if not E then return ; end ; do p[o[O]]=I(b,Q,G); end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    6288
+   ]
+  },
+  {
+   "sig": "do local O,N,t,e,l,L,H,i,g,S,W,j,n,d,B,x,y; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local q=k-N; local Z=b.D[q]; local R=Z and Z[N]==P and Z[N]==b and Z[N]==q and Z[N]==N and Z[N] and Z[N]; local Y=R and Z[N]; local w,m; if not R then w,m=V(N,N,b,P,q,N); end ; O=(R and o(P[N],Y[N],R) or w()); N=(R and o(P[N],Y[N],R) or w()); U[N]=(R and o(P[N],Y[N],R) or w()); t=(R and o(P[N],Y[N],R) or w()); e=(R and o(P[N],Y[N],R) or w()); l=(R and o(P[N],Y[N],R) or w()); L=(R and o(P[N],Y[N],R) or w()); do local p=(R and o(P[N],Y[N],R) or w()); if p~=N or p>#P-N then F.f( nil ,N); end ; U[N]=N; end ; H=(R and o(P[N],Y[N],R) or w()); i=(R and o(P[N],Y[N],R) or w()); g=(R and o(P[N],Y[N],R) or w()); S=(R and o(P[N],Y[N],R) or w()); do local p=(R and o(P[N],Y[N],R) or w()); if p~=N or p>#P-N then F.f( nil ,N); end ; U[N]=N;",
+   "magics": [
+    7795
+   ]
+  },
+  {
+   "sig": "end ; I=o[I]; E=o[E]; F=o[F]; do local o=p[I]; p[E]=p[F](N(o,N,o.n)); if p[F]==Q then u=A(N); end ; end ; end ;",
+   "magics": [
+    5154
+   ]
+  },
+  {
+   "sig": "do local u,Q,A,N,t,e,l,L,H,i,g,S,W,j,n,d; local F=U; for p=#F,N,-N do F[p]= nil ; end ; local y=k-N; local U=b.D[y]; local B=U and U[N]==P and U[N]==b and U[N]==y and U[N]==N and U[N] and U[N]; local Z=B and U[N]; local R,x; if not B then R,x=V(N,N,b,P,y,N); end ; u=(B and o(P[N],Z[N],B) or R()); F[N]=(B and o(P[N],Z[N],B) or R()); F[N]=(B and o(P[N],Z[N],B) or R()); Q=(B and o(P[N],Z[N],B) or R()); F[N]=(B and o(P[N],Z[N],B) or R()); do local p=(B and o(P[N],Z[N],B) or R()); F[N]=p%N==N and p/N or -(p+N)/N; end ; A=(B and o(P[N],Z[N],B) or R()); N=(B and o(P[N],Z[N],B) or R()); t=(B and o(P[N],Z[N],B) or R()); e=(B and o(P[N],Z[N],B) or R()); l=(B and o(P[N],Z[N],B) or R()); L=(B and o(P[N],Z[N],B) or R()); H=(B and o(P[N],Z[N],B) or R()); i=(B and o(P[N],Z[N],B) or R()); g=(B and o(P[N],Z[N],B) or R()); S=(B and o(P[N],Z[N],B) or R()); W=(B and o(P[N],Z[N],B) or R()); j=(B and o(P[N],Z[N],B) or R()); n=(B and o(P[N],Z[N],B) or R());",
+   "magics": [
+    32576
+   ]
+  },
+  {
+   "sig": "end ; k=k+N; do p[o[Q]]=p[o[A]]; end ; if not E then return ; end ; do p[o[u]]=I(b,F,G); end ; end ;",
+   "magics": [
+    51990
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local I; local E=U; for p=#E,N,-N do E[p]= nil ; end ; local t=k-N; local U=b.D[t]; local u=U and U[N]==P and U[N]==b and U[N]==t and U[N]==N and U[N] and U[N]; local Q=u and U[N]; local k; local A,O; if not u then A,O=V(N,N,b,P,t,N); end ; if u then I=o(P[N],Q[N],u); do local G=o(P[N],Q[N],u); if G>#P-N then F.f( nil ,N); end ; local p=E.oe[N]; if not p then p={}; E.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; k=N; for G=N,G do p[G]=o(P[k],Q[k],u); k=k+N; end ; E[N]=p; end ; else I=A(); do local p=A(); if p>#P-N then F.f( nil ,N); end ; local o=E.oe[N]; if not o the",
+   "magics": [
+    46570
+   ]
+  },
+  {
+   "sig": "end ; U=o[U]; O=o[O]; u=o[u]; Q=o[Q]; do local o,G=p[U],p[O]; local P=A; local b; if P==N then b=o+G; elseif P==N then b=o-G; elseif P==N then",
+   "magics": [
+    3947
+   ]
+  },
+  {
+   "sig": "do local O,t,H,i; local I=U; for p=#I,N,-N do I[p]= nil ; end ; local W=k-N; local g=b.D[W]; local e=g and g[N]==P and g[N]==b and g[N]==W and g[N]==N and g[N] and g[N]; local l=e and g[N]; local U; local L,S; if not e then L,S=V(N,N,b,P,W,N); end ; if e then do local G=o(P[N],l[N],e); if G>#P-N then F.f( nil ,N); end ; local p=I.oe[N]; if not p then p={}; I.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; U=N; for G=N,G do p[G]=o(P[U],l[U],e); U=U+N; end ; I[N]=p; end ; O=o(P[U],l[U],e); U=U+N; t=o(P[U],l[U],e); U=U+N; H=o(P[U],l[U],e); U=U+N; i=o(P[U],l[U],e); U=U+N; else do local p=L(); if p>#P-N",
+   "magics": [
+    34439
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local I; local Q; local E=U; for p=#E,N,-N do E[p]= nil ; end ; local L=k-N; local e=b.D[L]; local A=e and e[N]==P and e[N]==b and e[N]==L and e[N]==N and e[N] and e[N]; local U=A and e[N]; local k; local N,l; if not A then N,l=V(N,N,b,P,L,N); end ; if A then I=o(P[N],U[N],A); Q=o(P[N],U[N],A); do local G=o(P[N],U[N],A); if G*N>#P-N then F.f( nil ,N); end ; local p=E.oe[N]; if not p then p={}; E.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; k=N; for G=N,G do local b=p[G]; if not b then b={}; p[G]=b; end ; b[N],b[N]=o(P[k],U[k],A),o(P[k+N],U[k+N],A); k=k+N; end ; E[N]=p; end ;",
+   "magics": [
+    11309
+   ]
+  },
+  {
+   "sig": "do local l,O,L,H,i,g; local S,W,j,n,d,u,B,Q,x; local A=U; for p=#A,N,-N do A[p]= nil ; end ; local R=k-N; local y=b.D[R]; local U=y and y[N]==P and y[N]==b and y[N]==R and y[N]==N and y[N] and y[N]; local N=U and y[N]; local t; local e,Z; if not U then e,Z=V(N,N,b,P,R,N); end ; S=(U and o(N[N],P[N],U) or e()); W=(U and o(N[N],P[N],U) or e()); j=(U and o(N[N],P[N],U) or e()); l=(U and o(N[N],P[N],U) or e()); do local p=(U and o(N[N],P[N],U) or e()); O=p%N==N and p/N or -(p+N)/N; end ; L=(U and o(N[N],P[N],U) or e()); do local G=(U and o(N[N],P[N],U) or e()); if G>#P-N then F.f( nil ,N); end ; local p=A.oe[N]; if not p then p={}; A.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; t=N; for G=N,G do p[G]=(U and o(N[t],P[t],U) or e()); t=t+N; end ; A[N]=p; end ; H=(U and o(N[t],P[t],U) or e());",
+   "magics": [
+    822
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; F=o[F]; do p[E]=p[E]+p[F]; end ; end ;",
+   "magics": [
+    6763
+   ]
+  },
+  {
+   "sig": "do local O,e,l; local L,H,i,g,N; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local d=k-N; local j=b.D[d]; local t=j and j[N]==P and j[N]==b and j[N]==d and j[N]==N and j[N] and j[N]; local S=t and j[N]; local W,n; if not t then W,n=V(N,N,b,P,d,N); end ; do local p=(t and o(S[N],P[N],t) or W()); O=p%N==N and p/N or -(p+N)/N; end ; L=(t and o(S[N],P[N],t) or W()); e=(t and o(S[N],P[N],t) or W()); H=(t and o(S[N],P[N],t) or W()); i=(t and o(S[N],P[N],t) or W()); do local p=(t and o(S[N],P[N],t) or W()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then G={}; U.oe[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(t and o(S[N],P[N],t) or W()); G[N]=(t and o(S[N],P[N],t) or W()); U[N]=G; end ; g=(t and o(S[N],P[N],t) or W()); l=(t and o(S[N],P[N],t) or W());",
+   "magics": [
+    31700
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local i; local t,g,e; local I=U; for p=#I,N,-N do I[p]= nil ; end ; local j=k-N; local S=b.D[j]; local l=S and S[N]==P and S[N]==b and S[N]==j and S[N]==N and S[N] and S[N]; local L=l and S[N]; local U; local H,W; if not l then H,W=V(N,N,b,P,j,N); end ; if l then t=o(L[N],P[N],l); i=o(L[N],P[N],l); g=o(L[N],P[N],l); e=o(L[N],P[N],l); do local G=o(L[N],P[N],l); if G>#P-N then F.f( nil ,N); end ; local p=I.oe[N]; if not p then p={}; I.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; U=N; for G=N,G do p[G]=o(L[U],P[U],l); U=U+N; end ; I[N]=p; end ; else t=H(); i=H(); g=H(); e=H(); do local p=H(); if p>#P-N then",
+   "magics": [
+    12710
+   ]
+  },
+  {
+   "sig": "end ; do local p,o,G=p[o[u]],p[o[F]],p[o[I]]; if not ((G>N and p<=o) or ( not (G>N) and p>=o)) then k=k+E; end ; end ; end ;",
+   "magics": [
+    27808
+   ]
+  },
+  {
+   "sig": "end ; A=o[A]; U=o[U]; O=o[O]; N=o[N]; t=o[t]; e=o[e]; l=o[l]; L=o[L]; H=o[H]; i=o[i]; g=o[g]; k=k+N; do p[O]=I(b,Q,G); end ; if not E then return ; end ; do p[H]=p[A][p[t]]; end ; if not E then return ; end ; do p[e]=I(b,u,G); end ; if not E then return ; end ; do p[N]=p[g][p[l]]; end ; if not E then return ; end ; do p[L]=p[U]+p[i]; end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    15637
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local I,O; local E=U; for p=#E,N,-N do E[p]= nil ; end ; local H=k-N; local l=b.D[H]; local U=l and l[N]==P and l[N]==b and l[N]==H and l[N]==N and l[N] and l[N]; local t=U and l[N]; local k; local e,L; if not U then e,L=V(N,N,b,P,H,N); end ; if U then I=o(t[N],P[N],U); do local G=o(t[N],P[N],U); if G>#P-N then F.f( nil ,N); end ; local p=E.oe[N]; if not p then p={}; E.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; k=N; for G=N,G do p[G]=o(t[k],P[k],U); k=k+N; end ; E[N]=p; end ; O=o(t[k],P[k],U); k=k+N; else I=e(); do local p=e(); if p>#P-N then F.f( nil ,N); end ; local o=E.oe[N]; if not o then o={}; E.oe[N]=o; end ; for p=#o,p+N,-N do",
+   "magics": [
+    42716
+   ]
+  },
+  {
+   "sig": "end ; k=k+N; do p[o[Q]]=p[o[I]]; end ; if not E then return ; end ; do if p[o[u]] then k=k+F; end ; end ; end ;",
+   "magics": [
+    39660
+   ]
+  },
+  {
+   "sig": "end ; if u~=N then u=o[u]; end ; do local p=E[N]; for G=N,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local G=E[N]; local o={n=#G}; for P=N,#G do o[P]=p[G[P]]; end ; local G=u; if G~=N then local p=p[G]; for G=N,p.n do o[o.n+G]=p[G]; end ; o.n=o.n+p.n; end ; p[I]=o; end ; end ;",
+   "magics": [
+    61973
+   ]
+  },
+  {
+   "sig": "do local e,l,L,H,i,N,g,t,S,W,j,n,d,B; local I=U; for p=#I,N,-N do I[p]= nil ; end ; local m=k-N; local Z=b.D[m]; local U=Z and Z[N]==P and Z[N]==b and Z[N]==m and Z[N]==N and Z[N] and Z[N]; local x=U and Z[N]; local y,R; if not U then y,R=V(N,N,b,P,m,N); end ; e=(U and o(P[N],x[N],U) or y()); do local p=(U and o(P[N],x[N],U) or y()); I[N]=p%N==N and p/N or -(p+N)/N; end ; l=(U and o(P[N],x[N],U) or y()); L=(U and o(P[N],x[N],U) or y()); H=(U and o(P[N],x[N],U) or y()); i=(U and o(P[N],x[N],U) or y()); N=(U and o(P[N],x[N],U) or y()); g=(U and o(P[N],x[N],U) or y()); do local p=(U and o(P[N],x[N],U) or y()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=I.oe[N]; if not G then G={}; I.oe[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(U and o(P[N],x[N],U) or y()); I[N]=G; end ; t=(U and o(P[N],x[N],U) or y()); S=(U and o(P[N],x[N],U) or y()); do",
+   "magics": [
+    27383
+   ]
+  },
+  {
+   "sig": "end ; u=o[u]; U=o[U]; O=o[O]; Q=o[Q]; do local o,G=p[U],p[O]; local P=A; local b; if P==N then b=o+G; elseif P==N then b=o-G; elseif P==N then b=o*G; elseif P==N then b=o/G; elseif P==N then b=o//G; elseif P==N then b=o%G;",
+   "magics": [
+    60847
+   ]
+  },
+  {
+   "sig": "end ; do p[o[I]]=p[o[F]][p[o[E]]]; end ; end ;",
+   "magics": [
+    36932
+   ]
+  },
+  {
+   "sig": "end ; do p[o[F]]=p[o[E]][p[o[I]]]; end ; end ;",
+   "magics": [
+    55408
+   ]
+  },
+  {
+   "sig": "end ; I=o[I]; u=o[u]; do local p,o=p[u],p[I]; local G=E; F.j(o,N,o.n,G,p); end ; end ;",
+   "magics": [
+    60425
+   ]
+  },
+  {
+   "sig": "do local I; local E=U; for p=#E,N,-N do E[p]= nil ; end ; local L=k-N; local e=b.D[L]; local U=e and e[N]==P and e[N]==b and e[N]==L and e[N]==N and e[N] and e[N]; local O=U and e[N]; local k; local t,l; if not U then t,l=V(N,N,b,P,L,N); end ; if U then I=o(P[N],O[N],U); do local G=o(P[N],O[N],U); if G>#P-N then F.f( nil ,N); end ; local p=E.oe[N]; if not p then p={}; E.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; k=N; for G=N,G do p[G]=o(P[k],O[k],U); k=k+N; end ; E[N]=p; end ; else I=t(); do local p=t(); if p>#P-N then F.f( nil ,N); end ; local o=E.oe[N]; if not o then o={};",
+   "magics": [
+    61001
+   ]
+  },
+  {
+   "sig": "end ; do p[o[E]]={p[o[F]]}; end ; end ;",
+   "magics": [
+    58672
+   ]
+  },
+  {
+   "sig": "end ; do local G,P=p[o[u]],p[o[Q]]; local b=I; local V; if b==N then V=G+P; elseif b==N then V=G-P; elseif b==N then V=G*P; elseif b==N then V=G/P; elseif b==N then V=G//P; elseif b==N then V=G%P; elseif b==N then V=G^P; elseif b==N then V=G .. P; elseif b==N then V=G==P; elseif b==N then V=G~=P; elseif b==N then V=G<P; elseif b==N then V=G<=P; elseif b==N then V=G>P; elseif b==N then V=G>=P; else F.f( nil ,N); end ; p[o[E]]=V; end ; end ;",
+   "magics": [
+    54396
+   ]
+  },
+  {
+   "sig": "end ; k=k+N; do p[o[A]]=p[o[N]]; end ; if not E then return ; end ; do p[o[Q]]=p[o[U]]; end ; if not E then return ; end ; do p[o[O]]=I(b,u,G); end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    39328
+   ]
+  },
+  {
+   "sig": "do local l,L,H,i,g,S,W,j,N,n,d,B,x,y,Z,t,R; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local r=k-N; local Y=b.D[r]; local e=Y and Y[N]==P and Y[N]==b and Y[N]==r and Y[N]==N and Y[N] and Y[N]; local m=e and Y[N]; local q,w; if not e then q,w=V(N,N,b,P,r,N); end ; l=(e and o(m[N],P[N],e) or q()); L=(e and o(m[N],P[N],e) or q()); H=(e and o(m[N],P[N],e) or q()); do local p=(e and o(m[N],P[N],e) or q()); U[N]=p%N==N and p/N or -(p+N)/N; end ; i=(e and o(m[N],P[N],e) or q()); do local p=(e and o(m[N],P[N],e) or q()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then G={}; U.oe[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(e and o(m[N],P[N],e) or q()); G[N]=(e and o(m[N],P[N],e) or q()); U[N]=G; end ; U[N]=(e and o(m[N],P[N],e) or q()); g=(e and o(m[N],P[N],e) or q()); S=(e and o(m[N],P[N],e) or q()); W=(e and o(m[N],P[N],e) or q()); j=(e and o(m[N],P[N],e) or q()); N=(e and o(m[N],P[N],e) or q()); n=(e",
+   "magics": [
+    55447
+   ]
+  },
+  {
+   "sig": "end ; k=k+N; do p[o[A]]=p[o[u]]; end ; if not E then return ; end ; do p[o[Q]]=I(b,F,G); end ; end ;",
+   "magics": [
+    64020
+   ]
+  },
+  {
+   "sig": "end ; do p[o[F]][p[o[E]]]=p[o[I]]; end ; end ;",
+   "magics": [
+    13000
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; F=o[F]; I=o[I]; do p[I][p[F]]=p[E]; end ; end ;",
+   "magics": [
+    7697
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local g,S,W,j,n,d,B,x,y,Z,R,m,q,Y,w,H,r,K,h,v,z,i,a,D,T,C; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local J=k-N; local M=b.D[J]; local N=M and M[N]==P and M[N]==b and M[N]==J and M[N]==N and M[N] and M[N]; local e=N and M[N]; local L; local l,f; if not N then l,f=V(N,N,b,P,J,N); end ; local V=U.oe; g=(N and o(P[N],e[N],N) or l()); S=(N and o(P[N],e[N],N) or l()); W=(N and o(P[N],e[N],N) or l()); j=(N and o(P[N],e[N],N) or l()); n=(N and o(P[N],e[N],N) or l()); U[N]=(N and o(P[N],e[N],N) or l()); do local p=(N and o(P[N],e[N],N) or l()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=V[N]; if not G then G={}; V[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(N and o(P[N],e[N],N) or l()); G[N]=(N and o(P[N],e[N],N) or l()); U[N]=G; end ; d=(N and o(P[N],e[N],N) or l()); U[N]=(N and o(P[N],e[N],N) or l()); U[N]=(N and o(P[N],e[N],N) or l()); do local G=(N and o(P[N],e[N],N) or l()); if G*N>#P-N then F.f( nil ,N); end ;",
+   "magics": [
+    3080
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local l,L,N,H; local i,Q,u,g,S,W; local A=U; for p=#A,N,-N do A[p]= nil ; end ; local d=k-N; local j=b.D[d]; local U=j and j[N]==P and j[N]==b and j[N]==d and j[N]==N and j[N] and j[N]; local t=U and j[N]; local O; local e,n; if not U then e,n=V(N,N,b,P,d,N); end ; i=(U and o(P[N],t[N],U) or e()); Q=(U and o(P[N],t[N],U) or e()); l=(U and o(P[N],t[N],U) or e()); u=(U and o(P[N],t[N],U) or e()); L=(U and o(P[N],t[N],U) or e()); do local G=(U and o(P[N],t[N],U) or e()); if G>#P-N then F.f( nil ,N); end ; local p=A.oe[N]; if not p then p={}; A.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; O=N; for G=N,G do p[G]=(U and o(P[O],t[O],U) or e()); O=O+N; end ; A[N]=p; end ; g=(U and o(P[O],t[O],U) or e()); O=O+N; S=(U and o(P[O],t[O],U) or e()); O=O+N; do local p=(U and o(P[O],t[O],U) or e());",
+   "magics": [
+    61324
+   ]
+  },
+  {
+   "sig": "do local l,L,N,H,i,g,S,W,t,j,n,d,B,x,y,Z,R; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local r=k-N; local Y=b.D[r]; local e=Y and Y[N]==P and Y[N]==b and Y[N]==r and Y[N]==N and Y[N] and Y[N]; local m=e and Y[N]; local q,w; if not e then q,w=V(N,N,b,P,r,N); end ; l=(e and o(m[N],P[N],e) or q()); L=(e and o(m[N],P[N],e) or q()); N=(e and o(m[N],P[N],e) or q()); U[N]=(e and o(m[N],P[N],e) or q()); H=(e and o(m[N],P[N],e) or q()); U[N]=(e and o(m[N],P[N],e) or q()); i=(e and o(m[N],P[N],e) or q()); g=(e and o(m[N],P[N],e) or q()); U[N]=(e and o(m[N],P[N],e) or q()); U[N]=(e and o(m[N],P[N],e) or q()); S=(e and o(m[N],P[N],e) or q()); W=(e and o(m[N],P[N],e) or q()); do local p=(e and o(m[N],P[N],e) or q()); U[N]=p%N==N and p/N or -(p+N)/N; end ; t=(e and o(m[N],P[N],e) or q()); do local p=(e and o(m[N],P[N],e) or q()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then G={};",
+   "magics": [
+    60903
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; I=o[I]; F=o[F]; do local o=p[I]; p[F]=p[E](N(o,N,o.n)); if p[E]==Q then u=A(N); end ; end ; end ;",
+   "magics": [
+    34517
+   ]
+  },
+  {
+   "sig": "end ; k=k+N; do p[o[N]]=p[o[O]]; end ; if not E then return ; end ; do p[o[U]]=p[o[A]]; end ; if not E then return ; end ; do p[o[Q]]=I(b,u,G); end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    35002
+   ]
+  },
+  {
+   "sig": "do local O,N,t,e,l,L,H,i,g,S,W,j,n,d,B,x,y; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local q=k-N; local Z=b.D[q]; local R=Z and Z[N]==P and Z[N]==b and Z[N]==q and Z[N]==N and Z[N] and Z[N]; local Y=R and Z[N]; local w,m; if not R then w,m=V(N,N,b,P,q,N); end ; O=(R and o(P[N],Y[N],R) or w()); N=(R and o(P[N],Y[N],R) or w()); t=(R and o(P[N],Y[N],R) or w()); e=(R and o(P[N],Y[N],R) or w()); do local p=(R and o(P[N],Y[N],R) or w()); if p~=N or p>#P-N then F.f( nil ,N); end ; U[N]=N; end ; l=(R and o(P[N],Y[N],R) or w()); L=(R and o(P[N],Y[N],R) or w()); H=(R and o(P[N],Y[N],R) or w()); i=(R and o(P[N],Y[N],R) or w()); g=(R and o(P[N],Y[N],R) or w()); S=(R and o(P[N],Y[N],R) or w()); W=(R and o(P[N],Y[N],R) or w()); j=(R and o(P[N],Y[N],R) or w()); do local p=(R and o(P[N],Y[N],R) or w()); U[N]=p%N==N and p/N or -(p+N)/N; end ; n=(R and o(P[N],Y[N],R) or w()); d=(R and o(P[N],Y[N],R) or w()); do local p=(R and o(P[N],Y[N],R) or w()); if p~=N or p>#P-N then F.f( nil ,N); end ;",
+   "magics": [
+    57454
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local g,L,S,i,W,j,n,d,B,x,y,Z,R,m,q,Y,w,r,K; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local z=k-N; local h=b.D[z]; local N=h and h[N]==P and h[N]==b and h[N]==z and h[N]==N and h[N] and h[N]; local e=N and h[N]; local H; local l,v; if not N then l,v=V(N,N,b,P,z,N); end ; local V=U.oe; g=(N and o(e[N],P[N],N) or l()); L=(N and o(e[N],P[N],N) or l()); S=(N and o(e[N],P[N],N) or l()); i=(N and o(e[N],P[N],N) or l()); do local p=(N and o(e[N],P[N],N) or l()); U[N]=p%N==N and p/N or -(p+N)/N; end ; W=(N and o(e[N],P[N],N) or l()); j=(N and o(e[N],P[N],N) or l()); n=(N and o(e[N],P[N],N) or l()); d=(N and o(e[N],P[N],N) or l()); B=(N and o(e[N],P[N],N) or l()); x=(N and o(e[N],P[N],N) or l()); y=(N and o(e[N],P[N],N) or l()); Z=(N and o(e[N],P[N],N) or l()); R=(N and o(e[N],P[N],N) or l()); U[N]=(N and o(e[N],P[N],N) or l()); do local p=(N and o(e[N],P[N],N) or l()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=V[N]; if not G then G={}; V[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ;",
+   "magics": [
+    11567
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; F=o[F]; do p[E][N]=p[F]; end ; end ;",
+   "magics": [
+    7251
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local g,H,S,W,j,n,d,B,x,y,Z,R,i,m,q,Y,w,r,K; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local z=k-N; local h=b.D[z]; local N=h and h[N]==P and h[N]==b and h[N]==z and h[N]==N and h[N] and h[N]; local e=N and h[N]; local L; local l,v; if not N then l,v=V(N,N,b,P,z,N); end ; local V=U.oe; do local p=(N and o(P[N],e[N],N) or l()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=V[N]; if not G then G={}; V[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(N and o(P[N],e[N],N) or l()); G[N]=(N and o(P[N],e[N],N) or l()); U[N]=G; end ; g=(N and o(P[N],e[N],N) or l()); U[N]=(N and o(P[N],e[N],N) or l()); H=(N and o(P[N],e[N],N) or l()); S=(N and o(P[N],e[N],N) or l()); U[N]=(N and o(P[N],e[N],N) or l()); W=(N and o(P[N],e[N],N) or l()); j=(N and o(P[N],e[N],N) or l()); n=(N and o(P[N],e[N],N) or l()); d=(N and o(P[N],e[N],N) or l()); do local G=(N and o(P[N],e[N],N) or l()); if G*N>#P-N then F.f( nil ,N); end ; loc",
+   "magics": [
+    29500
+   ]
+  },
+  {
+   "sig": "end ; l=o[l]; U[N]=o[U[N]]; L=o[L]; H=o[H]; i=o[i]; g=o[g]; S=o[S]; k=k+N; do p[S]=O[e][N]; end ; if not E then return ; end ; do p[H]=I(b,t,G); end ; if not E then return ; end ; do p[L]=p[l][p[g]]; end ; if not E then return ; end ; do p[i](p[U[N]]); if p[i]==Q then u=A(N); end ; end ; if not E then return ; end ; do k=k+N; end ; end ;",
+   "magics": [
+    32802
+   ]
+  },
+  {
+   "sig": "do local l,L,N,H,i,g,S,W,j,n,d,B,x,y,Z,R,m,q,Y,w,r,K,h,v,z,a,D,T,C,t,M,f,J; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local po=k-N; local c=b.D[po]; local e=c and c[N]==P and c[N]==b and c[N]==po and c[N]==N and c[N] and c[N]; local X=e and c[N]; local s,pp; if not e then s,pp=V(N,N,b,P,po,N); end ; U[N]=(e and o(P[N],X[N],e) or s()); l=(e and o(P[N],X[N],e) or s()); L=(e and o(P[N],X[N],e) or s()); N=(e and o(P[N],X[N],e) or s()); U[N]=(e and o(P[N],X[N],e) or s()); H=(e and o(P[N],X[N],e) or s()); i=(e and o(P[N],X[N],e) or s()); g=(e and o(P[N],X[N],e) or s()); S=(e and o(P[N],X[N],e) or s()); W=(e and o(P[N],X[N],e) or s()); U[N]=(e and o(P[N],X[N],e) or s()); j=(e and o(P[N],X[N],e) or s()); U[N]=(e and o(P[N],X[N],e) or s()); n=(e and o(P[N],X[N],e) or s()); d=(e and o(P[N],X[N],e) or s()); B=(e and o(P[N],X[N],e) or s()); x=(e and o(P[N],X[N],e) or s()); y=(e and o(P[N],X[N],e) or s()); Z=(e and o(P[N],X[N],e) or s()); R=(e and o(P[N],X[N],e) or s()); m=(e and o(P[N],X[N],e) or s()); q=(e and o(P[N],X[N],e) or s()); Y=(e and o(P[N],X[N],e) or s()); U[N]=(e and o(P[N],X[N],e) or s()); w=(e and o(P[N],X[N],e) or s()); r=(e and o(P[N],X[N],e) or s());",
+   "magics": [
+    58222
+   ]
+  },
+  {
+   "sig": "end ; F=o[F]; I=o[I]; do p[F]=p[I][E]; end ; end ;",
+   "magics": [
+    10863
+   ]
+  },
+  {
+   "sig": "do local l,O,L,H; local i,u,Q,g,S,W; local A=U; for p=#A,N,-N do A[p]= nil ; end ; local d=k-N; local j=b.D[d]; local U=j and j[N]==P and j[N]==b and j[N]==d and j[N]==N and j[N] and j[N]; local N=U and j[N]; local t; local e,n; if not U then e,n=V(N,N,b,P,d,N); end ; i=(U and o(P[N],N[N],U) or e()); u=(U and o(P[N],N[N],U) or e()); l=(U and o(P[N],N[N],U) or e()); do local p=(U and o(P[N],N[N],U) or e()); O=p%N==N and p/N or -(p+N)/N; end ; L=(U and o(P[N],N[N],U) or e()); Q=(U and o(P[N],N[N],U) or e()); do local G=(U and o(P[N],N[N],U) or e()); if G>#P-N then F.f( nil ,N); end ; local p=A.oe[N]; if not p then p={}; A.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; t=N; for G=N,G do p[G]=(U and o(P[t],N[t],U) or e()); t=t+N; end ; A[N]=p; end ; H=(U and o(P[t],N[t],U) or e()); t=t+N; g=(U and o(P[t],N[t],U) or e()); t=t+N;",
+   "magics": [
+    40580
+   ]
+  },
+  {
+   "sig": "end ; I=o[I]; u=o[u]; Q=o[Q]; k=k+N; do p[I]=p[u]; end ; if not E then return ; end ; do if p[Q] then k=k+F; end ; end ; end ;",
+   "magics": [
+    59993
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local l,L,N,H; local Q,i,u,g,S,W; local A=U; for p=#A,N,-N do A[p]= nil ; end ; local d=k-N; local j=b.D[d]; local U=j and j[N]==P and j[N]==b and j[N]==d and j[N]==N and j[N] and j[N]; local t=U and j[N]; local O; local e,n; if not U then e,n=V(N,N,b,P,d,N); end ; l=(U and o(t[N],P[N],U) or e()); Q=(U and o(t[N],P[N],U) or e()); L=(U and o(t[N],P[N],U) or e()); i=(U and o(t[N],P[N],U) or e()); do local G=(U and o(t[N],P[N],U) or e()); if G>#P-N then F.f( nil ,N); end ; local p=A.oe[N]; if not p then p={}; A.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; O=N; for G=N,G do p[G]=(U and o(t[O],P[O],U) or e()); O=O+N; end ; A[N]=p; end ; do local p=(U and o(t[O],P[O],U) or e()); O=O+N; N=p%N==N and p/N or -(p+N)/N; end ; u=(U and o(t[O],P[O],U) or e()); O=O+N; g=(U and o(t[O],P[O],U)",
+   "magics": [
+    30024
+   ]
+  },
+  {
+   "sig": "do local l,L,H,i,g,N,t,S,W,j,n,d,B,x,y,Z,R; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local r=k-N; local Y=b.D[r]; local e=Y and Y[N]==P and Y[N]==b and Y[N]==r and Y[N]==N and Y[N] and Y[N]; local m=e and Y[N]; local q,w; if not e then q,w=V(N,N,b,P,r,N); end ; l=(e and o(m[N],P[N],e) or q()); L=(e and o(m[N],P[N],e) or q()); H=(e and o(m[N],P[N],e) or q()); do local p=(e and o(m[N],P[N],e) or q()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then G={}; U.oe[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(e and o(m[N],P[N],e) or q()); G[N]=(e and o(m[N],P[N],e) or q()); U[N]=G; end ; i=(e and o(m[N],P[N],e) or q()); g=(e and o(m[N],P[N],e) or q()); do local p=(e and o(m[N],P[N],e) or q()); U[N]=p%N==N and p/N or -(p+N)/N; end ; N=(e and o(m[N],P[N],e) or q()); U[N]=(e and o(m[N],P[N],e) or q()); U[N]=(e and o(m[N],P[N],e) or q());",
+   "magics": [
+    17393
+   ]
+  },
+  {
+   "sig": "do local i,g,S,W,j,n,d,e,l,B,x,y,Z,R,m,q,Y,w,r,K,h,v,z,L,a,D,T,C,M,f,J,H,X,s,c,pp; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local pP=k-N; local po=b.D[pP]; local O=po and po[N]==P and po[N]==b and po[N]==pP and po[N]==N and po[N] and po[N]; local N=O and po[N]; local t,pG; if not O then t,pG=V(N,N,b,P,pP,N); end ; local V=U.oe; do local p=(O and o(P[N],N[N],O) or t()); if p~=N or p>#P-N then F.f( nil ,N); end ; U[N]=(O and o(P[N],N[N],O) or t()); end ; i=(O and o(P[N],N[N],O) or t()); g=(O and o(P[N],N[N],O) or t()); U[N]=(O and o(P[N],N[N],O) or t()); S=(O and o(P[N],N[N],O) or t()); U[N]=(O and o(P[N],N[N],O) or t()); W=(O and o(P[N],N[N],O) or t()); j=(O and o(P[N],N[N],O) or t()); n=(O and o(P[N],N[N],O) or t()); d=(O and o(P[N],N[N],O) or t()); e=(O and o(P[N],N[N],O) or t()); U[N]=(O and o(P[N],N[N],O) or t()); l=(O and o(P[N],N[N],O) or t()); B=(O and o(P[N],N[N],O) or t()); x=(O and o(P[N],N[N],O) or t()); y=(O and o(P[N],N[N],O) or t()); Z=(O and o(P[N],N[N],O) or t()); R=(O and o(P[N],N[N],O) or t()); m=(O and o(P[N],N[N],O) or t()); q=(O and o(P[N],N[N],O) or t()); Y=(O and o(P[N],N[N],",
+   "magics": [
+    3273
+   ]
+  },
+  {
+   "sig": "do local i; local t,e,g; local I=U; for p=#I,N,-N do I[p]= nil ; end ; local j=k-N; local S=b.D[j]; local l=S and S[N]==P and S[N]==b and S[N]==j and S[N]==N and S[N] and S[N]; local L=l and S[N]; local U; local H,W; if not l then H,W=V(N,N,b,P,j,N); end ; if l then t=o(P[N],L[N],l); i=o(P[N],L[N],l); do local G=o(P[N],L[N],l); if G>#P-N then F.f( nil ,N); end ; local p=I.oe[N]; if not p then p={}; I.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; U=N; for G=N,G do p[G]=o(P[U],L[U],l); U=U+N; end ; I[N]=p; end ; e=o(P[U],L[U],l); U=U+N; g=o(P[U],L[U],l); U=U+N; else t=H(); i=H(); do local p=H(); if p>#P-N then F.f( nil ,N); en",
+   "magics": [
+    37363
+   ]
+  },
+  {
+   "sig": "end ; L=o[L]; N=o[N]; H=o[H]; i=o[i]; g=o[g]; do local p=U[N]; p[N]=o[p[N]]; p[N]=o[p[N]]; end ; k=k+N; do p[H]=p[i][N]; end ; if not E then return ; end ; do p[L]=I(b,l,G); end ; if not E then return ; end ; do p[g]=I(b,e,G); end ; if not E then return ; end ; do local o=U[N]; p[N](p[o[N]],p[o[N]]); if p[N]==Q then u=A(N); end ; end ; if not E then return ; end ; do k=k+O; end ; end ;",
+   "magics": [
+    5359
+   ]
+  },
+  {
+   "sig": "end ; A=o[A]; U=o[U]; O=o[O]; N=o[N]; t=o[t]; e=o[e]; k=k+N; do p[U]=p[A]; end ; if not E then return ; end ; do p[e]=p[N]; end ; if not E then return ; end ; do p[O]=I(b,u,G); end ; if not E then return ; end ; do p[t]=I(b,Q,G); end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    62039
+   ]
+  },
+  {
+   "sig": "do local e,l,N,L,H,i,t,g,S,W,j,n,d,B; local I=U; for p=#I,N,-N do I[p]= nil ; end ; local m=k-N; local Z=b.D[m]; local U=Z and Z[N]==P and Z[N]==b and Z[N]==m and Z[N]==N and Z[N] and Z[N]; local x=U and Z[N]; local y,R; if not U then y,R=V(N,N,b,P,m,N); end ; e=(U and o(x[N],P[N],U) or y()); l=(U and o(x[N],P[N],U) or y()); N=(U and o(x[N],P[N],U) or y()); do local p=(U and o(x[N],P[N],U) or y()); I[N]=p%N==N and p/N or -(p+N)/N; end ; L=(U and o(x[N],P[N],U) or y()); do local p=(U and o(x[N],P[N],U) or y()); I[N]=p%N==N and p/N or -(p+N)/N; end ; H=(U and o(x[N],P[N],U) or y()); i=(U and o(x[N],P[N],U) or y()); t=(U and o(x[N],P[N],U) or y()); g=(U and o(x[N],P[N],U) or y()); S=(U and o(x[N],P[N],U) or y()); W=(U and o(x[N],P[N],U) or y()); j=(U and o(x[N],P[N],U) or y()); do local p=(U and o(x[N],P[N],U) or y()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=I.oe[N]; if not G then G={}; I.oe[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ;",
+   "magics": [
+    3455
+   ]
+  },
+  {
+   "sig": "do local e,l,N,t,L,H,i,g,S,W,j,n,d,B; local I=U; for p=#I,N,-N do I[p]= nil ; end ; local m=k-N; local Z=b.D[m]; local U=Z and Z[N]==P and Z[N]==b and Z[N]==m and Z[N]==N and Z[N] and Z[N]; local x=U and Z[N]; local y,R; if not U then y,R=V(N,N,b,P,m,N); end ; e=(U and o(P[N],x[N],U) or y()); do local p=(U and o(P[N],x[N],U) or y()); I[N]=p%N==N and p/N or -(p+N)/N; end ; l=(U and o(P[N],x[N],U) or y()); N=(U and o(P[N],x[N],U) or y()); do local p=(U and o(P[N],x[N],U) or y()); I[N]=p%N==N and p/N or -(p+N)/N; end ; do local p=(U and o(P[N],x[N],U) or y()); I[N]=p%N==N and p/N or -(p+N)/N; end ; I[N]=(U and o(P[N],x[N],U) or y()); t=(U and o(P[N],x[N],U) or y()); L=(U and o(P[N],x[N],U) or y()); H=(U and o(P[N],x[N],U) or y()); i=(U and o(P[N],x[N],U) or y()); g=(U and o(P[N],x[N],U) or y()); S=(U and o(P[N],x[N],U) or y()); W=(U and o(P[N],x[N],U) or y()); j=(U and o(P[N],x[N],U) or y()); n=(U and o(P[N],x[N],U) or y()); d=(U and o(P[N],x[N],U) or y()); do local p=(U and o(P[N],x[N],U) or y()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=I.oe[N];",
+   "magics": [
+    55945
+   ]
+  },
+  {
+   "sig": "end ; do local p,o=p[o[u]],p[o[I]]; local G=E; F.j(o,N,o.n,G,p); end ; end ;",
+   "magics": [
+    40394
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local p=l(N,k); k=o(p,N); E= false ; return ; end ;",
+   "magics": [
+    52386
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local I,O; local E=U; for p=#E,N,-N do E[p]= nil ; end ; local i=k-N; local l=b.D[i]; local U=l and l[N]==P and l[N]==b and l[N]==i and l[N]==N and l[N] and l[N]; local t=U and l[N]; local k; local e,L; if not U then e,L=V(N,N,b,P,i,N); end ; if U then I=o(t[N],P[N],U); do local G=o(t[N],P[N],U); if G>#P-N then F.f( nil ,N); end ; local p=E.oe[N]; if not p then p={}; E.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; k=N; for G=N,G do p[G]=o(t[k],P[k],U); k=k+N; end ; E[N]=p; end ; O=o(t[k],P[k],U); k=k+N; else I=e(); do local p=e();",
+   "magics": [
+    12254
+   ]
+  },
+  {
+   "sig": "end ; do local G,P=p[o[Q]],p[o[u]]; local b=I; local V; if b==N then V=G+P; elseif b==N then V=G-P; elseif b==N then V=G*P; elseif b==N then V=G/P; elseif b==N then V=G//P; elseif b==N then V=G%P; elseif b==N then V=G^P; elseif b==N then V=G .. P; elseif b==N then V=G==P; elseif b==N then V=G~=P; elseif b==N then V=G<P; elseif b==N then V=G<=P; elseif b==N then V=G>P; elseif b==N then V=G>=P; else F.f( nil ,N); end ; p[o[E]]=V; end ; end ;",
+   "magics": [
+    27006
+   ]
+  },
+  {
+   "sig": "end ; A=o[A]; U=o[U]; O=o[O]; N=o[N]; t=o[t]; e=o[e]; l=o[l]; L=o[L]; H=o[H]; i=o[i]; g=o[g]; k=k+N; do p[l]=I(b,Q,G); end ; if not E then return ; end ; do p[t]=p[i][p[A]]; end ; if not E then return ; end ; do p[L]=I(b,u,G); end ; if not E then return ; end ; do p[N]=p[H][p[e]]; end ; if not E then return ; end ; do p[U]=p[O]+p[g]; end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    28449
+   ]
+  },
+  {
+   "sig": "end ; do p[o[E]]=p[o[I]][p[o[F]]]; end ; end ;",
+   "magics": [
+    45670
+   ]
+  },
+  {
+   "sig": "do local I; local E=U; for p=#E,N,-N do E[p]= nil ; end ; local L=k-N; local e=b.D[L]; local U=e and e[N]==P and e[N]==b and e[N]==L and e[N]==N and e[N] and e[N]; local O=U and e[N]; local k; local t,l; if not U then t,l=V(N,N,b,P,L,N); end ; if U then I=o(P[N],O[N],U); do local G=o(P[N],O[N],U); if G>#P-N then F.f( nil ,N); end ; local p=E.oe[N]; if not p then p={}; E.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; k=N; for G=N,G do p[G]=o(P[k],O[k],U); k=k+N; end ; E[N]=p; end ; else I=t(); do local p=t(); if p>#P-N then F.f( nil ,N); end ; local o=E.oe[N];",
+   "magics": [
+    56240
+   ]
+  },
+  {
+   "sig": "end ; Q=o[Q]; A=o[A]; U=o[U]; k=k+N; do p[A]=p[Q]; end ; if not E then return ; end ; do p[U]=I(b,u,G); end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    40153
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local O,e,l,L,H,i,g,S,W,j,n,d,N,B; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local m=k-N; local Z=b.D[m]; local t=Z and Z[N]==P and Z[N]==b and Z[N]==m and Z[N]==N and Z[N] and Z[N]; local x=t and Z[N]; local y,R; if not t then y,R=V(N,N,b,P,m,N); end ; U[N]=(t and o(P[N],x[N],t) or y()); O=(t and o(P[N],x[N],t) or y()); e=(t and o(P[N],x[N],t) or y()); l=(t and o(P[N],x[N],t) or y()); L=(t and o(P[N],x[N],t) or y()); H=(t and o(P[N],x[N],t) or y()); do local p=(t and o(P[N],x[N],t) or y()); U[N]=p%N==N and p/N or -(p+N)/N; end ; i=(t and o(P[N],x[N],t) or y()); U[N]=(t and o(P[N],x[N],t) or y()); g=(t and o(P[N],x[N],t) or y()); S=(t and o(P[N],x[N],t) or y()); W=(t and o(P[N],x[N],t) or y()); j=(t and o(P[N],x[N],t) or y()); do local p=(t and o(P[N],x[N],t) or y()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then G={}; U.oe[N]=G; end ;",
+   "magics": [
+    11033
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local I; local E=U; for p=#E,N,-N do E[p]= nil ; end ; local t=k-N; local U=b.D[t]; local u=U and U[N]==P and U[N]==b and U[N]==t and U[N]==N and U[N] and U[N]; local Q=u and U[N]; local k; local A,O; if not u then A,O=V(N,N,b,P,t,N); end ; if u then do local G=o(Q[N],P[N],u); if G>#P-N then F.f( nil ,N); end ; local p=E.oe[N]; if not p then p={}; E.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; k=N; for G=N,G do p[G]=o(Q[k],P[k],u); k=k+N; end ; E[N]=p; end ; I=o(Q[k],P[k],u); k=k+N; else do local p=A(); if p>#P-N then F.f( nil ,N); end ; local o=E.oe[N]; if not o th",
+   "magics": [
+    56716
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; I=o[I]; u=o[u]; do local p=Q[N]; for G=N,#p do p[G]=o[p[G]]; end ; end ; do local o=Q[N]; local o,G,P=F.s(p[o[N]]),F.s(p[o[N]]),F.s(p[o[N]]); if o== nil or G== nil or P== nil then F.f(e(N),N); end ; p[I],p[E],p[u]=o,G,P; end ; end ;",
+   "magics": [
+    61948
+   ]
+  },
+  {
+   "sig": "end ; do p[o[F]][N]=p[o[E]]; end ; end ;",
+   "magics": [
+    7438
+   ]
+  },
+  {
+   "sig": "end ; F=o[F]; I=o[I]; u=o[u]; do local p,o,G=p[F],p[u],p[I]; if not ((G>N and p<=o) or ( not (G>N) and p>=o)) then k=k+E; end ; end ; end ;",
+   "magics": [
+    49027
+   ]
+  },
+  {
+   "sig": "end ; I=o[I]; O=o[O]; do local p=E[N]; for G=N,#p do p[G]=o[p[G]]; end ; end ; do local o=E[N]; local G=#o; if G==N then p[I]=p[O](); elseif G==N then p[I]=p[O](p[o[N]]); elseif G==N then p[I]=p[O](p[o[N]],p[o[N]]); elseif G==N then p[I]=p[O](p[o[N]],p[o[N]],p[o[N]]); elseif G==N then p[I]=p[O](p[o[N]],p[o[N]],p[o[N]],p[o[N]]); elseif G==N then p[I]=p[O](p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]]); elseif G==N then p[I]=p[O](p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]]); else local P={n=G}; for G=N,G do P[G]=p[o[G]]; end ; p[I]=p[O](N(P,N,G)); end ; if p[O]==Q then u=A(N); end ; end ; end ;",
+   "magics": [
+    5177
+   ]
+  },
+  {
+   "sig": "end ; do local p=E[N]; for G=N,#p do p[G]=o[p[G]]; end ; end ; I=o[I]; do local o=E[N]; local G=#o; if G==N then p[I](); elseif G==N then p[I](p[o[N]]); elseif G==N then p[I](p[o[N]],p[o[N]]); elseif G==N then p[I](p[o[N]],p[o[N]],p[o[N]]); elseif G==N then p[I](p[o[N]],p[o[N]],p[o[N]],p[o[N]]); elseif G==N then p[I](p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]]); elseif G==N then p[I](p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]]); else local P={n=G}; for G=N,G do P[G]=p[o[G]]; end ; p[I](N(P,N,G)); end ; if p[I]==Q then u=A(N); end ; end ; end ;",
+   "magics": [
+    50462
+   ]
+  },
+  {
+   "sig": "end ; k=k+N; do p[o[S]]=I(b,F[N],G); end ; if not E then return ; end ; do p[o[A]]=p[o[g]][p[o[i]]]; end ; if not E then return ; end ; do p[o[N]]=u[I(b,F[N],G)]; end ; if not E then return ; end ; do p[o[n]]=p[o[L]][p[o[O]]]; end ; if not E then return ; end ; do p[o[d]]=I(b,F[N],G); end ; if not E then return ; end ; do p[o[H]]=p[o[e]][p[o[t]]]; end ; if not E then return ; end ; do p[o[l]]=p[o[j]]==p[o[W]]; end ; if not E then return ; end ; do if not p[o[Q]] then k=k+F[N]; end ; end ; end ;",
+   "magics": [
+    11760
+   ]
+  },
+  {
+   "sig": "end ; do O[E][N]=p[o[F]]; end ; end ;",
+   "magics": [
+    51566
+   ]
+  },
+  {
+   "sig": "end ; u=o[u]; E=o[E]; do local o=p[u]; local G=I; if G==N then p[E]=-o; elseif G==N then p[E]= not o; elseif G==N then p[E]=#o; else F.f( nil ,N); end ; end ; end ;",
+   "magics": [
+    42735
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local l,N,L,H,i,g,S,W,j,n,d,B,x,t,y,Z,R; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local r=k-N; local Y=b.D[r]; local e=Y and Y[N]==P and Y[N]==b and Y[N]==r and Y[N]==N and Y[N] and Y[N]; local m=e and Y[N]; local q,w; if not e then q,w=V(N,N,b,P,r,N); end ; U[N]=(e and o(P[N],m[N],e) or q()); l=(e and o(P[N],m[N],e) or q()); U[N]=(e and o(P[N],m[N],e) or q()); do local p=(e and o(P[N],m[N],e) or q()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then G={}; U.oe[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(e and o(P[N],m[N],e) or q()); G[N]=(e and o(P[N],m[N],e) or q()); U[N]=G; end ; N=(e and o(P[N],m[N],e) or q()); L=(e and o(P[N],m[N],e) or q()); H=(e and o(P[N],m[N],e) or q()); i=(e and o(P[N],m[N],e) or q()); U[N]=(e and o(P[N],m[N],e) or q()); g=(e and o(P[N],m[N],e) or q()); S=(e and o(P[N],m[N],e) or q()); W=(e and o(P[N],m[N],e) or q()); j=(e and o(P[N],m[N],e) or q()); n=(e and o(P[N],m[N],e) or q()); d=(e and o(P[N],m[N],e) or q()); B=(e and o(P[N],m[N],e) or q()); x=(e and o(P[N],m[N],e) or q()); t=(e and o(P[N],m[N],e) or q()); U[N",
+   "magics": [
+    42447
+   ]
+  },
+  {
+   "sig": "do local g,S,i,W,j,n,d,B,x,y,H,Z,R,m,q,Y,w,r,K; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local z=k-N; local h=b.D[z]; local N=h and h[N]==P and h[N]==b and h[N]==z and h[N]==N and h[N] and h[N]; local l=N and h[N]; local e; local L,v; if not N then L,v=V(N,N,b,P,z,N); end ; local V=U.oe; g=(N and o(P[N],l[N],N) or L()); S=(N and o(P[N],l[N],N) or L()); i=(N and o(P[N],l[N],N) or L()); W=(N and o(P[N],l[N],N) or L()); U[N]=(N and o(P[N],l[N],N) or L()); j=(N and o(P[N],l[N],N) or L()); n=(N and o(P[N],l[N],N) or L()); d=(N and o(P[N],l[N],N) or L()); B=(N and o(P[N],l[N],N) or L()); x=(N and o(P[N],l[N],N) or L()); do local G=(N and o(P[N],l[N],N) or L()); if G*N>#P-N then F.f( nil ,N); end ; local p=V[N]; if not p then p={}; V[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; e=N; for G=N,G do local b=p[G]; if not b then b={};",
+   "magics": [
+    6931
+   ]
+  },
+  {
+   "sig": "do local l,L,H,i,g,S,W,j,n,d,B,x,y,Z,R,m,q,Y,w,N,r,K,h,t,v,z,a,D,T,C,M,f,J; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local po=k-N; local c=b.D[po]; local e=c and c[N]==P and c[N]==b and c[N]==po and c[N]==N and c[N] and c[N]; local X=e and c[N]; local s,pp; if not e then s,pp=V(N,N,b,P,po,N); end ; U[N]=(e and o(P[N],X[N],e) or s()); l=(e and o(P[N],X[N],e) or s()); U[N]=(e and o(P[N],X[N],e) or s()); L=(e and o(P[N],X[N],e) or s()); U[N]=(e and o(P[N],X[N],e) or s()); H=(e and o(P[N],X[N],e) or s()); i=(e and o(P[N],X[N],e) or s()); g=(e and o(P[N],X[N],e) or s()); S=(e and o(P[N],X[N],e) or s()); U[N]=(e and o(P[N],X[N],e) or s()); W=(e and o(P[N],X[N],e) or s()); U[N]=(e and o(P[N],X[N],e) or s()); j=(e and o(P[N],X[N],e) or s()); U[N]=(e and o(P[N],X[N],e) or s()); n=(e and o(P[N],X[N],e) or s()); d=(e and o(P[N],X[N],e) or s()); B=(e and o(P[N],X[N],e) or s()); x=(e and o(P[N],X[N],e) or s()); y=(e and o(P[N],X[N],e) or s()); Z=(e and o(P[N],X[N],e) or s()); R=(e and o(P[N],X[N],e) or s()); m=(e and o(P[N],X[N],e) or s()); U[N]=(e and o(P[N],X[N],e) or s()); q=(e and o(P[N],X[N],e) or s()); Y=(e and o(P[N],X[N],e) or s()); U[N]=(e and o(P[N],X[N],e) or s()); w=(e and o(P[N],X[N],e) or s()); U[N]=(e and o(P[N],X[N],e) or s());",
+   "magics": [
+    41759
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local e,l,O,L,H,i,g,S,W,j,N,n,d,B; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local m=k-N; local Z=b.D[m]; local t=Z and Z[N]==P and Z[N]==b and Z[N]==m and Z[N]==N and Z[N] and Z[N]; local x=t and Z[N]; local y,R; if not t then y,R=V(N,N,b,P,m,N); end ; e=(t and o(P[N],x[N],t) or y()); l=(t and o(P[N],x[N],t) or y()); O=(t and o(P[N],x[N],t) or y()); L=(t and o(P[N],x[N],t) or y()); H=(t and o(P[N],x[N],t) or y()); i=(t and o(P[N],x[N],t) or y()); U[N]=(t and o(P[N],x[N],t) or y()); g=(t and o(P[N],x[N],t) or y()); S=(t and o(P[N],x[N],t) or y()); W=(t and o(P[N],x[N],t) or y()); j=(t and o(P[N],x[N],t) or y()); do local p=(t and o(P[N],x[N],t) or y()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then G={}; U.oe[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(t and o(P[N],x[N],t) or y()); G[N]=(t and o(P[N],x[N],t) or y()); U[N]=G;",
+   "magics": [
+    11085
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; F=o[F]; I=o[I]; do local o=p[I]; p[E]=p[F](N(o,N,o.n)); if p[F]==Q then u=A(N); end ; end ; end ;",
+   "magics": [
+    14274
+   ]
+  },
+  {
+   "sig": "do local O,N,t,e,l,L,H,i,g,S,W,j,n,d,B,x,y; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local q=k-N; local Z=b.D[q]; local R=Z and Z[N]==P and Z[N]==b and Z[N]==q and Z[N]==N and Z[N] and Z[N]; local Y=R and Z[N]; local w,m; if not R then w,m=V(N,N,b,P,q,N); end ; O=(R and o(P[N],Y[N],R) or w()); N=(R and o(P[N],Y[N],R) or w()); t=(R and o(P[N],Y[N],R) or w()); e=(R and o(P[N],Y[N],R) or w()); l=(R and o(P[N],Y[N],R) or w()); L=(R and o(P[N],Y[N],R) or w()); U[N]=(R and o(P[N],Y[N],R) or w()); do local p=(R and o(P[N],Y[N],R) or w()); if p~=N or p>#P-N then F.f( nil ,N); end ; U[N]=N; end ; H=(R and o(P[N],Y[N],R) or w()); i=(R and o(P[N],Y[N],R) or w()); g=(R and o(P[N],Y[N],R) or w()); S=(R and o(P[N],Y[N],R) or w()); W=(R and o(P[N],Y[N],R) or w()); j=(R and o(P[N],Y[N],R) or w()); do local p=(R and o(P[N],Y[N],R) or w()); if p~=N or p>#P-N then F.f( nil ,N); end ; U[N]=N; end ; n=(R and o(P[N],Y[N],R) or w());",
+   "magics": [
+    26148
+   ]
+  },
+  {
+   "sig": "end ; do p[o[E]][p[o[I]]]=p[o[F]]; end ; end ;",
+   "magics": [
+    41058
+   ]
+  },
+  {
+   "sig": "do local g,S,W,j,n,d,B,H,x,y,i,Z,R,m,q,Y,w,r,K,h,v,z,a,D,T,C; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local J=k-N; local M=b.D[J]; local N=M and M[N]==P and M[N]==b and M[N]==J and M[N]==N and M[N] and M[N]; local l=N and M[N]; local e; local L,f; if not N then L,f=V(N,N,b,P,J,N); end ; local V=U.oe; do local G=(N and o(P[N],l[N],N) or L()); if G*N>#P-N then F.f( nil ,N); end ; local p=V[N]; if not p then p={}; V[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; e=N; for G=N,G do local b=p[G]; if not b then b={}; p[G]=b; end ; b[N],b[N]=(N and o(P[e],l[e],N) or L()),(N and o(P[e+N],l[e+N],N) or L()); e=e+N; end ; U[N]=p; end ; g=(N and o(P[e],l[e],N) or L()); e=e+N; S=(N and o(P[e],l[e],N) or L()); e=e+N; W=",
+   "magics": [
+    28036
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; F=o[F]; do p[F]={p[E]}; end ; end ;",
+   "magics": [
+    58909
+   ]
+  },
+  {
+   "sig": "end ; k=k+N; do p[o[A]]=O[F[N]][N]; end ; if not E then return ; end ; do p[o[i]]=I(b,F[N],G); end ; if not E then return ; end ; do p[o[t]]=I(b,F[N],G); end ; if not E then return ; end ; do p[o[g]]=p[o[u]][p[o[Q]]]; end ; if not E then return ; end ; do p[o[l]]=O[F[N]][N]; end ; if not E then return ; end ; do p[o[H]]=p[o[N]]*p[o[e]]; end ; if not E then return ; end ; do p[o[S]][p[o[L]]]=p[o[W]]; end ; if not E then return ; end ; do k=k+F[N]; end ; end ;",
+   "magics": [
+    7280
+   ]
+  },
+  {
+   "sig": "end ; do local p,o,G=p[o[I]],p[o[u]],p[o[F]]; if not ((G>N and p<=o) or ( not (G>N) and p>=o)) then k=k+E; end ; end ; end ;",
+   "magics": [
+    39442
+   ]
+  },
+  {
+   "sig": "do local l,L,H,i,g,S,W,j,n,d,B,x,y,Z,R,m,q,Y,N,w,r,K,h,v,z,a,D,T,C,t,M; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local c=k-N; local X=b.D[c]; local e=X and X[N]==P and X[N]==b and X[N]==c and X[N]==N and X[N] and X[N]; local f=e and X[N]; local J,s; if not e then J,s=V(N,N,b,P,c,N); end ; l=(e and o(P[N],f[N],e) or J()); L=(e and o(P[N],f[N],e) or J()); H=(e and o(P[N],f[N],e) or J()); i=(e and o(P[N],f[N],e) or J()); g=(e and o(P[N],f[N],e) or J()); S=(e and o(P[N],f[N],e) or J()); W=(e and o(P[N],f[N],e) or J()); U[N]=(e and o(P[N],f[N],e) or J()); j=(e and o(P[N],f[N],e) or J()); U[N]=(e and o(P[N],f[N],e) or J()); n=(e and o(P[N],f[N],e) or J()); d=(e and o(P[N],f[N],e) or J()); B=(e and o(P[N],f[N],e) or J()); x=(e and o(P[N],f[N],e) or J()); y=(e and o(P[N],f[N],e) or J()); U[N]=(e and o(P[N],f[N],e) or J()); Z=(e and o(P[N],f[N],e) or J()); R=(e and o(P[N],f[N],e) or J()); m=(e and o(P[N],f[N],e) or J()); U[N]=(e and o(P[N],f[N],e) or J()); do local p=(e and o(P[N],f[N],e) or J()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then G={};",
+   "magics": [
+    35063
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local Q,A,O,N,t,e,l,L,H,i,g,S,W,j,n,d; local F=U; for p=#F,N,-N do F[p]= nil ; end ; local y=k-N; local U=b.D[y]; local B=U and U[N]==P and U[N]==b and U[N]==y and U[N]==N and U[N] and U[N]; local Z=B and U[N]; local R,x; if not B then R,x=V(N,N,b,P,y,N); end ; Q=(B and o(P[N],Z[N],B) or R()); F[N]=(B and o(P[N],Z[N],B) or R()); A=(B and o(P[N],Z[N],B) or R()); O=(B and o(P[N],Z[N],B) or R()); N=(B and o(P[N],Z[N],B) or R()); t=(B and o(P[N],Z[N],B) or R()); e=(B and o(P[N],Z[N],B) or R()); l=(B and o(P[N],Z[N],B) or R()); L=(B and o(P[N],Z[N],B) or R()); H=(B and o(P[N],Z[N],B) or R()); F[N]=(B and o(P[N],Z[N],B) or R()); i=(B and o(P[N],Z[N],B) or R()); do local p=(B and o(P[N],Z[N],B) or R()); F[N]=p%N==N and p/N or -(p+N)/N; end ; g=(B and o(P[N],Z[N],B) or R()); F[N]=(B and o(P[N],Z[N],B) or R()); S=(B and o(P[N],Z[N],B) or R()); W=(B and o(P[N],Z[N],B) or R()); j=(B and o(P[N],Z[N],B) or R()); n=(B and o(P[N],Z[N],B) or R()); d=(B and o(P[N],Z[N],B) or R()); local o; if B then",
+   "magics": [
+    37578
+   ]
+  },
+  {
+   "sig": "do local i,g,S,W,j,n,e,d,B,x,y,Z,R,m,q,Y,w,r,K,l,h,v,z,a,D,T,C,M,f,J,X,s,L,c,H,pp; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local pP=k-N; local po=b.D[pP]; local O=po and po[N]==P and po[N]==b and po[N]==pP and po[N]==N and po[N] and po[N]; local N=O and po[N]; local t,pG; if not O then t,pG=V(N,N,b,P,pP,N); end ; local V=U.oe; i=(O and o(P[N],N[N],O) or t()); U[N]=(O and o(P[N],N[N],O) or t()); g=(O and o(P[N],N[N],O) or t()); S=(O and o(P[N],N[N],O) or t()); U[N]=(O and o(P[N],N[N],O) or t()); U[N]=(O and o(P[N],N[N],O) or t()); do local p=(O and o(P[N],N[N],O) or t()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=V[N]; if not G then G={}; V[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(O and o(P[N],N[N],O) or t()); G[N]=(O and o(P[N],N[N],O) or t()); U[N]=G; end ; W=(O and o(P[N],N[N],O) or t()); U[N]=(O and o(P[N],N[N],O) or t()); j=(O and o(P[N],N[N],O) or t()); n=(O and o(P[N],N[N],O) or t()); e=(O and o(P[N],N[N],O) or t()); d=(O and o(P[N],N[N],O) or t());",
+   "magics": [
+    56912
+   ]
+  },
+  {
+   "sig": "do local l,L,H,i,g,S,W,j,n,d,B,x,y,Z,R,m,q,Y,w,r,N,K,h,v,t,z,a; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local f=k-N; local C=b.D[f]; local e=C and C[N]==P and C[N]==b and C[N]==f and C[N]==N and C[N] and C[N]; local D=e and C[N]; local T,M; if not e then T,M=V(N,N,b,P,f,N); end ; do local p=(e and o(D[N],P[N],e) or T()); U[N]=p%N==N and p/N or -(p+N)/N; end ; U[N]=(e and o(D[N],P[N],e) or T()); l=(e and o(D[N],P[N],e) or T()); U[N]=(e and o(D[N],P[N],e) or T()); L=(e and o(D[N],P[N],e) or T()); H=(e and o(D[N],P[N],e) or T()); i=(e and o(D[N],P[N],e) or T()); g=(e and o(D[N],P[N],e) or T()); S=(e and o(D[N],P[N],e) or T()); W=(e and o(D[N],P[N],e) or T()); U[N]=(e and o(D[N],P[N],e) or T()); j=(e and o(D[N],P[N],e) or T()); U[N]=(e and o(D[N],P[N],e) or T()); n=(e and o(D[N],P[N],e) or T()); do local p=(e and o(D[N],P[N],e) or T()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then G={}; U.oe[N]=G; end ;",
+   "magics": [
+    20974
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; u=o[u]; do local o=p[u]; local G=I; if G==N then p[E]=-o; elseif G==N then p[E]= not o; elseif G==N then p[E]=#o; else F.f( nil ,N); end ; end ; end ;",
+   "magics": [
+    49735
+   ]
+  },
+  {
+   "sig": "end ; do p[o[E]]=p[o[F]]; end ; end ;",
+   "magics": [
+    33714
+   ]
+  },
+  {
+   "sig": "end ; u=o[",
+   "magics": [
+    19371
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local I; local Q; local E=U; for p=#E,N,-N do E[p]= nil ; end ; local L=k-N; local e=b.D[L]; local A=e and e[N]==P and e[N]==b and e[N]==L and e[N]==N and e[N] and e[N]; local U=A and e[N]; local k; local N,l; if not A then N,l=V(N,N,b,P,L,N); end ; if A then I=o(P[N],U[N],A); do local G=o(P[N],U[N],A); if G*N>#P-N then F.f( nil ,N); end ; local p=E.oe[N]; if not p then p={}; E.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; k=N; for G=N,G do local b=p[G]; if not b then b={}; p[G]=b; end ; b[N],b[N]=o(P[k],U[k],A),o(P[k+N],U[k+N],A); k=k+N; end ; E[N]=p; end ; Q=o(P[k],U[k],A); k=k+N; else I=N(); do local o=N(); if o*N>#P-N then",
+   "magics": [
+    28963
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; do local p=p[E]; return N(p,N,p.n); end ; end ;",
+   "magics": [
+    52585
+   ]
+  },
+  {
+   "sig": "end ; u=o[u]; Q=o[Q]; A=o[A]; N=o[N]; t=o[t]; e=o[e]; l=o[l]; L=o[L]; H=o[H]; i=o[i]; g=o[g]; S=o[S]; W=o[W]; k=k+N; do p[L]=O[F[N]][N]; end ; if not E then return ; end ; do p[g]=I(b,F[N],G); end ; if not E then return ; end ; do p[H]=I(b,F[N],G); end ; if not E then return ; end ; do p[Q]=p[S][p[W]]; end ; if not E then return ; end ; do p[A]=O[F[N]][N]; end ; if not E then return ; end ; do p[l]=p[N]*p[e]; end ; if not E then return ; end ; do p[i][p[u]]=p[t]; end ; if not E then return ; end ; do k=k+F[N]; end ; end ;",
+   "magics": [
+    59819
+   ]
+  },
+  {
+   "sig": "end ; l=o[l]; L=o[L]; H=o[H]; i=o[i]; g=o[g]; S=o[S]; U[N]=o[U[N]]; k=k+N; do p[g]=O[e][N]; end ; if not E then return ; end ; do p[l]=I(b,t,G); end ; if not E then return ; end ; do p[i]=p[H][p[S]]; end ; if not E then return ; end ; do p[L](p[U[N]]); if p[L]==Q then u=A(N); end ; end ; if not E then return ; end ; do k=k+N; end ; end ;",
+   "magics": [
+    43077
+   ]
+  },
+  {
+   "sig": "do local I,O; local E=U; for p=#E,N,-N do E[p]= nil ; end ; local H=k-N; local l=b.D[H]; local U=l and l[N]==P and l[N]==b and l[N]==H and l[N]==N and l[N] and l[N]; local t=U and l[N]; local k; local e,L; if not U then e,L=V(N,N,b,P,H,N); end ; if U then I=o(P[N],t[N],U); do local G=o(P[N],t[N],U); if G>#P-N then F.f( nil ,N); end ; local p=E.oe[N]; if not p then p={}; E.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; k=N; for G=N,G do p[G]=o(P[k],t[k],U); k=k+N; end ; E[N]=p; end ; O=o(P[k],t[k],U); k=k+N; else I=e(); do local p=e(); if p>#P-N then F.f( nil ,N);",
+   "magics": [
+    55777
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local I,O; local E=U; for p=#E,N,-N do E[p]= nil ; end ; local i=k-N; local l=b.D[i]; local U=l and l[N]==P and l[N]==b and l[N]==i and l[N]==N and l[N] and l[N]; local t=U and l[N]; local k; local e,L; if not U then e,L=V(N,N,b,P,i,N); end ; if U then I=o(P[N],t[N],U); O=o(P[N],t[N],U); do local G=o(P[N],t[N],U); if G>#P-N then F.f( nil ,N); end ; local p=E.oe[N]; if not p then p={}; E.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; k=N; for G=N,G do p[G]=o(P[k],t[k],U); k=k+N; end ; E[N]=p; end ; else I=e(); O=e(); do local p=e(); if p>#P-N then F.f( nil ,N); end ; local o=E.oe[N]; if not o then",
+   "magics": [
+    55964
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local l,L,H,N,i,t,g,S,W,j,n,d,B,x,y,Z,R; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local r=k-N; local Y=b.D[r]; local e=Y and Y[N]==P and Y[N]==b and Y[N]==r and Y[N]==N and Y[N] and Y[N]; local m=e and Y[N]; local q,w; if not e then q,w=V(N,N,b,P,r,N); end ; U[N]=(e and o(P[N],m[N],e) or q()); U[N]=(e and o(P[N],m[N],e) or q()); l=(e and o(P[N],m[N],e) or q()); L=(e and o(P[N],m[N],e) or q()); H=(e and o(P[N],m[N],e) or q()); N=(e and o(P[N],m[N],e) or q()); i=(e and o(P[N],m[N],e) or q()); t=(e and o(P[N],m[N],e) or q()); g=(e and o(P[N],m[N],e) or q()); S=(e and o(P[N],m[N],e) or q()); W=(e and o(P[N],m[N],e) or q()); do local p=(e and o(P[N],m[N],e) or q()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then G={}; U.oe[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(e and o(P[N],m[N],e) or q()); G[N]=(e and o(P[N],m[N],e) or q()); U[N]=G; end ; j=(e and o(P[N],m[N],e) or q()); n=(e",
+   "magics": [
+    57522
+   ]
+  },
+  {
+   "sig": "do local I; local Q; local E=U; for p=#E,N,-N do E[p]= nil ; end ; local L=k-N; local e=b.D[L]; local A=e and e[N]==P and e[N]==b and e[N]==L and e[N]==N and e[N] and e[N]; local U=A and e[N]; local k; local N,l; if not A then N,l=V(N,N,b,P,L,N); end ; if A then do local G=o(U[N],P[N],A); if G*N>#P-N then F.f( nil ,N); end ; local p=E.oe[N]; if not p then p={}; E.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; k=N; for G=N,G do local b=p[G]; if not b then b={}; p[G]=b; end ; b[N],b[N]=o(U[k],P[k],A),o(U[k+N],P[k+N],A); k=k+N; end ; E[N]=p; end ; I=o(U[k],P[k],A); k=k+N; Q=o(U[k],P[k],A); k=k+N;",
+   "magics": [
+    2372
+   ]
+  },
+  {
+   "sig": "end ; F=o[F]; do if not p[F] then k=k+E; end ; end ; end ;",
+   "magics": [
+    62427
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local g,S,W,j,n,d,B,i,x,y,Z,R,m,q,Y,w,r,K,h,v,z,a,D,H,T,C; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local J=k-N; local M=b.D[J]; local N=M and M[N]==P and M[N]==b and M[N]==J and M[N]==N and M[N] and M[N]; local l=N and M[N]; local e; local L,f; if not N then L,f=V(N,N,b,P,J,N); end ; local V=U.oe; g=(N and o(l[N],P[N],N) or L()); U[N]=(N and o(l[N],P[N],N) or L()); S=(N and o(l[N],P[N],N) or L()); W=(N and o(l[N],P[N],N) or L()); j=(N and o(l[N],P[N],N) or L()); U[N]=(N and o(l[N],P[N],N) or L()); n=(N and o(l[N],P[N],N) or L()); U[N]=(N and o(l[N],P[N],N) or L()); d=(N and o(l[N],P[N],N) or L()); do local G=(N and o(l[N],P[N],N) or L()); if G*N>#P-N then F.f( nil ,N); end ; local p=V[N]; if not p then p={}; V[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; e=N; for G=N,G do local b=p[G]; if not b then b={}; p[G]=b; end ;",
+   "magics": [
+    37803
+   ]
+  },
+  {
+   "sig": "end ; I=o[I]; u=o[u]; Q=o[Q]; k=k+N; do p[Q]=p[I]; end ; if not E then return ; end ; do if p[u] then k=k+F; end ; end ; end ;",
+   "magics": [
+    34953
+   ]
+  },
+  {
+   "sig": "end ; u=o[u]; Q=o[Q]; E=o[E]; do local o,G=p[Q],p[u]; local P=I; local b; if P==N then b=o+G; elseif P==N then b=o-G; elseif P==N then b=o*G; elseif P==N then b=o/G; elseif P==N then b=o//G; elseif P==N then b=o%G; elseif P==N then b=o^G; elseif P==N then b=o .. G; elseif P==N then b=o==G; elseif P==N then b=o~=G; elseif P==N then b=o<G; elseif P==N then b=o<=G; elseif P==N then b=o>G; elseif P==N then b=o>=G; else F.f( nil ,N); end ; p[E]=b; end ; end ;",
+   "magics": [
+    1085
+   ]
+  },
+  {
+   "sig": "end ; A=o[A]; U=o[U]; O=o[O]; N=o[N]; t=o[t]; e=o[e]; l=o[l]; L=o[L]; H=o[H]; i=o[i]; g=o[g]; k=k+N; do p[g]=I(b,u,G); end ; if not E then return ; end ; do p[A]=p[l][p[L]]; end ; if not E then return ; end ; do p[U]=I(b,Q,G); end ; if not E then return ; end ; do p[H]=p[e][p[N]]; end ; if not E then return ; end ; do p[t]=p[O]+p[i]; end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    21109
+   ]
+  },
+  {
+   "sig": "end ; Q=o[Q]; A=o[A]; U=o[U]; O=o[O]; N=o[N]; t=o[t]; k=k+N; do p[N]=#p[U]; end ; if not E then return ; end ; do p[A]=I(b,u,G); end ; if not E then return ; end ; do p[Q]=p[t]~=p[O]; end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    20959
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; do p[E]={}; end ; end ;",
+   "magics": [
+    30363
+   ]
+  },
+  {
+   "sig": "end ; Q=o[Q]; A=o[A]; U=o[U]; O=o[O]; N=o[N]; t=o[t]; k=k+N; do p[N]=#p[Q]; end ; if not E then return ; end ; do p[O]=I(b,u,G); end ; if not E then return ; end ; do p[t]=p[A]~=p[U]; end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    11171
+   ]
+  },
+  {
+   "sig": "end ; k=k+N; do p[o[A]]=p[o[Q]]; end ; if not E then return ; end ; do p[o[u]]=I(b,F,G); end ; end ;",
+   "magics": [
+    27886
+   ]
+  },
+  {
+   "sig": "do local l,L,N,H,i,t,g,S,W,j,n,d,B,x,y,Z,R; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local r=k-N; local Y=b.D[r]; local e=Y and Y[N]==P and Y[N]==b and Y[N]==r and Y[N]==N and Y[N] and Y[N]; local m=e and Y[N]; local q,w; if not e then q,w=V(N,N,b,P,r,N); end ; l=(e and o(m[N],P[N],e) or q()); L=(e and o(m[N],P[N],e) or q()); U[N]=(e and o(m[N],P[N],e) or q()); do local p=(e and o(m[N],P[N],e) or q()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then G={}; U.oe[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(e and o(m[N],P[N],e) or q()); G[N]=(e and o(m[N],P[N],e) or q()); U[N]=G; end ; U[N]=(e and o(m[N],P[N],e) or q()); N=(e and o(m[N],P[N],e) or q()); H=(e and o(m[N],P[N],e) or q()); do local p=(e and o(m[N],P[N],e) or q()); U[N]=p%N==N and p/N or -(p+N)/N; end ; i=(e and o(m[N],P[N],e) or q()); U[N]=(e and o(m[N],P[N],e) or q());",
+   "magics": [
+    13111
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local l,O,L,H,i,g; local S,W,j,n,Q,d,u,B,x; local A=U; for p=#A,N,-N do A[p]= nil ; end ; local R=k-N; local y=b.D[R]; local U=y and y[N]==P and y[N]==b and y[N]==R and y[N]==N and y[N] and y[N]; local N=U and y[N]; local t; local e,Z; if not U then e,Z=V(N,N,b,P,R,N); end ; S=(U and o(N[N],P[N],U) or e()); W=(U and o(N[N],P[N],U) or e()); j=(U and o(N[N],P[N],U) or e()); n=(U and o(N[N],P[N],U) or e()); l=(U and o(N[N],P[N],U) or e()); do local p=(U and o(N[N],P[N],U) or e()); O=p%N==N and p/N or -(p+N)/N; end ; Q=(U and o(N[N],P[N],U) or e()); d=(U and o(N[N],P[N],U) or e()); L=(U and o(N[N],P[N],U) or e()); H=(U and o(N[N],P[N],U) or e()); do local G=(U and o(N[N],P[N],U) or e()); if G>#P-N then F.f( nil ,N); end ; local p=A.oe[N]; if not p then p={}; A.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; t=N; for G=N,G do p[G]=(U and o(N[t],P[t],U) or e()); t=t+N;",
+   "magics": [
+    1475
+   ]
+  },
+  {
+   "sig": "do local l,L,H,i,g,S,W,j,n,d,B,x,y,N,Z,R,m,q,Y,t,w,r,K,h,v,z,a,D,T,C,M; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local c=k-N; local X=b.D[c]; local e=X and X[N]==P and X[N]==b and X[N]==c and X[N]==N and X[N] and X[N]; local f=e and X[N]; local J,s; if not e then J,s=V(N,N,b,P,c,N); end ; U[N]=(e and o(P[N],f[N],e) or J()); l=(e and o(P[N],f[N],e) or J()); L=(e and o(P[N],f[N],e) or J()); do local p=(e and o(P[N],f[N],e) or J()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then G={}; U.oe[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(e and o(P[N],f[N],e) or J()); G[N]=(e and o(P[N],f[N],e) or J()); G[N]=(e and o(P[N],f[N],e) or J()); U[N]=G; end ; H=(e and o(P[N],f[N],e) or J()); U[N]=(e and o(P[N],f[N],e) or J()); i=(e and o(P[N],f[N],e) or J()); g=(e and o(P[N],f[N],e) or J()); U[N]=(e and o(P[N],f[N],e) or J()); U[N]=(e and o(P[N],f[N],e) or J()); S=(e and o(P[N],f[N],e) or J());",
+   "magics": [
+    58963
+   ]
+  },
+  {
+   "sig": "end ; F=o[F]; E=o[E]; do local o=p[F]; return p[E](N(o,N,o.n)); end ; end ;",
+   "magics": [
+    16947
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local i,g,S,W,j,n,d,B,e,x,y,Z,R,m,q,Y,w,r,K,h,v,z,a,D,l,T,C,L,H,M,f,J,X,s,c,pp; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local pP=k-N; local po=b.D[pP]; local O=po and po[N]==P and po[N]==b and po[N]==pP and po[N]==N and po[N] and po[N]; local N=O and po[N]; local t,pG; if not O then t,pG=V(N,N,b,P,pP,N); end ; local V=U.oe; i=(O and o(P[N],N[N],O) or t()); U[N]=(O and o(P[N],N[N],O) or t()); g=(O and o(P[N],N[N],O) or t()); S=(O and o(P[N],N[N],O) or t()); U[N]=(O and o(P[N],N[N],O) or t()); W=(O and o(P[N],N[N],O) or t()); do local p=(O and o(P[N],N[N],O) or t()); if p~=N or p>#P-N then F.f( nil ,N); end ; U[N]=(O and o(P[N],N[N],O) or t()); end ; j=(O and o(P[N],N[N],O) or t()); n=(O and o(P[N],N[N],O) or t()); d=(O and o(P[N],N[N],O) or t()); B=(O and o(P[N],N[N],O) or t()); e=(O and o(P[N],N[N],O) or t()); x=(O and o(P[N],N[N],O) or t()); y=(O and o(P[N],N[N],O) or t()); U[N]=(O and o(P[N],N[N],O) or t()); Z=(O and o(P[N],N[N],O) or t()); R=(O and o(P[N],N[N],O) or t()); m=(O and o(P[N],N[N],O) or t()); q=(O and o(P[N],N[N],O) or t()); Y=(O and o(P[N],N[N],O) or t()); w=(O and o(P[N],N[N],O) or t()); r=(O and o(P[N",
+   "magics": [
+    46182
+   ]
+  },
+  {
+   "sig": "end ; k=k+N; do p[o[u]]=O[F[N]][N]; end ; if not E then return ; end ; do p[o[A]]=I(b,F[N],G); end ; if not E then return ; end ; do p[o[S]]=I(b,F[N],G); end ; if not E then return ; end ; do p[o[N]]=p[o[L]][p[o[l]]]; end ; if not E then return ; end ; do p[o[H]]=O[F[N]][N]; end ; if not E then return ; end ; do p[o[e]]=p[o[Q]]*p[o[g]]; end ; if not E then return ; end ; do p[o[W]][p[o[t]]]=p[o[i]]; end ; if not E then return ; end ; do k=k+F[N]; end ; end ;",
+   "magics": [
+    61516
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local n,O,d,B,x,y,N,Z,t,R,m,q,Y,w,e,r,l,K,h,v,z,a,D,L,H,T,C,i,M,f,J,g,S,X,s,W,c,pp,po,pG,pP,pb,pV,pk,pE,pF,j,pI; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local pN=k-N; local pU=b.D[pN]; local pu=pU and pU[N]==P and pU[N]==b and pU[N]==pN and pU[N]==N and pU[N] and pU[N]; local pQ=pu and pU[N]; local pA,pO; if not pu then pA,pO=V(N,N,b,P,pN,N); end ; local V=U.oe; n=(pu and o(pQ[N],P[N],pu) or pA()); O=(pu and o(pQ[N],P[N],pu) or pA()); U[N]=(pu and o(pQ[N],P[N],pu) or pA()); U[N]=(pu and o(pQ[N],P[N],pu) or pA()); d=(pu and o(pQ[N],P[N],pu) or pA()); B=(pu and o(pQ[N],P[N],pu) or pA()); x=(pu and o(pQ[N],P[N],pu) or pA()); y=(pu and o(pQ[N],P[N],pu) or pA()); N=(pu and o(pQ[N],P[N],pu) or pA()); Z=(pu and o(pQ[N],P[N],pu) or pA()); t=(pu and o(pQ[N],P[N],pu) or pA()); R=(pu and o(pQ[N],P[N],pu) or pA()); m=(pu and o(pQ[N],P[N],pu) or pA()); q=(pu and o(pQ[N],P[N],pu) or pA()); Y=(pu and o(pQ[N],P[N],pu) or pA()); w=(pu and o(pQ[N],P[N],pu) or pA()); e=(pu and o(pQ[N],P[N],pu) or pA()); r=(pu and o(pQ[N],P[N],pu) or pA()); l=(pu and o(pQ[N],P[N],pu) or pA()); K=(pu and o(pQ[N],P[N],pu) or pA()); h=(pu and o(pQ[N],P[N],pu) or pA()); v=(pu and o(pQ[N],P[N],pu) or pA()); do local p=(pu and o(pQ[N],P[N],pu) or pA()); if p~=N or p>#P-N then",
+   "magics": [
+    9768
+   ]
+  },
+  {
+   "sig": "end ; l=o[l]; L=o[L]; H=o[H]; i=o[i]; g=o[g]; S=o[S]; U[N]=o[U[N]]; k=k+N; do p[L]=O[e][N]; end ; if not E then return ; end ; do p[i]=I(b,t,G); end ; if not E then return ; end ; do p[S]=p[l][p[g]]; end ; if not E then return ; end ; do p[H](p[U[N]]); if p[H]==Q then u=A(N); end ; end ; if not E then return ; end ; do k=k+N; end ; end ;",
+   "magics": [
+    28198
+   ]
+  },
+  {
+   "sig": "end ; Q=o[Q]; A=o[A]; U=o[U]; O=o[O]; N=o[N]; t=o[t]; k=k+N; do p[N]=#p[t]; end ; if not E then return ; end ; do p[U]=I(b,u,G); end ; if not E then return ; end ; do p[O]=p[A]~=p[Q]; end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    16607
+   ]
+  },
+  {
+   "sig": "end ; Q=o[Q]; A=o[A]; U=o[U]; k=k+N; do p[U]=p[A]; end ; if not E then return ; end ; do p[Q]=I(b,u,G); end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    4891
+   ]
+  },
+  {
+   "sig": "do local l,L,O,H,i,g; local u,Q,S,W,j,n,d,B,x; local A=U; for p=#A,N,-N do A[p]= nil ; end ; local R=k-N; local y=b.D[R]; local U=y and y[N]==P and y[N]==b and y[N]==R and y[N]==N and y[N] and y[N]; local N=U and y[N]; local t; local e,Z; if not U then e,Z=V(N,N,b,P,R,N); end ; u=(U and o(N[N],P[N],U) or e()); l=(U and o(N[N],P[N],U) or e()); Q=(U and o(N[N],P[N],U) or e()); S=(U and o(N[N],P[N],U) or e()); W=(U and o(N[N],P[N],U) or e()); L=(U and o(N[N],P[N],U) or e()); j=(U and o(N[N],P[N],U) or e()); do local p=(U and o(N[N],P[N],U) or e()); O=p%N==N and p/N or -(p+N)/N; end ; do local G=(U and o(N[N],P[N],U) or e()); if G>#P-N then F.f( nil ,N); end ; local p=A.oe[N]; if not p then p={}; A.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; t=N; for G=N,G do p[G]=(U and o(N[t],P[t],U) or e()); t=t+N; end ; A[N]=p; end ; H=(U and o(N[t],P[t],U) or e());",
+   "magics": [
+    52308
+   ]
+  },
+  {
+   "sig": "do local i; local g,t,e; local I=U; for p=#I,N,-N do I[p]= nil ; end ; local j=k-N; local S=b.D[j]; local l=S and S[N]==P and S[N]==b and S[N]==j and S[N]==N and S[N] and S[N]; local L=l and S[N]; local U; local H,W; if not l then H,W=V(N,N,b,P,j,N); end ; if l then g=o(P[N],L[N],l); do local G=o(P[N],L[N],l); if G>#P-N then F.f( nil ,N); end ; local p=I.oe[N]; if not p then p={}; I.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; U=N; for G=N,G do p[G]=o(P[U],L[U],l); U=U+N; end ; I[N]=p; end ; t=o(P[U],L[U],l); U=U+N; e=o(P[U],L[U],l); U=U+N; i=o(P[U],L[U],l); U=U+N; else g=H(); do local p=H(); if p>#P-N then F.f( nil ,N); en",
+   "magics": [
+    47303
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; I=o[I]; u=o[u]; do local p=Q[N]; for G=N,#p do p[G]=o[p[G]]; end ; end ; do local o=Q[N]; local o,G,P=F.s(p[o[N]]),F.s(p[o[N]]),F.s(p[o[N]]); if o== nil or G== nil or P== nil then F.f(e(N),N); end ; p[E],p[u],p[I]=o,G,P; end ; end ;",
+   "magics": [
+    39476
+   ]
+  },
+  {
+   "sig": "end ; I=o[I]; u=o[u]; do local p,o=p[I],p[u]; local G=E; F.j(o,N,o.n,G,p); end ; end ;",
+   "magics": [
+    3531
+   ]
+  },
+  {
+   "sig": "do local l,L,H,i,g,S,W,j,n,d,B,x,y,Z,R,m,q,Y,w,N,r,K,h,v,z,a,D,t,T,C,M,f,J; local U=U; for p=#U,N,-N do U[p]= nil ; end ; local po=k-N; local c=b.D[po]; local e=c and c[N]==P and c[N]==b and c[N]==po and c[N]==N and c[N] and c[N]; local X=e and c[N]; local s,pp; if not e then s,pp=V(N,N,b,P,po,N); end ; l=(e and o(X[N],P[N],e) or s()); L=(e and o(X[N],P[N],e) or s()); H=(e and o(X[N],P[N],e) or s()); i=(e and o(X[N],P[N],e) or s()); g=(e and o(X[N],P[N],e) or s()); S=(e and o(X[N],P[N],e) or s()); W=(e and o(X[N],P[N],e) or s()); j=(e and o(X[N],P[N],e) or s()); do local p=(e and o(X[N],P[N],e) or s()); if p~=N or p>#P-N then F.f( nil ,N); end ; local G=U.oe[N]; if not G then G={}; U.oe[N]=G; end ; for p=#G,p+N,-N do G[p]= nil ; end ; G[N]=(e and o(X[N],P[N],e) or s()); G[N]=(e and o(X[N],P[N],e) or s()); G[N]=(e and o(X[N],P[N],e) or s()); U[N]=G; end ; U[N]=(e and o(X[N],P[N],e) or s()); U[N]=(e and o(X[N],P[N],e) or s());",
+   "magics": [
+    46195
+   ]
+  },
+  {
+   "sig": "F.f( nil ,N); end ; do local H,O,i,t; local I=U; for p=#I,N,-N do I[p]= nil ; end ; local W=k-N; local g=b.D[W]; local e=g and g[N]==P and g[N]==b and g[N]==W and g[N]==N and g[N] and g[N]; local l=e and g[N]; local U; local L,S; if not e then L,S=V(N,N,b,P,W,N); end ; if e then H=o(P[N],l[N],e); O=o(P[N],l[N],e); i=o(P[N],l[N],e); do local G=o(P[N],l[N],e); if G>#P-N then F.f( nil ,N); end ; local p=I.oe[N]; if not p then p={}; I.oe[N]=p; end ; for o=#p,G+N,-N do p[o]= nil ; end ; U=N; for G=N,G do p[G]=o(P[U],l[U],e); U=U+N; end ; I[N]=p; end ; t=o(P[U],l[U],e); U=U+N; else H=L(); O=L(); i=L(); do local p=L(); if p>#P-N then F.f( nil ,N); end ; local o=I.oe[N]; if not o then",
+   "magics": [
+    5352
+   ]
+  },
+  {
+   "sig": "end ; do p[o[E]][N]=p[o[F]]; end ; end ;",
+   "magics": [
+    350
+   ]
+  },
+  {
+   "sig": "end ; Q=o[Q]; A=o[A]; U=o[U]; O=o[O]; N=o[N]; k=k+N; do p[O]=p[U]; end ; if not E then return ; end ; do p[N]=p[Q]; end ; if not E then return ; end ; do p[A]=I(b,u,G); end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    15367
+   ]
+  },
+  {
+   "sig": "end ; k=k+N; do p[o[t]]=I(b,F[N],G); end ; if not E then return ; end ; do p[o[n]]=p[o[l]][p[o[S]]]; end ; if not E then return ; end ; do p[o[N]]=u[I(b,F[N],G)]; end ; if not E then return ; end ; do p[o[H]]=p[o[j]][p[o[i]]]; end ; if not E then return ; end ; do p[o[W]]=I(b,F[N],G); end ; if not E then return ; end ; do p[o[A]]=p[o[O]][p[o[d]]]; end ; if not E then return ; end ; do p[o[g]]=p[o[Q]]==p[o[e]]; end ; if not E then return ; end ; do if not p[o[L]] then k=k+F[N]; end ; end ; end ;",
+   "magics": [
+    56082
+   ]
+  },
+  {
+   "sig": "end ; A=o[A]; U=o[U]; O=o[O]; N=o[N]; t=o[t]; e=o[e]; k=k+N; do p[e]=p[t]; end ; if not E then return ; end ; do p[O]=p[N]; end ; if not E then return ; end ; do p[U]=I(b,u,G); end ; if not E then return ; end ; do p[A]=I(b,Q,G); end ; if not E then return ; end ; do k=k+F; end ; end ;",
+   "magics": [
+    15869
+   ]
+  },
+  {
+   "sig": "end ; O=o[O]; H=o[H]; i=o[i]; t=o[t]; do local p=I[N]; for G=N,#p do p[G]=o[p[G]]; end ; end ; k=k+N; do local o=I[N]; local G=#o; if G==N then p[O]=p[t](); elseif G==N then p[O]=p[t](p[o[N]]); elseif G==N then p[O]=p[t](p[o[N]],p[o[N]]); elseif G==N then p[O]=p[t](p[o[N]],p[o[N]],p[o[N]]); elseif G==N then p[O]=p[t](p[o[N]],p[o[N]],p[o[N]],p[o[N]]); elseif G==N then p[O]=p[t](p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]]); elseif G==N then p[O]=p[t](p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]],p[o[N]]); else local P={n=G}; for G=N,G do P[G]=p[o[G]]; end ; p[O]=p[t](N(P,N,G)); end ; if p[t]==Q then u=A(N); end ; end ; if not E then return ; end ; do p[i][N]=p[H]; end ; end ;",
+   "magics": [
+    10502
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; F=o[F]; do local o=p[F]; p[E](N(o,N,o.n)); if p[E]==Q then u=A(N); end ; end ; end ;",
+   "magics": [
+    10966
+   ]
+  },
+  {
+   "sig": "end ; E=o[E]; I=o[I]; do local p=Q[N]; for G=N,#p do p[G]=o[p[G]]; end ; end ; u=o[u]; do local o=Q[N]; local o,G,P=F.s(p[o[N]]),F.s(p[o[N]]),F.s(p[o[N]]); if o== nil or G== nil or P== nil then F.f(e(N),N); end ; p[u],p[I],p[E]=o,G,P; end ; end ;",
+   "magics": [
+    28894
+   ]
+  },
+  {
+   "sig": "end ; do p[o[F]]={p[o[E]]}; end ; end ;",
+   "magics": [
+    62038
+   ]
+  }
+ ]
+}

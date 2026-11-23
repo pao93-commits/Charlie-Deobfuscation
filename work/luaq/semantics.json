@@ -1,0 +1,1399 @@
+[
+ {
+  "cluster": 0,
+  "n": 63,
+  "magics": [
+   350,
+   1085,
+   3080,
+   3455,
+   3531,
+   3947,
+   7251,
+   7438,
+   7697,
+   7795,
+   9348,
+   9768,
+   11033,
+   11085,
+   11567,
+   13000,
+   13111,
+   15803,
+   17393,
+   19371,
+   20364,
+   20974,
+   23726,
+   24744,
+   25185,
+   26148,
+   26425,
+   27006,
+   27383,
+   28790,
+   29500,
+   31700,
+   32576,
+   33714,
+   36932,
+   37578,
+   40304,
+   40394,
+   41058,
+   41759,
+   42447,
+   44692,
+   44970,
+   45364,
+   45670,
+   46195,
+   46226,
+   51566,
+   54352,
+   54396,
+   55408,
+   55447,
+   55945,
+   57454,
+   57522,
+   58222,
+   58672,
+   60425,
+   60549,
+   60847,
+   60903,
+   62038,
+   63528
+  ],
+  "features": [],
+  "rep_magic": 54352,
+  "rep_core": "do p[o[E]]={}; end"
+ },
+ {
+  "cluster": 1,
+  "n": 7,
+  "magics": [
+   1828,
+   13819,
+   15386,
+   32487,
+   52386,
+   52585,
+   60316
+  ],
+  "features": [
+   "RET"
+  ],
+  "rep_magic": 32487,
+  "rep_core": "do local p=l(558788404,k); k=o(p,558788404); E= false ; return ; end"
+ },
+ {
+  "cluster": 2,
+  "n": 6,
+  "magics": [
+   15370,
+   38032,
+   39668,
+   51114,
+   62427,
+   64112
+  ],
+  "features": [
+   "J:+E"
+  ],
+  "rep_magic": 64112,
+  "rep_core": "do if p[o[F]] then k=k+E; end"
+ },
+ {
+  "cluster": 3,
+  "n": 5,
+  "magics": [
+   2372,
+   11309,
+   28036,
+   28963,
+   37803
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=b"
+  ],
+  "rep_magic": 2372,
+  "rep_core": "do local I; local Q; local E=U; for p=#E,4,-1 do E[p]= nil ; end ; local L=k-1; local e=b.D[L]; local A=e and e[6]==P and e[7]==b and e[2]==L and e[1]==2372 and e[4] and e[3]; local U=A and e[5]; local k; local N,l; if not A then N,l=V(31,2861469810,b,P,L,40037846); end ; do local G=o(U[2],P[2],A); if G*2>#P-4 then F.f( nil ,0); end ; do p[o]= nil ; end ; do local b=p[G]; if not b then b={}; p[G]=b; end"
+ },
+ {
+  "cluster": 4,
+  "n": 4,
+  "magics": [
+   772,
+   37669,
+   44716,
+   54061
+  ],
+  "features": [
+   "J:+p[1]"
+  ],
+  "rep_magic": 772,
+  "rep_core": "do k=k+p[1]; end"
+ },
+ {
+  "cluster": 5,
+  "n": 3,
+  "magics": [
+   12254,
+   42716,
+   58675
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(t[k],P[k],U)",
+   "J:+1"
+  ],
+  "rep_magic": 58675,
+  "rep_core": "do local I,O; local E=U; for p=#E,4,-1 do E[p]= nil ; end ; local i=k-1; local l=b.D[i]; local U=l and l[6]==P and l[7]==b and l[2]==i and l[1]==58675 and l[4] and l[3]; local t=U and l[5]; local k; local e,L; if not U then e,L=V(8,1854633744,b,P,i,1438095174); end ; do local G=o(t[4],P[4],U); if G>#P-6 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(t[k],P[k],U); k=k+1; end"
+ },
+ {
+  "cluster": 6,
+  "n": 3,
+  "magics": [
+   21539,
+   21873,
+   48661
+  ],
+  "features": [
+   "W:F=I(b,E,G)",
+   "K:E|G"
+  ],
+  "rep_magic": 21873,
+  "rep_core": "do p[F]=I(b,E,G); end"
+ },
+ {
+  "cluster": 7,
+  "n": 3,
+  "magics": [
+   2731,
+   3453,
+   14369
+  ],
+  "features": [
+   "W:F=u[I(b,E,G)]",
+   "K:E|G",
+   "U:I(b,E,G)"
+  ],
+  "rep_magic": 14369,
+  "rep_core": "do local E; local F; local U=k-1; local k=b.D[U]; local Q=k and k[6]==P and k[7]==b and k[2]==U and k[1]==14369 and k[4] and k[3]; local O=Q and k[5]; local N,A; if not Q then N,A=V(27,2919354351,b,P,U,298990647); end ; do p[F]=u[I(b,E,G)]; end"
+ },
+ {
+  "cluster": 8,
+  "n": 3,
+  "magics": [
+   42735,
+   43724,
+   49735
+  ],
+  "features": [
+   "W:E=-o",
+   "W:E=not o",
+   "W:E=#o"
+  ],
+  "rep_magic": 49735,
+  "rep_core": "do local I; local E,u; local U=k-1; local k=b.D[U]; local Q=k and k[6]==P and k[7]==b and k[2]==U and k[1]==49735 and k[4] and k[3]; local O=Q and k[5]; local N,A; if not Q then N,A=V(12,3313354233,b,P,U,1549886340); end ; do local o=p[u]; local G=I; if G==53 then p[E]=-o; elseif G==24 then p[E]= not o; elseif G==26 then p[E]=#o; else F.f( nil ,0); end"
+ },
+ {
+  "cluster": 9,
+  "n": 3,
+  "magics": [
+   19578,
+   35063,
+   58963
+  ],
+  "features": [
+   "FN:J"
+  ],
+  "rep_magic": 58963,
+  "rep_core": "do local l,L,H,i,g,S,W,j,n,d,B,x,y,N,Z,R,m,q,Y,t,w,r,K,h,v,z,a,D,T,C,M; local U=U; for p=#U,44,-1 do U[p]= nil ; end ; local c=k-1; local X=b.D[c]; local e=X and X[6]==P and X[7]==b and X[2]==c and X[1]==58963 and X[4] and X[3]; local f=e and X[5]; local J,s; if not e then J,s=V(22,2917403391,b,P,c,1303259750); end ; do local p=(e and o(P[5],f[5],e) or J()); if p~=3 or p>#P-7 then F.f( nil ,0); end ; do G[p]= nil ; end"
+ },
+ {
+  "cluster": 10,
+  "n": 3,
+  "magics": [
+   27886,
+   51990,
+   64020
+  ],
+  "features": [
+   "K:F|G"
+  ],
+  "rep_magic": 51990,
+  "rep_core": "do local F; local u,Q,A; local t=k-1; local U=b.D[t]; local O=U and U[6]==P and U[7]==b and U[2]==t and U[1]==51990 and U[4] and U[3]; local e=O and U[5]; local l,N; if not O then l,N=V(28,518893002,b,P,t,4211529957); end ; do p[o[Q]]=p[o[A]]; end ; do p[o[u]]=I(b,F,G); end"
+ },
+ {
+  "cluster": 11,
+  "n": 3,
+  "magics": [
+   10966,
+   18196,
+   60816
+  ],
+  "features": [
+   "W:E==Q then u=A(1)",
+   "CALL"
+  ],
+  "rep_magic": 60816,
+  "rep_core": "do local F,E; local O=k-1; local k=b.D[O]; local I=k and k[6]==P and k[7]==b and k[2]==O and k[1]==60816 and k[4] and k[3]; local t=I and k[5]; local e,U; if not I then e,U=V(14,353726987,b,P,O,832239623); end ; do local o=p[F]; p[E](N(o,1,o.n)); if p[E]==Q then u=A(1); end"
+ },
+ {
+  "cluster": 12,
+  "n": 3,
+  "magics": [
+   822,
+   1475,
+   52308
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=(U and o(N[t],P[t],U) or e())"
+  ],
+  "rep_magic": 822,
+  "rep_core": "do local l,O,L,H,i,g; local S,W,j,n,d,u,B,Q,x; local A=U; for p=#A,17,-1 do A[p]= nil ; end ; local R=k-1; local y=b.D[R]; local U=y and y[6]==P and y[7]==b and y[2]==R and y[1]==822 and y[4] and y[3]; local N=U and y[5]; local t; local e,Z; if not U then e,Z=V(23,4154364307,b,P,R,1164015552); end ; do local p=(U and o(N[6],P[6],U) or e()); O=p%2==0 and p/2 or -(p+1)/2; end ; do local G=(U and o(N[8],P[8],U) or e()); if G>#P-10 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=(U and o(N[t],P[t],U) or e()); t=t+1; end"
+ },
+ {
+  "cluster": 13,
+  "n": 3,
+  "magics": [
+   17069,
+   38971,
+   49774
+  ],
+  "features": [
+   "W:E=W"
+  ],
+  "rep_magic": 38971,
+  "rep_core": "do p[E]=W; end"
+ },
+ {
+  "cluster": 14,
+  "n": 3,
+  "magics": [
+   27808,
+   39442,
+   49027
+  ],
+  "features": [
+   "J:+E",
+   "FN:t"
+  ],
+  "rep_magic": 27808,
+  "rep_core": "do local E; local F,I,u; local O=k-1; local Q=b.D[O]; local A=Q and Q[6]==P and Q[7]==b and Q[2]==O and Q[1]==27808 and Q[4] and Q[3]; local N=A and Q[5]; local t,U; if not A then t,U=V(27,4224811292,b,P,O,1814801023); end ; do local p=o(N[3],P[3],A); E=p%2==0 and p/2 or -(p+1)/2; end ; do local p=t(); E=p%2==0 and p/2 or -(p+1)/2; end ; do local p,o,G=p[o[u]],p[o[F]],p[o[I]]; if not ((G>0 and p<=o) or ( not (G>0) and p>=o)) then k=k+E; end"
+ },
+ {
+  "cluster": 15,
+  "n": 3,
+  "magics": [
+   3273,
+   46182,
+   56912
+  ],
+  "features": [
+   "FN:t"
+  ],
+  "rep_magic": 56912,
+  "rep_core": "do local i,g,S,W,j,n,e,d,B,x,y,Z,R,m,q,Y,w,r,K,l,h,v,z,a,D,T,C,M,f,J,X,s,L,c,H,pp; local U=U; for p=#U,49,-1 do U[p]= nil ; end ; local pP=k-1; local po=b.D[pP]; local O=po and po[6]==P and po[7]==b and po[2]==pP and po[1]==56912 and po[4] and po[3]; local N=O and po[5]; local t,pG; if not O then t,pG=V(31,1324848442,b,P,pP,3307081584); end ; do local p=(O and o(P[8],N[8],O) or t()); if p~=2 or p>#P-10 then F.f( nil ,0); end ; do G[p]= nil ; end"
+ },
+ {
+  "cluster": 16,
+  "n": 3,
+  "magics": [
+   6803,
+   16947,
+   48814
+  ],
+  "features": [
+   "CALL",
+   "RET"
+  ],
+  "rep_magic": 6803,
+  "rep_core": "do local o=p[F]; return p[E](N(o,1,o.n)); end"
+ },
+ {
+  "cluster": 17,
+  "n": 2,
+  "magics": [
+   46570,
+   55572
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(P[k],Q[k],u)",
+   "J:+1"
+  ],
+  "rep_magic": 55572,
+  "rep_core": "do local I; local E=U; for p=#E,3,-1 do E[p]= nil ; end ; local N=k-1; local U=b.D[N]; local u=U and U[6]==P and U[7]==b and U[2]==N and U[1]==55572 and U[4] and U[3]; local Q=u and U[5]; local k; local A,O; if not u then A,O=V(24,416912647,b,P,N,2092182559); end ; do local G=o(P[2],Q[2],u); if G>#P-4 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(P[k],Q[k],u); k=k+1; end ; do local p=A(); if p>#P-4 then F.f( nil"
+ },
+ {
+  "cluster": 18,
+  "n": 2,
+  "magics": [
+   61702,
+   64581
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(P[k],u[k],I)",
+   "W:G=o[p[G]]",
+   "J:+1",
+   "J:+1",
+   "U:2",
+   "U:k",
+   "RET"
+  ],
+  "rep_magic": 64581,
+  "rep_core": "do local E=U; for p=#E,2,-1 do E[p]= nil ; end ; local O=k-1; local A=b.D[O]; local I=A and A[6]==P and A[7]==b and A[2]==O and A[1]==64581 and A[4] and A[3]; local u=I and A[5]; local k; local Q,U; if not I then Q,U=V(22,1356458624,b,P,O,3890441518); end ; do local G=o(P[2],u[2],I); if G>#P-4 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(P[k],u[k],I); k=k+1; end ; do local p=Q(); if p>#P-4 then F.f( nil ,0); end ; do o[p]= nil ; end ; do o[p]=Q(); k=k+1; end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[1]; local P=#o; if P==0 then return ; elseif P==1 then"
+ },
+ {
+  "cluster": 19,
+  "n": 2,
+  "magics": [
+   20031,
+   36681
+  ],
+  "features": [
+   "W:F=p[E]"
+  ],
+  "rep_magic": 36681,
+  "rep_core": "do p[F]=p[E]; end"
+ },
+ {
+  "cluster": 20,
+  "n": 2,
+  "magics": [
+   59574,
+   61973
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(A[k],P[k],Q)",
+   "W:G=o[p[G]]",
+   "J:+1",
+   "J:+1"
+  ],
+  "rep_magic": 61973,
+  "rep_core": "do local u,I; local E=U; for p=#E,4,-1 do E[p]= nil ; end ; local t=k-1; local O=b.D[t]; local Q=O and O[6]==P and O[7]==b and O[2]==t and O[1]==61973 and O[4] and O[3]; local A=Q and O[5]; local k; local U,N; if not Q then U,N=V(30,68666605,b,P,t,3120356125); end ; do local G=o(A[3],P[3],Q); if G>#P-5 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(A[k],P[k],Q); k=k+1; end ; do local p=U(); if p>#P-5 then F.f( nil ,0); end ; do o[p]= nil ; end ; do o[p]=U(); k=k+1; end ; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local G=E[2]; local o={n=#G}; for P=1,#G do o[P]=p[G[P]"
+ },
+ {
+  "cluster": 21,
+  "n": 2,
+  "magics": [
+   5154,
+   14274
+  ],
+  "features": [
+   "W:E=p[F](N(o,1,o.n))",
+   "W:F==Q then u=A(1)",
+   "CALL"
+  ],
+  "rep_magic": 5154,
+  "rep_core": "do local I,E,F; local t=k-1; local k=b.D[t]; local U=k and k[6]==P and k[7]==b and k[2]==t and k[1]==5154 and k[4] and k[3]; local e=U and k[5]; local l,O; if not U then l,O=V(19,1740259890,b,P,t,3120329123); end ; do local o=p[I]; p[E]=p[F](N(o,1,o.n)); if p[F]==Q then u=A(1); end"
+ },
+ {
+  "cluster": 22,
+  "n": 2,
+  "magics": [
+   5352,
+   34439
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(P[U],l[U],e)"
+  ],
+  "rep_magic": 34439,
+  "rep_core": "do local O,t,H,i; local I=U; for p=#I,6,-1 do I[p]= nil ; end ; local W=k-1; local g=b.D[W]; local e=g and g[6]==P and g[7]==b and g[2]==W and g[1]==34439 and g[4] and g[3]; local l=e and g[5]; local U; local L,S; if not e then L,S=V(18,3774070520,b,P,W,3173507596); end ; do local G=o(P[2],l[2],e); if G>#P-4 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(P[U],l[U],e); U=U+1; end ; do local p=L(); if p>#P-4"
+ },
+ {
+  "cluster": 23,
+  "n": 2,
+  "magics": [
+   56240,
+   61001
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(P[k],O[k],U)",
+   "J:+1",
+   "FN:t"
+  ],
+  "rep_magic": 56240,
+  "rep_core": "do local I; local E=U; for p=#E,3,-1 do E[p]= nil ; end ; local L=k-1; local e=b.D[L]; local U=e and e[6]==P and e[7]==b and e[2]==L and e[1]==56240 and e[4] and e[3]; local O=U and e[5]; local k; local t,l; if not U then t,l=V(17,2997135895,b,P,L,2995559229); end ; do local G=o(P[3],O[3],U); if G>#P-5 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(P[k],O[k],U); k=k+1; end ; do local p=t(); if p>#P-5 then F.f( nil ,0); end"
+ },
+ {
+  "cluster": 24,
+  "n": 2,
+  "magics": [
+   35002,
+   39328
+  ],
+  "features": [
+   "J:+F",
+   "K:u|G"
+  ],
+  "rep_magic": 39328,
+  "rep_core": "do local u,F; local Q,A,U,O,N; local L=k-1; local t=b.D[L]; local e=t and t[6]==P and t[7]==b and t[2]==L and t[1]==39328 and t[4] and t[3]; local H=e and t[5]; local i,l; if not e then i,l=V(25,273691064,b,P,L,3202239723); end ; do local p=o(P[7],H[7],e); F=p%2==0 and p/2 or -(p+1)/2; end ; do local p=i(); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[o[A]]=p[o[N]]; end ; do p[o[Q]]=p[o[U]]; end ; do p[o[O]]=I(b,u,G); end ; do k=k+F; end"
+ },
+ {
+  "cluster": 25,
+  "n": 2,
+  "magics": [
+   22020,
+   29016
+  ],
+  "features": [
+   "W:I=p[F][E]"
+  ],
+  "rep_magic": 29016,
+  "rep_core": "do p[I]=p[F][E]; end"
+ },
+ {
+  "cluster": 26,
+  "n": 2,
+  "magics": [
+   19055,
+   59193
+  ],
+  "features": [
+   "W:F=p[F]+p[E]"
+  ],
+  "rep_magic": 59193,
+  "rep_core": "do p[F]=p[F]+p[E]; end"
+ },
+ {
+  "cluster": 27,
+  "n": 2,
+  "magics": [
+   26915,
+   40286
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(P[k],Q[k],u)",
+   "W:G=o[p[G]]",
+   "W:I={p[o[1]],p[o[2]]}",
+   "W:I={p[o[1]],p[o[2]],p[o[3]]}",
+   "W:I={p[o[1]],p[o[2]],p[o[3]],p[o[4]]}",
+   "W:I={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]",
+   "W:I={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]",
+   "W:I={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]",
+   "W:I={p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o[5]]",
+   "J:+1",
+   "J:+1"
+  ],
+  "rep_magic": 26915,
+  "rep_core": "do local I; local E=U; for p=#E,3,-1 do E[p]= nil ; end ; local N=k-1; local U=b.D[N]; local u=U and U[6]==P and U[7]==b and U[2]==N and U[1]==26915 and U[4] and U[3]; local Q=u and U[5]; local k; local A,O; if not u then A,O=V(6,297173681,b,P,N,1531154943); end ; do local G=o(P[2],Q[2],u); if G>#P-4 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(P[k],Q[k],u); k=k+1; end ; do local p=A(); if p>#P-4 then F.f( nil ,0); end ; do o[p]= nil ; end ; do o[p]=A(); k=k+1; end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[1]; local G=#o; if G==2 then p[I]={p[o[1]],p[o["
+ },
+ {
+  "cluster": 28,
+  "n": 2,
+  "magics": [
+   37363,
+   47303
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(P[U],L[U],l)"
+  ],
+  "rep_magic": 37363,
+  "rep_core": "do local i; local t,e,g; local I=U; for p=#I,6,-1 do I[p]= nil ; end ; local j=k-1; local S=b.D[j]; local l=S and S[6]==P and S[7]==b and S[2]==j and S[1]==37363 and S[4] and S[3]; local L=l and S[5]; local U; local H,W; if not l then H,W=V(15,895213145,b,P,j,4045700585); end ; do local G=o(P[4],L[4],l); if G>#P-6 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(P[U],L[U],l); U=U+1; end ; do local p=H(); if p>#P-6 then F.f( nil ,0); en"
+ },
+ {
+  "cluster": 29,
+  "n": 2,
+  "magics": [
+   15569,
+   54016
+  ],
+  "features": [
+   "J:+p[2]"
+  ],
+  "rep_magic": 54016,
+  "rep_core": "do if l(p[1],k-1)~=p[3] then k=k+p[2]; end"
+ },
+ {
+  "cluster": 30,
+  "n": 2,
+  "magics": [
+   55777,
+   55964
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(P[k],t[k],U)",
+   "J:+1"
+  ],
+  "rep_magic": 55777,
+  "rep_core": "do local I,O; local E=U; for p=#E,4,-1 do E[p]= nil ; end ; local H=k-1; local l=b.D[H]; local U=l and l[6]==P and l[7]==b and l[2]==H and l[1]==55777 and l[4] and l[3]; local t=U and l[5]; local k; local e,L; if not U then e,L=V(15,1380237904,b,P,H,2706933539); end ; do local G=o(P[3],t[3],U); if G>#P-5 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(P[k],t[k],U); k=k+1; end ; do local p=e(); if p>#P-5 then F.f( nil ,0);"
+ },
+ {
+  "cluster": 31,
+  "n": 2,
+  "magics": [
+   28894,
+   39476
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(P[k],U[k],A)",
+   "W:G=o[p[G]]",
+   "J:+1",
+   "J:+1"
+  ],
+  "rep_magic": 39476,
+  "rep_core": "do local E,I,u; local Q=U; for p=#Q,5,-1 do Q[p]= nil ; end ; local l=k-1; local N=b.D[l]; local A=N and N[6]==P and N[7]==b and N[2]==l and N[1]==39476 and N[4] and N[3]; local U=A and N[5]; local k; local O,t; if not A then O,t=V(25,1678399336,b,P,l,3922040431); end ; do local G=o(P[5],U[5],A); if G>#P-7 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(P[k],U[k],A); k=k+1; end ; do local p=O(); if p>#P-7 then F.f( nil ,0); end ; do o[p]= nil ; end ; do o[p]=O(); k=k+1; end ; do local p=Q[4]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=Q[4]; local o,G,P=F.s(p[o[1]]),F.s(p[o[2]])"
+ },
+ {
+  "cluster": 32,
+  "n": 1,
+  "magics": [
+   15139
+  ],
+  "features": [
+   "W:o=nil",
+   "W:6==P and p[7]==b and p[2]==k and p[1]==151",
+   "J:-1"
+  ],
+  "rep_magic": 15139,
+  "rep_core": "do local p=U; for o=#p,1,-1 do p[o]= nil ; end ; local k=k-1; local p=b.D[k]; local o=p and p[6]==P and p[7]==b and p[2]==k and p[1]==15139 and p[4] and p[3]; local I=o and p[5]; local u,I; if not o then u,I=V(5,1946195987,b,P,k,1349454284); end ; do E= false ; if B[F.Z() or m] then q(); end"
+ },
+ {
+  "cluster": 33,
+  "n": 1,
+  "magics": [
+   37314
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(P[k],A[k],Q)",
+   "J:+1"
+  ],
+  "rep_magic": 37314,
+  "rep_core": "do local I,u; local E=U; for p=#E,4,-1 do E[p]= nil ; end ; local t=k-1; local O=b.D[t]; local Q=O and O[6]==P and O[7]==b and O[2]==t and O[1]==37314 and O[4] and O[3]; local A=Q and O[5]; local k; local U,N; if not Q then U,N=V(11,1360909750,b,P,t,2868810626); end ; do local G=o(P[4],A[4],Q); if G>#P-6 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(P[k],A[k],Q); k=k+1; end ; do local p=U();"
+ },
+ {
+  "cluster": 34,
+  "n": 1,
+  "magics": [
+   27107
+  ],
+  "features": [
+   "W:Q=p[U]",
+   "W:A=I(b,u,G)",
+   "J:+F",
+   "K:u|G"
+  ],
+  "rep_magic": 27107,
+  "rep_core": "do local F,u; local Q,A,U; local e=k-1; local O=b.D[e]; local N=O and O[6]==P and O[7]==b and O[2]==e and O[1]==27107 and O[4] and O[3]; local l=N and O[5]; local L,t; if not N then L,t=V(10,1397272796,b,P,e,2167831258); end ; do local p=o(l[3],P[3],N); F=p%2==0 and p/2 or -(p+1)/2; end ; do local p=L(); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[Q]=p[U]; end ; do p[A]=I(b,u,G); end ; do k=k+F; end"
+ },
+ {
+  "cluster": 35,
+  "n": 1,
+  "magics": [
+   60649
+  ],
+  "features": [
+   "W:E=p[F][1]"
+  ],
+  "rep_magic": 60649,
+  "rep_core": "do p[E]=p[F][1]; end"
+ },
+ {
+  "cluster": 36,
+  "n": 1,
+  "magics": [
+   36185
+  ],
+  "features": [
+   "W:1=o[p[1]]",
+   "W:2=o[p[2]]",
+   "W:L=p[i][1]",
+   "W:g=I(b,e,G)",
+   "W:H=I(b,l,G)",
+   "W:N==Q then u=A(1)",
+   "J:+O",
+   "K:e|G",
+   "K:l|G",
+   "CALL"
+  ],
+  "rep_magic": 36185,
+  "rep_core": "do local e,O,l; local L,H,i,N,g; local U=U; for p=#U,10,-1 do U[p]= nil ; end ; local d=k-1; local j=b.D[d]; local t=j and j[6]==P and j[7]==b and j[2]==d and j[1]==36185 and j[4] and j[3]; local S=t and j[5]; local W,n; if not t then W,n=V(5,222853699,b,P,d,157181314); end ; do local p=(t and o(S[5],P[5],t) or W()); O=p%2==0 and p/2 or -(p+1)/2; end ; do local p=(t and o(S[10],P[10],t) or W()); if p~=2 or p>#P-12 then F.f( nil ,0); end ; do G[p]= nil ; end ; do local p=U[9]; p[1]=o[p[1]]; p[2]=o[p[2]]; end ; do p[L]=p[i][1]; end ; do p[g]=I(b,e,G); end ; do p[H]=I(b,l,G); end ; do local o=U[9"
+ },
+ {
+  "cluster": 37,
+  "n": 1,
+  "magics": [
+   47020
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(P[k],Q[k],u)",
+   "W:G=o[p[G]]",
+   "J:+1",
+   "J:+1",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "RET"
+  ],
+  "rep_magic": 47020,
+  "rep_core": "do local I; local E=U; for p=#E,3,-1 do E[p]= nil ; end ; local t=k-1; local U=b.D[t]; local u=U and U[6]==P and U[7]==b and U[2]==t and U[1]==47020 and U[4] and U[3]; local Q=u and U[5]; local k; local A,O; if not u then A,O=V(12,1110253713,b,P,t,3148670887); end ; do local G=o(P[3],Q[3],u); if G>#P-5 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(P[k],Q[k],u); k=k+1; end ; do local p=A(); if p>#P-5 then F.f( nil ,0); end ; do o[p]= nil ; end ; do o[p]=A(); k=k+1; end ; do local p=E[2]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[2]; local P=#o; if P==0 then return p[I](); e"
+ },
+ {
+  "cluster": 38,
+  "n": 1,
+  "magics": [
+   6288
+  ],
+  "features": [
+   "J:+F",
+   "K:u|G",
+   "K:Q|G"
+  ],
+  "rep_magic": 6288,
+  "rep_core": "do local u,Q,F; local A,U,O,N,t,e; local i=k-1; local l=b.D[i]; local L=l and l[6]==P and l[7]==b and l[2]==i and l[1]==6288 and l[4] and l[3]; local g=L and l[5]; local S,H; if not L then S,H=V(20,3954314242,b,P,i,1297857766); end ; do local p=(L and o(g[9],P[9],L) or S()); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[o[A]]=p[o[U]]; end ; do p[o[t]]=p[o[e]]; end ; do p[o[N]]=I(b,u,G); end ; do p[o[O]]=I(b,Q,G); end ; do k=k+F; end"
+ },
+ {
+  "cluster": 39,
+  "n": 1,
+  "magics": [
+   6763
+  ],
+  "features": [
+   "W:E=p[E]+p[F]"
+  ],
+  "rep_magic": 6763,
+  "rep_core": "do p[E]=p[E]+p[F]; end"
+ },
+ {
+  "cluster": 40,
+  "n": 1,
+  "magics": [
+   12710
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(L[U],P[U],l)"
+  ],
+  "rep_magic": 12710,
+  "rep_core": "do local i; local t,g,e; local I=U; for p=#I,6,-1 do I[p]= nil ; end ; local j=k-1; local S=b.D[j]; local l=S and S[6]==P and S[7]==b and S[2]==j and S[1]==12710 and S[4] and S[3]; local L=l and S[5]; local U; local H,W; if not l then H,W=V(26,3755440507,b,P,j,755162717); end ; do local G=o(L[6],P[6],l); if G>#P-8 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(L[U],P[U],l); U=U+1; end ; do local p=H(); if p>#P-8 then"
+ },
+ {
+  "cluster": 41,
+  "n": 1,
+  "magics": [
+   15637
+  ],
+  "features": [
+   "W:O=I(b,Q,G)",
+   "W:H=p[A][p[t]]",
+   "W:e=I(b,u,G)",
+   "W:N=p[g][p[l]]",
+   "W:L=p[U]+p[i]",
+   "J:+F",
+   "K:Q|G",
+   "K:u|G"
+  ],
+  "rep_magic": 15637,
+  "rep_core": "do local F,u,Q; local A,U,O,N,t,e,l,L,H,i,g; local n=k-1; local S=b.D[n]; local W=S and S[6]==P and S[7]==b and S[2]==n and S[1]==15637 and S[4] and S[3]; local d=W and S[5]; local B,j; if not W then B,j=V(8,2399554287,b,P,n,1817673946); end ; do local p=(W and o(d[7],P[7],W) or B()); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[O]=I(b,Q,G); end ; do p[H]=p[A][p[t]]; end ; do p[e]=I(b,u,G); end ; do p[N]=p[g][p[l]]; end ; do p[L]=p[U]+p[i]; end ; do k=k+F; end"
+ },
+ {
+  "cluster": 42,
+  "n": 1,
+  "magics": [
+   39745
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(u[k],P[k],I)",
+   "W:G=o[p[G]]",
+   "J:+1",
+   "J:+1",
+   "U:2",
+   "U:k",
+   "RET"
+  ],
+  "rep_magic": 39745,
+  "rep_core": "do local E=U; for p=#E,2,-1 do E[p]= nil ; end ; local O=k-1; local A=b.D[O]; local I=A and A[6]==P and A[7]==b and A[2]==O and A[1]==39745 and A[4] and A[3]; local u=I and A[5]; local k; local Q,U; if not I then Q,U=V(13,3245869742,b,P,O,3462135119); end ; do local G=o(u[2],P[2],I); if G>#P-4 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(u[k],P[k],I); k=k+1; end ; do local p=Q(); if p>#P-4 then F.f( nil ,0); end ; do o[p]= nil ; end ; do o[p]=Q(); k=k+1; end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[1]; local P=#o; if P==0 then return ; elseif P==1 then"
+ },
+ {
+  "cluster": 43,
+  "n": 1,
+  "magics": [
+   39660
+  ],
+  "features": [
+   "J:+F"
+  ],
+  "rep_magic": 39660,
+  "rep_core": "do local F; local I,u,Q; local N=k-1; local A=b.D[N]; local U=A and A[6]==P and A[7]==b and A[2]==N and A[1]==39660 and A[4] and A[3]; local t=U and A[5]; local e,O; if not U then e,O=V(8,674991193,b,P,N,2944788649); end ; do local p=o(P[2],t[2],U); F=p%2==0 and p/2 or -(p+1)/2; end ; do local p=e(); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[o[Q]]=p[o[I]]; end ; do if p[o[u]] then k=k+F; end"
+ },
+ {
+  "cluster": 44,
+  "n": 1,
+  "magics": [
+   61324
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=(U and o(P[O],t[O],U) or e())"
+  ],
+  "rep_magic": 61324,
+  "rep_core": "do local l,L,N,H; local i,Q,u,g,S,W; local A=U; for p=#A,12,-1 do A[p]= nil ; end ; local d=k-1; local j=b.D[d]; local U=j and j[6]==P and j[7]==b and j[2]==d and j[1]==61324 and j[4] and j[3]; local t=U and j[5]; local O; local e,n; if not U then e,n=V(11,3844829101,b,P,d,1204130275); end ; do local G=(U and o(P[7],t[7],U) or e()); if G>#P-9 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=(U and o(P[O],t[O],U) or e()); O=O+1; end ; do local p=(U and o(P[O],t[O],U) or e());"
+ },
+ {
+  "cluster": 45,
+  "n": 1,
+  "magics": [
+   34517
+  ],
+  "features": [
+   "W:F=p[E](N(o,1,o.n))",
+   "W:E==Q then u=A(1)",
+   "CALL"
+  ],
+  "rep_magic": 34517,
+  "rep_core": "do local E,I,F; local t=k-1; local k=b.D[t]; local U=k and k[6]==P and k[7]==b and k[2]==t and k[1]==34517 and k[4] and k[3]; local e=U and k[5]; local l,O; if not U then l,O=V(20,1462489846,b,P,t,527961208); end ; do local o=p[I]; p[F]=p[E](N(o,1,o.n)); if p[E]==Q then u=A(1); end"
+ },
+ {
+  "cluster": 46,
+  "n": 1,
+  "magics": [
+   32802
+  ],
+  "features": [
+   "W:S=O[e][1]",
+   "W:H=I(b,t,G)",
+   "W:L=p[l][p[g]]",
+   "W:i==Q then u=A(1)",
+   "J:+N",
+   "K:t|G",
+   "CALL"
+  ],
+  "rep_magic": 32802,
+  "rep_core": "do local t,e,N; local l,L,H,i,g,S; local U=U; for p=#U,11,-1 do U[p]= nil ; end ; local x=k-1; local j=b.D[x]; local W=j and j[6]==P and j[7]==b and j[2]==x and j[1]==32802 and j[4] and j[3]; local n=W and j[5]; local d,B; if not W then d,B=V(12,2574017643,b,P,x,246269626); end ; do local p=(W and o(P[3],n[3],W) or d()); if p~=1 or p>#P-5 then F.f( nil ,0); end ; do local p=(W and o(P[11],n[11],W) or d()); N=p%2==0 and p/2 or -(p+1)/2; end ; do p[S]=O[e][1]; end ; do p[H]=I(b,t,G); end ; do p[L]=p[l][p[g]]; end ; do p[i](p[U[2]]); if p[i]==Q then u=A(1); end ; do k=k+N; end"
+ },
+ {
+  "cluster": 47,
+  "n": 1,
+  "magics": [
+   10863
+  ],
+  "features": [
+   "W:F=p[I][E]"
+  ],
+  "rep_magic": 10863,
+  "rep_core": "do p[F]=p[I][E]; end"
+ },
+ {
+  "cluster": 48,
+  "n": 1,
+  "magics": [
+   40580
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=(U and o(P[t],N[t],U) or e())"
+  ],
+  "rep_magic": 40580,
+  "rep_core": "do local l,O,L,H; local i,u,Q,g,S,W; local A=U; for p=#A,12,-1 do A[p]= nil ; end ; local d=k-1; local j=b.D[d]; local U=j and j[6]==P and j[7]==b and j[2]==d and j[1]==40580 and j[4] and j[3]; local N=U and j[5]; local t; local e,n; if not U then e,n=V(1,2520183247,b,P,d,4148610837); end ; do local p=(U and o(P[5],N[5],U) or e()); O=p%2==0 and p/2 or -(p+1)/2; end ; do local G=(U and o(P[8],N[8],U) or e()); if G>#P-10 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=(U and o(P[t],N[t],U) or e()); t=t+1; end"
+ },
+ {
+  "cluster": 49,
+  "n": 1,
+  "magics": [
+   59993
+  ],
+  "features": [
+   "W:I=p[u]",
+   "J:+F"
+  ],
+  "rep_magic": 59993,
+  "rep_core": "do local F; local I,u,Q; local N=k-1; local A=b.D[N]; local U=A and A[6]==P and A[7]==b and A[2]==N and A[1]==59993 and A[4] and A[3]; local t=U and A[5]; local e,O; if not U then e,O=V(27,3483111249,b,P,N,932206719); end ; do local p=o(t[2],P[2],U); F=p%2==0 and p/2 or -(p+1)/2; end ; do local p=e(); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[I]=p[u]; end ; do if p[Q] then k=k+F; end"
+ },
+ {
+  "cluster": 50,
+  "n": 1,
+  "magics": [
+   30024
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=(U and o(t[O],P[O],U) or e())"
+  ],
+  "rep_magic": 30024,
+  "rep_core": "do local l,L,N,H; local Q,i,u,g,S,W; local A=U; for p=#A,12,-1 do A[p]= nil ; end ; local d=k-1; local j=b.D[d]; local U=j and j[6]==P and j[7]==b and j[2]==d and j[1]==30024 and j[4] and j[3]; local t=U and j[5]; local O; local e,n; if not U then e,n=V(5,2408974896,b,P,d,219580172); end ; do local G=(U and o(t[6],P[6],U) or e()); if G>#P-8 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=(U and o(t[O],P[O],U) or e()); O=O+1; end ; do local p=(U and o(t[O],P[O],U) or e()); O=O+1; N=p%2==0 and p/2 or -(p+1)/2; end"
+ },
+ {
+  "cluster": 51,
+  "n": 1,
+  "magics": [
+   5359
+  ],
+  "features": [
+   "W:1=o[p[1]]",
+   "W:2=o[p[2]]",
+   "W:H=p[i][1]",
+   "W:L=I(b,l,G)",
+   "W:g=I(b,e,G)",
+   "W:N==Q then u=A(1)",
+   "J:+O",
+   "K:l|G",
+   "K:e|G",
+   "CALL"
+  ],
+  "rep_magic": 5359,
+  "rep_core": "do local O,e,l; local L,N,H,i,g; local U=U; for p=#U,10,-1 do U[p]= nil ; end ; local d=k-1; local j=b.D[d]; local t=j and j[6]==P and j[7]==b and j[2]==d and j[1]==5359 and j[4] and j[3]; local S=t and j[5]; local W,n; if not t then W,n=V(7,3445100519,b,P,d,4198017825); end ; do local p=(t and o(S[2],P[2],t) or W()); O=p%2==0 and p/2 or -(p+1)/2; end ; do local p=(t and o(S[10],P[10],t) or W()); if p~=2 or p>#P-12 then F.f( nil ,0); end ; do G[p]= nil ; end ; do local p=U[9]; p[1]=o[p[1]]; p[2]=o[p[2]]; end ; do p[H]=p[i][1]; end ; do p[L]=I(b,l,G); end ; do p[g]=I(b,e,G); end ; do local o=U["
+ },
+ {
+  "cluster": 52,
+  "n": 1,
+  "magics": [
+   62039
+  ],
+  "features": [
+   "W:U=p[A]",
+   "W:e=p[N]",
+   "W:O=I(b,u,G)",
+   "W:t=I(b,Q,G)",
+   "J:+F",
+   "K:u|G",
+   "K:Q|G"
+  ],
+  "rep_magic": 62039,
+  "rep_core": "do local u,F,Q; local A,U,O,N,t,e; local i=k-1; local l=b.D[i]; local L=l and l[6]==P and l[7]==b and l[2]==i and l[1]==62039 and l[4] and l[3]; local g=L and l[5]; local S,H; if not L then S,H=V(14,3910193170,b,P,i,256207288); end ; do local p=(L and o(g[3],P[3],L) or S()); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[U]=p[A]; end ; do p[e]=p[N]; end ; do p[O]=I(b,u,G); end ; do p[t]=I(b,Q,G); end ; do k=k+F; end"
+ },
+ {
+  "cluster": 53,
+  "n": 1,
+  "magics": [
+   28449
+  ],
+  "features": [
+   "W:l=I(b,Q,G)",
+   "W:t=p[i][p[A]]",
+   "W:L=I(b,u,G)",
+   "W:N=p[H][p[e]]",
+   "W:U=p[O]+p[g]",
+   "J:+F",
+   "K:Q|G",
+   "K:u|G"
+  ],
+  "rep_magic": 28449,
+  "rep_core": "do local F,u,Q; local A,U,O,N,t,e,l,L,H,i,g; local n=k-1; local S=b.D[n]; local W=S and S[6]==P and S[7]==b and S[2]==n and S[1]==28449 and S[4] and S[3]; local d=W and S[5]; local B,j; if not W then B,j=V(23,131823714,b,P,n,1804521131); end ; do local p=(W and o(d[2],P[2],W) or B()); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[l]=I(b,Q,G); end ; do p[t]=p[i][p[A]]; end ; do p[L]=I(b,u,G); end ; do p[N]=p[H][p[e]]; end ; do p[U]=p[O]+p[g]; end ; do k=k+F; end"
+ },
+ {
+  "cluster": 54,
+  "n": 1,
+  "magics": [
+   40153
+  ],
+  "features": [
+   "W:A=p[Q]",
+   "W:U=I(b,u,G)",
+   "J:+F",
+   "K:u|G"
+  ],
+  "rep_magic": 40153,
+  "rep_core": "do local u,F; local Q,A,U; local e=k-1; local O=b.D[e]; local N=O and O[6]==P and O[7]==b and O[2]==e and O[1]==40153 and O[4] and O[3]; local l=N and O[5]; local L,t; if not N then L,t=V(20,323314872,b,P,e,3683452853); end ; do local p=o(P[6],l[6],N); F=p%2==0 and p/2 or -(p+1)/2; end ; do local p=L(); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[A]=p[Q]; end ; do p[U]=I(b,u,G); end ; do k=k+F; end"
+ },
+ {
+  "cluster": 55,
+  "n": 1,
+  "magics": [
+   56716
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(Q[k],P[k],u)",
+   "J:+1"
+  ],
+  "rep_magic": 56716,
+  "rep_core": "do local I; local E=U; for p=#E,3,-1 do E[p]= nil ; end ; local t=k-1; local U=b.D[t]; local u=U and U[6]==P and U[7]==b and U[2]==t and U[1]==56716 and U[4] and U[3]; local Q=u and U[5]; local k; local A,O; if not u then A,O=V(17,4137865329,b,P,t,256576786); end ; do local G=o(Q[2],P[2],u); if G>#P-4 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(Q[k],P[k],u); k=k+1; end ; do local p=A(); if p>#P-4 then F.f( nil ,0); end"
+ },
+ {
+  "cluster": 56,
+  "n": 1,
+  "magics": [
+   61948
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(U[k],P[k],A)",
+   "W:G=o[p[G]]",
+   "J:+1",
+   "J:+1"
+  ],
+  "rep_magic": 61948,
+  "rep_core": "do local E,I,u; local Q=U; for p=#Q,5,-1 do Q[p]= nil ; end ; local l=k-1; local N=b.D[l]; local A=N and N[6]==P and N[7]==b and N[2]==l and N[1]==61948 and N[4] and N[3]; local U=A and N[5]; local k; local O,t; if not A then O,t=V(2,1694767199,b,P,l,909366887); end ; do local G=o(U[5],P[5],A); if G>#P-7 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(U[k],P[k],A); k=k+1; end ; do local p=O(); if p>#P-7 then F.f( nil ,0); end ; do o[p]= nil ; end ; do o[p]=O(); k=k+1; end ; do local p=Q[4]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=Q[4]; local o,G,P=F.s(p[o[1]]),F.s(p[o[2]]),F"
+ },
+ {
+  "cluster": 57,
+  "n": 1,
+  "magics": [
+   5177
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(P[k],t[k],U)",
+   "W:G=o[p[G]]",
+   "W:I=p[O]()",
+   "W:I=p[O](p[o[1]])",
+   "W:I=p[O](p[o[1]],p[o[2]])",
+   "W:I=p[O](p[o[1]],p[o[2]],p[o[3]])",
+   "W:I=p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]])",
+   "W:I=p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o",
+   "W:I=p[O](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o",
+   "W:I=p[O](N(P,1,G))",
+   "J:+1",
+   "J:+1",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL"
+  ],
+  "rep_magic": 5177,
+  "rep_core": "do local I,O; local E=U; for p=#E,4,-1 do E[p]= nil ; end ; local H=k-1; local l=b.D[H]; local U=l and l[6]==P and l[7]==b and l[2]==H and l[1]==5177 and l[4] and l[3]; local t=U and l[5]; local k; local e,L; if not U then e,L=V(25,3668764283,b,P,H,3517883654); end ; do local G=o(P[4],t[4],U); if G>#P-6 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(P[k],t[k],U); k=k+1; end ; do local p=e(); if p>#P-6 then F.f( nil ,0); end ; do o[p]= nil ; end ; do o[p]=e(); k=k+1; end ; do local p=E[3]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[3]; local G=#o; if G==0 then p[I]=p[O](); el"
+ },
+ {
+  "cluster": 58,
+  "n": 1,
+  "magics": [
+   50462
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(P[k],O[k],U)",
+   "W:G=o[p[G]]",
+   "J:+1",
+   "J:+1",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "FN:t",
+   "FN:t"
+  ],
+  "rep_magic": 50462,
+  "rep_core": "do local I; local E=U; for p=#E,3,-1 do E[p]= nil ; end ; local L=k-1; local e=b.D[L]; local U=e and e[6]==P and e[7]==b and e[2]==L and e[1]==50462 and e[4] and e[3]; local O=U and e[5]; local k; local t,l; if not U then t,l=V(24,160047995,b,P,L,100389496); end ; do local G=o(P[2],O[2],U); if G>#P-4 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(P[k],O[k],U); k=k+1; end ; do local p=t(); if p>#P-4 then F.f( nil ,0); end ; do o[p]= nil ; end ; do o[p]=t(); k=k+1; end ; do local p=E[1]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=E[1]; local G=#o; if G==0 then p[I](); elseif G=="
+ },
+ {
+  "cluster": 59,
+  "n": 1,
+  "magics": [
+   11760
+  ],
+  "features": [
+   "J:+F[11]",
+   "K:F[10]|G",
+   "K:F[9]|G",
+   "K:F[16]|G",
+   "U:I(b,F[9"
+  ],
+  "rep_magic": 11760,
+  "rep_core": "do local Q,A,O,N,t,e,l,L,H,i,g,S,W,j,n,d; local F=U; for p=#F,21,-1 do F[p]= nil ; end ; local y=k-1; local U=b.D[y]; local B=U and U[6]==P and U[7]==b and U[2]==y and U[1]==11760 and U[4] and U[3]; local Z=B and U[5]; local R,x; if not B then R,x=V(24,1963716525,b,P,y,3187057241); end ; do local p=(B and o(P[11],Z[11],B) or R()); F[11]=p%2==0 and p/2 or -(p+1)/2; end ; do p[o[S]]=I(b,F[10],G); end ; do p[o[A]]=p[o[g]][p[o[i]]]; end ; do p[o[N]]=u[I(b,F[9],G)]; end ; do p[o[n]]=p[o[L]][p[o[O]]]; end ; do p[o[d]]=I(b,F[16],G); end ; do p[o[H]]=p[o[e]][p[o[t]]]; end ; do p[o[l]]=p[o[j]]==p[o[W]]"
+ },
+ {
+  "cluster": 60,
+  "n": 1,
+  "magics": [
+   6931
+  ],
+  "features": [
+   "W:o=nil"
+  ],
+  "rep_magic": 6931,
+  "rep_core": "do local g,S,i,W,j,n,d,B,x,y,H,Z,R,m,q,Y,w,r,K; local U=U; for p=#U,29,-1 do U[p]= nil ; end ; local z=k-1; local h=b.D[z]; local N=h and h[6]==P and h[7]==b and h[2]==z and h[1]==6931 and h[4] and h[3]; local l=N and h[5]; local e; local L,v; if not N then L,v=V(19,897366515,b,P,z,3376082366); end ; do local G=(N and o(P[12],l[12],N) or L()); if G*2>#P-14 then F.f( nil ,0); end ; do p[o]= nil ; end ; do local b=p[G]; if not b then b={};"
+ },
+ {
+  "cluster": 61,
+  "n": 1,
+  "magics": [
+   58909
+  ],
+  "features": [
+   "W:F={p[E]}"
+  ],
+  "rep_magic": 58909,
+  "rep_core": "do p[F]={p[E]}; end"
+ },
+ {
+  "cluster": 62,
+  "n": 1,
+  "magics": [
+   7280
+  ],
+  "features": [
+   "J:+F[5]",
+   "K:F[14]|G",
+   "K:F[15]|G"
+  ],
+  "rep_magic": 7280,
+  "rep_core": "do local u,Q,A,N,t,e,l,L,H,i,g,S,W; local F=U; for p=#F,19,-1 do F[p]= nil ; end ; local d=k-1; local U=b.D[d]; local j=U and U[6]==P and U[7]==b and U[2]==d and U[1]==7280 and U[4] and U[3]; local B=j and U[5]; local x,n; if not j then x,n=V(4,298052524,b,P,d,2542992388); end ; do local p=(j and o(B[6],P[6],j) or x()); F[5]=p%2==0 and p/2 or -(p+1)/2; end ; do p[o[A]]=O[F[9]][1]; end ; do p[o[i]]=I(b,F[14],G); end ; do p[o[t]]=I(b,F[15],G); end ; do p[o[g]]=p[o[u]][p[o[Q]]]; end ; do p[o[l]]=O[F[1]][1]; end ; do p[o[H]]=p[o[N]]*p[o[e]]; end ; do p[o[S]][p[o[L]]]=p[o[W]]; end ; do k=k+F[5]; en"
+ },
+ {
+  "cluster": 63,
+  "n": 1,
+  "magics": [
+   59819
+  ],
+  "features": [
+   "W:L=O[F[18]][1]",
+   "W:g=I(b,F[8],G)",
+   "W:H=I(b,F[13],G)",
+   "W:Q=p[S][p[W]]",
+   "W:A=O[F[5]][1]",
+   "W:l=p[N]*p[e]",
+   "J:+F[9]",
+   "K:F[8]|G",
+   "K:F[13]|G"
+  ],
+  "rep_magic": 59819,
+  "rep_core": "do local u,Q,A,N,t,e,l,L,H,i,g,S,W; local F=U; for p=#F,19,-1 do F[p]= nil ; end ; local d=k-1; local U=b.D[d]; local j=U and U[6]==P and U[7]==b and U[2]==d and U[1]==59819 and U[4] and U[3]; local B=j and U[5]; local x,n; if not j then x,n=V(23,2904499437,b,P,d,4211256022); end ; do local p=(j and o(P[10],B[10],j) or x()); F[9]=p%2==0 and p/2 or -(p+1)/2; end ; do p[L]=O[F[18]][1]; end ; do p[g]=I(b,F[8],G); end ; do p[H]=I(b,F[13],G); end ; do p[Q]=p[S][p[W]]; end ; do p[A]=O[F[5]][1]; end ; do p[l]=p[N]*p[e]; end ; do p[i][p[u]]=p[t]; end ; do k=k+F[9]; end"
+ },
+ {
+  "cluster": 64,
+  "n": 1,
+  "magics": [
+   43077
+  ],
+  "features": [
+   "W:g=O[e][1]",
+   "W:l=I(b,t,G)",
+   "W:i=p[H][p[S]]",
+   "W:L==Q then u=A(1)",
+   "J:+N",
+   "K:t|G",
+   "CALL"
+  ],
+  "rep_magic": 43077,
+  "rep_core": "do local t,N,e; local l,L,H,i,g,S; local U=U; for p=#U,11,-1 do U[p]= nil ; end ; local x=k-1; local j=b.D[x]; local W=j and j[6]==P and j[7]==b and j[2]==x and j[1]==43077 and j[4] and j[3]; local n=W and j[5]; local d,B; if not W then d,B=V(14,1823035309,b,P,x,2092119775); end ; do local p=(W and o(P[4],n[4],W) or d()); N=p%2==0 and p/2 or -(p+1)/2; end ; do local p=(W and o(P[11],n[11],W) or d()); if p~=1 or p>#P-13 then F.f( nil ,0); end ; do p[g]=O[e][1]; end ; do p[l]=I(b,t,G); end ; do p[i]=p[H][p[S]]; end ; do p[L](p[U[10]]); if p[L]==Q then u=A(1); end ; do k=k+N; end"
+ },
+ {
+  "cluster": 65,
+  "n": 1,
+  "magics": [
+   34953
+  ],
+  "features": [
+   "W:Q=p[I]",
+   "J:+F"
+  ],
+  "rep_magic": 34953,
+  "rep_core": "do local F; local I,u,Q; local N=k-1; local A=b.D[N]; local U=A and A[6]==P and A[7]==b and A[2]==N and A[1]==34953 and A[4] and A[3]; local t=U and A[5]; local e,O; if not U then e,O=V(11,3817182827,b,P,N,1240783768); end ; do local p=o(t[5],P[5],U); F=p%2==0 and p/2 or -(p+1)/2; end ; do local p=e(); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[Q]=p[I]; end ; do if p[u] then k=k+F; end"
+ },
+ {
+  "cluster": 66,
+  "n": 1,
+  "magics": [
+   28332
+  ],
+  "features": [
+   "W:o=nil",
+   "K:p[3]|G",
+   "U:6",
+   "U:7",
+   "U:2",
+   "U:1",
+   "U:4",
+   "U:3",
+   "U:5"
+  ],
+  "rep_magic": 28332,
+  "rep_core": "do local p=U; for o=#p,4,-1 do p[o]= nil ; end ; local U=k-1; local u=b.D[U]; local Q=u and u[6]==P and u[7]==b and u[2]==U and u[1]==28332 and u[4] and u[3]; local O=Q and u[5]; local N,A; if not Q then N,A=V(4,2939886616,b,P,U,3025943310); end ; do local P=p[1]; local o=o(I(b,p[3],G),P); if o<1 or o>b.oI or l(P,o)~=p[2] then E= false ; F.f( nil ,0); end"
+ },
+ {
+  "cluster": 67,
+  "n": 1,
+  "magics": [
+   21109
+  ],
+  "features": [
+   "W:g=I(b,u,G)",
+   "W:A=p[l][p[L]]",
+   "W:U=I(b,Q,G)",
+   "W:H=p[e][p[N]]",
+   "W:t=p[O]+p[i]",
+   "J:+F",
+   "K:u|G",
+   "K:Q|G"
+  ],
+  "rep_magic": 21109,
+  "rep_core": "do local u,F,Q; local A,U,O,N,t,e,l,L,H,i,g; local n=k-1; local S=b.D[n]; local W=S and S[6]==P and S[7]==b and S[2]==n and S[1]==21109 and S[4] and S[3]; local d=W and S[5]; local B,j; if not W then B,j=V(10,3668496106,b,P,n,1474926437); end ; do local p=(W and o(d[6],P[6],W) or B()); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[g]=I(b,u,G); end ; do p[A]=p[l][p[L]]; end ; do p[U]=I(b,Q,G); end ; do p[H]=p[e][p[N]]; end ; do p[t]=p[O]+p[i]; end ; do k=k+F; end"
+ },
+ {
+  "cluster": 68,
+  "n": 1,
+  "magics": [
+   20959
+  ],
+  "features": [
+   "W:N=#p[U]",
+   "W:A=I(b,u,G)",
+   "W:Q=p[t]~=p[O]",
+   "J:+F",
+   "K:u|G"
+  ],
+  "rep_magic": 20959,
+  "rep_core": "do local u,F; local Q,A,U,O,N,t; local H=k-1; local e=b.D[H]; local l=e and e[6]==P and e[7]==b and e[2]==H and e[1]==20959 and e[4] and e[3]; local i=l and e[5]; local g,L; if not l then g,L=V(25,3276853098,b,P,H,209552850); end ; do local p=o(i[9],P[9],l); F=p%2==0 and p/2 or -(p+1)/2; end ; do local p=g(); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[N]=#p[U]; end ; do p[A]=I(b,u,G); end ; do p[Q]=p[t]~=p[O]; end ; do k=k+F; end"
+ },
+ {
+  "cluster": 69,
+  "n": 1,
+  "magics": [
+   30363
+  ],
+  "features": [
+   "W:E={}"
+  ],
+  "rep_magic": 30363,
+  "rep_core": "do p[E]={}; end"
+ },
+ {
+  "cluster": 70,
+  "n": 1,
+  "magics": [
+   19941
+  ],
+  "features": [
+   "W:o=nil",
+   "K:p[1]|G",
+   "U:6",
+   "U:7",
+   "U:2",
+   "U:1",
+   "U:4",
+   "U:3",
+   "U:5"
+  ],
+  "rep_magic": 19941,
+  "rep_core": "do local p=U; for o=#p,4,-1 do p[o]= nil ; end ; local U=k-1; local u=b.D[U]; local Q=u and u[6]==P and u[7]==b and u[2]==U and u[1]==19941 and u[4] and u[3]; local O=Q and u[5]; local N,A; if not Q then N,A=V(29,922293279,b,P,U,1628425072); end ; do local P=p[2]; local o=o(I(b,p[1],G),P); if o<1 or o>b.oI or l(P,o)~=p[3] then E= false ; F.f( nil ,0); end"
+ },
+ {
+  "cluster": 71,
+  "n": 1,
+  "magics": [
+   11171
+  ],
+  "features": [
+   "W:N=#p[Q]",
+   "W:O=I(b,u,G)",
+   "W:t=p[A]~=p[U]",
+   "J:+F",
+   "K:u|G"
+  ],
+  "rep_magic": 11171,
+  "rep_core": "do local F,u; local Q,A,U,O,N,t; local H=k-1; local e=b.D[H]; local l=e and e[6]==P and e[7]==b and e[2]==H and e[1]==11171 and e[4] and e[3]; local i=l and e[5]; local g,L; if not l then g,L=V(27,2316146121,b,P,H,3837131653); end ; do local p=o(P[2],i[2],l); F=p%2==0 and p/2 or -(p+1)/2; end ; do local p=g(); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[N]=#p[Q]; end ; do p[O]=I(b,u,G); end ; do p[t]=p[A]~=p[U]; end ; do k=k+F; end"
+ },
+ {
+  "cluster": 72,
+  "n": 1,
+  "magics": [
+   61516
+  ],
+  "features": [
+   "J:+F[15]",
+   "K:F[9]|G",
+   "K:F[5]|G"
+  ],
+  "rep_magic": 61516,
+  "rep_core": "do local u,Q,A,N,t,e,l,L,H,i,g,S,W; local F=U; for p=#F,19,-1 do F[p]= nil ; end ; local d=k-1; local U=b.D[d]; local j=U and U[6]==P and U[7]==b and U[2]==d and U[1]==61516 and U[4] and U[3]; local B=j and U[5]; local x,n; if not j then x,n=V(6,2210950849,b,P,d,4042172019); end ; do local p=(j and o(B[16],P[16],j) or x()); F[15]=p%2==0 and p/2 or -(p+1)/2; end ; do p[o[u]]=O[F[6]][1]; end ; do p[o[A]]=I(b,F[9],G); end ; do p[o[S]]=I(b,F[5],G); end ; do p[o[N]]=p[o[L]][p[o[l]]]; end ; do p[o[H]]=O[F[14]][1]; end ; do p[o[e]]=p[o[Q]]*p[o[g]]; end ; do p[o[W]][p[o[t]]]=p[o[i]]; end ; do k=k+F[15"
+ },
+ {
+  "cluster": 73,
+  "n": 1,
+  "magics": [
+   28198
+  ],
+  "features": [
+   "W:L=O[e][1]",
+   "W:i=I(b,t,G)",
+   "W:S=p[l][p[g]]",
+   "W:H==Q then u=A(1)",
+   "J:+N",
+   "K:t|G",
+   "CALL"
+  ],
+  "rep_magic": 28198,
+  "rep_core": "do local t,e,N; local l,L,H,i,g,S; local U=U; for p=#U,11,-1 do U[p]= nil ; end ; local x=k-1; local j=b.D[x]; local W=j and j[6]==P and j[7]==b and j[2]==x and j[1]==28198 and j[4] and j[3]; local n=W and j[5]; local d,B; if not W then d,B=V(18,914424784,b,P,x,2347221669); end ; do local p=(W and o(P[10],n[10],W) or d()); N=p%2==0 and p/2 or -(p+1)/2; end ; do local p=(W and o(P[11],n[11],W) or d()); if p~=1 or p>#P-13 then F.f( nil ,0); end ; do p[L]=O[e][1]; end ; do p[i]=I(b,t,G); end ; do p[S]=p[l][p[g]]; end ; do p[H](p[U[10]]); if p[H]==Q then u=A(1); end ; do k=k+N; end"
+ },
+ {
+  "cluster": 74,
+  "n": 1,
+  "magics": [
+   16607
+  ],
+  "features": [
+   "W:N=#p[t]",
+   "W:U=I(b,u,G)",
+   "W:O=p[A]~=p[Q]",
+   "J:+F",
+   "K:u|G"
+  ],
+  "rep_magic": 16607,
+  "rep_core": "do local F,u; local Q,A,U,O,N,t; local H=k-1; local e=b.D[H]; local l=e and e[6]==P and e[7]==b and e[2]==H and e[1]==16607 and e[4] and e[3]; local i=l and e[5]; local g,L; if not l then g,L=V(24,3912865628,b,P,H,2378366950); end ; do local p=o(P[2],i[2],l); F=p%2==0 and p/2 or -(p+1)/2; end ; do local p=g(); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[N]=#p[t]; end ; do p[U]=I(b,u,G); end ; do p[O]=p[A]~=p[Q]; end ; do k=k+F; end"
+ },
+ {
+  "cluster": 75,
+  "n": 1,
+  "magics": [
+   4891
+  ],
+  "features": [
+   "W:U=p[A]",
+   "W:Q=I(b,u,G)",
+   "J:+F",
+   "K:u|G"
+  ],
+  "rep_magic": 4891,
+  "rep_core": "do local u,F; local Q,A,U; local e=k-1; local O=b.D[e]; local N=O and O[6]==P and O[7]==b and O[2]==e and O[1]==4891 and O[4] and O[3]; local l=N and O[5]; local L,t; if not N then L,t=V(26,859351138,b,P,e,1046447780); end ; do local p=o(P[6],l[6],N); F=p%2==0 and p/2 or -(p+1)/2; end ; do local p=L(); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[U]=p[A]; end ; do p[Q]=I(b,u,G); end ; do k=k+F; end"
+ },
+ {
+  "cluster": 76,
+  "n": 1,
+  "magics": [
+   20007
+  ],
+  "features": [
+   "W:o=nil",
+   "W:6==P and p[7]==b and p[2]==k and p[1]==200",
+   "J:-1"
+  ],
+  "rep_magic": 20007,
+  "rep_core": "do local p=U; for o=#p,1,-1 do p[o]= nil ; end ; local k=k-1; local p=b.D[k]; local o=p and p[6]==P and p[7]==b and p[2]==k and p[1]==20007 and p[4] and p[3]; local I=o and p[5]; local u,I; if not o then u,I=V(9,68301855,b,P,k,4230756459); end ; do E= false ; if B[F.Z() or m] then q(); end"
+ },
+ {
+  "cluster": 77,
+  "n": 1,
+  "magics": [
+   42334
+  ],
+  "features": [
+   "W:o=nil",
+   "W:6==P and p[7]==b and p[2]==k and p[1]==423",
+   "J:-1"
+  ],
+  "rep_magic": 42334,
+  "rep_core": "do local p=U; for o=#p,1,-1 do p[o]= nil ; end ; local k=k-1; local p=b.D[k]; local o=p and p[6]==P and p[7]==b and p[2]==k and p[1]==42334 and p[4] and p[3]; local I=o and p[5]; local u,I; if not o then u,I=V(28,381654754,b,P,k,3735076230); end ; do E= false ; if B[F.Z() or m] then q(); end"
+ },
+ {
+  "cluster": 78,
+  "n": 1,
+  "magics": [
+   56223
+  ],
+  "features": [
+   "W:o=nil",
+   "K:p[2]|G",
+   "U:6",
+   "U:7",
+   "U:2",
+   "U:1",
+   "U:4",
+   "U:3",
+   "U:5"
+  ],
+  "rep_magic": 56223,
+  "rep_core": "do local p=U; for o=#p,4,-1 do p[o]= nil ; end ; local U=k-1; local u=b.D[U]; local Q=u and u[6]==P and u[7]==b and u[2]==U and u[1]==56223 and u[4] and u[3]; local O=Q and u[5]; local N,A; if not Q then N,A=V(23,3106275852,b,P,U,4237553627); end ; do local P=p[3]; local o=o(I(b,p[2],G),P); if o<1 or o>b.oI or l(P,o)~=p[1] then E= false ; F.f( nil ,0); end"
+ },
+ {
+  "cluster": 79,
+  "n": 1,
+  "magics": [
+   15367
+  ],
+  "features": [
+   "W:O=p[U]",
+   "W:N=p[Q]",
+   "W:A=I(b,u,G)",
+   "J:+F",
+   "K:u|G"
+  ],
+  "rep_magic": 15367,
+  "rep_core": "do local u,F; local Q,A,U,O,N; local L=k-1; local t=b.D[L]; local e=t and t[6]==P and t[7]==b and t[2]==L and t[1]==15367 and t[4] and t[3]; local H=e and t[5]; local i,l; if not e then i,l=V(28,2577480437,b,P,L,3955165246); end ; do local p=o(P[6],H[6],e); F=p%2==0 and p/2 or -(p+1)/2; end ; do local p=i(); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[O]=p[U]; end ; do p[N]=p[Q]; end ; do p[A]=I(b,u,G); end ; do k=k+F; end"
+ },
+ {
+  "cluster": 80,
+  "n": 1,
+  "magics": [
+   56082
+  ],
+  "features": [
+   "J:+F[4]",
+   "K:F[7]|G",
+   "K:F[12]|G",
+   "K:F[10]|G",
+   "U:I(b,F[12"
+  ],
+  "rep_magic": 56082,
+  "rep_core": "do local Q,A,O,N,t,e,l,L,H,i,g,S,W,j,n,d; local F=U; for p=#F,21,-1 do F[p]= nil ; end ; local y=k-1; local U=b.D[y]; local B=U and U[6]==P and U[7]==b and U[2]==y and U[1]==56082 and U[4] and U[3]; local Z=B and U[5]; local R,x; if not B then R,x=V(27,1943509692,b,P,y,3416105019); end ; do local p=(B and o(P[5],Z[5],B) or R()); F[4]=p%2==0 and p/2 or -(p+1)/2; end ; do p[o[t]]=I(b,F[7],G); end ; do p[o[n]]=p[o[l]][p[o[S]]]; end ; do p[o[N]]=u[I(b,F[12],G)]; end ; do p[o[H]]=p[o[j]][p[o[i]]]; end ; do p[o[W]]=I(b,F[10],G); end ; do p[o[A]]=p[o[O]][p[o[d]]]; end ; do p[o[g]]=p[o[Q]]==p[o[e]]; e"
+ },
+ {
+  "cluster": 81,
+  "n": 1,
+  "magics": [
+   15869
+  ],
+  "features": [
+   "W:e=p[t]",
+   "W:O=p[N]",
+   "W:U=I(b,u,G)",
+   "W:A=I(b,Q,G)",
+   "J:+F",
+   "K:u|G",
+   "K:Q|G"
+  ],
+  "rep_magic": 15869,
+  "rep_core": "do local F,u,Q; local A,U,O,N,t,e; local i=k-1; local l=b.D[i]; local L=l and l[6]==P and l[7]==b and l[2]==i and l[1]==15869 and l[4] and l[3]; local g=L and l[5]; local S,H; if not L then S,H=V(21,1353037977,b,P,i,3874079770); end ; do local p=(L and o(P[6],g[6],L) or S()); F=p%2==0 and p/2 or -(p+1)/2; end ; do p[e]=p[t]; end ; do p[O]=p[N]; end ; do p[U]=I(b,u,G); end ; do p[A]=I(b,Q,G); end ; do k=k+F; end"
+ },
+ {
+  "cluster": 82,
+  "n": 1,
+  "magics": [
+   10502
+  ],
+  "features": [
+   "W:o=nil",
+   "W:G=o(P[U],l[U],e)",
+   "W:G=o[p[G]]",
+   "W:O=p[t]()",
+   "W:O=p[t](p[o[1]])",
+   "W:O=p[t](p[o[1]],p[o[2]])",
+   "W:O=p[t](p[o[1]],p[o[2]],p[o[3]])",
+   "W:O=p[t](p[o[1]],p[o[2]],p[o[3]],p[o[4]])",
+   "W:O=p[t](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o",
+   "W:O=p[t](p[o[1]],p[o[2]],p[o[3]],p[o[4]],p[o",
+   "W:O=p[t](N(P,1,G))",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL",
+   "CALL"
+  ],
+  "rep_magic": 10502,
+  "rep_core": "do local O,H,i,t; local I=U; for p=#I,6,-1 do I[p]= nil ; end ; local W=k-1; local g=b.D[W]; local e=g and g[6]==P and g[7]==b and g[2]==W and g[1]==10502 and g[4] and g[3]; local l=e and g[5]; local U; local L,S; if not e then L,S=V(19,2776061304,b,P,W,3553819039); end ; do local G=o(P[6],l[6],e); if G>#P-8 then F.f( nil ,0); end ; do p[o]= nil ; end ; do p[G]=o(P[U],l[U],e); U=U+1; end ; do local p=L(); if p>#P-8 then F.f( nil ,0); end ; do o[p]= nil ; end ; do o[p]=L(); U=U+1; end ; do local p=I[5]; for G=1,#p do p[G]=o[p[G]]; end ; end ; do local o=I[5]; local G=#o; if G==0 then p[O]=p[t]("
+ }
+]
