@@ -73,6 +73,12 @@ class LiftError(Exception):
     pass
 
 
+# proto pid -> set of wrapped-constant cell indices that are WRITTEN
+# somewhere in that proto (two-pass: pass 1 collects, pass 2 renders
+# reads of those cells as K{n}[1] accesses instead of literals)
+WRITTEN = {}
+
+
 class Exec:
     """Symbolic executor of one instruction's handler core."""
 
@@ -263,7 +269,7 @@ class Exec:
         except (LiftError, TypeError, ValueError, IndexError) as e:
             # fault-tolerant per-statement recovery: skip to the next ';'
             self.emit = self.emit[:mark]
-            self.emit.append(f'VMSTMT{self.ins["magic"]}_{self.pc}')
+            self.emit.append(f'VMSTMT{self.ins["magic"]}_{self.pc} = nil')
             while self.i < len(self.toks) and self.toks[self.i] != ';':
                 self.i += 1
         return True
@@ -335,6 +341,7 @@ class Exec:
 
     def if_(self):
         self.eat('if')
+        k0 = self.k
         branches = []
         cond = self.eval_static(self.exp())
         self.eat('then')
@@ -342,7 +349,9 @@ class Exec:
         self.depth += 1
         self.stmts()
         self.depth -= 1
-        branches.append((cond, self.emit[mark:]))
+        kb = self.k
+        self.k = k0
+        branches.append((cond, self.emit[mark:], kb))
         self.emit = self.emit[:mark]
         while self.at('elseif'):
             self.eat('elseif')
@@ -352,9 +361,12 @@ class Exec:
             self.depth += 1
             self.stmts()
             self.depth -= 1
-            branches.append((c2, self.emit[m2:]))
+            kb = self.k
+            self.k = k0
+            branches.append((c2, self.emit[m2:], kb))
             self.emit = self.emit[:m2]
         els = None
+        ke = k0
         if self.at('else'):
             self.eat('else')
             m3 = len(self.emit)
@@ -362,9 +374,11 @@ class Exec:
             self.stmts()
             self.depth -= 1
             els = self.emit[m3:]
+            ke = self.k
+            self.k = k0
             self.emit = self.emit[:m3]
         self.eat('end')
-        self.resolve_if(branches, els)
+        self.resolve_if(branches, els, k0, ke)
 
     def cond_static(self, cond):
         """True/False if cond is a decidable immediate."""
@@ -395,12 +409,14 @@ class Exec:
         except TypeError:
             return None
 
-    def resolve_if(self, branches, els):
+    def resolve_if(self, branches, els, k0=0, ke=None):
         # statically decidable chain?
-        for cond, body in branches:
+        for cond, body, kb in branches:
             sv = self.cond_static(cond)
             if sv is True:
                 self.emit.extend(b for b in body if b != 'PLUMBING')
+                if kb != k0:
+                    self.emit.append(f'goto L{kb}')
                 return
             if sv is False:
                 continue
@@ -408,10 +424,12 @@ class Exec:
         # emit as real conditional -- keep only meaningful statements
         out = []
         first = True
-        for cond, body in branches:
+        for cond, body, kb in branches:
             ctext = self.render(cond)
             if ctext == 'true':
                 self.emit.extend(b for b in body if b != 'PLUMBING')
+                if kb != k0:
+                    self.emit.append(f'goto L{kb}')
                 return
             if ctext == 'false':
                 continue
@@ -419,16 +437,34 @@ class Exec:
                     or b == 'break' or b.startswith('while')
                     or b.startswith('if ')]
             if not keep:
+                # branch with no emitted body: it still diverges control
+                # when it updated k -- that is the conditional JUMP
+                if kb != k0:
+                    out.append(('elseif ' if not first else 'if ') + ctext
+                               + ' then\ngoto L' + str(kb))
+                    first = False
                 continue
-            out.append(('elseif ' if not first else 'if ') + ctext +
-                       ' then\n' + '\n'.join(keep))
+            # branch with a real body: run it, and jump to the branch's
+            # own continuation if it diverges from the fallthrough k0
+            body2 = list(keep)
+            if kb != k0 and not body2[-1].startswith(('goto', 'return')) \
+                    and body2[-1] != 'break':
+                body2.append(f'goto L{kb}')
+            out.append(('elseif ' if not first else 'if ') + ctext
+                       + ' then\n' + '\n'.join(body2))
             first = False
         if els:
             keep = [b for b in els if b.startswith(('goto', 'r', 'return'))
                     or b == 'break' or b.startswith('while')
                     or b.startswith('if ')]
             if keep:
-                out.append('else\n' + '\n'.join(keep))
+                body2 = list(keep)
+                if ke is not None and ke != k0 and not body2[-1].startswith(
+                        ('goto', 'return')) and body2[-1] != 'break':
+                    body2.append(f'goto L{ke}')
+                out.append('else\n' + '\n'.join(body2))
+            elif ke is not None and ke != k0:
+                out.append('else\ngoto L' + str(ke))
         if out:
             self.emit.append('\n'.join(out) + '\nend')
 
@@ -554,6 +590,12 @@ class Exec:
                 or txt.startswith('P()') or txt.startswith('V()'))
 
     def assign(self, lhs, rhs):
+        # wrapped-constant cell write: O[E][1] = value  ->  K{E}[1] = value
+        if isinstance(lhs, tuple) and lhs[0] == 'oconst1':
+            x = lhs[1]
+            WRITTEN.setdefault(self.p['pid'], set()).add(x)
+            self.emit.append(f'K{x}[1] = {self.render(rhs)}')
+            return
         # k bookkeeping
         if isinstance(lhs, tuple) and lhs[0] == 'name' and lhs[1] == 'k':
             if isinstance(rhs, tuple) and rhs[0] == 'bin' and rhs[1] == '+' \
@@ -797,11 +839,14 @@ class Exec:
             if 0 < i <= len(node[1]):
                 return ('listitem', node, i)
             return ('scr', 'L', i)
-        # O-const wrapper: O[E][1] -> the const literal itself
+        # O-const wrapper: O[E][1] is a wrapped-constant CELL access.
+        # Reads resolve to the constant (inlined, or K{n}[1] when the cell
+        # is written somewhere in the proto); assignment targets keep the
+        # cell form so the write lands in the wrapper table.
         if isinstance(node, tuple) and node[0] == 'oconst' \
                 and isinstance(idx, tuple) and idx[0] == 'imm' \
                 and int(idx[1]) == 1:
-            return ('imm', self.konst(node[1]))
+            return ('oconst1', node[1])
         # pair base indexing: PAIR[1] -> mode, PAIR[2] -> index
         if isinstance(node, tuple) and node[0] == 'pair' \
                 and isinstance(idx, tuple) and idx[0] == 'imm':
@@ -967,6 +1012,13 @@ class Exec:
             if isinstance(v, str):
                 return v  # pre-rendered (const literal)
             return repr(v) if not float(v).is_integer() else str(int(v))
+        if k == 'raw':
+            return str(int(node[1]))
+        if k == 'oconst1':
+            x = int(node[1])
+            if x in WRITTEN.get(self.p['pid'], set()):
+                return f'K{x}[1]'
+            return self.konst(x)
         if k == 'idx':
             return f'r{int(node[1])}'
         if k == 'reg':
@@ -1076,14 +1128,13 @@ def lift_ins(proto, ins, spec):
         ex.run()
     except Exception as e:
         ex.err = f'{type(e).__name__}: {e}'
-        ex.emit.append(f'VMRAW{ins["magic"]}_P{ins["pc"]}')
+        ex.emit.append(f'VMRAW{ins["magic"]}_P{ins["pc"]} = nil')
     return ex
 
 
-def main():
+def one_pass():
     out_lines = []
     ir = []
-    nerr = 0
     for p in prog['protos']:
         name = p['name'].replace('.', '_')
         out_lines.append(f'local function P_{name}(env, ...)')
@@ -1095,12 +1146,10 @@ def main():
             spec = SPECS.get(str(ins['magic']))
             if spec is None or 'error' in spec:
                 ex = Exec(p, ins, {'readprog': [], 'core': '', 'scratch': []})
-                ex.emit.append(f'VMRAW{ins["magic"]}_P{ins["pc"]}')
+                ex.emit.append(f'VMRAW{ins["magic"]}_P{ins["pc"]} = nil')
                 ex.err = 'no spec'
             else:
                 ex = lift_ins(p, ins, spec)
-            if ex.err:
-                nerr += 1
             stmts = [s for s in ex.emit if s and s != 'PLUMBING']
             irp.append({'pc': ins['pc'], 'magic': ins['magic'],
                         'stmts': stmts, 'err': ex.err})
@@ -1112,7 +1161,20 @@ def main():
                     out_lines.append(f'        {ln}')
         out_lines.append('end')
         out_lines.append('')
-        ir.append({'pid': p['pid'], 'name': p['name'], 'ins': irp})
+        ir.append({'pid': p['pid'], 'name': p['name'], 'ins': irp,
+                   'cells': sorted(WRITTEN.get(p['pid'], set()))})
+    return out_lines, ir
+
+
+def main():
+    # pass 1: collect wrapped-constant cells that are written (side effect
+    # of the assign() oconst1 branch); pass 2 re-renders reads of those
+    # cells as K{n}[1] accesses
+    global WRITTEN
+    WRITTEN = {}
+    one_pass()
+    ncells = sum(len(v) for v in WRITTEN.values())
+    out_lines, ir = one_pass()
     src = '\n'.join(out_lines)
     (ROOT / 'work' / 'luaq' / 'lifted2.luau').write_text(src)
     json.dump(ir, open(D / 'lifted_ir.json', 'w'), indent=1)
@@ -1120,7 +1182,8 @@ def main():
     errs = sum(1 for x in ir for i in x['ins'] if i['err'])
     empty = sum(1 for x in ir for i in x['ins'] if not i['stmts'])
     print(f'wrote lifted2.luau: {len(src)} bytes; {total} instructions, '
-          f'{errs} errors, {empty} empty (no-op)')
+          f'{errs} errors, {empty} empty (no-op), '
+          f'{len(WRITTEN)} protos with {ncells} written cells')
     if errs:
         from collections import Counter
         c = Counter(i['magic'] for x in ir for i in x['ins'] if i['err'])

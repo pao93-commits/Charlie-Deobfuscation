@@ -235,15 +235,17 @@ local function P_root_1(env, ...)
     ::L112::
         r5 = table.pack(r30(r28))
     ::L113::
-        r33 = r5[?('raw', 1)]
+        r33 = r5[1]
     ::L114::
-        r31 = r5[?('raw', 2)]
+        r31 = r5[2]
     ::L115::
         r33 = not r33
     ::L116::
         r5 = r33
     ::L117::
+        if r33 then
         goto L131
+        end
     ::L118::
         goto L126
     ::L121::
@@ -261,7 +263,9 @@ local function P_root_1(env, ...)
     ::L128::
         goto L131
     ::L129::
+        if not r5 then
         goto L124
+        end
     ::L130::
         goto L119
     ::L132::
@@ -275,7 +279,9 @@ local function P_root_1_1(env, ...)
     ::L1::
         r1 = not r2
     ::L2::
+        if not r1 then
         goto L4
+        end
     ::L3::
         goto L5
     ::L4::
@@ -485,19 +491,21 @@ end
 local function P_root_1_2_1(env, ...)
     local r1, r2, r3, r4, r5, r6, r7, r8
     ::L1::
-        r4 = 1
+        r4 = K1[1]
     ::L2::
         r3 = 1
     ::L3::
         r1 = r4 >= r3
     ::L4::
-        1 = r1
+        K1[1] = r1
     ::L5::
         r4 = 3971
     ::L6::
         r3 = r2 >= r4
     ::L7::
+        if not r3 then
         goto L12
+        end
     ::L8::
         goto L14
     ::L9::
@@ -517,13 +525,13 @@ end
 local function P_root_1_2_2(env, ...)
     local r1, r2, r3, r4, r5, r6, r7, r8
     ::L1::
-        r5 = 1
+        r5 = K1[1]
     ::L2::
         r7 = 1
     ::L3::
         r1 = r5 >= r7
     ::L4::
-        1 = r1
+        K1[1] = r1
     ::L5::
         r1 = nil
     ::L6::
@@ -695,13 +703,13 @@ end
 local function P_root_1_3_1(env, ...)
     local r1, r2, r3, r4, r5, r6, r7, r8
     ::L3::
-        r6 = 1
+        r6 = K1[1]
     ::L4::
         r4 = 1
     ::L5::
         r8 = r6 >= r4
     ::L6::
-        1 = r8
+        K1[1] = r8
     ::L7::
         r8 = "value"
     ::L8::
@@ -719,13 +727,13 @@ end
 local function P_root_1_3_2(env, ...)
     local r1, r2, r3, r4, r5, r6, r7, r8
     ::L3::
-        r5 = 1
+        r5 = K1[1]
     ::L4::
         r7 = 1
     ::L5::
         r4 = r5 >= r7
     ::L6::
-        1 = r4
+        K1[1] = r4
     ::L7::
         r4 = "value"
     ::L8::
@@ -747,13 +755,13 @@ local function P_root_1_3_3(env, ...)
     ::L3::
         return 
     ::L4::
-        r6 = 1
+        r6 = K1[1]
     ::L5::
         r1 = 1
     ::L6::
         r2 = r6 >= r1
     ::L7::
-        1 = r2
+        K1[1] = r2
     ::L8::
         r2 = "value"
     ::L9::
@@ -769,13 +777,13 @@ end
 local function P_root_1_3_4(env, ...)
     local r1, r2, r3, r4, r5, r6, r7, r8
     ::L3::
-        r2 = 1
+        r2 = K1[1]
     ::L4::
         r7 = 1
     ::L5::
         r6 = r2 >= r7
     ::L6::
-        1 = r6
+        K1[1] = r6
     ::L7::
         r6 = "value"
     ::L8::
@@ -797,13 +805,13 @@ local function P_root_1_3_5(env, ...)
     ::L3::
         return 
     ::L4::
-        r6 = 1
+        r6 = K1[1]
     ::L5::
         r4 = 1
     ::L6::
         r2 = r6 >= r4
     ::L7::
-        1 = r2
+        K1[1] = r2
     ::L8::
         r2 = "value"
     ::L9::
@@ -823,13 +831,13 @@ local function P_root_1_3_6(env, ...)
     ::L3::
         return 
     ::L4::
-        r4 = 1
+        r4 = K1[1]
     ::L5::
         r2 = 1
     ::L6::
         r7 = r4 >= r2
     ::L7::
-        1 = r7
+        K1[1] = r7
     ::L8::
         r7 = "value"
     ::L9::
@@ -845,13 +853,13 @@ end
 local function P_root_1_3_7(env, ...)
     local r1, r2, r3, r4, r5, r6, r7, r8
     ::L3::
-        r3 = 1
+        r3 = K1[1]
     ::L4::
         r8 = 1
     ::L5::
         r7 = r3 >= r8
     ::L6::
-        1 = r7
+        K1[1] = r7
     ::L7::
         r7 = "value"
     ::L8::
@@ -917,9 +925,9 @@ local function P_root_1_4(env, ...)
     ::L24::
         r9 = table.pack(r14(r2, r6, r7))
     ::L25::
-        r3 = r9[?('raw', 1)]
+        r3 = r9[1]
     ::L26::
-        r16 = r9[?('raw', 2)]
+        r16 = r9[2]
     ::L27::
         r8 = "__call"
     ::L28::
@@ -931,7 +939,9 @@ local function P_root_1_4(env, ...)
     ::L31::
         r6 = r9
     ::L32::
+        if not r9 then
         goto L104
+        end
     ::L33::
         goto L101
     ::L100::
@@ -947,13 +957,13 @@ end
 local function P_root_1_4_1(env, ...)
     local r1, r2, r3, r4, r5, r6, r7, r8
     ::L1::
-        r2 = 1
+        r2 = K1[1]
     ::L2::
         r4 = 1
     ::L3::
         r1 = r2 >= r4
     ::L4::
-        1 = r1
+        K1[1] = r1
     ::L5::
         r4 = r3 >= r5
     ::L6::
@@ -995,13 +1005,13 @@ local function P_root_1_5(env, ...)
     ::L3::
         r19 = table.pack(r22(r25))
     ::L4::
-        r29 = r19[?('raw', 1)]
+        r29 = r19[1]
     ::L5::
-        r30 = r19[?('raw', 2)]
+        r30 = r19[2]
     ::L6::
-        r27 = r19[?('raw', 3)]
+        r27 = r19[3]
     ::L7::
-        r26 = r19[?('raw', 4)]
+        r26 = r19[4]
     ::L8::
         r23 = r30
     ::L9::
@@ -1021,7 +1031,9 @@ local function P_root_1_5(env, ...)
     ::L16::
         r19 = r26
     ::L17::
+        if not r26 then
         goto L124
+        end
     ::L18::
         goto L21
     ::L19::
@@ -1149,9 +1161,9 @@ local function P_root_1_5(env, ...)
     ::L84::
         r20 = table.pack(r28(r21, r24, r11))
     ::L85::
-        r25 = r20[?('raw', 1)]
+        r25 = r20[1]
     ::L86::
-        r26 = r20[?('raw', 2)]
+        r26 = r20[2]
     ::L87::
         r19 = nil
     ::L88::
@@ -1181,9 +1193,9 @@ local function P_root_1_5(env, ...)
     ::L100::
         r19 = table.pack(r28(r21, r24))
     ::L101::
-        r25 = r19[?('raw', 1)]
+        r25 = r19[1]
     ::L102::
-        r27 = r19[?('raw', 2)]
+        r27 = r19[2]
     ::L103::
         r20 = nil
     ::L104::
@@ -1213,9 +1225,9 @@ local function P_root_1_5(env, ...)
     ::L116::
         r20 = table.pack(r30(r28, r21))
     ::L117::
-        r25 = r20[?('raw', 1)]
+        r25 = r20[1]
     ::L118::
-        r17 = r20[?('raw', 2)]
+        r17 = r20[2]
     ::L119::
         r19 = nil
     ::L120::
@@ -1223,13 +1235,17 @@ local function P_root_1_5(env, ...)
     ::L121::
         r20 = r25
     ::L122::
+        if not r25 then
         goto L29
+        end
     ::L123::
         goto L26
     ::L124::
         r18 = r19
     ::L125::
+        if not r19 then
         goto L34
+        end
     ::L126::
         goto L24
     ::L127::
@@ -1555,7 +1571,9 @@ local function P_root_1_6(env, ...)
     ::L121::
         r13 = r2
     ::L122::
+        if not r2 then
         goto L124
+        end
     ::L123::
         goto L128
     ::L126::
@@ -2287,13 +2305,13 @@ end
 local function P_root_1_9_1(env, ...)
     local r1, r2, r3, r4, r5, r6, r7, r8
     ::L3::
-        r5 = 1
+        r5 = K1[1]
     ::L4::
         r6 = 1
     ::L5::
         r2 = r5 >= r6
     ::L6::
-        1 = r2
+        K1[1] = r2
     ::L7::
         r2 = nil
     ::L8::
@@ -2303,11 +2321,11 @@ local function P_root_1_9_1(env, ...)
     ::L10::
         r2(r5, r7)
     ::L11::
-        r8 = 1
+        r8 = K1[1]
     ::L12::
         r1 = r8 >= r6
     ::L13::
-        1 = r1
+        K1[1] = r1
     ::L14::
         r7 = r4 >= r3
     ::L15::
@@ -2466,6 +2484,9 @@ local function P_root_1_10_1(env, ...)
         r8 = 223
     ::L5::
         r5 = r8
+        if r8 then
+        goto L10
+        end
     ::L9::
         goto L11
     ::L10::
@@ -2483,7 +2504,9 @@ local function P_root_1_10_1(env, ...)
     ::L16::
         r8 = r7
     ::L17::
+        if not r7 then
         goto L5
+        end
     ::L18::
         goto L3
 end
@@ -2501,9 +2524,9 @@ local function P_root_1_11(env, ...)
     ::L5::
         r1 = table.pack(r5(r2))
     ::L6::
-        r7 = r1[?('raw', 1)]
+        r7 = r1[1]
     ::L7::
-        r6 = r1[?('raw', 2)]
+        r6 = r1[2]
     ::L8::
         r4 = r7
     ::L9::
@@ -2511,7 +2534,9 @@ local function P_root_1_11(env, ...)
     ::L10::
         r6 = r8[1]
     ::L11::
+        if not r6 then
         goto L25
+        end
     ::L14::
         goto L18
     ::L15::
@@ -2537,7 +2562,9 @@ local function P_root_1_11(env, ...)
     ::L26::
         r1 = r4
     ::L27::
+        if not r4 then
         goto L23
+        end
     ::L28::
         goto L15
     ::L29::
@@ -2560,7 +2587,7 @@ local function P_root_1_11_1(env, ...)
         r35 = "FloatCurve"
     ::L5::
         r5 = r34(r35)
-        "Instance" = r5
+        K1[1] = r5
     ::L7::
         r5 = env["FloatCurveKey"]
     ::L8::
@@ -2604,17 +2631,21 @@ local function P_root_1_11_1(env, ...)
     ::L27::
         r34 = r27
     ::L28::
+        if r27 then
         goto L66
+        end
     ::L29::
         goto L72
     ::L30::
         r5 = r17
     ::L31::
+        if not r17 then
         goto L86
+        end
     ::L32::
         goto L59
     ::L33::
-        r33 = "Instance"
+        r33 = K1[1]
     ::L34::
         r6 = "GetKeyAtIndex"
     ::L35::
@@ -2634,7 +2665,7 @@ local function P_root_1_11_1(env, ...)
     ::L42::
         goto L49
     ::L43::
-        r17 = "Instance"
+        r17 = K1[1]
     ::L44::
         r1 = "Length"
     ::L45::
@@ -2648,7 +2679,9 @@ local function P_root_1_11_1(env, ...)
     ::L49::
         r40 = r36
     ::L50::
+        if not r36 then
         goto L118
+        end
     ::L51::
         goto L76
     ::L52::
@@ -2662,7 +2695,9 @@ local function P_root_1_11_1(env, ...)
     ::L56::
         r35 = r14(r11, r25, r12, r5)
     ::L57::
+        if not r35 then
         goto L89
+        end
     ::L58::
         goto L68
     ::L59::
@@ -2680,7 +2715,9 @@ local function P_root_1_11_1(env, ...)
     ::L65::
         goto L86
     ::L66::
+        if not r34 then
         goto L52
+        end
     ::L67::
         goto L74
     ::L68::
@@ -2688,7 +2725,9 @@ local function P_root_1_11_1(env, ...)
     ::L69::
         return r34
     ::L70::
+        if not r30 then
         goto L106
+        end
     ::L71::
         goto L84
     ::L73::
@@ -2698,7 +2737,7 @@ local function P_root_1_11_1(env, ...)
     ::L75::
         return r14
     ::L76::
-        r32 = "Instance"
+        r32 = K1[1]
     ::L77::
         r22 = "GetValueAtTime"
     ::L78::
@@ -2720,7 +2759,9 @@ local function P_root_1_11_1(env, ...)
     ::L86::
         r36 = r5
     ::L87::
+        if not r5 then
         goto L49
+        end
     ::L88::
         goto L33
     ::L90::
@@ -2734,7 +2775,7 @@ local function P_root_1_11_1(env, ...)
     ::L94::
         goto L66
     ::L95::
-        r34 = "Instance"
+        r34 = K1[1]
     ::L96::
         r35 = "SetKeys"
     ::L97::
@@ -2750,13 +2791,15 @@ local function P_root_1_11_1(env, ...)
     ::L102::
         r30 = r4
     ::L103::
+        if r4 then
         goto L70
+        end
     ::L104::
         goto L126
     ::L105::
         return 
     ::L106::
-        r13 = "Instance"
+        r13 = K1[1]
     ::L107::
         r24 = "GetKeys"
     ::L108::
@@ -2776,7 +2819,9 @@ local function P_root_1_11_1(env, ...)
     ::L115::
         r17 = r24
     ::L116::
+        if not r24 then
         goto L30
+        end
     ::L117::
         goto L119
     ::L118::
@@ -2988,7 +3033,9 @@ local function P_root_2(env, ...)
     ::L67::
         r83 = r21 >= r22
     ::L68::
+        if not r83 then
         goto L258
+        end
     ::L69::
         goto L391
     ::L70::
@@ -3002,7 +3049,9 @@ local function P_root_2(env, ...)
     ::L75::
         goto L389
     ::L76::
+        if not r52 then
         goto L661
+        end
     ::L77::
         goto L564
     ::L78::
@@ -3020,6 +3069,9 @@ local function P_root_2(env, ...)
         goto L633
     ::L87::
         r19 = r85
+        if r85 then
+        goto L985
+        end
     ::L89::
         goto L1076
     ::L90::
@@ -3038,38 +3090,57 @@ local function P_root_2(env, ...)
         goto L1133
     ::L97::
         r52 = r98
+        if r98 then
+        goto L76
+        end
     ::L99::
         goto L869
     ::L100::
         r112 = r30
+        if r30 then
+        goto L1073
+        end
     ::L102::
         goto L839
     ::L103::
+        if not r67 then
         goto L1031
+        end
     ::L104::
         goto L901
     ::L105::
         r44 = r109
+        if r109 then
+        goto L157
+        end
     ::L107::
         goto L837
     ::L108::
         r109 = r93
     ::L109::
+        if not r93 then
         goto L105
+        end
     ::L110::
         goto L912
     ::L111::
+        if not r70 then
         goto L633
+        end
     ::L112::
         goto L83
     ::L113::
         r125 = r80
     ::L114::
+        if not r80 then
         goto L74
+        end
     ::L115::
         goto L849
     ::L116::
+        if not r125 then
         goto L730
+        end
     ::L117::
         goto L1060
     ::L118::
@@ -3139,15 +3210,21 @@ local function P_root_2(env, ...)
     ::L150::
         r70 = r112 >= r47
     ::L151::
+        if not r70 then
         goto L296
+        end
     ::L152::
         goto L1019
     ::L153::
+        if not r36 then
         goto L1099
+        end
     ::L154::
         goto L906
     ::L155::
+        if not r53 then
         goto L118
+        end
     ::L156::
         goto L472
     ::L157::
@@ -3169,7 +3246,9 @@ local function P_root_2(env, ...)
     ::L165::
         r80 = r93
     ::L166::
+        if not r93 then
         goto L271
+        end
     ::L167::
         goto L1093
     ::L168::
@@ -3251,9 +3330,9 @@ local function P_root_2(env, ...)
     ::L206::
         r71 = table.pack(r56(r16, r10, r86))
     ::L207::
-        r13 = r71[?('raw', 1)]
+        r13 = r71[1]
     ::L208::
-        r38 = r71[?('raw', 2)]
+        r38 = r71[2]
     ::L209::
         r84 = r13
     ::L210::
@@ -3267,7 +3346,9 @@ local function P_root_2(env, ...)
     ::L214::
         r36 = r13
     ::L215::
+        if not r13 then
         goto L153
+        end
     ::L216::
         goto L1013
     ::L217::
@@ -3365,7 +3446,9 @@ local function P_root_2(env, ...)
     ::L263::
         r104 = r78
     ::L264::
+        if not r78 then
         goto L316
+        end
     ::L265::
         goto L253
     ::L266::
@@ -3393,7 +3476,9 @@ local function P_root_2(env, ...)
     ::L277::
         r80 = r7
     ::L278::
+        if not r7 then
         goto L959
+        end
     ::L279::
         goto L266
     ::L280::
@@ -3409,7 +3494,9 @@ local function P_root_2(env, ...)
     ::L285::
         r53 = r8
     ::L286::
+        if not r8 then
         goto L155
+        end
     ::L287::
         goto L995
     ::L288::
@@ -3425,8 +3512,8 @@ local function P_root_2(env, ...)
     ::L293::
         goto L628
     ::L294::
-        VMSTMT9768_294
-        VMSTMT9768_294
+        VMSTMT9768_294 = nil
+        VMSTMT9768_294 = nil
         while true do
         if not (r8 > 0 and r77 <= r39 or not (r8 > 0) and r77 >= r39) then
         break
@@ -3471,7 +3558,9 @@ local function P_root_2(env, ...)
     ::L303::
         r26 = r70
     ::L304::
+        if not r70 then
         goto L966
+        end
     ::L305::
         goto L1109
     ::L306::
@@ -3488,15 +3577,17 @@ local function P_root_2(env, ...)
     ::L316::
         r125 = r104
     ::L317::
+        if not r104 then
         goto L116
+        end
     ::L318::
         goto L1008
     ::L319::
         r88 = table.pack(r49())
     ::L320::
-        r81 = r88[?('raw', 1)]
+        r81 = r88[1]
     ::L321::
-        r10 = r88[?('raw', 2)]
+        r10 = r88[2]
     ::L322::
         r83 = r81
     ::L323::
@@ -3506,7 +3597,9 @@ local function P_root_2(env, ...)
     ::L325::
         r116 = r117
     ::L326::
+        if not r117 then
         goto L467
+        end
     ::L327::
         goto L752
     ::L328::
@@ -3528,7 +3621,9 @@ local function P_root_2(env, ...)
     ::L336::
         r39 = r8
     ::L337::
+        if not r8 then
         goto L645
+        end
     ::L338::
         goto L1005
     ::L339::
@@ -3548,7 +3643,9 @@ local function P_root_2(env, ...)
     ::L346::
         r81 = r88 >= r28
     ::L347::
+        if not r81 then
         goto L1036
+        end
     ::L348::
         goto L78
     ::L349::
@@ -3584,7 +3681,9 @@ local function P_root_2(env, ...)
     ::L364::
         r107 = r106
     ::L365::
+        if not r106 then
         goto L785
+        end
     ::L366::
         goto L375
     ::L367::
@@ -3627,7 +3726,9 @@ local function P_root_2(env, ...)
     ::L388::
         goto L846
     ::L389::
+        if not r125 then
         goto L575
+        end
     ::L390::
         goto L553
     ::L391::
@@ -3659,7 +3760,9 @@ local function P_root_2(env, ...)
     ::L404::
         r116 = r125
     ::L405::
+        if not r125 then
         goto L637
+        end
     ::L406::
         goto L910
     ::L407::
@@ -3673,7 +3776,9 @@ local function P_root_2(env, ...)
     ::L413::
         goto L767
     ::L414::
+        if not r1 then
         goto L1054
+        end
     ::L415::
         goto L367
     ::L416::
@@ -3717,7 +3822,9 @@ local function P_root_2(env, ...)
     ::L459::
         goto L980
     ::L460::
+        if not r112 then
         goto L280
+        end
     ::L461::
         goto L857
     ::L462::
@@ -3726,13 +3833,17 @@ local function P_root_2(env, ...)
         r48 = 0
         r13(r38, r48)
     ::L467::
+        if not r116 then
         goto L372
+        end
     ::L468::
         goto L484
     ::L469::
         r125 = r85
     ::L470::
+        if not r85 then
         goto L404
+        end
     ::L471::
         goto L922
     ::L472::
@@ -3772,9 +3883,9 @@ local function P_root_2(env, ...)
     ::L489::
         r104 = table.pack(r125(r12, r7))
     ::L490::
-        r85 = r104[?('raw', 1)]
+        r85 = r104[1]
     ::L491::
-        r78 = r104[?('raw', 2)]
+        r78 = r104[2]
     ::L492::
         r21 = {r78}
     ::L493::
@@ -3782,7 +3893,9 @@ local function P_root_2(env, ...)
     ::L494::
         r85 = r85
     ::L495::
+        if not r78 then
         goto L469
+        end
     ::L496::
         goto L700
     ::L497::
@@ -3798,7 +3911,9 @@ local function P_root_2(env, ...)
     ::L502::
         r112 = r47
     ::L503::
+        if not r47 then
         goto L460
+        end
     ::L505::
         r106 = env["type"]
     ::L506::
@@ -3830,17 +3945,25 @@ local function P_root_2(env, ...)
     ::L519::
         r44 = r65
     ::L520::
+        if not r65 then
         goto L907
+        end
     ::L521::
         goto L586
     ::L522::
         return 
     ::L523::
         r73 = r3
+        if r3 then
+        goto L824
+        end
     ::L525::
         goto L975
     ::L526::
         r87 = r76
+        if r76 then
+        goto L642
+        end
     ::L528::
         goto L916
     ::L529::
@@ -3880,7 +4003,9 @@ local function P_root_2(env, ...)
     ::L546::
         r103 = r116
     ::L547::
+        if r116 then
         goto L625
+        end
     ::L548::
         goto L747
     ::L549::
@@ -3902,15 +4027,17 @@ local function P_root_2(env, ...)
     ::L557::
         r108 = table.pack(r20(r22, r24))
     ::L558::
-        r70 = r108[?('raw', 1)]
+        r70 = r108[1]
     ::L559::
-        r56 = r108[?('raw', 2)]
+        r56 = r108[2]
     ::L560::
         r26 = r70
     ::L561::
         r70 = r70
     ::L562::
+        if not r26 then
         goto L111
+        end
     ::L563::
         goto L513
     ::L564::
@@ -3947,11 +4074,15 @@ local function P_root_2(env, ...)
     ::L581::
         goto L918
     ::L582::
+        if not r62 then
         goto L876
+        end
     ::L583::
         goto L1083
     ::L584::
+        if not (r16 > 0 and r50 <= r78 or not (r16 > 0) and r50 >= r78) then
         goto L920
+        end
     ::L585::
         goto L769
     ::L586::
@@ -3989,11 +4120,15 @@ local function P_root_2(env, ...)
     ::L602::
         r26 = r47 >= r42
     ::L603::
+        if not r26 then
         goto L827
+        end
     ::L604::
         goto L1039
     ::L605::
+        if not r52 then
         goto L968
+        end
     ::L606::
         goto L1003
     ::L607::
@@ -4005,7 +4140,9 @@ local function P_root_2(env, ...)
     ::L610::
         r93 = r80
     ::L611::
+        if not r80 then
         goto L108
+        end
     ::L612::
         goto L914
     ::L613::
@@ -4034,10 +4171,16 @@ local function P_root_2(env, ...)
         goto L582
     ::L625::
         r109 = r103
+        if r103 then
+        goto L846
+        end
     ::L627::
         goto L382
     ::L628::
         r98 = r32
+        if r32 then
+        goto L97
+        end
     ::L630::
         goto L655
     ::L631::
@@ -4048,24 +4191,37 @@ local function P_root_2(env, ...)
         goto L575
     ::L634::
         r1 = r97
+        if r97 then
+        goto L414
+        end
     ::L636::
         goto L988
     ::L637::
+        if not r116 then
         goto L373
+        end
     ::L638::
         goto L217
     ::L639::
         r82 = r19
+        if r19 then
+        goto L411
+        end
     ::L641::
         goto L569
     ::L642::
         r55 = r12
     ::L643::
+        if not r12 then
         goto L1016
+        end
     ::L644::
         goto L1128
     ::L645::
         r80 = r39
+        if r39 then
+        goto L607
+        end
     ::L647::
         goto L1034
     ::L648::
@@ -4153,9 +4309,9 @@ local function P_root_2(env, ...)
     ::L689::
         r52 = table.pack(r10(r84, r78, r48, r68))
     ::L690::
-        r119 = r52[?('raw', 1)]
+        r119 = r52[1]
     ::L691::
-        r50 = r52[?('raw', 2)]
+        r50 = r52[2]
     ::L692::
         r83 = r119
     ::L693::
@@ -4169,7 +4325,9 @@ local function P_root_2(env, ...)
     ::L697::
         r52 = not r68
     ::L698::
+        if not r52 then
         goto L706
+        end
     ::L699::
         goto L947
     ::L700::
@@ -4192,6 +4350,9 @@ local function P_root_2(env, ...)
         return r83, r55, r96
     ::L709::
         r62 = r75
+        if r75 then
+        goto L1133
+        end
     ::L711::
         goto L90
     ::L712::
@@ -4210,6 +4371,9 @@ local function P_root_2(env, ...)
         goto L523
     ::L719::
         r9 = r78
+        if r78 then
+        goto L1010
+        end
     ::L721::
         goto L829
     ::L722::
@@ -4241,7 +4405,9 @@ local function P_root_2(env, ...)
     ::L735::
         r52 = r83
     ::L736::
+        if not r83 then
         goto L605
+        end
     ::L737::
         goto L571
     ::L738::
@@ -4301,7 +4467,9 @@ local function P_root_2(env, ...)
     ::L764::
         r85 = r24
     ::L765::
+        if r24 then
         goto L87
+        end
     ::L766::
         goto L613
     ::L767::
@@ -4331,7 +4499,9 @@ local function P_root_2(env, ...)
     ::L779::
         r100 = r32
     ::L780::
+        if r32 then
         goto L1049
+        end
     ::L781::
         goto L549
     ::L782::
@@ -4341,7 +4511,9 @@ local function P_root_2(env, ...)
     ::L784::
         goto L634
     ::L785::
+        if not r107 then
         goto L588
+        end
     ::L786::
         goto L445
     ::L787::
@@ -4357,7 +4529,9 @@ local function P_root_2(env, ...)
     ::L792::
         r19 = r13
     ::L793::
+        if not r13 then
         goto L639
+        end
     ::L794::
         goto L991
     ::L795::
@@ -4415,7 +4589,9 @@ local function P_root_2(env, ...)
     ::L813::
         r76 = r57
     ::L814::
+        if not r57 then
         goto L526
+        end
     ::L815::
         goto L1088
     ::L816::
@@ -4436,6 +4612,9 @@ local function P_root_2(env, ...)
         goto L116
     ::L824::
         r62 = r73
+        if r73 then
+        goto L582
+        end
     ::L826::
         goto L618
     ::L828::
@@ -4476,6 +4655,9 @@ local function P_root_2(env, ...)
         goto L1073
     ::L846::
         r30 = r109
+        if r109 then
+        goto L100
+        end
     ::L848::
         goto L1103
     ::L849::
@@ -4595,7 +4777,9 @@ local function P_root_2(env, ...)
     ::L898::
         r71 = not r36
     ::L899::
+        if not r71 then
         goto L795
+        end
     ::L900::
         goto L462
     ::L901::
@@ -4607,6 +4791,9 @@ local function P_root_2(env, ...)
         goto L760
     ::L907::
         r109 = r44
+        if r44 then
+        goto L787
+        end
     ::L909::
         goto L631
     ::L911::
@@ -4624,7 +4811,9 @@ local function P_root_2(env, ...)
     ::L917::
         goto L642
     ::L918::
+        if not (r117 > 0 and r63 <= r47 or not (r117 > 0) and r63 >= r47) then
         goto L760
+        end
     ::L919::
         goto L529
     ::L920::
@@ -4648,7 +4837,9 @@ local function P_root_2(env, ...)
     ::L929::
         goto L404
     ::L930::
+        if not (r3 > 0 and r86 <= r17 or not (r3 > 0) and r86 >= r17) then
         goto L416
+        end
     ::L931::
         goto L306
     ::L932::
@@ -4684,13 +4875,13 @@ local function P_root_2(env, ...)
     ::L947::
         r16 = table.pack(r43(r83))
     ::L948::
-        r10 = r16[?('raw', 1)]
+        r10 = r16[1]
     ::L949::
-        r81 = r16[?('raw', 2)]
+        r81 = r16[2]
     ::L950::
-        r88 = r16[?('raw', 3)]
+        r88 = r16[3]
     ::L951::
-        r42 = r16[?('raw', 5)]
+        r42 = r16[5]
     ::L952::
         r31 = r10
     ::L953::
@@ -4702,7 +4893,9 @@ local function P_root_2(env, ...)
     ::L956::
         r42 = r42
     ::L957::
+        if not r42 then
         goto L339
+        end
     ::L958::
         goto L319
     ::L960::
@@ -4718,7 +4911,9 @@ local function P_root_2(env, ...)
     ::L965::
         goto L738
     ::L966::
+        if not r26 then
         goto L981
+        end
     ::L967::
         goto L932
     ::L968::
@@ -4732,7 +4927,9 @@ local function P_root_2(env, ...)
     ::L972::
         r39 = r8 >= r53
     ::L973::
+        if not r39 then
         goto L738
+        end
     ::L974::
         goto L961
     ::L975::
@@ -4751,10 +4948,16 @@ local function P_root_2(env, ...)
         goto L1092
     ::L982::
         r67 = r62
+        if r62 then
+        goto L103
+        end
     ::L984::
         goto L1052
     ::L985::
         r75 = r19
+        if r19 then
+        goto L709
+        end
     ::L987::
         goto L1116
     ::L988::
@@ -4792,13 +4995,18 @@ local function P_root_2(env, ...)
     ::L1005::
         r104 = r120
     ::L1006::
+        if not r120 then
         goto L1046
+        end
     ::L1007::
         goto L70
     ::L1009::
         goto L816
     ::L1010::
         r3 = r9
+        if r9 then
+        goto L523
+        end
     ::L1012::
         goto L712
     ::L1013::
@@ -4809,6 +5017,9 @@ local function P_root_2(env, ...)
         goto L153
     ::L1016::
         r111 = r55
+        if r55 then
+        goto L168
+        end
     ::L1018::
         goto L72
     ::L1019::
@@ -4870,11 +5081,16 @@ local function P_root_2(env, ...)
     ::L1046::
         r12 = r104
     ::L1047::
+        if not r104 then
         goto L1057
+        end
     ::L1048::
         goto L518
     ::L1049::
         r97 = r100
+        if r100 then
+        goto L634
+        end
     ::L1051::
         goto L782
     ::L1052::
@@ -4891,6 +5107,9 @@ local function P_root_2(env, ...)
         goto L930
     ::L1057::
         r93 = r12
+        if r12 then
+        goto L993
+        end
     ::L1059::
         goto L874
     ::L1060::
@@ -4906,9 +5125,9 @@ local function P_root_2(env, ...)
     ::L1065::
         r84 = table.pack(r116(r63, r18))
     ::L1066::
-        r117 = r84[?('raw', 1)]
+        r117 = r84[1]
     ::L1067::
-        r113 = r84[?('raw', 2)]
+        r113 = r84[2]
     ::L1068::
         r123 = {r113}
     ::L1069::
@@ -4916,11 +5135,16 @@ local function P_root_2(env, ...)
     ::L1070::
         r117 = r117
     ::L1071::
+        if not r113 then
         goto L325
+        end
     ::L1072::
         goto L1122
     ::L1073::
         r78 = r112
+        if r112 then
+        goto L719
+        end
     ::L1075::
         goto L648
     ::L1076::
@@ -4969,7 +5193,9 @@ local function P_root_2(env, ...)
     ::L1100::
         r17 = r24 >= r86
     ::L1101::
+        if not r17 then
         goto L767
+        end
     ::L1102::
         goto L789
     ::L1103::
@@ -5034,6 +5260,9 @@ local function P_root_2(env, ...)
         goto L1016
     ::L1133::
         r32 = r62
+        if r62 then
+        goto L628
+        end
     ::L1135::
         goto L288
 end
@@ -5043,11 +5272,15 @@ local function P_root_2_1(env, ...)
     ::L1::
         r21 = not r5
     ::L2::
+        if not r21 then
         goto L79
+        end
     ::L3::
         goto L68
     ::L4::
+        if not r22 then
         goto L31
+        end
     ::L5::
         goto L11
     ::L6::
@@ -5090,6 +5323,9 @@ local function P_root_2_1(env, ...)
         r17 = r32 >= r18
     ::L28::
         r24 = r17
+        if r17 then
+        goto L64
+        end
     ::L30::
         goto L58
     ::L31::
@@ -5101,13 +5337,13 @@ local function P_root_2_1(env, ...)
     ::L34::
         r8 = table.pack(r4(r27, r18, r24))
     ::L35::
-        r6 = r8[?('raw', 1)]
+        r6 = r8[1]
     ::L36::
-        r19 = r8[?('raw', 2)]
+        r19 = r8[2]
     ::L37::
-        r30 = r8[?('raw', 3)]
+        r30 = r8[3]
     ::L38::
-        r25 = r8[?('raw', 4)]
+        r25 = r8[4]
     ::L39::
         r22 = r30
     ::L40::
@@ -5143,7 +5379,9 @@ local function P_root_2_1(env, ...)
     ::L55::
         r17 = r29
     ::L56::
+        if r29 then
         goto L28
+        end
     ::L57::
         goto L66
     ::L58::
@@ -5159,7 +5397,9 @@ local function P_root_2_1(env, ...)
     ::L63::
         return 
     ::L64::
+        if not r24 then
         goto L69
+        end
     ::L65::
         goto L6
     ::L67::
@@ -5195,7 +5435,9 @@ local function P_root_2_1(env, ...)
     ::L82::
         r22 = r17
     ::L83::
+        if r17 then
         goto L23
+        end
     ::L84::
         goto L16
 end
@@ -5238,6 +5480,9 @@ local function P_root_2_2(env, ...)
         return r55
     ::L19::
         r41 = r40
+        if r40 then
+        goto L34
+        end
     ::L21::
         goto L49
     ::L22::
@@ -5251,7 +5496,9 @@ local function P_root_2_2(env, ...)
     ::L26::
         r38 = r64
     ::L27::
+        if r64 then
         goto L59
+        end
     ::L28::
         goto L61
     ::L29::
@@ -5266,10 +5513,15 @@ local function P_root_2_2(env, ...)
         goto L56
     ::L34::
         r45 = r41
+        if r41 then
+        goto L37
+        end
     ::L36::
         goto L3
     ::L37::
+        if not r45 then
         goto L56
+        end
     ::L38::
         goto L29
     ::L39::
@@ -5279,7 +5531,9 @@ local function P_root_2_2(env, ...)
     ::L41::
         r46 = r51 >= r47
     ::L42::
+        if not r46 then
         goto L22
+        end
     ::L43::
         goto L18
     ::L44::
@@ -5288,6 +5542,9 @@ local function P_root_2_2(env, ...)
         goto L59
     ::L46::
         r40 = r38
+        if r38 then
+        goto L19
+        end
     ::L48::
         goto L13
     ::L49::
@@ -5323,7 +5580,9 @@ local function P_root_2_2(env, ...)
     ::L65::
         r52 = r53
     ::L66::
+        if not r53 then
         goto L44
+        end
     ::L67::
         goto L8
 end
@@ -5345,7 +5604,9 @@ local function P_root_2_3(env, ...)
     ::L7::
         r5 = not r7
     ::L8::
+        if not r5 then
         goto L18
+        end
     ::L9::
         goto L16
     ::L10::
@@ -5397,7 +5658,9 @@ local function P_root_2_5(env, ...)
     ::L5::
         goto L13
     ::L6::
+        if not r16 then
         goto L42
+        end
     ::L8::
         r25 = 888444066
     ::L9::
@@ -5410,6 +5673,9 @@ local function P_root_2_5(env, ...)
         goto L42
     ::L13::
         r16 = r29
+        if r29 then
+        goto L6
+        end
     ::L16::
         r19 = "request"
     ::L17::
@@ -5459,7 +5725,9 @@ local function P_root_2_5(env, ...)
     ::L39::
         r29 = r13
     ::L40::
+        if r13 then
         goto L4
+        end
     ::L41::
         goto L24
     ::L42::
@@ -5515,9 +5783,9 @@ local function P_root_2_6(env, ...)
     ::L23::
         r29 = table.pack(r1(r27, r22))
     ::L24::
-        r25 = r29[?('raw', 1)]
+        r25 = r29[1]
     ::L25::
-        r19 = r29[?('raw', 2)]
+        r19 = r29[2]
     ::L26::
         r50 = {r19}
     ::L27::
@@ -5529,13 +5797,17 @@ local function P_root_2_6(env, ...)
     ::L30::
         r19 = not r25
     ::L31::
+        if not r19 then
         goto L232
+        end
     ::L32::
         goto L275
     ::L33::
         r10 = r8
     ::L34::
+        if not r8 then
         goto L339
+        end
     ::L35::
         goto L48
     ::L36::
@@ -5559,7 +5831,9 @@ local function P_root_2_6(env, ...)
     ::L45::
         r38 = r12
     ::L46::
+        if not r12 then
         goto L354
+        end
     ::L47::
         goto L79
     ::L48::
@@ -5603,7 +5877,9 @@ local function P_root_2_6(env, ...)
     ::L68::
         r18 = r39
     ::L69::
+        if not r39 then
         goto L305
+        end
     ::L70::
         goto L240
     ::L71::
@@ -5613,13 +5889,17 @@ local function P_root_2_6(env, ...)
     ::L73::
         return r23, r40
     ::L74::
+        if not r2 then
         goto L103
+        end
     ::L75::
         goto L300
     ::L76::
         r8 = r18
     ::L77::
+        if not r18 then
         goto L33
+        end
     ::L78::
         goto L133
     ::L79::
@@ -5629,7 +5909,9 @@ local function P_root_2_6(env, ...)
     ::L81::
         r17 = r23
     ::L82::
+        if r23 then
         goto L360
+        end
     ::L83::
         goto L156
     ::L84::
@@ -5639,11 +5921,15 @@ local function P_root_2_6(env, ...)
     ::L86::
         goto L60
     ::L87::
+        if not r6 then
         goto L307
+        end
     ::L88::
         goto L215
     ::L89::
+        if not r26 then
         goto L58
+        end
     ::L90::
         goto L188
     ::L91::
@@ -5675,9 +5961,9 @@ local function P_root_2_6(env, ...)
     ::L105::
         r40 = table.pack(r8(r33, r11))
     ::L106::
-        r23 = r40[?('raw', 1)]
+        r23 = r40[1]
     ::L107::
-        r28 = r40[?('raw', 2)]
+        r28 = r40[2]
     ::L108::
         r38 = r23
     ::L109::
@@ -5691,9 +5977,9 @@ local function P_root_2_6(env, ...)
     ::L113::
         r26 = table.pack(r28(r23, r40, r38))
     ::L114::
-        r55 = r26[?('raw', 1)]
+        r55 = r26[1]
     ::L115::
-        r11 = r26[?('raw', 2)]
+        r11 = r26[2]
     ::L116::
         r39 = r55
     ::L117::
@@ -5709,13 +5995,17 @@ local function P_root_2_6(env, ...)
     ::L122::
         r17 = r11
     ::L123::
+        if not r11 then
         goto L363
+        end
     ::L124::
         goto L250
     ::L125::
         r7 = r45
     ::L126::
+        if not r45 then
         goto L165
+        end
     ::L127::
         goto L96
     ::L128::
@@ -5771,7 +6061,9 @@ local function P_root_2_6(env, ...)
     ::L153::
         r1 = r16
     ::L154::
+        if not r16 then
         goto L352
+        end
     ::L155::
         goto L140
     ::L156::
@@ -5782,18 +6074,25 @@ local function P_root_2_6(env, ...)
         goto L360
     ::L159::
         r20 = r1
+        if r1 then
+        goto L131
+        end
     ::L161::
         goto L262
     ::L162::
         r11 = r27
     ::L163::
+        if not r27 then
         goto L105
+        end
     ::L164::
         goto L336
     ::L165::
         r16 = r7
     ::L166::
+        if not r7 then
         goto L153
+        end
     ::L167::
         goto L342
     ::L168::
@@ -5811,13 +6110,17 @@ local function P_root_2_6(env, ...)
     ::L174::
         r48 = r51
     ::L175::
+        if r51 then
         goto L223
+        end
     ::L176::
         goto L270
     ::L177::
         r35 = r23
     ::L178::
+        if not r23 then
         goto L247
+        end
     ::L179::
         goto L91
     ::L180::
@@ -5833,7 +6136,9 @@ local function P_root_2_6(env, ...)
     ::L185::
         r27 = r13
     ::L186::
+        if not r13 then
         goto L101
+        end
     ::L187::
         goto L143
     ::L188::
@@ -5871,7 +6176,9 @@ local function P_root_2_6(env, ...)
     ::L204::
         r7 = r9
     ::L205::
+        if r9 then
         goto L60
+        end
     ::L206::
         goto L84
     ::L207::
@@ -5887,7 +6194,9 @@ local function P_root_2_6(env, ...)
     ::L212::
         r51 = r7 >= r45
     ::L213::
+        if not r51 then
         goto L168
+        end
     ::L214::
         goto L36
     ::L215::
@@ -5909,7 +6218,9 @@ local function P_root_2_6(env, ...)
     ::L223::
         r13 = r48
     ::L224::
+        if not r48 then
         goto L185
+        end
     ::L225::
         goto L312
     ::L226::
@@ -5921,7 +6232,9 @@ local function P_root_2_6(env, ...)
     ::L229::
         r18 = r33 >= r5
     ::L230::
+        if not r18 then
         goto L210
+        end
     ::L231::
         goto L350
     ::L232::
@@ -5937,7 +6250,9 @@ local function P_root_2_6(env, ...)
     ::L237::
         r26 = r11
     ::L238::
+        if not r11 then
         goto L89
+        end
     ::L239::
         goto L287
     ::L240::
@@ -5957,7 +6272,9 @@ local function P_root_2_6(env, ...)
     ::L247::
         r6 = r35
     ::L248::
+        if not r35 then
         goto L87
+        end
     ::L249::
         goto L202
     ::L250::
@@ -5975,7 +6292,9 @@ local function P_root_2_6(env, ...)
     ::L256::
         r1 = r30
     ::L257::
+        if r30 then
         goto L366
+        end
     ::L258::
         goto L207
     ::L259::
@@ -5991,7 +6310,9 @@ local function P_root_2_6(env, ...)
     ::L264::
         r6 = r16
     ::L265::
+        if not r16 then
         goto L62
+        end
     ::L266::
         goto L347
     ::L267::
@@ -6077,7 +6398,9 @@ local function P_root_2_6(env, ...)
     ::L309::
         r45 = r18
     ::L310::
+        if not r18 then
         goto L125
+        end
     ::L311::
         goto L245
     ::L312::
@@ -6095,7 +6418,9 @@ local function P_root_2_6(env, ...)
     ::L318::
         r20 = r29 >= r56
     ::L320::
+        if not r20 then
         goto L356
+        end
     ::L321::
         goto L64
     ::L322::
@@ -6105,11 +6430,11 @@ local function P_root_2_6(env, ...)
     ::L324::
         r15 = table.pack(r22(r52))
     ::L325::
-        r12 = r15[?('raw', 1)]
+        r12 = r15[1]
     ::L326::
-        r47 = r15[?('raw', 2)]
+        r47 = r15[2]
     ::L327::
-        r38 = r15[?('raw', 3)]
+        r38 = r15[3]
     ::L328::
         r19 = r47
     ::L329::
@@ -6117,11 +6442,16 @@ local function P_root_2_6(env, ...)
     ::L330::
         r47 = not r12
     ::L331::
+        if not r47 then
         goto L41
+        end
     ::L332::
         goto L53
     ::L333::
         r1 = r39
+        if r39 then
+        goto L298
+        end
     ::L335::
         goto L128
     ::L336::
@@ -6132,6 +6462,9 @@ local function P_root_2_6(env, ...)
         goto L105
     ::L339::
         r31 = r10
+        if r10 then
+        goto L197
+        end
     ::L341::
         goto L259
     ::L342::
@@ -6153,11 +6486,15 @@ local function P_root_2_6(env, ...)
     ::L351::
         goto L293
     ::L352::
+        if not r1 then
         goto L252
+        end
     ::L353::
         goto L71
     ::L354::
+        if not r38 then
         goto L226
+        end
     ::L355::
         goto L146
     ::L356::
@@ -6165,21 +6502,31 @@ local function P_root_2_6(env, ...)
     ::L357::
         r2 = r36
     ::L358::
+        if r36 then
         goto L74
+        end
     ::L359::
         goto L180
     ::L360::
         r39 = r17
+        if r17 then
+        goto L333
+        end
     ::L362::
         goto L267
     ::L363::
         r23 = r17
     ::L364::
+        if not r17 then
         goto L177
+        end
     ::L365::
         goto L218
     ::L366::
         r20 = r1
+        if r1 then
+        goto L320
+        end
     ::L368::
         goto L317
 end
@@ -6235,7 +6582,9 @@ local function P_root_2_7(env, ...)
     ::L16::
         r2 = not r7
     ::L17::
+        if not r2 then
         goto L9
+        end
     ::L18::
         goto L3
 end
@@ -6273,7 +6622,9 @@ local function P_root_2_9(env, ...)
     ::L3::
         r45 = r40
     ::L4::
+        if not r40 then
         goto L59
+        end
     ::L5::
         goto L20
     ::L6::
@@ -6297,7 +6648,9 @@ local function P_root_2_9(env, ...)
     ::L16::
         return 
     ::L17::
+        if not r42 then
         goto L16
+        end
     ::L18::
         goto L46
     ::L19::
@@ -6335,15 +6688,23 @@ local function P_root_2_9(env, ...)
     ::L35::
         r61 = r46
     ::L36::
+        if r46 then
         goto L44
+        end
     ::L37::
         goto L24
     ::L38::
         r54 = r61
+        if r61 then
+        goto L41
+        end
     ::L40::
         goto L14
     ::L41::
         r42 = r54
+        if r54 then
+        goto L17
+        end
     ::L43::
         goto L51
     ::L45::
@@ -6376,6 +6737,9 @@ local function P_root_2_9(env, ...)
         goto L17
     ::L59::
         r37 = r45
+        if r45 then
+        goto L32
+        end
     ::L62::
         r37 = "Luaq stream transport integrity"
     ::L63::
@@ -6431,9 +6795,9 @@ local function P_root_2_10(env, ...)
     ::L23::
         r29 = table.pack(r62(r30, r23))
     ::L24::
-        r7 = r29[?('raw', 1)]
+        r7 = r29[1]
     ::L25::
-        r56 = r29[?('raw', 2)]
+        r56 = r29[2]
     ::L26::
         r27 = "Url"
     ::L27::
@@ -6443,7 +6807,9 @@ local function P_root_2_10(env, ...)
     ::L29::
         r27 = not r7
     ::L30::
+        if not r27 then
         goto L69
+        end
     ::L31::
         goto L46
     ::L32::
@@ -6515,7 +6881,9 @@ local function P_root_2_10(env, ...)
     ::L66::
         r38 = r9 >= r13
     ::L67::
+        if not r38 then
         goto L254
+        end
     ::L68::
         goto L101
     ::L69::
@@ -6527,11 +6895,16 @@ local function P_root_2_10(env, ...)
     ::L72::
         r8 = r54 >= r22
     ::L73::
+        if not r8 then
         goto L327
+        end
     ::L74::
         goto L194
     ::L75::
         r23 = r25
+        if r25 then
+        goto L220
+        end
     ::L77::
         goto L251
     ::L78::
@@ -6547,7 +6920,9 @@ local function P_root_2_10(env, ...)
     ::L83::
         r9 = r13
     ::L84::
+        if not r13 then
         goto L302
+        end
     ::L85::
         goto L325
     ::L87::
@@ -6565,7 +6940,9 @@ local function P_root_2_10(env, ...)
     ::L93::
         r17 = r23
     ::L94::
+        if not r23 then
         goto L153
+        end
     ::L97::
         goto L125
     ::L98::
@@ -6609,13 +6986,17 @@ local function P_root_2_10(env, ...)
     ::L117::
         r3 = r1
     ::L118::
+        if not r1 then
         goto L291
+        end
     ::L119::
         goto L106
     ::L120::
         r1 = r51
     ::L121::
+        if not r51 then
         goto L117
+        end
     ::L122::
         goto L170
     ::L124::
@@ -6627,7 +7008,9 @@ local function P_root_2_10(env, ...)
     ::L127::
         r51 = r61
     ::L128::
+        if r61 then
         goto L307
+        end
     ::L129::
         goto L109
     ::L130::
@@ -6649,7 +7032,9 @@ local function P_root_2_10(env, ...)
     ::L138::
         r27 = r2
     ::L139::
+        if not r2 then
         goto L192
+        end
     ::L140::
         goto L337
     ::L141::
@@ -6669,7 +7054,9 @@ local function P_root_2_10(env, ...)
     ::L148::
         r13 = r31
     ::L149::
+        if not r31 then
         goto L162
+        end
     ::L150::
         goto L320
     ::L151::
@@ -6677,7 +7064,9 @@ local function P_root_2_10(env, ...)
     ::L152::
         goto L192
     ::L153::
+        if not r17 then
         goto L81
+        end
     ::L154::
         goto L314
     ::L155::
@@ -6691,13 +7080,17 @@ local function P_root_2_10(env, ...)
     ::L159::
         r3 = r25
     ::L160::
+        if r25 then
         goto L317
+        end
     ::L161::
         goto L183
     ::L162::
         r59 = r13
     ::L163::
+        if not r13 then
         goto L186
+        end
     ::L164::
         goto L34
     ::L165::
@@ -6722,6 +7115,9 @@ local function P_root_2_10(env, ...)
         goto L117
     ::L175::
         r64 = r14
+        if r14 then
+        goto L212
+        end
     ::L177::
         goto L32
     ::L178::
@@ -6731,7 +7127,9 @@ local function P_root_2_10(env, ...)
     ::L180::
         r38 = r12
     ::L181::
+        if not r12 then
         goto L342
+        end
     ::L182::
         goto L90
     ::L183::
@@ -6743,7 +7141,9 @@ local function P_root_2_10(env, ...)
     ::L186::
         r14 = r59
     ::L187::
+        if not r59 then
         goto L175
+        end
     ::L188::
         goto L238
     ::L189::
@@ -6753,7 +7153,9 @@ local function P_root_2_10(env, ...)
     ::L191::
         goto L264
     ::L192::
+        if not r27 then
         goto L230
+        end
     ::L193::
         goto L205
     ::L194::
@@ -6805,11 +7207,16 @@ local function P_root_2_10(env, ...)
     ::L217::
         r27 = r22
     ::L218::
+        if not r22 then
         goto L243
+        end
     ::L219::
         goto L332
     ::L220::
         r37 = r23
+        if r23 then
+        goto L151
+        end
     ::L222::
         goto L178
     ::L223::
@@ -6817,11 +7224,16 @@ local function P_root_2_10(env, ...)
     ::L224::
         r24 = r37
     ::L225::
+        if not r37 then
         goto L311
+        end
     ::L226::
         goto L41
     ::L227::
         r25 = r54
+        if r54 then
+        goto L75
+        end
     ::L229::
         goto L202
     ::L230::
@@ -6837,7 +7249,9 @@ local function P_root_2_10(env, ...)
     ::L235::
         r6 = r61 >= r52
     ::L236::
+        if not r6 then
         goto L62
+        end
     ::L237::
         goto L346
     ::L238::
@@ -6853,7 +7267,9 @@ local function P_root_2_10(env, ...)
     ::L243::
         r23 = r27
     ::L244::
+        if not r27 then
         goto L60
+        end
     ::L246::
         r62 = "error"
     ::L247::
@@ -6887,15 +7303,17 @@ local function P_root_2_10(env, ...)
     ::L261::
         r37 = r12
     ::L262::
+        if r12 then
         goto L224
+        end
     ::L263::
         goto L289
     ::L264::
         r7 = table.pack(r6(r5, r39))
     ::L265::
-        r27 = r7[?('raw', 1)]
+        r27 = r7[1]
     ::L266::
-        r29 = r7[?('raw', 2)]
+        r29 = r7[2]
     ::L267::
         r2 = r27
     ::L268::
@@ -6909,9 +7327,9 @@ local function P_root_2_10(env, ...)
     ::L272::
         r8 = table.pack(r29(r27, r7, r2))
     ::L273::
-        r54 = r8[?('raw', 1)]
+        r54 = r8[1]
     ::L274::
-        r39 = r8[?('raw', 2)]
+        r39 = r8[2]
     ::L275::
         r31 = r54
     ::L276::
@@ -6927,7 +7345,9 @@ local function P_root_2_10(env, ...)
     ::L281::
         r22 = r39
     ::L282::
+        if not r39 then
         goto L86
+        end
     ::L283::
         goto L305
     ::L284::
@@ -6943,7 +7363,9 @@ local function P_root_2_10(env, ...)
     ::L290::
         goto L284
     ::L291::
+        if not r3 then
         goto L155
+        end
     ::L292::
         goto L130
     ::L293::
@@ -6961,13 +7383,17 @@ local function P_root_2_10(env, ...)
     ::L299::
         r28 = r60
     ::L300::
+        if r60 then
         goto L309
+        end
     ::L301::
         goto L293
     ::L302::
         r51 = r9
     ::L303::
+        if not r9 then
         goto L120
+        end
     ::L304::
         goto L165
     ::L305::
@@ -6979,13 +7405,17 @@ local function P_root_2_10(env, ...)
     ::L308::
         goto L153
     ::L309::
+        if not r28 then
         goto L88
+        end
     ::L310::
         goto L112
     ::L311::
         r55 = r24
     ::L312::
+        if not r24 then
         goto L354
+        end
     ::L313::
         goto L141
     ::L314::
@@ -6996,6 +7426,9 @@ local function P_root_2_10(env, ...)
         return r13, r5
     ::L317::
         r62 = r3
+        if r3 then
+        goto L344
+        end
     ::L319::
         goto L98
     ::L320::
@@ -7019,7 +7452,9 @@ local function P_root_2_10(env, ...)
     ::L329::
         r2 = r29
     ::L330::
+        if r29 then
         goto L133
+        end
     ::L331::
         goto L123
     ::L332::
@@ -7039,7 +7474,9 @@ local function P_root_2_10(env, ...)
     ::L339::
         r54 = r22
     ::L340::
+        if r22 then
         goto L227
+        end
     ::L341::
         goto L57
     ::L342::
@@ -7047,7 +7484,9 @@ local function P_root_2_10(env, ...)
     ::L343::
         goto L151
     ::L344::
+        if not r62 then
         goto L298
+        end
     ::L345::
         goto L144
     ::L346::
@@ -7069,7 +7508,9 @@ local function P_root_2_10(env, ...)
     ::L354::
         r39 = r55
     ::L355::
+        if not r55 then
         goto L264
+        end
     ::L356::
         goto L189
 end
@@ -7091,7 +7532,9 @@ local function P_root_2_11(env, ...)
     ::L7::
         r5 = not r2
     ::L8::
+        if not r5 then
         goto L12
+        end
     ::L11::
         goto L13
     ::L12::
@@ -7139,7 +7582,7 @@ local function P_root_2_13(env, ...)
     ::L2::
         goto L21
     ::L3::
-        VMSTMT55945_3
+        VMSTMT55945_3 = nil
         while true do
         if not (r5 > 0 and r9 <= r8 or not (r5 > 0) and r9 >= r8) then
         break
@@ -7175,7 +7618,7 @@ local function P_root_2_13(env, ...)
     ::L22::
         r9 = varargs
     ::L23::
-        F.j(r9, 1, r9.n, ?('raw', 1), r8)
+        F.j(r9, 1, r9.n, 1, r8)
     ::L24::
         r16 = r8
     ::L25::
@@ -7201,7 +7644,9 @@ local function P_root_2_14(env, ...)
         r4 = F.s(r15)
         r9 = F.s(r14)
     ::L5::
+        if not (r9 > 0 and r27 <= r4 or not (r9 > 0) and r27 >= r4) then
         goto L19
+        end
     ::L6::
         goto L21
     ::L7::
@@ -7237,11 +7682,11 @@ local function P_root_2_14(env, ...)
     ::L24::
         r13 = table.pack(r15(r14, r31, r32))
     ::L25::
-        r28 = r13[?('raw', 1)]
+        r28 = r13[1]
     ::L26::
-        r1 = r13[?('raw', 2)]
+        r1 = r13[2]
     ::L27::
-        r2 = r13[?('raw', 3)]
+        r2 = r13[3]
     ::L28::
         r29 = r28
     ::L29::
@@ -7253,7 +7698,9 @@ local function P_root_2_14(env, ...)
     ::L32::
         r1 = r1 >= r28
     ::L33::
+        if not r1 then
         goto L43
+        end
     ::L34::
         goto L18
     ::L35::
@@ -7267,7 +7714,9 @@ local function P_root_2_14(env, ...)
     ::L39::
         r8 = r16 >= r25
     ::L40::
+        if not r8 then
         goto L16
+        end
     ::L41::
         goto L11
     ::L42::
@@ -7277,7 +7726,9 @@ local function P_root_2_14(env, ...)
     ::L44::
         r28 = r13
     ::L45::
+        if r13 then
         goto L57
+        end
     ::L46::
         goto L62
     ::L47::
@@ -7291,7 +7742,9 @@ local function P_root_2_14(env, ...)
     ::L51::
         r26 = r11
     ::L52::
+        if not r11 then
         goto L59
+        end
     ::L53::
         goto L55
     ::L54::
@@ -7301,11 +7754,16 @@ local function P_root_2_14(env, ...)
     ::L56::
         goto L59
     ::L57::
+        if not r28 then
         goto L35
+        end
     ::L58::
         goto L49
     ::L59::
         r8 = r26
+        if r26 then
+        goto L7
+        end
     ::L61::
         goto L47
     ::L62::
@@ -7329,7 +7787,9 @@ local function P_root_2_15(env, ...)
     ::L5::
         r36 = r13
     ::L6::
+        if r13 then
         goto L199
+        end
     ::L7::
         goto L267
     ::L8::
@@ -7347,7 +7807,9 @@ local function P_root_2_15(env, ...)
     ::L14::
         r33 = r127
     ::L15::
+        if not r127 then
         goto L283
+        end
     ::L16::
         goto L226
     ::L18::
@@ -7371,7 +7833,7 @@ local function P_root_2_15(env, ...)
     ::L27::
         goto L131
     ::L28::
-        "Luaq stream response" = r6
+        K15[1] = r6
     ::L29::
         r48 = 0
     ::L30::
@@ -7379,7 +7841,9 @@ local function P_root_2_15(env, ...)
     ::L31::
         r57 = r58
     ::L32::
+        if not r58 then
         goto L168
+        end
     ::L33::
         goto L127
     ::L34::
@@ -7403,7 +7867,9 @@ local function P_root_2_15(env, ...)
     ::L35::
         r11 = r8
     ::L36::
+        if not r8 then
         goto L62
+        end
     ::L37::
         goto L217
     ::L38::
@@ -7420,6 +7886,9 @@ local function P_root_2_15(env, ...)
         goto L68
     ::L44::
         r119 = r16
+        if r16 then
+        goto L277
+        end
     ::L46::
         goto L138
     ::L47::
@@ -7448,22 +7917,34 @@ local function P_root_2_15(env, ...)
         goto L65
     ::L59::
         r58 = r62
+        if r62 then
+        goto L70
+        end
     ::L61::
         goto L256
     ::L62::
         r18 = r11
+        if r11 then
+        goto L83
+        end
     ::L64::
         goto L242
     ::L65::
         r102 = r18
+        if r18 then
+        goto L221
+        end
     ::L67::
         goto L205
     ::L68::
-        r57 = "Luaq stream response"
+        r57 = K15[1]
     ::L69::
         return r10(r115, r57, r23)
     ::L70::
         r57 = r58
+        if r58 then
+        goto L158
+        end
     ::L72::
         goto L115
     ::L73::
@@ -7483,7 +7964,9 @@ local function P_root_2_15(env, ...)
     ::L80::
         r104 = r119
     ::L81::
+        if r119 then
         goto L97
+        end
     ::L82::
         goto L73
     ::L83::
@@ -7515,7 +7998,9 @@ local function P_root_2_15(env, ...)
     ::L98::
         r16 = r104
     ::L99::
+        if not r104 then
         goto L44
+        end
     ::L100::
         goto L286
     ::L101::
@@ -7524,22 +8009,30 @@ local function P_root_2_15(env, ...)
         goto L303
     ::L103::
         r18 = r32
+        if r32 then
+        goto L65
+        end
     ::L105::
         goto L52
     ::L106::
         return 
     ::L107::
         r53 = r29
+        if r29 then
+        goto L155
+        end
     ::L109::
         goto L201
     ::L110::
+        if not r103 then
         goto L77
+        end
     ::L111::
         goto L272
     ::L112::
         r17 = 0
     ::L113::
-        r115 = "Luaq stream response"
+        r115 = K15[1]
     ::L114::
         return r17(r39, r115, r23)
     ::L115::
@@ -7562,6 +8055,9 @@ local function P_root_2_15(env, ...)
         goto L212
     ::L124::
         r62 = r36
+        if r36 then
+        goto L95
+        end
     ::L126::
         goto L244
     ::L127::
@@ -7574,6 +8070,9 @@ local function P_root_2_15(env, ...)
         goto L168
     ::L131::
         r32 = r64
+        if r64 then
+        goto L103
+        end
     ::L133::
         goto L318
     ::L134::
@@ -7589,7 +8088,9 @@ local function P_root_2_15(env, ...)
     ::L139::
         r126 = r15
     ::L140::
+        if not r15 then
         goto L17
+        end
     ::L141::
         goto L261
     ::L142::
@@ -7611,17 +8112,25 @@ local function P_root_2_15(env, ...)
     ::L150::
         r63 = r57 >= r3
     ::L151::
+        if not r63 then
         goto L170
+        end
     ::L152::
         goto L47
     ::L154::
         goto L253
     ::L155::
         r64 = r53
+        if r53 then
+        goto L131
+        end
     ::L157::
         goto L24
     ::L158::
         r29 = r57
+        if r57 then
+        goto L107
+        end
     ::L160::
         goto L134
     ::L161::
@@ -7639,15 +8148,19 @@ local function P_root_2_15(env, ...)
     ::L167::
         goto L153
     ::L168::
+        if not r57 then
         goto L249
+        end
     ::L169::
         goto L112
     ::L170::
-        r115 = "Luaq stream response"
+        r115 = K15[1]
     ::L171::
         r6 = r115
     ::L172::
+        if r115 then
         goto L28
+        end
     ::L173::
         goto L308
     ::L174::
@@ -7683,7 +8196,9 @@ local function P_root_2_15(env, ...)
     ::L189::
         r23 = r48
     ::L190::
+        if r48 then
         goto L303
+        end
     ::L191::
         goto L101
     ::L192::
@@ -7731,7 +8246,9 @@ local function P_root_2_15(env, ...)
     ::L214::
         r2 = r30
     ::L215::
+        if r30 then
         goto L34
+        end
     ::L216::
         goto L224
     ::L217::
@@ -7744,6 +8261,9 @@ local function P_root_2_15(env, ...)
         goto L62
     ::L221::
         r27 = r102
+        if r102 then
+        goto L153
+        end
     ::L223::
         goto L93
     ::L224::
@@ -7779,7 +8299,9 @@ local function P_root_2_15(env, ...)
     ::L239::
         r22 = r49
     ::L240::
+        if r49 then
         goto L212
+        end
     ::L241::
         goto L122
     ::L242::
@@ -7801,11 +8323,16 @@ local function P_root_2_15(env, ...)
     ::L250::
         r115 = r39
     ::L251::
+        if r39 then
         goto L68
+        end
     ::L252::
         goto L38
     ::L253::
         r103 = r27
+        if r27 then
+        goto L110
+        end
     ::L255::
         goto L192
     ::L256::
@@ -7852,6 +8379,9 @@ local function P_root_2_15(env, ...)
         goto L77
     ::L277::
         r128 = r119
+        if r119 then
+        goto L10
+        end
     ::L279::
         goto L120
     ::L280::
@@ -7878,6 +8408,9 @@ local function P_root_2_15(env, ...)
         goto L289
     ::L283::
         r41 = r33
+        if r33 then
+        goto L289
+        end
     ::L285::
         goto L174
     ::L286::
@@ -7907,7 +8440,9 @@ local function P_root_2_15(env, ...)
     ::L298::
         r48 = not r23
     ::L299::
+        if not r48 then
         goto L142
+        end
     ::L300::
         goto L19
     ::L301::
@@ -7921,7 +8456,9 @@ local function P_root_2_15(env, ...)
     ::L305::
         r45 = r58
     ::L306::
+        if r58 then
         goto L280
+        end
     ::L307::
         goto L8
     ::L308::
@@ -7967,9 +8504,9 @@ local function P_root_2_16(env, ...)
     ::L5::
         r3 = table.pack(r11(r8))
     ::L6::
-        r5 = r3[?('raw', 1)]
+        r5 = r3[1]
     ::L7::
-        r9 = r3[?('raw', 2)]
+        r9 = r3[2]
     ::L8::
         r6 = r5
     ::L9::
@@ -7983,7 +8520,9 @@ local function P_root_2_16(env, ...)
     ::L14::
         r11 = r14
     ::L15::
+        if not r14 then
         goto L44
+        end
     ::L17::
         r11 = r14[r7]
     ::L18::
@@ -7999,13 +8538,17 @@ local function P_root_2_16(env, ...)
     ::L23::
         r14 = nil
     ::L24::
+        if not r13 then
         goto L14
+        end
     ::L26::
         r2 = 3
     ::L27::
         r10 = r8[r2]
     ::L28::
+        if not r10 then
         goto L37
+        end
     ::L29::
         goto L11
     ::L30::
@@ -8041,7 +8584,9 @@ local function P_root_2_16(env, ...)
     ::L45::
         r3 = not r11
     ::L46::
+        if not r3 then
         goto L13
+        end
     ::L47::
         goto L32
 end

@@ -27,7 +27,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 2,
@@ -933,7 +934,7 @@
     "pc": 113,
     "magic": 10863,
     "stmts": [
-     "r33 = r5[?('raw', 1)]"
+     "r33 = r5[1]"
     ],
     "err": null
    },
@@ -941,7 +942,7 @@
     "pc": 114,
     "magic": 29016,
     "stmts": [
-     "r31 = r5[?('raw', 2)]"
+     "r31 = r5[2]"
     ],
     "err": null
    },
@@ -965,7 +966,7 @@
     "pc": 117,
     "magic": 38032,
     "stmts": [
-     "goto L131"
+     "if r33 then\ngoto L131\nend"
     ],
     "err": null
    },
@@ -1055,7 +1056,7 @@
     "pc": 129,
     "magic": 51114,
     "stmts": [
-     "goto L124"
+     "if not r5 then\ngoto L124\nend"
     ],
     "err": null
    },
@@ -1089,7 +1090,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 3,
@@ -1107,7 +1109,7 @@
     "pc": 2,
     "magic": 15370,
     "stmts": [
-     "goto L4"
+     "if not r1 then\ngoto L4\nend"
     ],
     "err": null
    },
@@ -1151,7 +1153,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 4,
@@ -1923,7 +1926,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 5,
@@ -1933,7 +1937,7 @@
     "pc": 1,
     "magic": 9348,
     "stmts": [
-     "r4 = 1"
+     "r4 = K1[1]"
     ],
     "err": null
    },
@@ -1957,7 +1961,7 @@
     "pc": 4,
     "magic": 26425,
     "stmts": [
-     "1 = r1"
+     "K1[1] = r1"
     ],
     "err": null
    },
@@ -1981,7 +1985,7 @@
     "pc": 7,
     "magic": 62427,
     "stmts": [
-     "goto L12"
+     "if not r3 then\ngoto L12\nend"
     ],
     "err": null
    },
@@ -2047,6 +2051,9 @@
     ],
     "err": null
    }
+  ],
+  "cells": [
+   1
   ]
  },
  {
@@ -2057,7 +2064,7 @@
     "pc": 1,
     "magic": 46226,
     "stmts": [
-     "r5 = 1"
+     "r5 = K1[1]"
     ],
     "err": null
    },
@@ -2081,7 +2088,7 @@
     "pc": 4,
     "magic": 51566,
     "stmts": [
-     "1 = r1"
+     "K1[1] = r1"
     ],
     "err": null
    },
@@ -2109,6 +2116,9 @@
     ],
     "err": null
    }
+  ],
+  "cells": [
+   1
   ]
  },
  {
@@ -2745,7 +2755,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 8,
@@ -2767,7 +2778,7 @@
     "pc": 3,
     "magic": 9348,
     "stmts": [
-     "r6 = 1"
+     "r6 = K1[1]"
     ],
     "err": null
    },
@@ -2791,7 +2802,7 @@
     "pc": 6,
     "magic": 51566,
     "stmts": [
-     "1 = r8"
+     "K1[1] = r8"
     ],
     "err": null
    },
@@ -2843,6 +2854,9 @@
     ],
     "err": null
    }
+  ],
+  "cells": [
+   1
   ]
  },
  {
@@ -2865,7 +2879,7 @@
     "pc": 3,
     "magic": 46226,
     "stmts": [
-     "r5 = 1"
+     "r5 = K1[1]"
     ],
     "err": null
    },
@@ -2889,7 +2903,7 @@
     "pc": 6,
     "magic": 15803,
     "stmts": [
-     "1 = r4"
+     "K1[1] = r4"
     ],
     "err": null
    },
@@ -2941,6 +2955,9 @@
     ],
     "err": null
    }
+  ],
+  "cells": [
+   1
   ]
  },
  {
@@ -2973,7 +2990,7 @@
     "pc": 4,
     "magic": 28790,
     "stmts": [
-     "r6 = 1"
+     "r6 = K1[1]"
     ],
     "err": null
    },
@@ -2997,7 +3014,7 @@
     "pc": 7,
     "magic": 51566,
     "stmts": [
-     "1 = r2"
+     "K1[1] = r2"
     ],
     "err": null
    },
@@ -3041,6 +3058,9 @@
     ],
     "err": null
    }
+  ],
+  "cells": [
+   1
   ]
  },
  {
@@ -3063,7 +3083,7 @@
     "pc": 3,
     "magic": 9348,
     "stmts": [
-     "r2 = 1"
+     "r2 = K1[1]"
     ],
     "err": null
    },
@@ -3087,7 +3107,7 @@
     "pc": 6,
     "magic": 15803,
     "stmts": [
-     "1 = r6"
+     "K1[1] = r6"
     ],
     "err": null
    },
@@ -3139,6 +3159,9 @@
     ],
     "err": null
    }
+  ],
+  "cells": [
+   1
   ]
  },
  {
@@ -3171,7 +3194,7 @@
     "pc": 4,
     "magic": 46226,
     "stmts": [
-     "r6 = 1"
+     "r6 = K1[1]"
     ],
     "err": null
    },
@@ -3195,7 +3218,7 @@
     "pc": 7,
     "magic": 51566,
     "stmts": [
-     "1 = r2"
+     "K1[1] = r2"
     ],
     "err": null
    },
@@ -3239,6 +3262,9 @@
     ],
     "err": null
    }
+  ],
+  "cells": [
+   1
   ]
  },
  {
@@ -3271,7 +3297,7 @@
     "pc": 4,
     "magic": 46226,
     "stmts": [
-     "r4 = 1"
+     "r4 = K1[1]"
     ],
     "err": null
    },
@@ -3295,7 +3321,7 @@
     "pc": 7,
     "magic": 15803,
     "stmts": [
-     "1 = r7"
+     "K1[1] = r7"
     ],
     "err": null
    },
@@ -3339,6 +3365,9 @@
     ],
     "err": null
    }
+  ],
+  "cells": [
+   1
   ]
  },
  {
@@ -3361,7 +3390,7 @@
     "pc": 3,
     "magic": 9348,
     "stmts": [
-     "r3 = 1"
+     "r3 = K1[1]"
     ],
     "err": null
    },
@@ -3385,7 +3414,7 @@
     "pc": 6,
     "magic": 15803,
     "stmts": [
-     "1 = r7"
+     "K1[1] = r7"
     ],
     "err": null
    },
@@ -3437,6 +3466,9 @@
     ],
     "err": null
    }
+  ],
+  "cells": [
+   1
   ]
  },
  {
@@ -3639,7 +3671,7 @@
     "pc": 25,
     "magic": 10863,
     "stmts": [
-     "r3 = r9[?('raw', 1)]"
+     "r3 = r9[1]"
     ],
     "err": null
    },
@@ -3647,7 +3679,7 @@
     "pc": 26,
     "magic": 22020,
     "stmts": [
-     "r16 = r9[?('raw', 2)]"
+     "r16 = r9[2]"
     ],
     "err": null
    },
@@ -3695,7 +3727,7 @@
     "pc": 32,
     "magic": 15370,
     "stmts": [
-     "goto L104"
+     "if not r9 then\ngoto L104\nend"
     ],
     "err": null
    },
@@ -3751,7 +3783,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 16,
@@ -3761,7 +3794,7 @@
     "pc": 1,
     "magic": 9348,
     "stmts": [
-     "r2 = 1"
+     "r2 = K1[1]"
     ],
     "err": null
    },
@@ -3785,7 +3818,7 @@
     "pc": 4,
     "magic": 51566,
     "stmts": [
-     "1 = r1"
+     "K1[1] = r1"
     ],
     "err": null
    },
@@ -3805,6 +3838,9 @@
     ],
     "err": null
    }
+  ],
+  "cells": [
+   1
   ]
  },
  {
@@ -3827,7 +3863,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 18,
@@ -3857,7 +3894,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 19,
@@ -3879,7 +3917,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 20,
@@ -3913,7 +3952,7 @@
     "pc": 4,
     "magic": 22020,
     "stmts": [
-     "r29 = r19[?('raw', 1)]"
+     "r29 = r19[1]"
     ],
     "err": null
    },
@@ -3921,7 +3960,7 @@
     "pc": 5,
     "magic": 22020,
     "stmts": [
-     "r30 = r19[?('raw', 2)]"
+     "r30 = r19[2]"
     ],
     "err": null
    },
@@ -3929,7 +3968,7 @@
     "pc": 6,
     "magic": 22020,
     "stmts": [
-     "r27 = r19[?('raw', 3)]"
+     "r27 = r19[3]"
     ],
     "err": null
    },
@@ -3937,7 +3976,7 @@
     "pc": 7,
     "magic": 10863,
     "stmts": [
-     "r26 = r19[?('raw', 4)]"
+     "r26 = r19[4]"
     ],
     "err": null
    },
@@ -4017,7 +4056,7 @@
     "pc": 17,
     "magic": 15370,
     "stmts": [
-     "goto L124"
+     "if not r26 then\ngoto L124\nend"
     ],
     "err": null
    },
@@ -4553,7 +4592,7 @@
     "pc": 85,
     "magic": 10863,
     "stmts": [
-     "r25 = r20[?('raw', 1)]"
+     "r25 = r20[1]"
     ],
     "err": null
    },
@@ -4561,7 +4600,7 @@
     "pc": 86,
     "magic": 29016,
     "stmts": [
-     "r26 = r20[?('raw', 2)]"
+     "r26 = r20[2]"
     ],
     "err": null
    },
@@ -4681,7 +4720,7 @@
     "pc": 101,
     "magic": 29016,
     "stmts": [
-     "r25 = r19[?('raw', 1)]"
+     "r25 = r19[1]"
     ],
     "err": null
    },
@@ -4689,7 +4728,7 @@
     "pc": 102,
     "magic": 10863,
     "stmts": [
-     "r27 = r19[?('raw', 2)]"
+     "r27 = r19[2]"
     ],
     "err": null
    },
@@ -4809,7 +4848,7 @@
     "pc": 117,
     "magic": 29016,
     "stmts": [
-     "r25 = r20[?('raw', 1)]"
+     "r25 = r20[1]"
     ],
     "err": null
    },
@@ -4817,7 +4856,7 @@
     "pc": 118,
     "magic": 29016,
     "stmts": [
-     "r17 = r20[?('raw', 2)]"
+     "r17 = r20[2]"
     ],
     "err": null
    },
@@ -4849,7 +4888,7 @@
     "pc": 122,
     "magic": 51114,
     "stmts": [
-     "goto L29"
+     "if not r25 then\ngoto L29\nend"
     ],
     "err": null
    },
@@ -4873,7 +4912,7 @@
     "pc": 125,
     "magic": 62427,
     "stmts": [
-     "goto L34"
+     "if not r19 then\ngoto L34\nend"
     ],
     "err": null
    },
@@ -4893,7 +4932,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 21,
@@ -4931,7 +4971,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 22,
@@ -4969,7 +5010,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 23,
@@ -5023,7 +5065,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 24,
@@ -5045,7 +5088,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 25,
@@ -5067,7 +5111,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 26,
@@ -5089,7 +5134,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 27,
@@ -6067,7 +6113,7 @@
     "pc": 122,
     "magic": 15370,
     "stmts": [
-     "goto L124"
+     "if not r2 then\ngoto L124\nend"
     ],
     "err": null
    },
@@ -6155,7 +6201,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 28,
@@ -6193,7 +6240,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 29,
@@ -7141,7 +7189,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 30,
@@ -7187,7 +7236,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 31,
@@ -7233,7 +7283,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 32,
@@ -8291,7 +8342,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 33,
@@ -8429,7 +8481,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 34,
@@ -8475,7 +8528,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 35,
@@ -8949,7 +9003,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 36,
@@ -8971,7 +9026,7 @@
     "pc": 3,
     "magic": 28790,
     "stmts": [
-     "r5 = 1"
+     "r5 = K1[1]"
     ],
     "err": null
    },
@@ -8995,7 +9050,7 @@
     "pc": 6,
     "magic": 26425,
     "stmts": [
-     "1 = r2"
+     "K1[1] = r2"
     ],
     "err": null
    },
@@ -9035,7 +9090,7 @@
     "pc": 11,
     "magic": 46226,
     "stmts": [
-     "r8 = 1"
+     "r8 = K1[1]"
     ],
     "err": null
    },
@@ -9051,7 +9106,7 @@
     "pc": 13,
     "magic": 26425,
     "stmts": [
-     "1 = r1"
+     "K1[1] = r1"
     ],
     "err": null
    },
@@ -9079,6 +9134,9 @@
     ],
     "err": null
    }
+  ],
+  "cells": [
+   1
   ]
  },
  {
@@ -9643,7 +9701,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 38,
@@ -9681,7 +9740,8 @@
     "pc": 5,
     "magic": 59993,
     "stmts": [
-     "r5 = r8"
+     "r5 = r8",
+     "if r8 then\ngoto L10\nend"
     ],
     "err": null
    },
@@ -9765,7 +9825,7 @@
     "pc": 17,
     "magic": 62427,
     "stmts": [
-     "goto L5"
+     "if not r7 then\ngoto L5\nend"
     ],
     "err": null
    },
@@ -9777,7 +9837,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 39,
@@ -9827,7 +9888,7 @@
     "pc": 6,
     "magic": 10863,
     "stmts": [
-     "r7 = r1[?('raw', 1)]"
+     "r7 = r1[1]"
     ],
     "err": null
    },
@@ -9835,7 +9896,7 @@
     "pc": 7,
     "magic": 10863,
     "stmts": [
-     "r6 = r1[?('raw', 2)]"
+     "r6 = r1[2]"
     ],
     "err": null
    },
@@ -9867,7 +9928,7 @@
     "pc": 11,
     "magic": 51114,
     "stmts": [
-     "goto L25"
+     "if not r6 then\ngoto L25\nend"
     ],
     "err": null
    },
@@ -9989,7 +10050,7 @@
     "pc": 27,
     "magic": 15370,
     "stmts": [
-     "goto L23"
+     "if not r4 then\ngoto L23\nend"
     ],
     "err": null
    },
@@ -10025,7 +10086,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 40,
@@ -10068,7 +10130,7 @@
     "magic": 47303,
     "stmts": [
      "r5 = r34(r35)",
-     "\"Instance\" = r5"
+     "K1[1] = r5"
     ],
     "err": null
    },
@@ -10244,7 +10306,7 @@
     "pc": 28,
     "magic": 39668,
     "stmts": [
-     "goto L66"
+     "if r27 then\ngoto L66\nend"
     ],
     "err": null
    },
@@ -10268,7 +10330,7 @@
     "pc": 31,
     "magic": 15370,
     "stmts": [
-     "goto L86"
+     "if not r17 then\ngoto L86\nend"
     ],
     "err": null
    },
@@ -10284,7 +10346,7 @@
     "pc": 33,
     "magic": 9348,
     "stmts": [
-     "r33 = \"Instance\""
+     "r33 = K1[1]"
     ],
     "err": null
    },
@@ -10364,7 +10426,7 @@
     "pc": 43,
     "magic": 9348,
     "stmts": [
-     "r17 = \"Instance\""
+     "r17 = K1[1]"
     ],
     "err": null
    },
@@ -10420,7 +10482,7 @@
     "pc": 50,
     "magic": 62427,
     "stmts": [
-     "goto L118"
+     "if not r36 then\ngoto L118\nend"
     ],
     "err": null
    },
@@ -10476,7 +10538,7 @@
     "pc": 57,
     "magic": 15370,
     "stmts": [
-     "goto L89"
+     "if not r35 then\ngoto L89\nend"
     ],
     "err": null
    },
@@ -10548,7 +10610,7 @@
     "pc": 66,
     "magic": 15370,
     "stmts": [
-     "goto L52"
+     "if not r34 then\ngoto L52\nend"
     ],
     "err": null
    },
@@ -10580,7 +10642,7 @@
     "pc": 70,
     "magic": 51114,
     "stmts": [
-     "goto L106"
+     "if not r30 then\ngoto L106\nend"
     ],
     "err": null
    },
@@ -10626,7 +10688,7 @@
     "pc": 76,
     "magic": 28790,
     "stmts": [
-     "r32 = \"Instance\""
+     "r32 = K1[1]"
     ],
     "err": null
    },
@@ -10714,7 +10776,7 @@
     "pc": 87,
     "magic": 62427,
     "stmts": [
-     "goto L49"
+     "if not r5 then\ngoto L49\nend"
     ],
     "err": null
    },
@@ -10776,7 +10838,7 @@
     "pc": 95,
     "magic": 28790,
     "stmts": [
-     "r34 = \"Instance\""
+     "r34 = K1[1]"
     ],
     "err": null
    },
@@ -10840,7 +10902,7 @@
     "pc": 103,
     "magic": 38032,
     "stmts": [
-     "goto L70"
+     "if r4 then\ngoto L70\nend"
     ],
     "err": null
    },
@@ -10864,7 +10926,7 @@
     "pc": 106,
     "magic": 46226,
     "stmts": [
-     "r13 = \"Instance\""
+     "r13 = K1[1]"
     ],
     "err": null
    },
@@ -10944,7 +11006,7 @@
     "pc": 116,
     "magic": 15370,
     "stmts": [
-     "goto L30"
+     "if not r24 then\ngoto L30\nend"
     ],
     "err": null
    },
@@ -11034,6 +11096,9 @@
     ],
     "err": null
    }
+  ],
+  "cells": [
+   1
   ]
  },
  {
@@ -11238,7 +11303,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 42,
@@ -11784,7 +11850,7 @@
     "pc": 68,
     "magic": 62427,
     "stmts": [
-     "goto L258"
+     "if not r83 then\ngoto L258\nend"
     ],
     "err": null
    },
@@ -11846,7 +11912,7 @@
     "pc": 76,
     "magic": 62427,
     "stmts": [
-     "goto L661"
+     "if not r52 then\ngoto L661\nend"
     ],
     "err": null
    },
@@ -11905,7 +11971,8 @@
     "pc": 87,
     "magic": 59993,
     "stmts": [
-     "r19 = r85"
+     "r19 = r85",
+     "if r85 then\ngoto L985\nend"
     ],
     "err": null
    },
@@ -11977,7 +12044,8 @@
     "pc": 97,
     "magic": 34953,
     "stmts": [
-     "r52 = r98"
+     "r52 = r98",
+     "if r98 then\ngoto L76\nend"
     ],
     "err": null
    },
@@ -11993,7 +12061,8 @@
     "pc": 100,
     "magic": 34953,
     "stmts": [
-     "r112 = r30"
+     "r112 = r30",
+     "if r30 then\ngoto L1073\nend"
     ],
     "err": null
    },
@@ -12009,7 +12078,7 @@
     "pc": 103,
     "magic": 15370,
     "stmts": [
-     "goto L1031"
+     "if not r67 then\ngoto L1031\nend"
     ],
     "err": null
    },
@@ -12025,7 +12094,8 @@
     "pc": 105,
     "magic": 39660,
     "stmts": [
-     "r44 = r109"
+     "r44 = r109",
+     "if r109 then\ngoto L157\nend"
     ],
     "err": null
    },
@@ -12049,7 +12119,7 @@
     "pc": 109,
     "magic": 62427,
     "stmts": [
-     "goto L105"
+     "if not r93 then\ngoto L105\nend"
     ],
     "err": null
    },
@@ -12065,7 +12135,7 @@
     "pc": 111,
     "magic": 51114,
     "stmts": [
-     "goto L633"
+     "if not r70 then\ngoto L633\nend"
     ],
     "err": null
    },
@@ -12089,7 +12159,7 @@
     "pc": 114,
     "magic": 62427,
     "stmts": [
-     "goto L74"
+     "if not r80 then\ngoto L74\nend"
     ],
     "err": null
    },
@@ -12105,7 +12175,7 @@
     "pc": 116,
     "magic": 15370,
     "stmts": [
-     "goto L730"
+     "if not r125 then\ngoto L730\nend"
     ],
     "err": null
    },
@@ -12385,7 +12455,7 @@
     "pc": 151,
     "magic": 15370,
     "stmts": [
-     "goto L296"
+     "if not r70 then\ngoto L296\nend"
     ],
     "err": null
    },
@@ -12401,7 +12471,7 @@
     "pc": 153,
     "magic": 62427,
     "stmts": [
-     "goto L1099"
+     "if not r36 then\ngoto L1099\nend"
     ],
     "err": null
    },
@@ -12417,7 +12487,7 @@
     "pc": 155,
     "magic": 62427,
     "stmts": [
-     "goto L118"
+     "if not r53 then\ngoto L118\nend"
     ],
     "err": null
    },
@@ -12505,7 +12575,7 @@
     "pc": 166,
     "magic": 15370,
     "stmts": [
-     "goto L271"
+     "if not r93 then\ngoto L271\nend"
     ],
     "err": null
    },
@@ -12833,7 +12903,7 @@
     "pc": 207,
     "magic": 22020,
     "stmts": [
-     "r13 = r71[?('raw', 1)]"
+     "r13 = r71[1]"
     ],
     "err": null
    },
@@ -12841,7 +12911,7 @@
     "pc": 208,
     "magic": 22020,
     "stmts": [
-     "r38 = r71[?('raw', 2)]"
+     "r38 = r71[2]"
     ],
     "err": null
    },
@@ -12897,7 +12967,7 @@
     "pc": 215,
     "magic": 62427,
     "stmts": [
-     "goto L153"
+     "if not r13 then\ngoto L153\nend"
     ],
     "err": null
    },
@@ -13289,7 +13359,7 @@
     "pc": 264,
     "magic": 62427,
     "stmts": [
-     "goto L316"
+     "if not r78 then\ngoto L316\nend"
     ],
     "err": null
    },
@@ -13401,7 +13471,7 @@
     "pc": 278,
     "magic": 51114,
     "stmts": [
-     "goto L959"
+     "if not r7 then\ngoto L959\nend"
     ],
     "err": null
    },
@@ -13465,7 +13535,7 @@
     "pc": 286,
     "magic": 15370,
     "stmts": [
-     "goto L155"
+     "if not r8 then\ngoto L155\nend"
     ],
     "err": null
    },
@@ -13529,8 +13599,8 @@
     "pc": 294,
     "magic": 9768,
     "stmts": [
-     "VMSTMT9768_294",
-     "VMSTMT9768_294",
+     "VMSTMT9768_294 = nil",
+     "VMSTMT9768_294 = nil",
      "while true do\nif not (r8 > 0 and r77 <= r39 or not (r8 > 0) and r77 >= r39) then\nbreak\nend\nr52 = r6(r53, r77)\nr50 = # r123\nr2 = 1\nr83 = r50 + r2\nr106 = env[\"math\"]\nr126 = \"floor\"\nr42 = r106[r126]\nr56 = 16\nr88 = r52 / r56\nr47 = r42(r29)\nr26 = r47 + r2\nr108 = env[\"math\"]\nr22 = r108[r126]\nr117 = r52 / r56\nr18 = r22(r29)\nr63 = r18 + r2\nr122 = r66(r53, r77, r12)\nr59 = r52 % r56 + r2\nr12 = r52 % r56 + r2\nr104 = r66(r53, r77, r12)\nr116 = r122 .. r104\nr123[r83] = r116\nr77 = r77 + r8\nend"
     ],
     "err": null
@@ -13596,7 +13666,7 @@
     "pc": 304,
     "magic": 62427,
     "stmts": [
-     "goto L966"
+     "if not r70 then\ngoto L966\nend"
     ],
     "err": null
    },
@@ -13643,7 +13713,7 @@
     "pc": 317,
     "magic": 62427,
     "stmts": [
-     "goto L116"
+     "if not r104 then\ngoto L116\nend"
     ],
     "err": null
    },
@@ -13667,7 +13737,7 @@
     "pc": 320,
     "magic": 29016,
     "stmts": [
-     "r81 = r88[?('raw', 1)]"
+     "r81 = r88[1]"
     ],
     "err": null
    },
@@ -13675,7 +13745,7 @@
     "pc": 321,
     "magic": 29016,
     "stmts": [
-     "r10 = r88[?('raw', 2)]"
+     "r10 = r88[2]"
     ],
     "err": null
    },
@@ -13715,7 +13785,7 @@
     "pc": 326,
     "magic": 62427,
     "stmts": [
-     "goto L467"
+     "if not r117 then\ngoto L467\nend"
     ],
     "err": null
    },
@@ -13803,7 +13873,7 @@
     "pc": 337,
     "magic": 15370,
     "stmts": [
-     "goto L645"
+     "if not r8 then\ngoto L645\nend"
     ],
     "err": null
    },
@@ -13883,7 +13953,7 @@
     "pc": 347,
     "magic": 51114,
     "stmts": [
-     "goto L1036"
+     "if not r81 then\ngoto L1036\nend"
     ],
     "err": null
    },
@@ -14027,7 +14097,7 @@
     "pc": 365,
     "magic": 15370,
     "stmts": [
-     "goto L785"
+     "if not r106 then\ngoto L785\nend"
     ],
     "err": null
    },
@@ -14190,7 +14260,7 @@
     "pc": 389,
     "magic": 15370,
     "stmts": [
-     "goto L575"
+     "if not r125 then\ngoto L575\nend"
     ],
     "err": null
    },
@@ -14318,7 +14388,7 @@
     "pc": 405,
     "magic": 51114,
     "stmts": [
-     "goto L637"
+     "if not r125 then\ngoto L637\nend"
     ],
     "err": null
    },
@@ -14368,7 +14438,7 @@
     "pc": 414,
     "magic": 62427,
     "stmts": [
-     "goto L1054"
+     "if not r1 then\ngoto L1054\nend"
     ],
     "err": null
    },
@@ -14544,7 +14614,7 @@
     "pc": 460,
     "magic": 15370,
     "stmts": [
-     "goto L280"
+     "if not r112 then\ngoto L280\nend"
     ],
     "err": null
    },
@@ -14571,7 +14641,7 @@
     "pc": 467,
     "magic": 15370,
     "stmts": [
-     "goto L372"
+     "if not r116 then\ngoto L372\nend"
     ],
     "err": null
    },
@@ -14595,7 +14665,7 @@
     "pc": 470,
     "magic": 51114,
     "stmts": [
-     "goto L404"
+     "if not r85 then\ngoto L404\nend"
     ],
     "err": null
    },
@@ -14755,7 +14825,7 @@
     "pc": 490,
     "magic": 29016,
     "stmts": [
-     "r85 = r104[?('raw', 1)]"
+     "r85 = r104[1]"
     ],
     "err": null
    },
@@ -14763,7 +14833,7 @@
     "pc": 491,
     "magic": 10863,
     "stmts": [
-     "r78 = r104[?('raw', 2)]"
+     "r78 = r104[2]"
     ],
     "err": null
    },
@@ -14795,7 +14865,7 @@
     "pc": 495,
     "magic": 51114,
     "stmts": [
-     "goto L469"
+     "if not r78 then\ngoto L469\nend"
     ],
     "err": null
    },
@@ -14859,7 +14929,7 @@
     "pc": 503,
     "magic": 62427,
     "stmts": [
-     "goto L460"
+     "if not r47 then\ngoto L460\nend"
     ],
     "err": null
    },
@@ -14993,7 +15063,7 @@
     "pc": 520,
     "magic": 15370,
     "stmts": [
-     "goto L907"
+     "if not r65 then\ngoto L907\nend"
     ],
     "err": null
    },
@@ -15017,7 +15087,8 @@
     "pc": 523,
     "magic": 39660,
     "stmts": [
-     "r73 = r3"
+     "r73 = r3",
+     "if r3 then\ngoto L824\nend"
     ],
     "err": null
    },
@@ -15033,7 +15104,8 @@
     "pc": 526,
     "magic": 34953,
     "stmts": [
-     "r87 = r76"
+     "r87 = r76",
+     "if r76 then\ngoto L642\nend"
     ],
     "err": null
    },
@@ -15193,7 +15265,7 @@
     "pc": 547,
     "magic": 38032,
     "stmts": [
-     "goto L625"
+     "if r116 then\ngoto L625\nend"
     ],
     "err": null
    },
@@ -15281,7 +15353,7 @@
     "pc": 558,
     "magic": 10863,
     "stmts": [
-     "r70 = r108[?('raw', 1)]"
+     "r70 = r108[1]"
     ],
     "err": null
    },
@@ -15289,7 +15361,7 @@
     "pc": 559,
     "magic": 10863,
     "stmts": [
-     "r56 = r108[?('raw', 2)]"
+     "r56 = r108[2]"
     ],
     "err": null
    },
@@ -15313,7 +15385,7 @@
     "pc": 562,
     "magic": 62427,
     "stmts": [
-     "goto L111"
+     "if not r26 then\ngoto L111\nend"
     ],
     "err": null
    },
@@ -15446,7 +15518,7 @@
     "pc": 582,
     "magic": 15370,
     "stmts": [
-     "goto L876"
+     "if not r62 then\ngoto L876\nend"
     ],
     "err": null
    },
@@ -15462,7 +15534,7 @@
     "pc": 584,
     "magic": 49027,
     "stmts": [
-     "goto L920"
+     "if not (r16 > 0 and r50 <= r78 or not (r16 > 0) and r50 >= r78) then\ngoto L920\nend"
     ],
     "err": null
    },
@@ -15614,7 +15686,7 @@
     "pc": 603,
     "magic": 15370,
     "stmts": [
-     "goto L827"
+     "if not r26 then\ngoto L827\nend"
     ],
     "err": null
    },
@@ -15630,7 +15702,7 @@
     "pc": 605,
     "magic": 15370,
     "stmts": [
-     "goto L968"
+     "if not r52 then\ngoto L968\nend"
     ],
     "err": null
    },
@@ -15678,7 +15750,7 @@
     "pc": 611,
     "magic": 15370,
     "stmts": [
-     "goto L108"
+     "if not r80 then\ngoto L108\nend"
     ],
     "err": null
    },
@@ -15790,7 +15862,8 @@
     "pc": 625,
     "magic": 59993,
     "stmts": [
-     "r109 = r103"
+     "r109 = r103",
+     "if r103 then\ngoto L846\nend"
     ],
     "err": null
    },
@@ -15806,7 +15879,8 @@
     "pc": 628,
     "magic": 34953,
     "stmts": [
-     "r98 = r32"
+     "r98 = r32",
+     "if r32 then\ngoto L97\nend"
     ],
     "err": null
    },
@@ -15846,7 +15920,8 @@
     "pc": 634,
     "magic": 39660,
     "stmts": [
-     "r1 = r97"
+     "r1 = r97",
+     "if r97 then\ngoto L414\nend"
     ],
     "err": null
    },
@@ -15862,7 +15937,7 @@
     "pc": 637,
     "magic": 15370,
     "stmts": [
-     "goto L373"
+     "if not r116 then\ngoto L373\nend"
     ],
     "err": null
    },
@@ -15878,7 +15953,8 @@
     "pc": 639,
     "magic": 59993,
     "stmts": [
-     "r82 = r19"
+     "r82 = r19",
+     "if r19 then\ngoto L411\nend"
     ],
     "err": null
    },
@@ -15902,7 +15978,7 @@
     "pc": 643,
     "magic": 15370,
     "stmts": [
-     "goto L1016"
+     "if not r12 then\ngoto L1016\nend"
     ],
     "err": null
    },
@@ -15918,7 +15994,8 @@
     "pc": 645,
     "magic": 59993,
     "stmts": [
-     "r80 = r39"
+     "r80 = r39",
+     "if r39 then\ngoto L607\nend"
     ],
     "err": null
    },
@@ -16270,7 +16347,7 @@
     "pc": 690,
     "magic": 10863,
     "stmts": [
-     "r119 = r52[?('raw', 1)]"
+     "r119 = r52[1]"
     ],
     "err": null
    },
@@ -16278,7 +16355,7 @@
     "pc": 691,
     "magic": 22020,
     "stmts": [
-     "r50 = r52[?('raw', 2)]"
+     "r50 = r52[2]"
     ],
     "err": null
    },
@@ -16334,7 +16411,7 @@
     "pc": 698,
     "magic": 51114,
     "stmts": [
-     "goto L706"
+     "if not r52 then\ngoto L706\nend"
     ],
     "err": null
    },
@@ -16422,7 +16499,8 @@
     "pc": 709,
     "magic": 59993,
     "stmts": [
-     "r62 = r75"
+     "r62 = r75",
+     "if r75 then\ngoto L1133\nend"
     ],
     "err": null
    },
@@ -16494,7 +16572,8 @@
     "pc": 719,
     "magic": 59993,
     "stmts": [
-     "r9 = r78"
+     "r9 = r78",
+     "if r78 then\ngoto L1010\nend"
     ],
     "err": null
    },
@@ -16622,7 +16701,7 @@
     "pc": 736,
     "magic": 15370,
     "stmts": [
-     "goto L605"
+     "if not r83 then\ngoto L605\nend"
     ],
     "err": null
    },
@@ -16856,7 +16935,7 @@
     "pc": 765,
     "magic": 38032,
     "stmts": [
-     "goto L87"
+     "if r24 then\ngoto L87\nend"
     ],
     "err": null
    },
@@ -16976,7 +17055,7 @@
     "pc": 780,
     "magic": 39668,
     "stmts": [
-     "goto L1049"
+     "if r32 then\ngoto L1049\nend"
     ],
     "err": null
    },
@@ -17016,7 +17095,7 @@
     "pc": 785,
     "magic": 51114,
     "stmts": [
-     "goto L588"
+     "if not r107 then\ngoto L588\nend"
     ],
     "err": null
    },
@@ -17080,7 +17159,7 @@
     "pc": 793,
     "magic": 62427,
     "stmts": [
-     "goto L639"
+     "if not r13 then\ngoto L639\nend"
     ],
     "err": null
    },
@@ -17248,7 +17327,7 @@
     "pc": 814,
     "magic": 62427,
     "stmts": [
-     "goto L526"
+     "if not r57 then\ngoto L526\nend"
     ],
     "err": null
    },
@@ -17328,7 +17407,8 @@
     "pc": 824,
     "magic": 34953,
     "stmts": [
-     "r62 = r73"
+     "r62 = r73",
+     "if r73 then\ngoto L582\nend"
     ],
     "err": null
    },
@@ -17494,7 +17574,8 @@
     "pc": 846,
     "magic": 39660,
     "stmts": [
-     "r30 = r109"
+     "r30 = r109",
+     "if r109 then\ngoto L100\nend"
     ],
     "err": null
    },
@@ -17910,7 +17991,7 @@
     "pc": 899,
     "magic": 15370,
     "stmts": [
-     "goto L795"
+     "if not r71 then\ngoto L795\nend"
     ],
     "err": null
    },
@@ -17945,7 +18026,8 @@
     "pc": 907,
     "magic": 34953,
     "stmts": [
-     "r109 = r44"
+     "r109 = r44",
+     "if r44 then\ngoto L787\nend"
     ],
     "err": null
    },
@@ -18023,7 +18105,7 @@
     "pc": 918,
     "magic": 49027,
     "stmts": [
-     "goto L760"
+     "if not (r117 > 0 and r63 <= r47 or not (r117 > 0) and r63 >= r47) then\ngoto L760\nend"
     ],
     "err": null
    },
@@ -18119,7 +18201,7 @@
     "pc": 930,
     "magic": 27808,
     "stmts": [
-     "goto L416"
+     "if not (r3 > 0 and r86 <= r17 or not (r3 > 0) and r86 >= r17) then\ngoto L416\nend"
     ],
     "err": null
    },
@@ -18263,7 +18345,7 @@
     "pc": 948,
     "magic": 29016,
     "stmts": [
-     "r10 = r16[?('raw', 1)]"
+     "r10 = r16[1]"
     ],
     "err": null
    },
@@ -18271,7 +18353,7 @@
     "pc": 949,
     "magic": 22020,
     "stmts": [
-     "r81 = r16[?('raw', 2)]"
+     "r81 = r16[2]"
     ],
     "err": null
    },
@@ -18279,7 +18361,7 @@
     "pc": 950,
     "magic": 22020,
     "stmts": [
-     "r88 = r16[?('raw', 3)]"
+     "r88 = r16[3]"
     ],
     "err": null
    },
@@ -18287,7 +18369,7 @@
     "pc": 951,
     "magic": 29016,
     "stmts": [
-     "r42 = r16[?('raw', 5)]"
+     "r42 = r16[5]"
     ],
     "err": null
    },
@@ -18335,7 +18417,7 @@
     "pc": 957,
     "magic": 62427,
     "stmts": [
-     "goto L339"
+     "if not r42 then\ngoto L339\nend"
     ],
     "err": null
    },
@@ -18405,7 +18487,7 @@
     "pc": 966,
     "magic": 15370,
     "stmts": [
-     "goto L981"
+     "if not r26 then\ngoto L981\nend"
     ],
     "err": null
    },
@@ -18461,7 +18543,7 @@
     "pc": 973,
     "magic": 62427,
     "stmts": [
-     "goto L738"
+     "if not r39 then\ngoto L738\nend"
     ],
     "err": null
    },
@@ -18533,7 +18615,8 @@
     "pc": 982,
     "magic": 59993,
     "stmts": [
-     "r67 = r62"
+     "r67 = r62",
+     "if r62 then\ngoto L103\nend"
     ],
     "err": null
    },
@@ -18549,7 +18632,8 @@
     "pc": 985,
     "magic": 39660,
     "stmts": [
-     "r75 = r19"
+     "r75 = r19",
+     "if r19 then\ngoto L709\nend"
     ],
     "err": null
    },
@@ -18707,7 +18791,7 @@
     "pc": 1006,
     "magic": 62427,
     "stmts": [
-     "goto L1046"
+     "if not r120 then\ngoto L1046\nend"
     ],
     "err": null
    },
@@ -18737,7 +18821,8 @@
     "pc": 1010,
     "magic": 59993,
     "stmts": [
-     "r3 = r9"
+     "r3 = r9",
+     "if r9 then\ngoto L523\nend"
     ],
     "err": null
    },
@@ -18777,7 +18862,8 @@
     "pc": 1016,
     "magic": 59993,
     "stmts": [
-     "r111 = r55"
+     "r111 = r55",
+     "if r55 then\ngoto L168\nend"
     ],
     "err": null
    },
@@ -19019,7 +19105,7 @@
     "pc": 1047,
     "magic": 15370,
     "stmts": [
-     "goto L1057"
+     "if not r104 then\ngoto L1057\nend"
     ],
     "err": null
    },
@@ -19035,7 +19121,8 @@
     "pc": 1049,
     "magic": 59993,
     "stmts": [
-     "r97 = r100"
+     "r97 = r100",
+     "if r100 then\ngoto L634\nend"
     ],
     "err": null
    },
@@ -19093,7 +19180,8 @@
     "pc": 1057,
     "magic": 39660,
     "stmts": [
-     "r93 = r12"
+     "r93 = r12",
+     "if r12 then\ngoto L993\nend"
     ],
     "err": null
    },
@@ -19157,7 +19245,7 @@
     "pc": 1066,
     "magic": 22020,
     "stmts": [
-     "r117 = r84[?('raw', 1)]"
+     "r117 = r84[1]"
     ],
     "err": null
    },
@@ -19165,7 +19253,7 @@
     "pc": 1067,
     "magic": 22020,
     "stmts": [
-     "r113 = r84[?('raw', 2)]"
+     "r113 = r84[2]"
     ],
     "err": null
    },
@@ -19197,7 +19285,7 @@
     "pc": 1071,
     "magic": 62427,
     "stmts": [
-     "goto L325"
+     "if not r113 then\ngoto L325\nend"
     ],
     "err": null
    },
@@ -19213,7 +19301,8 @@
     "pc": 1073,
     "magic": 34953,
     "stmts": [
-     "r78 = r112"
+     "r78 = r112",
+     "if r112 then\ngoto L719\nend"
     ],
     "err": null
    },
@@ -19400,7 +19489,7 @@
     "pc": 1101,
     "magic": 15370,
     "stmts": [
-     "goto L767"
+     "if not r17 then\ngoto L767\nend"
     ],
     "err": null
    },
@@ -19656,7 +19745,8 @@
     "pc": 1133,
     "magic": 34953,
     "stmts": [
-     "r32 = r62"
+     "r32 = r62",
+     "if r62 then\ngoto L628\nend"
     ],
     "err": null
    },
@@ -19668,7 +19758,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 43,
@@ -19686,7 +19777,7 @@
     "pc": 2,
     "magic": 15370,
     "stmts": [
-     "goto L79"
+     "if not r21 then\ngoto L79\nend"
     ],
     "err": null
    },
@@ -19702,7 +19793,7 @@
     "pc": 4,
     "magic": 51114,
     "stmts": [
-     "goto L31"
+     "if not r22 then\ngoto L31\nend"
     ],
     "err": null
    },
@@ -19888,7 +19979,8 @@
     "pc": 28,
     "magic": 34953,
     "stmts": [
-     "r24 = r17"
+     "r24 = r17",
+     "if r17 then\ngoto L64\nend"
     ],
     "err": null
    },
@@ -19936,7 +20028,7 @@
     "pc": 35,
     "magic": 29016,
     "stmts": [
-     "r6 = r8[?('raw', 1)]"
+     "r6 = r8[1]"
     ],
     "err": null
    },
@@ -19944,7 +20036,7 @@
     "pc": 36,
     "magic": 29016,
     "stmts": [
-     "r19 = r8[?('raw', 2)]"
+     "r19 = r8[2]"
     ],
     "err": null
    },
@@ -19952,7 +20044,7 @@
     "pc": 37,
     "magic": 10863,
     "stmts": [
-     "r30 = r8[?('raw', 3)]"
+     "r30 = r8[3]"
     ],
     "err": null
    },
@@ -19960,7 +20052,7 @@
     "pc": 38,
     "magic": 10863,
     "stmts": [
-     "r25 = r8[?('raw', 4)]"
+     "r25 = r8[4]"
     ],
     "err": null
    },
@@ -20104,7 +20196,7 @@
     "pc": 56,
     "magic": 39668,
     "stmts": [
-     "goto L28"
+     "if r29 then\ngoto L28\nend"
     ],
     "err": null
    },
@@ -20168,7 +20260,7 @@
     "pc": 64,
     "magic": 62427,
     "stmts": [
-     "goto L69"
+     "if not r24 then\ngoto L69\nend"
     ],
     "err": null
    },
@@ -20318,7 +20410,7 @@
     "pc": 83,
     "magic": 39668,
     "stmts": [
-     "goto L23"
+     "if r17 then\ngoto L23\nend"
     ],
     "err": null
    },
@@ -20330,7 +20422,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 44,
@@ -20482,7 +20575,8 @@
     "pc": 19,
     "magic": 59993,
     "stmts": [
-     "r41 = r40"
+     "r41 = r40",
+     "if r40 then\ngoto L34\nend"
     ],
     "err": null
    },
@@ -20538,7 +20632,7 @@
     "pc": 27,
     "magic": 38032,
     "stmts": [
-     "goto L59"
+     "if r64 then\ngoto L59\nend"
     ],
     "err": null
    },
@@ -20594,7 +20688,8 @@
     "pc": 34,
     "magic": 59993,
     "stmts": [
-     "r45 = r41"
+     "r45 = r41",
+     "if r41 then\ngoto L37\nend"
     ],
     "err": null
    },
@@ -20610,7 +20705,7 @@
     "pc": 37,
     "magic": 62427,
     "stmts": [
-     "goto L56"
+     "if not r45 then\ngoto L56\nend"
     ],
     "err": null
    },
@@ -20650,7 +20745,7 @@
     "pc": 42,
     "magic": 51114,
     "stmts": [
-     "goto L22"
+     "if not r46 then\ngoto L22\nend"
     ],
     "err": null
    },
@@ -20682,7 +20777,8 @@
     "pc": 46,
     "magic": 34953,
     "stmts": [
-     "r40 = r38"
+     "r40 = r38",
+     "if r38 then\ngoto L19\nend"
     ],
     "err": null
    },
@@ -20832,7 +20928,7 @@
     "pc": 66,
     "magic": 62427,
     "stmts": [
-     "goto L44"
+     "if not r53 then\ngoto L44\nend"
     ],
     "err": null
    },
@@ -20844,7 +20940,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 45,
@@ -20910,7 +21007,7 @@
     "pc": 8,
     "magic": 62427,
     "stmts": [
-     "goto L18"
+     "if not r5 then\ngoto L18\nend"
     ],
     "err": null
    },
@@ -20992,7 +21089,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 46,
@@ -21082,7 +21180,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 47,
@@ -21128,7 +21227,7 @@
     "pc": 6,
     "magic": 62427,
     "stmts": [
-     "goto L42"
+     "if not r16 then\ngoto L42\nend"
     ],
     "err": null
    },
@@ -21182,7 +21281,8 @@
     "pc": 13,
     "magic": 59993,
     "stmts": [
-     "r16 = r29"
+     "r16 = r29",
+     "if r29 then\ngoto L6\nend"
     ],
     "err": null
    },
@@ -21388,7 +21488,7 @@
     "pc": 40,
     "magic": 38032,
     "stmts": [
-     "goto L4"
+     "if r13 then\ngoto L4\nend"
     ],
     "err": null
    },
@@ -21408,7 +21508,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 48,
@@ -21602,7 +21703,7 @@
     "pc": 24,
     "magic": 22020,
     "stmts": [
-     "r25 = r29[?('raw', 1)]"
+     "r25 = r29[1]"
     ],
     "err": null
    },
@@ -21610,7 +21711,7 @@
     "pc": 25,
     "magic": 10863,
     "stmts": [
-     "r19 = r29[?('raw', 2)]"
+     "r19 = r29[2]"
     ],
     "err": null
    },
@@ -21658,7 +21759,7 @@
     "pc": 31,
     "magic": 15370,
     "stmts": [
-     "goto L232"
+     "if not r19 then\ngoto L232\nend"
     ],
     "err": null
    },
@@ -21682,7 +21783,7 @@
     "pc": 34,
     "magic": 62427,
     "stmts": [
-     "goto L339"
+     "if not r8 then\ngoto L339\nend"
     ],
     "err": null
    },
@@ -21778,7 +21879,7 @@
     "pc": 46,
     "magic": 51114,
     "stmts": [
-     "goto L354"
+     "if not r12 then\ngoto L354\nend"
     ],
     "err": null
    },
@@ -21960,7 +22061,7 @@
     "pc": 69,
     "magic": 51114,
     "stmts": [
-     "goto L305"
+     "if not r39 then\ngoto L305\nend"
     ],
     "err": null
    },
@@ -22000,7 +22101,7 @@
     "pc": 74,
     "magic": 15370,
     "stmts": [
-     "goto L103"
+     "if not r2 then\ngoto L103\nend"
     ],
     "err": null
    },
@@ -22024,7 +22125,7 @@
     "pc": 77,
     "magic": 15370,
     "stmts": [
-     "goto L33"
+     "if not r18 then\ngoto L33\nend"
     ],
     "err": null
    },
@@ -22064,7 +22165,7 @@
     "pc": 82,
     "magic": 38032,
     "stmts": [
-     "goto L360"
+     "if r23 then\ngoto L360\nend"
     ],
     "err": null
    },
@@ -22104,7 +22205,7 @@
     "pc": 87,
     "magic": 15370,
     "stmts": [
-     "goto L307"
+     "if not r6 then\ngoto L307\nend"
     ],
     "err": null
    },
@@ -22120,7 +22221,7 @@
     "pc": 89,
     "magic": 62427,
     "stmts": [
-     "goto L58"
+     "if not r26 then\ngoto L58\nend"
     ],
     "err": null
    },
@@ -22254,7 +22355,7 @@
     "pc": 106,
     "magic": 22020,
     "stmts": [
-     "r23 = r40[?('raw', 1)]"
+     "r23 = r40[1]"
     ],
     "err": null
    },
@@ -22262,7 +22363,7 @@
     "pc": 107,
     "magic": 22020,
     "stmts": [
-     "r28 = r40[?('raw', 2)]"
+     "r28 = r40[2]"
     ],
     "err": null
    },
@@ -22318,7 +22419,7 @@
     "pc": 114,
     "magic": 29016,
     "stmts": [
-     "r55 = r26[?('raw', 1)]"
+     "r55 = r26[1]"
     ],
     "err": null
    },
@@ -22326,7 +22427,7 @@
     "pc": 115,
     "magic": 10863,
     "stmts": [
-     "r11 = r26[?('raw', 2)]"
+     "r11 = r26[2]"
     ],
     "err": null
    },
@@ -22390,7 +22491,7 @@
     "pc": 123,
     "magic": 51114,
     "stmts": [
-     "goto L363"
+     "if not r11 then\ngoto L363\nend"
     ],
     "err": null
    },
@@ -22414,7 +22515,7 @@
     "pc": 126,
     "magic": 62427,
     "stmts": [
-     "goto L165"
+     "if not r45 then\ngoto L165\nend"
     ],
     "err": null
    },
@@ -22638,7 +22739,7 @@
     "pc": 154,
     "magic": 62427,
     "stmts": [
-     "goto L352"
+     "if not r16 then\ngoto L352\nend"
     ],
     "err": null
    },
@@ -22678,7 +22779,8 @@
     "pc": 159,
     "magic": 39660,
     "stmts": [
-     "r20 = r1"
+     "r20 = r1",
+     "if r1 then\ngoto L131\nend"
     ],
     "err": null
    },
@@ -22702,7 +22804,7 @@
     "pc": 163,
     "magic": 51114,
     "stmts": [
-     "goto L105"
+     "if not r27 then\ngoto L105\nend"
     ],
     "err": null
    },
@@ -22726,7 +22828,7 @@
     "pc": 166,
     "magic": 51114,
     "stmts": [
-     "goto L153"
+     "if not r7 then\ngoto L153\nend"
     ],
     "err": null
    },
@@ -22798,7 +22900,7 @@
     "pc": 175,
     "magic": 39668,
     "stmts": [
-     "goto L223"
+     "if r51 then\ngoto L223\nend"
     ],
     "err": null
    },
@@ -22822,7 +22924,7 @@
     "pc": 178,
     "magic": 15370,
     "stmts": [
-     "goto L247"
+     "if not r23 then\ngoto L247\nend"
     ],
     "err": null
    },
@@ -22886,7 +22988,7 @@
     "pc": 186,
     "magic": 62427,
     "stmts": [
-     "goto L101"
+     "if not r13 then\ngoto L101\nend"
     ],
     "err": null
    },
@@ -23038,7 +23140,7 @@
     "pc": 205,
     "magic": 64112,
     "stmts": [
-     "goto L60"
+     "if r9 then\ngoto L60\nend"
     ],
     "err": null
    },
@@ -23102,7 +23204,7 @@
     "pc": 213,
     "magic": 15370,
     "stmts": [
-     "goto L168"
+     "if not r51 then\ngoto L168\nend"
     ],
     "err": null
    },
@@ -23190,7 +23292,7 @@
     "pc": 224,
     "magic": 15370,
     "stmts": [
-     "goto L185"
+     "if not r48 then\ngoto L185\nend"
     ],
     "err": null
    },
@@ -23238,7 +23340,7 @@
     "pc": 230,
     "magic": 62427,
     "stmts": [
-     "goto L210"
+     "if not r18 then\ngoto L210\nend"
     ],
     "err": null
    },
@@ -23302,7 +23404,7 @@
     "pc": 238,
     "magic": 51114,
     "stmts": [
-     "goto L89"
+     "if not r11 then\ngoto L89\nend"
     ],
     "err": null
    },
@@ -23382,7 +23484,7 @@
     "pc": 248,
     "magic": 51114,
     "stmts": [
-     "goto L87"
+     "if not r35 then\ngoto L87\nend"
     ],
     "err": null
    },
@@ -23454,7 +23556,7 @@
     "pc": 257,
     "magic": 64112,
     "stmts": [
-     "goto L366"
+     "if r30 then\ngoto L366\nend"
     ],
     "err": null
    },
@@ -23518,7 +23620,7 @@
     "pc": 265,
     "magic": 62427,
     "stmts": [
-     "goto L62"
+     "if not r16 then\ngoto L62\nend"
     ],
     "err": null
    },
@@ -23874,7 +23976,7 @@
     "pc": 310,
     "magic": 62427,
     "stmts": [
-     "goto L125"
+     "if not r18 then\ngoto L125\nend"
     ],
     "err": null
    },
@@ -23952,7 +24054,7 @@
     "pc": 320,
     "magic": 62427,
     "stmts": [
-     "goto L356"
+     "if not r20 then\ngoto L356\nend"
     ],
     "err": null
    },
@@ -23992,7 +24094,7 @@
     "pc": 325,
     "magic": 29016,
     "stmts": [
-     "r12 = r15[?('raw', 1)]"
+     "r12 = r15[1]"
     ],
     "err": null
    },
@@ -24000,7 +24102,7 @@
     "pc": 326,
     "magic": 10863,
     "stmts": [
-     "r47 = r15[?('raw', 2)]"
+     "r47 = r15[2]"
     ],
     "err": null
    },
@@ -24008,7 +24110,7 @@
     "pc": 327,
     "magic": 10863,
     "stmts": [
-     "r38 = r15[?('raw', 3)]"
+     "r38 = r15[3]"
     ],
     "err": null
    },
@@ -24040,7 +24142,7 @@
     "pc": 331,
     "magic": 15370,
     "stmts": [
-     "goto L41"
+     "if not r47 then\ngoto L41\nend"
     ],
     "err": null
    },
@@ -24056,7 +24158,8 @@
     "pc": 333,
     "magic": 59993,
     "stmts": [
-     "r1 = r39"
+     "r1 = r39",
+     "if r39 then\ngoto L298\nend"
     ],
     "err": null
    },
@@ -24096,7 +24199,8 @@
     "pc": 339,
     "magic": 39660,
     "stmts": [
-     "r31 = r10"
+     "r31 = r10",
+     "if r10 then\ngoto L197\nend"
     ],
     "err": null
    },
@@ -24190,7 +24294,7 @@
     "pc": 352,
     "magic": 15370,
     "stmts": [
-     "goto L252"
+     "if not r1 then\ngoto L252\nend"
     ],
     "err": null
    },
@@ -24206,7 +24310,7 @@
     "pc": 354,
     "magic": 62427,
     "stmts": [
-     "goto L226"
+     "if not r38 then\ngoto L226\nend"
     ],
     "err": null
    },
@@ -24238,7 +24342,7 @@
     "pc": 358,
     "magic": 39668,
     "stmts": [
-     "goto L74"
+     "if r36 then\ngoto L74\nend"
     ],
     "err": null
    },
@@ -24254,7 +24358,8 @@
     "pc": 360,
     "magic": 34953,
     "stmts": [
-     "r39 = r17"
+     "r39 = r17",
+     "if r17 then\ngoto L333\nend"
     ],
     "err": null
    },
@@ -24278,7 +24383,7 @@
     "pc": 364,
     "magic": 51114,
     "stmts": [
-     "goto L177"
+     "if not r17 then\ngoto L177\nend"
     ],
     "err": null
    },
@@ -24294,7 +24399,8 @@
     "pc": 366,
     "magic": 39660,
     "stmts": [
-     "r20 = r1"
+     "r20 = r1",
+     "if r1 then\ngoto L320\nend"
     ],
     "err": null
    },
@@ -24306,7 +24412,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 49,
@@ -24368,7 +24475,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 50,
@@ -24504,7 +24612,7 @@
     "pc": 17,
     "magic": 51114,
     "stmts": [
-     "goto L9"
+     "if not r2 then\ngoto L9\nend"
     ],
     "err": null
    },
@@ -24516,7 +24624,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 51,
@@ -24614,7 +24723,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 52,
@@ -24648,7 +24758,7 @@
     "pc": 4,
     "magic": 51114,
     "stmts": [
-     "goto L59"
+     "if not r40 then\ngoto L59\nend"
     ],
     "err": null
    },
@@ -24750,7 +24860,7 @@
     "pc": 17,
     "magic": 62427,
     "stmts": [
-     "goto L16"
+     "if not r42 then\ngoto L16\nend"
     ],
     "err": null
    },
@@ -24902,7 +25012,7 @@
     "pc": 36,
     "magic": 64112,
     "stmts": [
-     "goto L44"
+     "if r46 then\ngoto L44\nend"
     ],
     "err": null
    },
@@ -24918,7 +25028,8 @@
     "pc": 38,
     "magic": 59993,
     "stmts": [
-     "r54 = r61"
+     "r54 = r61",
+     "if r61 then\ngoto L41\nend"
     ],
     "err": null
    },
@@ -24934,7 +25045,8 @@
     "pc": 41,
     "magic": 34953,
     "stmts": [
-     "r42 = r54"
+     "r42 = r54",
+     "if r54 then\ngoto L17\nend"
     ],
     "err": null
    },
@@ -25068,7 +25180,8 @@
     "pc": 59,
     "magic": 34953,
     "stmts": [
-     "r37 = r45"
+     "r37 = r45",
+     "if r45 then\ngoto L32\nend"
     ],
     "err": null
    },
@@ -25094,7 +25207,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 53,
@@ -25288,7 +25402,7 @@
     "pc": 24,
     "magic": 29016,
     "stmts": [
-     "r7 = r29[?('raw', 1)]"
+     "r7 = r29[1]"
     ],
     "err": null
    },
@@ -25296,7 +25410,7 @@
     "pc": 25,
     "magic": 22020,
     "stmts": [
-     "r56 = r29[?('raw', 2)]"
+     "r56 = r29[2]"
     ],
     "err": null
    },
@@ -25336,7 +25450,7 @@
     "pc": 30,
     "magic": 51114,
     "stmts": [
-     "goto L69"
+     "if not r27 then\ngoto L69\nend"
     ],
     "err": null
    },
@@ -25630,7 +25744,7 @@
     "pc": 67,
     "magic": 62427,
     "stmts": [
-     "goto L254"
+     "if not r38 then\ngoto L254\nend"
     ],
     "err": null
    },
@@ -25678,7 +25792,7 @@
     "pc": 73,
     "magic": 51114,
     "stmts": [
-     "goto L327"
+     "if not r8 then\ngoto L327\nend"
     ],
     "err": null
    },
@@ -25694,7 +25808,8 @@
     "pc": 75,
     "magic": 39660,
     "stmts": [
-     "r23 = r25"
+     "r23 = r25",
+     "if r25 then\ngoto L220\nend"
     ],
     "err": null
    },
@@ -25758,7 +25873,7 @@
     "pc": 84,
     "magic": 62427,
     "stmts": [
-     "goto L302"
+     "if not r13 then\ngoto L302\nend"
     ],
     "err": null
    },
@@ -25836,7 +25951,7 @@
     "pc": 94,
     "magic": 15370,
     "stmts": [
-     "goto L153"
+     "if not r23 then\ngoto L153\nend"
     ],
     "err": null
    },
@@ -26024,7 +26139,7 @@
     "pc": 118,
     "magic": 51114,
     "stmts": [
-     "goto L291"
+     "if not r1 then\ngoto L291\nend"
     ],
     "err": null
    },
@@ -26048,7 +26163,7 @@
     "pc": 121,
     "magic": 51114,
     "stmts": [
-     "goto L117"
+     "if not r51 then\ngoto L117\nend"
     ],
     "err": null
    },
@@ -26102,7 +26217,7 @@
     "pc": 128,
     "magic": 64112,
     "stmts": [
-     "goto L307"
+     "if r61 then\ngoto L307\nend"
     ],
     "err": null
    },
@@ -26190,7 +26305,7 @@
     "pc": 139,
     "magic": 15370,
     "stmts": [
-     "goto L192"
+     "if not r2 then\ngoto L192\nend"
     ],
     "err": null
    },
@@ -26270,7 +26385,7 @@
     "pc": 149,
     "magic": 51114,
     "stmts": [
-     "goto L162"
+     "if not r31 then\ngoto L162\nend"
     ],
     "err": null
    },
@@ -26302,7 +26417,7 @@
     "pc": 153,
     "magic": 62427,
     "stmts": [
-     "goto L81"
+     "if not r17 then\ngoto L81\nend"
     ],
     "err": null
    },
@@ -26358,7 +26473,7 @@
     "pc": 160,
     "magic": 39668,
     "stmts": [
-     "goto L317"
+     "if r25 then\ngoto L317\nend"
     ],
     "err": null
    },
@@ -26382,7 +26497,7 @@
     "pc": 163,
     "magic": 15370,
     "stmts": [
-     "goto L186"
+     "if not r13 then\ngoto L186\nend"
     ],
     "err": null
    },
@@ -26478,7 +26593,8 @@
     "pc": 175,
     "magic": 34953,
     "stmts": [
-     "r64 = r14"
+     "r64 = r14",
+     "if r14 then\ngoto L212\nend"
     ],
     "err": null
    },
@@ -26518,7 +26634,7 @@
     "pc": 181,
     "magic": 51114,
     "stmts": [
-     "goto L342"
+     "if not r12 then\ngoto L342\nend"
     ],
     "err": null
    },
@@ -26566,7 +26682,7 @@
     "pc": 187,
     "magic": 62427,
     "stmts": [
-     "goto L175"
+     "if not r59 then\ngoto L175\nend"
     ],
     "err": null
    },
@@ -26606,7 +26722,7 @@
     "pc": 192,
     "magic": 62427,
     "stmts": [
-     "goto L230"
+     "if not r27 then\ngoto L230\nend"
     ],
     "err": null
    },
@@ -26814,7 +26930,7 @@
     "pc": 218,
     "magic": 51114,
     "stmts": [
-     "goto L243"
+     "if not r22 then\ngoto L243\nend"
     ],
     "err": null
    },
@@ -26830,7 +26946,8 @@
     "pc": 220,
     "magic": 39660,
     "stmts": [
-     "r37 = r23"
+     "r37 = r23",
+     "if r23 then\ngoto L151\nend"
     ],
     "err": null
    },
@@ -26862,7 +26979,7 @@
     "pc": 225,
     "magic": 62427,
     "stmts": [
-     "goto L311"
+     "if not r37 then\ngoto L311\nend"
     ],
     "err": null
    },
@@ -26878,7 +26995,8 @@
     "pc": 227,
     "magic": 34953,
     "stmts": [
-     "r25 = r54"
+     "r25 = r54",
+     "if r54 then\ngoto L75\nend"
     ],
     "err": null
    },
@@ -26942,7 +27060,7 @@
     "pc": 236,
     "magic": 51114,
     "stmts": [
-     "goto L62"
+     "if not r6 then\ngoto L62\nend"
     ],
     "err": null
    },
@@ -27006,7 +27124,7 @@
     "pc": 244,
     "magic": 15370,
     "stmts": [
-     "goto L60"
+     "if not r27 then\ngoto L60\nend"
     ],
     "err": null
    },
@@ -27148,7 +27266,7 @@
     "pc": 262,
     "magic": 38032,
     "stmts": [
-     "goto L224"
+     "if r12 then\ngoto L224\nend"
     ],
     "err": null
    },
@@ -27172,7 +27290,7 @@
     "pc": 265,
     "magic": 29016,
     "stmts": [
-     "r27 = r7[?('raw', 1)]"
+     "r27 = r7[1]"
     ],
     "err": null
    },
@@ -27180,7 +27298,7 @@
     "pc": 266,
     "magic": 22020,
     "stmts": [
-     "r29 = r7[?('raw', 2)]"
+     "r29 = r7[2]"
     ],
     "err": null
    },
@@ -27236,7 +27354,7 @@
     "pc": 273,
     "magic": 10863,
     "stmts": [
-     "r54 = r8[?('raw', 1)]"
+     "r54 = r8[1]"
     ],
     "err": null
    },
@@ -27244,7 +27362,7 @@
     "pc": 274,
     "magic": 10863,
     "stmts": [
-     "r39 = r8[?('raw', 2)]"
+     "r39 = r8[2]"
     ],
     "err": null
    },
@@ -27308,7 +27426,7 @@
     "pc": 282,
     "magic": 15370,
     "stmts": [
-     "goto L86"
+     "if not r39 then\ngoto L86\nend"
     ],
     "err": null
    },
@@ -27378,7 +27496,7 @@
     "pc": 291,
     "magic": 62427,
     "stmts": [
-     "goto L155"
+     "if not r3 then\ngoto L155\nend"
     ],
     "err": null
    },
@@ -27450,7 +27568,7 @@
     "pc": 300,
     "magic": 38032,
     "stmts": [
-     "goto L309"
+     "if r60 then\ngoto L309\nend"
     ],
     "err": null
    },
@@ -27474,7 +27592,7 @@
     "pc": 303,
     "magic": 62427,
     "stmts": [
-     "goto L120"
+     "if not r9 then\ngoto L120\nend"
     ],
     "err": null
    },
@@ -27522,7 +27640,7 @@
     "pc": 309,
     "magic": 62427,
     "stmts": [
-     "goto L88"
+     "if not r28 then\ngoto L88\nend"
     ],
     "err": null
    },
@@ -27546,7 +27664,7 @@
     "pc": 312,
     "magic": 51114,
     "stmts": [
-     "goto L354"
+     "if not r24 then\ngoto L354\nend"
     ],
     "err": null
    },
@@ -27586,7 +27704,8 @@
     "pc": 317,
     "magic": 34953,
     "stmts": [
-     "r62 = r3"
+     "r62 = r3",
+     "if r3 then\ngoto L344\nend"
     ],
     "err": null
    },
@@ -27682,7 +27801,7 @@
     "pc": 330,
     "magic": 39668,
     "stmts": [
-     "goto L133"
+     "if r29 then\ngoto L133\nend"
     ],
     "err": null
    },
@@ -27762,7 +27881,7 @@
     "pc": 340,
     "magic": 38032,
     "stmts": [
-     "goto L227"
+     "if r22 then\ngoto L227\nend"
     ],
     "err": null
    },
@@ -27794,7 +27913,7 @@
     "pc": 344,
     "magic": 62427,
     "stmts": [
-     "goto L298"
+     "if not r62 then\ngoto L298\nend"
     ],
     "err": null
    },
@@ -27882,7 +28001,7 @@
     "pc": 355,
     "magic": 62427,
     "stmts": [
-     "goto L264"
+     "if not r55 then\ngoto L264\nend"
     ],
     "err": null
    },
@@ -27894,7 +28013,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 54,
@@ -27960,7 +28080,7 @@
     "pc": 8,
     "magic": 15370,
     "stmts": [
-     "goto L12"
+     "if not r5 then\ngoto L12\nend"
     ],
     "err": null
    },
@@ -28040,7 +28160,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 55,
@@ -28138,7 +28259,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 56,
@@ -28162,7 +28284,7 @@
     "pc": 3,
     "magic": 55945,
     "stmts": [
-     "VMSTMT55945_3",
+     "VMSTMT55945_3 = nil",
      "while true do\nif not (r5 > 0 and r9 <= r8 or not (r5 > 0) and r9 >= r8) then\nbreak\nend\nr12 = 1\nr6 = r16[r9]\nr14 = r12(r10)\nr16[r9] = r14\nr9 = r9 + r5\nend"
     ],
     "err": null
@@ -28267,7 +28389,7 @@
     "pc": 23,
     "magic": 60425,
     "stmts": [
-     "F.j(r9, 1, r9.n, ?('raw', 1), r8)"
+     "F.j(r9, 1, r9.n, 1, r8)"
     ],
     "err": null
    },
@@ -28313,7 +28435,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 57,
@@ -28355,7 +28478,7 @@
     "pc": 5,
     "magic": 27808,
     "stmts": [
-     "goto L19"
+     "if not (r9 > 0 and r27 <= r4 or not (r9 > 0) and r27 >= r4) then\ngoto L19\nend"
     ],
     "err": null
    },
@@ -28511,7 +28634,7 @@
     "pc": 25,
     "magic": 10863,
     "stmts": [
-     "r28 = r13[?('raw', 1)]"
+     "r28 = r13[1]"
     ],
     "err": null
    },
@@ -28519,7 +28642,7 @@
     "pc": 26,
     "magic": 10863,
     "stmts": [
-     "r1 = r13[?('raw', 2)]"
+     "r1 = r13[2]"
     ],
     "err": null
    },
@@ -28527,7 +28650,7 @@
     "pc": 27,
     "magic": 22020,
     "stmts": [
-     "r2 = r13[?('raw', 3)]"
+     "r2 = r13[3]"
     ],
     "err": null
    },
@@ -28575,7 +28698,7 @@
     "pc": 33,
     "magic": 15370,
     "stmts": [
-     "goto L43"
+     "if not r1 then\ngoto L43\nend"
     ],
     "err": null
    },
@@ -28631,7 +28754,7 @@
     "pc": 40,
     "magic": 51114,
     "stmts": [
-     "goto L16"
+     "if not r8 then\ngoto L16\nend"
     ],
     "err": null
    },
@@ -28671,7 +28794,7 @@
     "pc": 45,
     "magic": 64112,
     "stmts": [
-     "goto L57"
+     "if r13 then\ngoto L57\nend"
     ],
     "err": null
    },
@@ -28727,7 +28850,7 @@
     "pc": 52,
     "magic": 62427,
     "stmts": [
-     "goto L59"
+     "if not r11 then\ngoto L59\nend"
     ],
     "err": null
    },
@@ -28767,7 +28890,7 @@
     "pc": 57,
     "magic": 62427,
     "stmts": [
-     "goto L35"
+     "if not r28 then\ngoto L35\nend"
     ],
     "err": null
    },
@@ -28783,7 +28906,8 @@
     "pc": 59,
     "magic": 34953,
     "stmts": [
-     "r8 = r26"
+     "r8 = r26",
+     "if r26 then\ngoto L7\nend"
     ],
     "err": null
    },
@@ -28819,7 +28943,8 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  },
  {
   "pid": 58,
@@ -28869,7 +28994,7 @@
     "pc": 6,
     "magic": 38032,
     "stmts": [
-     "goto L199"
+     "if r13 then\ngoto L199\nend"
     ],
     "err": null
    },
@@ -28941,7 +29066,7 @@
     "pc": 15,
     "magic": 62427,
     "stmts": [
-     "goto L283"
+     "if not r127 then\ngoto L283\nend"
     ],
     "err": null
    },
@@ -29043,7 +29168,7 @@
     "pc": 28,
     "magic": 51566,
     "stmts": [
-     "\"Luaq stream response\" = r6"
+     "K15[1] = r6"
     ],
     "err": null
    },
@@ -29075,7 +29200,7 @@
     "pc": 32,
     "magic": 62427,
     "stmts": [
-     "goto L168"
+     "if not r58 then\ngoto L168\nend"
     ],
     "err": null
    },
@@ -29107,7 +29232,7 @@
     "pc": 36,
     "magic": 15370,
     "stmts": [
-     "goto L62"
+     "if not r8 then\ngoto L62\nend"
     ],
     "err": null
    },
@@ -29171,7 +29296,8 @@
     "pc": 44,
     "magic": 34953,
     "stmts": [
-     "r119 = r16"
+     "r119 = r16",
+     "if r16 then\ngoto L277\nend"
     ],
     "err": null
    },
@@ -29283,7 +29409,8 @@
     "pc": 59,
     "magic": 39660,
     "stmts": [
-     "r58 = r62"
+     "r58 = r62",
+     "if r62 then\ngoto L70\nend"
     ],
     "err": null
    },
@@ -29299,7 +29426,8 @@
     "pc": 62,
     "magic": 39660,
     "stmts": [
-     "r18 = r11"
+     "r18 = r11",
+     "if r11 then\ngoto L83\nend"
     ],
     "err": null
    },
@@ -29315,7 +29443,8 @@
     "pc": 65,
     "magic": 34953,
     "stmts": [
-     "r102 = r18"
+     "r102 = r18",
+     "if r18 then\ngoto L221\nend"
     ],
     "err": null
    },
@@ -29331,7 +29460,7 @@
     "pc": 68,
     "magic": 28790,
     "stmts": [
-     "r57 = \"Luaq stream response\""
+     "r57 = K15[1]"
     ],
     "err": null
    },
@@ -29347,7 +29476,8 @@
     "pc": 70,
     "magic": 59993,
     "stmts": [
-     "r57 = r58"
+     "r57 = r58",
+     "if r58 then\ngoto L158\nend"
     ],
     "err": null
    },
@@ -29427,7 +29557,7 @@
     "pc": 81,
     "magic": 64112,
     "stmts": [
-     "goto L97"
+     "if r119 then\ngoto L97\nend"
     ],
     "err": null
    },
@@ -29567,7 +29697,7 @@
     "pc": 99,
     "magic": 51114,
     "stmts": [
-     "goto L44"
+     "if not r104 then\ngoto L44\nend"
     ],
     "err": null
    },
@@ -29599,7 +29729,8 @@
     "pc": 103,
     "magic": 39660,
     "stmts": [
-     "r18 = r32"
+     "r18 = r32",
+     "if r32 then\ngoto L65\nend"
     ],
     "err": null
    },
@@ -29623,7 +29754,8 @@
     "pc": 107,
     "magic": 34953,
     "stmts": [
-     "r53 = r29"
+     "r53 = r29",
+     "if r29 then\ngoto L155\nend"
     ],
     "err": null
    },
@@ -29639,7 +29771,7 @@
     "pc": 110,
     "magic": 51114,
     "stmts": [
-     "goto L77"
+     "if not r103 then\ngoto L77\nend"
     ],
     "err": null
    },
@@ -29663,7 +29795,7 @@
     "pc": 113,
     "magic": 9348,
     "stmts": [
-     "r115 = \"Luaq stream response\""
+     "r115 = K15[1]"
     ],
     "err": null
    },
@@ -29751,7 +29883,8 @@
     "pc": 124,
     "magic": 59993,
     "stmts": [
-     "r62 = r36"
+     "r62 = r36",
+     "if r36 then\ngoto L95\nend"
     ],
     "err": null
    },
@@ -29799,7 +29932,8 @@
     "pc": 131,
     "magic": 59993,
     "stmts": [
-     "r32 = r64"
+     "r32 = r64",
+     "if r64 then\ngoto L103\nend"
     ],
     "err": null
    },
@@ -29863,7 +29997,7 @@
     "pc": 140,
     "magic": 62427,
     "stmts": [
-     "goto L17"
+     "if not r15 then\ngoto L17\nend"
     ],
     "err": null
    },
@@ -29951,7 +30085,7 @@
     "pc": 151,
     "magic": 62427,
     "stmts": [
-     "goto L170"
+     "if not r63 then\ngoto L170\nend"
     ],
     "err": null
    },
@@ -29981,7 +30115,8 @@
     "pc": 155,
     "magic": 59993,
     "stmts": [
-     "r64 = r53"
+     "r64 = r53",
+     "if r53 then\ngoto L131\nend"
     ],
     "err": null
    },
@@ -29997,7 +30132,8 @@
     "pc": 158,
     "magic": 59993,
     "stmts": [
-     "r29 = r57"
+     "r29 = r57",
+     "if r57 then\ngoto L107\nend"
     ],
     "err": null
    },
@@ -30069,7 +30205,7 @@
     "pc": 168,
     "magic": 51114,
     "stmts": [
-     "goto L249"
+     "if not r57 then\ngoto L249\nend"
     ],
     "err": null
    },
@@ -30085,7 +30221,7 @@
     "pc": 170,
     "magic": 9348,
     "stmts": [
-     "r115 = \"Luaq stream response\""
+     "r115 = K15[1]"
     ],
     "err": null
    },
@@ -30101,7 +30237,7 @@
     "pc": 172,
     "magic": 39668,
     "stmts": [
-     "goto L28"
+     "if r115 then\ngoto L28\nend"
     ],
     "err": null
    },
@@ -30245,7 +30381,7 @@
     "pc": 190,
     "magic": 38032,
     "stmts": [
-     "goto L303"
+     "if r48 then\ngoto L303\nend"
     ],
     "err": null
    },
@@ -30443,7 +30579,7 @@
     "pc": 215,
     "magic": 39668,
     "stmts": [
-     "goto L34"
+     "if r30 then\ngoto L34\nend"
     ],
     "err": null
    },
@@ -30491,7 +30627,8 @@
     "pc": 221,
     "magic": 34953,
     "stmts": [
-     "r27 = r102"
+     "r27 = r102",
+     "if r102 then\ngoto L153\nend"
     ],
     "err": null
    },
@@ -30635,7 +30772,7 @@
     "pc": 240,
     "magic": 64112,
     "stmts": [
-     "goto L212"
+     "if r49 then\ngoto L212\nend"
     ],
     "err": null
    },
@@ -30723,7 +30860,7 @@
     "pc": 251,
     "magic": 64112,
     "stmts": [
-     "goto L68"
+     "if r39 then\ngoto L68\nend"
     ],
     "err": null
    },
@@ -30739,7 +30876,8 @@
     "pc": 253,
     "magic": 59993,
     "stmts": [
-     "r103 = r27"
+     "r103 = r27",
+     "if r27 then\ngoto L110\nend"
     ],
     "err": null
    },
@@ -30923,7 +31061,8 @@
     "pc": 277,
     "magic": 39660,
     "stmts": [
-     "r128 = r119"
+     "r128 = r119",
+     "if r119 then\ngoto L10\nend"
     ],
     "err": null
    },
@@ -30963,7 +31102,8 @@
     "pc": 283,
     "magic": 34953,
     "stmts": [
-     "r41 = r33"
+     "r41 = r33",
+     "if r33 then\ngoto L289\nend"
     ],
     "err": null
    },
@@ -31083,7 +31223,7 @@
     "pc": 299,
     "magic": 62427,
     "stmts": [
-     "goto L142"
+     "if not r48 then\ngoto L142\nend"
     ],
     "err": null
    },
@@ -31139,7 +31279,7 @@
     "pc": 306,
     "magic": 64112,
     "stmts": [
-     "goto L280"
+     "if r58 then\ngoto L280\nend"
     ],
     "err": null
    },
@@ -31271,6 +31411,9 @@
     ],
     "err": null
    }
+  ],
+  "cells": [
+   15
   ]
  },
  {
@@ -31319,7 +31462,7 @@
     "pc": 6,
     "magic": 10863,
     "stmts": [
-     "r5 = r3[?('raw', 1)]"
+     "r5 = r3[1]"
     ],
     "err": null
    },
@@ -31327,7 +31470,7 @@
     "pc": 7,
     "magic": 29016,
     "stmts": [
-     "r9 = r3[?('raw', 2)]"
+     "r9 = r3[2]"
     ],
     "err": null
    },
@@ -31389,7 +31532,7 @@
     "pc": 15,
     "magic": 62427,
     "stmts": [
-     "goto L44"
+     "if not r14 then\ngoto L44\nend"
     ],
     "err": null
    },
@@ -31459,7 +31602,7 @@
     "pc": 24,
     "magic": 62427,
     "stmts": [
-     "goto L14"
+     "if not r13 then\ngoto L14\nend"
     ],
     "err": null
    },
@@ -31489,7 +31632,7 @@
     "pc": 28,
     "magic": 51114,
     "stmts": [
-     "goto L37"
+     "if not r10 then\ngoto L37\nend"
     ],
     "err": null
    },
@@ -31633,7 +31776,7 @@
     "pc": 46,
     "magic": 15370,
     "stmts": [
-     "goto L13"
+     "if not r3 then\ngoto L13\nend"
     ],
     "err": null
    },
@@ -31645,6 +31788,7 @@
     ],
     "err": null
    }
-  ]
+  ],
+  "cells": []
  }
 ]
