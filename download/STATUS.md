@@ -952,3 +952,76 @@ scripts/extract_disp.py; results/decomp_all/v151_5e5dcf/{chunk_1.luau,buf_1_1.bi
   Luau-subset AST evaluator, concrete simulator at 627 real payload steps,
   machine state fully recovered (slots/keys/permutation/seeds/buffers),
   capture tool rebuilt, gate 10/10.
+## Session 19 -- generic static decode pipeline (deserialization broken corpus-wide)
+
+Sandbox recycle wiped the session-18 tree and the .env token (trace
+1a204eb75eabba59 lost; pushes pending re-paste). Local commits f95cd2c/1246e7b
++ this one are on master, ready to push to main. Session-18 script fixes were
+re-applied (roblox_env_extras.luau line-41 `end__GENV` regression refixed; gate
+10/10 OK after).
+
+### What was built (all new, generic across the v15.1 corpus)
+
+- scripts/extract_decode_inputs.py -- locates the gsub-reconstruction inputs
+  (carrier longstring, char-class pattern, replacement table) in any sample and
+  reconstructs the program blob statically. Validated on 5e5dcf: blob = 248830
+  bytes, byte-identical tail to the session-17 runtime capture buf_1_248830.bin.
+- scripts/extract_machine_ast.py -- luau-ast based machine-table splitter
+  (slots + named funcs + value fields + entry method) for single-file VM chunks
+  and for extracted L2 chunks alike.
+- scripts/lua_mini.py -- tree-walking interpreter for the Lua/Luau subset used
+  by loader machines (scoping layers, multi-returns, method calls, Luau
+  if-expressions). Two real semantic bugs found and fixed while building it:
+  sequential `local x` shadowing must open a scope layer (closure capture
+  semantics), and methcall multi-return expansion.
+- scripts/make_deser_dump.py + scripts/parse_deser_dump.py -- deserializer-only
+  dump harness: builds the UNMODIFIED machine table, wraps only closure
+  factories + table slots + the string-decode factory with arg/return loggers,
+  runs the deserializer WITHOUT calling the payload, then dumps the machine
+  table + final table contents (kept-registry). Guards: kept-table cap, wall
+  clock bail, log cap.
+- scripts/make_loader_luau.py -- ground-truth loader runner for the two-level
+  family: runs the L1 machine in bin/luau with loadstring + the chunk-call
+  captured (decompressed chunk text + program blob hex-dumped).
+- scripts/make_payload_trace.py -- payload-VM trace harness (per-loop iteration
+  guards, env-access + env-call proxies, register dumps) used to characterize
+  the 5e5dcf trap.
+
+### Corpus results (all <1 min, all fully static, no env walls hit)
+
+- 5e5dcf (self-contained VM, entry :o9): deser 0.32s -> four streams
+  13360/13359/13358/13358 + numerics 1116 + constants container.
+- 99ba87 (entry :WS): 0.95s -> streams 13114/13114/13114/13111 + numerics 1110.
+- 2153b (entry :u): <1s -> 68 tables (6x768-range tables + protos).
+- cf96 (entry :qA): <1s -> streams 13943/13943/13942/13942 + numerics 1136.
+- e20f (entry :ou): <1s -> streams 13271/13270/13269/13268 + numerics 1065.
+- 390ea (entry :rH): <1s -> streams 10560/10560/10559/10557 + numerics 823.
+- 6a35e9 (two-level loader, entry :v): L1 loader ground-truth 2.3s in bin/luau
+  (gsub carriers y/z, base-85 records, LZ77+arithmetic decoder A) -> L2 chunk
+  249705B (entry :k6) + program blob 1270741B extracted; L2 deserializer 20.8s
+  -> payload=function, 86 proto records x 9 fields + 931-entry instruction
+  stream + 256-entry key tables (L8/Y8 per session notes).
+
+### 5e5dcf payload wall (characterized, skip policy)
+
+The payload VM (slot121) is a four-mode dispatcher (n==30 main; A==215/206/130
+alternates). Under the canonical gate env the main mode runs 3241 real steps
+(env probes: task, Instance, Vector3, Vector2, CFrame, Random,
+identifyexecutor, islclosure, iscclosure, loadstring, debug) then op 29
+(`A=U[T];T=Q[T]+1;break`) switches to mode 215 at pc 873, whose dispatcher
+repeats a ~35-step cycle over pcs 243/1-2/254/95-171/39-43/7-12 with evolving
+stream values -- the session-17 "evolving-arg bit32 junk loop", now pinned to
+the mode-215 dispatcher. Per-loop iteration guards prove no single loop
+spins; the cycle itself is endless. Env-probe answers decide the trap; the
+per-build anti-tamper wall (v152_4 class) stands for dynamic execution.
+Static program tables ARE captured; payload lifting is the next phase.
+
+### envlog.luau change report (standing request)
+
+No changes to envlog.luau (still absent). New analysis-local code this round:
+scripts/extract_decode_inputs.py, scripts/extract_machine_ast.py,
+scripts/make_deser_dump.py, scripts/parse_deser_dump.py,
+scripts/make_loader_luau.py, scripts/lua_mini.py, scripts/luraph_decomp.py,
+scripts/lz_crosscheck.py, scripts/loader_run.py, scripts/make_payload_trace.py,
+scripts/slot121_opmap.py, scripts/extract_machine.py,
+scripts/extract_l2_chunks.py.
