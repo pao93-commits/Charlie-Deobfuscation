@@ -64,7 +64,8 @@ for needle, lid, opvar in LOOP_HEADS:
     out.append(needle)
     probe = (
         f'__PC=(__PC or 0)+1;'
-        f'if __PC<=__MAXPC then __PLOG[__PC]={{"{lid}",c,{opvar}}} end;'
+        f'if __PC<=__MAXPC then __PLOG[__PC]={{"{lid}",c,{opvar},'
+        f'G[c],N[c],X[c]}} end;'
         f'if __PC>__MAXPC then error("__PTRACEEND pc="..c) end;'
         f'if (c>=__PROBELO and c<=__PROBEHI) and (__REGN or 0)<8 then __REGPC=c;' + REGDUMP + ' end;'
     )
@@ -96,7 +97,10 @@ do
   local __lim = math.min(__PC or 0, __MAXPC)
   for __ti = 1, __lim do
     local __row = __PLOG[__ti]
-    if __row then print("\0PT " .. __ti .. " " .. __row[1] .. " " .. tostring(__row[2]) .. " " .. tostring(__row[3])) end
+    if __row then
+      print("\0PT " .. __ti .. " " .. __row[1] .. " " .. tostring(__row[2]) .. " " .. tostring(__row[3])
+        .. " " .. tostring(__row[4]) .. " " .. tostring(__row[5]) .. " " .. tostring(__row[6]))
+    end
   end
 end
 '''
@@ -104,6 +108,23 @@ src = src + trace_dump
 
 # --- 4. head: globals + counters + minimal datatype prelude ---------------
 dt = open(f'{REPO}/luraph-deob/runtime/datatypes.luau').read()
+task_stub = r'''
+-- log-only task stub: the payload may call task.cancel/defer/spawn; never
+-- blocks, records the call, returns benign values.
+__TASKCALLS = {}
+task = setmetatable({}, {
+  __index = function(_t, k)
+    return function(...)
+      __TASKCALLS[#__TASKCALLS + 1] = tostring(k)
+      print("\0TK " .. tostring(k) .. " n" .. select("#", ...))
+      if k == "wait" or k == "defer" or k == "delay" then return 0 end
+      return nil
+    end
+  end,
+})
+Instance = setmetatable({}, { __index = function() return function() return nil end end })
+game = setmetatable({}, { __index = function() return setmetatable({}, { __index = function() return function() return nil end end }) end })
+'''
 head = (
     '--!nocheck\n'
     f'__MAXPC = {MAXPC}\n'
@@ -120,6 +141,7 @@ head = (
     'UDim2 = __DT.UDim2\n'
     'Rect = __DT.Rect\n'
     'typeof = __DT.typeOf\n'
+    + task_stub
 )
 src = head + src
 
