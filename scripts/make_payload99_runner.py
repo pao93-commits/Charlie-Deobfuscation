@@ -14,6 +14,8 @@ import os, sys
 
 REPO = '/home/z/my-project/Charlie-Deobfuscation'
 MAXPC = int(sys.argv[1]) if len(sys.argv) > 1 else 20000
+RSNAP = int(sys.argv[2]) if len(sys.argv) > 2 else 0   # snapshot every N steps (0=off)
+RSN = int(sys.argv[3]) if len(sys.argv) > 3 else 0     # stop snapshots after this step (0=unbounded)
 
 harness = open(f'{REPO}/results/deser_99ba87/chunk_deser.luau', encoding='latin1').read()
 
@@ -68,6 +70,7 @@ for needle, lid, opvar in LOOP_HEADS:
         f'G[c],N[c],X[c]}} end;'
         f'if __PC>__MAXPC then error("__PTRACEEND pc="..c) end;'
         f'if (c>=__PROBELO and c<=__PROBEHI) and (__REGN or 0)<8 then __REGPC=c;' + REGDUMP + ' end;'
+        f'if __PC%__RSNAP==0 and (__RSN<=0 or __PC<=__RSN) then __REGPC=__PC;' + REGDUMP + ' end;'
     )
     out.append(probe)
     pos = i + len(needle)
@@ -133,6 +136,8 @@ head = (
     '__REGN = 0\n'
     '__PROBELO = 13085\n'
     '__PROBEHI = 13115\n'
+    f'__RSNAP = {RSNAP}\n'
+    f'__RSN = {RSN}\n'
     'local __DT = (function()\n' + dt + '\nend)()\n'
     'Vector2 = __DT.Vector2\n'
     'Vector3 = __DT.Vector3\n'
