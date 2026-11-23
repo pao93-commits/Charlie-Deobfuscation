@@ -1073,3 +1073,78 @@ scripts/l2_sim99.py, scripts/convert_dispatch.py; modified
 scripts/l2_loopmap.py (shadow generalization), scripts/l2_extract_vm.py
 (multi-line slicing), scripts/make_deser_dump.py (function-return wrapping),
 scripts/make_payload_trace.py (entry parameterization, generic mode).
+
+## Session 22 (2026-11-23): token restored; 99ba87 payload VM EXECUTING natively; vm38 semantics fully decoded
+
+- Token re-pasted and installed (repo-local .env, TOKEN= + GITHUB_TOKEN=, perms
+  600, gitignored); the stale repo-local credential helper (empty $GH_USER/
+  $GH_TOKEN globals) replaced with scripts/git-cred-helper.sh reading the .env
+  directly -- the token never appears in argv/URLs/logs. Local clone
+  fast-forwarded to origin/main cef2aa4 (sessions 19-21 recovered; the recycle
+  had rolled the worktree back to session-17 state).
+- 99ba87 deser harness REGENERATED (make_deser_dump.py, chunk_deser.luau) and
+  run bare+datatype-prelude in the patched binary: 0.789s, 422 call records,
+  payload=function -- the session-19 "140.8M junk-loop" never triggers because
+  the bare env fails the WS probes and short-circuits (the junk loop is the
+  REAL-env delay path, not a hard wall).
+- FR/FX records (absent from the stored graph) captured the middle-closure
+  call convention ground truth: machine calls slot38(U,nil,238,1,h,m,t15,49,
+  X,A,G,N,nil,v,k,O) -> middle f16; f16(nil,nil,machine) -> inner f18; WS
+  returns the INNER; the chunk tail `:WS()(...)` calls the inner with the
+  chunk's varargs. a[0]=nil was a phantom: the sim was executing loop0's
+  op109 (call) slice at a pc the native flow never reaches.
+- Payload runner (scripts/make_payload99_runner.py): instruments all 4 vm38
+  dispatch loops + register probes at the 13085-13115 stub window + log-only
+  task/Instance/game stubs; calls the machine-returned inner closure exactly
+  like the chunk tail. Native run: 330 real payload steps (first attempt, dies
+  on task.cancel) -> 2M operand-traced steps in 6.7s with the stubs. The L1
+  dispatcher is the payload's main interpreter (955 unique pcs, hot loop at
+  pc889); full trace oracle saved (trace2M_prefix200k.txt.gz, deterministic
+  regen).
+- vm38 SEMANTICS DECODED (ground truth vs native trace):
+  * dispatcher: `if f==49` loop0; then sequentially `if K==146` loop1,
+    `if K==14` loop2, `if K==117` loop3 -- each loop runs once per inner
+    invocation; loop tail is UNCONDITIONAL `c=c+1` (break skips it), so jump
+    targets land at target+1 (the sim's old `newc if changed else pc+1` was
+    the core bug).
+  * op numbers are PER-LOOP: loop0 op109 = `a[X[c]]=a[G[c]](A[c])` (call),
+    loop1 op109 = `c=a[N[c]]` (register-indirect jump); loop2 op112 = blob
+    varint reader with in-place offsets decrypt k[4][f]^=223337262.
+  * mode switch op0 = `K=X[Z]; c=G[Z]+1; break` with Z shadowed to c for ops
+    0-9; K routing drives L0->L1->L2->L3; the stub chain (pcs 13046-13101)
+    threads the return pc through register a[120], self-modifying as it goes.
+  * only 4 distinct streams: h=t199, X=t201, N=t204, G=t206 (A/O/v/m are
+    {0=REF} alias wrappers); header k={4:offsets t195, 5:lazy-protos t197,
+    6:false, 7:blob 193017B}.
+  * streams are SELF-MODIFYING: morph op3-family = xorshift decrypt bursts
+    (C-chain: band(bxor(C,lshift(C,13)),M); bxor(C,rshift(C,13));
+    band(bxor(C,lshift(C,14)),M), M=536870911) XORing 7-bit windows of C into
+    4 stream slots per iteration, count=G[c]/X[c] (49-13069-class, NOT
+    millions -- the 140.8M WS junk was the deser-phase mechanism); op74/116/
+    117 = single-shot seed-based decrypts of the current pc's 4 slots; seed
+    locals y/e/B/j are MUTABLE (loop2 op16/65/84/89 reassign them from
+    registers).
+- l2_sim99.py v2: rewritten with the verified semantics + machine table U from
+  the chunk AST (95 slots, 7 closures via the evaluator); luau_eval fixed
+  (AstExprGroup truncates call results -- paren semantics; _scalar at binary/
+  index/table sites; truthy lists). Sim matches the native trace EXACTLY for
+  288 steps (both mode switches, stub morphs, the pc61 12951-iteration morph
+  bit-for-bit vs the manual xorshift chain).
+- First divergence at step 289 diagnosed and root-caused: the op117
+  self-modifying fetch (rewrites its own pc's 4 stream slots; the next
+  iteration at the SAME pc fetches the new opcode) decrypts with seed local
+  B=a[4]; native B=1824167242 (bit-propagation solution from the implied
+  decrypt windows) vs sim B=410 -- register a[4] diverged because machine
+  closure-call results (op34, x175k in L1) feed the seed registers and the
+  sim's call machinery returns stub values.
+- Resume path (exact): make the sim's closure calls register-faithful. The
+  machine closures (slots 9/35/38/77/82/84/127 + named members) already
+  execute via the evaluator; their internal helpers (the N string-decoder,
+  datatype math, string ops) need exact semantics. Validation oracle: the
+  native operand trace (regen: make_payload99_runner.py 2000000 &&
+  luraph-deob/bin/luau results/ptrace_99ba87/runner.luau).
+- envlog.luau change report (standing request): NO changes to envlog.luau.
+  New this round: scripts/make_payload99_runner.py, scripts/l2_sim99.py (v2
+  rewrite); modified: scripts/luau_eval.py (group-truncation + scalar fixes),
+  scripts/make_payload_trace.py untouched; gate not re-run this session
+  (verify_final.py re-run queued for next commit round).
