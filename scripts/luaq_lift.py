@@ -498,31 +498,73 @@ RETURN_MAGICS = {39745, 61702, 64581, 52585, 6803, 48814}
 
 
 def lift_calllist(proto, ins, ctx):
-    """CALL family: op1 = arg count, then (mode,index) pairs, then callee/dest."""
+    """CALL family, exact structures per variant."""
+    magic = ins['magic']
     ops = {int(k): int(v) for k, v in ins['ops'].items()}
     pos = sorted(ops)
-    if len(pos) < 2:
+    if not pos:
         return f"-- CALL pc={ins['pc']}"
-    nargs = ops[pos[0]]
+    reads, _ = get_core(magic)
+
+    def reg_of(v):
+        rm = ins['regmap']
+        if v is None:
+            return '?'
+        i = int(v)
+        if 0 < i <= len(rm):
+            return f"r{rm[i - 1]}"
+        return f"r{i}"
+
+    def reg_by_pos(p):
+        return reg_of(ops.get(p))
+
+    # 58675-family: op1=callee, op2=dest, op3=count, ops4.. = arg registers
+    if magic in (58675, 55572, 56240, 61001, 55777, 55945, 55964, 56716,
+                 11309, 28963, 42716, 12254, 37314, 9768, 47303, 26148, 31700):
+        callee = ops.get(2)
+        dest = ops.get(3)
+        n = ops.get(4, 0)
+        args = [reg_by_pos(4 + i) for i in range(n)]
+        expr = f"{reg_by_pos(2)}({', '.join(args)})"
+        if dest is not None:
+            return f"{reg_by_pos(3)} = {expr}"
+        return expr
+    # 2372-family: op1=count, pairs (mode,idx) from pos 2, callee/dest last
+    if magic == 2372:
+        n = ops.get(2, 0)
+        args = []
+        pcur = 3
+        for _ in range(n):
+            mode, idx = ops.get(pcur), ops.get(pcur + 1)
+            pcur += 2
+            if mode == 45:
+                rm = ins['regmap']
+                args.append(f"r{rm[idx - 1]}" if 0 < idx <= len(rm) else f"r{idx}")
+            else:
+                c = materialize(proto, idx)
+                args.append(lu(c) if not isinstance(c, tuple) else f"K{idx}")
+        callee = ops.get(pcur)
+        dest = ops.get(pcur + 1)
+        callexpr = (f"closure#{callee}" if callee and callee <= 64 else
+                    reg_by_pos(pcur))
+        if dest is not None:
+            return f"{reg_by_pos(pcur + 1)} = {callexpr}({', '.join(args)})"
+        return f"{callexpr}({', '.join(args)})"
+    # generic: count + pairs + callee/dest
+    n = ops[pos[0]]
     args = []
     pcur = 1
-    for _ in range(nargs):
+    for _ in range(n):
         if pcur + 1 >= len(pos):
             break
         mode, idx = ops[pos[pcur]], ops[pos[pcur + 1]]
         pcur += 2
         if mode == 45:
-            args.append(ctx.reg(ins, str(idx)) if idx is not None else '?')
+            args.append(ctx.reg(ins, str(idx)))
         else:
             args.append(ctx.konst(ins, str(idx)))
     callee = ops[pos[-2]] if len(pos) >= 2 else None
     dest = ops[pos[-1]] if len(pos) >= 1 else None
-    # For 2372-style closure-create: I = the B-descriptor index -> closure call
-    reads, _ = get_core(ins['magic'])
-    if ins['magic'] == 2372:
-        # I and Q are the last two reads (loop-based); approximate via pos order
-        return (f"{ctx.reg(ins, str(dest)) if dest else '?'} = "
-                f"closure_call(proto, #{callee}, {', '.join(args) or ''})")
     expr = f"{ctx.reg(ins, str(callee)) if callee is not None else '?'}({', '.join(args)})"
     if dest is not None and dest != callee:
         return f"{ctx.reg(ins, str(dest))} = {expr}"

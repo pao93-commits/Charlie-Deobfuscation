@@ -57,9 +57,11 @@ with ZERO execution, and the result lifts to readable register-level Lua.
 11. **Annotated disassembly + source lift** (`scripts/luaq_disasm.py`,
     `scripts/luaq_lift.py`): per-instruction semantic names, register operands
     resolved through the per-instruction regmaps, constants inlined, zigzag
-    jumps as gotos. `work/luaq/deobfuscated_payload.luau`: 59 functions,
-    ~2,853 directly translated statements, forloop/call families annotated,
-    19 unknown-opcode comments.
+    jumps as gotos, the CALL families with exact arg-list structures
+    (2372: count + (mode,index) pairs + callee/dest; 58675: callee/dest/count
+    + arg registers). `work/luaq/deobfuscated_payload.luau`: 59 functions,
+    ~3,169 directly translated statements, forloop families annotated,
+    19 unknown-opcode comments of 3,932 instructions.
 12. **Payload behavior identified**: the root proto pins the stdlib
     (`r40 = env["pcall"]; r36 = {r40}` — every function wrapped in a
     single-element table, the __call indirection / anti-tamper), then builds
