@@ -226,17 +226,24 @@ def main():
         env_src,
         _re.S,
     )
+    ret_block = (
+        "-- export as a table (require() modules have isolated envs; the\n"
+        "-- runner copies these into its globals)\nreturn {\n"
+        "    Enum = Enum, Random = Random, Vector3 = Vector3, Vector2 = Vector2,\n"
+        "    CFrame = CFrame, UDim = UDim, UDim2 = UDim2, Instance = Instance,\n"
+        "    Path2DControlPoint = Path2DControlPoint, game = game, workspace = workspace,\n"
+        "}\n"
+    )
     if m:
-        env_src = env_src[: m.start()] + (
-            "-- export as a table (require() modules have isolated envs; the\n"
-            "-- runner copies these into its globals)\nreturn {\n"
-            "    Enum = Enum, Random = Random, Vector3 = Vector3, Vector2 = Vector2,\n"
-            "    CFrame = CFrame, UDim = UDim, UDim2 = UDim2, Instance = Instance,\n"
-            "    Path2DControlPoint = Path2DControlPoint, game = game, workspace = workspace,\n"
-            "}\n"
-        ) + env_src[m.end():]
+        # remove the getfenv() export block from its original position and
+        # append the return table at the END of the file: `return` must be the
+        # last statement of the module or the require() fails to compile
+        # ("Expected <eof>, got ..."). The original in-place replacement left
+        # trailing code after the return and broke the module.
+        body = env_src[: m.start()] + env_src[m.end():]
+        env_src = body.rstrip() + "\n\n" + ret_block
     else:
-        env_src += "\nreturn true\n"
+        env_src += "\n" + ret_block
     open(os.path.join(GEN, "roblox_env.luau"), "w", encoding="utf-8").write(env_src)
     print(f"[*] gen/ ready: chunk_text, bytecode_text, runner, roblox_env")
     print(f"[*] run: {BIN}/luau {GEN}/runner.luau -- --trace")
