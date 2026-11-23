@@ -1,0 +1,20 @@
+{
+ "entry_candidates": [
+  "v"
+ ],
+ "func_names": [
+  "V",
+  "m",
+  "v",
+  "e",
+  "A"
+ ],
+ "value_names": [
+  "C",
+  "X",
+  "y",
+  "E",
+  "z"
+ ],
+ "slot_count": 23
+}

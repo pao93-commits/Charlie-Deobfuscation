@@ -34,17 +34,27 @@ def parse(path):
             tid, key, v = parts[1], parts[2], parts[3] if len(parts) > 3 else ''
             tables.setdefault(tid, {})[key] = v
         elif rec.startswith('DB '):
-            # DB <tid> <key> <off> <hex>
+            # DB <tid> <key> <off> <hex>  -- keep head only (first 512 bytes)
             parts = rec.split(' ', 4)
             tid, key, off = parts[1], parts[2], int(parts[3])
             hexs = parts[4] if len(parts) > 4 else ''
-            bufparts.setdefault((tid, key), {})[off] = hexs
+            key2 = (tid, key)
+            if off < 512:
+                bufparts.setdefault(key2, {})[off] = hexs[:1024]
+            bufparts.setdefault(key2 + ('len',), {})[off] = len(hexs) // 2 + off
         elif rec.startswith('LG '):
             calls.append(rec[3:].split(' '))
-    # assemble buffers
-    for (tid, key), parts in bufparts.items():
-        full = ''.join(parts[o] for o in sorted(parts))
-        tables.setdefault(tid, {})[key] = 'bufhex:' + full
+    # assemble buffers (head only)
+    done_keys = set()
+    for bk, parts in list(bufparts.items()):
+        tid, key = bk[0], bk[1]
+        if len(bk) != 2 or bk in done_keys:
+            continue
+        done_keys.add(bk)
+        head = ''.join(parts[o] for o in sorted(parts))[:1024]
+        ln = bufparts.get((tid, key, 'len'), {})
+        total = max(ln.values()) if ln else len(head) // 2
+        tables.setdefault(tid, {})[key] = 'bufhead:%d:%s' % (total, head[:512])
     # convert values
     out = {}
     for tid, d in tables.items():

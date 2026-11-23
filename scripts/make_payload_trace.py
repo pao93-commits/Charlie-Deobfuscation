@@ -59,13 +59,28 @@ def main():
     outdir = os.path.join(REPO, f'results/ptrace_{tag}')
     os.makedirs(outdir, exist_ok=True)
 
+
     # env access proxy: log every global read through the VM env
     cm = 'local c=T();'
+    BS = chr(92)
+
     ci = src.find(cm)
     if ci >= 0:
-        proxy = ('local c=T();'
-                 'local __RAWE=c;'
-                 'c=setmetatable({},{__index=function(_t,_k) print("\\0EG " .. tostring(_k)) return __RAWE[_k] end,'
+        proxy = ('local c=T(); '
+                 'local __RAWE=c; '
+                 'c=setmetatable({},{__index=function(_t,_k) '
+                 'local __v0 = __RAWE[_k] '
+                 'if type(__v0) == "function" then '
+                 'return function(...) '
+                 'local __r0 = table.pack(__v0(...)) '
+                 'local __pp = {} '
+                 'for __i0 = 1, select("#", ...) do __pp[#__pp+1] = tostring((select(__i0, ...))):sub(1, 48) end '
+                 'print("' + BS + '0EC " .. tostring(_k) .. "(" .. table.concat(__pp, ",") .. ") -> " .. tostring(__r0[1]):sub(1, 72)) '
+                 'return table.unpack(__r0, 1, __r0.n) '
+                 'end '
+                 'end '
+                 'print("' + BS + '0EG " .. tostring(_k)) '
+                 'return __v0 end, '
                  '__newindex=function(_t,_k,_v) __RAWE[_k]=_v end})')
         src = src[:ci] + proxy + src[ci + len(cm):]
 

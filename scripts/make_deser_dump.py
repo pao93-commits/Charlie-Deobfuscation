@@ -31,9 +31,21 @@ def loc_span(loc):
 
 
 def main():
-    sample = sys.argv[1]
-    tag = sys.argv[2]
-    handlers_json = sys.argv[3] if len(sys.argv) > 3 else None
+    argv = sys.argv[1:]
+    sample = argv[0]
+    tag = argv[1]
+    argbuf_path = None
+    entry_override = None
+    i = 2
+    while i < len(argv):
+        if argv[i] == '--argbuf':
+            argbuf_path = argv[i + 1]
+            i += 2
+        elif argv[i] == '--entry':
+            entry_override = argv[i + 1]
+            i += 2
+        else:
+            i += 1
     src = open(sample, encoding='latin1').read()
     outdir = os.path.join(REPO, f'results/deser_{tag}')
     os.makedirs(outdir, exist_ok=True)
@@ -88,16 +100,6 @@ def main():
     arg2_src = txt(sm_args[1]['location']) if len(sm_args) > 1 else '{}'
 
     handler_names = set()
-    if handlers_json:
-        handler_names = set(json.load(open(handlers_json)))
-    else:
-        # derive: all named function fields EXCEPT the entry + N9-style workers
-        # we wrap every named func whose name is NOT a plain uppercase-ish
-        # handler; conservative default: wrap all named funcs (log filtered
-        # later by cap) -- but exclude the main-loop handlers detected by the
-        # main-loop body references.
-        m = re.search(r'local __M = setmetatable', src)
-        pass
 
     # find function-valued named fields & the 12 main-loop handlers by
     # scanning the table source for  name=function(...)  patterns
@@ -136,13 +138,40 @@ def main():
         if v.startswith('table.') or v == 'rawset' or v == 'rawget':
             table_slots.append(int(k))
 
+    if argbuf_path:
+        blob = open(argbuf_path, 'rb').read()
+        hexs = blob.hex()
+        rows = [hexs[j:j + 4000] for j in range(0, len(hexs), 4000)]
+        callargs = '__BLOB'
+        blob_rows = rows
+    else:
+        callargs = ''
+        blob_rows = None
+
     buf = []
     A = buf.append
     A(f'--!nocheck\n-- deserializer-only dump harness for {tag} (entry :{entry})')
-    # banner comment line from the sample
+    # banner comment line from the sample (only if it really is a comment)
     banner = src.split('\n')[0]
-    A(banner)
+    if banner.lstrip().startswith('--'):
+        A(banner)
     A(f'local __M = setmetatable({tbl_src},{arg2_src})')
+    if blob_rows is not None:
+        A('local __BH = {')
+        for r in blob_rows:
+            A('  %r,' % r)
+        A('}')
+        A('local __BLOB = buffer.create(0)')
+        A('do')
+        A('  local __hex = table.concat(__BH)')
+        A('  local __n = #__hex / 2')
+        A('  __BLOB = buffer.create(__n)')
+        A('  local __p = 0')
+        A('  for __i = 1, #__hex, 2 do')
+        A('    buffer.writeu8(__BLOB, __p, tonumber(string.sub(__hex, __i, __i + 1), 16))')
+        A('    __p += 1')
+        A('  end')
+        A('end')
 
     A(r'''
 local __LOG = {}
@@ -229,7 +258,7 @@ for k, v in pairs(__M) do
 end
 
 print("\0PHASE deser-start")
-local __P = __M:'''+ str(entry) + r'''()
+local __P = __M:'''+ str(entry_override or entry) + r'''(''' + callargs + r''')
 print("\0PHASE deser-done payload=" .. type(__P))
 
 -- deep dump of the machine table
@@ -280,15 +309,23 @@ for k, v in pairs(__M) do
   __dumpv("t" .. __SEEN[__M], __sv(k), v)
 end
 -- dump all tables/buffers that flowed through logged calls (final state)
+-- bounded: wall-clock bail + table-count cap so dumps stay small
+local __keptn = 0
+local __t0d = os.clock()
 for id2, v2 in pairs(__KEPT) do
+  __keptn += 1
+  if __keptn > 6000 then print("\0KEPTCAP") break end
+  if os.clock() - __t0d > 20 then print("\0KEPTTIME") break end
   if not __SEEN[v2] then
     __dumpv("t0", "kept" .. id2, v2)
   end
 end
+print("\0KEPTN " .. __keptn)
 -- dump payload closure identity + its env snapshot types
 print("\0PAYLOAD " .. type(__P))
 print("\0NLOG " .. #__LOG)
-for i = 1, #__LOG do
+local __lgcap = math.min(#__LOG, 200000)
+for i = 1, __lgcap do
   print("\0LG " .. __LOG[i])
 end
 print("\0DONE")

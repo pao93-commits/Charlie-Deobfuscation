@@ -134,7 +134,7 @@ def main():
     }
     # entry method: the trailing :NAME()(...) on the outer call -- find in source tail
     import re
-    tm = re.search(r'\):([A-Za-z_][A-Za-z0-9_]*)\(\)\(', src[-400:])
+    tm = re.search(r'\):([A-Za-z_][A-Za-z0-9_]*)\(', src[-400:])
     if tm:
         meta['entry_candidates'].append(tm.group(1))
     with open(os.path.join(outdir, 'meta.json'), 'w') as f:
