@@ -47,8 +47,8 @@ def main():
     for k, src in sorted(slots.items(), key=lambda kv: int(kv[0])):
         n = int(k)
         if src.startswith('function'):
-            continue  # functions come from f_ files
-        if src in ('loadstring',):
+            A(f'D[{n}] = {src}')
+        elif src in ('loadstring',):
             A(f'D[{n}] = __loadstring')
         elif src == 'pcall':
             A(f'D[{n}] = pcall')

@@ -23,14 +23,14 @@ DUMP_INLINE = r'''
           local __cnt = 0
           for __kk, __vv in pairs(__tb) do
             if type(__vv) == "number" then
-              print("\0SV " .. __nm .. " " .. tostring(__kk) .. " " .. string.format("%.17g", __vv))
+              print("\\0SV " .. __nm .. " " .. tostring(__kk) .. " " .. string.format("%.17g", __vv))
               __cnt += 1
               if __cnt > 300000 then break end
             end
           end
-          print("\0SND " .. __nm .. " " .. __cnt)
+          print("\\0SND " .. __nm .. " " .. __cnt)
         else
-          print("\0SND " .. __nm .. " notable")
+          print("\\0SND " .. __nm .. " notable")
         end
       end
       local function __s2(v)
@@ -44,7 +44,7 @@ DUMP_INLINE = r'''
       end
       for __ri = 1, 420 do
         local __rv = s[__ri]
-        if __rv ~= nil then print("\0RG " .. __ri .. " " .. type(__rv) .. " " .. __s2(__rv)) end
+        if __rv ~= nil then print("\\0RG " .. __ri .. " " .. type(__rv) .. " " .. __s2(__rv)) end
       end
       error("__TRACEEND")
     end
@@ -54,6 +54,18 @@ DUMP_INLINE = r'''
 def main():
     tag = sys.argv[1]
     maxsteps = sys.argv[2] if len(sys.argv) > 2 else '200000'
+    # entry: --entry NAME, else machine_<tag>/meta.json entry_candidates[0]
+    entry = None
+    av = sys.argv[3:]
+    if '--entry' in av:
+        entry = av[av.index('--entry') + 1]
+    if not entry:
+        import json as _json
+        mp = os.path.join(REPO, f'results/machine_{tag}/meta.json')
+        if os.path.exists(mp):
+            entry = _json.load(open(mp)).get('entry_candidates', [None])[0]
+    if not entry:
+        sys.exit('no entry found')
     deser = os.path.join(REPO, f'results/deser_{tag}/chunk_deser.luau')
     src = open(deser, encoding='latin1').read()
     outdir = os.path.join(REPO, f'results/ptrace_{tag}')
@@ -112,11 +124,14 @@ def main():
     marker = 'while true do local B=N[T];'
     i = src.find(marker)
     if i < 0:
-        sys.exit('VM loop marker not found')
-    instr = ('while true do __PC=(__PC or 0)+1;' + DUMP_INLINE +
-             'local B=N[T];'
-             '__PLOG[__PC]={T,B,U[T],Q[T],X[T]};')
-    src2 = src[:i] + instr + src[i + len(marker):]
+        marker = None  # generic mode: guards on all loops only
+    if marker:
+        instr = ('while true do __PC=(__PC or 0)+1;' + DUMP_INLINE +
+                 'local B=N[T];'
+                 '__PLOG[__PC]={T,B,U[T],Q[T],X[T]};')
+        src2 = src[:i] + instr + src[i + len(marker):]
+    else:
+        src2 = src
 
     task_stub = r'''
 -- Roblox task-library stub (trace-local): never blocks, records calls.
@@ -125,7 +140,7 @@ task = setmetatable({}, {
   __index = function(_t, k)
     return function(...)
       __TASKCALLS[#__TASKCALLS + 1] = tostring(k)
-      print("\0TK " .. tostring(k) .. " n" .. select("#", ...))
+      print("\\0TK " .. tostring(k) .. " n" .. select("#", ...))
       -- log-only: never execute spawned bodies (they may loop forever
       -- inside one VM step); wait/defer/delay return 0.
       if k == "wait" or k == "defer" or k == "delay" then return 0 end
@@ -174,38 +189,38 @@ task = setmetatable({}, {
     tail_marker = 'print("\\0PHASE deser-start")'
     k = src2.find(tail_marker)
     assert k >= 0
-    tail = r'''print("\0PHASE deser-start")
-local __P = __M:o9()
-print("\0PHASE deser-done payload=" .. type(__P))
+    tail = r'''print("\\0PHASE deser-start")
+local __P = __M:''' + str(entry) + '''()
+print("\\0PHASE deser-done payload=" .. type(__P))
 local __r1 = table.pack(pcall(__P, buffer.create(0)))
-print("\0PHASE stage1 ok=" .. tostring(__r1[1]) .. " n=" .. __r1.n .. " err=" .. tostring(__r1[2]):sub(1, 200))
+print("\\0PHASE stage1 ok=" .. tostring(__r1[1]) .. " n=" .. __r1.n .. " err=" .. tostring(__r1[2]):sub(1, 200))
 local __VM = __r1[2]
 if type(__VM) ~= "function" then
-  print("\0PHASE stage1-not-fn")
+  print("\\0PHASE stage1-not-fn")
 else
   local __ok, __err = pcall(__VM, buffer.create(0))
-  print("\0PHASE payload-done ok=" .. tostring(__ok) .. " err=" .. tostring(__err):sub(1, 120))
+  print("\\0PHASE payload-done ok=" .. tostring(__ok) .. " err=" .. tostring(__err):sub(1, 120))
 end
-print("\0PSTEPS " .. tostring(__PC))
+print("\\0PSTEPS " .. tostring(__PC))
 local __n = 0
 for ii = 1, (__PC or 0) do
   local row = __PLOG[ii]
   if row then
     __n += 1
-    print("\0PT " .. ii .. " " .. row[1] .. " " .. row[2] .. " " .. row[3] .. " " .. row[4] .. " " .. row[5])
+    print("\\0PT " .. ii .. " " .. row[1] .. " " .. row[2] .. " " .. row[3] .. " " .. row[4] .. " " .. row[5])
   end
 end
-print("\0PTN " .. __n)
+print("\\0PTN " .. __n)
 local __nn = 0
 for ii = 1, __MAXNTRACE + 1 do
   local row = __NPLOG[ii]
   if row then
     __nn += 1
-    print("\0NT " .. ii .. " " .. row[1] .. " " .. row[2] .. " " .. row[3] .. " " .. row[4])
+    print("\\0NT " .. ii .. " " .. row[1] .. " " .. row[2] .. " " .. row[3] .. " " .. row[4])
   end
 end
-print("\0NTN " .. __nn)
-print("\0DONE")
+print("\\0NTN " .. __nn)
+print("\\0DONE")
 '''
     src2 = src2[:k] + tail
 
