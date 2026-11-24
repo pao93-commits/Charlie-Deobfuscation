@@ -72,3 +72,33 @@
    condition directly.
 4. More triage: only ~1 in 40 random samples is non-VM; if criterion (2) is
    adopted, VM-tier samples count as RUNNING.
+
+## Round results (sandbox session after the 4h tests died with /tmp)
+
+1. Constraint learned: the sandbox kills background processes between tool
+   calls — every long run must fit inside ONE shell call (<=10 min). Pairs
+   of finals run via `(A & B & wait)`; solo when rate matters.
+2. All 8 remaining DECOMP-family finals classified at 230-240s, solo/paired:
+   00fb1d53, 10b74ce5, 2d543049, 32034263, 41b558f1, 45497178, db7f682e
+   (plus 3221bf7b from the prior round) — ALL silent storms (0 bytes of
+   output, EXIT=124, zero env/stub activity during the storm). Combined
+   with the earlier trace evidence (no monotonic counter, cycling register
+   bit patterns, no stub calls under c%%2000 logging), criterion-2
+   ("reaches main loop") is REJECTED: a real main loop would touch the
+   environment; these never do. The storm is junk-class (bounded-huge or
+   infinite-by-design), not a live game loop.
+3. 031e16cd triaged: VM-JUNK (same storm class).
+4. 47c3c5af dialect RESOLVED: the outer bootstrap parses and runs under
+   bin/luau fine (the old "no >> in Luau" note was stale for this build).
+   The 73,685-byte VM payload fails to load under Luau with TWO dialect
+   gaps: native bitwise operators (>>, &, <<) and C99 hexfloat literals
+   (0x1.4cP7 -> 166.0). bin/lua5.4 (5.4.6, prior-session build) handles
+   BOTH natively (verified: 6>>2=1, 5&3=1, 0x1.4cP7=166.0) and load()
+   accepts an env argument (mode "t", env table) — so a Lua 5.4 runner
+   port (load-with-env instead of getfenv/setfenv) is the path for this
+   sample; its payload is still VM-tier (`:X()` entry) so completion odds
+   match the storm statistics.
+5. Success tally unchanged: 0e656c33 + 68df8a04 complete (ok=true); 1 more
+   needed. Plan: (a) port the runner to bin/lua5.4 for the dialect family,
+   (b) fetch+triage fresh random samples hunting inline/bounded-VM ones
+   (0e656c33 proves VM-tier CAN complete when its padding is bounded).
