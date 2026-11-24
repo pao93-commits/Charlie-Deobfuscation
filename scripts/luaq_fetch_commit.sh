@@ -60,8 +60,10 @@ if [ -x "$PROBE" ] || [ -f "$PROBE" ]; then
 fi
 
 # --- 5. commit + push if anything changed -----------------------------------
+# skills/ is narrowed in .gitignore: only the maintained skills/deobf/ fork of
+# memcpython/deobf is tracked, so future edits to it are swept by this job too
 git add -A "$TRACK" "$REPO/scripts" "$REPO/work" "$REPO/LUAQ.md" \
-  "$REPO/README.md" 2>/dev/null
+  "$REPO/README.md" "$REPO/skills" "$REPO/.gitignore" 2>/dev/null
 if git diff --cached --quiet; then
   log "no changes to commit"
   exit 0
