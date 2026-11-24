@@ -371,6 +371,124 @@ end
 BEHAVIOR["getcallingscript"] = function()
   return stub_for("Script")
 end
+-- UNC / sUNC executor API surface
+BEHAVIOR["restorefunction"] = function(f)
+  return f
+end
+BEHAVIOR["restore_callback"] = BEHAVIOR["restorefunction"]
+BEHAVIOR["getreg"] = function()
+  return {}
+end
+BEHAVIOR["getregistry"] = BEHAVIOR["getreg"]
+BEHAVIOR["getgc"] = function()
+  return {}
+end
+BEHAVIOR["getgc(false)"] = BEHAVIOR["getgc"]
+BEHAVIOR["getinstances"] = function()
+  return {}
+end
+BEHAVIOR["getloadedmodules"] = function()
+  return {}
+end
+BEHAVIOR["getfuncname"] = function(f)
+  return "f"
+end
+BEHAVIOR["is_websocket"] = function(v)
+  return false
+end
+BEHAVIOR["isfunction"] = function(f)
+  return type(f) == "function"
+end
+BEHAVIOR["islambda"] = BEHAVIOR["isfunction"]
+BEHAVIOR["isexecutorclosure"] = function(f)
+  return true
+end
+BEHAVIOR["getfunctionbytecode"] = function(f)
+  return ""
+end
+BEHAVIOR["getconstant"] = function(f, i)
+  return nil
+end
+BEHAVIOR["getconstants"] = function(f)
+  return {}
+end
+BEHAVIOR["setconstant"] = function(f, i, v)
+  return nil
+end
+BEHAVIOR["getupvalue"] = function(f, i)
+  return nil
+end
+BEHAVIOR["getupvalues"] = function(f)
+  return {}
+end
+BEHAVIOR["setupvalue"] = function(f, i, v)
+  return nil
+end
+BEHAVIOR["getglobals"] = function(f)
+  return {}
+end
+BEHAVIOR["setglobal"] = function(f, k, v)
+  return nil
+end
+BEHAVIOR["getcallbacks"] = function()
+  return {}
+end
+BEHAVIOR["getcallbackvalue"] = function(o, k)
+  return nil
+end
+BEHAVIOR["firesignal"] = function(sig, ...)
+  return nil
+end
+BEHAVIOR["fireclickdetector"] = function(d, d2)
+  return nil
+end
+BEHAVIOR["firetouchinterest"] = function(a, b, t)
+  return nil
+end
+BEHAVIOR["fireproximityprompt"] = function(p)
+  return nil
+end
+BEHAVIOR["fireinput"] = function(...)
+  return nil
+end
+BEHAVIOR["appendfile"] = function(p2, c2)
+  return nil
+end
+BEHAVIOR["delfile"] = function(p2)
+  return nil
+end
+BEHAVIOR["delfolder"] = function(p2)
+  return nil
+end
+BEHAVIOR["listfiles"] = function(p2)
+  return {}
+end
+BEHAVIOR["loadfile"] = function(p2)
+  return nil
+end
+BEHAVIOR["getrenv"] = function()
+  return S0
+end
+BEHAVIOR["getenv"] = function(f)
+  return S0
+end
+BEHAVIOR["getsenv"] = function(s2)
+  return S0
+end
+BEHAVIOR["getrunningscripts"] = function()
+  return {}
+end
+BEHAVIOR["setrbxclipboard"] = BEHAVIOR["setclipboard"]
+BEHAVIOR["getsynctime"] = function()
+  return 0
+end
+BEHAVIOR["getsynapsezone"] = function()
+  return 0
+end
+BEHAVIOR["executorname"] = BEHAVIOR["identifyexecutor"]
+BEHAVIOR["checkmessage"] = function()
+  return nil
+end
 BEHAVIOR["tick"] = function()
   return os.clock()
 end
@@ -463,6 +581,15 @@ end
 FIELDS["game.Load"] = function(self, u)
   return ""
 end
+FIELDS["game.Players.LocalPlayer.Name"] = "Runner"
+FIELDS["game.Players.LocalPlayer.UserId"] = 1234567
+FIELDS["game.Players.LocalPlayer.DisplayName"] = "runner"
+FIELDS["game.Players.LocalPlayer.AccountAge"] = 365
+FIELDS["game.PlaceId"] = 4567890123
+FIELDS["game.GameId"] = 987654321
+FIELDS["game.JobId"] = "00000000-0000-0000-0000-000000000000"
+FIELDS["game.CreatorId"] = 1
+FIELDS["game.CreatorType"] = "User"
 BEHAVIOR[".DecompressBuffer"] = __DB_IMPL__
 local log_loads = {}
 local vm_counts = {}
@@ -533,9 +660,12 @@ local function loadstring_log(src, name)
   end
   if type(f) == "function" and type(src) == "string" and #src > 1000 then
     local deferred = false
+    -- DISABLED for bisect: source modification (stripping the :X() tail) is
+    -- suspected of tripping a payload source-integrity check (0e656c33
+    -- junk-storms when deferred, ran clean natively in batch 1).
     local vmname = string.match(src, "%}%):(%w+)%(%)?;[%s]*$")
     local s2 = src
-    if vmname then
+    if vmname and false then
       s2 = string.gsub(src, "%}%):" .. vmname .. "%(%)?;[%s]*$", "});")
       deferred = s2 ~= src
     end
@@ -596,6 +726,18 @@ local ROBLOX_GLOBALS = {
   request = true, http_request = true, writefile = true, readfile = true,
   isfile = true, isfolder = true, makefolder = true, setclipboard = true,
   queue_on_teleport = true, decompile = true, getcallingscript = true,
+  restorefunction = true, restore_callback = true, getreg = true, getregistry = true,
+  getgc = true, getinstances = true, getloadedmodules = true, getfuncname = true,
+  is_websocket = true, isfunction = true, islambda = true, isexecutorclosure = true,
+  getfunctionbytecode = true, getconstant = true, getconstants = true,
+  setconstant = true, getupvalue = true, getupvalues = true, setupvalue = true,
+  getglobals = true, setglobal = true, getcallbacks = true, getcallbackvalue = true,
+  firesignal = true, fireclickdetector = true, firetouchinterest = true,
+  fireproximityprompt = true, fireinput = true, appendfile = true,
+  delfile = true, delfolder = true, listfiles = true, loadfile = true,
+  getrenv = true, getenv = true, getsenv = true, getrunningscripts = true,
+  setrbxclipboard = true, getsynctime = true, getsynapsezone = true,
+  executorname = true, checkmessage = true,
 }
 setmetatable(S0, {
   __index = function(t, k)
@@ -625,6 +767,44 @@ setmetatable(S0, {
     return nil
   end,
 })
+-- Pre-populate S0 with raw keys so payload global lookups skip the __index
+-- metamethod (the VM boot sweep does millions of lookups; each trap call is
+-- a function invocation). Values are exactly what the trap would return, so
+-- semantics are unchanged; the trap stays installed for anything new.
+-- DISABLED 2025-11-24: 0e656c33 regression -- bulk raw keys change what
+-- pairs(getfenv()) exposes; a VM integrity check flips and the boot enters
+-- the junk storm. Bisecting.
+if false then
+  for k2, v2 in pairs(REALG) do
+    if k2 == "loadstring" then
+      rawset(S0, k2, loadstring_log)
+    elseif k2 == "type" then
+      rawset(S0, k2, function(v)
+        if is_stub(v) then
+          return "userdata"
+        end
+        return REALG.type(v)
+      end)
+    else
+      rawset(S0, k2, v2)
+    end
+  end
+  for k2 in pairs(ROBLOX_GLOBALS) do
+    if rawget(S0, k2) == nil then
+      rawset(S0, k2, stub_for(k2))
+    end
+  end
+  -- _G resolves to S0 itself: the payload can then define the cross-stage
+  -- globals it expects via _G writes (the CLI's real _G is read-only).
+  rawset(S0, "_G", S0)
+  rawset(S0, "loadstring", loadstring_log)
+  rawset(S0, "type", function(v)
+    if is_stub(v) then
+      return "userdata"
+    end
+    return REALG.type(v)
+  end)
+end
 local SRC = __SRC_LIT__
 local chunk = loadstring(SRC, "=sample")
 if type(chunk) ~= "function" then
