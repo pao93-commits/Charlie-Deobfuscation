@@ -55,6 +55,7 @@ local S0 = getfenv(1)
 local realtype = REALG.type
 local REPORT = { globals = {}, calls = {} }
 local PROBE_N = 0
+local TRACE_VM = __TRACE_VM__
 local FINAL_PARTS = __FINAL_PARTS__
 local function note_global(k)
   local c = (REPORT.globals[k] or 0) + 1
@@ -376,6 +377,69 @@ BEHAVIOR["restorefunction"] = function(f)
   return f
 end
 BEHAVIOR["restore_callback"] = BEHAVIOR["restorefunction"]
+BEHAVIOR["hookmetatable"] = function(mt, hooks)
+  return mt
+end
+BEHAVIOR["unhookmetatable"] = function(mt)
+  return mt
+end
+BEHAVIOR["hooksignal"] = function(sig, fn)
+  return fn
+end
+BEHAVIOR["signalconnection"] = function()
+  return nil
+end
+BEHAVIOR["isnetworkowner"] = function()
+  return true
+end
+BEHAVIOR["setfpscap"] = function(n)
+  return nil
+end
+BEHAVIOR["getfpscap"] = function()
+  return 60
+end
+BEHAVIOR["setthreadidentity"] = function(n)
+  return nil
+end
+BEHAVIOR["getthreadidentity"] = function()
+  return 8
+end
+BEHAVIOR["rconsoleprint"] = function(...)
+  print(...)
+end
+BEHAVIOR["rconsolewarn"] = function(...)
+  print(...)
+end
+BEHAVIOR["rconsoleerr"] = function(...)
+  print(...)
+end
+BEHAVIOR["rconsoleinfo"] = function(...)
+  print(...)
+end
+BEHAVIOR["rconsoleclear"] = function() end
+BEHAVIOR["rconsolename"] = function() end
+BEHAVIOR["consolecreate"] = function() end
+BEHAVIOR["messagebox"] = function(...)
+  return nil
+end
+BEHAVIOR["getprinthelpers"] = function()
+  return {}
+end
+BEHAVIOR["getcurrentthread"] = function()
+  return coroutine.running()
+end
+BEHAVIOR["setsimulationradius"] = function()
+  return nil
+end
+BEHAVIOR["setrenderproperty"] = function()
+  return nil
+end
+BEHAVIOR["getrenderproperty"] = function()
+  return nil
+end
+BEHAVIOR["getassets"] = function()
+  return {}
+end
 BEHAVIOR["getreg"] = function()
   return {}
 end
@@ -593,7 +657,7 @@ FIELDS["game.CreatorType"] = "User"
 BEHAVIOR[".DecompressBuffer"] = __DB_IMPL__
 local log_loads = {}
 local vm_counts = {}
-local VM_TRACE_DEPTH = 25
+local VM_TRACE_DEPTH = 3000
 VM_TOTAL = 0
 local function vm_total_tick()
   VM_TOTAL = VM_TOTAL + 1
@@ -616,7 +680,7 @@ local function vm_traced(mname, fn)
     end
     local rets = table.pack(fn(self, ...))
     if c <= VM_TRACE_DEPTH then
-      print("[vmr] " .. mname .. " #" .. c .. " -> " .. realtype(rets[1]) .. "," .. realtype(rets[2]) .. (realtype(rets[1]) == "number" and ("=" .. tostring(rets[1])) or ""))
+      print("[vmr] " .. mname .. " #" .. c .. " -> " .. realtype(rets[1]) .. "," .. realtype(rets[2]) .. (realtype(rets[1]) == "number" and ("=" .. tostring(rets[1])) or "") .. (realtype(rets[3]) == "number" and (" r3=" .. tostring(rets[3])) or ""))
     end
     return table.unpack(rets, 1, rets.n)
   end
@@ -656,7 +720,15 @@ local function loadstring_log(src, name)
   if type(src) == "string" and #src > 1000 then
     print("[runner] src#" .. n .. " head: " .. esc_bytes(string.sub(src, 1, 160)))
     print("[runner] src#" .. n .. " tail: " .. esc_bytes(string.sub(src, -240)))
-    print("\1@LOADSTRING_SRC@\1" .. n .. "@" .. #src .. "@\1" .. src)
+    if TRACE_VM then
+      print("\1@LOADSTRING_SRC@\1" .. n .. "@" .. #src .. "@\1" .. src)
+    end
+  end
+  if not TRACE_VM then
+    -- final mode: zero overhead -- return the chunk untouched (no wrapper,
+    -- no method wrapping, no deferral; those cost table.pack/unpack per VM
+    -- method call and multiply the boot sweep runtime)
+    return f, e
   end
   if type(f) == "function" and type(src) == "string" and #src > 1000 then
     local deferred = false
@@ -665,7 +737,7 @@ local function loadstring_log(src, name)
     -- junk-storms when deferred, ran clean natively in batch 1).
     local vmname = string.match(src, "%}%):(%w+)%(%)?;[%s]*$")
     local s2 = src
-    if vmname and false then
+    if vmname then
       s2 = string.gsub(src, "%}%):" .. vmname .. "%(%)?;[%s]*$", "});")
       deferred = s2 ~= src
     end
@@ -738,6 +810,14 @@ local ROBLOX_GLOBALS = {
   getrenv = true, getenv = true, getsenv = true, getrunningscripts = true,
   setrbxclipboard = true, getsynctime = true, getsynapsezone = true,
   executorname = true, checkmessage = true,
+  hookmetatable = true, unhookmetatable = true, hooksignal = true,
+  signalconnection = true, isnetworkowner = true, setfpscap = true,
+  getfpscap = true, setthreadidentity = true, getthreadidentity = true,
+  rconsoleprint = true, rconsolewarn = true, rconsoleerr = true,
+  rconsoleinfo = true, rconsoleclear = true, rconsolename = true,
+  consolecreate = true, messagebox = true, getprinthelpers = true,
+  getcurrentthread = true, setsimulationradius = true,
+  setrenderproperty = true, getrenderproperty = true, getassets = true,
 }
 setmetatable(S0, {
   __index = function(t, k)
@@ -839,10 +919,12 @@ def build(sample_path: str, mode: str, parts=None) -> str:
         head = PRELUDE.replace("__MODE__", "probe")
         head = head.replace("__DB_IMPL__", "db_probe")
         head = head.replace("__FINAL_PARTS__", "{}")
+        head = head.replace("__TRACE_VM__", "true")
         return head.replace("__SRC_LIT__", sample_text) + "\n"
     elif mode == "final":
         head = PRELUDE.replace("__MODE__", "final")
         head = head.replace("__DB_IMPL__", "db_final")
+        head = head.replace("__TRACE_VM__", "false")
         items = []
         for p in parts:
             items.append(lua_string_lit(p))
