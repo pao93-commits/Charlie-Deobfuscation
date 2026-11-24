@@ -1,0 +1,1 @@
+eturn b<128 and 44 or 90,o,U,X,b;end;end,[92]=getfenv,[85]=table.insert,P9=function(q,b,N,Q,P,F,X,U,o,L,i,S)if P<=21 then local P=(L*i+N)%256;local n=(L*P+N)%256;local y=(L*n+N)%256;local m,O,g=(N+L*y)%256,q.W9,n*256;O[i]=65536*y+(P+16777216*m)+g;q.T9[i]=m;return 27,b;else local q,P,L,i=(b-o)*614125,52200

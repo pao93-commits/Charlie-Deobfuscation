@@ -1,0 +1,1 @@
+function(q,b,N,Q,P,F,X,U)if N<=30 then local N=q[89](X,3);local q,X,o,L,i=F-128,(Q-128)*16384,(U-128)*128,N%128*2097152,2097152*(N-N%128);return 74,q+X+(i+(L+o)),4,b;else local q=b-128;local b=128*P+q;return 161,F+2,Q,b;end;end

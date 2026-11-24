@@ -1,0 +1,1 @@
+function(q,b,N,Q,P,F)if F<=75 then local X=q[89](Q,N);return 128>X and 50 or 39,N,X,b;elseif F<=76 then return 37,N+1,P,b;else local b=q[89](Q,N);return not not(b>=128)and 40 or 96,N,P,b;end;end

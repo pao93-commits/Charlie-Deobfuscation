@@ -1,0 +1,1 @@
+function(T,T,T,T,T,T,T)return function(T,I)local I=T[1];local U=T[2];local l=T[3];return function()local T=0;while true do if T<=0 then I[6][I[5]]=true;U[6][U[5]]=U[6][U[5]]-U[6][U[5]]%2+1;l[6][l[5]],T=(526359*l[6][l[5]]+60951425)%268435456,1;else return;end;end;end;end;end

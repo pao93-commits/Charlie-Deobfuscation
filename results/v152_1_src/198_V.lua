@@ -1,0 +1,1 @@
+function(T,I,U,l,z,w,_,h)if h<=133 then if h<=132 then local j=T[99](l,U);return 128<=j and 41 or 112,I,U,w,j,z;else return 52,I,1,w,_,z;end;elseif h<=134 then local j=T[99](l,U+1);return j<128 and 114 or 102,I,U,w,_,j;elseif h<=135 then return 52,U+128*(I-128),2,w,_,z;else local w=T[99](l,U);return w<128 and 3 or 146,I,U,w,_,z;end;end

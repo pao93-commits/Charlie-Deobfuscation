@@ -1,0 +1,1 @@
+function(q)return true,120,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil;end
