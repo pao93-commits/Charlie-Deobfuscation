@@ -467,13 +467,25 @@ BEHAVIOR[".DecompressBuffer"] = __DB_IMPL__
 local log_loads = {}
 local vm_counts = {}
 local VM_TRACE_DEPTH = 25
+VM_TOTAL = 0
+local function vm_total_tick()
+  VM_TOTAL = VM_TOTAL + 1
+  if VM_TOTAL % 1000000 == 0 then
+    print("[vm] TOTAL #" .. VM_TOTAL .. " t=" .. string.format("%.1f", os.clock()))
+  end
+end
 local function vm_traced(mname, fn)
   return function(self, ...)
     local c = (vm_counts[mname] or 0) + 1
     vm_counts[mname] = c
-    if c <= VM_TRACE_DEPTH or c % 2000000 == 0 then
+    VM_TOTAL = VM_TOTAL + 1
+    if c <= VM_TRACE_DEPTH or c % 500000 == 0 then
       local a1, a2 = ...
-      print("[vm] " .. mname .. " #" .. c .. " t=" .. string.format("%.1f", os.clock()) .. " args=" .. realtype(a1) .. "," .. realtype(a2))
+      print("[vm] " .. mname .. " #" .. c .. " t=" .. string.format("%.1f", os.clock()) .. " args=" .. realtype(a1) .. "," .. realtype(a2) .. " total=" .. VM_TOTAL)
+    end
+    vm_total_tick()
+    if VM_TOTAL % 20000000 == 0 then
+      print("[vm] HEARTBEAT total=" .. VM_TOTAL .. " t=" .. string.format("%.1f", os.clock()))
     end
     local rets = table.pack(fn(self, ...))
     if c <= VM_TRACE_DEPTH then
@@ -497,20 +509,38 @@ local function vm_wrap_table(t)
   end
   return t
 end
+local function esc_bytes(s3)
+  local out = {}
+  for i = 1, #s3 do
+    local b = string.byte(s3, i)
+    if b >= 32 and b < 127 then
+      out[i] = string.char(b)
+    else
+      out[i] = "\\" .. b
+    end
+  end
+  return table.concat(out)
+end
 local function loadstring_log(src, name)
   local f, e = REALG.loadstring(src, name)
   local n = #log_loads + 1
   log_loads[n] = (type(src) == "string") and src or nil
   print("[runner] loadstring#" .. n .. " type=" .. type(src) .. " len=" .. (type(src) == "string" and #src or -1) .. " name=" .. tostring(name) .. " ok=" .. tostring(f ~= nil))
   if type(src) == "string" and #src > 1000 then
+    print("[runner] src#" .. n .. " head: " .. esc_bytes(string.sub(src, 1, 160)))
+    print("[runner] src#" .. n .. " tail: " .. esc_bytes(string.sub(src, -240)))
     print("\1@LOADSTRING_SRC@\1" .. n .. "@" .. #src .. "@\1" .. src)
   end
   if type(f) == "function" and type(src) == "string" and #src > 1000 then
     local deferred = false
-    local s2 = string.gsub(src, "%}%):L%(%);[%s]*$", "});")
-    if s2 ~= src then
-      deferred = true
-      print("[runner] vm-entry deferred for tracing")
+    local vmname = string.match(src, "%}%):(%w+)%(%)?;[%s]*$")
+    local s2 = src
+    if vmname then
+      s2 = string.gsub(src, "%}%):" .. vmname .. "%(%)?;[%s]*$", "});")
+      deferred = s2 ~= src
+    end
+    if deferred then
+      print("[runner] vm-entry deferred for tracing (entry=" .. vmname .. ")")
     end
     local f2 = f
     if deferred then
@@ -529,7 +559,7 @@ local function loadstring_log(src, name)
         if deferred then
           print("[runner] vm running under trace")
           local ok2, e2 = pcall(function()
-            return r[1]:L()
+            return r[1][vmname](r[1])
           end)
           print("[runner] vm finished ok=" .. tostring(ok2) .. " err=" .. tostring(e2))
           local top = {}
