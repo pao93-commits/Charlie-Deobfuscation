@@ -1253,3 +1253,77 @@ scripts/make_payload_trace.py (entry parameterization, generic mode).
   decoder -> factory -> proto vm38 sub-run with lazily-decoded streams --
   those reads are already in the WR capture through step 335327). That is
   the next session's core milestone.
+
+## Session 25 (2026-11-24): v15.0 corpus ingest + VM structurally decoded + static decryption cascade started
+
+### Sandbox recovery
+The sandbox was recycled between sessions: `/home/z/my-project/luraph-deob` and the
+root `.env` were lost, and local `master` was behind origin by 7 commits (sessions
+18-24 lived only on the remote). Recovery: token restored to
+`/home/z/my-project/luraph-deob/.env` (chmod 600), credential helper re-registered,
+local master fast-forwarded to origin/main (session-24 tip 7fc59d0). The full
+session-18..24 toolchain (l2_sim99.py, make_payload99_runner.py, parse_vmdump.py,
+ast_dump.py, work/l2 artifacts) is restored from the pushed commits.
+
+### v15.0 corpus (the new primary goal)
+- All 12 samples from terrorlua/obfuscator-samples `Luraph/v15.0` fetched with
+  `scripts/fetch_v15_samples.py` (token read from .env, never in argv/URLs) into
+  `samples/v15_0/` with `_inventory.json` (sha256 16-hex prefixes). 12/12 complete,
+  171KB-1.62MB. `5ae248d6527b5c01.lua` == the legacy `sample_v150_son.lua` (sha
+  91c6950ae3f0220a). All 12 compile clean under bin/luau-compile.
+
+### v15.0 machine architecture (5ae248d6527b5c01 reference sample)
+- Top level: `return setmetatable({...222 members...},{}):cO()(...)`. Machine table =
+  72 numeric slots (buffer.*/bit32.*/string.*/coroutine.*/getfenv+setfenv/
+  Vector2-3/vector datatypes; function slots [0],[50],[95],[101]) + 150 named
+  members (141 functions). Recon via `scripts/v15_recon.py`, `scripts/v15_slots.py`,
+  `scripts/v15_static.py` (AST-based, generic).
+- Bootstrap: cO driver (F0 seeds true,7) -> w0 states 0-3 = base-85 buffer decoder
+  (85^k multipliers, -39 offsets) -> j0 states 4-7 (g7 = gsub(sub(iO,5),lO,EO)
+  expansion -> buffer.fromstring). X (mode-31 state machine, 113k handler calls)
+  parses the decoded buffer B1 into the VM state table g: g[6]=init pc 4225,
+  g[7]=mode 43, g[8]=110 registers, g[9]=z constants (lazy mt), g[10]=V, g[11]=C,
+  g[12]=j opcodes, g[13]=X upval-desc, g[14]=M, g[15]=c, g[16]=H (4239 instructions).
+- Payload VM = slot 50 (memoized wrapper) -> closure A = **4 reentrant dispatch
+  modes 43/15/40/86** (modes 40/86 fetch opcode from V array, 43/15 from j;
+  switch ops: m43 o>=36 h=M[e] e=V[e]+1; m15 op3; m40/m86 op79 h=j[e] e=C[e]+1).
+  Op maps extracted mechanically (`scripts/v15_opmap.py`, path enumeration over the
+  dispatch trees): m43 20 single+16 ranges, m15 39+42, m40 43+44, m86 41+52.
+- Encryption: EVERY instruction stored encrypted; self-decrypts on first fetch via
+  per-instruction formulas over d0 (mod 2^32) and H0 (32x32 split-multiply mix,
+  VALIDATED against 5 oracle H0 values from the trace); mode-43 markers 27/15/0;
+  block-decrypt sweeps per mode (m43 op4/m15 op23/m40 op47/m86 op5: 7-bit keystream
+  band(bxor(key,pos),127) over ranges, marker rewrite after). Multi-layer cascade.
+
+### Ground-truth capture (the decisive tooling)
+- `scripts/v15_make_boot2.py`: verbatim machine-table reconstruction from AST spans
+  + logging wrappers. Bare runner: full bootstrap runs in 60s, 113,674 handler calls.
+- `scripts/v15_make_capture.py`: composite harness = JS executor prelude
+  (`work/v150/js_prelude.luau`, 531KB: islclosure/iscclosure C_LIKE registry, env-scan
+  blacklist-safe, statement budget forced to 40M) + env-clean capture source (state
+  via locals/getgenv) -- the payload's env check PASSES under this env.
+- ARR proxies on the state arrays = **perfect dispatch trace**: 84,806 rows =
+  every j/M/V/C read+write in runtime order incl. decrypted constants.
+  `scripts/v15_trace_disasm.py` = full disassembly of the executed path.
+- The payload runs past the gate, sweeps decrypt regions 1993-3066 etc., and stops
+  at the C-stack overflow after entering still-encrypted territory (the "junk loop"
+  rows 9457+ = VM executing encrypted fetches, not an anti-tamper loop).
+
+### Static decryption cascade (in progress)
+- Replayed 37,527 runtime ARR writes (pre-junk-loop) onto the X-built pre-state:
+  executed region decrypted, VALIDATED pc-exact (pc6=34, pc7=22, pc4212=58,
+  pc1=19, pc4225=28). `scripts/v15_fullstate.py` + `scripts/v15_cascade2.py`
+  (57 additional static sweeps). 2537/4239 pcs have final opcodes; 1696 mode-15 pcs
+  remain at layer-2 (j=122-127 + 4xxx values); cross-proto mode attribution for
+  swept pcs and 1-2 more sweep layers are the resume point, then z constants
+  (lazy mode-33 machine in member z) then the IR lifter.
+- Captures committed under work/v150/5ae/ (boot logs, cap3.log 82MB disassembly,
+  disasm.txt, opmap, fullstate/cascade/modes JSONs). scripts/fetch_v15_samples.py,
+  v15_recon.py, v15_slots.py, v15_static.py, v15_extract_fns.py, v15_make_boot.py,
+  v15_make_boot2.py, v15_make_capture.py, v15_parse_capture.py, v15_trace_disasm.py,
+  v15_vmdecode.py, v15_fullstate.py, v15_cascade2.py, v15_opmap.py all committed.
+
+### Scoreboard
+Gate 10/10 OK (unchanged deliverables). v15.0: 0/12 deobfuscated (structural VM
+decode complete, static stream decryption ~60%, lifter not started). v15.1 99ba87
+sim: still 0-mismatch through step 2867 (session-24 state restored from origin).
