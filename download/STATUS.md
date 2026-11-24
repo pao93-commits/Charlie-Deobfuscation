@@ -1390,3 +1390,21 @@ sim: still 0-mismatch through step 2867 (session-24 state restored from origin).
   remaining 11 v15.0 samples: the boot+injection harness is generic
   (v15_make_pump.py takes any sample + its AST).
 - Gate verify_final.py unchanged (10/10, untouched deliverables).
+
+### Session-26 addendum: generic pipeline + per-sample compatibility
+- scripts/v15_pipeline.py: end-to-end driver (AST -> round-0 trace -> junk-
+  cutoff cleanstate -> cascade4 -> pump injection -> ok=true check -> lift).
+- v15_make_pump.py hardened: whole-table VERBATIM reconstruction (per-item
+  frag slicing mis-sliced members whose string values contain '[' chars);
+  external obfuscator-registry globals (DTGCGO.IFKI, TROinI.HUSZ pattern)
+  auto-stubbed from AST dotted-global bases; statement budget 400M.
+- Sample triage: 11/12 v15.0 samples are machine-format (same setmetatable
+  (...):cO() VM as 5ae); 1 (9eccab05, 222KB) is a loadstring-wrapped IIFE
+  (different protection tier, separate tooling needed).
+- 5ae pipeline re-verified end-to-end after the hardening (ok=true).
+- 392628e9 (253KB) progress: machine table constructs (279 members), but its
+  boot probes ~14 external registry globals (CAP1-G? markers: TFUHHOY,
+  MDDIO, XQRDZN, BVRFUU, YODXJI, GQQor, QHYQ, IFQIGQW, WVRF, VNTQUinI,
+  UCYPCW, VDOFDS, VRPTLZHP, UWRHND) then returns nil silently - the
+  per-sample external-registry emulation is the next milestone before the
+  remaining machine samples can run.

@@ -48,10 +48,20 @@ def main():
     sm = e["func"]["func"]["expr"]
     t0 = sm["args"][0]
     meta = sm["args"][1] if len(sm["args"]) > 1 else None
-    items = item_frags(lines, t0)
-    meta_body = ""
-    if meta is not None and meta.get("type") == "AstExprTable":
-        meta_body = ",".join(item_frags(lines, meta))
+    # whole-table verbatim reconstruction: robust against '[' characters
+    # inside member string values (per-item frag slicing mis-slices those)
+    def verbatim(node):
+        loc = node.get("location", "")
+        (sl, sc), (el, ec) = [tuple(map(int, p.split(","))) for p in loc.split(" - ")]
+        if sl == el:
+            return lines[sl][sc:ec]
+        parts = [lines[sl][sc:]]
+        for ln in range(sl + 1, el):
+            parts.append(lines[ln])
+        parts.append(lines[el][:ec])
+        return "\n".join(parts)
+    table_src = verbatim(t0)
+    meta_src = verbatim(meta) if meta is not None and meta.get("type") == "AstExprTable" else None
 
     S = []
     sa = S.append
@@ -78,9 +88,38 @@ def main():
     sa("  elseif t == 'function' then return 'fn'")
     sa("  else return t end")
     sa("end")
-    sa("local M = {" + ",".join(items) + "}")
-    if meta_body:
-        sa("setmetatable(M, {" + meta_body + "})")
+    # stub external obfuscator-registry globals (e.g. DTGCGO.IFKI,
+    # TROinI.HUSZ): collect dotted-global base names from the machine table
+    # AST (AstExprIndexName with a Global base), filter known builtins, and
+    # auto-stub each so machine construction succeeds
+    def collect_ext_globals(node, out):
+        if isinstance(node, dict):
+            t = node.get("type")
+            if t == "AstExprIndexName":
+                ex = node.get("expr")
+                if ex and ex.get("type") == "AstExprGlobal":
+                    out.add(ex.get("global"))
+            for k, v in node.items():
+                if k in ("location", "luauType", "indexLocation", "argLocation"):
+                    continue
+                collect_ext_globals(v, out)
+        elif isinstance(node, list):
+            for v in node:
+                collect_ext_globals(v, out)
+    BUILTIN_BASES = {"string", "table", "math", "bit32", "buffer", "coroutine",
+                     "os", "task", "game", "workspace", "script", "Instance",
+                     "Color3", "Vector2", "Vector3", "CFrame", "UDim", "UDim2",
+                     "Enum", "Ray", "Region3", "getgenv", "_G", "std", "utf8",
+                     "debug", "delay", "spawn", "wait", "tick", "typeof",
+                     "newproxy", "collectgarbage"}
+    ext_set = set()
+    collect_ext_globals(t0, ext_set)
+    ext_names = sorted(n for n in ext_set if n not in BUILTIN_BASES and len(n) >= 4)
+    for ext in ext_names:
+        sa("%s = setmetatable({}, {__index = function(_, k2) return function() error('external-helper %s.' .. tostring(k2), 0) end end})" % (ext, ext))
+    sa("local M = " + table_src)
+    if meta_src:
+        sa("setmetatable(M, " + meta_src + ")")
     else:
         sa("setmetatable(M, {})")
     sa("local __ARRON = false")
@@ -256,13 +295,13 @@ print('\\0BOOT-DONE\\0')
     prelude = open(PRELUDE, encoding="latin1").read()
     prelude = prelude.replace(
         "local MAX_STMTS = CFG.max_stmts or 250000",
-        "local MAX_STMTS = 40000000")
+        "local MAX_STMTS = 400000000")
     tail = ', __CFG, __P2D, __CHUNKS, __UNICODE, __ROBLOX, __RAW)\nlocal OUT, TRACE = R.run()\nlocal printOut = print\nprintOut(OUT)\nprintOut("\\0CAP1-TRACE\\n")\nfor _, line in TRACE do printOut(line) end\nprintOut("\\0CAP1-END-TRACE\\n")\nprint("HARNESS-DONE")\n'
     harness = prelude + 'local R = __RUN("CAP1", [===[' + src + ']===]' + tail
     outpath = os.path.join(outdir, "harness_pump.luau")
     with open(outpath, "w", encoding="latin1") as f:
         f.write(harness)
-    print(f"pump harness -> {outpath} ({len(harness)} bytes, source {len(src)} bytes, {len(items)} members)")
+    print(f"pump harness -> {outpath} ({len(harness)} bytes, source {len(src)} bytes)")
 
 
 if __name__ == "__main__":
