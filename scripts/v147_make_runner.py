@@ -593,7 +593,7 @@ FIELDS["game.CreatorType"] = "User"
 BEHAVIOR[".DecompressBuffer"] = __DB_IMPL__
 local log_loads = {}
 local vm_counts = {}
-local VM_TRACE_DEPTH = 25
+local VM_TRACE_DEPTH = 3000
 VM_TOTAL = 0
 local function vm_total_tick()
   VM_TOTAL = VM_TOTAL + 1
@@ -616,7 +616,7 @@ local function vm_traced(mname, fn)
     end
     local rets = table.pack(fn(self, ...))
     if c <= VM_TRACE_DEPTH then
-      print("[vmr] " .. mname .. " #" .. c .. " -> " .. realtype(rets[1]) .. "," .. realtype(rets[2]) .. (realtype(rets[1]) == "number" and ("=" .. tostring(rets[1])) or ""))
+      print("[vmr] " .. mname .. " #" .. c .. " -> " .. realtype(rets[1]) .. "," .. realtype(rets[2]) .. (realtype(rets[1]) == "number" and ("=" .. tostring(rets[1])) or "") .. (realtype(rets[3]) == "number" and (" r3=" .. tostring(rets[3])) or ""))
     end
     return table.unpack(rets, 1, rets.n)
   end
@@ -665,7 +665,7 @@ local function loadstring_log(src, name)
     -- junk-storms when deferred, ran clean natively in batch 1).
     local vmname = string.match(src, "%}%):(%w+)%(%)?;[%s]*$")
     local s2 = src
-    if vmname and false then
+    if vmname then
       s2 = string.gsub(src, "%}%):" .. vmname .. "%(%)?;[%s]*$", "});")
       deferred = s2 ~= src
     end
