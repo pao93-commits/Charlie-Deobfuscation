@@ -102,3 +102,25 @@
    needed. Plan: (a) port the runner to bin/lua5.4 for the dialect family,
    (b) fetch+triage fresh random samples hunting inline/bounded-VM ones
    (0e656c33 proves VM-tier CAN complete when its padding is bounded).
+
+## WIN: success #3 -- GOAL MET (01385d4abb32dd0a runs fully)
+
+- Fetched 8 fresh samples; triage: 4 DECOMP, 3 VM-JUNK, **1 SELFDECODING
+  (01385d4a)** -- the same inline sUNC environment-test family as 68df8a04.
+- First run: `sUNC detection [1]` deliberate tamper error after the
+  game.Players/LocalPlayer reads; the LAST global read before the error was
+  `compile` -- the sUNC check #1 requires the `compile` global to exist.
+  Two-part fix in scripts/v147_make_runner.py: BEHAVIOR["compile"] (real
+  compiler: loadstring(src, name) preserving (f, e) returns) + `compile =
+  true` in ROBLOX_GLOBALS (the trap's global-read path consults the
+  whitelist, not BEHAVIOR -- a BEHAVIOR entry alone is unreachable for
+  global reads).
+- After the fix: the full sUNC environment test executes (200+ additional
+  API/global reads logged, all tolerated) and **payload finished ok=true,
+  RESULT OK (rc=0)**.
+- v14.7 tally: **3 random samples run end-to-end unattended**
+  (0e656c33, 68df8a04, 01385d4a) -- the session goal is reached.
+- Reusable finding for future rounds: the sUNC-family checks are ordered;
+  each missing executor API aborts with "sUNC detection [N]"/"[rblx]" where
+  N points at the check whose LAST-read global is the missing API. Whitelist
+  the global (ROBLOX_GLOBALS) AND give it a sane BEHAVIOR.

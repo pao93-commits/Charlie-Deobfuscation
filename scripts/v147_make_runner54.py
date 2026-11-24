@@ -30,10 +30,12 @@ def build(sample_path: str, mode: str, parts=None) -> str:
     reps = [
         # 1. S0 acquisition: getfenv(1) does not exist in 5.4.
         ("local S0 = getfenv(1)", "local S0 = {}"),
-        # 2. loadstring_log core: 5.4 load() with explicit env.
+        # 2. loadstring_log core + compile behavior: 5.4 load() with explicit
+        #    env (2 occurrences: loadstring_log and BEHAVIOR["compile"]).
         (
             "local f, e = REALG.loadstring(src, name)",
             'local f, e = REALG.load(src, name, "t", S0)',
+            2,
         ),
         # 3. Sample chunk load with env.
         (
@@ -80,9 +82,11 @@ local ok, err = xpcall(chunk, errh)
 print("[runner] payload finished ok=" .. tostring(ok))''',
         ),
     ]
-    for old, new in reps:
+    for rep in reps:
+        old, new = rep[0], rep[1]
+        want = rep[2] if len(rep) > 2 else 1
         n = tpl.count(old)
-        assert n == 1, f"pattern {n}x (want 1): {old[:60]!r}"
+        assert n == want, f"pattern {n}x (want {want}): {old[:60]!r}"
         tpl = tpl.replace(old, new)
 
     # 5. Extra providers after the _G alias rawset (5.4 has no loadstring,

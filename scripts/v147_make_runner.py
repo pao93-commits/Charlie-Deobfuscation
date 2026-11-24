@@ -373,6 +373,13 @@ end
 BEHAVIOR["decompile"] = function(f)
   return "return nil"
 end
+BEHAVIOR["compile"] = function(src, name)
+  if type(src) ~= "string" then
+    return nil, "expected string source"
+  end
+  local f, e = REALG.loadstring(src, name)
+  return f, e
+end
 BEHAVIOR["getcallingscript"] = function()
   return stub_for("Script")
 end
@@ -811,6 +818,7 @@ local ROBLOX_GLOBALS = {
   newproxy = true, gcinfo = true, Breaking = true,
   Path2DControlPoint = true,
   identifyexecutor = true, identify_executors = true, getexecutorname = true,
+  compile = true,
   iscclosure = true, islclosure = true, isclosure = true, is_l_closure = true,
   checkcaller = true, newcclosure = true, hookfunction = true, hookmetamethod = true,
   getgenv = true, getrawmetatable = true, setreadonly = true, getconnections = true,
