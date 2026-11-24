@@ -77,13 +77,44 @@ if [ ! -r "$TOKEN_FILE" ]; then
   exit 0
 fi
 TOKEN=$(head -n 1 "$TOKEN_FILE" | tr -d '[:space:]')
+PUSH_URL="https://x-access-token:${TOKEN}@github.com/${OWNER_REPO}.git"
 HTTP=$(curl -s -o /dev/null -w "%{http_code}" \
   -H "Authorization: Bearer ${TOKEN}" "https://api.github.com/repos/${OWNER_REPO}")
 if [ "$HTTP" != "200" ]; then
   log "token not OK (HTTP $HTTP); commit stays local"
   exit 1
 fi
-git push "https://x-access-token:${TOKEN}@github.com/${OWNER_REPO}.git" \
-  HEAD:main >/dev/null 2>&1 && log "pushed to ${OWNER_REPO}:main" \
-  || log "push failed"
+
+# our track's branch: always fast-forwardable
+git push "$PUSH_URL" HEAD:luaq >/dev/null 2>&1 \
+  && log "pushed to ${OWNER_REPO}:luaq" || log "push to luaq failed"
+
+# main is shared with the actively-developed parallel track: fetch, merge
+# their new commits (modify/delete conflicts resolved by keeping the file,
+# i.e. main's version), then push; retry the cycle once if main moves again
+for attempt in 1 2; do
+  git fetch origin main >/dev/null 2>&1
+  if git merge-base --is-ancestor origin/main HEAD; then
+    git push "$PUSH_URL" HEAD:main >/dev/null 2>&1 \
+      && { log "pushed to ${OWNER_REPO}:main"; exit 0; } || log "push to main failed"
+    continue
+  fi
+  if ! git merge origin/main --no-edit >/dev/null 2>&1; then
+    # resolve modify/delete (DU/UD) by keeping the file left in the tree;
+    # any both-modified (UU) conflict aborts the merge and keeps main clean
+    if git status --porcelain | grep -q '^UU '; then
+      git merge --abort 2>/dev/null
+      log "main merge has real conflicts; luaq branch pushed, main left alone"
+      exit 0
+    fi
+    git status --porcelain | grep -E '^(DU|UD|AA|DD) ' | cut -c4- | \
+      while IFS= read -r f; do [ -e "$f" ] && git add -- "$f"; done
+    git -c user.name="pao93-commits" \
+        -c user.email="pao93-commits@users.noreply.github.com" \
+        commit -q -m "merge origin/main (parallel track) into luaq tracking" \
+      || { log "merge commit failed"; exit 0; }
+  fi
+done
+git push "$PUSH_URL" HEAD:main >/dev/null 2>&1 \
+  && log "pushed to ${OWNER_REPO}:main" || log "push to main failed"
 exit 0

@@ -1,6 +1,6 @@
 {
   "base": "https://lol.sillyfa.de:5959",
-  "ts": 1795527384.9234056,
+  "ts": 1795527878.0209813,
   "headers_used": [
     "Host",
     "Accept",
@@ -12,7 +12,7 @@
   ],
   "challenge": {
     "status": 200,
-    "body": "{\"buildId\":\"9122f83d-7807-4dc8-961d-1730899feffe\",\"nonce\":\"sJFcGRHW1djNLlmL2i4Qa5-5MB81IAx4\",\"issuedAt\":1795527385,\"expiresAt\":1795527415,\"revision\":1,\"challengeTag\":\"8XLnp_SkjlqtxoC8T7JcV1ghSZgCd9KT38V_2DBnIiw\"}"
+    "body": "{\"buildId\":\"9122f83d-7807-4dc8-961d-1730899feffe\",\"nonce\":\"aGeArwgf9skxW2m5Du_358H308z_NCO2\",\"issuedAt\":1795527878,\"expiresAt\":1795527908,\"revision\":1,\"challengeTag\":\"5BcyARFYjAE1n9Do9e2uOvhpOT9xtZ8VuQWE_4XJP2Y\"}"
   },
   "open": {
     "status": 403,

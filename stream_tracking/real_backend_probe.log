@@ -1,0 +1,3 @@
+challenge: 200 {"buildId":"9122f83d-7807-4dc8-961d-1730899feffe","nonce":"aGeArwgf9skxW2m5Du_358H308z_NCO2","issuedAt":1795527878,"expiresAt":1795527908,"revision":1,"challengeTag":"5BcyARFYjAE1n9Do9e2uOvhpOT9xtZ8VuQWE_4XJP2Y"}
+open: 403 {"error":"proof_rejected"}
+outcome: open rejected - sealed license material required
