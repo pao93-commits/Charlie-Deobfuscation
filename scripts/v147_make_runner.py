@@ -657,7 +657,7 @@ FIELDS["game.CreatorType"] = "User"
 BEHAVIOR[".DecompressBuffer"] = __DB_IMPL__
 local log_loads = {}
 local vm_counts = {}
-local VM_TRACE_DEPTH = 3000
+local VM_TRACE_DEPTH = 50
 VM_TOTAL = 0
 local function vm_total_tick()
   VM_TOTAL = VM_TOTAL + 1
@@ -743,6 +743,13 @@ local function loadstring_log(src, name)
     end
     if deferred then
       print("[runner] vm-entry deferred for tracing (entry=" .. vmname .. ")")
+    end
+    -- sweep progress probe: inject a per-million-slot print into the boot
+    -- sweep's slot loop (3221-style payload: for N=1.0,t,1 do local t,...)
+    local s3 = string.gsub(s2, "for N=1%.0,t,1 do local t,a,u,C,B,c;", "for N=1.0,t,1 do if N%%1000000.0==0 then print('[sweep] slot ' .. N .. ' / t=' .. t) end; local t,a,u,C,B,c;")
+    if s3 ~= s2 then
+      print("[runner] sweep-progress probe injected")
+      s2 = s3
     end
     local f2 = f
     if deferred then
