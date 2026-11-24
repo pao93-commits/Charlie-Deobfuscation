@@ -1327,3 +1327,66 @@ ast_dump.py, work/l2 artifacts) is restored from the pushed commits.
 Gate 10/10 OK (unchanged deliverables). v15.0: 0/12 deobfuscated (structural VM
 decode complete, static stream decryption ~60%, lifter not started). v15.1 99ba87
 sim: still 0-mismatch through step 2867 (session-24 state restored from origin).
+
+## Session 26 (2026-11-24): v15.0 PAYLOAD EXECUTES TO COMPLETION (ok=true) + lifter prototype
+
+### Decrypt-arm machinery (validated)
+- 21 self-decrypt arms extracted MECHANICALLY from the beautified dispatch trees
+  via luau-ast (scripts/v15_arms.py): nested-if chains walked with sibling
+  negation, markers resolved exactly: m43 {0,15,27}, m15 {9,10,14,32,56,66},
+  m40 {26,56,59,80,83,84,85(=arm14 not(o~=85))}, m86 {6,13,23,31,73,86}.
+- AST mini-evaluator (ArmEval) interprets arm statements over the four stream
+  arrays; helper semantics pinned from the validated mode-43 formulas
+  (U=bxor, i=bnot, y=band, m=bxor, Z=rshift, N=lshift, v:d0=mod 2^32, v:H0=mix).
+- VALIDATED 7/7 against runtime op-27 oracle events from the capture disasm
+  (pc 1-7 pre->post pairs reproduced exactly).
+
+### Trace forensics (the disasm decoded)
+- 9356/9466 rows are SWEEP ITERATIONS: three mega-sweeps executed at runtime:
+  m15 @pc4209 (start 12, count 4156, key 125), m15 @pc19 (start 21, key 58),
+  m86 @pc1992 (start 2001, count 1053, key 74). Only ~110 rows are real
+  dispatches. Row-splitter artifacts decoded (j-read splitting mislabels
+  mode-40/86 dispatches whose opcode lives in V).
+- Runtime "code-planting" rows decoded as sweep-completion markers + junk.
+- THE DERAILMENT: after sweep@1992 completes (V[1992]:=66 verified in the
+  clean state), the VM jumps into the tail region (4190 = a mode-40 sweep
+  instruction V=47) and misfetches still-encrypted ops.
+
+### Clean state + greedy cascade
+- Junk-phase pollution removed: v15_cleanstate.py rebuilds the stream state at
+  the derailment point (VMT pre dump + disasm writes up to row 9457); 1800
+  stuck slots (the honest number; fullstate2's 1803 included junk writes).
+- v15_cascade4.py: GREEDY SCORED cascade - each pending sweep/arm candidate is
+  scored on a copy (newly-clean minus 3x newly-stuck, oracle-final protected);
+  wrong arms provably never score positive (a wrong arm's output has j<=200
+  with ~0 probability), so applied arms are real. 1800 -> 1735 via 65 verified
+  single-slot self-decrypts; big overlapping sweeps correctly rejected as
+  false candidates (they would corrupt decrypted slots).
+- THE BREAKTHROUGH: injecting the cascade4 state into the pump harness makes
+  THE PAYLOAD RUN TO COMPLETION: "PAYLOAD ok=true" (boot 219k calls + payload
+  11.3k calls, 0.25s). The remaining 1735 stuck slots are DEAD CODE (never
+  executed). work/v150/5ae/pump_ok.log = the successful run.
+
+### Lifter prototype (readable Luau from the trace)
+- v15_lift.py: stateful trace parser (splits fetches on the opcode-field read
+  of the CURRENT mode - a12 for 43/15, a10 for 40/86 - and tracks mode through
+  the switch ops): 230 fetches = modes {40: 163, 43: 34, 15: 33}; z constants
+  from the VMT post dump (key 9, memoized).
+- v15_render.py: renders each executed instruction by substituting traced
+  operand values into its arm AST: register copies with concrete indices
+  (L[22] = L[63]), immediate loads (L[99] = 4179), jumps (-- pc := 6),
+  arithmetic/comparisons (L[82] = (L[10] * 50), L[31] = (L[94] > 31)),
+  returns, mode switches. First draft: work/v150/5ae/lift_5ae_draft.luau.
+- Expected source recovered: samples/expected/sample_son.expected.lua = the
+  18-line SCRIPT_KEY loader stub (5ae == sample_v150_son). The executed path
+  (SCRIPT_KEY set, EXECUTING nil) matches the trace.
+
+### Resume points
+- Finish the renderer: register-value threading for conditionals (self.regs
+  exists), call-nesting reconstruction (m15 op57/58 = call+jump e=M[e];
+  nested protos run inline in the flat trace), global-name semantics
+  (c/t/v/h/o machine slots), dead-branch pruning vs the expected source.
+- Then apply the pipeline (cleanstate -> cascade4 -> pump -> lift) to the
+  remaining 11 v15.0 samples: the boot+injection harness is generic
+  (v15_make_pump.py takes any sample + its AST).
+- Gate verify_final.py unchanged (10/10, untouched deliverables).

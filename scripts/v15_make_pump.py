@@ -83,6 +83,7 @@ def main():
         sa("setmetatable(M, {" + meta_body + "})")
     else:
         sa("setmetatable(M, {})")
+    sa("local __ARRON = false")
     # numeric slot wrappers -- identity-critical for the payload's anti-tamper
     # (Luau closure vs raw C closure); logging kept lean (counters only)
     sa("""
@@ -133,11 +134,9 @@ for k in pairs(__NAMES) do
     __ck()
     return real(v, ...)
   end
-end
-""")
+end""")
     # X wrapper with array proxies (ARR trace, gated by __ARRON)
     sa("""
-local __ARRON = false
 local __ORIG = {}
 local __realX = M.X
 M.X = function(v, a, b2)
