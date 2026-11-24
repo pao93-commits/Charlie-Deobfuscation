@@ -300,3 +300,42 @@ correction, file-wide top-level scope, reassignment-between scan).
 Validated by `scripts/luaq_compact_test.py` (20/20 synthetic cases,
 parse + execution checked per case) and `scripts/luaq_validate_compact.py`
 (execution equivalence: identical output and exit code).
+
+## 13. Session 7: live-backend validation + regular stream tracking
+
+The replicated signal was validated against the **live** backend
+(`https://lol.sillyfa.de:5959`, the base URL baked into the sample):
+
+* `POST /v4/session/challenge` with the exact client bytes
+  (`{"buildId":"9122f83d-…","capability":"QPVnoEhb-…jb4"}`) and the full
+  captured session header set — all six: `Host: localhost:8000`,
+  `Accept: */*`, `Accept-Encoding: deflate, gzip`,
+  `Roblox-Game-Id: b0809356-…`, `Roblox-Session-Id: {"GameId": …}`,
+  `User-Agent: Roblox/WinInet` — is **accepted (200)** and returns a live
+  challenge. The backend ignores the `Host` override.
+* Live challenge shape (differs from the offline mock in encoding only):
+  `buildId` echoed, `nonce` 32-char base64url (not hex), `challengeTag`
+  43-char base64url (not 64-char hex), `issuedAt`/`expiresAt` exactly the
+  mapped 30 s freshness window, `revision` 1.
+* `POST /v4/session/open` with the replica's proof construction returns
+  **403 `{"error":"proof_rejected"}`** — confirming the session-6 finding:
+  the proof HMAC requires the sealed license material
+  (`LUAQ_SEAL_RESOLVE` hook return + `licenseKey`) that lives in the
+  embedding script, not in the sample. That is the exact boundary of the
+  replica: challenge leg replicates cleanly; the streamed code itself
+  cannot be pulled without the sealed material.
+
+The code that the stream client returns and that runs on the client is the
+**body of the `LUAQ_RAW_V1` envelope** assembled from the 44 authenticated
+region reads (magic + scale-flag length + header/region table + body), fed
+to the sealed loader (loadstring re-entry) of the already-deobfuscated
+runtime. Against the local server the full chain completes:
+challenge → open → 44 reads → 1,841-byte envelope
+(`stream_tracking/latest_envelope.bin`), decoded body in
+`stream_tracking/latest_body.bin` (local server currently serves the
+`MOCK-STREAMED-CODE` marker payload).
+
+`stream_tracking/` tracks the fetched state over time;
+`scripts/luaq_fetch_commit.sh` re-fetches (local full exchange + one-shot
+real-backend probe) and commits/pushes any change to
+`pao93-commits/Charlie-Deobfuscation` on a schedule.

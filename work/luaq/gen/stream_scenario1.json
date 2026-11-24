@@ -1,0 +1,14 @@
+{
+  "/v4/session/challenge": {
+    "status": 200,
+    "body": "{\"nonce\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"issuedAt\":$NOW,\"expiresAt\":$NOW+25,\"revision\":1,\"challengeTag\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}"
+  },
+  "/v4/session/open": {
+    "status": 200,
+    "body": "{\"sessionId\":\"cccccccccccccccccccccccccccccccc\",\"salt\":\"dddddddddddddddd\",\"challengeNonce\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"revision\":1}"
+  },
+  "/v4/session/read": {
+    "status": 200,
+    "body": "{\"nonce\":\"ffffffffffffffffffffffffffffffff\",\"ciphertext\":\"\",\"responseTag\":\"\"}"
+  }
+}
