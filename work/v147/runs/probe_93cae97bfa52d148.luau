@@ -5,6 +5,10 @@
 local REALG = _G
 local S0 = getfenv(1)
 local realtype = REALG.type
+local safeprint = REALG.print
+local safetostring = REALG.tostring
+local safepcall = REALG.pcall
+local saferawset = REALG.rawset
 local REPORT = { globals = {}, calls = {} }
 local PROBE_N = 0
 local TRACE_VM = true
@@ -13,14 +17,14 @@ local function note_global(k)
   local c = (REPORT.globals[k] or 0) + 1
   REPORT.globals[k] = c
   if c == 1 then
-    print("[runner] global: " .. k)
+    safeprint("[runner] global: " .. k)
   end
 end
 local function note_call(k)
   local c = (REPORT.calls[k] or 0) + 1
   REPORT.calls[k] = c
   if c <= 5 or c % 2000 == 0 then
-    print("[runner] call: " .. k .. " #" .. c)
+    safeprint("[runner] call: " .. k .. " #" .. c)
   end
 end
 local function is_stub(v)
@@ -40,7 +44,7 @@ local function stub_for(name)
       local c = (REPORT.calls[path] or 0) + 1
       REPORT.calls[path] = c
       if c == 1 and #path < 120 then
-        print("[runner] field: " .. path)
+        safeprint("[runner] field: " .. path)
       end
       return stub_for(name .. "." .. tostring(k))
     end,
@@ -76,7 +80,7 @@ local function run_now(f, ...)
   end
   local ok, e = pcall(f, ...)
   if not ok then
-    print("[runner] spawn-error: " .. tostring(e))
+    safeprint("[runner] spawn-error: " .. tostring(e))
   end
   return nil
 end
@@ -86,7 +90,7 @@ local function db_probe(self, buf, enum)
     self, buf = nil, self
   end
   local s2 = buffer.tostring(buf)
-  print("\1@PROBE_DECOMPRESS_BUFFER@\1" .. PROBE_N .. "@" .. #s2 .. "@\1" .. s2)
+  safeprint("\1@PROBE_DECOMPRESS_BUFFER@\1" .. PROBE_N .. "@" .. #s2 .. "@\1" .. s2)
   return buffer.create(0)
 end
 local function db_final(self, buf, enum)
@@ -96,7 +100,7 @@ local function db_final(self, buf, enum)
   end
   local part = FINAL_PARTS[PROBE_N]
   if part == nil then
-    print("[runner] WARNING: no embedded part for DecompressBuffer call " .. PROBE_N)
+    safeprint("[runner] WARNING: no embedded part for DecompressBuffer call " .. PROBE_N)
     return buffer.create(0)
   end
   return buffer.fromstring(part)
@@ -132,7 +136,7 @@ BEHAVIOR["Drawing.new"] = function(kind)
   return stub_for("Drawing." .. tostring(kind))
 end
 BEHAVIOR["warn"] = function(...)
-  print("[warn]", ...)
+  safeprint("[warn]", ...)
   return nil
 end
 BEHAVIOR["typeof"] = function(v)
@@ -357,16 +361,16 @@ BEHAVIOR["getthreadidentity"] = function()
   return 8
 end
 BEHAVIOR["rconsoleprint"] = function(...)
-  print(...)
+  safeprint(...)
 end
 BEHAVIOR["rconsolewarn"] = function(...)
-  print(...)
+  safeprint(...)
 end
 BEHAVIOR["rconsoleerr"] = function(...)
-  print(...)
+  safeprint(...)
 end
 BEHAVIOR["rconsoleinfo"] = function(...)
-  print(...)
+  safeprint(...)
 end
 BEHAVIOR["rconsoleclear"] = function() end
 BEHAVIOR["rconsolename"] = function() end
@@ -575,7 +579,7 @@ FIELDS["delay"] = function(t, f)
   return run_now(f)
 end
 FIELDS["warn"] = function(...)
-  print("[warn]", ...)
+  safeprint("[warn]", ...)
   return nil
 end
 FIELDS["typeof"] = function(v)
@@ -614,7 +618,7 @@ VM_TOTAL = 0
 local function vm_total_tick()
   VM_TOTAL = VM_TOTAL + 1
   if VM_TOTAL % 1000000 == 0 then
-    print("[vm] TOTAL #" .. VM_TOTAL .. " t=" .. string.format("%.1f", os.clock()))
+    safeprint("[vm] TOTAL #" .. VM_TOTAL .. " t=" .. string.format("%.1f", os.clock()))
   end
 end
 local function vm_traced(mname, fn)
@@ -624,15 +628,15 @@ local function vm_traced(mname, fn)
     VM_TOTAL = VM_TOTAL + 1
     if c <= VM_TRACE_DEPTH or c % 500000 == 0 then
       local a1, a2 = ...
-      print("[vm] " .. mname .. " #" .. c .. " t=" .. string.format("%.1f", os.clock()) .. " args=" .. realtype(a1) .. "," .. realtype(a2) .. " total=" .. VM_TOTAL)
+      safeprint("[vm] " .. mname .. " #" .. c .. " t=" .. string.format("%.1f", os.clock()) .. " args=" .. realtype(a1) .. "," .. realtype(a2) .. " total=" .. VM_TOTAL)
     end
     vm_total_tick()
     if VM_TOTAL % 20000000 == 0 then
-      print("[vm] HEARTBEAT total=" .. VM_TOTAL .. " t=" .. string.format("%.1f", os.clock()))
+      safeprint("[vm] HEARTBEAT total=" .. VM_TOTAL .. " t=" .. string.format("%.1f", os.clock()))
     end
     local rets = table.pack(fn(self, ...))
     if c <= VM_TRACE_DEPTH then
-      print("[vmr] " .. mname .. " #" .. c .. " -> " .. realtype(rets[1]) .. "," .. realtype(rets[2]) .. (realtype(rets[1]) == "number" and ("=" .. tostring(rets[1])) or "") .. (realtype(rets[3]) == "number" and (" r3=" .. tostring(rets[3])) or ""))
+      safeprint("[vmr] " .. mname .. " #" .. c .. " -> " .. realtype(rets[1]) .. "," .. realtype(rets[2]) .. (realtype(rets[1]) == "number" and ("=" .. tostring(rets[1])) or "") .. (realtype(rets[3]) == "number" and (" r3=" .. tostring(rets[3])) or ""))
     end
     return table.unpack(rets, 1, rets.n)
   end
@@ -668,12 +672,12 @@ local function loadstring_log(src, name)
   local f, e = REALG.loadstring(src, name)
   local n = #log_loads + 1
   log_loads[n] = (type(src) == "string") and src or nil
-  print("[runner] loadstring#" .. n .. " type=" .. type(src) .. " len=" .. (type(src) == "string" and #src or -1) .. " name=" .. tostring(name) .. " ok=" .. tostring(f ~= nil))
+  safeprint("[runner] loadstring#" .. n .. " type=" .. type(src) .. " len=" .. (type(src) == "string" and #src or -1) .. " name=" .. tostring(name) .. " ok=" .. tostring(f ~= nil))
   if type(src) == "string" and #src > 1000 then
-    print("[runner] src#" .. n .. " head: " .. esc_bytes(string.sub(src, 1, 160)))
-    print("[runner] src#" .. n .. " tail: " .. esc_bytes(string.sub(src, -240)))
+    safeprint("[runner] src#" .. n .. " head: " .. esc_bytes(string.sub(src, 1, 160)))
+    safeprint("[runner] src#" .. n .. " tail: " .. esc_bytes(string.sub(src, -240)))
     if TRACE_VM then
-      print("\1@LOADSTRING_SRC@\1" .. n .. "@" .. #src .. "@\1" .. src)
+      safeprint("\1@LOADSTRING_SRC@\1" .. n .. "@" .. #src .. "@\1" .. src)
     end
   end
   if not TRACE_VM then
@@ -694,28 +698,28 @@ local function loadstring_log(src, name)
       deferred = s2 ~= src
     end
     if deferred then
-      print("[runner] vm-entry deferred for tracing (entry=" .. vmname .. ")")
+      safeprint("[runner] vm-entry deferred for tracing (entry=" .. vmname .. ")")
     end
     -- sweep progress probe: inject a per-million-slot print into the boot
     -- sweep's slot loop (3221-style payload: for N=1.0,t,1 do local t,...)
-    local s3 = string.gsub(s2, "for N=1%.0,t,1 do local t,a,u,C,B,c;", "for N=1.0,t,1 do if N%%1000000.0==0 then print('[sweep] slot ' .. N .. ' / t=' .. t) end; local t,a,u,C,B,c;")
+    local s3 = string.gsub(s2, "for N=1%.0,t,1 do local t,a,u,C,B,c;", "for N=1.0,t,1 do if N%%1000000.0==0 then safeprint('[sweep] slot ' .. N .. ' / t=' .. t) end; local t,a,u,C,B,c;")
     if s3 ~= s2 then
-      print("[runner] sweep-progress probe injected")
+      safeprint("[runner] sweep-progress probe injected")
       s2 = s3
     end
     -- PC probe: milestone-print the interpreter's program counter (C) at the
     -- dispatch head; reveals whether the junk region advances (bounded) or
     -- oscillates (punishment loop)
-    local s4 = string.gsub(s3 or s2, "repeat local D=U%[C%];", "repeat __pc_probe_ctr=(__pc_probe_ctr or 0)+1;if __pc_probe_ctr==2000000.0 and not __pc_probe_dumped then __pc_probe_dumped=true;local acc='';for j=0,90 do acc=acc..tostring(U[j])..',' end;print('[U] '..acc) end;if __pc_probe_ctr%%2000000.0==0 then local racc='';for j=1,24 do racc=racc..tostring(N[j])..',' end;print('[pcloop] i=' .. __pc_probe_ctr .. ' C=' .. C .. ' N=' .. racc) end; local D=U[C];")
+    local s4 = string.gsub(s3 or s2, "repeat local D=U%[C%];", "repeat __pc_probe_ctr=(__pc_probe_ctr or 0)+1;if __pc_probe_ctr==2000000.0 and not __pc_probe_dumped then __pc_probe_dumped=true;local acc='';for j=0,90 do acc=acc..tostring(U[j])..',' end;safeprint('[U] '..acc);local jacc='';for j=1,90 do jacc=jacc..j..':'..tostring(e[j])..'/'..tostring(G[j])..'/'..tostring(l[j])..' ';end;safeprint('[J] '..jacc) end;if __pc_probe_ctr%%2000000.0==0 then local racc='';for j=1,24 do racc=racc..tostring(N[j])..',' end;safeprint('[pcloop] i=' .. __pc_probe_ctr .. ' C=' .. C .. ' H34=' .. tostring(N[155]) .. ' H67=' .. tostring(N[35]) .. ' N=' .. racc) end; local D=U[C];")
     if s4 ~= (s3 or s2) then
-      print("[runner] pc probe injected")
+      safeprint("[runner] pc probe injected")
       s2 = s4
     end
     local f2 = f
     if deferred then
       f2 = REALG.loadstring(s2, name)
       if type(f2) ~= "function" then
-        print("[runner] vm-defer loadstring failed: " .. tostring(f2))
+        safeprint("[runner] vm-defer loadstring failed: " .. tostring(f2))
         f2 = f
         deferred = false
       end
@@ -723,20 +727,20 @@ local function loadstring_log(src, name)
     return function(...)
       local r = table.pack(f2(...))
       if realtype(r[1]) == "table" then
-        print("[runner] vm-table wrapped")
+        safeprint("[runner] vm-table wrapped")
         vm_wrap_table(r[1])
         if deferred then
-          print("[runner] vm running under trace")
+          safeprint("[runner] vm running under trace")
           local ok2, e2 = pcall(function()
             return r[1][vmname](r[1])
           end)
-          print("[runner] vm finished ok=" .. tostring(ok2) .. " err=" .. tostring(e2))
+          safeprint("[runner] vm finished ok=" .. tostring(ok2) .. " err=" .. tostring(e2))
           local top = {}
           for k2, v2 in pairs(vm_counts) do
             table.insert(top, k2 .. "=" .. v2)
           end
           table.sort(top)
-          print("[runner] vm-calls: " .. table.concat(top, " "))
+          safeprint("[runner] vm-calls: " .. table.concat(top, " "))
           return nil
         end
       end
@@ -786,10 +790,19 @@ local ROBLOX_GLOBALS = {
   getcurrentthread = true, setsimulationradius = true,
   setrenderproperty = true, getrenderproperty = true, getassets = true,
 }
+-- NOTE: no depth guard here. The trap body only uses captured upvalues
+-- (safepcall/safeprint/safetostring/saferawset/REALG), so logging cannot
+-- re-enter the trap. Legitimately NESTED trap reads (e.g. tostring on a key
+-- whose __tostring reads another global) must keep working: a depth guard
+-- returning nil at depth>=2 broke the VM's inner loop exit condition and
+-- caused a false early halt.
 setmetatable(S0, {
   __index = function(t, k)
     local rv = REALG[k]
     if rv ~= nil then
+      if TRACE_VM and REPORT.globals[safetostring(k)] == nil then
+        note_global(safetostring(k) .. "*")
+      end
       if k == "loadstring" then
         return loadstring_log
       end
@@ -803,11 +816,11 @@ setmetatable(S0, {
       end
       return rv
     end
-    local key = tostring(k)
+    local key = safetostring(k)
     if ROBLOX_GLOBALS[key] then
       note_global(key)
       local v = stub_for(key)
-      rawset(t, k, v)
+      saferawset(t, k, v)
       return v
     end
     note_global(key)
@@ -818,10 +831,9 @@ setmetatable(S0, {
 -- metamethod (the VM boot sweep does millions of lookups; each trap call is
 -- a function invocation). Values are exactly what the trap would return, so
 -- semantics are unchanged; the trap stays installed for anything new.
--- RE-ENABLED 2025-11-24: the regression suspicion was disproven (0e656
--- storms with and without prepop); hypothesis now is the opposite: the VM
--- boot loop checksums pairs(getfenv()) and our trap-only S0 exposes ZERO
--- keys, possibly keeping a verify loop from ever succeeding.
+-- ENABLED: pairs(getfenv()) visibility matters to the VM's inner loop --
+-- with trap-only S0 (zero visible keys) the dispatch loop never exits;
+-- with any visible keys (probe-mode injected globals) the halt fires.
 do
   for k2, v2 in pairs(REALG) do
     if k2 == "loadstring" then
