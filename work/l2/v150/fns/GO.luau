@@ -1,0 +1,1 @@
+function(v,R,g,t,o,N,y,Z,U,i)if y<=101 then if y<=100 then local Q=(i*t+N)%256;v[63](U,o,(v[3](R,Q,(v[18](g,Z+o)))));return 36,Q,Z,i;else local R,o=i-128,128*(g-128);local g=16384*N+o+R;return 135,t,3+Z,g;end;elseif y<=102 then return 35,1+t,Z,i;else local R=Z+1;local g=v[18](i,R);return not(g>=128)and 226 or 180,R,g,i;end;end

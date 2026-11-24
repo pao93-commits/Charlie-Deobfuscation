@@ -1,0 +1,7 @@
+member J
+loc 2,48513 - 2,48828
+args ['v', 'R', 'g', 't', 'o', 'N', 'y', 'Z', 'U', 'i', 'Q', 'f']
+globals []
+locals ['D', 'F', 'N', 'g', 'i', 'm', 't', 'v', 'y']
+
+If arms=1

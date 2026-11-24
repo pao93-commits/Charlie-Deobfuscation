@@ -1,0 +1,1 @@
+function(v,R,g,t,o,N,y)if o<=187 then if o<=186 then return 121,R,g,1+N,y;else return 38,R,g,N,1+y;end;elseif o<=188 then return 8,R[2],g,N,y;else local o=v:f(y,g);v[t]=o;return 68,R,o,N,y;end;end

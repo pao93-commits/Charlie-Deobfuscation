@@ -1,0 +1,1 @@
+function(v,R,g,t,o,N,y,Z,U,i,Q)if N<=48 then local f,D,F,m=v[18](Z,3),y-128,128*(o-128),16384*(U-128);local v,Z=2097152*f+m+(F+D),t[1];return 11,R,t[2],Z,v,4,g;elseif N<=49 then local v,N=R[5],t[1];return 154,v,t[2],N,y,o,g;else local v,N=g-128,128*(i-128);local g,Z,U=16384*Q+(v+N),o+3,t[1];return 125,R,t[2],U,y,Z,g;end;end

@@ -1,0 +1,9 @@
+member 95
+loc 2,129665 - 2,133036
+args ['v', 'R', 'R', 'R', 'g', 'g']
+globals []
+locals ['A', 'B', 'C', 'D', 'F', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'U', 'V', 'W', 'X', 'Y', 'Z', '_', 'a', 'b', 'c', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'o', 'p', 'q', 'r', 's', 't', 'w', 'x', 'y', 'z']
+
+Local 
+While
+  If arms=1

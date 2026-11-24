@@ -1,0 +1,1 @@
+function(v,R,g,t,o,N,y,Z,U,i)if g<=22 then if g<=21 then local Q,f,D,F=v[18](Z,o+3),t-128,128*(U-128),16384*(R-128);local R=Q*2097152+f+(F+D);return 13,4+o,y,i,N,R;else local R=v[18](Z,o+2);return not(128>R)and 29 or 0,o,y,i,N,R;end;elseif g<=23 then local R=v[18](Z,o);return not(128<=R)and 30 or 27,o,y,6,R,t;else local v=y-128;local R=i*128+v;return 17,2+o,R,i,N,t;end;end

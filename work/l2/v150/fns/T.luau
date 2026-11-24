@@ -1,0 +1,1 @@
+function(v,R,g,t,o,N,y,Z)if y<=76 then local y,U,i,Q=v[18](o,3+Z),g-128,128*(t-128),(R-128)*16384;local t,f,D=y*2097152+(U+Q+i),4+Z,N[1];return 160,N[2],D,f,t,R;else local R=v[18](o,Z+2);local v,t=128>R and 116 or 76,N[1];return v,N[2],t,Z,g,R;end;end

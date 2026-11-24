@@ -1,0 +1,1 @@
+function(v,R,g,t,o,N,y,Z,U)if g<=34 then local i,Q,f=Z-128,(y-128)*128,N*16384;local D,F,m=Q+i+f,3+R,U[1];return 164,U[2],m,D,F,N;elseif g<=35 then local g,i,Q,f=v[18](o,R+3),Z-128,128*(y-128),16384*(N-128);local v=g*2097152;local g,o,y=f+Q+i+v,R+4,U[1];return 164,U[2],y,g,o,N;else local v=N-128;local g,o,N=t*128+v,R+2,U[1];return 106,U[2],N,Z,o,g;end;end

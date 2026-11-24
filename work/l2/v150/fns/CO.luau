@@ -1,0 +1,1 @@
+function(v,R,g,t,o,N,y,Z,U,i,Q,f,D,F)if i<=137 then local i=(y*f+U)%256;v[63](N,F,(v[3](Z,i,(v[18](D,F+o)))));local m,W=7,(U+y*i)%256;v[63](N,m,(v[3](W,v[18](D,m+o),Z)));return 211,8,U+y*W,256;else Q(N,f,(v[3](t,g)));local g,t=7,(D*F+U)%256;v[63](N,g,(v[3](v[18](R,g+o),t,Z)));g=8;local y=(t*D+U)%256;v[63](N,g,(v[3](y,Z,(v[18](R,g+o)))));return 52,9,(U+D*y)%256,Q;end;end

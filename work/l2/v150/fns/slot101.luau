@@ -1,0 +1,1 @@
+function(v,v,v,R,R)return function()local R=0;while true do if R<=0 then v[1][3][v[1][5]]=(451499*v[1][3][v[1][5]]+47412041)%268435456;v[1][3][v[1][5]],R=(949691*v[1][3][v[1][5]]+210775083)%268435456,1;else return;end;end;end;end

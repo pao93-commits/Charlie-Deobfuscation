@@ -1,0 +1,1 @@
+function(v,v,R,g,t,o)if t<=74 then local N,y=o-128,128*(R-128);local R=16384*v+(y+N);return 146,g+3,R;elseif t<=75 then return 99,g,o+1;else return 144,g,1+o;end;end

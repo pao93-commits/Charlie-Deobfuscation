@@ -1,0 +1,1 @@
+function(v,R,g,t,o,N,y,Z)if R<=89 then local U,i,Q,f=v[18](y,o+3),t-128,128*(Z-128),(g-128)*16384;local v=2097152*U+f+(Q+i);return 99,N,4+o,v;elseif R<=90 then local v=o+1;return 166,N,o,t;else local v=o-128;local R=t*128+v;return 44,N+2,R,t;end;end

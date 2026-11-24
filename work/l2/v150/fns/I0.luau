@@ -1,0 +1,1 @@
+function(v,R,g,t,o,N,y,Z)if t<=14 then local U,i,Q,f=v[18](R,3+N),o-128,(y-128)*128,16384*(Z-128);local v,R=U*2097152+Q+(f+i),N+4;return 12,g,v;elseif t<=15 then return y~=177 and 112 or 110,g,o;else return 44,g+1,o;end;end

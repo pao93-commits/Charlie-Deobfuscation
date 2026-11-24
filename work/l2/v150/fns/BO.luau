@@ -1,0 +1,1 @@
+function(v,R,g,t,o,N,y,Z,U,i,Q,f)if o<=182 then local o,D=g-128,(R-128)*128;local F,m=f*16384+D+o,3+t;return 2,F,Q,Z,N,i;else local o=Z%N;v[63](y,Q,(v[3](o,v[18](t,Q+U),f)));local N,Z=9,(R+o*g)%256;v[63](y,N,(v[3](v[18](t,N+U),Z,f)));return 120,t,10,(g*Z+R)%256,v[63],v[18];end;end

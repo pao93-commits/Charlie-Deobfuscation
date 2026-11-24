@@ -1,0 +1,690 @@
+#!/usr/bin/env python3
+"""Generate a runner (or probe) for a Luraph v14.7 obfuscated sample.
+
+Modes:
+  probe  - the stub layer prints every *DecompressBuffer call's input bytes to
+           stdout (marker + length + raw bytes) and returns an empty buffer,
+           so the sample's own bootstrap transform produces the compressed
+           bytes that Python can then zstd-decompress offline.
+  final  - stub layer answers *DecompressBuffer calls from an embedded list of
+           decompressed sources (call order), so the payload runs natively.
+
+Usage:
+  python3 scripts/v147_make_runner.py <sample.lua> <out.luau> probe
+  python3 scripts/v147_make_runner.py <sample.lua> <out.luau> final <parts.json>
+"""
+import json
+import re
+import sys
+
+
+def long_bracket(src: bytes) -> str:
+    runs = re.findall(rb"\](=*)\]", src)
+    m = max((len(r) for r in runs), default=0)
+    eq = b"=" * (m + 1)
+    return b"[" + eq + b"[" + src + b"]" + eq + b"]"
+
+
+def lua_string_lit(data: bytes) -> str:
+    """Encode arbitrary bytes as a Lua string literal (decimal escapes)."""
+    out = ['"']
+    for b in data:
+        c = chr(b)
+        if c in '\\"':
+            out.append("\\" + c)
+        elif 32 <= b < 127:
+            out.append(c)
+        elif c == "\n":
+            out.append("\\n")
+        elif c == "\t":
+            out.append("\\t")
+        elif c == "\r":
+            out.append("\\r")
+        else:
+            out.append("\\%03d" % b)
+    out.append('"')
+    return "".join(out)
+
+
+PRELUDE = r"""
+-- v14.7 generic runner: S0-native env + __index auto-stub layer (__MODE__)
+-- S0 = the script's own environment table: writable, getfenv(0/1) == S0,
+-- loadstring'd chunks inherit it, and pairs(S0) shows no stub keys.
+local REALG = _G
+local S0 = getfenv(1)
+local realtype = REALG.type
+local REPORT = { globals = {}, calls = {} }
+local PROBE_N = 0
+local FINAL_PARTS = __FINAL_PARTS__
+local function note_global(k)
+  local c = (REPORT.globals[k] or 0) + 1
+  REPORT.globals[k] = c
+  if c == 1 then
+    print("[runner] global: " .. k)
+  end
+end
+local function note_call(k)
+  local c = (REPORT.calls[k] or 0) + 1
+  REPORT.calls[k] = c
+  if c <= 5 or c % 2000 == 0 then
+    print("[runner] call: " .. k .. " #" .. c)
+  end
+end
+local function is_stub(v)
+  return realtype(v) == "table" and rawget(v, "__stubname") ~= nil
+end
+local BEHAVIOR = {}
+local FIELDS = {}
+local function stub_for(name)
+  local t
+  t = setmetatable({ __stubname = name }, {
+    __index = function(tt, k)
+      local fv = FIELDS[name .. "." .. tostring(k)]
+      if fv ~= nil then
+        return fv
+      end
+      local path = name .. "." .. tostring(k)
+      local c = (REPORT.calls[path] or 0) + 1
+      REPORT.calls[path] = c
+      if c == 1 and #path < 120 then
+        print("[runner] field: " .. path)
+      end
+      return stub_for(name .. "." .. tostring(k))
+    end,
+    __newindex = function(tt, k, v)
+      rawset(tt, k, v)
+    end,
+    __call = function(tt, ...)
+      note_call(name)
+      local b = BEHAVIOR[name]
+      if not b then
+        for k2, v2 in pairs(BEHAVIOR) do
+          local n2, nm = #k2, #name
+          if nm > n2 and string.sub(name, nm - n2 + 1) == k2 then
+            b = v2
+            break
+          end
+        end
+      end
+      if b then
+        return b(...)
+      end
+      return stub_for(name .. "()")
+    end,
+    __tostring = function()
+      return "<stub " .. name .. ">"
+    end,
+  })
+  return t
+end
+local function run_now(f, ...)
+  if type(f) ~= "function" then
+    return nil
+  end
+  local ok, e = pcall(f, ...)
+  if not ok then
+    print("[runner] spawn-error: " .. tostring(e))
+  end
+  return nil
+end
+local function db_probe(self, buf, enum)
+  PROBE_N = PROBE_N + 1
+  if realtype(buf) ~= "userdata" and realtype(buf) ~= "buffer" and not is_stub(buf) then
+    self, buf = nil, self
+  end
+  local s2 = buffer.tostring(buf)
+  print("\1@PROBE_DECOMPRESS_BUFFER@\1" .. PROBE_N .. "@" .. #s2 .. "@\1" .. s2)
+  return buffer.create(0)
+end
+local function db_final(self, buf, enum)
+  PROBE_N = PROBE_N + 1
+  if realtype(buf) ~= "userdata" and realtype(buf) ~= "buffer" and not is_stub(buf) then
+    self, buf = nil, self
+  end
+  local part = FINAL_PARTS[PROBE_N]
+  if part == nil then
+    print("[runner] WARNING: no embedded part for DecompressBuffer call " .. PROBE_N)
+    return buffer.create(0)
+  end
+  return buffer.fromstring(part)
+end
+BEHAVIOR["game.HttpGet"] = function(self, u, c)
+  return ""
+end
+BEHAVIOR["game.HttpGetAsync"] = BEHAVIOR["game.HttpGet"]
+BEHAVIOR["game.httpGet"] = BEHAVIOR["game.HttpGet"]
+BEHAVIOR["game.GetService"] = function(self, svc)
+  if is_stub(svc) then
+    return stub_for(rawget(svc, "__stubname"))
+  end
+  return stub_for("game." .. tostring(svc))
+end
+BEHAVIOR["wait"] = function(t)
+  return 0
+end
+BEHAVIOR["task.wait"] = BEHAVIOR["wait"]
+BEHAVIOR["task.defer"] = BEHAVIOR["wait"]
+BEHAVIOR["spawn"] = function(f, ...)
+  return run_now(f, ...)
+end
+BEHAVIOR["task.spawn"] = BEHAVIOR["spawn"]
+BEHAVIOR["delay"] = function(t, f)
+  return run_now(f)
+end
+BEHAVIOR["task.delay"] = BEHAVIOR["delay"]
+BEHAVIOR["Instance.new"] = function(cls, parent)
+  return stub_for("Instance." .. tostring(cls))
+end
+BEHAVIOR["Drawing.new"] = function(kind)
+  return stub_for("Drawing." .. tostring(kind))
+end
+BEHAVIOR["warn"] = function(...)
+  print("[warn]", ...)
+  return nil
+end
+BEHAVIOR["typeof"] = function(v)
+  if is_stub(v) then
+    return "userdata"
+  end
+  return type(v)
+end
+local function vec3(x, y, z)
+  x, y, z = x or 0, y or 0, z or 0
+  local m = math.sqrt(x * x + y * y + z * z)
+  return setmetatable({ X = x, Y = y, Z = z, Magnitude = m }, {
+    __add = function(a, b) return vec3(a.X + b.X, a.Y + b.Y, a.Z + b.Z) end,
+    __sub = function(a, b) return vec3(a.X - b.X, a.Y - b.Y, a.Z - b.Z) end,
+    __mul = function(a, b)
+      if realtype(b) == "number" then return vec3(a.X * b, a.Y * b, a.Z * b) end
+      if realtype(a) == "number" then return vec3(b.X * a, b.Y * a, b.Z * a) end
+      return vec3(a.X * b.X, a.Y * b.Y, a.Z * b.Z)
+    end,
+    __div = function(a, b)
+      if realtype(b) == "number" then return vec3(a.X / b, a.Y / b, a.Z / b) end
+      return vec3(a.X / b.X, a.Y / b.Y, a.Z / b.Z)
+    end,
+    __unm = function(a) return vec3(-a.X, -a.Y, -a.Z) end,
+    __eq = function(a, b) return a.X == b.X and a.Y == b.Y and a.Z == b.Z end,
+    __tostring = function(a) return a.X .. ", " .. a.Y .. ", " .. a.Z end,
+    __index = function(v, k)
+      if k == "Unit" then
+        local mm = v.Magnitude
+        if mm > 0 then
+          return vec3(v.X / mm, v.Y / mm, v.Z / mm)
+        end
+        return vec3(0, 0, 0)
+      end
+      if k == "Dot" then return function(o) return v.X * o.X + v.Y * o.Y + v.Z * o.Z end end
+      if k == "Cross" then return function(o) return vec3(v.Y * o.Z - v.Z * o.Y, v.Z * o.X - v.X * o.Z, v.X * o.Y - v.Y * o.X) end end
+      if k == "Lerp" then return function(o, a) return vec3(v.X + (o.X - v.X) * a, v.Y + (o.Y - v.Y) * a, v.Z + (o.Z - v.Z) * a) end end
+      return nil
+    end,
+  })
+end
+BEHAVIOR["Vector3.new"] = function(x, y, z) return vec3(x, y, z) end
+BEHAVIOR["Vector3.zero"] = nil
+FIELDS["Vector3.zero"] = vec3(0, 0, 0)
+FIELDS["Vector3.one"] = vec3(1, 1, 1)
+FIELDS["Vector3.xAxis"] = vec3(1, 0, 0)
+FIELDS["Vector3.yAxis"] = vec3(0, 1, 0)
+FIELDS["Vector3.zAxis"] = vec3(0, 0, 1)
+local function vec2(x, y)
+  x, y = x or 0, y or 0
+  return setmetatable({ X = x, Y = y, Magnitude = math.sqrt(x * x + y * y) }, {
+    __add = function(a, b) return vec2(a.X + b.X, a.Y + b.Y) end,
+    __sub = function(a, b) return vec2(a.X - b.X, a.Y - b.Y) end,
+    __mul = function(a, b)
+      if realtype(b) == "number" then return vec2(a.X * b, a.Y * b) end
+      if realtype(a) == "number" then return vec2(b.X * a, b.Y * a) end
+      return vec2(a.X * b.X, a.Y * b.Y)
+    end,
+    __div = function(a, b)
+      if realtype(b) == "number" then return vec2(a.X / b, a.Y / b) end
+      return vec2(a.X / b.X, a.Y / b.Y)
+    end,
+    __unm = function(a) return vec2(-a.X, -a.Y) end,
+    __tostring = function(a) return a.X .. ", " .. a.Y end,
+    __index = function(v, k)
+      if k == "Unit" then
+        local mm = v.Magnitude
+        if mm > 0 then
+          return vec2(v.X / mm, v.Y / mm)
+        end
+        return vec2(0, 0)
+      end
+      if k == "Dot" then return function(o) return v.X * o.X + v.Y * o.Y end end
+      if k == "Lerp" then return function(o, a) return vec2(v.X + (o.X - v.X) * a, v.Y + (o.Y - v.Y) * a) end end
+      return nil
+    end,
+  })
+end
+BEHAVIOR["Vector2.new"] = function(x, y) return vec2(x, y) end
+FIELDS["Vector2.zero"] = vec2(0, 0)
+FIELDS["Vector2.one"] = vec2(1, 1)
+local function udim(sc, of)
+  return setmetatable({ Scale = sc or 0, Offset = of or 0 }, {
+    __add = function(a, b) return udim(a.Scale + b.Scale, a.Offset + b.Offset) end,
+    __tostring = function(a) return tostring(a.Scale) .. ", " .. tostring(a.Offset) end,
+  })
+end
+BEHAVIOR["UDim.new"] = function(sc, of)
+  return udim(sc, of)
+end
+BEHAVIOR["UDim2.new"] = function(xs, xo, ys, yo)
+  return setmetatable({ X = { Scale = xs or 0, Offset = xo or 0 }, Y = { Scale = ys or 0, Offset = yo or 0 } }, {
+    __tostring = function(a) return "{" .. tostring(a.X.Scale) .. ", " .. tostring(a.X.Offset) .. "}, {" .. tostring(a.Y.Scale) .. ", " .. tostring(a.Y.Offset) .. "}" end,
+    __index = function(v, k)
+      if k == "Width" then return v.X end
+      if k == "Height" then return v.Y end
+      return nil
+    end,
+  })
+end
+BEHAVIOR["Color3.new"] = function(r, g, b)
+  return setmetatable({ R = r or 0, G = g or 0, B = b or 0 }, {
+    __tostring = function(a) return tostring(a.R) .. ", " .. tostring(a.G) .. ", " .. tostring(a.B) end,
+  })
+end
+BEHAVIOR["Color3.fromRGB"] = BEHAVIOR["Color3.new"]
+BEHAVIOR["Color3.fromHSV"] = function(h, s2, v2)
+  return setmetatable({ R = v2 or 0, G = v2 or 0, B = v2 or 0 }, {})
+end
+BEHAVIOR["Random.new"] = function(seed)
+  local s3 = seed or os.time() % 100000
+  return setmetatable({}, {
+    __index = function(v, k)
+      if k == "NextInteger" then return function(mn, mx) return math.random(mn or 0, mx or 1) end end
+      if k == "NextNumber" then return function(mn, mx) return math.random() * ((mx or 1) - (mn or 0)) + (mn or 0) end end
+      if k == "NextUnitVector" then return function() return vec3(math.random() - 0.5, math.random() - 0.5, math.random() - 0.5) end end
+      if k == "Clone" then return function() return BEHAVIOR["Random.new"](s3) end end
+      return nil
+    end,
+  })
+end
+BEHAVIOR["identifyexecutor"] = function()
+  return "Synapse Z"
+end
+BEHAVIOR["identify_executors"] = function()
+  return { "Synapse Z" }
+end
+BEHAVIOR["getexecutorname"] = BEHAVIOR["identifyexecutor"]
+BEHAVIOR["iscclosure"] = function(f)
+  return true
+end
+BEHAVIOR["islclosure"] = function(f)
+  return true
+end
+BEHAVIOR["isclosure"] = BEHAVIOR["iscclosure"]
+BEHAVIOR["is_l_closure"] = BEHAVIOR["islclosure"]
+BEHAVIOR["checkcaller"] = function()
+  return true
+end
+BEHAVIOR["newcclosure"] = function(f)
+  return f
+end
+BEHAVIOR["hookfunction"] = function(old, new2)
+  return old
+end
+BEHAVIOR["hookmetamethod"] = function(obj, mm, fn)
+  return fn
+end
+BEHAVIOR["getgenv"] = function()
+  return S0
+end
+BEHAVIOR["getrawmetatable"] = function(v)
+  return getmetatable(v)
+end
+BEHAVIOR["setreadonly"] = function(t, r)
+  return nil
+end
+BEHAVIOR["getconnections"] = function(...)
+  return {}
+end
+BEHAVIOR["request"] = function(opts)
+  return { Success = true, StatusCode = 200, Body = "" }
+end
+BEHAVIOR["http_request"] = BEHAVIOR["request"]
+BEHAVIOR["writefile"] = function(p2, c2)
+  return nil
+end
+BEHAVIOR["readfile"] = function(p2)
+  return ""
+end
+BEHAVIOR["isfile"] = function(p2)
+  return false
+end
+BEHAVIOR["isfolder"] = function(p2)
+  return false
+end
+BEHAVIOR["makefolder"] = function(p2)
+  return nil
+end
+BEHAVIOR["setclipboard"] = function(c2)
+  return nil
+end
+BEHAVIOR["queue_on_teleport"] = function(c2)
+  return nil
+end
+BEHAVIOR["decompile"] = function(f)
+  return "return nil"
+end
+BEHAVIOR["getcallingscript"] = function()
+  return stub_for("Script")
+end
+BEHAVIOR["tick"] = function()
+  return os.clock()
+end
+BEHAVIOR["time"] = function()
+  return os.time()
+end
+FIELDS["Vector3.new"] = function(x, y, z)
+  return vec3(x, y, z)
+end
+FIELDS["Vector2.new"] = function(x, y)
+  return vec2(x, y)
+end
+FIELDS["UDim.new"] = function(sc, of)
+  return udim(sc, of)
+end
+FIELDS["UDim2.new"] = function(xs, xo, ys, yo)
+  return BEHAVIOR["UDim2.new"](xs, xo, ys, yo)
+end
+FIELDS["Color3.new"] = function(r, g, b)
+  return BEHAVIOR["Color3.new"](r, g, b)
+end
+FIELDS["Color3.fromRGB"] = BEHAVIOR["Color3.fromRGB"]
+FIELDS["Color3.fromHSV"] = BEHAVIOR["Color3.fromHSV"]
+FIELDS["Random.new"] = function(seed)
+  return BEHAVIOR["Random.new"](seed)
+end
+FIELDS["Instance.new"] = function(cls, parent)
+  return stub_for("Instance." .. tostring(cls))
+end
+FIELDS["Drawing.new"] = function(kind)
+  return stub_for("Drawing." .. tostring(kind))
+end
+FIELDS["Path2DControlPoint.new"] = function(...)
+  return stub_for("Path2DControlPoint()")
+end
+FIELDS["CFrame.new"] = function(...)
+  return stub_for("CFrame()")
+end
+FIELDS["CFrame.identity"] = stub_for("CFrame()")
+FIELDS["CFrame.lookAt"] = function(...)
+  return stub_for("CFrame()")
+end
+FIELDS["CFrame.Angles"] = function(...)
+  return stub_for("CFrame()")
+end
+FIELDS["task.spawn"] = function(f, ...)
+  return run_now(f, ...)
+end
+FIELDS["task.defer"] = function(f, ...)
+  return run_now(f, ...)
+end
+FIELDS["task.delay"] = function(t, f)
+  return run_now(f)
+end
+FIELDS["task.wait"] = function(t)
+  return 0
+end
+FIELDS["task.cancel"] = function(t)
+  return nil
+end
+FIELDS["wait"] = function(t)
+  return 0
+end
+FIELDS["spawn"] = function(f, ...)
+  return run_now(f, ...)
+end
+FIELDS["delay"] = function(t, f)
+  return run_now(f)
+end
+FIELDS["warn"] = function(...)
+  print("[warn]", ...)
+  return nil
+end
+FIELDS["typeof"] = function(v)
+  if is_stub(v) then
+    return "userdata"
+  end
+  return realtype(v)
+end
+FIELDS["game.GetService"] = function(self, svc)
+  return BEHAVIOR["game.GetService"](self, svc)
+end
+FIELDS["game.HttpGet"] = function(self, u, c)
+  return ""
+end
+FIELDS["game.HttpGetAsync"] = FIELDS["game.HttpGet"]
+FIELDS["game.IsLoaded"] = function(self)
+  return true
+end
+FIELDS["game.Load"] = function(self, u)
+  return ""
+end
+BEHAVIOR[".DecompressBuffer"] = __DB_IMPL__
+local log_loads = {}
+local vm_counts = {}
+local VM_TRACE_DEPTH = 25
+VM_TOTAL = 0
+local function vm_total_tick()
+  VM_TOTAL = VM_TOTAL + 1
+  if VM_TOTAL % 1000000 == 0 then
+    print("[vm] TOTAL #" .. VM_TOTAL .. " t=" .. string.format("%.1f", os.clock()))
+  end
+end
+local function vm_traced(mname, fn)
+  return function(self, ...)
+    local c = (vm_counts[mname] or 0) + 1
+    vm_counts[mname] = c
+    VM_TOTAL = VM_TOTAL + 1
+    if c <= VM_TRACE_DEPTH or c % 500000 == 0 then
+      local a1, a2 = ...
+      print("[vm] " .. mname .. " #" .. c .. " t=" .. string.format("%.1f", os.clock()) .. " args=" .. realtype(a1) .. "," .. realtype(a2) .. " total=" .. VM_TOTAL)
+    end
+    vm_total_tick()
+    if VM_TOTAL % 20000000 == 0 then
+      print("[vm] HEARTBEAT total=" .. VM_TOTAL .. " t=" .. string.format("%.1f", os.clock()))
+    end
+    local rets = table.pack(fn(self, ...))
+    if c <= VM_TRACE_DEPTH then
+      print("[vmr] " .. mname .. " #" .. c .. " -> " .. realtype(rets[1]) .. "," .. realtype(rets[2]) .. (realtype(rets[1]) == "number" and ("=" .. tostring(rets[1])) or ""))
+    end
+    return table.unpack(rets, 1, rets.n)
+  end
+end
+local function vm_wrap_table(t)
+  if realtype(t) ~= "table" then
+    return t
+  end
+  for k, v in pairs(t) do
+    if realtype(v) == "function" then
+      rawset(t, k, vm_traced(tostring(k), v))
+    end
+  end
+  local mt = REALG.getmetatable(t)
+  if mt and realtype(mt.__call) == "function" then
+    mt.__call = vm_traced("__call", mt.__call)
+  end
+  return t
+end
+local function esc_bytes(s3)
+  local out = {}
+  for i = 1, #s3 do
+    local b = string.byte(s3, i)
+    if b >= 32 and b < 127 then
+      out[i] = string.char(b)
+    else
+      out[i] = "\\" .. b
+    end
+  end
+  return table.concat(out)
+end
+local function loadstring_log(src, name)
+  local f, e = REALG.loadstring(src, name)
+  local n = #log_loads + 1
+  log_loads[n] = (type(src) == "string") and src or nil
+  print("[runner] loadstring#" .. n .. " type=" .. type(src) .. " len=" .. (type(src) == "string" and #src or -1) .. " name=" .. tostring(name) .. " ok=" .. tostring(f ~= nil))
+  if type(src) == "string" and #src > 1000 then
+    print("[runner] src#" .. n .. " head: " .. esc_bytes(string.sub(src, 1, 160)))
+    print("[runner] src#" .. n .. " tail: " .. esc_bytes(string.sub(src, -240)))
+    print("\1@LOADSTRING_SRC@\1" .. n .. "@" .. #src .. "@\1" .. src)
+  end
+  if type(f) == "function" and type(src) == "string" and #src > 1000 then
+    local deferred = false
+    local vmname = string.match(src, "%}%):(%w+)%(%)?;[%s]*$")
+    local s2 = src
+    if vmname then
+      s2 = string.gsub(src, "%}%):" .. vmname .. "%(%)?;[%s]*$", "});")
+      deferred = s2 ~= src
+    end
+    if deferred then
+      print("[runner] vm-entry deferred for tracing (entry=" .. vmname .. ")")
+    end
+    local f2 = f
+    if deferred then
+      f2 = REALG.loadstring(s2, name)
+      if type(f2) ~= "function" then
+        print("[runner] vm-defer loadstring failed: " .. tostring(f2))
+        f2 = f
+        deferred = false
+      end
+    end
+    return function(...)
+      local r = table.pack(f2(...))
+      if realtype(r[1]) == "table" then
+        print("[runner] vm-table wrapped")
+        vm_wrap_table(r[1])
+        if deferred then
+          print("[runner] vm running under trace")
+          local ok2, e2 = pcall(function()
+            return r[1][vmname](r[1])
+          end)
+          print("[runner] vm finished ok=" .. tostring(ok2) .. " err=" .. tostring(e2))
+          local top = {}
+          for k2, v2 in pairs(vm_counts) do
+            table.insert(top, k2 .. "=" .. v2)
+          end
+          table.sort(top)
+          print("[runner] vm-calls: " .. table.concat(top, " "))
+          return nil
+        end
+      end
+      return table.unpack(r, 1, r.n)
+    end, e
+  end
+  return f, e
+end
+local ROBLOX_GLOBALS = {
+  game = true, workspace = true, Instance = true, Enum = true,
+  Vector2 = true, Vector3 = true, UDim = true, UDim2 = true,
+  Color3 = true, CFrame = true, Ray = true, Rect = true,
+  NumberRange = true, NumberSequence = true, NumberSequenceKeypoint = true,
+  ColorSequence = true, ColorSequenceKeypoint = true, TweenInfo = true,
+  BrickColor = true, DateTime = true, Random = true, Region3 = true,
+  Faces = true, Axes = true, PhysicalProperties = true, RaycastParams = true,
+  OverlapParams = true, Font = true, SharedTable = true,
+  task = true, wait = true, spawn = true, delay = true,
+  typeof = true, warn = true, tick = true, script = true, shared = true,
+  newproxy = true, gcinfo = true, Breaking = true,
+  Path2DControlPoint = true,
+  identifyexecutor = true, identify_executors = true, getexecutorname = true,
+  iscclosure = true, islclosure = true, isclosure = true, is_l_closure = true,
+  checkcaller = true, newcclosure = true, hookfunction = true, hookmetamethod = true,
+  getgenv = true, getrawmetatable = true, setreadonly = true, getconnections = true,
+  request = true, http_request = true, writefile = true, readfile = true,
+  isfile = true, isfolder = true, makefolder = true, setclipboard = true,
+  queue_on_teleport = true, decompile = true, getcallingscript = true,
+}
+setmetatable(S0, {
+  __index = function(t, k)
+    local rv = REALG[k]
+    if rv ~= nil then
+      if k == "loadstring" then
+        return loadstring_log
+      end
+      if k == "type" then
+        return function(v)
+          if is_stub(v) then
+            return "userdata"
+          end
+          return REALG.type(v)
+        end
+      end
+      return rv
+    end
+    local key = tostring(k)
+    if ROBLOX_GLOBALS[key] then
+      note_global(key)
+      local v = stub_for(key)
+      rawset(t, k, v)
+      return v
+    end
+    note_global(key)
+    return nil
+  end,
+})
+local SRC = __SRC_LIT__
+local chunk = loadstring(SRC, "=sample")
+if type(chunk) ~= "function" then
+  print("[runner] sample failed to load: " .. tostring(chunk))
+  error("sample-load-failed")
+end
+local ok, err = pcall(chunk)
+print("[runner] payload finished ok=" .. tostring(ok))
+if not ok then
+  print("[runner] payload error: " .. tostring(err))
+end
+local gl = {}
+for k, v in pairs(REPORT.globals) do
+  table.insert(gl, k .. "(" .. v .. ")")
+end
+table.sort(gl)
+print("[runner] missing-globals: " .. table.concat(gl, " "))
+local cl = {}
+for k, v in pairs(REPORT.calls) do
+  table.insert(cl, k .. "(" .. v .. ")")
+end
+table.sort(cl)
+print("[runner] stub-calls: " .. table.concat(cl, " "))
+"""
+
+
+
+def build(sample_path: str, mode: str, parts=None) -> str:
+    src = open(sample_path, "rb").read()
+    sample_text = long_bracket(src).decode("utf8", "surrogateescape")
+    if mode == "probe":
+        head = PRELUDE.replace("__MODE__", "probe")
+        head = head.replace("__DB_IMPL__", "db_probe")
+        head = head.replace("__FINAL_PARTS__", "{}")
+        return head.replace("__SRC_LIT__", sample_text) + "\n"
+    elif mode == "final":
+        head = PRELUDE.replace("__MODE__", "final")
+        head = head.replace("__DB_IMPL__", "db_final")
+        items = []
+        for p in parts:
+            items.append(lua_string_lit(p))
+        head = head.replace("__FINAL_PARTS__", "{" + ",".join(items) + "}")
+        return head.replace("__SRC_LIT__", sample_text) + "\n"
+    raise ValueError(mode)
+
+
+def main() -> int:
+    if len(sys.argv) < 4:
+        print(__doc__)
+        return 2
+    sample_path, out_path, mode = sys.argv[1], sys.argv[2], sys.argv[3]
+    parts = None
+    if mode == "final":
+        parts = [p.encode("latin1") for p in json.load(open(sys.argv[4]))]
+    out = build(sample_path, mode, parts)
+    with open(out_path, "w", errors="surrogateescape") as f:
+        f.write(out)
+    print(f"wrote {out_path} ({len(out)} bytes)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

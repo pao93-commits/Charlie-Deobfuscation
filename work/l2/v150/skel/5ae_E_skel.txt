@@ -1,0 +1,7 @@
+member E
+loc 2,170294 - 2,170857
+args ['v', 'R', 'g', 't', 'o', 'N', 'y', 'Z', 'U', 'i']
+globals []
+locals ['D', 'F', 'K', 'Q', 'R', 'W', 'f', 'm', 'v', 'y']
+
+If arms=1

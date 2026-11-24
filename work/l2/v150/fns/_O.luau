@@ -1,0 +1,1 @@
+function(v,R,g,t,o,N,y,Z,U,i,Q,f,D,F)if Z<=139 then g(D,y,(v[3](t,i,(o(f,Q)))));local Z,Q=4,(i*N+U)%256;v[63](D,Z,(v[3](v[18](f,Z+F),Q,t)));Z=5;local D=(U+Q*N)%256;return 127,N,R,Z,D,v[63],(v[3](t,D,(v[18](f,F+Z))));else local v=R-128+128*f;return 38,N+2,v,y,i,g,o;end;end

@@ -1,0 +1,7 @@
+member 0
+loc 2,4232 - 2,6904
+args ['v', 'v', 'v']
+globals []
+locals ['R', 'g', 't']
+
+Return (1 exprs)
