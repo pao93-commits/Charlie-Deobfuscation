@@ -371,8 +371,132 @@ end
 BEHAVIOR["getcallingscript"] = function()
   return stub_for("Script")
 end
+BEHAVIOR["tick"] = function()
+  return os.clock()
+end
+BEHAVIOR["time"] = function()
+  return os.time()
+end
+FIELDS["Vector3.new"] = function(x, y, z)
+  return vec3(x, y, z)
+end
+FIELDS["Vector2.new"] = function(x, y)
+  return vec2(x, y)
+end
+FIELDS["UDim.new"] = function(sc, of)
+  return udim(sc, of)
+end
+FIELDS["UDim2.new"] = function(xs, xo, ys, yo)
+  return BEHAVIOR["UDim2.new"](xs, xo, ys, yo)
+end
+FIELDS["Color3.new"] = function(r, g, b)
+  return BEHAVIOR["Color3.new"](r, g, b)
+end
+FIELDS["Color3.fromRGB"] = BEHAVIOR["Color3.fromRGB"]
+FIELDS["Color3.fromHSV"] = BEHAVIOR["Color3.fromHSV"]
+FIELDS["Random.new"] = function(seed)
+  return BEHAVIOR["Random.new"](seed)
+end
+FIELDS["Instance.new"] = function(cls, parent)
+  return stub_for("Instance." .. tostring(cls))
+end
+FIELDS["Drawing.new"] = function(kind)
+  return stub_for("Drawing." .. tostring(kind))
+end
+FIELDS["Path2DControlPoint.new"] = function(...)
+  return stub_for("Path2DControlPoint()")
+end
+FIELDS["CFrame.new"] = function(...)
+  return stub_for("CFrame()")
+end
+FIELDS["CFrame.identity"] = stub_for("CFrame()")
+FIELDS["CFrame.lookAt"] = function(...)
+  return stub_for("CFrame()")
+end
+FIELDS["CFrame.Angles"] = function(...)
+  return stub_for("CFrame()")
+end
+FIELDS["task.spawn"] = function(f, ...)
+  return run_now(f, ...)
+end
+FIELDS["task.defer"] = function(f, ...)
+  return run_now(f, ...)
+end
+FIELDS["task.delay"] = function(t, f)
+  return run_now(f)
+end
+FIELDS["task.wait"] = function(t)
+  return 0
+end
+FIELDS["task.cancel"] = function(t)
+  return nil
+end
+FIELDS["wait"] = function(t)
+  return 0
+end
+FIELDS["spawn"] = function(f, ...)
+  return run_now(f, ...)
+end
+FIELDS["delay"] = function(t, f)
+  return run_now(f)
+end
+FIELDS["warn"] = function(...)
+  print("[warn]", ...)
+  return nil
+end
+FIELDS["typeof"] = function(v)
+  if is_stub(v) then
+    return "userdata"
+  end
+  return realtype(v)
+end
+FIELDS["game.GetService"] = function(self, svc)
+  return BEHAVIOR["game.GetService"](self, svc)
+end
+FIELDS["game.HttpGet"] = function(self, u, c)
+  return ""
+end
+FIELDS["game.HttpGetAsync"] = FIELDS["game.HttpGet"]
+FIELDS["game.IsLoaded"] = function(self)
+  return true
+end
+FIELDS["game.Load"] = function(self, u)
+  return ""
+end
 BEHAVIOR[".DecompressBuffer"] = __DB_IMPL__
 local log_loads = {}
+local vm_counts = {}
+local VM_TRACE_DEPTH = 25
+local function vm_traced(mname, fn)
+  return function(self, ...)
+    local c = (vm_counts[mname] or 0) + 1
+    vm_counts[mname] = c
+    if c <= VM_TRACE_DEPTH or c % 2000000 == 0 then
+      local a1, a2 = ...
+      print("[vm] " .. mname .. " #" .. c .. " t=" .. string.format("%.1f", os.clock()) .. " args=" .. realtype(a1) .. "," .. realtype(a2))
+    end
+    local rets = table.pack(fn(self, ...))
+    if c <= VM_TRACE_DEPTH then
+      print("[vmr] " .. mname .. " #" .. c .. " -> " .. realtype(rets[1]) .. "," .. realtype(rets[2]) .. (realtype(rets[1]) == "number" and ("=" .. tostring(rets[1])) or ""))
+    end
+    return table.unpack(rets, 1, rets.n)
+  end
+end
+local function vm_wrap_table(t)
+  if realtype(t) ~= "table" then
+    return t
+  end
+  for k, v in pairs(t) do
+    if realtype(v) == "function" then
+      rawset(t, k, vm_traced(tostring(k), v))
+    end
+  end
+  local mt = REALG.getmetatable(t)
+  if mt and realtype(mt.__call) == "function" then
+    mt.__call = vm_traced("__call", mt.__call)
+  end
+  return t
+end
 local function loadstring_log(src, name)
   local f, e = REALG.loadstring(src, name)
   local n = #log_loads + 1
@@ -380,6 +504,45 @@ local function loadstring_log(src, name)
   print("[runner] loadstring#" .. n .. " type=" .. type(src) .. " len=" .. (type(src) == "string" and #src or -1) .. " name=" .. tostring(name) .. " ok=" .. tostring(f ~= nil))
   if type(src) == "string" and #src > 1000 then
     print("\1@LOADSTRING_SRC@\1" .. n .. "@" .. #src .. "@\1" .. src)
+  end
+  if type(f) == "function" and type(src) == "string" and #src > 1000 then
+    local deferred = false
+    local s2 = string.gsub(src, "%}%):L%(%);[%s]*$", "});")
+    if s2 ~= src then
+      deferred = true
+      print("[runner] vm-entry deferred for tracing")
+    end
+    local f2 = f
+    if deferred then
+      f2 = REALG.loadstring(s2, name)
+      if type(f2) ~= "function" then
+        print("[runner] vm-defer loadstring failed: " .. tostring(f2))
+        f2 = f
+        deferred = false
+      end
+    end
+    return function(...)
+      local r = table.pack(f2(...))
+      if realtype(r[1]) == "table" then
+        print("[runner] vm-table wrapped")
+        vm_wrap_table(r[1])
+        if deferred then
+          print("[runner] vm running under trace")
+          local ok2, e2 = pcall(function()
+            return r[1]:L()
+          end)
+          print("[runner] vm finished ok=" .. tostring(ok2) .. " err=" .. tostring(e2))
+          local top = {}
+          for k2, v2 in pairs(vm_counts) do
+            table.insert(top, k2 .. "=" .. v2)
+          end
+          table.sort(top)
+          print("[runner] vm-calls: " .. table.concat(top, " "))
+          return nil
+        end
+      end
+      return table.unpack(r, 1, r.n)
+    end, e
   end
   return f, e
 end
