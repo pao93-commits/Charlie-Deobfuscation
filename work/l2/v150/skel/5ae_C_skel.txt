@@ -1,0 +1,7 @@
+member C
+loc 2,35600 - 2,36110
+args ['v', 'R', 'g', 't', 'o', 'N', 'y', 'Z', 'U']
+globals []
+locals ['Q', 'U', 'g', 'i', 'y']
+
+If arms=1

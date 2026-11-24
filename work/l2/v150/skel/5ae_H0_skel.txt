@@ -1,0 +1,11 @@
+member H0
+loc 2,43134 - 2,43333
+args ['v', 'R', 'g']
+globals []
+locals ['N', 'U', 'Z', 'o', 't', 'y']
+
+Local 
+Assign
+Local 
+Local 
+Return (1 exprs)

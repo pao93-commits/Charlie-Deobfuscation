@@ -1,0 +1,7 @@
+member HO
+loc 2,48832 - 2,49270
+args ['v', 'R', 'g', 't', 'o', 'N', 'y', 'Z', 'U', 'i', 'Q', 'f', 'D', 'F']
+globals []
+locals ['N', 'R', 'Z', 'g', 'y']
+
+If arms=1

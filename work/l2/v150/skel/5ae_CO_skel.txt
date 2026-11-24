@@ -1,0 +1,7 @@
+member CO
+loc 2,169282 - 2,169654
+args ['v', 'R', 'g', 't', 'o', 'N', 'y', 'Z', 'U', 'i', 'Q', 'f', 'D', 'F']
+globals []
+locals ['W', 'g', 'i', 'm', 't', 'y']
+
+If arms=1

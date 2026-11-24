@@ -1,0 +1,7 @@
+member GO
+loc 2,6908 - 2,7236
+args ['v', 'R', 'g', 't', 'o', 'N', 'y', 'Z', 'U', 'i']
+globals []
+locals ['Q', 'R', 'g', 'o']
+
+If arms=1
