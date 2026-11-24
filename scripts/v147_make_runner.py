@@ -758,7 +758,7 @@ local function loadstring_log(src, name)
     -- PC probe: milestone-print the interpreter's program counter (C) at the
     -- dispatch head; reveals whether the junk region advances (bounded) or
     -- oscillates (punishment loop)
-    local s4 = string.gsub(s3 or s2, "repeat local D=U%[C%];", "repeat __pc_probe_ctr=(__pc_probe_ctr or 0)+1;if __pc_probe_ctr==2000000.0 and not __pc_probe_dumped then __pc_probe_dumped=true;local acc='';for j=0,90 do acc=acc..tostring(U[j])..',' end;safeprint('[U] '..acc);local jacc='';for j=1,90 do jacc=jacc..j..':'..tostring(e[j])..'/'..tostring(G[j])..'/'..tostring(l[j])..' ';end;safeprint('[J] '..jacc) end;if __pc_probe_ctr%%2000000.0==0 then local racc='';for j=1,24 do racc=racc..tostring(N[j])..',' end;safeprint('[pcloop] i=' .. __pc_probe_ctr .. ' C=' .. C .. ' N=' .. racc) end; local D=U[C];")
+    local s4 = string.gsub(s3 or s2, "repeat local D=U%[C%];", "repeat __pc_probe_ctr=(__pc_probe_ctr or 0)+1;if __pc_probe_ctr==2000000.0 and not __pc_probe_dumped then __pc_probe_dumped=true;local acc='';for j=0,90 do acc=acc..tostring(U[j])..',' end;safeprint('[U] '..acc);local jacc='';for j=1,90 do jacc=jacc..j..':'..tostring(e[j])..'/'..tostring(G[j])..'/'..tostring(l[j])..' ';end;safeprint('[J] '..jacc) end;if __pc_probe_ctr%%2000000.0==0 then local racc='';for j=1,24 do racc=racc..tostring(N[j])..',' end;safeprint('[pcloop] i=' .. __pc_probe_ctr .. ' C=' .. C .. ' H34=' .. tostring(N[155]) .. ' H67=' .. tostring(N[35]) .. ' N=' .. racc) end; local D=U[C];")
     if s4 ~= (s3 or s2) then
       safeprint("[runner] pc probe injected")
       s2 = s4
@@ -838,50 +838,40 @@ local ROBLOX_GLOBALS = {
   getcurrentthread = true, setsimulationradius = true,
   setrenderproperty = true, getrenderproperty = true, getassets = true,
 }
-local TRAP_DEPTH = 0
+-- NOTE: no depth guard here. The trap body only uses captured upvalues
+-- (safepcall/safeprint/safetostring/saferawset/REALG), so logging cannot
+-- re-enter the trap. Legitimately NESTED trap reads (e.g. tostring on a key
+-- whose __tostring reads another global) must keep working: a depth guard
+-- returning nil at depth>=2 broke the VM's inner loop exit condition and
+-- caused a false early halt.
 setmetatable(S0, {
   __index = function(t, k)
-    -- depth guard: the trap body can re-enter the trap (e.g. tostring on a
-    -- key whose __tostring reads a global, or logging helpers); cap it so a
-    -- cycle bottoms out as nil instead of a C stack overflow
-    if TRAP_DEPTH >= 2 then
-      return nil
-    end
-    TRAP_DEPTH = TRAP_DEPTH + 1
-    local ok2, r2 = safepcall(function()
-      local rv = REALG[k]
-      if rv ~= nil then
-        if TRACE_VM and REPORT.globals[safetostring(k)] == nil then
-          note_global(safetostring(k) .. "*")
-        end
-        if k == "loadstring" then
-          return loadstring_log
-        end
-        if k == "type" then
-          return function(v)
-            if is_stub(v) then
-              return "userdata"
-            end
-            return REALG.type(v)
+    local rv = REALG[k]
+    if rv ~= nil then
+      if TRACE_VM and REPORT.globals[safetostring(k)] == nil then
+        note_global(safetostring(k) .. "*")
+      end
+      if k == "loadstring" then
+        return loadstring_log
+      end
+      if k == "type" then
+        return function(v)
+          if is_stub(v) then
+            return "userdata"
           end
+          return REALG.type(v)
         end
-        return rv
       end
-      local key = safetostring(k)
-      if ROBLOX_GLOBALS[key] then
-        note_global(key)
-        local v = stub_for(key)
-        saferawset(t, k, v)
-        return v
-      end
-      note_global(key)
-      return nil
-    end)
-    TRAP_DEPTH = TRAP_DEPTH - 1
-    if ok2 then
-      return r2
+      return rv
     end
-    safeprint("[runner] trap error: " .. safetostring(r2))
+    local key = safetostring(k)
+    if ROBLOX_GLOBALS[key] then
+      note_global(key)
+      local v = stub_for(key)
+      saferawset(t, k, v)
+      return v
+    end
+    note_global(key)
     return nil
   end,
 })
@@ -889,10 +879,10 @@ setmetatable(S0, {
 -- metamethod (the VM boot sweep does millions of lookups; each trap call is
 -- a function invocation). Values are exactly what the trap would return, so
 -- semantics are unchanged; the trap stays installed for anything new.
--- DISABLED again for read-visibility diagnostics: with raw keys present
--- the __index trap never fires and we cannot see which globals the loop
--- reads. Trap-only S0 = full visibility.
-if false then
+-- ENABLED: pairs(getfenv()) visibility matters to the VM's inner loop --
+-- with trap-only S0 (zero visible keys) the dispatch loop never exits;
+-- with any visible keys (probe-mode injected globals) the halt fires.
+do
   for k2, v2 in pairs(REALG) do
     if k2 == "loadstring" then
       rawset(S0, k2, loadstring_log)
