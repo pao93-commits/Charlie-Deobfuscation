@@ -63,6 +63,32 @@ CASES = [
     ("cond_header_subst",
      "local flag = true\nif flag then return 1 end\nreturn 2\n",
      "if true then\n    return 1\nend\nreturn 2\n"),
+    ("ctor_single_use_write_base",
+     "local c = {}\nc[1] = 5\n",
+     "({})[1] = 5\n"),
+    # c's unique read is the write-target base; writing a field into a
+    # discarded fresh table is unobservable, so the def folds away
+    ("ctor_multi_use_base_stays",
+     "local c = {}\nc[1] = 5\nreturn c\n",
+     "local c = {}\nc[1] = 5\nreturn c\n"),
+    # two reads (base + return) -> no inlining, identity preserved
+    ("alias_base_with_reassign",
+     "local t = {}\nlocal a = t\nt = {}\na[1] = 5\nreturn a[1]\n",
+     # `local a = t` folds to `local a = {}` (value-equal at that point);
+     # t is then never read again, so both its defs vanish. a keeps writing
+     # a private empty table -- observably identical to keeping the old t
+     "local a = {}\na[1] = 5\nreturn a[1]\n"),
+    ("alias_base_no_reassign",
+     "local t = {}\nlocal a = t\na[1] = 5\nreturn t[1]\n",
+     "local t = {}\nt[1] = 5\nreturn t[1]\n"),
+    # no reassignment: a folds into the base; observable through t
+    ("dead_varargs_def",
+     "local function f(...)\nlocal a, b\na = ...\nreturn 1\nend\nreturn f(2)\n",
+     "local function f(...)\n    return 1\nend\nreturn f(2)\n"),
+    # a = ... never read: removing it is safe (varargs read is pure)
+    ("literal_write_base",
+     "local n = 4\nn[4] = 7\n",
+     "(4)[4] = 7\n"),
 ]
 
 
@@ -109,9 +135,11 @@ def run_compact(src_text):
                         apply_if(eb)
 
             apply(root)
+            swept = LC.dead_store_sweep(root)
             pruned = LC.prune_decls(root)
             if sim.stats['substitutions'] == 0 \
-                    and sim.stats['removed_defs'] == 0 and pruned == 0:
+                    and sim.stats['removed_defs'] == 0 \
+                    and swept == 0 and pruned == 0:
                 break
         LC.strip_groups(root)
         root = LC.dotify_keys(root)

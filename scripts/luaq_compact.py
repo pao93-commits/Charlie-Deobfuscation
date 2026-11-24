@@ -372,6 +372,28 @@ def scan_stmt(st):
     return s
 
 
+def expr_has_call(e):
+    if not isinstance(e, dict):
+        return False
+    if e.get('type') == 'AstExprCall':
+        return True
+    if e.get('type') == 'AstExprFunction':
+        return False
+    for k in ('expr', 'left', 'right', 'func', 'index'):
+        if isinstance(e.get(k), dict) and expr_has_call(e[k]):
+            return True
+    for a in e.get('args', []):
+        if expr_has_call(a):
+            return True
+    for item in e.get('items', []):
+        if isinstance(item, dict):
+            if isinstance(item.get('key'), dict) and expr_has_call(item['key']):
+                return True
+            if expr_has_call(item['value']):
+                return True
+    return False
+
+
 # ------------------------------------------------------------------- state
 class Entry:
     __slots__ = ('var', 'expr', 'deps', 'rec', 'frozen', 'freeze', 'trivial')
@@ -672,27 +694,40 @@ class BlockSim:
             t = st['type']
 
             if t == 'AstStatIf':
+                cond_call = expr_has_call(st['condition'])
                 st['condition'] = self.subst_expr(st['condition'], idx,
                                                   state, current_rec)
-                self.freeze_side_effects(state)
                 killed = set(sc.writes)
-                then_state = {k: v.clone() for k, v in
-                              self._reduce(state, killed).items()}
+                reduced = self._reduce(state, killed)
+                if cond_call:
+                    # the condition's calls run before either branch
+                    self.freeze_side_effects(state)
+                # branches get UNFROZEN clones when the condition is pure:
+                # each branch executes at most once, starting from this
+                # point, and its own statements freeze entries as needed
+                then_state = {k: v.clone() for k, v in reduced.items()}
                 self._branch(st['thenbody'], then_state, dict(current_rec))
                 eb = st.get('elsebody')
                 if eb is not None:
-                    else_state = {k: v.clone() for k, v in
-                                  self._reduce(state, killed).items()}
+                    else_state = {k: v.clone() for k, v in reduced.items()}
                     self._branch_else(eb, else_state, dict(current_rec))
                 state = self._reduce(state, killed)
+                self.freeze_side_effects(state)
                 continue
 
             if t == 'AstStatWhile':
                 killed = set(sc.writes)
                 post = self._reduce(state, killed)
+                # the header re-evaluates every iteration and the body may
+                # mutate tables between iterations: only non-freezing
+                # entries (literals, name refs with unwritten deps) may
+                # fold into it. Freeze first, then substitute.
+                self.freeze_side_effects(post)
                 st['condition'] = self.subst_expr(st['condition'], idx,
                                                   post, current_rec)
-                self.freeze_side_effects(state)
+                # loop bodies run N times: a table write anywhere in the
+                # body can stale an index entry even at earlier positions
+                # on the next iteration, so bodies always get frozen state
                 self._branch(st['body'], {k: v.clone() for k, v in
                                           post.items()}, dict(current_rec))
                 state = post
@@ -701,13 +736,15 @@ class BlockSim:
             if t == 'AstStatFor':
                 killed = set(sc.writes)
                 post = self._reduce(state, killed)
+                # from/to/step evaluate exactly once, before iteration 1
                 st['from'] = self.subst_expr(st['from'], idx, post,
                                              current_rec)
                 st['to'] = self.subst_expr(st['to'], idx, post, current_rec)
                 if st.get('step') is not None:
                     st['step'] = self.subst_expr(st['step'], idx, post,
                                                  current_rec)
-                self.freeze_side_effects(state)
+                # the body iterates over a mutating loop state: frozen
+                self.freeze_side_effects(post)
                 self._branch(st['body'], {k: v.clone() for k, v in
                                           post.items()}, dict(current_rec))
                 state = post
@@ -737,15 +774,21 @@ class BlockSim:
             elif t == 'AstStatAssign':
                 for i, tgt in enumerate(st['vars']):
                     if tgt['type'] == 'AstExprIndexExpr':
-                        # key is a read; the base is a write target -- no
-                        # substitution there (re-evaluating a constructor
-                        # base would write a fresh table), but the base
-                        # IS a read of its locals and must count as a use
-                        self._count_read(tgt['expr'], current_rec)
+                        # the base is a read of its locals and, under the
+                        # entry invariant (unfrozen + deps intact), may be
+                        # substituted with the same rules as any read: a
+                        # trivial entry always, a non-trivial one only when
+                        # this is its unique read (the def then disappears,
+                        # so a constructor base is evaluated once, and a
+                        # plain-table write to a discarded fresh table is
+                        # unobservable)
+                        st['vars'][i]['expr'] = self.subst_expr(
+                            tgt['expr'], idx, state, current_rec)
                         st['vars'][i]['index'] = self.subst_expr(
                             tgt['index'], idx, state, current_rec)
                     elif tgt['type'] == 'AstExprIndexName':
-                        self._count_read(tgt['expr'], current_rec)
+                        st['vars'][i]['expr'] = self.subst_expr(
+                            tgt['expr'], idx, state, current_rec)
                 for i, v in enumerate(st['values']):
                     st['values'][i] = self.subst_expr(v, idx, state,
                                                       current_rec)
@@ -836,6 +879,14 @@ def _target_pos(vars_list, vid):
 
 
 # ------------------------------------------------------------------ passes
+def sweep_rhs_pure(e):
+    """Purity for dead-store candidacy: pure expressions plus a bare `...`
+    (reading varargs has no side effects; a dead `X = ...` is removable)."""
+    if e['type'] == 'AstExprVarargs':
+        return True
+    return expr_info(e)[0]
+
+
 def dead_store_sweep(root):
     """Final sweep: remove single-target pure defs whose variable has zero
     reads in the whole tree. Covers defs finalized at join points (branch
@@ -854,11 +905,11 @@ def dead_store_sweep(root):
             if t == 'AstStatAssign' and len(st['vars']) == 1 \
                     and len(st['values']) == 1 \
                     and st['vars'][0]['type'] == 'AstExprLocal' \
-                    and expr_info(st['values'][0])[0]:
+                    and sweep_rhs_pure(st['values'][0]):
                 candidates.append((st, local_id(st['vars'][0]['local'])))
             elif t == 'AstStatLocal' and len(st['vars']) == 1 \
                     and len(st.get('values', [])) == 1 \
-                    and expr_info(st['values'][0])[0]:
+                    and sweep_rhs_pure(st['values'][0]):
                 candidates.append((st, local_id(st['vars'][0])))
 
     def visit_stmt(st):

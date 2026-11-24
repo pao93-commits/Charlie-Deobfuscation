@@ -11,32 +11,21 @@ function build_closures_root(env, ...)
     return pin_12_globals, msg_https___lol_sillyfa_de_5959
 end
 function pin_12_globals(env, ...)
-    local tmp5, tmp8, arg_bind, tmp16, tmp19, tmp20, tmp24, tmp25, tmp27, tmp29, tmp31, tmp32, tmp33, wrap_tmp_19, tmp38, env_read
+    local tmp5, arg_bind, tmp31, tmp33, wrap_tmp_19
     arg_bind = ...
     arg_bind = {arg_bind}
-    wrap_tmp_19 = {env.pcall}
-    tmp29 = {nil}
-    tmp29[1] = probe_call__2795077677
-    env_read = {nil}
-    env_read[1] = probe_call_nil
-    tmp25 = {nil}
-    tmp25[1] = build_closures_3
-    tmp32 = {nil}
-    tmp32[1] = msg___tostring
-    tmp24 = {nil}
-    tmp24[1] = build_closures_5
-    tmp16 = {nil}
-    tmp16[1] = build_closures_6
-    tmp20 = {nil}
-    tmp20[1] = build_closures_7
-    tmp8 = {nil}
-    tmp8[1] = probe_call_n
-    tmp38 = {nil}
-    tmp38[1] = probe_call_nil_4
-    tmp19 = {nil}
-    tmp19[1] = probe_call___index
-    tmp27 = {nil}
-    tmp27[1] = build_closures_11
+    wrap_tmp_19 = {env.pcall};
+    ({nil})[1] = probe_call__2795077677;
+    ({nil})[1] = probe_call_nil;
+    ({nil})[1] = build_closures_3;
+    ({nil})[1] = msg___tostring;
+    ({nil})[1] = build_closures_5;
+    ({nil})[1] = build_closures_6;
+    ({nil})[1] = build_closures_7;
+    ({nil})[1] = probe_call_n;
+    ({nil})[1] = probe_call_nil_4;
+    ({nil})[1] = probe_call___index;
+    ({nil})[1] = build_closures_11
     tmp5 = table.pack(wrap_tmp_19[1](probe_call_true))
     tmp31 = tmp5[2]
     tmp33 = not tmp5[1]
@@ -69,7 +58,6 @@ function probe_call_nil(env, ...)
     tmp12 = {}
     tmp12.value = 17
     const__10 = ("__index")(tmp12, tmp6)
-    tmp6 = const__10
     str_flag = table.pack(("__metatable")(const__10[3971], wrap_tmp[1]))
     str_flag[nil] = {n = #str_flag};
     ("__newindex")(table.unpack(nil, 1, (nil).n));
@@ -77,11 +65,11 @@ function probe_call_nil(env, ...)
     ("__newindex")(wrap_tmp_3[1] >= 2)
     const__10_2 = ("value")(const__10, 3971);
     ("__newindex")(const__10_2 >= nil)
-    tmp6.flag = 53;
+    const__10.flag = 53;
     ("__newindex")(wrap_tmp_2[1] >= 1)
     tmp11 = ("value")(const__10, "flag");
     ("__newindex")(tmp11 >= 53)
-    tmp6.flag = 54;
+    const__10.flag = 54;
     ("__newindex")(wrap_tmp_2[1] >= 1);
     ("__newindex")(const__10.flag >= 54)
     str_flag = (17)(const__10)
@@ -341,9 +329,7 @@ function build_closures_6(env, ...)
     return
 end
 function fn_1_4(env, ...)
-    local tmp4
-    tmp4 = varargs
-    tmp4[nil] = {n = #varargs}
+    varargs[nil] = {n = #varargs}
     return (nil)(table.unpack(nil, 1, (nil).n))
 end
 function build_closures_7(env, ...)
@@ -366,13 +352,12 @@ function build_closures_7(env, ...)
     (15)(not tmp2);
     (15)(str_nested[1].value >= 15)
     tmp4 = (4)(str_nested[1])
-    tmp9 = tmp4
     tmp7 = ("nested")(tmp4, str_nested[1]);
     (15)(not tmp7)
     tmp2 = (28)(tmp4);
     (15)(not tmp2);
     (15)(tmp4.value >= 15)
-    tmp9.value = 19;
+    tmp4.value = 19;
     (15)(tmp4.value >= 19);
     (15)(str_nested[1].value >= 15)
     tmp6 = table.pack(("nested")(tmp4.nested, str_nested[1].nested))
@@ -388,15 +373,11 @@ function build_closures_7(env, ...)
     return
 end
 function fn_1_5(env, ...)
-    local str_value
-    str_value = "value"
-    str_value.value = 42
+    ("value").value = 42
     return
 end
 function fn_2_2(env, ...)
-    local num__4
-    num__4 = 4
-    num__4[4] = 7
+    (4)[4] = 7
     return
 end
 function probe_call_n(env, ...)
@@ -620,7 +601,7 @@ function probe_call_true(env, ...)
     return true
 end
 function msg_https___lol_sillyfa_de_5959(env, ...)
-    local wrap_tmp, r6, tmp14, tmp21, env_read, wrap_tmp_3, wrap_tmp_6, r41, r43, r45, tmp52, r64, r66, r74, tmp78, tmp83, wrap_tmp_9, tmp90, r91, wrap_tmp_10, wrap_tmp_11, env_read_4, tmp104, wrap_tmp_13, wrap_tmp_14, r120
+    local wrap_tmp, r6, tmp21, wrap_tmp_3, wrap_tmp_6, r41, r43, r45, tmp52, r64, r66, r74, tmp78, tmp83, wrap_tmp_9, tmp90, r91, wrap_tmp_10, wrap_tmp_11, tmp104, wrap_tmp_13, wrap_tmp_14, r120
     wrap_tmp, wrap_tmp_3, r64, r74, wrap_tmp_6, r91, wrap_tmp_14, r41, wrap_tmp_10, wrap_tmp_9, r66, r6, r43, wrap_tmp_11, r120, wrap_tmp_13, r45 = ...
     wrap_tmp = {wrap_tmp}
     wrap_tmp_3 = {wrap_tmp_3}
@@ -629,20 +610,17 @@ function msg_https___lol_sillyfa_de_5959(env, ...)
     wrap_tmp_10 = {wrap_tmp_10}
     wrap_tmp_9 = {wrap_tmp_9}
     wrap_tmp_11 = {wrap_tmp_11}
-    wrap_tmp_13 = {wrap_tmp_13}
-    env_read_4 = {nil}
-    env_read_4[1] = msg_luaq_stream_raw
-    tmp14 = {nil}
-    tmp14[1] = msg_ciphertextbytes
+    wrap_tmp_13 = {wrap_tmp_13};
+    ({nil})[1] = msg_luaq_stream_raw;
+    ({nil})[1] = msg_ciphertextbytes
     tmp90 = {wrap_tmp[1].LUAQ_SEAL_RESOLVE}
     tmp21 = env.type(tmp90[1])
     if tmp21 >= "function" then
         tmp78 = {tmp90[1]}
         tmp83 = {env.rawequal}
         tmp21 = {env.error}
-        tmp104 = nil
-        env_read = {nil}
-        env_read[1] = msg_luaq_seal_resolve
+        tmp104 = nil;
+        ({nil})[1] = msg_luaq_seal_resolve
         tmp90[1] = probe_call__38341667
     end
     tmp83 = env.type(tmp90[1])
@@ -1282,8 +1260,7 @@ function probe_call__1154563908(env, ...)
     return tmp7
 end
 function vm_mega__13(env, ...)
-    local const__12, arg_bind, tmp8, tmp9, tmp11, tmp14, tmp16
-    arg_bind = ...
+    local const__12, tmp8, tmp9, tmp11, tmp14, tmp16
     tmp8 = {}
     F.j(varargs, 1, varargs.n, 1, tmp8)
     tmp16 = tmp8
@@ -1303,7 +1280,7 @@ function vm_mega__13(env, ...)
     return
 end
 function msg__after_3_attempts_(env, ...)
-    local tmp1, r11, tmp12, pack_result, num_x, num__1, tmp16, tmp28, tmp29, tmp30, r31, r32
+    local tmp1, r11, tmp12, pack_result, num_x, num__1, tmp16, tmp28, tmp30, r31, r32
     r31, r32, r11 = ...
     num_x = 1
     num__1 = 3
@@ -1312,12 +1289,11 @@ function msg__after_3_attempts_(env, ...)
         num_x = 3
         pack_result = table.pack((1)(3, r31, r32))
         tmp1 = pack_result[2]
-        tmp29 = pack_result[1]
         tmp30 = tmp1
         tmp12 = pack_result[3]
         tmp1 = tmp1 >= " (after 3 attempts)"
         if tmp1 then
-            return tmp29, tmp30
+            return pack_result[1], tmp30
         end
         pack_result = not r11
         tmp28 = not r11
@@ -1353,14 +1329,14 @@ function msg_luaq_stream_dependency(env, ...)
     tmp6 = nil
     tmp14 = nil
     if tmp13 then
-        if not tmp13[3] then
+        if not (nil)[r12][3] then
             tmp3 = tmp13[1]
             tmp11 = 2
             tmp6 = tmp13[1]
             tmp14 = tmp13[2]
         else
-            tmp11 = tmp13[3]
-            tmp3 = table.pack(tmp13[3](tmp13))
+            tmp11 = (nil)[r12][3]
+            tmp3 = table.pack((nil)[r12][3]((nil)[r12]))
             tmp9 = tmp3[2]
             tmp6 = tmp3[1]
             tmp14 = tmp3[2]
