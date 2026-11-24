@@ -228,3 +228,33 @@ See `work/luaq/STATUS3.md`. Reference-level additions:
 - **Final outputs**: `work/luaq/restructured.luau` (goto-free structured
   source) and `work/luaq/renamed.luau` (semantic names, execution-
   validated).
+
+## 11. Session 4: CFF inversion (de-flattening)
+
+See `work/luaq/STATUS4.md`. The 21 state-machine dispatchers left by the
+session-3 structurer are inverted to natural control flow by
+`scripts/luaq_deflatten.py`:
+
+- **Transition grammar** of the flattened blocks: `[uncond N]`,
+  `[uncond F, cond C -> T]`, `[uncond F, cond C -> return]`,
+  `[return]`; body statements may sit between the fallthrough write and
+  the conditional override, so blocks are partitioned by top-level
+  statement kind, not by contiguous tails.
+- **Join selection** for 2-way branches is a BFS-meet (closest common
+  state by path distance) that expands through enclosing merge states;
+  a topological minimum picks wrong joins around short-circuit `or`
+  regions (`pack_result or tmp5 >= 3` compiled as two states that both
+  feed the join state).
+- **Loops**: test-only headers become `while (cond) do` (both branch
+  orientations); loop exits become `break` to the after-loop
+  continuation or inlined straight-line return chains; conditional
+  edges to the header become `if C then continue end`.
+- **Decoys**: 12 unreachable states dropped.
+- Output `work/luaq/deflattened.luau`: 2,818 lines (from 6,508), zero
+  dispatchers, zero comments, parse-clean; 139 ifs / 2 whiles / 1 break.
+- **Proofs**: execution equivalence under `bin/luau` (identical
+  46-char encrypted result from `pin_12_globals`, identical closure
+  shapes from `build_closures_root`) plus per-machine bisimulation of
+  the dispatcher semantics against the parsed-back structured code
+  (21/21 equivalent) -- `scripts/luaq_validate_equiv.py`,
+  `scripts/luaq_deflat_verify.py`.
