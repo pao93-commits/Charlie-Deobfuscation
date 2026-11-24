@@ -24,9 +24,11 @@ This branch contains only the Luaq work line. Everything unrelated
 | CFG structurer | `scripts/luaq_structure2.py` | goto/label elimination — loops, if-lifts, exact state-machine fallback |
 | Reconstruction | `scripts/luaq_reconstruct.py` | `work/luaq/restructured.luau` — 59 protos, parse-clean, zero gotos/labels/comments |
 | Auto-rename | `scripts/luaq_autorename.py` | `work/luaq/renamed.luau` — semantic names by usage/content |
-| Validation | `scripts/luaq_make_validate.py` + `work/luaq/gen/validate_restructured.luau` | execution-equivalence harness (passes on both outputs) |
+| CFF inversion | `scripts/luaq_deflatten.py` | `work/luaq/deflattened.luau` — all 21 state-machine dispatchers replaced by natural if/else/while control flow, 12 decoy states dropped (bisimulation-proven equivalent, `scripts/luaq_deflat_verify.py`) |
+| Expression recovery | `scripts/luaq_postfuse.py` | `work/luaq/recovered.luau` — short-circuit `and`/`or` re-fusion + numeric-`for` restoration |
+| Validation | `scripts/luaq_validate_equiv.py` | execution equivalence of renamed / deflattened / recovered under `bin/luau` (identical output) |
 | Anti-tamper isolation | `work/luaq/luaq_antitamper.luau` | the loader's anti-tamper battery as a standalone self-testing module |
-| Final output | `work/luaq/renamed.luau` | the reconstructed, renamed payload (execution-validated) |
+| Final output | `work/luaq/recovered.luau` | the reconstructed, CFF-inverted, expression-recovered payload (execution-validated) |
 
 The payload reconstructs to a Luaq remote licensing / session client
 (`https://lol.sillyfa.de:5959`, `/v4/session/open|read`, the "Luaq
