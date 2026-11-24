@@ -13,7 +13,7 @@ import re
 import subprocess
 import sys
 
-AST = '/home/z/my-project/luau-src/build-ours/luau-ast'
+AST = '/home/z/my-project/Charlie-Deobfuscation/bin/luau-ast'
 
 
 def ast_json(path):
