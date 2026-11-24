@@ -26,9 +26,11 @@ This branch contains only the Luaq work line. Everything unrelated
 | Auto-rename | `scripts/luaq_autorename.py` | `work/luaq/renamed.luau` — semantic names by usage/content |
 | CFF inversion | `scripts/luaq_deflatten.py` | `work/luaq/deflattened.luau` — all 21 state-machine dispatchers replaced by natural if/else/while control flow, 12 decoy states dropped (bisimulation-proven equivalent, `scripts/luaq_deflat_verify.py`) |
 | Expression recovery | `scripts/luaq_postfuse.py` | `work/luaq/recovered.luau` — short-circuit `and`/`or` re-fusion + numeric-`for` restoration |
-| Validation | `scripts/luaq_validate_equiv.py` | execution equivalence of renamed / deflattened / recovered under `bin/luau` (identical output) |
+| Variable compaction | `scripts/luaq_compact.py` | `work/luaq/compacted.luau` — copy/constant propagation + dead-store elimination, register temps re-folded into source shape (1,352 lines from 2,778) |
+| Verification ruleset | `scripts/luaq_verify_compact.py` | regex certification: 0 ERROR findings on `compacted.luau` (880 on the pre-compaction file); INFO classes document the intentional residue |
+| Validation | `scripts/luaq_validate_equiv.py`, `scripts/luaq_validate_compact.py` | execution equivalence of renamed / deflattened / recovered / compacted under `bin/luau` (identical output) |
 | Anti-tamper isolation | `work/luaq/luaq_antitamper.luau` | the loader's anti-tamper battery as a standalone self-testing module |
-| Final output | `work/luaq/recovered.luau` | the reconstructed, CFF-inverted, expression-recovered payload (execution-validated) |
+| Final output | `work/luaq/compacted.luau` | the reconstructed, CFF-inverted, expression-recovered, variable-compacted payload (execution-validated, ruleset-certified) |
 
 The payload reconstructs to a Luaq remote licensing / session client
 (`https://lol.sillyfa.de:5959`, `/v4/session/open|read`, the "Luaq

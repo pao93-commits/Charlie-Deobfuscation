@@ -266,3 +266,37 @@ re-fusion (12 `and`/`or` sites, exact single-evaluation semantics) and
 numeric-for reconstruction (the attempt loop; guarded by a
 no-perturbation write check). Execution equivalence holds for all three
 artifacts (`renamed` / `deflattened` / `recovered`).
+
+## 12. Session 5: variable compaction + regex verification
+
+The CFF-inverted file still carried the VM lifter's register style:
+every intermediate value parked in a single-use temp local
+(`env_read = env["table"]; tmp30 = "pack"; tmp29 = env_read[tmp30]`).
+
+`scripts/luaq_compact.py` (AST-level, `bin/luau-ast` as parser) performs
+copy/constant propagation + dead-store elimination with a per-block
+dataflow model: pure-RHS entries, single-use inlining from a positional
+pre-scan, side-effect freezing (calls / table & global writes / compound
+statements; captured-variable and metamethod-capable entries), dependency
+invalidation for value-preserving aliases, branch merge-reduce, frozen
+state for loop bodies, write-target-base substitution under the entry
+invariant, and a final whole-tree dead sweep (bare `...` included).
+Cosmetics: dot-keys, minimal parens, `;` disambiguation.
+
+Output `work/luaq/compacted.luau`: 1,352 lines (from 2,778), 1,509
+substitutions, 1,109 dead defs removed, 937 dead names pruned. The
+single-element `{fn}` cell bases keep identity; value-preserving aliases
+stay.
+
+`scripts/luaq_verify_compact.py` certifies the artifact with a regex
+rule set: 8 ERROR classes (literal/alias/chain-key spread, dead assigns,
+unused decls, un-dotted keys) and 6 INFO classes for intentional residue
+(anti-tamper literal calls, dep-locked temps, const-dispatch arms,
+nil registers, the `VMSTMT55945_3` global marker, value-preserving
+aliases). Scope-correct counting (regions, string masking, decl-list
+correction, file-wide top-level scope, reassignment-between scan).
+`recovered.luau` = 880 ERROR findings; `compacted.luau` = 0.
+
+Validated by `scripts/luaq_compact_test.py` (20/20 synthetic cases,
+parse + execution checked per case) and `scripts/luaq_validate_compact.py`
+(execution equivalence: identical output and exit code).
