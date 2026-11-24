@@ -1,0 +1,1 @@
+function(v,v,R,g,t,o,N)if v<=11 then if v<=10 then return 95,N[2],t,t;else return 52>=o and 201 or 118,N,g,t;end;elseif v<=12 then local v=1+0;local y=1-v;return 8,{R+0,N,v,y,nil},g,0;else return 111==o and 4 or 155,N,g,t;end;end

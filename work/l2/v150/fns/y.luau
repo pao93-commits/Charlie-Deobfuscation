@@ -1,0 +1,1 @@
+function(v,R,g,t,o,N,y,Z)if Z<=81 then local U=v[18](t,2);local i,Q=U<128 and 142 or 48,g[1];return i,g[2],Q,U,N,o;elseif Z<=82 then local Z=v[18](t,1+y);local U,i=128>Z and 168 or 59,g[1];return U,g[2],i,R,Z,o;else local o=v[18](t,y+2);local v,t=128>o and 86 or 129,g[1];return v,g[2],t,R,N,o;end;end

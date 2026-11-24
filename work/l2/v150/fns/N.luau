@@ -1,0 +1,1 @@
+function(v,v)v[1]=nil;return true,87,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil;end

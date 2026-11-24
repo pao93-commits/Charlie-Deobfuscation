@@ -1,0 +1,1 @@
+function(v,R,g,t,o,N,y,Z,U)if t<=70 then local i,Q,f,D=v[18](U,3+R),g-128,128*(o-128),16384*(Z-128);local Z=i*2097152;local i,F,m=f+Q+(D+Z),R+4,N[1];return 167,N[2],m,F,i,o;elseif t<=71 then local t=v[18](U,1+y);local Z,i=t<128 and 27 or 77,N[1];return Z,N[2],i,R,g,t;else local g=v[18](U,1+y);local v,t=128>g and 90 or 147,N[1];return v,N[2],t,R,g,o;end;end

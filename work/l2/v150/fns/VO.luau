@@ -1,0 +1,1 @@
+function(v,R,g,t,o,N,y,Z,U,i,Q)if R<=134 then return not(i>11)and 133 or 77,o,N,t,y,Q,U,Z;elseif R<=135 then local R=(t-1)*2;o[R+2]=v[105](3,g);o[R+1]=v[52](g,2);return 32,o,N,t,y,Q,U,Z;else local R,g,t,y,Z,U=1+N,21,253,(27+o)%256,v[125](8),0;local o=(t+y*g)%256;v[63](Z,U,(v[3](27,o,(v[18](i,R+U)))));return 105,R,27,g,t,Z,1,(o*g+t)%256;end;end
