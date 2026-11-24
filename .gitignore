@@ -8,3 +8,5 @@ work/luaq/ast.json
 work/luaq/gen/*.luau
 work/luaq/dump/boot_trace.txt
 work/luaq/dump/boot_trace2.txt
+work/luaq/recovered_ast.json
+work/luaq/recovered_ast.err
