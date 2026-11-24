@@ -751,6 +751,14 @@ local function loadstring_log(src, name)
       print("[runner] sweep-progress probe injected")
       s2 = s3
     end
+    -- PC probe: milestone-print the interpreter's program counter (C) at the
+    -- dispatch head; reveals whether the junk region advances (bounded) or
+    -- oscillates (punishment loop)
+    local s4 = string.gsub(s3 or s2, "repeat local D=U%[C%];", "repeat __pc_probe_ctr=(__pc_probe_ctr or 0)+1;if __pc_probe_ctr==2000000.0 and not __pc_probe_dumped then __pc_probe_dumped=true;local acc='';for j=0,90 do acc=acc..tostring(U[j])..',' end;print('[U] '..acc) end;if __pc_probe_ctr%%2000000.0==0 then local racc='';for j=1,24 do racc=racc..tostring(N[j])..',' end;print('[pcloop] i=' .. __pc_probe_ctr .. ' C=' .. C .. ' N=' .. racc) end; local D=U[C];")
+    if s4 ~= (s3 or s2) then
+      print("[runner] pc probe injected")
+      s2 = s4
+    end
     local f2 = f
     if deferred then
       f2 = REALG.loadstring(s2, name)
@@ -858,10 +866,11 @@ setmetatable(S0, {
 -- metamethod (the VM boot sweep does millions of lookups; each trap call is
 -- a function invocation). Values are exactly what the trap would return, so
 -- semantics are unchanged; the trap stays installed for anything new.
--- DISABLED 2025-11-24: 0e656c33 regression -- bulk raw keys change what
--- pairs(getfenv()) exposes; a VM integrity check flips and the boot enters
--- the junk storm. Bisecting.
-if false then
+-- RE-ENABLED 2025-11-24: the regression suspicion was disproven (0e656
+-- storms with and without prepop); hypothesis now is the opposite: the VM
+-- boot loop checksums pairs(getfenv()) and our trap-only S0 exposes ZERO
+-- keys, possibly keeping a verify loop from ever succeeding.
+do
   for k2, v2 in pairs(REALG) do
     if k2 == "loadstring" then
       rawset(S0, k2, loadstring_log)
