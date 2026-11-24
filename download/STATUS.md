@@ -1408,3 +1408,20 @@ sim: still 0-mismatch through step 2867 (session-24 state restored from origin).
   UCYPCW, VDOFDS, VRPTLZHP, UWRHND) then returns nil silently - the
   per-sample external-registry emulation is the next milestone before the
   remaining machine samples can run.
+
+### Session-26 triage (final): sample readiness matrix
+- Pipeline-ready (no external deps beyond the vector datatype): 289c2cb8
+  (1.62MB), 4945198c (503KB), 69fd577e (1.07MB), 917b1ddbe (397KB).
+- External-registry dependent: 392628e9 (43 registry globals - heavy),
+  2bc5f887/38f31a6f/413fc1f7/58e9c396/f44daa11 (vector-only: pipeline-ready
+  once vector is whitelisted - DONE).
+- 9eccab05: loadstring-wrapped IIFE tier (separate tooling).
+- OPEN ISSUE 1: 917b1ddbe round-0 - the prelude's __RUN BAILS on the source
+  (CAP1-RETURN 1 nil, FORCE counters zero) and the source runs raw where the
+  env-check anti-tamper fails (C done ok=false). Next session: diagnose why
+  the prelude declines this source (source scan / loadstring failure) - the
+  identical harness runs 5ae fine.
+- OPEN ISSUE 2: 392628e9 needs ~14+ external registry globals emulated (the
+  machine's env scan probes them by name; the G? marker list in the log is
+  the probe list).
+- All work committed through 9332c7f + this addendum.
