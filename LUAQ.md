@@ -258,3 +258,11 @@ session-3 structurer are inverted to natural control flow by
   the dispatcher semantics against the parsed-back structured code
   (21/21 equivalent) -- `scripts/luaq_validate_equiv.py`,
   `scripts/luaq_deflat_verify.py`.
+
+### Session 4b: expression recovery
+
+`scripts/luaq_postfuse.py` -> `work/luaq/recovered.luau`: short-circuit
+re-fusion (12 `and`/`or` sites, exact single-evaluation semantics) and
+numeric-for reconstruction (the attempt loop; guarded by a
+no-perturbation write check). Execution equivalence holds for all three
+artifacts (`renamed` / `deflattened` / `recovered`).

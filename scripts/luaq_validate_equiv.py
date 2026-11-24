@@ -18,6 +18,7 @@ import sys
 
 SRC_FLAT = 'work/luaq/renamed.luau'
 SRC_DEF = 'work/luaq/deflattened.luau'
+SRC_REC = 'work/luaq/recovered.luau'
 RUNNER = 'bin/luau'
 
 DRIVER = r'''
@@ -56,7 +57,8 @@ def run(path):
 
 def main():
     results = {}
-    for tag, src in (('flattened', SRC_FLAT), ('deflattened', SRC_DEF)):
+    for tag, src in (('flattened', SRC_FLAT), ('deflattened', SRC_DEF),
+                     ('recovered', SRC_REC)):
         text = open(src).read()
         # strip a trailing incomplete line guard
         if not text.endswith('\n'):
@@ -70,15 +72,21 @@ def main():
             print('   ', ln)
         if se.strip():
             print('    STDERR:', se.strip()[:500])
-    a, b = results['flattened'], results['deflattened']
-    if a[1] == b[1] and a[0] == b[0] == 0:
-        print('\nEQUIVALENCE: PASS (identical output, exit 0)')
+    base = results['flattened']
+    ok = base[0] == 0
+    for tag in ('deflattened', 'recovered'):
+        if results[tag] != base:
+            ok = False
+            print(f'\nMISMATCH: {tag} vs flattened')
+            for i, (x, y) in enumerate(zip(base[1].split('\n'),
+                                           results[tag][1].split('\n'))):
+                if x != y:
+                    print(f'  line {i+1}:\n    flat: {x!r}\n    {tag}: {y!r}')
+                    break
+            print('  exit codes:', base[0], results[tag][0])
+    if ok:
+        print('\nEQUIVALENCE: PASS (all three files identical output, exit 0)')
         return 0
-    print('\nEQUIVALENCE: FAIL')
-    for i, (x, y) in enumerate(zip(a[1].split('\n'), b[1].split('\n'))):
-        if x != y:
-            print(f'  line {i+1}:\n    flat: {x!r}\n    defl: {y!r}')
-    print('  exit codes:', a[0], b[0])
     return 1
 
 

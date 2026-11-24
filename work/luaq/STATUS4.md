@@ -132,3 +132,27 @@ python3 scripts/luaq_deflatten.py
 python3 scripts/luaq_validate_equiv.py
 python3 scripts/luaq_deflat_verify.py
 ```
+
+## Expression-level recovery (session 4b)
+
+`scripts/luaq_postfuse.py` applies two provably-local rewrites to the
+deflattened output, producing `work/luaq/recovered.luau` (2,778 lines):
+
+1. **Short-circuit re-fusion** (12 sites): `X = A; if not A then X = B
+   end` -> `X = A or B` and `X = A; if A then X = B end` ->
+   `X = A and B`. Exact by Lua semantics: A evaluates once in both
+   forms and a falsy A keeps its value in both forms. This restores the
+   source-level idioms: `const__19 = r11 and " (after 3 attempts)"`,
+   `tmp37 = tmp45 or "Luaq stream transport integrity"`,
+   `tmp11 = tmp14 and tmp14[r7]` (nil-safe access), `tmp8 = tmp19 or ""`.
+2. **Numeric-for reconstruction** (1 site): the canonical flattened
+   for-protocol (var/limit/step init + `S > 0 and V <= L or not (S > 0)
+   and V >= L` guard + trailing `V = V + S`) becomes
+   `for tmp27 = F.s(num_x), F.s(num__1), F.s(num_x) do` -- the
+   "after 3 attempts" retry loop. Only applied when the body writes
+   neither V, L nor S outside the increment (the one semantic
+   difference between the forms).
+
+`luaq_validate_equiv.py` now checks all three artifacts (renamed /
+deflattened / recovered) against the same driver: identical output,
+exit 0.
