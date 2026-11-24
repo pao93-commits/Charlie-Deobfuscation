@@ -1,0 +1,1 @@
+f not not(128<=N)then return 112,P,N,Q;else return 119,N,X,Q;end;end;end,v=function(q,b,N,Q,P,F,X,U,o)if P<=97 then if P<=96 then return 105,F+1,U,N,b;else local L=N-128;local i=(o-128)*128+(L+16384*b);return 133,F+3,U,i,b;end;elseif P<=98 then local o=U-128;local L=(Q-128)*128+16384*N+o;return 129,F+3,L,N,b;elseif P<=99 then local Q=q[89](X,2+F);return 128>Q and 141 or 33,F,U,Q

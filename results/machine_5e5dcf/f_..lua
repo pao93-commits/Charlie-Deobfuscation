@@ -1,0 +1,1 @@
+npack,[59]=string.byte,[8]=buffer.readf64,[30]=Color3.new,[37]=bit32.bor,S=function(q,b,N,Q,P,F,X,U,o,L,i,S)if o<=61 then if o<=60 then local n,y=i-128,(X-128)*128;local X=F*16384+(n+y);return 41,Q,S+3,N,X,F;else return 57,Q-128+128*S,2+U,N,i,F;end;elseif o<=62 then local X=q[89](P,1+S);return X<128 and 123 or 89,Q,S,N,i,X;elseif o<=63 then U[b]=L;return 92,Q,S,N,i,F;else

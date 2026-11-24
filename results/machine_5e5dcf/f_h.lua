@@ -1,0 +1,1 @@
+function(q,b,N,Q,P,F,X,U,o)if N<=127 then local N,L,i=F[4],F[1],F[3];local S,n=N+L,L<=0;N,L=S>=i,S<=i;i=n and N or not n and L;F[4]=S;if i then return 81,o,P,S;else return 36,o,P,U;end;else local N,F,L,i=q[89](Q,3+o),P-128,16384*(X-128),128*(b-128);local q=2097152*(N%128)+(L+(F+(N-N%128)*2097152))+i;return 37,4+o,q,U;end;end

@@ -1,0 +1,1 @@
+function(T,I,U,l,z,w,_)if I<=119 then local h=T[99](w,_+2);return 128<=h and 142 or 60,w,l,h,z;elseif I<=120 then local I=T[99](w,_);if I<128 then return 109,I,l,U,z;else return 130,w,l,U,I;end;else return 98,w,l+1,U,z;end;end

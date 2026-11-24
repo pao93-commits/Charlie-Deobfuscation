@@ -1,0 +1,1 @@
+function(T,I,U,l,z,w,_,h,j)if l<=28 then local l=T[99](I,2+h);return l>=128 and 31 or 14,U,w,l;else local I=T[99](z,3+U);local T,l,z,h,p=128*(w-128),2097152*(j-128),_-128,I%128*16384,I%128;local w=2097152*(I-p);p=T+(l+h+(z+w));return 18,4+U,p,_;end;end

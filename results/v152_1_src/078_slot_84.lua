@@ -1,0 +1,1 @@
+function(T,T,T,T,T,T,T)return function(T,I,I)local I=T[1];local U=T[2];return function()local T=1;while true do if T<=0 then return;else I[6][I[5]](U[6][U[5]]);T=0;end;end;end;end;end

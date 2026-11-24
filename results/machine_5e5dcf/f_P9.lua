@@ -1,0 +1,1 @@
+function(q,b,N,Q,P,F,X,U,o,L,i,S)if P<=21 then local P=(L*i+N)%256;local n=(L*P+N)%256;local y=(L*n+N)%256;local m,O,g=(N+L*y)%256,q.W9,n*256;O[i]=65536*y+(P+16777216*m)+g;q.T9[i]=m;return 27,b;else local q,P,L,i=(b-o)*614125,52200625*(F-41),(Q-41)*85,(U-41)*1;local b=P+L+(i+q+S);N[X]=b;return 2,b;end;end

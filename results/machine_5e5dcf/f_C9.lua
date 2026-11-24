@@ -1,0 +1,1 @@
+function(q,b,N,Q,P,F,X,U)if Q<=4 then local Q,o,L=N[2],N[4],N[3];local i,S=Q+o,o<=0;Q,o=i>=L,i<=L;L=S and Q or not S and o;N[2]=i;if L then return 34,U,i;else return 3,U,P;end;else local N=q[89](F,U+3);local q,Q,F,o=P-128,(X-128)*16384,128*(b-128),N%128*2097152;local b=2097152*(N-N%128)+(q+(o+(F+Q)));return 2,4+U,b;end;end

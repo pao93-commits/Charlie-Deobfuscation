@@ -1,0 +1,1 @@
+function(q,b,N,Q,P,F,X,U,o,L)if X<=29 then local i,S,n,y=q[89](b,3+F),U-128,(o-128)*16384,128*(N-128);local m=i%128*2097152+(n+(S+2097152*(i-i%128))+y);return 20,F+4,m,N;elseif X<=30 then local X=q[89](b,F+3);local q,b,i,S,n=N-128,16384*(L-128),(P-128)*128,2097152*(X%128),X%128;local P=(X-n)*2097152;n=i+q+(P+(S+b));return 31,4+F,U,n;else Q[o]=N;return 25,F,U,N;end;end

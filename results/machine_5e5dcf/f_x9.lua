@@ -1,0 +1,1 @@
+function(q,q,b,N,Q)local P,F,X=q-128,(N-128)*128,16384*b;N=F+P+X;return 12,3+Q,N;end
