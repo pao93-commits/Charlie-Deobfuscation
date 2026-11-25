@@ -62,6 +62,21 @@ def main():
     if sm is None:
         sys.exit("no machine-table call found in AST")
     t0 = sm["args"][0]
+    # entry method: the AstExprIndexName whose expr IS the machine call
+    # (e.g. setmetatable(M, {}):pW() -- entry 'pW'); samples vary (cO/n/JN/...)
+    _entry = ["cO"]
+    def _find_entry(x):
+        if isinstance(x, dict):
+            if x.get("type") == "AstExprIndexName" and x.get("expr") is sm \
+                    and x.get("op") == ":" and isinstance(x.get("index"), str):
+                _entry[0] = x["index"]
+            for v in x.values():
+                _find_entry(v)
+        elif isinstance(x, list):
+            for v in x:
+                _find_entry(v)
+    _find_entry(a)
+    entry = _entry[0]
     meta = sm["args"][1] if len(sm["args"]) > 1 else None
     items = item_frags(lines, t0)
     meta_body = ""
@@ -107,7 +122,13 @@ def main():
     sa("  elseif t == 'function' then return 'fn'")
     sa("  else return t end")
     sa("end")
+    sa("local function __serlong(x)")
+    sa("  local t = type(x)")
+    sa("  if t == 'string' then if #x <= 4000 then return 's:' .. x else return 's#' .. #x .. ':' .. string.sub(x, 1, 4000) end end")
+    sa("  return __ser(x)")
+    sa("end")
     sa("local M = {" + ",".join(items) + "}")
+    sa("-- entry method for this sample: %s (from AST)" % entry)
     if meta_body:
         sa("setmetatable(M, {" + meta_body + "})")
     else:
@@ -264,11 +285,13 @@ end
 print('\\0BOOT-START\\0')
 __CAP.SCRIPT_KEY = 'DEOB-KEY'
 __CAP.EXECUTING = nil
-local ok, payload = pcall(function() return M:cO() end)
+local ok, payload = pcall(function() return M:%s() end)
 print('\\0C done\\0 ok=' .. tostring(ok) .. ' payload=' .. __ser(payload) .. ' calls=' .. __CAPN .. ' reads=' .. __READN)
+if not ok then print('\\0C-ERR\\0' .. __serlong(payload)) end
 if ok and type(payload) == 'function' then
   local pok, perr = pcall(payload)
   print('\\0PAYLOAD\\0 ok=' .. tostring(pok) .. ' err=' .. __ser(perr) .. ' calls=' .. __CAPN .. ' reads=' .. __READN)
+  if not pok then print('\\0P-ERR\\0' .. __serlong(perr)) end
 end
 for b, inf in pairs(__BUFINFO) do
   local ok2, s = pcall(real100, b, 0, inf.size)
@@ -279,7 +302,7 @@ for b, inf in pairs(__BUFINFO) do
 end
 __dumpvm('post')
 print('\\0BOOT-DONE\\0')
-""")
+""" % entry)
     src = "\n".join(S) + "\n"
 
     prelude = open(PRELUDE, encoding="latin1").read()
