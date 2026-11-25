@@ -1,4 +1,7 @@
-skills/
+# local skill installs stay out of the repo, EXCEPT the maintained
+# skills/deobf/ fork of memcpython/deobf (see skills/deobf/SKILL.md)
+skills/*
+!skills/deobf/
 node_modules/
 .env
 .env.*
