@@ -1,0 +1,23 @@
+v14.9 SELF-DEOBFUSCATION LIFECYCLE RECORD: ab0cc948f848bf0c.lua (2244873B)
+runner: scripts/v148_make_runner.py probe mode (V149_RETURN_RESULTS=1)
+executor: bin/luau --codegen (repo patched Luau CLI), unattended
+
+loadstring protocol (self-deob sequence):
+  loadstring#1 len=2244873 name==sample ok=true
+  loadstring#2 len=-1 name=nil ok=false
+  loadstring#2 len=5 name=nil ok=false
+  loadstring#3 len=28 name=nil ok=false
+  loadstring#4 len=100755 name=Luraph   ok=true
+
+VERIFICATION: loadstring#4 = the deobfuscated VM payload, len=100755, name='Luraph'
+deob chunk committed at work/v149/deob_out/ab0cc948f848bf0c_deob_chunk.lua (100755 bytes,
+byte-exact extraction, len == declared loadstring len; entry :Z(); passes
+bin/luau-ast syntax check)
+
+UNATTENDED VALIDATION: PASS -- single command scripts/v149_unattended_check.py
+stage1 DEOB-OK (100755B) + stage2 BOOT-OK (vm finished: [runner] vm finished ok=true err=function: 0x0000564c5f8d98b0)
+
+post-deob VM phase: boot+deserialize BOUNDED and completes; entry returns the
+program entry function; post-entry program phase = junk-padding storm
+(constant-arg multi-10M-call phase, flat RSS) -- same livelock class as the
+v14.8 round (work/v148/STATUS.md 'The storm').
