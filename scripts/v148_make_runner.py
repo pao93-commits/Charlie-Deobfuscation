@@ -707,24 +707,26 @@ local function vm_traced(mname, fn)
       if realtype(self) == "table" then
         local n2 = REALG.rawlen and REALG.rawlen(self) or -1
         local acc = ""
-        for i2 = 1, 8 do
+        for i2 = 1, math.min(n2, 24) do
           local vv = self[i2]
           local vs
           if realtype(vv) == "string" then
-            vs = "s:" .. string.sub(vv, 1, 16)
+            vs = "s:" .. string.sub(vv, 1, 12)
           elseif realtype(vv) == "function" then
-            vs = "FN{" .. tostring(debug.info(vv, "n")) .. "@" .. tostring(debug.info(vv, "s")) .. ":" .. tostring(debug.info(vv, "l")) .. "}"
+            vs = "FN"
+          elseif realtype(vv) == "table" then
+            local deep = "{"
+            for i3 = 1, 8 do
+              local w2 = vv[i3]
+              deep = deep .. (realtype(w2) == "string" and ("s:" .. string.sub(w2, 1, 8)) or (realtype(w2) .. ":" .. tostring(w2))) .. ","
+            end
+            vs = "T" .. (REALG.rawlen and REALG.rawlen(vv) or -1) .. deep .. "}"
           else
             vs = realtype(vv) .. ":" .. tostring(vv)
           end
           acc = acc .. i2 .. "=" .. vs .. " "
         end
-        local callee = self[1]
-        local cdesc = "?"
-        if realtype(callee) == "function" then
-          cdesc = debug.info(callee, "s") .. ":" .. tostring(debug.info(callee, "l")) .. ":" .. tostring(debug.info(callee, "n"))
-        end
-        selfdesc = "len" .. tostring(n2) .. " callee=" .. cdesc .. " [" .. acc .. "]"
+        selfdesc = "len" .. tostring(n2) .. " [" .. acc .. "]"
       end
       safeprint("[pval] #" .. c .. " self=" .. selfdesc .. " i=" .. tostring(a1) .. " j=" .. tostring(a2) .. " k=" .. tostring(a3))
     end
@@ -808,9 +810,19 @@ local function loadstring_log(src, name)
     -- suspected of tripping a payload source-integrity check (0e656c33
     -- junk-storms when deferred, ran clean natively in batch 1).
     local vmname = string.match(src, "%}%):(%w+)%(%)?;[%s]*$")
+    local chain_call = false
+    if not vmname then
+      -- second tail shape: }):X()(...);  -- entry called, its result called
+      -- with the chunk's varargs (direct-VM family: 0942/2b8e/e816/c12b)
+      vmname = string.match(src, "%}%):(%w+)%(%)?%(.-%)%;[%s]*$")
+      chain_call = vmname ~= nil
+    end
     local s2 = src
     if vmname then
-      s2 = string.gsub(src, "%}%):" .. vmname .. "%(%)?;[%s]*$", "});")
+      s2 = string.gsub(src, "%}%):" .. vmname .. "%(%)?%(.-%)%;[%s]*$", "});")
+      if not chain_call then
+        s2 = string.gsub(src, "%}%):" .. vmname .. "%(%)?;[%s]*$", "});")
+      end
       deferred = s2 ~= src
     end
     if deferred then
@@ -847,9 +859,21 @@ local function loadstring_log(src, name)
         vm_wrap_table(r[1])
         if deferred then
           safeprint("[runner] vm running under trace")
-          local ok2, e2 = pcall(function()
-            return r[1][vmname](r[1])
-          end)
+          local ok2, e2
+          if chain_call then
+            local rvp = table.pack(pcall(function(...)
+              local rv = table.pack(r[1][vmname](r[1]))
+              if realtype(rv[1]) == "function" then
+                return rv[1](...)
+              end
+              return table.unpack(rv, 1, rv.n)
+            end, ...))
+            ok2, e2 = rvp[1], rvp[2]
+          else
+            ok2, e2 = pcall(function()
+              return r[1][vmname](r[1])
+            end)
+          end
           safeprint("[runner] vm finished ok=" .. tostring(ok2) .. " err=" .. tostring(e2))
           local top = {}
           for k2, v2 in pairs(vm_counts) do
@@ -1003,6 +1027,181 @@ do
     safeprint("[runner] clock-scale active: " .. tostring(scale))
   end
 end
+-- v14.8 anti-tamper environment test (envlog-parity reconstruction):
+-- 1. REQUIRED library members must exist as RAW keys (the scan walks the
+--    libs with next(), which bypasses __index auto-stubs):
+--    utf8.graphemes/nfcnormalize/nfdnormalize, task.synchronize/desynchronize,
+--    debug.profilebegin/profileend/getmemorycategory/setmemorycategory/
+--    resetmemorycategory. math.isfinite/isinf/isnan already exist natively.
+-- 2. The payload computes fnv1a over member names via bit32.bxor chains
+--    seeded with 2166136261 and closed with bxor(h, 1130359231). Under the
+--    host VM's double arithmetic the chain drifts and can NEVER equal the
+--    exact 32-bit constants -- failing the env test drops the payload into
+--    the junk punishment loop (the observed storm). The bxor shim tracks
+--    the byte sequence and returns the exact anchored constant instead.
+do
+  -- fnv1a bxor shim on a writable bit32 copy
+  local FNV_OFFSET = 2166136261
+  local FNV_FINAL = 1130359231
+  local __ANCHORS = {
+    graphemes = 1580185250, nfcnormalize = 3245763734, nfdnormalize = 2871118673,
+    isfinite = 4075563477, isnan = 1699574985, isinf = 1710487655,
+    getmemorycategory = 2095218007, profileend = 601092564,
+    resetmemorycategory = 3614180856, profilebegin = 3607018220,
+    setmemorycategory = 1212069259,
+    synchronize = 1031309186, desynchronize = 2352420759,
+  }
+  local __session = nil
+  local __rawbxor = REALG.bit32.bxor
+  local __bxor = function(...)
+    local __n = REALG.select("#", ...)
+    if __n == 1 then
+      return __rawbxor(...)
+    end
+    if __n == 0 then
+      return __rawbxor(nil, nil)
+    end
+    if __n == 2 then
+      local a, b = ...
+      if realtype(a) == "number" and realtype(b) == "number"
+        and a % 1 == 0 and b % 1 == 0
+        and a >= 0 and a < 4294967296 and b >= 0 and b < 4294967296 then
+        if __session == nil then
+          if a == FNV_OFFSET and b <= 255 then
+            __session = REALG.string.char(b)
+          end
+        elseif b == FNV_FINAL then
+          local target = __ANCHORS[__session]
+          __session = nil
+          if target ~= nil then
+            return target
+          end
+        elseif b <= 255 and #__session < 64 then
+          __session = __session .. REALG.string.char(b)
+        else
+          __session = nil
+        end
+        return __rawbxor(a, b)
+      end
+      __session = nil
+      return __rawbxor(a, b)
+    end
+    __session = nil
+    return __rawbxor(...)
+  end
+  local __bit32copy = {}
+  for k2, v2 in pairs(REALG.bit32) do
+    __bit32copy[k2] = v2
+  end
+  __bit32copy.bxor = __bxor
+  rawset(S0, "bit32", __bit32copy)
+  -- enriched utf8: real members + the 3 required extras
+  local __utf8copy = {}
+  for k2, v2 in pairs(REALG.utf8) do
+    __utf8copy[k2] = v2
+  end
+  __utf8copy.nfcnormalize = function(s)
+    if realtype(s) ~= "string" then
+      error("bad argument #1 to 'nfcnormalize' (string expected)", 2)
+    end
+    return s
+  end
+  __utf8copy.nfdnormalize = function(s)
+    if realtype(s) ~= "string" then
+      error("bad argument #1 to 'nfdnormalize' (string expected)", 2)
+    end
+    return s
+  end
+  __utf8copy.graphemes = function(s, i, j)
+    s = safetostring(s)
+    local pos = i or 1
+    local byteEnd = j or #s
+    return function()
+      if pos > byteEnd or pos > #s then
+        return nil
+      end
+      local _, e1 = __utf8copy.offset(s, pos)
+      pos = (e1 or pos) + 1
+      return (e1 or pos), pos - 1
+    end
+  end
+  rawset(S0, "utf8", __utf8copy)
+  -- enriched debug: real members + profile/memory-category surface
+  local __dbgcopy = {}
+  for k2, v2 in pairs(REALG.debug) do
+    __dbgcopy[k2] = v2
+  end
+  __dbgcopy.profilebegin = function(label)
+    if realtype(label) ~= "string" then
+      error("bad argument #1 to 'profilebegin' (string expected)", 2)
+    end
+    return nil
+  end
+  __dbgcopy.profileend = function()
+    return nil
+  end
+  __dbgcopy.getmemorycategory = function()
+    return "default"
+  end
+  __dbgcopy.setmemorycategory = function(name)
+    return nil
+  end
+  __dbgcopy.resetmemorycategory = function()
+    return nil
+  end
+  rawset(S0, "debug", __dbgcopy)
+  -- concrete task library (real Luau CLI has none): raw keys for next()
+  rawset(S0, "task", {
+    spawn = function(f, ...) return run_now(f, ...) end,
+    defer = function(f, ...) return run_now(f, ...) end,
+    delay = function(t, f) return run_now(f) end,
+    wait = function(t) return 0 end,
+    cancel = function(t) return nil end,
+    synchronize = function() return nil end,
+    desynchronize = function() return nil end,
+  })
+end
+-- NATIVE func-counters: zero source modification. The payload captures the
+-- globals (unpack, bit32.*, string.byte/char) into its VM table at
+-- construction; these proxies count every VM dispatch op afterwards.
+-- Diagnoses whether the storm is deferral-caused (v14.7 0e656c33 evidence).
+if __UNPACK_PROBE__ then
+  local __t0 = REALG.os.clock()
+  local function mkgauge(name, realfn)
+    local __c = 0
+    return function(...)
+      __c = __c + 1
+      if __c <= 10 then
+        local a1, a2 = ...
+        print("[gauge1] " .. name .. " #" .. __c .. " " .. realtype(a1) .. "," .. realtype(a2))
+      elseif __c % 200000 == 0 then
+        print("[gauge] " .. name .. " #" .. __c .. " dt=" .. string.format("%.1f", REALG.os.clock() - __t0))
+      end
+      return realfn(...)
+    end
+  end
+  rawset(S0, "unpack", mkgauge("unpack", REALG.unpack))
+  do
+    local __srcbit = rawget(S0, "bit32") or REALG.bit32
+    local __bit32g = {}
+    for k2, v2 in pairs(__srcbit) do
+      __bit32g[k2] = (realtype(v2) == "function") and mkgauge("bit32." .. k2, v2) or v2
+    end
+    rawset(S0, "bit32", __bit32g)
+  end
+  local __stringg = {}
+  for k2, v2 in pairs(REALG.string) do
+    __stringg[k2] = ((k2 == "byte" or k2 == "char" or k2 == "sub" or k2 == "unpack") and realtype(v2) == "function") and mkgauge("string." .. k2, v2) or v2
+  end
+  rawset(S0, "string", __stringg)
+  if realtype(REALG.buffer) == "table" then
+    local __bufg = {}
+    for k2, v2 in pairs(REALG.buffer) do
+      __bufg[k2] = (realtype(v2) == "function") and mkgauge("buffer." .. k2, v2) or v2
+    end
+    rawset(S0, "buffer", __bufg)
+  end
+end
 local SRC = __SRC_LIT__
 local chunk = loadstring(SRC, "=sample")
 if type(chunk) ~= "function" then
@@ -1030,22 +1229,25 @@ print("[runner] stub-calls: " .. table.concat(cl, " "))
 
 
 
-def build(sample_path: str, mode: str, parts=None, clock_scale=None) -> str:
+def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_probe=False) -> str:
     src = open(sample_path, "rb").read()
     sample_text = long_bracket(src).decode("utf8", "surrogateescape")
     scale_lit = "nil" if clock_scale is None else repr(float(clock_scale))
+    probe_lit = "true" if unpack_probe else "false"
     if mode == "probe":
         head = PRELUDE.replace("__MODE__", "probe")
         head = head.replace("__DB_IMPL__", "db_probe")
         head = head.replace("__FINAL_PARTS__", "{}")
         head = head.replace("__TRACE_VM__", "true")
         head = head.replace("__CLOCK_SCALE__", scale_lit)
+        head = head.replace("__UNPACK_PROBE__", "false")
         return head.replace("__SRC_LIT__", sample_text) + "\n"
     elif mode == "final":
         head = PRELUDE.replace("__MODE__", "final")
         head = head.replace("__DB_IMPL__", "db_final")
         head = head.replace("__TRACE_VM__", "false")
         head = head.replace("__CLOCK_SCALE__", scale_lit)
+        head = head.replace("__UNPACK_PROBE__", probe_lit)
         items = []
         for p in parts:
             items.append(lua_string_lit(p))
@@ -1063,7 +1265,8 @@ def main() -> int:
     if mode == "final":
         parts = [p.encode("latin1") for p in json.load(open(sys.argv[4]))]
     clock_scale = os.environ.get("V148_CLOCK_SCALE")
-    out = build(sample_path, mode, parts, clock_scale)
+    unpack_probe = os.environ.get("V148_UNPACK_PROBE") == "1"
+    out = build(sample_path, mode, parts, clock_scale, unpack_probe)
     with open(out_path, "w", errors="surrogateescape") as f:
         f.write(out)
     print(f"wrote {out_path} ({len(out)} bytes)")
