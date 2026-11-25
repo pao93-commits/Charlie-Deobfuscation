@@ -59,6 +59,7 @@ local safetostring = REALG.tostring
 local safepcall = REALG.pcall
 local saferawset = REALG.rawset
 local REPORT = { globals = {}, calls = {} }
+local RETURN_RESULTS = __RETURN_RESULTS__
 local PROBE_N = 0
 local TRACE_VM = __TRACE_VM__
 local FINAL_PARTS = __FINAL_PARTS__
@@ -860,8 +861,9 @@ local function loadstring_log(src, name)
         if deferred then
           safeprint("[runner] vm running under trace")
           local ok2, e2
+          local rvp
           if chain_call then
-            local rvp = table.pack(pcall(function(...)
+            rvp = table.pack(pcall(function(...)
               local rv = table.pack(r[1][vmname](r[1]))
               if realtype(rv[1]) == "function" then
                 return rv[1](...)
@@ -870,9 +872,10 @@ local function loadstring_log(src, name)
             end, ...))
             ok2, e2 = rvp[1], rvp[2]
           else
-            ok2, e2 = pcall(function()
+            rvp = table.pack(pcall(function()
               return r[1][vmname](r[1])
-            end)
+            end))
+            ok2, e2 = rvp[1], rvp[2]
           end
           safeprint("[runner] vm finished ok=" .. tostring(ok2) .. " err=" .. tostring(e2))
           local top = {}
@@ -881,6 +884,14 @@ local function loadstring_log(src, name)
           end
           table.sort(top)
           safeprint("[runner] vm-calls: " .. table.concat(top, " "))
+          -- v14.9+: the entry method (e.g. :C()) may RUN the whole VM phase
+          -- (bounded) and RETURN the program's next phase (a function) -- the
+          -- sample's outer chain (end)()(...); then calls it. Returning nil
+          -- here breaks that chain (attempt to call nil). When
+          -- RETURN_RESULTS is set, forward the entry call's results instead.
+          if RETURN_RESULTS and rvp and rvp[1] then
+            return table.unpack(rvp, 2, rvp.n)
+          end
           return nil
         end
       end
@@ -1233,6 +1244,7 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
     src = open(sample_path, "rb").read()
     sample_text = long_bracket(src).decode("utf8", "surrogateescape")
     scale_lit = "nil" if clock_scale is None else repr(float(clock_scale))
+    return_results = "true" if os.environ.get("V149_RETURN_RESULTS") == "1" else "false"
     probe_lit = "true" if unpack_probe else "false"
     if mode == "probe":
         head = PRELUDE.replace("__MODE__", "probe")
@@ -1241,6 +1253,7 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = head.replace("__TRACE_VM__", "true")
         head = head.replace("__CLOCK_SCALE__", scale_lit)
         head = head.replace("__UNPACK_PROBE__", "false")
+        head = head.replace("__RETURN_RESULTS__", return_results)
         return head.replace("__SRC_LIT__", sample_text) + "\n"
     elif mode == "final":
         head = PRELUDE.replace("__MODE__", "final")
@@ -1248,6 +1261,7 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = head.replace("__TRACE_VM__", "false")
         head = head.replace("__CLOCK_SCALE__", scale_lit)
         head = head.replace("__UNPACK_PROBE__", probe_lit)
+        head = head.replace("__RETURN_RESULTS__", return_results)
         items = []
         for p in parts:
             items.append(lua_string_lit(p))
