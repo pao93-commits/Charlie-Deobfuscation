@@ -1,0 +1,9 @@
+sample: 432ae3a81cc0f92b (1118130 bytes)
+run: bin/luau --codegen probe, 545s window, exit=-1
+loadstrings observed: [('1', '1118130', '=sample', 'true')]
+vm boot: ['[runner] vm-entry deferred for tracing (entry=O)', '[runner] vm-table wrapped', '[runner] vm running under trace']
+wrapped method count: 175
+vm TOTAL heartbeats: 208
+last heartbeat: TOTAL #208000000 t=4184.8
+hot methods: K=55380285 Fz=47619332 g=352649 w=
+finished: []
