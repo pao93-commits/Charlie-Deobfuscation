@@ -13,7 +13,7 @@ import json
 import os
 import sys
 
-PRELUDE = "/home/z/my-project/Charlie-Deobfuscation/work/v150/js_prelude.luau"
+PRELUDE = "/tmp/charlie/work/v150/js_prelude.luau"
 
 
 def item_frags(lines, tbl):
@@ -39,8 +39,27 @@ def main():
     with open(sample, encoding="latin1") as f:
         lines = f.read().split("\n")
     a = json.load(open(ast_path))
-    e = a["root"]["body"][0]["list"][0]
-    sm = e["func"]["func"]["expr"]
+    # find the machine-table call generically: the AstExprCall whose args[0]
+    # is an AstExprTable with the most items (v15.0 shapes vary -- 9eccab05
+    # wraps the machine call in an extra IIFE layer).
+    _best = [None, -1]
+    def _scan(x):
+        if isinstance(x, dict):
+            if x.get("type") == "AstExprCall" and x.get("args"):
+                a0 = x["args"][0]
+                if isinstance(a0, dict) and a0.get("type") == "AstExprTable":
+                    n = len(a0.get("items", []))
+                    if n > _best[1]:
+                        _best[0], _best[1] = x, n
+            for v in x.values():
+                _scan(v)
+        elif isinstance(x, list):
+            for v in x:
+                _scan(v)
+    _scan(a)
+    sm = _best[0]
+    if sm is None:
+        sys.exit("no machine-table call found in AST")
     t0 = sm["args"][0]
     meta = sm["args"][1] if len(sm["args"]) > 1 else None
     items = item_frags(lines, t0)
