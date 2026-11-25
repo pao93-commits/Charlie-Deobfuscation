@@ -53,7 +53,32 @@ end
 
 print("\0MINRUN-BEGIN\0")
 local ok, err = pcall(function()
-    local env = setmetatable({ loadstring = wrappedLS }, { __index = _G })
+    -- minimal Roblox-global shims: v15.0 machine tables read Vector2.new /
+    -- Vector3.new / vector.create / typeof at construction time; plain Luau
+    -- has none of them. The engine sim phase provides the full surface.
+    -- Unknown-global reads are logged (ENVPROBE) so every executor global
+    -- the machine probes surfaces in one run.
+    local env = setmetatable({
+        loadstring = wrappedLS,
+        Vector2 = { new = function(x, y) return { X = x, Y = y } end },
+        Vector3 = { new = function(x, y, z) return { X = x, Y = y, Z = z } end },
+        vector = { create = function(x, y, z) return { X = x, Y = y, Z = z } end },
+        typeof = function(v) return realTYPE(v) end,
+        task = {
+            cancel = function() end,
+            defer = function(f, ...) return coroutine.create(f) end,
+            spawn = function(f, ...) return coroutine.create(f) end,
+            delay = function(_, f, ...) return coroutine.create(f) end,
+            wait = function() return 0.03 end,
+        },
+    }, {
+        __index = function(_, k)
+            local v = _G[k]
+            if v ~= nil then return v end
+            print("\0ENVPROBE\0" .. tostring(k))
+            return nil
+        end,
+    })
     local chunk = assert(realLS(SAMPLE_SRC, "=sample"))
     setfenv(chunk, env)
     return chunk()
