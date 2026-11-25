@@ -150,7 +150,8 @@ def main():
         sa("""
 local __BUFOPN, __BUFOPLIMIT = 0, 120000
 local __REALBUF = {}
-local __NUMSLOTS = {125, 92, 100, 74, 33, 63, 30, 18, 88, 87, 54, 113, 29, 89, 123, 22, 63}
+local __NUMSLOTS = {125, 92, 100, 74, 33, 63, 30, 18, 88, 87, 54, 113, 29, 89, 123, 22, 105}
+local __LOADSTRING_SLOT = nil
 local function __blog(s)
   __BUFOPN = __BUFOPN + 1
   if __BUFOPN <= __BUFOPLIMIT then print(s) end
@@ -164,6 +165,30 @@ for _, nk in ipairs(__NUMSLOTS) do
       local n = select('#', ...)
       local r = table.pack(real(...))
       local a1, a2, a3 = ...
+      if nk == 105 and n >= 1 and type(a1) == 'string' and #a1 >= 1024 then
+        -- the machine's loadstring slot: harvest the deobfuscated VM payload
+        print('\\0PAYLOAD-SRC\\0len=' .. #a1)
+        print('\\0PAYLOAD-HEX\\0' .. __hex(a1))
+        local f0 = r[1]
+        if type(f0) == 'function' then
+          -- proxy: capture the bytecode-buffer vararg the machine passes,
+          -- then run the payload normally (VM boots in this engine run)
+          r[1] = function(...)
+            local pn = select('#', ...)
+            print('\\0PAYLOAD-CALL\\0n=' .. pn)
+            for pi = 1, pn do
+              local pv = select(pi, ...)
+              if type(pv) == 'buffer' then
+                print('\\0PAYLOAD-BUF\\0i=' .. pi .. ' len=' .. buffer.len(pv))
+                print('\\0PAYLOAD-BUFHEX\\0' .. __hex(buffer.tostring(pv)))
+              else
+                print('\\0PAYLOAD-ARG\\0i=' .. pi .. ' type=' .. type(pv))
+              end
+            end
+            return f0(...)
+          end
+        end
+      end
       if n >= 1 and type(a1) == 'number' and type(r[1]) == 'buffer' and __BUFINFO[r[1]] == nil then
         __BUFSEQ = __BUFSEQ + 1
         __BUFINFO[r[1]] = {id = __BUFSEQ, size = a1, tag = 'slot' .. nk}
@@ -184,27 +209,37 @@ for _, nk in ipairs(__NUMSLOTS) do
 end
 local real100 = __REALBUF[100]
 """)
-    # named handler wrappers
+    # named handler wrappers -- SWAP-AFTER-N: v15.0's 281-member machines run
+    # their deserialize as a TAIL-RECURSIVE state machine (kQ/KQ/GQ/IQ/CQ/xn/Zn
+    # cycle, tens of thousands of hops). A logging wrapper that collects
+    # results into a table breaks every tail call, turning the machine's
+    # flat-tail chain into a ~250k-deep recursion that dies with "C stack
+    # overflow". Each named member therefore logs its first 3000 calls, then
+    # the wrapper PERMANENTLY swaps itself out for the real function so all
+    # further calls (dynamic member reads re-resolve M[k] every hop) are
+    # direct and tail calls stay tail calls.
     if not BARE:
         sa("""
-local __NAMES = {}
+local __NCALL, __NLOGN, __NLOGLIMIT = {}, 0, 100000
 for k, val in pairs(M) do
   if type(k) == 'string' and type(val) == 'function' and k ~= 'X' and k ~= 'cO' and k ~= 'F0' and k ~= 'w0' and k ~= 'j0' then
-    __NAMES[k] = true
-  end
-end
-for k in pairs(__NAMES) do
-  local real = M[k]
-  M[k] = function(v, ...)
-    __ck()
-    local r = {real(v, ...)}
-    local as, rs = {}, {}
-    for i = 1, select('#', ...) do as[i] = __ser((select(i, ...))) end
-    for i = 1, #r do rs[i] = __ser(r[i]) end
-    if __CAPN <= 250000 then
+    local real = val
+    M[k] = function(v, ...)
+      local nc = (__NCALL[k] or 0) + 1
+      __NCALL[k] = nc
+      __ck()
+      if nc > 3000 or __NLOGN >= __NLOGLIMIT then
+        M[k] = real
+        return real(v, ...)
+      end
+      __NLOGN = __NLOGN + 1
+      local r = {real(v, ...)}
+      local as, rs = {}, {}
+      for i = 1, select('#', ...) do as[i] = __ser((select(i, ...))) end
+      for i = 1, #r do rs[i] = __ser(r[i]) end
       print('\\0CALL\\0' .. k .. '|' .. table.concat(as, ',') .. '|' .. table.concat(rs, ','))
+      return table.unpack(r)
     end
-    return table.unpack(r)
   end
 end
 """)
