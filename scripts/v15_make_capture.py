@@ -102,6 +102,7 @@ def main():
     sa("  if __READN >= __READLIMIT then error('READ-LIMIT', 0) end")
     sa("end")
     sa("local function __hex(s, cap)")
+    sa("  if type(s) ~= 'string' then return '<' .. type(s) .. '>' end")
     sa("  local n = #s; cap = cap or n; if cap > n then cap = n end")
     sa("  local t = {}")
     sa("  for i = 1, cap do t[i] = string.format('%02x', string.byte(s, i)) end")
@@ -129,45 +130,63 @@ def main():
     sa("end")
     sa("local M = {" + ",".join(items) + "}")
     sa("-- entry method for this sample: %s (from AST)" % entry)
+    BARE = os.environ.get("V150_BARE") == "1"
     if meta_body:
         sa("setmetatable(M, {" + meta_body + "})")
     else:
         sa("setmetatable(M, {})")
-    # buffer wrappers
-    sa("""
-local real125, real92, real100, real74, real33 = M[125], M[92], M[100], M[74], M[33]
-local real63, real30, real18, real88, real87 = M[63], M[30], M[18], M[88], M[87]
-local real54, real113, real29, real89, real123, real22 = M[54], M[113], M[29], M[89], M[123], M[22]
-M[125] = function(n) __ck(); __BUFSEQ = __BUFSEQ + 1; local b = real125(n); __BUFINFO[b] = {id = __BUFSEQ, size = n, tag = 'create'}; print('\\0BUFCREATE\\0id=' .. __BUFSEQ .. ' size=' .. tostring(n)); return b end
-M[92] = function(s) __ck(); __BUFSEQ = __BUFSEQ + 1; local b = real92(s); __BUFINFO[b] = {id = __BUFSEQ, size = #s, tag = 'fromstring'}; print('\\0BUF92\\0id=' .. __BUFSEQ .. ' len=' .. #s); print('\\0BUF92HEX\\0' .. __hex(s)); return b end
-M[74] = function(a, b2, c, d, e) __ck(); print('\\0BUFCOPY\\0dst=B' .. tostring(__bufid(a)) .. ' dpos=' .. tostring(b2) .. ' src=B' .. tostring(__bufid(c)) .. ' spos=' .. tostring(d) .. ' count=' .. tostring(e)); return real74(a, b2, c, d, e) end
-M[33] = function(a, b2, c, d) __ckr(); print('\\0BUFFILL\\0dst=B' .. tostring(__bufid(a)) .. ' pos=' .. tostring(b2) .. ' val=' .. tostring(c) .. ' count=' .. tostring(d)); return real33(a, b2, c, d) end
-local function __R(slot)
-  return function(b, pos)
-    __ckr()
-    local v = slot(b, pos)
-    if __READN <= __READLIMIT then print('\\0RD\\0B' .. tostring(__bufid(b)) .. '@' .. tostring(pos) .. '=' .. tostring(v)) end
-    return v
+    # buffer wrappers -- VARIADIC pass-through: v15.0 slot maps are
+    # per-sample (slot numbers + arg counts differ from v14.9), so
+    # fixed-arity wrappers truncated calls and killed boot. Every numeric
+    # slot wrapper now forwards ALL args and ALL returns; logging is
+    # best-effort and capped so semantics can never change.
+    # V150_BARE=1 skips ALL source-level instrumentation (wrapper overhead
+    # is ~10-20x on hot loops; bare mode answers "is boot inherently
+    # bounded?" and relies on ENGINE-side capture: loadstring protocol +
+    # STRINGS envlog).
+    if BARE:
+        sa("local real100 = M[100]")
+    else:
+        sa("""
+local __BUFOPN, __BUFOPLIMIT = 0, 120000
+local __REALBUF = {}
+local __NUMSLOTS = {125, 92, 100, 74, 33, 63, 30, 18, 88, 87, 54, 113, 29, 89, 123, 22, 63}
+local function __blog(s)
+  __BUFOPN = __BUFOPN + 1
+  if __BUFOPN <= __BUFOPLIMIT then print(s) end
+end
+for _, nk in ipairs(__NUMSLOTS) do
+  local real = M[nk]
+  if type(real) == 'function' and __REALBUF[nk] == nil then
+    __REALBUF[nk] = real
+    M[nk] = function(...)
+      __ck()
+      local n = select('#', ...)
+      local r = table.pack(real(...))
+      local a1, a2, a3 = ...
+      if n >= 1 and type(a1) == 'number' and type(r[1]) == 'buffer' and __BUFINFO[r[1]] == nil then
+        __BUFSEQ = __BUFSEQ + 1
+        __BUFINFO[r[1]] = {id = __BUFSEQ, size = a1, tag = 'slot' .. nk}
+        __blog('\\0BUFNEW\\0slot=' .. nk .. ' id=' .. __BUFSEQ .. ' size=' .. tostring(a1))
+      elseif n >= 1 and type(a1) == 'string' and type(r[1]) == 'buffer' and __BUFINFO[r[1]] == nil then
+        __BUFSEQ = __BUFSEQ + 1
+        __BUFINFO[r[1]] = {id = __BUFSEQ, size = #a1, tag = 'slot' .. nk .. 'fs'}
+        __blog('\\0BUFNEW\\0slot=' .. nk .. ' id=' .. __BUFSEQ .. ' len=' .. #a1)
+        __blog('\\0BUFNEWHEX\\0' .. __hex(a1))
+      elseif n >= 1 and type(a1) == 'buffer' then
+        __blog('\\0BUFOP\\0slot=' .. nk .. ' b=B' .. tostring(__bufid(a1)) .. ' p=' .. __ser(a2) .. ' a3=' .. __ser(a3) .. ' args=' .. n .. ' r0=' .. __ser(r[1]))
+      else
+        __blog('\\0BUFOP\\0slot=' .. nk .. ' args=' .. n .. ' a1=' .. __ser(a1) .. ' r0=' .. __ser(r[1]))
+      end
+      return table.unpack(r, 1, r.n)
+    end
   end
 end
-M[18] = __R(real18)
-M[88] = __R(real88)
-M[87] = __R(real87)
-M[54] = __R(real54)
-M[113] = __R(real113)
-M[29] = function(b, pos, n) __ckr(); local v = real29(b, pos, n); if __READN <= __READLIMIT then print('\\0RDS\\0B' .. tostring(__bufid(b)) .. '@' .. tostring(pos) .. ' n=' .. tostring(n) .. ' v=' .. __hex(v, 128)) end; return v end
-local function __W(slot, w)
-  return function(b, pos, val)
-    __ckr()
-    print('\\0WR\\0B' .. tostring(__bufid(b)) .. '@' .. tostring(pos) .. '=' .. tostring(val) .. ' w' .. w)
-    return slot(b, pos, val)
-  end
-end
-M[63] = __W(real63, 8)
-M[30] = __W(real30, 32)
+local real100 = __REALBUF[100]
 """)
     # named handler wrappers
-    sa("""
+    if not BARE:
+        sa("""
 local __NAMES = {}
 for k, val in pairs(M) do
   if type(k) == 'string' and type(val) == 'function' and k ~= 'X' and k ~= 'cO' and k ~= 'F0' and k ~= 'w0' and k ~= 'j0' then
@@ -190,7 +209,8 @@ for k in pairs(__NAMES) do
 end
 """)
     # X wrapper with array proxies
-    sa("""
+    if not BARE:
+        sa("""
 local __realX = M.X
 M.X = function(v, a, b2)
   __ck()
@@ -222,7 +242,7 @@ M.X = function(v, a, b2)
   return table.unpack(r)
 end
 """)
-    # numeric slot wrappers + VM state dumps
+    # VM state dumps (dumpvm fn always defined; slot wrappers only when not BARE)
     sa("""
 local __VMG = nil
 local function __dumpvm(tag)
@@ -252,11 +272,15 @@ local function __dumpvm(tag)
   end
   print('\\0VMSTATE\\0end-' .. tag)
 end
+""")
+    if not BARE:
+        sa("""
 for _, nk in ipairs({0, 50, 95, 101}) do
   local real = M[nk]
   if type(real) == 'function' then
-    M[nk] = function(v, a1, a2, a3, a4, a5)
+    M[nk] = function(v, ...)
       __ck()
+      local a1, a2, a3 = ...
       if nk == 50 and type(a3) == 'table' then
         __VMG = a3
         __dumpvm('pre')
@@ -275,7 +299,7 @@ for _, nk in ipairs({0, 50, 95, 101}) do
           end
         end
       end
-      return real(v, a1, a2, a3, a4, a5)
+      return real(v, ...)
     end
   end
 end
@@ -295,7 +319,7 @@ if ok and type(payload) == 'function' then
 end
 for b, inf in pairs(__BUFINFO) do
   local ok2, s = pcall(real100, b, 0, inf.size)
-  if ok2 then
+  if ok2 and type(s) == 'string' then
     print('\\0BUFDUMP\\0id=' .. inf.id .. ' len=' .. inf.size .. ' tag=' .. inf.tag)
     print('\\0BUFDUMPHEX\\0' .. __hex(s))
   end
