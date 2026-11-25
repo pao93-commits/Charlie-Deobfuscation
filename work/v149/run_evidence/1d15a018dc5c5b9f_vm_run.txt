@@ -1,0 +1,28 @@
+v14.9 boot check: 1d15a018dc5c5b9f
+run_seconds=270 rc=-1
+
+vm finished lines:
+[runner] vm finished ok=true err=function: 0x00005572862c5f90
+
+vm-calls summary:
+[runner] vm-calls: AZ=15 BW=185 Bp=1 Cp=1 DW=1 DZ=13 Dp=1449 EW=92676 Ep=160 F=2 FW=1757 Fp=1 GW=33 Gp=13 Hp=80 IW=23169 Ip=1 JW=483 Jp=2028 K=1 KW=480 Kp=1 L=1 Lp=1 M=1 Mp=1 NW=966 Np=1119 OW=483 Op=102 PW=483 Qp=185 Rp=1 SZ=256 T=1 TW=1440 Tp=1 UW=483 Up=482 V=1 WW=1 Wp=821 Xp=1 Y=3867 YW=1 Yp=372 Z=1 ZW=483 Zp=5 _W=483 a=1 aW=480 ap=1 b=1 bp=2 c=1 cW=23169 cp=10 dW=128080 dZ=12 dp=483 e=1 eW=466 ep=1 f=1 fp=1 gW=1932 gp=9 h=1 hW=23169 i=1 iW=4 iZ=11 ip=483 j=58 jp=8 k=3 kW=23169 kp=1 lp=186 m=3 mW=1757 mp=1 nW=384240 nZ=13 oW=1 pZ=9 pp=40 q=1 qp=1 rW=1449 rp=6084 sW=34 sp=1 t=1 tW=966 uW=185 up=635 v=1 vW=162183 w=9 wp=1 xW=95138 xZ=12 yW=2 z=1 zW=2874 zp=1
+
+TOTAL heartbeats: 2
+  [vm] TOTAL #1000000 t=7270.6 HOT: nW=192363 vW=80635 dW=64121 xW=47435 EW=46079 IW=11520 
+  [vm] TOTAL #2000000 t=7270.8 HOT: nW=384240 vW=162183 dW=128080 xW=95138 EW=92676 kW=23169 
+  [vm] TOTAL #1000000 t=7270.6 HOT: nW=192363 vW=80635 dW=64121 xW=47435 EW=46079 IW=11520 
+  [vm] TOTAL #2000000 t=7270.8 HOT: nW=384240 vW=162183 dW=128080 xW=95138 EW=92676 kW=23169 
+
+last 12 lines:
+  [vm] W #21000000 t=7454.5 args=nil,nil total=86296926
+  [vm] Y #21500000 t=7457.5 args=nil,nil total=87650496
+  [vm] W #21500000 t=7458.9 args=nil,nil total=88304390
+  [vm] Y #22000000 t=7461.9 args=nil,nil total=89643088
+  [vm] W #22000000 t=7463.3 args=nil,nil total=90311852
+  [vm] Y #22500000 t=7466.2 args=nil,nil total=91635680
+  [vm] W #22500000 t=7467.7 args=nil,nil total=92319314
+  [vm] Y #23000000 t=7470.6 args=nil,nil total=93628274
+  [vm] W #23000000 t=7472.1 args=nil,nil total=94326778
+  [vm] Y #23500000 t=7474.9 args=nil,nil total=95620866
+  [vm] W #23500000 t=7476.5 args=nil,nil total=96334240
+  [vm] Y #24000000 t=7479.3 args=nil,nil to

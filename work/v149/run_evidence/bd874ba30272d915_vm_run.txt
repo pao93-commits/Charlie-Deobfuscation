@@ -1,0 +1,28 @@
+v14.9 boot check: bd874ba30272d915
+run_seconds=270 rc=-1
+
+vm finished lines:
+[runner] vm finished ok=true err=function: 0x000055f754a560d0
+
+vm-calls summary:
+[runner] vm-calls: AC=56 B=1 BC=929 BT=11 D=1 DT=1 E=1 EC=25392 ET=1 F=1 FC=144574 FT=145 FX=13 G=1 GC=524 GT=1 HC=16 HX=10 I=1 IC=345 IT=1 J=4195 JC=208426 JT=429 LC=141977 MC=524 MT=1 N=1 NC=76176 NT=1 OT=1 P=1 PC=78 Q=1 QC=524 QT=1 RT=12 SC=104213 ST=29 TC=1 TT=1 U=1 V=1 VC=524 VT=1 WC=201 WT=1658 XT=25392 YT=524 ZC=1 ZX=4 _=1 _C=25392 _T=1 aC=78 aT=1 b=256 bC=1 bT=2620 c=1 cT=1 d=3 dC=345 dT=1 e=2 eC=126960 eT=2 fC=6 fT=20 g=1 gC=25392 hT=490 iC=1 iT=2 jC=32 kC=679 kT=524 l=1 lC=2 lT=9 mC=1 mT=687 nC=1 nX=12 oT=1 pT=1 qC=402 qT=1 rC=283954 rT=6 s=1 sC=39 t=1 tC=39 uT=922 v=2 vC=25392 vT=11 wC=1 wT=858 x=1 xC=50784 xT=9 yC=1 yX=6 zC=1 zT=968
+
+TOTAL heartbeats: 2
+  [vm] TOTAL #1000000 t=6160.5 HOT: rC=110260 JC=79580 FC=57727 LC=55130 eC=48281 SC=39790 
+  [vm] TOTAL #2000000 t=6160.6 HOT: rC=221116 JC=161733 FC=113155 LC=110558 eC=98405 SC=80866 
+  [vm] TOTAL #1000000 t=6160.5 HOT: rC=110260 JC=79580 FC=57727 LC=55130 eC=48281 SC=39790 
+  [vm] TOTAL #2000000 t=6160.6 HOT: rC=221116 JC=161733 FC=113155 LC=110558 eC=98405 SC=80866 
+
+last 12 lines:
+  [vm] X #29000000 t=6381.9 args=nil,nil total=129383204
+  [vm] S #5000000 t=6383.1 args=number,number total=130010388
+  [vm] J #29500000 t=6384.1 args=nil,nil total=130596962
+  [vm] X #29500000 t=6385.8 args=nil,nil total=131569770
+  [vm] J #30000000 t=6387.9 args=nil,nil total=132767330
+  [vm] X #30000000 t=6389.6 args=nil,nil total=133756336
+  [vm] J #30500000 t=6391.7 args=nil,nil total=134937702
+  [vm] X #30500000 t=6393.4 args=nil,nil total=135942904
+  [vm] J #31000000 t=6395.4 args=nil,nil total=137108072
+  [vm] X #31000000 t=6397.2 args=nil,nil total=138129472
+  [vm] J #31500000 t=6399.3 args=nil,nil total=139278440
+  [vm] X #31500000 t=6401.1 args=nil,nil t

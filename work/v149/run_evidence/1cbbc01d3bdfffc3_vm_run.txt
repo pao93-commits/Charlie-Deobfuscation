@@ -1,0 +1,29 @@
+v14.9 boot check: 1cbbc01d3bdfffc3
+run_seconds=280 rc=-1
+
+vm finished lines:
+[runner] vm finished ok=true err=function: 0x000056184c831cd0
+
+vm-calls summary:
+[runner] vm-calls: A=1 Ad=1220 B=256 BL=1 Bd=26542 CL=23 Cd=26542 Cj=1386 Dd=1324 Dj=693 EL=1 Ed=26542 Ej=452124 FL=11 Fd=1632 Fj=1 G=1 Gd=1 Gj=621 Hd=26542 Hj=326691 Id=760 Ij=5 J=2 Jd=547 Jj=108897 KL=1 Kd=53084 Kj=1 LL=1 Ld=26542 Lj=2 M=1 Md=1 Mj=33 NL=1 Nj=26 O=1 Od=547 Oj=1 P=1 Pd=693 Pj=1 Q=1 Qd=3 Qj=547 RL=2 Rj=26 S=1 Sj=547 Td=1 Tj=547 UL=3 Ud=152 Uj=5 VL=14 Vd=26542 WL=12 Wj=1 X=1 Xj=1641 Y=1 Zd=26542 Zj=1 _=1 _d=1 _j=547 aL=11 ad=1068 bL=1 bd=547 bj=1 cL=14 cj=693 dL=1 dd=132710 ed=6 ej=38 f=1 fd=3 fj=547 gd=1 gj=207 hL=1 hj=1 iL=1 ij=5 jL=20 jd=544 k=1 kd=5 kj=207 l=1 lj=1 m=1 mj=331 n=1 nd=3 nj=33 o=1 od=1 oj=76 pL=1 pd=547 pj=1 q=1 qd=44 qj=1 rL=13 rd=79626 rj=108897 s=1 sL=1 sd=547 sj=1 td=5 uL=11 vL=13 vd=1338 w=1 wd=760 wj=1 x=1 xd=547 yL=1 yd=547 yj=1 z=8 zd=2212 zj=1
+
+TOTAL heartbeats: 9
+  [vm] TOTAL #1000000 t=6435.5 HOT: Ej=156894 Hj=108207 dd=43610 rj=36069 Jj=36069 rd=26166 
+  [vm] TOTAL #2000000 t=6435.7 HOT: Ej=308805 Hj=220095 dd=89248 rj=73365 Jj=73365 rd=53547 
+  [vm] TOTAL #7000000 t=6502.9 HOT: N=1974940 Ej=452124 Hj=326691 dd=132710 Jj=108897 rj=108897 
+  [vm] TOTAL #8000000 t=6519.4 HOT: N=2462119 Ej=452124 Hj=326691 dd=132710 Jj=108897 rj=108897 
+  [vm] TOTAL #9000000 t=6536.0 HOT: N=2949299 Ej=452124 Hj=326691 dd=132710 Jj=108897 rj=108897 
+
+last 12 lines:
+  [vm] N #500000 t=6452.9 args=number,number total=3972491
+  [vm] TOTAL #4000000 t=6453.3 HOT: N=513401 Ej=452124 Hj=326691 dd=132710 Jj=108897 rj=108897 
+  [vm] N #1000000 t=6469.8 args=number,number total=4998807
+  [vm] TOTAL #5000000 t=6469.8 HOT: N=1000581 Ej=452124 Hj=326691 dd=132710 Jj=108897 rj=108897 
+  [vm] TOTAL #6000000 t=6486.4 HOT: N=1487760 Ej=452124 Hj=326691 dd=132710 Jj=108897 rj=108897 
+  [vm] N #1500000 t=6486.8 args=number,number total=6025123
+  [vm] TOTAL #7000000 t=6502.9 HOT: N=1974940 Ej=452124 Hj=326691 dd=132710 Jj=108897 rj=108897 
+  [vm] N #2000000 t=6503.8 args=number,number total=7051439
+  [vm] TOTAL #8000000 t=6519.4 HOT: N=2462119 Ej=452124 Hj=326691 dd=132710 Jj=108897 rj=108897 
+  [vm] N #2500000 t=6520.7 args=number,number total=8077755
+  [vm] TOTAL #9000000 t=6536.0 HOT: N=2949299 Ej=452124 Hj=326691 dd=132710 Jj=108897 rj=108897 
+  [vm] N #3000000 t=6537.7 args=number,number total=910407
