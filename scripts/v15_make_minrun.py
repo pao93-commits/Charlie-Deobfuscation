@@ -23,7 +23,7 @@ def main():
     # pick a long-bracket level not present in the sample: the longest run
     # of '=' adjacent to any bracket (open or close), plus one
     import re as _re
-    runs = [len(m.group(0)) - 1 for m in _re.finditer(r"\[=+\[|\]=+\]", src)]
+    runs = [len(m.group(0)) - 1 for m in _re.finditer(r"\[=*\[|\]=*\]", src)]
     level = (max(runs) + 1) if runs else 0
     open_eq, close_eq = "[" + "=" * level + "[", "]" + "=" * level + "]"
     out = tpl.replace("SAMPLE_SRC", open_eq + src + close_eq)
