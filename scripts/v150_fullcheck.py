@@ -96,6 +96,105 @@ def main():
     print(f"[phase1] exit={code} to={to} {dt1:.1f}s ls={[(a, b) for a, b, _ in ls]} "
           f"bufs={pbuf} probes={probes[:12]}")
     print(f"[phase1] end={phase1['end']} artifacts={artifacts}")
+
+    # ---------- phase 1 fallback: engine capture harness ----------
+    # Large-machine generation (222-286 members): the machine's state machine
+    # retries its anti-tamper state (Yn/215) forever in the native minrun env
+    # but EXITS cleanly in the executor-sim engine (bounded). The engine
+    # harness (TAILSAFE wrappers + slot-105 payload proxy) is the automated
+    # vehicle for those; it also captures payload+bytecode if the machine
+    # reaches its loadstring slot.
+    eng = None
+    if not decode_pass:
+        rdir = os.path.join(REPO, "work", "v150", "runs", stem)
+        os.makedirs(rdir, exist_ok=True)
+        ast_path = os.path.join(rdir, "sample_ast.json")
+        if not os.path.exists(ast_path):
+            p2 = subprocess.run([os.path.join(REPO, "bin", "luau-ast"), sample],
+                                cwd=REPO, capture_output=True, text=True)
+            if p2.returncode != 0 or not p2.stdout.strip():
+                summary["verdict"] = "DECODE-FAIL"
+                print(f"[verdict] {stem}: DECODE-FAIL (luau-ast failed)")
+                sys.exit(1)
+            open(ast_path, "w", encoding="latin1").write(p2.stdout)
+        code2, err2, _ = run([sys.executable, os.path.join(REPO, "scripts", "v15_make_capture.py"),
+                              sample, ast_path, rdir,
+                              os.environ.get("V150_CALL_CAP", "8000000")])
+        if code2 == 0:
+            eng_out = os.path.join(rdir, "engine_capture_out.txt")
+            t0 = time.time()
+            code2, _, to2 = run([os.path.join(REPO, "bin", "luau"), "--codegen",
+                                 os.path.join(rdir, "harness_capture.luau")],
+                                int(os.environ.get("V150_ENGINE_SECONDS", "300")), eng_out)
+            dt3 = time.time() - t0
+            text3 = open(eng_out, encoding="latin1", errors="replace").read()
+            epsrc = re.search("\x00PAYLOAD-SRC\x00len=(\\d+)", text3)
+            epbuf = re.search("\x00PAYLOAD-BUF\x00i=(\\d+) len=(\\d+)", text3)
+            epsrc_hex = re.search("\x00PAYLOAD-HEX\x00([0-9a-f]+)", text3)
+            epbuf_hex = re.search("\x00PAYLOAD-BUFHEX\x00([0-9a-f]+)", text3)
+            ecdone = re.search("\x00C done\x00 ok=(\\w+) payload=(\\S+) calls=(\\d+)", text3)
+            eret = re.search("\x00CAP1-RETURN (\\d+)\\s*([^\\n]*)", text3)
+            eyn = text3.count("|b1,n215")
+            eng = {
+                "exit": code2, "timed_out": to2, "seconds": round(dt3, 1),
+                "cdone": ecdone.groups() if ecdone else None,
+                "return": eret.groups() if eret else None,
+                "payload_src": epsrc.group(1) if epsrc else None,
+                "payload_buf": epbuf.group(2) if epbuf else None,
+                "yn215_repeats": eyn,
+                "call_log_lines": text3.count("\x00CALL\x00"),
+            }
+            summary["phase1_engine_fallback"] = eng
+            print(f"[phase1-engine] exit={code2} to={to2} {dt3:.1f}s cdone={eng['cdone']} "
+                  f"return={eng['return']} payload_src={eng['payload_src']} "
+                  f"buf={eng['payload_buf']} yn215={eyn} calls_logged={eng['call_log_lines']}")
+            if epsrc and epbuf and epsrc_hex and epbuf_hex:
+                # the engine harness captured everything -- promote to artifacts
+                vdir = os.path.join(VMPH, stem)
+                os.makedirs(vdir, exist_ok=True)
+                open(os.path.join(vdir, "payload_src.hex"), "w").write(epsrc_hex.group(1))
+                open(os.path.join(vdir, "payload_buf.hex"), "w").write(epbuf_hex.group(1))
+                with open(os.path.join(vdir, "payload_src.lua"), "wb") as f:
+                    f.write(bytes.fromhex(epsrc_hex.group(1)))
+                decode_pass = True
+                summary["decode_pass"] = True
+                summary["decode_vehicle"] = "engine-capture"
+            else:
+                summary["decode_vehicle"] = "engine-capture-wall"
+                # distinguish the structurally-broken case: the machine table
+                # lacks its OWN entry method (392628e9: no pW= anywhere, empty
+                # metatable -- the original output cannot run in any env)
+                eerr = re.search("\x00C-ERR\x00(.{0,120})", text3)
+                payl = re.search("\x00PAYLOAD\x00 ok=(\\w+) err=(.{0,80}) calls=(\\d+)", text3)
+                if eerr and "missing method" in eerr.group(1):
+                    summary["verdict"] = "BROKEN-SAMPLE"
+                    summary["broken_reason"] = eerr.group(1)
+                    print(f"[verdict] {stem}: BROKEN-SAMPLE ({eerr.group(1)})")
+                elif payl:
+                    # machine entry completed ok=true and RETURNED the program
+                    # closure; the driver ran it -- the VM program executed
+                    # before hitting a depth/runtime wall
+                    summary["verdict"] = "VM-PROGRAM-WALL"
+                    summary["vm_program_run"] = payl.groups()
+                    summary["arr_stream_reads"] = text3.count("\x00ARR\x00")
+                    print(f"[verdict] {stem}: VM-PROGRAM-WALL (machine boot ok=true, "
+                          f"program closure ran {payl.group(3)} calls, "
+                          f"{summary['arr_stream_reads']} stream reads; "
+                          f"wall: {payl.group(2)[:70]})")
+                else:
+                    summary["verdict"] = "BOOT-WALL"
+                    print(f"[verdict] {stem}: BOOT-WALL (machine state-machine wall, "
+                          f"documented in engine capture)")
+                with open(os.path.join(rdir, "verdict.json"), "w") as f:
+                    json.dump(summary, f, indent=2)
+                if "--phase1-only" not in sys.argv:
+                    sys.exit(2)
+                return
+        else:
+            summary["phase1_engine_fallback"] = {"build_failed": True}
+            summary["verdict"] = "DECODE-FAIL"
+            print(f"[verdict] {stem}: DECODE-FAIL (engine fallback build failed)")
+            sys.exit(1)
     if not decode_pass:
         summary["verdict"] = "DECODE-FAIL"
         with open(os.path.join(mdir, "verdict.json"), "w") as f:

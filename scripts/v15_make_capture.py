@@ -83,6 +83,59 @@ def main():
     if meta is not None and meta.get("type") == "AstExprTable":
         meta_body = ",".join(item_frags(lines, meta))
 
+    # global-splitting variant (392628e9): the machine table's construction-
+    # time value expressions read globals that are NEVER assigned anywhere in
+    # the chunk (cross-script / fingerprint contract: DTGCGO.IFKI,
+    # EVEDGU.HTLNQVUinD, ...). In any environment those reads are nil and the
+    # table cannot even construct ("attempt to index nil with 'IFKI'").
+    # Provision them: every global read at CONSTRUCTION TIME (item value
+    # expression trees, NOT descending into function bodies) gets pre-seeded
+    # as an empty table so construction succeeds with nil-valued members.
+    REAL_GLOBALS = {
+        "buffer", "table", "string", "coroutine", "bit32", "math", "os",
+        "type", "typeof", "pcall", "xpcall", "select", "next", "unpack",
+        "rawget", "rawset", "rawequal", "setmetatable", "getmetatable",
+        "setfenv", "getfenv", "loadstring", "require", "tostring", "tonumber",
+        "error", "assert", "ipairs", "pairs", "print", "warn", "tick",
+        "elapsedTime", "time", "Vector2", "Vector3", "vector", "Instance",
+        "UDim", "UDim2", "Color3", "CFrame", "Random", "Enum", "TweenInfo",
+        "NumberRange", "ColorSequence", "Path2DControlPoint", "game", "task",
+        "identifyexecutor", "getgenv", "shared", "_G", "script", "workspace",
+    }
+
+    def construction_globals(node, out):
+        if not isinstance(node, dict):
+            return
+        t = node.get("type")
+        if t in ("AstExprFunction",):
+            return  # construction stops at function bodies
+        if t == "AstExprGlobal":
+            g = node.get("global")
+            if isinstance(g, str) and g not in REAL_GLOBALS:
+                out.add(g)
+        if t == "AstExprIndexName" and isinstance(node.get("expr"), dict) \
+                and node["expr"].get("type") == "AstExprGlobal":
+            g = node["expr"].get("global")
+            if isinstance(g, str) and g not in REAL_GLOBALS:
+                out.add(g)
+        for k, v in node.items():
+            if k in ("location",):
+                continue
+            if isinstance(v, dict):
+                construction_globals(v, out)
+            elif isinstance(v, list):
+                for x in v:
+                    construction_globals(x, out)
+
+    _gset = set()
+    if t0.get("type") == "AstExprTable":
+        for it in t0.get("items", []):
+            construction_globals(it.get("value"), _gset)
+        if isinstance(meta, dict) and meta.get("type") == "AstExprTable":
+            for it in meta.get("items", []):
+                construction_globals(it.get("value"), _gset)
+    gprovision = sorted(_gset)
+
     S = []
     sa = S.append
     sa("--!nocheck")
@@ -128,6 +181,8 @@ def main():
     sa("  if t == 'string' then if #x <= 4000 then return 's:' .. x else return 's#' .. #x .. ':' .. string.sub(x, 1, 4000) end end")
     sa("  return __ser(x)")
     sa("end")
+    for gname in gprovision:
+        sa("%s = %s or {}" % (gname, gname))
     sa("local M = {" + ",".join(items) + "}")
     sa("-- entry method for this sample: %s (from AST)" % entry)
     BARE = os.environ.get("V150_BARE") == "1"
@@ -375,7 +430,7 @@ print('\\0BOOT-DONE\\0')
     outpath = os.path.join(outdir, "harness_capture.luau")
     with open(outpath, "w", encoding="latin1") as f:
         f.write(harness)
-    print(f"capture harness -> {outpath} ({len(harness)} bytes, source {len(src)} bytes, {len(items)} members)")
+    print(f"capture harness -> {outpath} ({len(harness)} bytes, source {len(src)} bytes, {len(items)} members, {len(gprovision)} provisioned globals)")
 
 
 if __name__ == "__main__":
