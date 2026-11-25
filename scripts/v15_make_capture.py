@@ -13,7 +13,8 @@ import json
 import os
 import sys
 
-PRELUDE = "/tmp/charlie/work/v150/js_prelude.luau"
+PRELUDE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                       "..", "work", "v150", "js_prelude.luau")
 
 
 def item_frags(lines, tbl):
