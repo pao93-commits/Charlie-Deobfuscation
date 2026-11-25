@@ -3375,7 +3375,9 @@ local function makeEnv()
                 freezeLib(ENV.debug, "debug")
                 freezeLib(ENV.os, "os")
                 freezeLib(ENV.coroutine, "coroutine")
-                freezeLib(ENV.vector, "vector")
+                -- use the REAL CLI vector library: the fingerprint probes its exact
+                -- behavior; a custom sim model deviates from executor ground truth
+                ENV.vector = __RAW.stdlib.vector
         end
 
         -- preset executor globals (CFG.preset_globals = "K=V;K2=V2"; V parsed
