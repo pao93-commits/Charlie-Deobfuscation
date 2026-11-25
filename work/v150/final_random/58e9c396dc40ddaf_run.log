@@ -1,0 +1,6 @@
+minrun -> /home/z/my-project/Charlie-Deobfuscation/work/v150/minrun/58e9c396dc40ddaf/minrun.luau (550288 bytes)
+[phase1] exit=0 to=False 0.2s ls=[] bufs=[] probes=['islclosure', 'iscclosure']
+[phase1] end=('false', 'sample:3: attempt to call a nil value') artifacts={}
+capture harness -> /home/z/my-project/Charlie-Deobfuscation/work/v150/runs/58e9c396dc40ddaf/harness_capture.luau (1085751 bytes, source 552487 bytes, 274 members, 0 provisioned globals)
+[phase1-engine] exit=0 to=False 8.7s cdone=('false', 's#72', '73254') return=('1', 'nil') payload_src=None buf=None yn215=0 calls_logged=146458
+[verdict] 58e9c396dc40ddaf: BOOT-WALL (machine state-machine wall, documented in engine capture)

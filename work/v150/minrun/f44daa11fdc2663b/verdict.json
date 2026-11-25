@@ -3,7 +3,7 @@
   "phase1": {
     "exit": null,
     "timed_out": true,
-    "seconds": 540.1,
+    "seconds": 280.1,
     "loadstrings": [],
     "payload_bufs": [],
     "envprobes": [],

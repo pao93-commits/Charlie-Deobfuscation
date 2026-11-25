@@ -81,8 +81,25 @@ local ok, err = pcall(function()
         rstate = (rstate * 1103515245 + 12345) % 2147483648
         return rstate / 2147483648
     end
+    -- executor parity for the checkFunction fingerprint: executors render
+    -- C closures as "function: builtin" (plain Luau CLI renders addresses).
+    -- Library-member functions are C; machine-local Lua functions keep
+    -- their identity rendering.
+    local __CFNS = {}
+    for _, lib in ipairs({ string, table, math, buffer, coroutine, bit32, os }) do
+        for _, v in pairs(lib) do
+            if realTYPE(v) == "function" then __CFNS[v] = true end
+        end
+    end
+    local realTOSTRING = tostring
     local env = setmetatable({
         loadstring = wrappedLS,
+        tostring = function(v)
+            if realTYPE(v) == "function" and __CFNS[v] then
+                return "function: builtin"
+            end
+            return realTOSTRING(v)
+        end,
         Vector2 = { new = function(x, y) return { X = x, Y = y } end },
         Vector3 = { new = function(x, y, z) return { X = x, Y = y, Z = z } end },
         vector = { create = function(x, y, z) return { X = x, Y = y, Z = z } end },
