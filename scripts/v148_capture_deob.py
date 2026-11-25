@@ -57,7 +57,7 @@ def main():
         n = int(text[p2:a])
         b2 = text.index("@", a + 1)
         ln = int(text[a + 1 : b2])
-        src = text[b2 + 1 : b2 + 1 + ln]
+        src = text[b2 + 2 : b2 + 2 + ln]  # skip the \1 separator after the last @
         chunks.append((n, ln, src))
         i = b2 + 1 + ln
     if not chunks:

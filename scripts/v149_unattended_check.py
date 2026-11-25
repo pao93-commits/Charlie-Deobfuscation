@@ -61,7 +61,7 @@ def main():
         p2 = j + len(MARKER)
         a = t.index("@", p2); n = int(t[p2:a])
         b2 = t.index("@", a + 1); ln = int(t[a + 1:b2])
-        chunks.append((n, ln, t[b2 + 1:b2 + 1 + ln])); i = b2 + 1 + ln
+        chunks.append((n, ln, t[b2 + 2:b2 + 2 + ln])); i = b2 + 2 + ln  # skip \1 sep
     good = [(n, ln, s) for (n, ln, s) in chunks if ln != ssize and ln > 1000]
     if not good:
         print(f"VERDICT {stem}: FAIL(deob): no deob chunk; loads={loads}")

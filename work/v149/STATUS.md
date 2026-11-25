@@ -23,6 +23,13 @@ stage past the v14.8 verified boundary.
 
 - Deob artifacts (byte-exact loadstring#4 sources, name "Luraph"):
   work/v149/deob_out/<stem>_deob_chunk.lua
+- ALL 7 chunks pass bin/luau-ast syntax check (SYNTAX-OK), and each file's
+  length equals the declared loadstring length exactly.
+- Extraction note: the LOADSTRING_SRC marker protocol is
+  `\1@LOADSTRING_SRC@\1<n>@<len>@\1<src>` -- the source starts at offset +2
+  after the final '@' (one \1 separator byte). An earlier off-by-one capture
+  (leading \1 included, final byte dropped) was caught by the luau-ast check
+  and re-extracted correctly; all committed chunks are the corrected ones.
 - Lifecycle records: work/v149/sandbox_streams/e462eaaccbac09b0_deob_lifecycle.txt
 - Boot evidence: work/v149/run_evidence/<stem>_vm_run.txt (+ _unattended.txt)
 - loadstring protocol per sample: #1 = sample, #2 len=5 (env test), #3 len=28,

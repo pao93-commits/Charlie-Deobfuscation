@@ -53,8 +53,8 @@ def main():
         p2 = j + len(MARKER)
         a = t.index("@", p2); n = int(t[p2:a])
         b2 = t.index("@", a + 1); ln = int(t[a + 1:b2])
-        src = t[b2 + 1:b2 + 1 + ln]
-        chunks.append((n, ln, src)); i = b2 + 1 + ln
+        src = t[b2 + 2:b2 + 2 + ln]  # skip the \1 separator after the last @
+        chunks.append((n, ln, src)); i = b2 + 2 + ln
     good = [(n, ln, s) for (n, ln, s) in chunks if ln != ssize and ln > 1000]
     if not good:
         print("NO DEOB CHUNK YET")
