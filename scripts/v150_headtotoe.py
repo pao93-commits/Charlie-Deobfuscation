@@ -68,8 +68,9 @@ def main():
     # 2. harness
     harness = os.path.join(outdir, "harness_capture.luau")
     if not os.path.exists(harness):
+        call_cap = os.environ.get("V150_CALL_CAP", "6000000")
         r = run([sys.executable, os.path.join(REPO, "scripts", "v15_make_capture.py"),
-                 sample, ast_path, outdir])
+                 sample, ast_path, outdir, call_cap])
         if r.returncode != 0:
             sys.exit(f"make_capture failed: {r.stderr[-600:]}")
         print(f"[2] {r.stdout.strip()}")
