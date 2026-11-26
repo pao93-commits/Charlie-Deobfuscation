@@ -1,0 +1,4294 @@
+[runner] global: pairs*
+[runner] global: rawset*
+[runner] loadstring#1 type=string len=280360 name==sample ok=true
+[runner] src#1 head: -- This file was protected using Luraph Obfuscator v15.1 [https://lura.ph/]\10\10return setmetatable({a={[0]=1,2,4,8,16,32,64,128,256,512,1024,2048,4096,8192,16384,
+[runner] src#1 tail: 7]=buffer.create,d={["'"]="o?+G^",["#"]="[Wyc^",["$"]="myhah",["\""]="5G+Y+",["%"]="9n=10",["&"]="Mt{,4",["!"]="rd6p.",["~"]=";rB1e",["("]="9)9pK",[" "]="uH[OY"},T=function(P,F,s,...)local N=P[8](...);P[71](N,1,N.n,s+1,F);end},{}):u()(...);
+[runner] vm-entry deferred for tracing (entry=u)
+[runner] vm-table wrapped
+[runner] wrapped keys (28): 100 102 107 115 122 13 17 29 33 48 54 60 71 74 78 79 8 85 87 88 89 98 99 D G T h u 
+[runner] fn 100 src=[C] line=-1 name=pcall
+[runner] fn 102 src=[C] line=-1 name=rshift
+[runner] fn 107 src=[C] line=-1 name=create
+[runner] fn 115 src=./work/v151/runs/probe_boot_native_2153b779fa7a87f2.luau line=747 name=loadstring_log
+[runner] fn 122 src=./work/v151/runs/probe_boot_native_2153b779fa7a87f2.luau line=1031 name=
+[runner] fn 13 src=[C] line=-1 name=lshift
+[runner] fn 17 src=[C] line=-1 name=bnot
+[runner] fn 29 src=[C] line=-1 name=gsub
+[runner] fn 33 src=[C] line=-1 name=tostring
+[runner] fn 48 src=[C] line=-1 name=copy
+[runner] fn 54 src=[C] line=-1 name=assert
+[runner] fn 60 src=[C] line=-1 name=readu8
+[runner] fn 71 src=[C] line=-1 name=move
+[runner] fn 74 src=[C] line=-1 name=writeu32
+[runner] fn 78 src=[C] line=-1 name=create
+[runner] fn 79 src=[C] line=-1 name=readu32
+[runner] fn 8 src=[C] line=-1 name=pack
+[runner] fn 85 src=[C] line=-1 name=writeu8
+[runner] fn 87 src=[C] line=-1 name=fromstring
+[runner] fn 88 src=[C] line=-1 name=sub
+[runner] fn 89 src=[C] line=-1 name=tostring
+[runner] fn 98 src=./work/v151/runs/probe_boot_native_2153b779fa7a87f2.luau line=977 name=
+[runner] fn 99 src=[C] line=-1 name=band
+[runner] fn D src=sample line=3 name=D
+[runner] fn G src=sample line=3 name=G
+[runner] fn T src=sample line=3 name=T
+[runner] fn h src=sample line=3 name=h
+[runner] fn u src=sample line=3 name=u
+[runner] vm running under trace
+[vm] u #1 t=3209.5 args=nil,nil total=1
+[vm] 88 #1 t=3209.5 args=number,nil total=3
+[vmr] 88 #1 -> string,nil
+[vm] 29 #1 t=3209.5 args=string,table total=5
+[vmr] 29 #1 -> string,number
+[vm] 87 #1 t=3209.5 args=nil,nil total=7
+[vmr] 87 #1 -> buffer,nil
+[vm] 79 #1 t=3209.5 args=number,nil total=9
+[vmr] 79 #1 -> number,nil=826109497
+[vm] 60 #1 t=3209.5 args=number,nil total=11
+[vmr] 60 #1 -> number,nil=48
+[vm] 74 #1 t=3209.5 args=number,number total=13
+[vmr] 74 #1 -> nil,nil
+[vm] 79 #2 t=3209.5 args=number,nil total=15
+[vmr] 79 #2 -> number,nil=746288205
+[vm] 60 #2 t=3209.5 args=number,nil total=17
+[vmr] 60 #2 -> number,nil=52
+[vm] 74 #2 t=3209.5 args=number,number total=19
+[vmr] 74 #2 -> nil,nil
+[vm] 79 #3 t=3209.5 args=number,nil total=21
+[vmr] 79 #3 -> number,nil=826438203
+[vm] 60 #3 t=3209.5 args=number,nil total=23
+[vmr] 60 #3 -> number,nil=101
+[vm] 74 #3 t=3209.5 args=number,number total=25
+[vmr] 74 #3 -> nil,nil
+[vm] 79 #4 t=3209.5 args=number,nil total=27
+[vmr] 79 #4 -> number,nil=1331382389
+[vm] 60 #4 t=3209.5 args=number,nil total=29
+[vmr] 60 #4 -> number,nil=89
+[vm] 74 #4 t=3209.5 args=number,number total=31
+[vmr] 74 #4 -> nil,nil
+[vm] 79 #5 t=3209.5 args=number,nil total=33
+[vmr] 79 #5 -> number,nil=1194016623
+[vm] 60 #5 t=3209.5 args=number,nil total=35
+[vmr] 60 #5 -> number,nil=94
+[vm] 74 #5 t=3209.5 args=number,number total=37
+[vmr] 74 #5 -> nil,nil
+[vm] 79 #6 t=3209.5 args=number,nil total=39
+[vmr] 79 #6 -> number,nil=1496008501
+[vm] 60 #6 t=3209.5 args=number,nil total=41
+[vmr] 60 #6 -> number,nil=43
+[vm] 74 #6 t=3209.5 args=number,number total=43
+[vmr] 74 #6 -> nil,nil
+[vm] 79 #7 t=3209.5 args=number,nil total=45
+[vmr] 79 #7 -> number,nil=1668896603
+[vm] 60 #7 t=3209.5 args=number,nil total=47
+[vmr] 60 #7 -> number,nil=94
+[vm] 74 #7 t=3209.5 args=number,number total=49
+[vmr] 74 #7 -> nil,nil
+[vm] 79 #8 t=3209.5 args=number,nil total=51
+[vmr] 79 #8 -> number,nil=1882794297
+[vm] 60 #8 t=3209.5 args=number,nil total=53
+[vmr] 60 #8 -> number,nil=75
+[vm] 74 #8 t=3209.5 args=number,number total=55
+[vmr] 74 #8 -> nil,nil
+[vm] 79 #9 t=3209.5 args=number,nil total=57
+[vmr] 79 #9 -> number,nil=1882612850
+[vm] 60 #9 t=3209.5 args=number,nil total=59
+[vmr] 60 #9 -> number,nil=46
+[vm] 74 #9 t=3209.5 args=number,number total=61
+[vmr] 74 #9 -> nil,nil
+[vm] 79 #10 t=3209.5 args=number,nil total=63
+[vmr] 79 #10 -> number,nil=1333350462
+[vm] 60 #10 t=3209.5 args=number,nil total=65
+[vmr] 60 #10 -> number,nil=96
+[vm] 74 #10 t=3209.5 args=number,number total=67
+[vmr] 74 #10 -> nil,nil
+[vm] 79 #11 t=3209.5 args=number,nil total=69
+[vmr] 79 #11 -> number,nil=1177627460
+[vm] 60 #11 t=3209.5 args=number,nil total=71
+[vmr] 60 #11 -> number,nil=107
+[vm] 74 #11 t=3209.5 args=number,number total=73
+[vmr] 74 #11 -> nil,nil
+[vm] 79 #12 t=3209.5 args=number,nil total=75
+[vmr] 79 #12 -> number,nil=1027030349
+[vm] 60 #12 t=3209.5 args=number,nil total=77
+[vmr] 60 #12 -> number,nil=75
+[vm] 74 #12 t=3209.5 args=number,number total=79
+[vmr] 74 #12 -> nil,nil
+[vm] 79 #13 t=3209.5 args=number,nil total=81
+[vmr] 79 #13 -> number,nil=1380795732
+[vm] 60 #13 t=3209.5 args=number,nil total=83
+[vmr] 60 #13 -> number,nil=98
+[vm] 74 #13 t=3209.5 args=number,number total=85
+[vmr] 74 #13 -> nil,nil
+[vm] 79 #14 t=3209.5 args=number,nil total=87
+[vmr] 79 #14 -> number,nil=1346394460
+[vm] 60 #14 t=3209.5 args=number,nil total=89
+[vmr] 60 #14 -> number,nil=58
+[vm] 74 #14 t=3209.5 args=number,number total=91
+[vmr] 74 #14 -> nil,nil
+[vm] 79 #15 t=3209.5 args=number,nil total=93
+[vmr] 79 #15 -> number,nil=1735208501
+[vm] 60 #15 t=3209.5 args=number,nil total=95
+[vmr] 60 #15 -> number,nil=116
+[vm] 74 #15 t=3209.5 args=number,number total=97
+[vmr] 74 #15 -> nil,nil
+[vm] 79 #16 t=3209.5 args=number,nil total=99
+[vmr] 79 #16 -> number,nil=1633435770
+[vm] 60 #16 t=3209.5 args=number,nil total=101
+[vmr] 60 #16 -> number,nil=52
+[vm] 74 #16 t=3209.5 args=number,number total=103
+[vmr] 74 #16 -> nil,nil
+[vm] 79 #17 t=3209.5 args=number,nil total=105
+[vmr] 79 #17 -> number,nil=1513762361
+[vm] 60 #17 t=3209.5 args=number,nil total=107
+[vmr] 60 #17 -> number,nil=59
+[vm] 74 #17 t=3209.5 args=number,number total=109
+[vmr] 74 #17 -> nil,nil
+[vm] 79 #18 t=3209.5 args=number,nil total=111
+[vmr] 79 #18 -> number,nil=2101169749
+[vm] 60 #18 t=3209.5 args=number,nil total=113
+[vmr] 60 #18 -> number,nil=61
+[vm] 74 #18 t=3209.5 args=number,number total=115
+[vmr] 74 #18 -> nil,nil
+[vm] 79 #19 t=3209.5 args=number,nil total=117
+[vmr] 79 #19 -> number,nil=1230265723
+[vm] 60 #19 t=3209.5 args=number,nil total=119
+[vmr] 60 #19 -> number,nil=78
+[vm] 74 #19 t=3209.5 args=number,number total=121
+[vmr] 74 #19 -> nil,nil
+[vm] 79 #20 t=3209.5 args=number,nil total=123
+[vmr] 79 #20 -> number,nil=1415533930
+[vm] 60 #20 t=3209.5 args=number,nil total=125
+[vmr] 60 #20 -> number,nil=109
+[vm] 74 #20 t=3209.5 args=number,number total=127
+[vmr] 74 #20 -> nil,nil
+[vm] 79 #21 t=3209.5 args=number,nil total=129
+[vmr] 79 #21 -> number,nil=1902069844
+[vm] 60 #21 t=3209.5 args=number,nil total=131
+[vmr] 60 #21 -> number,nil=55
+[vm] 74 #21 t=3209.5 args=number,number total=133
+[vmr] 74 #21 -> nil,nil
+[vm] 79 #22 t=3209.5 args=number,nil total=135
+[vmr] 79 #22 -> number,nil=1212762714
+[vm] 60 #22 t=3209.5 args=number,nil total=137
+[vmr] 60 #22 -> number,nil=49
+[vm] 74 #22 t=3209.5 args=number,number total=139
+[vmr] 74 #22 -> nil,nil
+[vm] 79 #23 t=3209.5 args=number,nil total=141
+[vmr] 79 #23 -> number,nil=960115550
+[vm] 60 #23 t=3209.5 args=number,nil total=143
+[vmr] 60 #23 -> number,nil=94
+[vm] 74 #23 t=3209.5 args=number,number total=145
+[vmr] 74 #23 -> nil,nil
+[vm] 79 #24 t=3209.5 args=number,nil total=147
+[vmr] 79 #24 -> number,nil=2002215513
+[vm] 60 #24 t=3209.5 args=number,nil total=149
+[vmr] 60 #24 -> number,nil=85
+[vm] 74 #24 t=3209.5 args=number,number total=151
+[vmr] 74 #24 -> nil,nil
+[vm] 79 #25 t=3209.5 args=number,nil total=153
+[vmr] 79 #25 -> number,nil=1043027824
+[vm] 60 #25 t=3209.5 args=number,nil total=155
+[vmr] 60 #25 -> number,nil=90
+[vm] 74 #25 t=3209.5 args=number,number total=157
+[vmr] 74 #25 -> nil,nil
+[vm] 79 #26 t=3209.5 args=number,nil total=159
+[vmr] 79 #26 -> number,nil=1833320044
+[vm] 60 #26 t=3209.5 args=number,nil total=161
+[vmr] 60 #26 -> number,nil=106
+[vm] 74 #26 t=3209.5 args=number,number total=163
+[vmr] 74 #26 -> nil,nil
+[vm] 79 #27 t=3209.5 args=number,nil total=165
+[vmr] 79 #27 -> number,nil=1566403960
+[vm] 60 #27 t=3209.5 args=number,nil total=167
+[vmr] 60 #27 -> number,nil=63
+[vm] 74 #27 t=3209.5 args=number,number total=169
+[vmr] 74 #27 -> nil,nil
+[vm] 79 #28 t=3209.5 args=number,nil total=171
+[vmr] 79 #28 -> number,nil=1059806782
+[vm] 60 #28 t=3209.5 args=number,nil total=173
+[vmr] 60 #28 -> number,nil=53
+[vm] 74 #28 t=3209.5 args=number,number total=175
+[vmr] 74 #28 -> nil,nil
+[vm] 79 #29 t=3209.5 args=number,nil total=177
+[vmr] 79 #29 -> number,nil=1902858296
+[vm] 60 #29 t=3209.5 args=number,nil total=179
+[vmr] 60 #29 -> number,nil=117
+[vm] 74 #29 t=3209.5 args=number,number total=181
+[vmr] 74 #29 -> nil,nil
+[vm] 79 #30 t=3209.5 args=number,nil total=183
+[vmr] 79 #30 -> number,nil=1232886102
+[vm] 60 #30 t=3209.5 args=number,nil total=185
+[vmr] 60 #30 -> number,nil=67
+[vm] 74 #30 t=3209.5 args=number,number total=187
+[vmr] 74 #30 -> nil,nil
+[vm] 79 #31 t=3209.5 args=number,nil total=189
+[vmr] 79 #31 -> number,nil=1312443005
+[vm] 60 #31 t=3209.5 args=number,nil total=191
+[vmr] 60 #31 -> number,nil=48
+[vm] 74 #31 t=3209.5 args=number,number total=193
+[vmr] 74 #31 -> nil,nil
+[vm] 79 #32 t=3209.5 args=number,nil total=195
+[vmr] 79 #32 -> number,nil=1433757265
+[vm] 60 #32 t=3209.5 args=number,nil total=197
+[vmr] 60 #32 -> number,nil=66
+[vm] 74 #32 t=3209.5 args=number,number total=199
+[vmr] 74 #32 -> nil,nil
+[vm] 79 #33 t=3209.5 args=number,nil total=201
+[vmr] 79 #33 -> number,nil=1752449069
+[vm] 60 #33 t=3209.5 args=number,nil total=203
+[vmr] 60 #33 -> number,nil=52
+[vm] 74 #33 t=3209.5 args=number,number total=205
+[vmr] 74 #33 -> nil,nil
+[vm] 79 #34 t=3209.5 args=number,nil total=207
+[vmr] 79 #34 -> number,nil=1834382379
+[vm] 60 #34 t=3209.5 args=number,nil total=209
+[vmr] 60 #34 -> number,nil=88
+[vm] 74 #34 t=3209.5 args=number,number total=211
+[vmr] 74 #34 -> nil,nil
+[vm] 79 #35 t=3209.5 args=number,nil total=213
+[vmr] 79 #35 -> number,nil=1968992606
+[vm] 60 #35 t=3209.5 args=number,nil total=215
+[vmr] 60 #35 -> number,nil=107
+[vm] 74 #35 t=3209.5 args=number,number total=217
+[vmr] 74 #35 -> nil,nil
+[vm] 79 #36 t=3209.5 args=number,nil total=219
+[vmr] 79 #36 -> number,nil=1111318345
+[vm] 60 #36 t=3209.5 args=number,nil total=221
+[vmr] 60 #36 -> number,nil=60
+[vm] 74 #36 t=3209.5 args=number,number total=223
+[vmr] 74 #36 -> nil,nil
+[vm] 79 #37 t=3209.5 args=number,nil total=225
+[vmr] 79 #37 -> number,nil=1785749843
+[vm] 60 #37 t=3209.5 args=number,nil total=227
+[vmr] 60 #37 -> number,nil=104
+[vm] 74 #37 t=3209.5 args=number,number total=229
+[vmr] 74 #37 -> nil,nil
+[vm] 79 #38 t=3209.5 args=number,nil total=231
+[vmr] 79 #38 -> number,nil=761932891
+[vm] 60 #38 t=3209.5 args=number,nil total=233
+[vmr] 60 #38 -> number,nil=47
+[vm] 74 #38 t=3209.5 args=number,number total=235
+[vmr] 74 #38 -> nil,nil
+[vm] 79 #39 t=3209.5 args=number,nil total=237
+[vmr] 79 #39 -> number,nil=1883790158
+[vm] 60 #39 t=3209.5 args=number,nil total=239
+[vmr] 60 #39 -> number,nil=100
+[vm] 74 #39 t=3209.5 args=number,number total=241
+[vmr] 74 #39 -> nil,nil
+[vm] 79 #40 t=3209.5 args=number,nil total=243
+[vmr] 79 #40 -> number,nil=2084140617
+[vm] 60 #40 t=3209.5 args=number,nil total=245
+[vmr] 60 #40 -> number,nil=41
+[vm] 74 #40 t=3209.5 args=number,number total=247
+[vmr] 74 #40 -> nil,nil
+[vm] 79 #41 t=3209.5 args=number,nil total=249
+[vmr] 79 #41 -> number,nil=1264482170
+[vm] 60 #41 t=3209.5 args=number,nil total=251
+[vmr] 60 #41 -> number,nil=99
+[vm] 74 #41 t=3209.5 args=number,number total=253
+[vmr] 74 #41 -> nil,nil
+[vm] 79 #42 t=3209.5 args=number,nil total=255
+[vmr] 79 #42 -> number,nil=1349930562
+[vm] 60 #42 t=3209.5 args=number,nil total=257
+[vmr] 60 #42 -> number,nil=99
+[vm] 74 #42 t=3209.5 args=number,number total=259
+[vmr] 74 #42 -> nil,nil
+[vm] 79 #43 t=3209.5 args=number,nil total=261
+[vmr] 79 #43 -> number,nil=846804593
+[vm] 60 #43 t=3209.5 args=number,nil total=263
+[vmr] 60 #43 -> number,nil=79
+[vm] 74 #43 t=3209.5 args=number,number total=265
+[vmr] 74 #43 -> nil,nil
+[vm] 79 #44 t=3209.5 args=number,nil total=267
+[vmr] 79 #44 -> number,nil=977882705
+[vm] 60 #44 t=3209.5 args=number,nil total=269
+[vmr] 60 #44 -> number,nil=115
+[vm] 74 #44 t=3209.5 args=number,number total=271
+[vmr] 74 #44 -> nil,nil
+[vm] 79 #45 t=3209.5 args=number,nil total=273
+[vmr] 79 #45 -> number,nil=943403885
+[vm] 60 #45 t=3209.5 args=number,nil total=275
+[vmr] 60 #45 -> number,nil=86
+[vm] 74 #45 t=3209.5 args=number,number total=277
+[vmr] 74 #45 -> nil,nil
+[vm] 79 #46 t=3209.5 args=number,nil total=279
+[vmr] 79 #46 -> number,nil=707490412
+[vm] 60 #46 t=3209.5 args=number,nil total=281
+[vmr] 60 #46 -> number,nil=123
+[vm] 74 #46 t=3209.5 args=number,number total=283
+[vmr] 74 #46 -> nil,nil
+[vm] 79 #47 t=3209.5 args=number,nil total=285
+[vmr] 79 #47 -> number,nil=1613461079
+[vm] 60 #47 t=3209.5 args=number,nil total=287
+[vmr] 60 #47 -> number,nil=67
+[vm] 74 #47 t=3209.5 args=number,number total=289
+[vmr] 74 #47 -> nil,nil
+[vm] 79 #48 t=3209.5 args=number,nil total=291
+[vmr] 79 #48 -> number,nil=1551200085
+[vm] 60 #48 t=3209.5 args=number,nil total=293
+[vmr] 60 #48 -> number,nil=116
+[vm] 74 #48 t=3209.5 args=number,number total=295
+[vmr] 74 #48 -> nil,nil
+[vm] 79 #49 t=3209.5 args=number,nil total=297
+[vmr] 79 #49 -> number,nil=1902400610
+[vm] 60 #49 t=3209.5 args=number,nil total=299
+[vmr] 60 #49 -> number,nil=86
+[vm] 74 #49 t=3209.5 args=number,number total=301
+[vmr] 74 #49 -> nil,nil
+[vm] 79 #50 t=3209.5 args=number,nil total=303
+[vmr] 79 #50 -> number,nil=1651784810
+[vm] 60 #50 t=3209.5 args=number,nil total=305
+[vmr] 60 #50 -> number,nil=73
+[vm] 74 #50 t=3209.5 args=number,number total=307
+[vmr] 74 #50 -> nil,nil
+[vm] 79 #51 t=3209.5 args=number,nil total=309
+[vmr] 79 #51 -> number,nil=1215572803
+[vm] 60 #51 t=3209.5 args=number,nil total=311
+[vmr] 60 #51 -> number,nil=42
+[vm] 74 #51 t=3209.5 args=number,number total=313
+[vmr] 74 #51 -> nil,nil
+[vm] 79 #52 t=3209.5 args=number,nil total=315
+[vmr] 79 #52 -> number,nil=775647318
+[vm] 60 #52 t=3209.5 args=number,nil total=317
+[vmr] 60 #52 -> number,nil=48
+[vm] 74 #52 t=3209.5 args=number,number total=319
+[vmr] 74 #52 -> nil,nil
+[vm] 79 #53 t=3209.5 args=number,nil total=321
+[vmr] 79 #53 -> number,nil=1482124615
+[vm] 60 #53 t=3209.5 args=number,nil total=323
+[vmr] 60 #53 -> number,nil=43
+[vm] 74 #53 t=3209.5 args=number,number total=325
+[vmr] 74 #53 -> nil,nil
+[vm] 79 #54 t=3209.5 args=number,nil total=327
+[vmr] 79 #54 -> number,nil=1433747510
+[vm] 60 #54 t=3209.5 args=number,nil total=329
+[vmr] 60 #54 -> number,nil=55
+[vm] 74 #54 t=3209.5 args=number,number total=331
+[vmr] 74 #54 -> nil,nil
+[vm] 79 #55 t=3209.5 args=number,nil total=333
+[vmr] 79 #55 -> number,nil=892161392
+[vm] 60 #55 t=3209.5 args=number,nil total=335
+[vmr] 60 #55 -> number,nil=61
+[vm] 74 #55 t=3209.5 args=number,number total=337
+[vmr] 74 #55 -> nil,nil
+[vm] 79 #56 t=3209.5 args=number,nil total=339
+[vmr] 79 #56 -> number,nil=1547523170
+[vm] 60 #56 t=3209.5 args=number,nil total=341
+[vmr] 60 #56 -> number,nil=92
+[vm] 74 #56 t=3209.5 args=number,number total=343
+[vmr] 74 #56 -> nil,nil
+[vm] 79 #57 t=3209.5 args=number,nil total=345
+[vmr] 79 #57 -> number,nil=1566993973
+[vm] 60 #57 t=3209.5 args=number,nil total=347
+[vmr] 60 #57 -> number,nil=42
+[vm] 74 #57 t=3209.5 args=number,number total=349
+[vmr] 74 #57 -> nil,nil
+[vm] 79 #58 t=3209.5 args=number,nil total=351
+[vmr] 79 #58 -> number,nil=1093890650
+[vm] 60 #58 t=3209.5 args=number,nil total=353
+[vmr] 60 #58 -> number,nil=69
+[vm] 74 #58 t=3209.5 args=number,number total=355
+[vmr] 74 #58 -> nil,nil
+[vm] 79 #59 t=3209.5 args=number,nil total=357
+[vmr] 79 #59 -> number,nil=1366714923
+[vm] 60 #59 t=3209.5 args=number,nil total=359
+[vmr] 60 #59 -> number,nil=75
+[vm] 74 #59 t=3209.5 args=number,number total=361
+[vmr] 74 #59 -> nil,nil
+[vm] 79 #60 t=3209.5 args=number,nil total=363
+[vmr] 79 #60 -> number,nil=2003461227
+[vm] 60 #60 t=3209.5 args=number,nil total=365
+[vmr] 60 #60 -> number,nil=76
+[vm] 74 #60 t=3209.5 args=number,number total=367
+[vmr] 74 #60 -> nil,nil
+[vm] 79 #61 t=3209.5 args=number,nil total=369
+[vmr] 79 #61 -> number,nil=808208704
+[vm] 60 #61 t=3209.5 args=number,nil total=371
+[vmr] 60 #61 -> number,nil=62
+[vm] 74 #61 t=3209.5 args=number,number total=373
+[vmr] 74 #61 -> nil,nil
+[vm] 79 #62 t=3209.5 args=number,nil total=375
+[vmr] 79 #62 -> number,nil=2049655379
+[vm] 60 #62 t=3209.5 args=number,nil total=377
+[vmr] 60 #62 -> number,nil=107
+[vm] 74 #62 t=3209.5 args=number,number total=379
+[vmr] 74 #62 -> nil,nil
+[vm] 79 #63 t=3209.5 args=number,nil total=381
+[vmr] 79 #63 -> number,nil=1246640973
+[vm] 60 #63 t=3209.5 args=number,nil total=383
+[vmr] 60 #63 -> number,nil=88
+[vm] 74 #63 t=3209.5 args=number,number total=385
+[vmr] 74 #63 -> nil,nil
+[vm] 79 #64 t=3209.5 args=number,nil total=387
+[vmr] 79 #64 -> number,nil=1601186674
+[vm] 60 #64 t=3209.5 args=number,nil total=389
+[vmr] 60 #64 -> number,nil=54
+[vm] 74 #64 t=3209.5 args=number,number total=391
+[vmr] 74 #64 -> nil,nil
+[vm] 79 #65 t=3209.5 args=number,nil total=393
+[vmr] 79 #65 -> number,nil=1431260233
+[vm] 60 #65 t=3209.5 args=number,nil total=395
+[vmr] 60 #65 -> number,nil=68
+[vm] 74 #65 t=3209.5 args=number,number total=397
+[vmr] 74 #65 -> nil,nil
+[vm] 79 #66 t=3209.5 args=number,nil total=399
+[vmr] 79 #66 -> number,nil=1515661874
+[vm] 60 #66 t=3209.5 args=number,nil total=401
+[vmr] 60 #66 -> number,nil=82
+[vm] 74 #66 t=3209.5 args=number,number total=403
+[vmr] 74 #66 -> nil,nil
+[vm] 79 #67 t=3209.5 args=number,nil total=405
+[vmr] 79 #67 -> number,nil=1466647364
+[vm] 60 #67 t=3209.5 args=number,nil total=407
+[vmr] 60 #67 -> number,nil=44
+[vm] 74 #67 t=3209.5 args=number,number total=409
+[vmr] 74 #67 -> nil,nil
+[vm] 79 #68 t=3209.5 args=number,nil total=411
+[vmr] 79 #68 -> number,nil=2104191843
+[vm] 60 #68 t=3209.5 args=number,nil total=413
+[vmr] 60 #68 -> number,nil=113
+[vm] 74 #68 t=3209.5 args=number,number total=415
+[vmr] 74 #68 -> nil,nil
+[vm] 79 #69 t=3209.5 args=number,nil total=417
+[vmr] 79 #69 -> number,nil=1702377067
+[vm] 60 #69 t=3209.5 args=number,nil total=419
+[vmr] 60 #69 -> number,nil=70
+[vm] 74 #69 t=3209.5 args=number,number total=421
+[vmr] 74 #69 -> nil,nil
+[vm] 79 #70 t=3209.5 args=number,nil total=423
+[vmr] 79 #70 -> number,nil=2052866860
+[vm] 60 #70 t=3209.5 args=number,nil total=425
+[vmr] 60 #70 -> number,nil=74
+[vm] 74 #70 t=3209.5 args=number,number total=427
+[vmr] 74 #70 -> nil,nil
+[vm] 79 #71 t=3209.5 args=number,nil total=429
+[vmr] 79 #71 -> number,nil=2083211378
+[vm] 60 #71 t=3209.5 args=number,nil total=431
+[vmr] 60 #71 -> number,nil=52
+[vm] 74 #71 t=3209.5 args=number,number total=433
+[vmr] 74 #71 -> nil,nil
+[vm] 79 #72 t=3209.5 args=number,nil total=435
+[vmr] 79 #72 -> number,nil=1887194700
+[vm] 60 #72 t=3209.5 args=number,nil total=437
+[vmr] 60 #72 -> number,nil=61
+[vm] 74 #72 t=3209.5 args=number,number total=439
+[vmr] 74 #72 -> nil,nil
+[vm] 79 #73 t=3209.5 args=number,nil total=441
+[vmr] 79 #73 -> number,nil=1984126560
+[vm] 60 #73 t=3209.5 args=number,nil total=443
+[vmr] 60 #73 -> number,nil=44
+[vm] 74 #73 t=3209.5 args=number,number total=445
+[vmr] 74 #73 -> nil,nil
+[vm] 79 #74 t=3209.5 args=number,nil total=447
+[vmr] 79 #74 -> number,nil=794982199
+[vm] 60 #74 t=3209.5 args=number,nil total=449
+[vmr] 60 #74 -> number,nil=77
+[vm] 74 #74 t=3209.5 args=number,number total=451
+[vmr] 74 #74 -> nil,nil
+[vm] 79 #75 t=3209.5 args=number,nil total=453
+[vmr] 79 #75 -> number,nil=993098798
+[vm] 60 #75 t=3209.5 args=number,nil total=455
+[vmr] 60 #75 -> number,nil=119
+[vm] 74 #75 t=3209.5 args=number,number total=457
+[vmr] 74 #75 -> nil,nil
+[vm] 79 #76 t=3209.5 args=number,nil total=459
+[vmr] 79 #76 -> number,nil=1698391894
+[vm] 60 #76 t=3209.5 args=number,nil total=461
+[vmr] 60 #76 -> number,nil=85
+[vm] 74 #76 t=3209.5 args=number,number total=463
+[vmr] 74 #76 -> nil,nil
+[vm] 79 #77 t=3209.5 args=number,nil total=465
+[vmr] 79 #77 -> number,nil=708719209
+[vm] 60 #77 t=3209.5 args=number,nil total=467
+[vmr] 60 #77 -> number,nil=121
+[vm] 74 #77 t=3209.5 args=number,number total=469
+[vmr] 74 #77 -> nil,nil
+[vm] 79 #78 t=3209.5 args=number,nil total=471
+[vmr] 79 #78 -> number,nil=1029648975
+[vm] 60 #78 t=3209.5 args=number,nil total=473
+[vmr] 60 #78 -> number,nil=59
+[vm] 74 #78 t=3209.5 args=number,number total=475
+[vmr] 74 #78 -> nil,nil
+[vm] 79 #79 t=3209.5 args=number,nil total=477
+[vmr] 79 #79 -> number,nil=1248417599
+[vm] 60 #79 t=3209.5 args=number,nil total=479
+[vmr] 60 #79 -> number,nil=50
+[vm] 74 #79 t=3209.5 args=number,number total=481
+[vmr] 74 #79 -> nil,nil
+[vm] 79 #80 t=3209.5 args=number,nil total=483
+[vmr] 79 #80 -> number,nil=1062173801
+[vm] 60 #80 t=3209.5 args=number,nil total=485
+[vmr] 60 #80 -> number,nil=83
+[vm] 74 #80 t=3209.5 args=number,number total=487
+[vmr] 74 #80 -> nil,nil
+[vm] 79 #81 t=3209.5 args=number,nil total=489
+[vmr] 79 #81 -> number,nil=1248607325
+[vm] 60 #81 t=3209.5 args=number,nil total=491
+[vmr] 60 #81 -> number,nil=82
+[vm] 74 #81 t=3209.5 args=number,number total=493
+[vmr] 74 #81 -> nil,nil
+[vm] 79 #82 t=3209.5 args=number,nil total=495
+[vmr] 79 #82 -> number,nil=830241882
+[vm] 60 #82 t=3209.5 args=number,nil total=497
+[vmr] 60 #82 -> number,nil=83
+[vm] 74 #82 t=3209.5 args=number,number total=499
+[vmr] 74 #82 -> nil,nil
+[vm] 79 #83 t=3209.5 args=number,nil total=501
+[vmr] 79 #83 -> number,nil=1748725085
+[vm] 60 #83 t=3209.5 args=number,nil total=503
+[vmr] 60 #83 -> number,nil=81
+[vm] 74 #83 t=3209.5 args=number,number total=505
+[vmr] 74 #83 -> nil,nil
+[vm] 79 #84 t=3209.5 args=number,nil total=507
+[vmr] 79 #84 -> number,nil=1903184466
+[vm] 60 #84 t=3209.5 args=number,nil total=509
+[vmr] 60 #84 -> number,nil=58
+[vm] 74 #84 t=3209.5 args=number,number total=511
+[vmr] 74 #84 -> nil,nil
+[vm] 79 #85 t=3209.5 args=number,nil total=513
+[vmr] 79 #85 -> number,nil=1297248298
+[vm] 60 #85 t=3209.5 args=number,nil total=515
+[vmr] 60 #85 -> number,nil=86
+[vm] 74 #85 t=3209.5 args=number,number total=517
+[vmr] 74 #85 -> nil,nil
+[vm] 79 #86 t=3209.5 args=number,nil total=519
+[vmr] 79 #86 -> number,nil=741891651
+[vm] 60 #86 t=3209.5 args=number,nil total=521
+[vmr] 60 #86 -> number,nil=107
+[vm] 74 #86 t=3209.5 args=number,number total=523
+[vmr] 74 #86 -> nil,nil
+[vm] 79 #87 t=3209.5 args=number,nil total=525
+[vmr] 79 #87 -> number,nil=1281254743
+[vm] 60 #87 t=3209.5 args=number,nil total=527
+[vmr] 60 #87 -> number,nil=47
+[vm] 74 #87 t=3209.5 args=number,number total=529
+[vmr] 74 #87 -> nil,nil
+[vm] 79 #88 t=3209.5 args=number,nil total=531
+[vmr] 79 #88 -> number,nil=1548776751
+[vm] 60 #88 t=3209.5 args=number,nil total=533
+[vmr] 60 #88 -> number,nil=103
+[vm] 74 #88 t=3209.5 args=number,number total=535
+[vmr] 74 #88 -> nil,nil
+[vm] 79 #89 t=3209.5 args=number,nil total=537
+[vmr] 79 #89 -> number,nil=1533701204
+[vm] 60 #89 t=3209.5 args=number,nil total=539
+[vmr] 60 #89 -> number,nil=81
+[vm] 74 #89 t=3209.5 args=number,number total=541
+[vmr] 74 #89 -> nil,nil
+[vm] 79 #90 t=3209.5 args=number,nil total=543
+[vmr] 79 #90 -> number,nil=1550547272
+[vm] 60 #90 t=3209.5 args=number,nil total=545
+[vmr] 60 #90 -> number,nil=120
+[vm] 74 #90 t=3209.5 args=number,number total=547
+[vmr] 74 #90 -> nil,nil
+[vm] 79 #91 t=3209.5 args=number,nil total=549
+[vmr] 79 #91 -> number,nil=845565302
+[vm] 60 #91 t=3209.5 args=number,nil total=551
+[vmr] 60 #91 -> number,nil=111
+[vm] 74 #91 t=3209.5 args=number,number total=553
+[vmr] 74 #91 -> nil,nil
+[vm] 79 #92 t=3209.5 args=number,nil total=555
+[vmr] 79 #92 -> number,nil=1433090160
+[vm] 60 #92 t=3209.5 args=number,nil total=557
+[vmr] 60 #92 -> number,nil=116
+[vm] 74 #92 t=3209.5 args=number,number total=559
+[vmr] 74 #92 -> nil,nil
+[vm] 79 #93 t=3209.5 args=number,nil total=561
+[vmr] 79 #93 -> number,nil=926300263
+[vm] 60 #93 t=3209.5 args=number,nil total=563
+[vmr] 60 #93 -> number,nil=64
+[vm] 74 #93 t=3209.5 args=number,number total=565
+[vmr] 74 #93 -> nil,nil
+[vm] 79 #94 t=3209.5 args=number,nil total=567
+[vmr] 79 #94 -> number,nil=2068412760
+[vm] 60 #94 t=3209.5 args=number,nil total=569
+[vmr] 60 #94 -> number,nil=92
+[vm] 74 #94 t=3209.5 args=number,number total=571
+[vmr] 74 #94 -> nil,nil
+[vm] 79 #95 t=3209.5 args=number,nil total=573
+[vmr] 79 #95 -> number,nil=1265447504
+[vm] 60 #95 t=3209.5 args=number,nil total=575
+[vmr] 60 #95 -> number,nil=83
+[vm] 74 #95 t=3209.5 args=number,number total=577
+[vmr] 74 #95 -> nil,nil
+[vm] 79 #96 t=3209.5 args=number,nil total=579
+[vmr] 79 #96 -> number,nil=1515204416
+[vm] 60 #96 t=3209.5 args=number,nil total=581
+[vmr] 60 #96 -> number,nil=58
+[vm] 74 #96 t=3209.5 args=number,number total=583
+[vmr] 74 #96 -> nil,nil
+[vm] 79 #97 t=3209.5 args=number,nil total=585
+[vmr] 79 #97 -> number,nil=757953884
+[vm] 60 #97 t=3209.5 args=number,nil total=587
+[vmr] 60 #97 -> number,nil=62
+[vm] 74 #97 t=3209.5 args=number,number total=589
+[vmr] 74 #97 -> nil,nil
+[vm] 79 #98 t=3209.5 args=number,nil total=591
+[vmr] 79 #98 -> number,nil=1800890937
+[vm] 60 #98 t=3209.5 args=number,nil total=593
+[vmr] 60 #98 -> number,nil=91
+[vm] 74 #98 t=3209.5 args=number,number total=595
+[vmr] 74 #98 -> nil,nil
+[vm] 79 #99 t=3209.5 args=number,nil total=597
+[vmr] 79 #99 -> number,nil=1801668971
+[vm] 60 #99 t=3209.5 args=number,nil total=599
+[vmr] 60 #99 -> number,nil=103
+[vm] 74 #99 t=3209.5 args=number,number total=601
+[vmr] 74 #99 -> nil,nil
+[vm] 79 #100 t=3209.5 args=number,nil total=603
+[vmr] 79 #100 -> number,nil=1865512510
+[vm] 60 #100 t=3209.5 args=number,nil total=605
+[vmr] 60 #100 -> number,nil=55
+[vm] 74 #100 t=3209.5 args=number,number total=607
+[vmr] 74 #100 -> nil,nil
+[vm] 79 #101 t=3209.5 args=number,nil total=609
+[vmr] 79 #101 -> number,nil=1333088350
+[vm] 60 #101 t=3209.5 args=number,nil total=611
+[vmr] 60 #101 -> number,nil=122
+[vm] 74 #101 t=3209.5 args=number,number total=613
+[vmr] 74 #101 -> nil,nil
+[vm] 79 #102 t=3209.5 args=number,nil total=615
+[vmr] 79 #102 -> number,nil=1266181987
+[vm] 60 #102 t=3209.5 args=number,nil total=617
+[vmr] 60 #102 -> number,nil=66
+[vm] 74 #102 t=3209.5 args=number,number total=619
+[vmr] 74 #102 -> nil,nil
+[vm] 79 #103 t=3209.5 args=number,nil total=621
+[vmr] 79 #103 -> number,nil=729577852
+[vm] 60 #103 t=3209.5 args=number,nil total=623
+[vmr] 60 #103 -> number,nil=74
+[vm] 74 #103 t=3209.5 args=number,number total=625
+[vmr] 74 #103 -> nil,nil
+[vm] 79 #104 t=3209.5 args=number,nil total=627
+[vmr] 79 #104 -> number,nil=1115253868
+[vm] 60 #104 t=3209.5 args=number,nil total=629
+[vmr] 60 #104 -> number,nil=119
+[vm] 74 #104 t=3209.5 args=number,number total=631
+[vmr] 74 #104 -> nil,nil
+[vm] 79 #105 t=3209.5 args=number,nil total=633
+[vmr] 79 #105 -> number,nil=1869164632
+[vm] 60 #105 t=3209.5 args=number,nil total=635
+[vmr] 60 #105 -> number,nil=92
+[vm] 74 #105 t=3209.5 args=number,number total=637
+[vmr] 74 #105 -> nil,nil
+[vm] 79 #106 t=3209.5 args=number,nil total=639
+[vmr] 79 #106 -> number,nil=1313880361
+[vm] 60 #106 t=3209.5 args=number,nil total=641
+[vmr] 60 #106 -> number,nil=51
+[vm] 74 #106 t=3209.5 args=number,number total=643
+[vmr] 74 #106 -> nil,nil
+[vm] 79 #107 t=3209.5 args=number,nil total=645
+[vmr] 79 #107 -> number,nil=724790882
+[vm] 60 #107 t=3209.5 args=number,nil total=647
+[vmr] 60 #107 -> number,nil=82
+[vm] 74 #107 t=3209.5 args=number,number total=649
+[vmr] 74 #107 -> nil,nil
+[vm] 79 #108 t=3209.5 args=number,nil total=651
+[vmr] 79 #108 -> number,nil=1263480149
+[vm] 60 #108 t=3209.5 args=number,nil total=653
+[vmr] 60 #108 -> number,nil=94
+[vm] 74 #108 t=3209.5 args=number,number total=655
+[vmr] 74 #108 -> nil,nil
+[vm] 79 #109 t=3209.5 args=number,nil total=657
+[vmr] 79 #109 -> number,nil=2002538325
+[vm] 60 #109 t=3209.5 args=number,nil total=659
+[vmr] 60 #109 -> number,nil=60
+[vm] 74 #109 t=3209.5 args=number,number total=661
+[vmr] 74 #109 -> nil,nil
+[vm] 79 #110 t=3209.5 args=number,nil total=663
+[vmr] 79 #110 -> number,nil=1048072547
+[vm] 60 #110 t=3209.5 args=number,nil total=665
+[vmr] 60 #110 -> number,nil=82
+[vm] 74 #110 t=3209.5 args=number,number total=667
+[vmr] 74 #110 -> nil,nil
+[vm] 79 #111 t=3209.5 args=number,nil total=669
+[vmr] 79 #111 -> number,nil=1311521348
+[vm] 60 #111 t=3209.5 args=number,nil total=671
+[vmr] 60 #111 -> number,nil=60
+[vm] 74 #111 t=3209.5 args=number,number total=673
+[vmr] 74 #111 -> nil,nil
+[vm] 79 #112 t=3209.5 args=number,nil total=675
+[vmr] 79 #112 -> number,nil=1380857935
+[vm] 60 #112 t=3209.5 args=number,nil total=677
+[vmr] 60 #112 -> number,nil=99
+[vm] 74 #112 t=3209.5 args=number,number total=679
+[vmr] 74 #112 -> nil,nil
+[vm] 79 #113 t=3209.5 args=number,nil total=681
+[vmr] 79 #113 -> number,nil=1010316625
+[vm] 60 #113 t=3209.5 args=number,nil total=683
+[vmr] 60 #113 -> number,nil=78
+[vm] 74 #113 t=3209.5 args=number,number total=685
+[vmr] 74 #113 -> nil,nil
+[vm] 79 #114 t=3209.5 args=number,nil total=687
+[vmr] 79 #114 -> number,nil=1630106686
+[vm] 60 #114 t=3209.5 args=number,nil total=689
+[vmr] 60 #114 -> number,nil=109
+[vm] 74 #114 t=3209.5 args=number,number total=691
+[vmr] 74 #114 -> nil,nil
+[vm] 79 #115 t=3209.5 args=number,nil total=693
+[vmr] 79 #115 -> number,nil=1865034092
+[vm] 60 #115 t=3209.5 args=number,nil total=695
+[vmr] 60 #115 -> number,nil=87
+[vm] 74 #115 t=3209.5 args=number,number total=697
+[vmr] 74 #115 -> nil,nil
+[vm] 79 #116 t=3209.5 args=number,nil total=699
+[vmr] 79 #116 -> number,nil=1182417236
+[vm] 60 #116 t=3209.5 args=number,nil total=701
+[vmr] 60 #116 -> number,nil=61
+[vm] 74 #116 t=3209.5 args=number,number total=703
+[vmr] 74 #116 -> nil,nil
+[vm] 79 #117 t=3209.5 args=number,nil total=705
+[vmr] 79 #117 -> number,nil=1936875120
+[vm] 60 #117 t=3209.5 args=number,nil total=707
+[vmr] 60 #117 -> number,nil=53
+[vm] 74 #117 t=3209.5 args=number,number total=709
+[vmr] 74 #117 -> nil,nil
+[vm] 79 #118 t=3209.5 args=number,nil total=711
+[vmr] 79 #118 -> number,nil=1750038862
+[vm] 60 #118 t=3209.5 args=number,nil total=713
+[vmr] 60 #118 -> number,nil=65
+[vm] 74 #118 t=3209.5 args=number,number total=715
+[vmr] 74 #118 -> nil,nil
+[vm] 79 #119 t=3209.5 args=number,nil total=717
+[vmr] 79 #119 -> number,nil=909326946
+[vm] 60 #119 t=3209.5 args=number,nil total=719
+[vmr] 60 #119 -> number,nil=122
+[vm] 74 #119 t=3209.5 args=number,number total=721
+[vmr] 74 #119 -> nil,nil
+[vm] 79 #120 t=3209.5 args=number,nil total=723
+[vmr] 79 #120 -> number,nil=1583111020
+[vm] 60 #120 t=3209.5 args=number,nil total=725
+[vmr] 60 #120 -> number,nil=113
+[vm] 74 #120 t=3209.5 args=number,number total=727
+[vmr] 74 #120 -> nil,nil
+[vm] 79 #121 t=3209.5 args=number,nil total=729
+[vmr] 79 #121 -> number,nil=1266235982
+[vm] 60 #121 t=3209.5 args=number,nil total=731
+[vmr] 60 #121 -> number,nil=89
+[vm] 74 #121 t=3209.5 args=number,number total=733
+[vmr] 74 #121 -> nil,nil
+[vm] 79 #122 t=3209.5 args=number,nil total=735
+[vmr] 79 #122 -> number,nil=1249139056
+[vm] 60 #122 t=3209.5 args=number,nil total=737
+[vmr] 60 #122 -> number,nil=45
+[vm] 74 #122 t=3209.5 args=number,number total=739
+[vmr] 74 #122 -> nil,nil
+[vm] 79 #123 t=3209.5 args=number,nil total=741
+[vmr] 79 #123 -> number,nil=1800160629
+[vm] 60 #123 t=3209.5 args=number,nil total=743
+[vmr] 60 #123 -> number,nil=57
+[vm] 74 #123 t=3209.5 args=number,number total=745
+[vmr] 74 #123 -> nil,nil
+[vm] 79 #124 t=3209.5 args=number,nil total=747
+[vmr] 79 #124 -> number,nil=1734690409
+[vm] 60 #124 t=3209.5 args=number,nil total=749
+[vmr] 60 #124 -> number,nil=79
+[vm] 74 #124 t=3209.5 args=number,number total=751
+[vmr] 74 #124 -> nil,nil
+[vm] 79 #125 t=3209.5 args=number,nil total=753
+[vmr] 79 #125 -> number,nil=1681481787
+[vm] 60 #125 t=3209.5 args=number,nil total=755
+[vmr] 60 #125 -> number,nil=48
+[vm] 74 #125 t=3209.5 args=number,number total=757
+[vmr] 74 #125 -> nil,nil
+[vm] 79 #126 t=3209.5 args=number,nil total=759
+[vmr] 79 #126 -> number,nil=1163735088
+[vm] 60 #126 t=3209.5 args=number,nil total=761
+[vmr] 60 #126 -> number,nil=88
+[vm] 74 #126 t=3209.5 args=number,number total=763
+[vmr] 74 #126 -> nil,nil
+[vm] 79 #127 t=3209.5 args=number,nil total=765
+[vmr] 79 #127 -> number,nil=1346451054
+[vm] 60 #127 t=3209.5 args=number,nil total=767
+[vmr] 60 #127 -> number,nil=81
+[vm] 74 #127 t=3209.5 args=number,number total=769
+[vmr] 74 #127 -> nil,nil
+[vm] 79 #128 t=3209.5 args=number,nil total=771
+[vmr] 79 #128 -> number,nil=996094039
+[vm] 60 #128 t=3209.5 args=number,nil total=773
+[vmr] 60 #128 -> number,nil=43
+[vm] 74 #128 t=3209.5 args=number,number total=775
+[vmr] 74 #128 -> nil,nil
+[vm] 79 #129 t=3209.5 args=number,nil total=777
+[vmr] 79 #129 -> number,nil=909066566
+[vm] 60 #129 t=3209.5 args=number,nil total=779
+[vmr] 60 #129 -> number,nil=52
+[vm] 74 #129 t=3209.5 args=number,number total=781
+[vmr] 74 #129 -> nil,nil
+[vm] 79 #130 t=3209.5 args=number,nil total=783
+[vmr] 79 #130 -> number,nil=1165645172
+[vm] 60 #130 t=3209.5 args=number,nil total=785
+[vmr] 60 #130 -> number,nil=94
+[vm] 74 #130 t=3209.5 args=number,number total=787
+[vmr] 74 #130 -> nil,nil
+[vm] 79 #131 t=3209.5 args=number,nil total=789
+[vmr] 79 #131 -> number,nil=1161177668
+[vm] 60 #131 t=3209.5 args=number,nil total=791
+[vmr] 60 #131 -> number,nil=91
+[vm] 74 #131 t=3209.5 args=number,number total=793
+[vmr] 74 #131 -> nil,nil
+[vm] 79 #132 t=3209.5 args=number,nil total=795
+[vmr] 79 #132 -> number,nil=1430731057
+[vm] 60 #132 t=3209.5 args=number,nil total=797
+[vmr] 60 #132 -> number,nil=97
+[vm] 74 #132 t=3209.5 args=number,number total=799
+[vmr] 74 #132 -> nil,nil
+[vm] 79 #133 t=3209.5 args=number,nil total=801
+[vmr] 79 #133 -> number,nil=1062948944
+[vm] 60 #133 t=3209.5 args=number,nil total=803
+[vmr] 60 #133 -> number,nil=72
+[vm] 74 #133 t=3209.5 args=number,number total=805
+[vmr] 74 #133 -> nil,nil
+[vm] 79 #134 t=3209.5 args=number,nil total=807
+[vmr] 79 #134 -> number,nil=709965177
+[vm] 60 #134 t=3209.5 args=number,nil total=809
+[vmr] 60 #134 -> number,nil=91
+[vm] 74 #134 t=3209.5 args=number,number total=811
+[vmr] 74 #134 -> nil,nil
+[vm] 79 #135 t=3209.5 args=number,nil total=813
+[vmr] 79 #135 -> number,nil=1886005873
+[vm] 60 #135 t=3209.5 args=number,nil total=815
+[vmr] 60 #135 -> number,nil=50
+[vm] 74 #135 t=3209.5 args=number,number total=817
+[vmr] 74 #135 -> nil,nil
+[vm] 79 #136 t=3209.5 args=number,nil total=819
+[vmr] 79 #136 -> number,nil=1864969065
+[vm] 60 #136 t=3209.5 args=number,nil total=821
+[vmr] 60 #136 -> number,nil=101
+[vm] 74 #136 t=3209.5 args=number,number total=823
+[vmr] 74 #136 -> nil,nil
+[vm] 79 #137 t=3209.5 args=number,nil total=825
+[vmr] 79 #137 -> number,nil=1012214608
+[vm] 60 #137 t=3209.5 args=number,nil total=827
+[vmr] 60 #137 -> number,nil=52
+[vm] 74 #137 t=3209.5 args=number,number total=829
+[vmr] 74 #137 -> nil,nil
+[vm] 79 #138 t=3209.5 args=number,nil total=831
+[vmr] 79 #138 -> number,nil=927426605
+[vm] 60 #138 t=3209.5 args=number,nil total=833
+[vmr] 60 #138 -> number,nil=108
+[vm] 74 #138 t=3209.5 args=number,number total=835
+[vmr] 74 #138 -> nil,nil
+[vm] 79 #139 t=3209.5 args=number,nil total=837
+[vmr] 79 #139 -> number,nil=1060133746
+[vm] 60 #139 t=3209.5 args=number,nil total=839
+[vmr] 60 #139 -> number,nil=90
+[vm] 74 #139 t=3209.5 args=number,number total=841
+[vmr] 74 #139 -> nil,nil
+[vm] 79 #140 t=3209.5 args=number,nil total=843
+[vmr] 79 #140 -> number,nil=1883334753
+[vm] 60 #140 t=3209.5 args=number,nil total=845
+[vmr] 60 #140 -> number,nil=115
+[vm] 74 #140 t=3209.5 args=number,number total=847
+[vmr] 74 #140 -> nil,nil
+[vm] 79 #141 t=3209.5 args=number,nil total=849
+[vmr] 79 #141 -> number,nil=1615351607
+[vm] 60 #141 t=3209.5 args=number,nil total=851
+[vmr] 60 #141 -> number,nil=90
+[vm] 74 #141 t=3209.5 args=number,number total=853
+[vmr] 74 #141 -> nil,nil
+[vm] 79 #142 t=3209.5 args=number,nil total=855
+[vmr] 79 #142 -> number,nil=1093231206
+[vm] 60 #142 t=3209.5 args=number,nil total=857
+[vmr] 60 #142 -> number,nil=76
+[vm] 74 #142 t=3209.5 args=number,number total=859
+[vmr] 74 #142 -> nil,nil
+[vm] 79 #143 t=3209.5 args=number,nil total=861
+[vmr] 79 #143 -> number,nil=1920413046
+[vm] 60 #143 t=3209.5 args=number,nil total=863
+[vmr] 60 #143 -> number,nil=56
+[vm] 74 #143 t=3209.5 args=number,number total=865
+[vmr] 74 #143 -> nil,nil
+[vm] 79 #144 t=3209.5 args=number,nil total=867
+[vmr] 79 #144 -> number,nil=2001418833
+[vm] 60 #144 t=3209.5 args=number,nil total=869
+[vmr] 60 #144 -> number,nil=99
+[vm] 74 #144 t=3209.5 args=number,number total=871
+[vmr] 74 #144 -> nil,nil
+[vm] 79 #145 t=3209.5 args=number,nil total=873
+[vmr] 79 #145 -> number,nil=1333605696
+[vm] 60 #145 t=3209.5 args=number,nil total=875
+[vmr] 60 #145 -> number,nil=98
+[vm] 74 #145 t=3209.5 args=number,number total=877
+[vmr] 74 #145 -> nil,nil
+[vm] 79 #146 t=3209.5 args=number,nil total=879
+[vmr] 79 #146 -> number,nil=1428762458
+[vm] 60 #146 t=3209.5 args=number,nil total=881
+[vmr] 60 #146 -> number,nil=111
+[vm] 74 #146 t=3209.5 args=number,number total=883
+[vmr] 74 #146 -> nil,nil
+[vm] 79 #147 t=3209.5 args=number,nil total=885
+[vmr] 79 #147 -> number,nil=1245915713
+[vm] 60 #147 t=3209.5 args=number,nil total=887
+[vmr] 60 #147 -> number,nil=109
+[vm] 74 #147 t=3209.5 args=number,number total=889
+[vmr] 74 #147 -> nil,nil
+[vm] 79 #148 t=3209.5 args=number,nil total=891
+[vmr] 79 #148 -> number,nil=2033406060
+[vm] 60 #148 t=3209.5 args=number,nil total=893
+[vmr] 60 #148 -> number,nil=44
+[vm] 74 #148 t=3209.5 args=number,number total=895
+[vmr] 74 #148 -> nil,nil
+[vm] 79 #149 t=3209.5 args=number,nil total=897
+[vmr] 79 #149 -> number,nil=759116398
+[vm] 60 #149 t=3209.5 args=number,nil total=899
+[vmr] 60 #149 -> number,nil=63
+[vm] 74 #149 t=3209.5 args=number,number total=901
+[vmr] 74 #149 -> nil,nil
+[vm] 79 #150 t=3209.5 args=number,nil total=903
+[vmr] 79 #150 -> number,nil=1348756293
+[vm] 60 #150 t=3209.5 args=number,nil total=905
+[vmr] 60 #150 -> number,nil=68
+[vm] 74 #150 t=3209.5 args=number,number total=907
+[vmr] 74 #150 -> nil,nil
+[vm] 79 #151 t=3209.5 args=number,nil total=909
+[vmr] 79 #151 -> number,nil=1719030867
+[vm] 60 #151 t=3209.5 args=number,nil total=911
+[vmr] 60 #151 -> number,nil=103
+[vm] 74 #151 t=3209.5 args=number,number total=913
+[vmr] 74 #151 -> nil,nil
+[vm] 79 #152 t=3209.5 args=number,nil total=915
+[vmr] 79 #152 -> number,nil=1331775348
+[vm] 60 #152 t=3209.5 args=number,nil total=917
+[vmr] 60 #152 -> number,nil=55
+[vm] 74 #152 t=3209.5 args=number,number total=919
+[vmr] 74 #152 -> nil,nil
+[vm] 79 #153 t=3209.5 args=number,nil total=921
+[vmr] 79 #153 -> number,nil=1649683009
+[vm] 60 #153 t=3209.5 args=number,nil total=923
+[vmr] 60 #153 -> number,nil=106
+[vm] 74 #153 t=3209.5 args=number,number total=925
+[vmr] 74 #153 -> nil,nil
+[vm] 79 #154 t=3209.5 args=number,nil total=927
+[vmr] 79 #154 -> number,nil=1163537727
+[vm] 60 #154 t=3209.5 args=number,nil total=929
+[vmr] 60 #154 -> number,nil=48
+[vm] 74 #154 t=3209.5 args=number,number total=931
+[vmr] 74 #154 -> nil,nil
+[vm] 79 #155 t=3209.5 args=number,nil total=933
+[vmr] 79 #155 -> number,nil=1277852717
+[vm] 60 #155 t=3209.5 args=number,nil total=935
+[vmr] 60 #155 -> number,nil=90
+[vm] 74 #155 t=3209.5 args=number,number total=937
+[vmr] 74 #155 -> nil,nil
+[vm] 79 #156 t=3209.5 args=number,nil total=939
+[vmr] 79 #156 -> number,nil=1414820185
+[vm] 60 #156 t=3209.5 args=number,nil total=941
+[vmr] 60 #156 -> number,nil=75
+[vm] 74 #156 t=3209.5 args=number,number total=943
+[vmr] 74 #156 -> nil,nil
+[vm] 79 #157 t=3209.5 args=number,nil total=945
+[vmr] 79 #157 -> number,nil=1298360903
+[vm] 60 #157 t=3209.5 args=number,nil total=947
+[vmr] 60 #157 -> number,nil=50
+[vm] 74 #157 t=3209.5 args=number,number total=949
+[vmr] 74 #157 -> nil,nil
+[vm] 79 #158 t=3209.5 args=number,nil total=951
+[vmr] 79 #158 -> number,nil=809199944
+[vm] 60 #158 t=3209.5 args=number,nil total=953
+[vmr] 60 #158 -> number,nil=107
+[vm] 74 #158 t=3209.5 args=number,number total=955
+[vmr] 74 #158 -> nil,nil
+[vm] 79 #159 t=3209.5 args=number,nil total=957
+[vmr] 79 #159 -> number,nil=1767203134
+[vm] 60 #159 t=3209.5 args=number,nil total=959
+[vmr] 60 #159 -> number,nil=58
+[vm] 74 #159 t=3209.5 args=number,number total=961
+[vmr] 74 #159 -> nil,nil
+[vm] 79 #160 t=3209.5 args=number,nil total=963
+[vmr] 79 #160 -> number,nil=1030179938
+[vm] 60 #160 t=3209.5 args=number,nil total=965
+[vmr] 60 #160 -> number,nil=115
+[vm] 74 #160 t=3209.5 args=number,number total=967
+[vmr] 74 #160 -> nil,nil
+[vm] 79 #161 t=3209.5 args=number,nil total=969
+[vmr] 79 #161 -> number,nil=1313428787
+[vm] 60 #161 t=3209.5 args=number,nil total=971
+[vmr] 60 #161 -> number,nil=102
+[vm] 74 #161 t=3209.5 args=number,number total=973
+[vmr] 74 #161 -> nil,nil
+[vm] 79 #162 t=3209.5 args=number,nil total=975
+[vmr] 79 #162 -> number,nil=1429175100
+[vm] 60 #162 t=3209.5 args=number,nil total=977
+[vmr] 60 #162 -> number,nil=44
+[vm] 74 #162 t=3209.5 args=number,number total=979
+[vmr] 74 #162 -> nil,nil
+[vm] 79 #163 t=3209.5 args=number,nil total=981
+[vmr] 79 #163 -> number,nil=1012086364
+[vm] 60 #163 t=3209.5 args=number,nil total=983
+[vmr] 60 #163 -> number,nil=91
+[vm] 74 #163 t=3209.5 args=number,number total=985
+[vmr] 74 #163 -> nil,nil
+[vm] 79 #164 t=3209.5 args=number,nil total=987
+[vmr] 79 #164 -> number,nil=861695590
+[vm] 60 #164 t=3209.5 args=number,nil total=989
+[vmr] 60 #164 -> number,nil=114
+[vm] 74 #164 t=3209.5 args=number,number total=991
+[vmr] 74 #164 -> nil,nil
+[vm] 79 #165 t=3209.5 args=number,nil total=993
+[vmr] 79 #165 -> number,nil=1803108974
+[vm] 60 #165 t=3209.5 args=number,nil total=995
+[vmr] 60 #165 -> number,nil=84
+[vm] 74 #165 t=3209.5 args=number,number total=997
+[vmr] 74 #165 -> nil,nil
+[vm] 79 #166 t=3209.5 args=number,nil total=999
+[vmr] 79 #166 -> number,nil=775779653
+[vm] 60 #166 t=3209.5 args=number,nil total=1001
+[vmr] 60 #166 -> number,nil=67
+[vm] 74 #166 t=3209.5 args=number,number total=1003
+[vmr] 74 #166 -> nil,nil
+[vm] 79 #167 t=3209.5 args=number,nil total=1005
+[vmr] 79 #167 -> number,nil=1212506717
+[vm] 60 #167 t=3209.5 args=number,nil total=1007
+[vmr] 60 #167 -> number,nil=60
+[vm] 74 #167 t=3209.5 args=number,number total=1009
+[vmr] 74 #167 -> nil,nil
+[vm] 79 #168 t=3209.5 args=number,nil total=1011
+[vmr] 79 #168 -> number,nil=762928979
+[vm] 60 #168 t=3209.5 args=number,nil total=1013
+[vmr] 60 #168 -> number,nil=63
+[vm] 74 #168 t=3209.5 args=number,number total=1015
+[vmr] 74 #168 -> nil,nil
+[vm] 79 #169 t=3209.5 args=number,nil total=1017
+[vmr] 79 #169 -> number,nil=1013935210
+[vm] 60 #169 t=3209.5 args=number,nil total=1019
+[vmr] 60 #169 -> number,nil=55
+[vm] 74 #169 t=3209.5 args=number,number total=1021
+[vmr] 74 #169 -> nil,nil
+[vm] 79 #170 t=3209.5 args=number,nil total=1023
+[vmr] 79 #170 -> number,nil=2087746353
+[vm] 60 #170 t=3209.5 args=number,nil total=1025
+[vmr] 60 #170 -> number,nil=117
+[vm] 74 #170 t=3209.5 args=number,number total=1027
+[vmr] 74 #170 -> nil,nil
+[vm] 79 #171 t=3209.5 args=number,nil total=1029
+[vmr] 79 #171 -> number,nil=1882158197
+[vm] 60 #171 t=3209.5 args=number,nil total=1031
+[vmr] 60 #171 -> number,nil=57
+[vm] 74 #171 t=3209.5 args=number,number total=1033
+[vmr] 74 #171 -> nil,nil
+[vm] 79 #172 t=3209.5 args=number,nil total=1035
+[vmr] 79 #172 -> number,nil=1647607086
+[vm] 60 #172 t=3209.5 args=number,nil total=1037
+[vmr] 60 #172 -> number,nil=48
+[vm] 74 #172 t=3209.5 args=number,number total=1039
+[vmr] 74 #172 -> nil,nil
+[vm] 79 #173 t=3209.5 args=number,nil total=1041
+[vmr] 79 #173 -> number,nil=1299721062
+[vm] 60 #173 t=3209.5 args=number,nil total=1043
+[vmr] 60 #173 -> number,nil=51
+[vm] 74 #173 t=3209.5 args=number,number total=1045
+[vmr] 74 #173 -> nil,nil
+[vm] 79 #174 t=3209.5 args=number,nil total=1047
+[vmr] 79 #174 -> number,nil=1986753121
+[vm] 60 #174 t=3209.5 args=number,nil total=1049
+[vmr] 60 #174 -> number,nil=64
+[vm] 74 #174 t=3209.5 args=number,number total=1051
+[vmr] 74 #174 -> nil,nil
+[vm] 79 #175 t=3209.5 args=number,nil total=1053
+[vmr] 79 #175 -> number,nil=696005690
+[vm] 60 #175 t=3209.5 args=number,nil total=1055
+[vmr] 60 #175 -> number,nil=64
+[vm] 74 #175 t=3209.5 args=number,number total=1057
+[vmr] 74 #175 -> nil,nil
+[vm] 79 #176 t=3209.5 args=number,nil total=1059
+[vmr] 79 #176 -> number,nil=930757243
+[vm] 60 #176 t=3209.5 args=number,nil total=1061
+[vmr] 60 #176 -> number,nil=71
+[vm] 74 #176 t=3209.5 args=number,number total=1063
+[vmr] 74 #176 -> nil,nil
+[vm] 79 #177 t=3209.5 args=number,nil total=1065
+[vmr] 79 #177 -> number,nil=1799119417
+[vm] 60 #177 t=3209.5 args=number,nil total=1067
+[vmr] 60 #177 -> number,nil=71
+[vm] 74 #177 t=3209.5 args=number,number total=1069
+[vmr] 74 #177 -> nil,nil
+[vm] 79 #178 t=3209.5 args=number,nil total=1071
+[vmr] 79 #178 -> number,nil=796031840
+[vm] 60 #178 t=3209.5 args=number,nil total=1073
+[vmr] 60 #178 -> number,nil=118
+[vm] 74 #178 t=3209.5 args=number,number total=1075
+[vmr] 74 #178 -> nil,nil
+[vm] 79 #179 t=3209.5 args=number,nil total=1077
+[vmr] 79 #179 -> number,nil=1950624885
+[vm] 60 #179 t=3209.5 args=number,nil total=1079
+[vmr] 60 #179 -> number,nil=91
+[vm] 74 #179 t=3209.5 args=number,number total=1081
+[vmr] 74 #179 -> nil,nil
+[vm] 79 #180 t=3209.5 args=number,nil total=1083
+[vmr] 79 #180 -> number,nil=1428974198
+[vm] 60 #180 t=3209.5 args=number,nil total=1085
+[vmr] 60 #180 -> number,nil=105
+[vm] 74 #180 t=3209.5 args=number,number total=1087
+[vmr] 74 #180 -> nil,nil
+[vm] 79 #181 t=3209.5 args=number,nil total=1089
+[vmr] 79 #181 -> number,nil=1009596716
+[vm] 60 #181 t=3209.5 args=number,nil total=1091
+[vmr] 60 #181 -> number,nil=112
+[vm] 74 #181 t=3209.5 args=number,number total=1093
+[vmr] 74 #181 -> nil,nil
+[vm] 79 #182 t=3209.5 args=number,nil total=1095
+[vmr] 79 #182 -> number,nil=1129078893
+[vm] 60 #182 t=3209.5 args=number,nil total=1097
+[vmr] 60 #182 -> number,nil=76
+[vm] 74 #182 t=3209.5 args=number,number total=1099
+[vmr] 74 #182 -> nil,nil
+[vm] 79 #183 t=3209.5 args=number,nil total=1101
+[vmr] 79 #183 -> number,nil=981218349
+[vm] 60 #183 t=3209.5 args=number,nil total=1103
+[vmr] 60 #183 -> number,nil=109
+[vm] 74 #183 t=3209.5 args=number,number total=1105
+[vmr] 74 #183 -> nil,nil
+[vm] 79 #184 t=3209.5 args=number,nil total=1107
+[vmr] 79 #184 -> number,nil=810824014
+[vm] 60 #184 t=3209.5 args=number,nil total=1109
+[vmr] 60 #184 -> number,nil=83
+[vm] 74 #184 t=3209.5 args=number,number total=1111
+[vmr] 74 #184 -> nil,nil
+[vm] 79 #185 t=3209.5 args=number,nil total=1113
+[vmr] 79 #185 -> number,nil=1013206132
+[vm] 60 #185 t=3209.5 args=number,nil total=1115
+[vmr] 60 #185 -> number,nil=46
+[vm] 74 #185 t=3209.5 args=number,number total=1117
+[vmr] 74 #185 -> nil,nil
+[vm] 79 #186 t=3209.5 args=number,nil total=1119
+[vmr] 79 #186 -> number,nil=760701529
+[vm] 60 #186 t=3209.5 args=number,nil total=1121
+[vmr] 60 #186 -> number,nil=51
+[vm] 74 #186 t=3209.5 args=number,number total=1123
+[vmr] 74 #186 -> nil,nil
+[vm] 79 #187 t=3209.5 args=number,nil total=1125
+[vmr] 79 #187 -> number,nil=1548830254
+[vm] 60 #187 t=3209.5 args=number,nil total=1127
+[vmr] 60 #187 -> number,nil=118
+[vm] 74 #187 t=3209.5 args=number,number total=1129
+[vmr] 74 #187 -> nil,nil
+[vm] 79 #188 t=3209.5 args=number,nil total=1131
+[vmr] 79 #188 -> number,nil=1613514551
+[vm] 60 #188 t=3209.5 args=number,nil total=1133
+[vmr] 60 #188 -> number,nil=95
+[vm] 74 #188 t=3209.5 args=number,number total=1135
+[vmr] 74 #188 -> nil,nil
+[vm] 79 #189 t=3209.5 args=number,nil total=1137
+[vmr] 79 #189 -> number,nil=1719495774
+[vm] 60 #189 t=3209.5 args=number,nil total=1139
+[vmr] 60 #189 -> number,nil=74
+[vm] 74 #189 t=3209.5 args=number,number total=1141
+[vmr] 74 #189 -> nil,nil
+[vm] 79 #190 t=3209.5 args=number,nil total=1143
+[vmr] 79 #190 -> number,nil=2086548048
+[vm] 60 #190 t=3209.5 args=number,nil total=1145
+[vmr] 60 #190 -> number,nil=55
+[vm] 74 #190 t=3209.5 args=number,number total=1147
+[vmr] 74 #190 -> nil,nil
+[vm] 79 #191 t=3209.5 args=number,nil total=1149
+[vmr] 79 #191 -> number,nil=1028274484
+[vm] 60 #191 t=3209.5 args=number,nil total=1151
+[vmr] 60 #191 -> number,nil=42
+[vm] 74 #191 t=3209.5 args=number,number total=1153
+[vmr] 74 #191 -> nil,nil
+[vm] 79 #192 t=3209.5 args=number,nil total=1155
+[vmr] 79 #192 -> number,nil=1634028103
+[vm] 60 #192 t=3209.5 args=number,nil total=1157
+[vmr] 60 #192 -> number,nil=89
+[vm] 74 #192 t=3209.5 args=number,number total=1159
+[vmr] 74 #192 -> nil,nil
+[vm] 79 #193 t=3209.5 args=number,nil total=1161
+[vmr] 79 #193 -> number,nil=996821314
+[vm] 60 #193 t=3209.5 args=number,nil total=1163
+[vmr] 60 #193 -> number,nil=111
+[vm] 74 #193 t=3209.5 args=number,number total=1165
+[vmr] 74 #193 -> nil,nil
+[vm] 79 #194 t=3209.5 args=number,nil total=1167
+[vmr] 79 #194 -> number,nil=1046238260
+[vm] 60 #194 t=3209.5 args=number,nil total=1169
+[vmr] 60 #194 -> number,nil=107
+[vm] 74 #194 t=3209.5 args=number,number total=1171
+[vmr] 74 #194 -> nil,nil
+[vm] 79 #195 t=3209.5 args=number,nil total=1173
+[vmr] 79 #195 -> number,nil=1281574975
+[vm] 60 #195 t=3209.5 args=number,nil total=1175
+[vmr] 60 #195 -> number,nil=86
+[vm] 74 #195 t=3209.5 args=number,number total=1177
+[vmr] 74 #195 -> nil,nil
+[vm] 79 #196 t=3209.5 args=number,nil total=1179
+[vmr] 79 #196 -> number,nil=1180983088
+[vm] 60 #196 t=3209.5 args=number,nil total=1181
+[vmr] 60 #196 -> number,nil=59
+[vm] 74 #196 t=3209.5 args=number,number total=1183
+[vmr] 74 #196 -> nil,nil
+[vm] 79 #197 t=3209.5 args=number,nil total=1185
+[vmr] 79 #197 -> number,nil=2003455316
+[vm] 60 #197 t=3209.5 args=number,nil total=1187
+[vmr] 60 #197 -> number,nil=62
+[vm] 74 #197 t=3209.5 args=number,number total=1189
+[vmr] 74 #197 -> nil,nil
+[vm] 79 #198 t=3209.5 args=number,nil total=1191
+[vmr] 79 #198 -> number,nil=775175510
+[vm] 60 #198 t=3209.5 args=number,nil total=1193
+[vmr] 60 #198 -> number,nil=110
+[vm] 74 #198 t=3209.5 args=number,number total=1195
+[vmr] 74 #198 -> nil,nil
+[vm] 79 #199 t=3209.5 args=number,nil total=1197
+[vmr] 79 #199 -> number,nil=2067941451
+[vm] 60 #199 t=3209.5 args=number,nil total=1199
+[vmr] 60 #199 -> number,nil=101
+[vm] 74 #199 t=3209.5 args=number,number total=1201
+[vmr] 74 #199 -> nil,nil
+[vm] 79 #200 t=3209.5 args=number,nil total=1203
+[vmr] 79 #200 -> number,nil=2000245881
+[vm] 60 #200 t=3209.5 args=number,nil total=1205
+[vmr] 60 #200 -> number,nil=77
+[vm] 74 #200 t=3209.5 args=number,number total=1207
+[vmr] 74 #200 -> nil,nil
+[vm] 79 #201 t=3209.5 args=number,nil total=1209
+[vmr] 79 #201 -> number,nil=1464283195
+[vm] 60 #201 t=3209.5 args=number,nil total=1211
+[vmr] 60 #201 -> number,nil=41
+[vm] 74 #201 t=3209.5 args=number,number total=1213
+[vmr] 74 #201 -> nil,nil
+[vm] 79 #202 t=3209.5 args=number,nil total=1215
+[vmr] 79 #202 -> number,nil=1983869552
+[vm] 60 #202 t=3209.5 args=number,nil total=1217
+[vmr] 60 #202 -> number,nil=101
+[vm] 74 #202 t=3209.5 args=number,number total=1219
+[vmr] 74 #202 -> nil,nil
+[vm] 79 #203 t=3209.5 args=number,nil total=1221
+[vmr] 79 #203 -> number,nil=1952131964
+[vm] 60 #203 t=3209.5 args=number,nil total=1223
+[vmr] 60 #203 -> number,nil=76
+[vm] 74 #203 t=3209.5 args=number,number total=1225
+[vmr] 74 #203 -> nil,nil
+[vm] 79 #204 t=3209.5 args=number,nil total=1227
+[vmr] 79 #204 -> number,nil=1450210884
+[vm] 60 #204 t=3209.5 args=number,nil total=1229
+[vmr] 60 #204 -> number,nil=81
+[vm] 74 #204 t=3209.5 args=number,number total=1231
+[vmr] 74 #204 -> nil,nil
+[vm] 79 #205 t=3209.5 args=number,nil total=1233
+[vmr] 79 #205 -> number,nil=1330334026
+[vm] 60 #205 t=3209.5 args=number,nil total=1235
+[vmr] 60 #205 -> number,nil=91
+[vm] 74 #205 t=3209.5 args=number,number total=1237
+[vmr] 74 #205 -> nil,nil
+[vm] 79 #206 t=3209.5 args=number,nil total=1239
+[vmr] 79 #206 -> number,nil=1567636571
+[vm] 60 #206 t=3209.5 args=number,nil total=1241
+[vmr] 60 #206 -> number,nil=109
+[vm] 74 #206 t=3209.5 args=number,number total=1243
+[vmr] 74 #206 -> nil,nil
+[vm] 79 #207 t=3209.5 args=number,nil total=1245
+[vmr] 79 #207 -> number,nil=1295466829
+[vm] 60 #207 t=3209.5 args=number,nil total=1247
+[vmr] 60 #207 -> number,nil=96
+[vm] 74 #207 t=3209.5 args=number,number total=1249
+[vmr] 74 #207 -> nil,nil
+[vm] 79 #208 t=3209.5 args=number,nil total=1251
+[vmr] 79 #208 -> number,nil=1852328759
+[vm] 60 #208 t=3209.5 args=number,nil total=1253
+[vmr] 60 #208 -> number,nil=114
+[vm] 74 #208 t=3209.5 args=number,number total=1255
+[vmr] 74 #208 -> nil,nil
+[vm] 79 #209 t=3209.5 args=number,nil total=1257
+[vmr] 79 #209 -> number,nil=2016423783
+[vm] 60 #209 t=3209.5 args=number,nil total=1259
+[vmr] 60 #209 -> number,nil=90
+[vm] 74 #209 t=3209.5 args=number,number total=1261
+[vmr] 74 #209 -> nil,nil
+[vm] 79 #210 t=3209.5 args=number,nil total=1263
+[vmr] 79 #210 -> number,nil=1029858108
+[vm] 60 #210 t=3209.5 args=number,nil total=1265
+[vmr] 60 #210 -> number,nil=60
+[vm] 74 #210 t=3209.5 args=number,number total=1267
+[vmr] 74 #210 -> nil,nil
+[vm] 79 #211 t=3209.5 args=number,nil total=1269
+[vmr] 79 #211 -> number,nil=795689594
+[vm] 60 #211 t=3209.5 args=number,nil total=1271
+[vmr] 60 #211 -> number,nil=88
+[vm] 74 #211 t=3209.5 args=number,number total=1273
+[vmr] 74 #211 -> nil,nil
+[vm] 79 #212 t=3209.5 args=number,nil total=1275
+[vmr] 79 #212 -> number,nil=1584219702
+[vm] 60 #212 t=3209.5 args=number,nil total=1277
+[vmr] 60 #212 -> number,nil=92
+[vm] 74 #212 t=3209.5 args=number,number total=1279
+[vmr] 74 #212 -> nil,nil
+[vm] 79 #213 t=3209.5 args=number,nil total=1281
+[vmr] 79 #213 -> number,nil=761952888
+[vm] 60 #213 t=3209.5 args=number,nil total=1283
+[vmr] 60 #213 -> number,nil=105
+[vm] 74 #213 t=3209.5 args=number,number total=1285
+[vmr] 74 #213 -> nil,nil
+[vm] 79 #214 t=3209.5 args=number,nil total=1287
+[vmr] 79 #214 -> number,nil=2038129481
+[vm] 60 #214 t=3209.5 args=number,nil total=1289
+[vmr] 60 #214 -> number,nil=98
+[vm] 74 #214 t=3209.5 args=number,number total=1291
+[vmr] 74 #214 -> nil,nil
+[vm] 79 #215 t=3209.5 args=number,nil total=1293
+[vmr] 79 #215 -> number,nil=1682266967
+[vm] 60 #215 t=3209.5 args=number,nil total=1295
+[vmr] 60 #215 -> number,nil=50
+[vm] 74 #215 t=3209.5 args=number,number total=1297
+[vmr] 74 #215 -> nil,nil
+[vm] 79 #216 t=3209.5 args=number,nil total=1299
+[vmr] 79 #216 -> number,nil=2101236043
+[vm] 60 #216 t=3209.5 args=number,nil total=1301
+[vmr] 60 #216 -> number,nil=93
+[vm] 74 #216 t=3209.5 args=number,number total=1303
+[vmr] 74 #216 -> nil,nil
+[vm] 79 #217 t=3209.5 args=number,nil total=1305
+[vmr] 79 #217 -> number,nil=1332685158
+[vm] 60 #217 t=3209.5 args=number,nil total=1307
+[vmr] 60 #217 -> number,nil=97
+[vm] 74 #217 t=3209.5 args=number,number total=1309
+[vmr] 74 #217 -> nil,nil
+[vm] 79 #218 t=3209.5 args=number,nil total=1311
+[vmr] 79 #218 -> number,nil=1851347804
+[vm] 60 #218 t=3209.5 args=number,nil total=1313
+[vmr] 60 #218 -> number,nil=71
+[vm] 74 #218 t=3209.5 args=number,number total=1315
+[vmr] 74 #218 -> nil,nil
+[vm] 79 #219 t=3209.5 args=number,nil total=1317
+[vmr] 79 #219 -> number,nil=1514751797
+[vm] 60 #219 t=3209.5 args=number,nil total=1319
+[vmr] 60 #219 -> number,nil=78
+[vm] 74 #219 t=3209.5 args=number,number total=1321
+[vmr] 74 #219 -> nil,nil
+[vm] 79 #220 t=3209.5 args=number,nil total=1323
+[vmr] 79 #220 -> number,nil=1497653087
+[vm] 60 #220 t=3209.5 args=number,nil total=1325
+[vmr] 60 #220 -> number,nil=90
+[vm] 74 #220 t=3209.5 args=number,number total=1327
+[vmr] 74 #220 -> nil,nil
+[vm] 79 #221 t=3209.5 args=number,nil total=1329
+[vmr] 79 #221 -> number,nil=1697280831
+[vm] 60 #221 t=3209.5 args=number,nil total=1331
+[vmr] 60 #221 -> number,nil=78
+[vm] 74 #221 t=3209.5 args=number,number total=1333
+[vmr] 74 #221 -> nil,nil
+[vm] 79 #222 t=3209.5 args=number,nil total=1335
+[vmr] 79 #222 -> number,nil=1749896257
+[vm] 60 #222 t=3209.5 args=number,nil total=1337
+[vmr] 60 #222 -> number,nil=45
+[vm] 74 #222 t=3209.5 args=number,number total=1339
+[vmr] 74 #222 -> nil,nil
+[vm] 79 #223 t=3209.5 args=number,nil total=1341
+[vmr] 79 #223 -> number,nil=2099867450
+[vm] 60 #223 t=3209.5 args=number,nil total=1343
+[vmr] 60 #223 -> number,nil=59
+[vm] 74 #223 t=3209.5 args=number,number total=1345
+[vmr] 74 #223 -> nil,nil
+[vm] 79 #224 t=3209.5 args=number,nil total=1347
+[vmr] 79 #224 -> number,nil=1194089842
+[vm] 60 #224 t=3209.5 args=number,nil total=1349
+[vmr] 60 #224 -> number,nil=43
+[vm] 74 #224 t=3209.5 args=number,number total=1351
+[vmr] 74 #224 -> nil,nil
+[vm] 79 #225 t=3209.5 args=number,nil total=1353
+[vmr] 79 #225 -> number,nil=1232746873
+[vm] 60 #225 t=3209.5 args=number,nil total=1355
+[vmr] 60 #225 -> number,nil=102
+[vm] 74 #225 t=3209.5 args=number,number total=1357
+[vmr] 74 #225 -> nil,nil
+[vm] 79 #226 t=3209.5 args=number,nil total=1359
+[vmr] 79 #226 -> number,nil=794976063
+[vm] 60 #226 t=3209.5 args=number,nil total=1361
+[vmr] 60 #226 -> number,nil=111
+[vm] 74 #226 t=3209.5 args=number,number total=1363
+[vmr] 74 #226 -> nil,nil
+[vm] 79 #227 t=3209.5 args=number,nil total=1365
+[vmr] 79 #227 -> number,nil=1597798500
+[vm] 60 #227 t=3209.5 args=number,nil total=1367
+[vmr] 60 #227 -> number,nil=92
+[vm] 74 #227 t=3209.5 args=number,number total=1369
+[vmr] 74 #227 -> nil,nil
+[vm] 79 #228 t=3209.5 args=number,nil total=1371
+[vmr] 79 #228 -> number,nil=1026835517
+[vm] 60 #228 t=3209.5 args=number,nil total=1373
+[vmr] 60 #228 -> number,nil=85
+[vm] 74 #228 t=3209.5 args=number,number total=1375
+[vmr] 74 #228 -> nil,nil
+[vm] 79 #229 t=3209.5 args=number,nil total=1377
+[vmr] 79 #229 -> number,nil=1785027697
+[vm] 60 #229 t=3209.5 args=number,nil total=1379
+[vmr] 60 #229 -> number,nil=113
+[vm] 74 #229 t=3209.5 args=number,number total=1381
+[vmr] 74 #229 -> nil,nil
+[vm] 79 #230 t=3209.5 args=number,nil total=1383
+[vmr] 79 #230 -> number,nil=844253042
+[vm] 60 #230 t=3209.5 args=number,nil total=1385
+[vmr] 60 #230 -> number,nil=116
+[vm] 74 #230 t=3209.5 args=number,number total=1387
+[vmr] 74 #230 -> nil,nil
+[vm] 79 #231 t=3209.5 args=number,nil total=1389
+[vmr] 79 #231 -> number,nil=1533885759
+[vm] 60 #231 t=3209.5 args=number,nil total=1391
+[vmr] 60 #231 -> number,nil=90
+[vm] 74 #231 t=3209.5 args=number,number total=1393
+[vmr] 74 #231 -> nil,nil
+[vm] 79 #232 t=3209.5 args=number,nil total=1395
+[vmr] 79 #232 -> number,nil=1177251146
+[vm] 60 #232 t=3209.5 args=number,nil total=1397
+[vmr] 60 #232 -> number,nil=65
+[vm] 74 #232 t=3209.5 args=number,number total=1399
+[vmr] 74 #232 -> nil,nil
+[vm] 79 #233 t=3209.5 args=number,nil total=1401
+[vmr] 79 #233 -> number,nil=1349610339
+[vm] 60 #233 t=3209.5 args=number,nil total=1403
+[vmr] 60 #233 -> number,nil=118
+[vm] 74 #233 t=3209.5 args=number,number total=1405
+[vmr] 74 #233 -> nil,nil
+[vm] 79 #234 t=3209.5 args=number,nil total=1407
+[vmr] 79 #234 -> number,nil=1915503667
+[vm] 60 #234 t=3209.5 args=number,nil total=1409
+[vmr] 60 #234 -> number,nil=60
+[vm] 74 #234 t=3209.5 args=number,number total=1411
+[vmr] 74 #234 -> nil,nil
+[vm] 79 #235 t=3209.5 args=number,nil total=1413
+[vmr] 79 #235 -> number,nil=846544762
+[vm] 60 #235 t=3209.5 args=number,nil total=1415
+[vmr] 60 #235 -> number,nil=50
+[vm] 74 #235 t=3209.5 args=number,number total=1417
+[vmr] 74 #235 -> nil,nil
+[vm] 79 #236 t=3209.5 args=number,nil total=1419
+[vmr] 79 #236 -> number,nil=1548242519
+[vm] 60 #236 t=3209.5 args=number,nil total=1421
+[vmr] 60 #236 -> number,nil=71
+[vm] 74 #236 t=3209.5 args=number,number total=1423
+[vmr] 74 #236 -> nil,nil
+[vm] 79 #237 t=3209.5 args=number,nil total=1425
+[vmr] 79 #237 -> number,nil=1932160591
+[vm] 60 #237 t=3209.5 args=number,nil total=1427
+[vmr] 60 #237 -> number,nil=83
+[vm] 74 #237 t=3209.5 args=number,number total=1429
+[vmr] 74 #237 -> nil,nil
+[vm] 79 #238 t=3209.5 args=number,nil total=1431
+[vmr] 79 #238 -> number,nil=1867805562
+[vm] 60 #238 t=3209.5 args=number,nil total=1433
+[vmr] 60 #238 -> number,nil=92
+[vm] 74 #238 t=3209.5 args=number,number total=1435
+[vmr] 74 #238 -> nil,nil
+[vm] 79 #239 t=3209.5 args=number,nil total=1437
+[vmr] 79 #239 -> number,nil=2016426077
+[vm] 60 #239 t=3209.5 args=number,nil total=1439
+[vmr] 60 #239 -> number,nil=107
+[vm] 74 #239 t=3209.5 args=number,number total=1441
+[vmr] 74 #239 -> nil,nil
+[vm] 79 #240 t=3209.5 args=number,nil total=1443
+[vmr] 79 #240 -> number,nil=1614247001
+[vm] 60 #240 t=3209.5 args=number,nil total=1445
+[vmr] 60 #240 -> number,nil=115
+[vm] 74 #240 t=3209.5 args=number,number total=1447
+[vmr] 74 #240 -> nil,nil
+[vm] 79 #241 t=3209.5 args=number,nil total=1449
+[vmr] 79 #241 -> number,nil=1282425909
+[vm] 60 #241 t=3209.5 args=number,nil total=1451
+[vmr] 60 #241 -> number,nil=77
+[vm] 74 #241 t=3209.5 args=number,number total=1453
+[vmr] 74 #241 -> nil,nil
+[vm] 79 #242 t=3209.5 args=number,nil total=1455
+[vmr] 79 #242 -> number,nil=1831943982
+[vm] 60 #242 t=3209.5 args=number,nil total=1457
+[vmr] 60 #242 -> number,nil=62
+[vm] 74 #242 t=3209.5 args=number,number total=1459
+[vmr] 74 #242 -> nil,nil
+[vm] 79 #243 t=3209.5 args=number,nil total=1461
+[vmr] 79 #243 -> number,nil=2069050451
+[vm] 60 #243 t=3209.5 args=number,nil total=1463
+[vmr] 60 #243 -> number,nil=118
+[vm] 74 #243 t=3209.5 args=number,number total=1465
+[vmr] 74 #243 -> nil,nil
+[vm] 79 #244 t=3209.5 args=number,nil total=1467
+[vmr] 79 #244 -> number,nil=1800943474
+[vm] 60 #244 t=3209.5 args=number,nil total=1469
+[vmr] 60 #244 -> number,nil=116
+[vm] 74 #244 t=3209.5 args=number,number total=1471
+[vmr] 74 #244 -> nil,nil
+[vm] 79 #245 t=3209.5 args=number,nil total=1473
+[vmr] 79 #245 -> number,nil=1747668822
+[vm] 60 #245 t=3209.5 args=number,nil total=1475
+[vmr] 60 #245 -> number,nil=66
+[vm] 74 #245 t=3209.5 args=number,number total=1477
+[vmr] 74 #245 -> nil,nil
+[vm] 79 #246 t=3209.5 args=number,nil total=1479
+[vmr] 79 #246 -> number,nil=1397570353
+[vm] 60 #246 t=3209.5 args=number,nil total=1481
+[vmr] 60 #246 -> number,nil=84
+[vm] 74 #246 t=3209.5 args=number,number total=1483
+[vmr] 74 #246 -> nil,nil
+[vm] 79 #247 t=3209.5 args=number,nil total=1485
+[vmr] 79 #247 -> number,nil=2066568276
+[vm] 60 #247 t=3209.5 args=number,nil total=1487
+[vmr] 60 #247 -> number,nil=121
+[vm] 74 #247 t=3209.5 args=number,number total=1489
+[vmr] 74 #247 -> nil,nil
+[vm] 79 #248 t=3209.5 args=number,nil total=1491
+[vmr] 79 #248 -> number,nil=1615421760
+[vm] 60 #248 t=3209.5 args=number,nil total=1493
+[vmr] 60 #248 -> number,nil=61
+[vm] 74 #248 t=3209.5 args=number,number total=1495
+[vmr] 74 #248 -> nil,nil
+[vm] 79 #249 t=3209.5 args=number,nil total=1497
+[vmr] 79 #249 -> number,nil=947147378
+[vm] 60 #249 t=3209.5 args=number,nil total=1499
+[vmr] 60 #249 -> number,nil=105
+[vm] 74 #249 t=3209.5 args=number,number total=1501
+[vmr] 74 #249 -> nil,nil
+[vm] 79 #250 t=3209.5 args=number,nil total=1503
+[vmr] 79 #250 -> number,nil=861561976
+[vm] 60 #250 t=3209.5 args=number,nil total=1505
+[vmr] 60 #250 -> number,nil=104
+[vm] 74 #250 t=3209.5 args=number,number total=1507
+[vmr] 74 #250 -> nil,nil
+[vm] 79 #251 t=3209.5 args=number,nil total=1509
+[vmr] 79 #251 -> number,nil=909982293
+[vm] 60 #251 t=3209.5 args=number,nil total=1511
+[vmr] 60 #251 -> number,nil=91
+[vm] 74 #251 t=3209.5 args=number,number total=1513
+[vmr] 74 #251 -> nil,nil
+[vm] 79 #252 t=3209.5 args=number,nil total=1515
+[vmr] 79 #252 -> number,nil=1868510019
+[vm] 60 #252 t=3209.5 args=number,nil total=1517
+[vmr] 60 #252 -> number,nil=106
+[vm] 74 #252 t=3209.5 args=number,number total=1519
+[vmr] 74 #252 -> nil,nil
+[vm] 79 #253 t=3209.5 args=number,nil total=1521
+[vmr] 79 #253 -> number,nil=859061320
+[vm] 60 #253 t=3209.5 args=number,nil total=1523
+[vmr] 60 #253 -> number,nil=122
+[vm] 74 #253 t=3209.5 args=number,number total=1525
+[vmr] 74 #253 -> nil,nil
+[vm] 79 #254 t=3209.5 args=number,nil total=1527
+[vmr] 79 #254 -> number,nil=1951165486
+[vm] 60 #254 t=3209.5 args=number,nil total=1529
+[vmr] 60 #254 -> number,nil=99
+[vm] 74 #254 t=3209.5 args=number,number total=1531
+[vmr] 74 #254 -> nil,nil
+[vm] 79 #255 t=3209.5 args=number,nil total=1533
+[vmr] 79 #255 -> number,nil=896288620
+[vm] 60 #255 t=3209.5 args=number,nil total=1535
+[vmr] 60 #255 -> number,nil=52
+[vm] 74 #255 t=3209.5 args=number,number total=1537
+[vmr] 74 #255 -> nil,nil
+[vm] 79 #256 t=3209.5 args=number,nil total=1539
+[vmr] 79 #256 -> number,nil=1229813884
+[vm] 60 #256 t=3209.5 args=number,nil total=1541
+[vmr] 60 #256 -> number,nil=72
+[vm] 74 #256 t=3209.5 args=number,number total=1543
+[vmr] 74 #256 -> nil,nil
+[vm] 79 #257 t=3209.5 args=number,nil total=1545
+[vmr] 79 #257 -> number,nil=1652325452
+[vm] 60 #257 t=3209.5 args=number,nil total=1547
+[vmr] 60 #257 -> number,nil=96
+[vm] 74 #257 t=3209.5 args=number,number total=1549
+[vmr] 74 #257 -> nil,nil
+[vm] 79 #258 t=3209.5 args=number,nil total=1551
+[vmr] 79 #258 -> number,nil=759917936
+[vm] 60 #258 t=3209.5 args=number,nil total=1553
+[vmr] 60 #258 -> number,nil=84
+[vm] 74 #258 t=3209.5 args=number,number total=1555
+[vmr] 74 #258 -> nil,nil
+[vm] 79 #259 t=3209.5 args=number,nil total=1557
+[vmr] 79 #259 -> number,nil=1127761467
+[vm] 60 #259 t=3209.5 args=number,nil total=1559
+[vmr] 60 #259 -> number,nil=57
+[vm] 74 #259 t=3209.5 args=number,number total=1561
+[vmr] 74 #259 -> nil,nil
+[vm] 79 #260 t=3209.5 args=number,nil total=1563
+[vmr] 79 #260 -> number,nil=1515876912
+[vm] 60 #260 t=3209.5 args=number,nil total=1565
+[vmr] 60 #260 -> number,nil=52
+[vm] 74 #260 t=3209.5 args=number,number total=1567
+[vmr] 74 #260 -> nil,nil
+[vm] 79 #261 t=3209.5 args=number,nil total=1569
+[vmr] 79 #261 -> number,nil=1985298997
+[vm] 60 #261 t=3209.5 args=number,nil total=1571
+[vmr] 60 #261 -> number,nil=64
+[vm] 74 #261 t=3209.5 args=number,number total=1573
+[vmr] 74 #261 -> nil,nil
+[vm] 79 #262 t=3209.5 args=number,nil total=1575
+[vmr] 79 #262 -> number,nil=1516519255
+[vm] 60 #262 t=3209.5 args=number,nil total=1577
+[vmr] 60 #262 -> number,nil=67
+[vm] 74 #262 t=3209.5 args=number,number total=1579
+[vmr] 74 #262 -> nil,nil
+[vm] 79 #263 t=3209.5 args=number,nil total=1581
+[vmr] 79 #263 -> number,nil=1765485435
+[vm] 60 #263 t=3209.5 args=number,nil total=1583
+[vmr] 60 #263 -> number,nil=98
+[vm] 74 #263 t=3209.5 args=number,number total=1585
+[vmr] 74 #263 -> nil,nil
+[vm] 79 #264 t=3209.5 args=number,nil total=1587
+[vmr] 79 #264 -> number,nil=977892693
+[vm] 60 #264 t=3209.5 args=number,nil total=1589
+[vmr] 60 #264 -> number,nil=52
+[vm] 74 #264 t=3209.5 args=number,number total=1591
+[vmr] 74 #264 -> nil,nil
+[vm] 79 #265 t=3209.5 args=number,nil total=1593
+[vmr] 79 #265 -> number,nil=2068411249
+[vm] 60 #265 t=3209.5 args=number,nil total=1595
+[vmr] 60 #265 -> number,nil=114
+[vm] 74 #265 t=3209.5 args=number,number total=1597
+[vmr] 74 #265 -> nil,nil
+[vm] 79 #266 t=3209.5 args=number,nil total=1599
+[vmr] 79 #266 -> number,nil=858470772
+[vm] 60 #266 t=3209.5 args=number,nil total=1601
+[vmr] 60 #266 -> number,nil=53
+[vm] 74 #266 t=3209.5 args=number,number total=1603
+[vmr] 74 #266 -> nil,nil
+[vm] 79 #267 t=3209.5 args=number,nil total=1605
+[vmr] 79 #267 -> number,nil=2084857392
+[vm] 60 #267 t=3209.5 args=number,nil total=1607
+[vmr] 60 #267 -> number,nil=87
+[vm] 74 #267 t=3209.5 args=number,number total=1609
+[vmr] 74 #267 -> nil,nil
+[vm] 79 #268 t=3209.5 args=number,nil total=1611
+[vmr] 79 #268 -> number,nil=2036026154
+[vm] 60 #268 t=3209.5 args=number,nil total=1613
+[vmr] 60 #268 -> number,nil=61
+[vm] 74 #268 t=3209.5 args=number,number total=1615
+[vmr] 74 #268 -> nil,nil
+[vm] 79 #269 t=3209.5 args=number,nil total=1617
+[vmr] 79 #269 -> number,nil=912161351
+[vm] 60 #269 t=3209.5 args=number,nil total=1619
+[vmr] 60 #269 -> number,nil=77
+[vm] 74 #269 t=3209.5 args=number,number total=1621
+[vmr] 74 #269 -> nil,nil
+[vm] 79 #270 t=3209.5 args=number,nil total=1623
+[vmr] 79 #270 -> number,nil=1365600367
+[vm] 60 #270 t=3209.5 args=number,nil total=1625
+[vmr] 60 #270 -> number,nil=107
+[vm] 74 #270 t=3209.5 args=number,number total=1627
+[vmr] 74 #270 -> nil,nil
+[vm] 79 #271 t=3209.5 args=number,nil total=1629
+[vmr] 79 #271 -> number,nil=1348684860
+[vm] 60 #271 t=3209.5 args=number,nil total=1631
+[vmr] 60 #271 -> number,nil=49
+[vm] 74 #271 t=3209.5 args=number,number total=1633
+[vmr] 74 #271 -> nil,nil
+[vm] 79 #272 t=3209.5 args=number,nil total=1635
+[vmr] 79 #272 -> number,nil=1513319544
+[vm] 60 #272 t=3209.5 args=number,nil total=1637
+[vmr] 60 #272 -> number,nil=116
+[vm] 74 #272 t=3209.5 args=number,number total=1639
+[vmr] 74 #272 -> nil,nil
+[vm] 79 #273 t=3209.5 args=number,nil total=1641
+[vmr] 79 #273 -> number,nil=1782265901
+[vm] 60 #273 t=3209.5 args=number,nil total=1643
+[vmr] 60 #273 -> number,nil=99
+[vm] 74 #273 t=3209.5 args=number,number total=1645
+[vmr] 74 #273 -> nil,nil
+[vm] 79 #274 t=3209.5 args=number,nil total=1647
+[vmr] 79 #274 -> number,nil=1228885062
+[vm] 60 #274 t=3209.5 args=number,nil total=1649
+[vmr] 60 #274 -> number,nil=50
+[vm] 74 #274 t=3209.5 args=number,number total=1651
+[vmr] 74 #274 -> nil,nil
+[vm] 79 #275 t=3209.5 args=number,nil total=1653
+[vmr] 79 #275 -> number,nil=1665877611
+[vm] 60 #275 t=3209.5 args=number,nil total=1655
+[vmr] 60 #275 -> number,nil=51
+[vm] 74 #275 t=3209.5 args=number,number total=1657
+[vmr] 74 #275 -> nil,nil
+[vm] 79 #276 t=3209.5 args=number,nil total=1659
+[vmr] 79 #276 -> number,nil=1532441137
+[vm] 60 #276 t=3209.5 args=number,nil total=1661
+[vmr] 60 #276 -> number,nil=63
+[vm] 74 #276 t=3209.5 args=number,number total=1663
+[vmr] 74 #276 -> nil,nil
+[vm] 79 #277 t=3209.5 args=number,nil total=1665
+[vmr] 79 #277 -> number,nil=976177971
+[vm] 60 #277 t=3209.5 args=number,nil total=1667
+[vmr] 60 #277 -> number,nil=61
+[vm] 74 #277 t=3209.5 args=number,number total=1669
+[vmr] 74 #277 -> nil,nil
+[vm] 79 #278 t=3209.5 args=number,nil total=1671
+[vmr] 79 #278 -> number,nil=760564848
+[vm] 60 #278 t=3209.5 args=number,nil total=1673
+[vmr] 60 #278 -> number,nil=56
+[vm] 74 #278 t=3209.5 args=number,number total=1675
+[vmr] 74 #278 -> nil,nil
+[vm] 79 #279 t=3209.5 args=number,nil total=1677
+[vmr] 79 #279 -> number,nil=1766537829
+[vm] 60 #279 t=3209.5 args=number,nil total=1679
+[vmr] 60 #279 -> number,nil=55
+[vm] 74 #279 t=3209.5 args=number,number total=1681
+[vmr] 74 #279 -> nil,nil
+[vm] 79 #280 t=3209.5 args=number,nil total=1683
+[vmr] 79 #280 -> number,nil=2034330192
+[vm] 60 #280 t=3209.5 args=number,nil total=1685
+[vmr] 60 #280 -> number,nil=42
+[vm] 74 #280 t=3209.5 args=number,number total=1687
+[vmr] 74 #280 -> nil,nil
+[vm] 79 #281 t=3209.5 args=number,nil total=1689
+[vmr] 79 #281 -> number,nil=1548445806
+[vm] 60 #281 t=3209.5 args=number,nil total=1691
+[vmr] 60 #281 -> number,nil=97
+[vm] 74 #281 t=3209.5 args=number,number total=1693
+[vmr] 74 #281 -> nil,nil
+[vm] 79 #282 t=3209.5 args=number,nil total=1695
+[vmr] 79 #282 -> number,nil=1249330237
+[vm] 60 #282 t=3209.5 args=number,nil total=1697
+[vmr] 60 #282 -> number,nil=54
+[vm] 74 #282 t=3209.5 args=number,number total=1699
+[vmr] 74 #282 -> nil,nil
+[vm] 79 #283 t=3209.5 args=number,nil total=1701
+[vmr] 79 #283 -> number,nil=1614308163
+[vm] 60 #283 t=3209.5 args=number,nil total=1703
+[vmr] 60 #283 -> number,nil=41
+[vm] 74 #283 t=3209.5 args=number,number total=1705
+[vmr] 74 #283 -> nil,nil
+[vm] 79 #284 t=3209.5 args=number,nil total=1707
+[vmr] 79 #284 -> number,nil=2101508678
+[vm] 60 #284 t=3209.5 args=number,nil total=1709
+[vmr] 60 #284 -> number,nil=112
+[vm] 74 #284 t=3209.5 args=number,number total=1711
+[vmr] 74 #284 -> nil,nil
+[vm] 79 #285 t=3209.5 args=number,nil total=1713
+[vmr] 79 #285 -> number,nil=1816876592
+[vm] 60 #285 t=3209.5 args=number,nil total=1715
+[vmr] 60 #285 -> number,nil=86
+[vm] 74 #285 t=3209.5 args=number,number total=1717
+[vmr] 74 #285 -> nil,nil
+[vm] 79 #286 t=3209.5 args=number,nil total=1719
+[vmr] 79 #286 -> number,nil=1667054716
+[vm] 60 #286 t=3209.5 args=number,nil total=1721
+[vmr] 60 #286 -> number,nil=51
+[vm] 74 #286 t=3209.5 args=number,number total=1723
+[vmr] 74 #286 -> nil,nil
+[vm] 79 #287 t=3209.5 args=number,nil total=1725
+[vmr] 79 #287 -> number,nil=993471286
+[vm] 60 #287 t=3209.5 args=number,nil total=1727
+[vmr] 60 #287 -> number,nil=93
+[vm] 74 #287 t=3209.5 args=number,number total=1729
+[vmr] 74 #287 -> nil,nil
+[vm] 79 #288 t=3209.5 args=number,nil total=1731
+[vmr] 79 #288 -> number,nil=1131764032
+[vm] 60 #288 t=3209.5 args=number,nil total=1733
+[vmr] 60 #288 -> number,nil=104
+[vm] 74 #288 t=3209.5 args=number,number total=1735
+[vmr] 74 #288 -> nil,nil
+[vm] 79 #289 t=3209.5 args=number,nil total=1737
+[vmr] 79 #289 -> number,nil=1196902236
+[vm] 60 #289 t=3209.5 args=number,nil total=1739
+[vmr] 60 #289 -> number,nil=122
+[vm] 74 #289 t=3209.5 args=number,number total=1741
+[vmr] 74 #289 -> nil,nil
+[vm] 79 #290 t=3209.5 args=number,nil total=1743
+[vmr] 79 #290 -> number,nil=1650408281
+[vm] 60 #290 t=3209.5 args=number,nil total=1745
+[vmr] 60 #290 -> number,nil=71
+[vm] 74 #290 t=3209.5 args=number,number total=1747
+[vmr] 74 #290 -> nil,nil
+[vm] 79 #291 t=3209.5 args=number,nil total=1749
+[vmr] 79 #291 -> number,nil=1936025711
+[vm] 60 #291 t=3209.5 args=number,nil total=1751
+[vmr] 60 #291 -> number,nil=111
+[vm] 74 #291 t=3209.5 args=number,number total=1753
+[vmr] 74 #291 -> nil,nil
+[vm] 79 #292 t=3209.5 args=number,nil total=1755
+[vmr] 79 #292 -> number,nil=1163938939
+[vm] 60 #292 t=3209.5 args=number,nil total=1757
+[vmr] 60 #292 -> number,nil=93
+[vm] 74 #292 t=3209.5 args=number,number total=1759
+[vmr] 74 #292 -> nil,nil
+[vm] 79 #293 t=3209.5 args=number,nil total=1761
+[vmr] 79 #293 -> number,nil=1633501535
+[vm] 60 #293 t=3209.5 args=number,nil total=1763
+[vmr] 60 #293 -> number,nil=122
+[vm] 74 #293 t=3209.5 args=number,number total=1765
+[vmr] 74 #293 -> nil,nil
+[vm] 79 #294 t=3209.5 args=number,nil total=1767
+[vmr] 79 #294 -> number,nil=1431664432
+[vm] 60 #294 t=3209.5 args=number,nil total=1769
+[vmr] 60 #294 -> number,nil=66
+[vm] 74 #294 t=3209.5 args=number,number total=1771
+[vmr] 74 #294 -> nil,nil
+[vm] 79 #295 t=3209.5 args=number,nil total=1773
+[vmr] 79 #295 -> number,nil=795557964
+[vm] 60 #295 t=3209.5 args=number,nil total=1775
+[vmr] 60 #295 -> number,nil=78
+[vm] 74 #295 t=3209.5 args=number,number total=1777
+[vmr] 74 #295 -> nil,nil
+[vm] 79 #296 t=3209.5 args=number,nil total=1779
+[vmr] 79 #296 -> number,nil=1432775001
+[vm] 60 #296 t=3209.5 args=number,nil total=1781
+[vmr] 60 #296 -> number,nil=48
+[vm] 74 #296 t=3209.5 args=number,number total=1783
+[vmr] 74 #296 -> nil,nil
+[vm] 79 #297 t=3209.5 args=number,nil total=1785
+[vmr] 79 #297 -> number,nil=1466461744
+[vm] 60 #297 t=3209.5 args=number,nil total=1787
+[vmr] 60 #297 -> number,nil=66
+[vm] 74 #297 t=3209.5 args=number,number total=1789
+[vmr] 74 #297 -> nil,nil
+[vm] 79 #298 t=3209.5 args=number,nil total=1791
+[vmr] 79 #298 -> number,nil=1464359786
+[vm] 60 #298 t=3209.5 args=number,nil total=1793
+[vmr] 60 #298 -> number,nil=47
+[vm] 74 #298 t=3209.5 args=number,number total=1795
+[vmr] 74 #298 -> nil,nil
+[vm] 79 #299 t=3209.5 args=number,nil total=1797
+[vmr] 79 #299 -> number,nil=1128610115
+[vm] 60 #299 t=3209.5 args=number,nil total=1799
+[vmr] 60 #299 -> number,nil=109
+[vm] 74 #299 t=3209.5 args=number,number total=1801
+[vmr] 74 #299 -> nil,nil
+[vm] 79 #300 t=3209.5 args=number,nil total=1803
+[vmr] 79 #300 -> number,nil=1047740775
+[vm] 60 #300 t=3209.5 args=number,nil total=1805
+[vmr] 60 #300 -> number,nil=47
+[vm] 74 #300 t=3209.5 args=number,number total=1807
+[vmr] 74 #300 -> nil,nil
+[vm] 79 #301 t=3209.5 args=number,nil total=1809
+[vmr] 79 #301 -> number,nil=1783980902
+[vm] 60 #301 t=3209.5 args=number,nil total=1811
+[vmr] 60 #301 -> number,nil=44
+[vm] 74 #301 t=3209.5 args=number,number total=1813
+[vmr] 74 #301 -> nil,nil
+[vm] 79 #302 t=3209.5 args=number,nil total=1815
+[vmr] 79 #302 -> number,nil=1613853541
+[vm] 60 #302 t=3209.5 args=number,nil total=1817
+[vmr] 60 #302 -> number,nil=81
+[vm] 74 #302 t=3209.5 args=number,number total=1819
+[vmr] 74 #302 -> nil,nil
+[vm] 79 #303 t=3209.5 args=number,nil total=1821
+[vmr] 79 #303 -> number,nil=910379596
+[vm] 60 #303 t=3209.5 args=number,nil total=1823
+[vmr] 60 #303 -> number,nil=45
+[vm] 74 #303 t=3209.5 args=number,number total=1825
+[vmr] 74 #303 -> nil,nil
+[vm] 79 #304 t=3209.5 args=number,nil total=1827
+[vmr] 79 #304 -> number,nil=1531469403
+[vm] 60 #304 t=3209.5 args=number,nil total=1829
+[vmr] 60 #304 -> number,nil=81
+[vm] 74 #304 t=3209.5 args=number,number total=1831
+[vmr] 74 #304 -> nil,nil
+[vm] 79 #305 t=3209.5 args=number,nil total=1833
+[vmr] 79 #305 -> number,nil=793197937
+[vm] 60 #305 t=3209.5 args=number,nil total=1835
+[vmr] 60 #305 -> number,nil=69
+[vm] 74 #305 t=3209.5 args=number,number total=1837
+[vmr] 74 #305 -> nil,nil
+[vm] 79 #306 t=3209.5 args=number,nil total=1839
+[vmr] 79 #306 -> number,nil=1769548376
+[vm] 60 #306 t=3209.5 args=number,nil total=1841
+[vmr] 60 #306 -> number,nil=65
+[vm] 74 #306 t=3209.5 args=number,number total=1843
+[vmr] 74 #306 -> nil,nil
+[vm] 79 #307 t=3209.5 args=number,nil total=1845
+[vmr] 79 #307 -> number,nil=1062431786
+[vm] 60 #307 t=3209.5 args=number,nil total=1847
+[vmr] 60 #307 -> number,nil=50
+[vm] 74 #307 t=3209.5 args=number,number total=1849
+[vmr] 74 #307 -> nil,nil
+[vm] 79 #308 t=3209.5 args=number,nil total=1851
+[vmr] 79 #308 -> number,nil=774592297
+[vm] 60 #308 t=3209.5 args=number,nil total=1853
+[vmr] 60 #308 -> number,nil=77
+[vm] 74 #308 t=3209.5 args=number,number total=1855
+[vmr] 74 #308 -> nil,nil
+[vm] 79 #309 t=3209.5 args=number,nil total=1857
+[vmr] 79 #309 -> number,nil=1430733411
+[vm] 60 #309 t=3209.5 args=number,nil total=1859
+[vmr] 60 #309 -> number,nil=75
+[vm] 74 #309 t=3209.5 args=number,number total=1861
+[vmr] 74 #309 -> nil,nil
+[vm] 79 #310 t=3209.5 args=number,nil total=1863
+[vmr] 79 #310 -> number,nil=1313359153
+[vm] 60 #310 t=3209.5 args=number,nil total=1865
+[vmr] 60 #310 -> number,nil=41
+[vm] 74 #310 t=3209.5 args=number,number total=1867
+[vmr] 74 #310 -> nil,nil
+[vm] 79 #311 t=3209.5 args=number,nil total=1869
+[vmr] 79 #311 -> number,nil=1769618750
+[vm] 60 #311 t=3209.5 args=number,nil total=1871
+[vmr] 60 #311 -> number,nil=106
+[vm] 74 #311 t=3209.5 args=number,number total=1873
+[vmr] 74 #311 -> nil,nil
+[vm] 79 #312 t=3209.5 args=number,nil total=1875
+[vmr] 79 #312 -> number,nil=1265121889
+[vm] 60 #312 t=3209.5 args=number,nil total=1877
+[vmr] 60 #312 -> number,nil=101
+[vm] 74 #312 t=3209.5 args=number,number total=1879
+[vmr] 74 #312 -> nil,nil
+[vm] 79 #313 t=3209.5 args=number,nil total=1881
+[vmr] 79 #313 -> number,nil=925520983
+[vm] 60 #313 t=3209.5 args=number,nil total=1883
+[vmr] 60 #313 -> number,nil=87
+[vm] 74 #313 t=3209.5 args=number,number total=1885
+[vmr] 74 #313 -> nil,nil
+[vm] 79 #314 t=3209.5 args=number,nil total=1887
+[vmr] 79 #314 -> number,nil=1581526648
+[vm] 60 #314 t=3209.5 args=number,nil total=1889
+[vmr] 60 #314 -> number,nil=96
+[vm] 74 #314 t=3209.5 args=number,number total=1891
+[vmr] 74 #314 -> nil,nil
+[vm] 79 #315 t=3209.5 args=number,nil total=1893
+[vmr] 79 #315 -> number,nil=1333221705
+[vm] 60 #315 t=3209.5 args=number,nil total=1895
+[vmr] 60 #315 -> number,nil=79
+[vm] 74 #315 t=3209.5 args=number,number total=1897
+[vmr] 74 #315 -> nil,nil
+[vm] 79 #316 t=3209.5 args=number,nil total=1899
+[vmr] 79 #316 -> number,nil=1969307698
+[vm] 60 #316 t=3209.5 args=number,nil total=1901
+[vmr] 60 #316 -> number,nil=60
+[vm] 74 #316 t=3209.5 args=number,number total=1903
+[vmr] 74 #316 -> nil,nil
+[vm] 79 #317 t=3209.5 args=number,nil total=1905
+[vmr] 79 #317 -> number,nil=1212433225
+[vm] 60 #317 t=3209.5 args=number,nil total=1907
+[vmr] 60 #317 -> number,nil=77
+[vm] 74 #317 t=3209.5 args=number,number total=1909
+[vmr] 74 #317 -> nil,nil
+[vm] 79 #318 t=3209.5 args=number,nil total=1911
+[vmr] 79 #318 -> number,nil=1533106808
+[vm] 60 #318 t=3209.5 args=number,nil total=1913
+[vmr] 60 #318 -> number,nil=96
+[vm] 74 #318 t=3209.5 args=number,number total=1915
+[vmr] 74 #318 -> nil,nil
+[vm] 79 #319 t=3209.5 args=number,nil total=1917
+[vmr] 79 #319 -> number,nil=1786063973
+[vm] 60 #319 t=3209.5 args=number,nil total=1919
+[vmr] 60 #319 -> number,nil=79
+[vm] 74 #319 t=3209.5 args=number,number total=1921
+[vmr] 74 #319 -> nil,nil
+[vm] 79 #320 t=3209.5 args=number,nil total=1923
+[vmr] 79 #320 -> number,nil=830291817
+[vm] 60 #320 t=3209.5 args=number,nil total=1925
+[vmr] 60 #320 -> number,nil=65
+[vm] 74 #320 t=3209.5 args=number,number total=1927
+[vmr] 74 #320 -> nil,nil
+[vm] 79 #321 t=3209.5 args=number,nil total=1929
+[vmr] 79 #321 -> number,nil=1515604090
+[vm] 60 #321 t=3209.5 args=number,nil total=1931
+[vmr] 60 #321 -> number,nil=121
+[vm] 74 #321 t=3209.5 args=number,number total=1933
+[vmr] 74 #321 -> nil,nil
+[vm] 79 #322 t=3209.5 args=number,nil total=1935
+[vmr] 79 #322 -> number,nil=1449356917
+[vm] 60 #322 t=3209.5 args=number,nil total=1937
+[vmr] 60 #322 -> number,nil=56
+[vm] 74 #322 t=3209.5 args=number,number total=1939
+[vmr] 74 #322 -> nil,nil
+[vm] 79 #323 t=3209.5 args=number,nil total=1941
+[vmr] 79 #323 -> number,nil=1432499759
+[vm] 60 #323 t=3209.5 args=number,nil total=1943
+[vmr] 60 #323 -> number,nil=85
+[vm] 74 #323 t=3209.5 args=number,number total=1945
+[vmr] 74 #323 -> nil,nil
+[vm] 79 #324 t=3209.5 args=number,nil total=1947
+[vmr] 79 #324 -> number,nil=1313431898
+[vm] 60 #324 t=3209.5 args=number,nil total=1949
+[vmr] 60 #324 -> number,nil=111
+[vm] 74 #324 t=3209.5 args=number,number total=1951
+[vmr] 74 #324 -> nil,nil
+[vm] 79 #325 t=3209.5 args=number,nil total=1953
+[vmr] 79 #325 -> number,nil=1265326404
+[vm] 60 #325 t=3209.5 args=number,nil total=1955
+[vmr] 60 #325 -> number,nil=96
+[vm] 74 #325 t=3209.5 args=number,number total=1957
+[vmr] 74 #325 -> nil,nil
+[vm] 79 #326 t=3209.5 args=number,nil total=1959
+[vmr] 79 #326 -> number,nil=694180654
+[vm] 60 #326 t=3209.5 args=number,nil total=1961
+[vmr] 60 #326 -> number,nil=67
+[vm] 74 #326 t=3209.5 args=number,number total=1963
+[vmr] 74 #326 -> nil,nil
+[vm] 79 #327 t=3209.5 args=number,nil total=1965
+[vmr] 79 #327 -> number,nil=1583379553
+[vm] 60 #327 t=3209.5 args=number,nil total=1967
+[vmr] 60 #327 -> number,nil=106
+[vm] 74 #327 t=3209.5 args=number,number total=1969
+[vmr] 74 #327 -> nil,nil
+[vm] 79 #328 t=3209.5 args=number,nil total=1971
+[vmr] 79 #328 -> number,nil=1516533038
+[vm] 60 #328 t=3209.5 args=number,nil total=1973
+[vmr] 60 #328 -> number,nil=42
+[vm] 74 #328 t=3209.5 args=number,number total=1975
+[vmr] 74 #328 -> nil,nil
+[vm] 79 #329 t=3209.5 args=number,nil total=1977
+[vmr] 79 #329 -> number,nil=1379427645
+[vm] 60 #329 t=3209.5 args=number,nil total=1979
+[vmr] 60 #329 -> number,nil=63
+[vm] 74 #329 t=3209.5 args=number,number total=1981
+[vmr] 74 #329 -> nil,nil
+[vm] 79 #330 t=3209.5 args=number,nil total=1983
+[vmr] 79 #330 -> number,nil=1348166523
+[vm] 60 #330 t=3209.5 args=number,nil total=1985
+[vmr] 60 #330 -> number,nil=65
+[vm] 74 #330 t=3209.5 args=number,number total=1987
+[vmr] 74 #330 -> nil,nil
+[vm] 79 #331 t=3209.5 args=number,nil total=1989
+[vmr] 79 #331 -> number,nil=742346342
+[vm] 60 #331 t=3209.5 args=number,nil total=1991
+[vmr] 60 #331 -> number,nil=45
+[vm] 74 #331 t=3209.5 args=number,number total=1993
+[vmr] 74 #331 -> nil,nil
+[vm] 79 #332 t=3209.5 args=number,nil total=1995
+[vmr] 79 #332 -> number,nil=1715422562
+[vm] 60 #332 t=3209.5 args=number,nil total=1997
+[vmr] 60 #332 -> number,nil=100
+[vm] 74 #332 t=3209.5 args=number,number total=1999
+[vmr] 74 #332 -> nil,nil
+[vm] 79 #333 t=3209.5 args=number,nil total=2001
+[vmr] 79 #333 -> number,nil=2016701748
+[vm] 60 #333 t=3209.5 args=number,nil total=2003
+[vmr] 60 #333 -> number,nil=64
+[vm] 74 #333 t=3209.5 args=number,number total=2005
+[vmr] 74 #333 -> nil,nil
+[vm] 79 #334 t=3209.5 args=number,nil total=2007
+[vmr] 79 #334 -> number,nil=1396065841
+[vm] 60 #334 t=3209.5 args=number,nil total=2009
+[vmr] 60 #334 -> number,nil=82
+[vm] 74 #334 t=3209.5 args=number,number total=2011
+[vmr] 74 #334 -> nil,nil
+[vm] 79 #335 t=3209.5 args=number,nil total=2013
+[vmr] 79 #335 -> number,nil=793724782
+[vm] 60 #335 t=3209.5 args=number,nil total=2015
+[vmr] 60 #335 -> number,nil=91
+[vm] 74 #335 t=3209.5 args=number,number total=2017
+[vmr] 74 #335 -> nil,nil
+[vm] 79 #336 t=3209.5 args=number,nil total=2019
+[vmr] 79 #336 -> number,nil=2000767853
+[vm] 60 #336 t=3209.5 args=number,nil total=2021
+[vmr] 60 #336 -> number,nil=77
+[vm] 74 #336 t=3209.5 args=number,number total=2023
+[vmr] 74 #336 -> nil,nil
+[vm] 79 #337 t=3209.5 args=number,nil total=2025
+[vmr] 79 #337 -> number,nil=846089851
+[vm] 60 #337 t=3209.5 args=number,nil total=2027
+[vmr] 60 #337 -> number,nil=101
+[vm] 74 #337 t=3209.5 args=number,number total=2029
+[vmr] 74 #337 -> nil,nil
+[vm] 79 #338 t=3209.5 args=number,nil total=2031
+[vmr] 79 #338 -> number,nil=1128157279
+[vm] 60 #338 t=3209.5 args=number,nil total=2033
+[vmr] 60 #338 -> number,nil=88
+[vm] 74 #338 t=3209.5 args=number,number total=2035
+[vmr] 74 #338 -> nil,nil
+[vm] 79 #339 t=3209.5 args=number,nil total=2037
+[vmr] 79 #339 -> number,nil=1179612204
+[vm] 60 #339 t=3209.5 args=number,nil total=2039
+[vmr] 60 #339 -> number,nil=81
+[vm] 74 #339 t=3209.5 args=number,number total=2041
+[vmr] 74 #339 -> nil,nil
+[vm] 79 #340 t=3209.5 args=number,nil total=2043
+[vmr] 79 #340 -> number,nil=1815885640
+[vm] 60 #340 t=3209.5 args=number,nil total=2045
+[vmr] 60 #340 -> number,nil=97
+[vm] 74 #340 t=3209.5 args=number,number total=2047
+[vmr] 74 #340 -> nil,nil
+[vm] 79 #341 t=3209.5 args=number,nil total=2049
+[vmr] 79 #341 -> number,nil=1698389352
+[vm] 60 #341 t=3209.5 args=number,nil total=2051
+[vmr] 60 #341 -> number,nil=90
+[vm] 74 #341 t=3209.5 args=number,number total=2053
+[vmr] 74 #341 -> nil,nil
+[vm] 79 #342 t=3209.5 args=number,nil total=2055
+[vmr] 79 #342 -> number,nil=1462916964
+[vm] 60 #342 t=3209.5 args=number,nil total=2057
+[vmr] 60 #342 -> number,nil=79
+[vm] 74 #342 t=3209.5 args=number,number total=2059
+[vmr] 74 #342 -> nil,nil
+[vm] 79 #343 t=3209.5 args=number,nil total=2061
+[vmr] 79 #343 -> number,nil=1027290413
+[vm] 60 #343 t=3209.5 args=number,nil total=2063
+[vmr] 60 #343 -> number,nil=117
+[vm] 74 #343 t=3209.5 args=number,number total=2065
+[vmr] 74 #343 -> nil,nil
+[vm] 79 #344 t=3209.5 args=number,nil total=2067
+[vmr] 79 #344 -> number,nil=1433432695
+[vm] 60 #344 t=3209.5 args=number,nil total=2069
+[vmr] 60 #344 -> number,nil=94
+[vm] 74 #344 t=3209.5 args=number,number total=2071
+[vmr] 74 #344 -> nil,nil
+[vm] 79 #345 t=3209.5 args=number,nil total=2073
+[vmr] 79 #345 -> number,nil=710161020
+[vm] 60 #345 t=3209.5 args=number,nil total=2075
+[vmr] 60 #345 -> number,nil=123
+[vm] 74 #345 t=3209.5 args=number,number total=2077
+[vmr] 74 #345 -> nil,nil
+[vm] 79 #346 t=3209.5 args=number,nil total=2079
+[vmr] 79 #346 -> number,nil=745695865
+[vm] 60 #346 t=3209.5 args=number,nil total=2081
+[vmr] 60 #346 -> number,nil=103
+[vm] 74 #346 t=3209.5 args=number,number total=2083
+[vmr] 74 #346 -> nil,nil
+[vm] 79 #347 t=3209.5 args=number,nil total=2085
+[vmr] 79 #347 -> number,nil=1332888679
+[vm] 60 #347 t=3209.5 args=number,nil total=2087
+[vmr] 60 #347 -> number,nil=96
+[vm] 74 #347 t=3209.5 args=number,number total=2089
+[vmr] 74 #347 -> nil,nil
+[vm] 79 #348 t=3209.5 args=number,nil total=2091
+[vmr] 79 #348 -> number,nil=1129870421
+[vm] 60 #348 t=3209.5 args=number,nil total=2093
+[vmr] 60 #348 -> number,nil=110
+[vm] 74 #348 t=3209.5 args=number,number total=2095
+[vmr] 74 #348 -> nil,nil
+[vm] 79 #349 t=3209.5 args=number,nil total=2097
+[vmr] 79 #349 -> number,nil=1768908145
+[vm] 60 #349 t=3209.5 args=number,nil total=2099
+[vmr] 60 #349 -> number,nil=61
+[vm] 74 #349 t=3209.5 args=number,number total=2101
+[vmr] 74 #349 -> nil,nil
+[vm] 79 #350 t=3209.5 args=number,nil total=2103
+[vmr] 79 #350 -> number,nil=1649960276
+[vm] 60 #350 t=3209.5 args=number,nil total=2105
+[vmr] 60 #350 -> number,nil=73
+[vm] 74 #350 t=3209.5 args=number,number total=2107
+[vmr] 74 #350 -> nil,nil
+[vm] 79 #351 t=3209.5 args=number,nil total=2109
+[vmr] 79 #351 -> number,nil=1832871543
+[vm] 60 #351 t=3209.5 args=number,nil total=2111
+[vmr] 60 #351 -> number,nil=113
+[vm] 74 #351 t=3209.5 args=number,number total=2113
+[vmr] 74 #351 -> nil,nil
+[vm] 79 #352 t=3209.5 args=number,nil total=2115
+[vmr] 79 #352 -> number,nil=796744778
+[vm] 60 #352 t=3209.5 args=number,nil total=2117
+[vmr] 60 #352 -> number,nil=61
+[vm] 74 #352 t=3209.5 args=number,number total=2119
+[vmr] 74 #352 -> nil,nil
+[vm] 79 #353 t=3209.5 args=number,nil total=2121
+[vmr] 79 #353 -> number,nil=961686588
+[vm] 60 #353 t=3209.5 args=number,nil total=2123
+[vmr] 60 #353 -> number,nil=77
+[vm] 74 #353 t=3209.5 args=number,number total=2125
+[vmr] 74 #353 -> nil,nil
+[vm] 79 #354 t=3209.5 args=number,nil total=2127
+[vmr] 79 #354 -> number,nil=1699166785
+[vm] 60 #354 t=3209.5 args=number,nil total=2129
+[vmr] 60 #354 -> number,nil=91
+[vm] 74 #354 t=3209.5 args=number,number total=2131
+[vmr] 74 #354 -> nil,nil
+[vm] 79 #355 t=3209.5 args=number,nil total=2133
+[vmr] 79 #355 -> number,nil=962423881
+[vm] 60 #355 t=3209.5 args=number,nil total=2135
+[vmr] 60 #355 -> number,nil=115
+[vm] 74 #355 t=3209.5 args=number,number total=2137
+[vmr] 74 #355 -> nil,nil
+[vm] 79 #356 t=3209.5 args=number,nil total=2139
+[vmr] 79 #356 -> number,nil=1799769465
+[vm] 60 #356 t=3209.5 args=number,nil total=2141
+[vmr] 60 #356 -> number,nil=83
+[vm] 74 #356 t=3209.5 args=number,number total=2143
+[vmr] 74 #356 -> nil,nil
+[vm] 79 #357 t=3209.5 args=number,nil total=2145
+[vmr] 79 #357 -> number,nil=1815360581
+[vm] 60 #357 t=3209.5 args=number,nil total=2147
+[vmr] 60 #357 -> number,nil=107
+[vm] 74 #357 t=3209.5 args=number,number total=2149
+[vmr] 74 #357 -> nil,nil
+[vm] 79 #358 t=3209.5 args=number,nil total=2151
+[vmr] 79 #358 -> number,nil=1063008106
+[vm] 60 #358 t=3209.5 args=number,nil total=2153
+[vmr] 60 #358 -> number,nil=56
+[vm] 74 #358 t=3209.5 args=number,number total=2155
+[vmr] 74 #358 -> nil,nil
+[vm] 79 #359 t=3209.5 args=number,nil total=2157
+[vmr] 79 #359 -> number,nil=1616530041
+[vm] 60 #359 t=3209.5 args=number,nil total=2159
+[vmr] 60 #359 -> number,nil=117
+[vm] 74 #359 t=3209.5 args=number,number total=2161
+[vmr] 74 #359 -> nil,nil
+[vm] 79 #360 t=3209.5 args=number,nil total=2163
+[vmr] 79 #360 -> number,nil=1734431322
+[vm] 60 #360 t=3209.5 args=number,nil total=2165
+[vmr] 60 #360 -> number,nil=51
+[vm] 74 #360 t=3209.5 args=number,number total=2167
+[vmr] 74 #360 -> nil,nil
+[vm] 79 #361 t=3209.5 args=number,nil total=2169
+[vmr] 79 #361 -> number,nil=812144691
+[vm] 60 #361 t=3209.5 args=number,nil total=2171
+[vmr] 60 #361 -> number,nil=103
+[vm] 74 #361 t=3209.5 args=number,number total=2173
+[vmr] 74 #361 -> nil,nil
+[vm] 79 #362 t=3209.5 args=number,nil total=2175
+[vmr] 79 #362 -> number,nil=1161647220
+[vm] 60 #362 t=3209.5 args=number,nil total=2177
+[vmr] 60 #362 -> number,nil=54
+[vm] 74 #362 t=3209.5 args=number,number total=2179
+[vmr] 74 #362 -> nil,nil
+[vm] 79 #363 t=3209.5 args=number,nil total=2181
+[vmr] 79 #363 -> number,nil=1650738504
+[vm] 60 #363 t=3209.5 args=number,nil total=2183
+[vmr] 60 #363 -> number,nil=54
+[vm] 74 #363 t=3209.5 args=number,number total=2185
+[vmr] 74 #363 -> nil,nil
+[vm] 79 #364 t=3209.5 args=number,nil total=2187
+[vmr] 79 #364 -> number,nil=1413895761
+[vm] 60 #364 t=3209.5 args=number,nil total=2189
+[vmr] 60 #364 -> number,nil=68
+[vm] 74 #364 t=3209.5 args=number,number total=2191
+[vmr] 74 #364 -> nil,nil
+[vm] 79 #365 t=3209.5 args=number,nil total=2193
+[vmr] 79 #365 -> number,nil=1563455839
+[vm] 60 #365 t=3209.5 args=number,nil total=2195
+[vmr] 60 #365 -> number,nil=43
+[vm] 74 #365 t=3209.5 args=number,number total=2197
+[vmr] 74 #365 -> nil,nil
+[vm] 79 #366 t=3209.5 args=number,nil total=2199
+[vmr] 79 #366 -> number,nil=1316569453
+[vm] 60 #366 t=3209.5 args=number,nil total=2201
+[vmr] 60 #366 -> number,nil=78
+[vm] 74 #366 t=3209.5 args=number,number total=2203
+[vmr] 74 #366 -> nil,nil
+[vm] 79 #367 t=3209.5 args=number,nil total=2205
+[vmr] 79 #367 -> number,nil=1917594676
+[vm] 60 #367 t=3209.5 args=number,nil total=2207
+[vmr] 60 #367 -> number,nil=116
+[vm] 74 #367 t=3209.5 args=number,number total=2209
+[vmr] 74 #367 -> nil,nil
+[vm] 79 #368 t=3209.5 args=number,nil total=2211
+[vmr] 79 #368 -> number,nil=1131701082
+[vm] 60 #368 t=3209.5 args=number,nil total=2213
+[vmr] 60 #368 -> number,nil=117
+[vm] 74 #368 t=3209.5 args=number,number total=2215
+[vmr] 74 #368 -> nil,nil
+[vm] 79 #369 t=3209.5 args=number,nil total=2217
+[vmr] 79 #369 -> number,nil=945188164
+[vm] 60 #369 t=3209.5 args=number,nil total=2219
+[vmr] 60 #369 -> number,nil=115
+[vm] 74 #369 t=3209.5 args=number,number total=2221
+[vmr] 74 #369 -> nil,nil
+[vm] 79 #370 t=3209.5 args=number,nil total=2223
+[vmr] 79 #370 -> number,nil=1045712203
+[vm] 60 #370 t=3209.5 args=number,nil total=2225
+[vmr] 60 #370 -> number,nil=67
+[vm] 74 #370 t=3209.5 args=number,number total=2227
+[vmr] 74 #370 -> nil,nil
+[vm] 79 #371 t=3209.5 args=number,nil total=2229
+[vmr] 79 #371 -> number,nil=827865148
+[vm] 60 #371 t=3209.5 args=number,nil total=2231
+[vmr] 60 #371 -> number,nil=68
+[vm] 74 #371 t=3209.5 args=number,number total=2233
+[vmr] 74 #371 -> nil,nil
+[vm] 79 #372 t=3209.5 args=number,nil total=2235
+[vmr] 79 #372 -> number,nil=2070639181
+[vm] 60 #372 t=3209.5 args=number,nil total=2237
+[vmr] 60 #372 -> number,nil=49
+[vm] 74 #372 t=3209.5 args=number,number total=2239
+[vmr] 74 #372 -> nil,nil
+[vm] 79 #373 t=3209.5 args=number,nil total=2241
+[vmr] 79 #373 -> number,nil=1618693993
+[vm] 60 #373 t=3209.5 args=number,nil total=2243
+[vmr] 60 #373 -> number,nil=60
+[vm] 74 #373 t=3209.5 args=number,number total=2245
+[vmr] 74 #373 -> nil,nil
+[vm] 79 #374 t=3209.5 args=number,nil total=2247
+[vmr] 79 #374 -> number,nil=2085974114
+[vm] 60 #374 t=3209.5 args=number,nil total=2249
+[vmr] 60 #374 -> number,nil=107
+[vm] 74 #374 t=3209.5 args=number,number total=2251
+[vmr] 74 #374 -> nil,nil
+[vm] 79 #375 t=3209.5 args=number,nil total=2253
+[vmr] 79 #375 -> number,nil=893596772
+[vm] 60 #375 t=3209.5 args=number,nil total=2255
+[vmr] 60 #375 -> number,nil=108
+[vm] 74 #375 t=3209.5 args=number,number total=2257
+[vmr] 74 #375 -> nil,nil
+[vm] 79 #376 t=3209.5 args=number,nil total=2259
+[vmr] 79 #376 -> number,nil=1031230576
+[vm] 60 #376 t=3209.5 args=number,nil total=2261
+[vmr] 60 #376 -> number,nil=109
+[vm] 74 #376 t=3209.5 args=number,number total=2263
+[vmr] 74 #376 -> nil,nil
+[vm] 79 #377 t=3209.5 args=number,nil total=2265
+[vmr] 79 #377 -> number,nil=1198614886
+[vm] 60 #377 t=3209.5 args=number,nil total=2267
+[vmr] 60 #377 -> number,nil=93
+[vm] 74 #377 t=3209.5 args=number,number total=2269
+[vmr] 74 #377 -> nil,nil
+[vm] 79 #378 t=3209.5 args=number,nil total=2271
+[vmr] 79 #378 -> number,nil=1785612348
+[vm] 60 #378 t=3209.5 args=number,nil total=2273
+[vmr] 60 #378 -> number,nil=117
+[vm] 74 #378 t=3209.5 args=number,number total=2275
+[vmr] 74 #378 -> nil,nil
+[vm] 79 #379 t=3209.5 args=number,nil total=2277
+[vmr] 79 #379 -> number,nil=964055623
+[vm] 60 #379 t=3209.5 args=number,nil total=2279
+[vmr] 60 #379 -> number,nil=115
+[vm] 74 #379 t=3209.5 args=number,number total=2281
+[vmr] 74 #379 -> nil,nil
+[vm] 79 #380 t=3209.5 args=number,nil total=2283
+[vmr] 79 #380 -> number,nil=2104057468
+[vm] 60 #380 t=3209.5 args=number,nil total=2285
+[vmr] 60 #380 -> number,nil=83
+[vm] 74 #380 t=3209.5 args=number,number total=2287
+[vmr] 74 #380 -> nil,nil
+[vm] 79 #381 t=3209.5 args=number,nil total=2289
+[vmr] 79 #381 -> number,nil=829968195
+[vm] 60 #381 t=3209.5 args=number,nil total=2291
+[vmr] 60 #381 -> number,nil=50
+[vm] 74 #381 t=3209.5 args=number,number total=2293
+[vmr] 74 #381 -> nil,nil
+[vm] 79 #382 t=3209.5 args=number,nil total=2295
+[vmr] 79 #382 -> number,nil=1249410125
+[vm] 60 #382 t=3209.5 args=number,nil total=2297
+[vmr] 60 #382 -> number,nil=71
+[vm] 74 #382 t=3209.5 args=number,number total=2299
+[vmr] 74 #382 -> nil,nil
+[vm] 79 #383 t=3209.5 args=number,nil total=2301
+[vmr] 79 #383 -> number,nil=2088460106
+[vm] 60 #383 t=3209.5 args=number,nil total=2303
+[vmr] 60 #383 -> number,nil=102
+[vm] 74 #383 t=3209.5 args=number,number total=2305
+[vmr] 74 #383 -> nil,nil
+[vm] 79 #384 t=3209.5 args=number,nil total=2307
+[vmr] 79 #384 -> number,nil=1431068485
+[vm] 60 #384 t=3209.5 args=number,nil total=2309
+[vmr] 60 #384 -> number,nil=89
+[vm] 74 #384 t=3209.5 args=number,number total=2311
+[vmr] 74 #384 -> nil,nil
+[vm] 79 #385 t=3209.5 args=number,nil total=2313
+[vmr] 79 #385 -> number,nil=1750354744
+[vm] 60 #385 t=3209.5 args=number,nil total=2315
+[vmr] 60 #385 -> number,nil=122
+[vm] 74 #385 t=3209.5 args=number,number total=2317
+[vmr] 74 #385 -> nil,nil
+[vm] 79 #386 t=3209.5 args=number,nil total=2319
+[vmr] 79 #386 -> number,nil=1245994814
+[vm] 60 #386 t=3209.5 args=number,nil total=2321
+[vmr] 60 #386 -> number,nil=110
+[vm] 74 #386 t=3209.5 args=number,number total=2323
+[vmr] 74 #386 -> nil,nil
+[vm] 79 #387 t=3209.5 args=number,nil total=2325
+[vmr] 79 #387 -> number,nil=779505234
+[vm] 60 #387 t=3209.5 args=number,nil total=2327
+[vmr] 60 #387 -> number,nil=116
+[vm] 74 #387 t=3209.5 args=number,number total=2329
+[vmr] 74 #387 -> nil,nil
+[vm] 79 #388 t=3209.5 args=number,nil total=2331
+[vmr] 79 #388 -> number,nil=1883987788
+[vm] 60 #388 t=3209.5 args=number,nil total=2333
+[vmr] 60 #388 -> number,nil=94
+[vm] 74 #388 t=3209.5 args=number,number total=2335
+[vmr] 74 #388 -> nil,nil
+[vm] 79 #389 t=3209.5 args=number,nil total=2337
+[vmr] 79 #389 -> number,nil=1581206609
+[vm] 60 #389 t=3209.5 args=number,nil total=2339
+[vmr] 60 #389 -> number,nil=45
+[vm] 74 #389 t=3209.5 args=number,number total=2341
+[vmr] 74 #389 -> nil,nil
+[vm] 79 #390 t=3209.5 args=number,nil total=2343
+[vmr] 79 #390 -> number,nil=1094015851
+[vm] 60 #390 t=3209.5 args=number,nil total=2345
+[vmr] 60 #390 -> number,nil=70
+[vm] 74 #390 t=3209.5 args=number,number total=2347
+[vmr] 74 #390 -> nil,nil
+[vm] 79 #391 t=3209.5 args=number,nil total=2349
+[vmr] 79 #391 -> number,nil=863448694
+[vm] 60 #391 t=3209.5 args=number,nil total=2351
+[vmr] 60 #391 -> number,nil=61
+[vm] 74 #391 t=3209.5 args=number,number total=2353
+[vmr] 74 #391 -> nil,nil
+[vm] 79 #392 t=3209.5 args=number,nil total=2355
+[vmr] 79 #392 -> number,nil=1246510664
+[vm] 60 #392 t=3209.5 args=number,nil total=2357
+[vmr] 60 #392 -> number,nil=121
+[vm] 74 #392 t=3209.5 args=number,number total=2359
+[vmr] 74 #392 -> nil,nil
+[vm] 79 #393 t=3209.5 args=number,nil total=2361
+[vmr] 79 #393 -> number,nil=1297249876
+[vm] 60 #393 t=3209.5 args=number,nil total=2363
+[vmr] 60 #393 -> number,nil=57
+[vm] 74 #393 t=3209.5 args=number,number total=2365
+[vmr] 74 #393 -> nil,nil
+[vm] 79 #394 t=3209.5 args=number,nil total=2367
+[vmr] 79 #394 -> number,nil=725110382
+[vm] 60 #394 t=3209.5 args=number,nil total=2369
+[vmr] 60 #394 -> number,nil=56
+[vm] 74 #394 t=3209.5 args=number,number total=2371
+[vmr] 74 #394 -> nil,nil
+[vm] 79 #395 t=3209.5 args=number,nil total=2373
+[vmr] 79 #395 -> number,nil=1953052737
+[vm] 60 #395 t=3209.5 args=number,nil total=2375
+[vmr] 60 #395 -> number,nil=113
+[vm] 74 #395 t=3209.5 args=number,number total=2377
+[vmr] 74 #395 -> nil,nil
+[vm] 79 #396 t=3209.5 args=number,nil total=2379
+[vmr] 79 #396 -> number,nil=1651199580
+[vm] 60 #396 t=3209.5 args=number,nil total=2381
+[vmr] 60 #396 -> number,nil=112
+[vm] 74 #396 t=3209.5 args=number,number total=2383
+[vmr] 74 #396 -> nil,nil
+[vm] 79 #397 t=3209.5 args=number,nil total=2385
+[vmr] 79 #397 -> number,nil=1145993778
+[vm] 60 #397 t=3209.5 args=number,nil total=2387
+[vmr] 60 #397 -> number,nil=91
+[vm] 74 #397 t=3209.5 args=number,number total=2389
+[vmr] 74 #397 -> nil,nil
+[vm] 79 #398 t=3209.5 args=number,nil total=2391
+[vmr] 79 #398 -> number,nil=1786148205
+[vm] 60 #398 t=3209.5 args=number,nil total=2393
+[vmr] 60 #398 -> number,nil=116
+[vm] 74 #398 t=3209.5 args=number,number total=2395
+[vmr] 74 #398 -> nil,nil
+[vm] 79 #399 t=3209.5 args=number,nil total=2397
+[vmr] 79 #399 -> number,nil=844856657
+[vm] 60 #399 t=3209.5 args=number,nil total=2399
+[vmr] 60 #399 -> number,nil=59
+[vm] 74 #399 t=3209.5 args=number,number total=2401
+[vmr] 74 #399 -> nil,nil
+[vm] 79 #400 t=3209.5 args=number,nil total=2403
+[vmr] 79 #400 -> number,nil=1380875320
+[vm] 60 #400 t=3209.5 args=number,nil total=2405
+[vmr] 60 #400 -> number,nil=99
+[vm] 74 #400 t=3209.5 args=number,number total=2407
+[vmr] 74 #400 -> nil,nil
+[vm] 88 #2 t=3209.5 args=number,nil total=34347
+[vmr] 88 #2 -> string,nil
+[vm] 29 #2 t=3209.5 args=string,table total=34349
+[vmr] 29 #2 -> string,number
+[vm] 87 #2 t=3209.5 args=nil,nil total=34351
+[vmr] 87 #2 -> buffer,nil
+[vm] h #1 t=3209.6 args=buffer,number total=328803
+[vm] 122 #1 t=3209.6 args=number,nil total=328805
+[vmr] 122 #1 -> number,nil=445514564
+[vm] G #1 t=3209.6 args=number,nil total=328807
+[vmr] G #1 -> number,nil=708407931
+[vm] G #2 t=3209.6 args=number,nil total=328809
+[vmr] G #2 -> number,nil=1024
+[vm] D #1 t=3209.6 args=number,number total=328811
+[vm] 99 #1 t=3209.6 args=number,nil total=328813
+[vmr] 99 #1 -> number,nil=731810028
+[vm] 99 #2 t=3209.6 args=number,nil total=328815
+[vmr] 99 #2 -> number,nil=4294967295
+[vm] 99 #3 t=3209.6 args=number,nil total=328817
+[vmr] 99 #3 -> number,nil=35052
+[vm] 102 #1 t=3209.6 args=number,nil total=328819
+[vmr] 102 #1 -> number,nil=11166
+[vm] 99 #4 t=3209.6 args=number,nil total=328821
+[vmr] 99 #4 -> number,nil=65535
+[vm] 102 #2 t=3209.6 args=number,nil total=328823
+[vmr] 102 #2 -> number,nil=65535
+[vm] 99 #5 t=3209.6 args=number,nil total=328825
+[vmr] 99 #5 -> number,nil=19318
+[vm] 13 #1 t=3209.6 args=number,nil total=328827
+[vmr] 13 #1 -> number,nil=1266024448
+[vm] 99 #6 t=3209.6 args=number,nil total=328829
+[vmr] 99 #6 -> number,nil=3563157268
+[vmr] D #1 -> number,nil=3563157268
+[vm] D #2 t=3209.6 args=number,number total=328831
+[vm] 99 #7 t=3209.6 args=number,nil total=328833
+[vmr] 99 #7 -> number,nil=3550344547
+[vm] 99 #8 t=3209.6 args=number,nil total=328835
+[vmr] 99 #8 -> number,nil=1024
+[vm] 99 #9 t=3209.6 args=number,nil total=328837
+[vmr] 99 #9 -> number,nil=62819
+[vm] 102 #3 t=3209.6 args=number,nil total=328839
+[vmr] 102 #3 -> number,nil=54173
+[vm] 99 #10 t=3209.6 args=number,nil total=328841
+[vmr] 99 #10 -> number,nil=1024
+[vm] 102 #4 t=3209.6 args=number,nil total=328843
+[vmr] 102 #4 -> number,nil=0
+[vm] 99 #11 t=3209.6 args=number,nil total=328845
+[vmr] 99 #11 -> number,nil=29696
+[vm] 13 #2 t=3209.6 args=number,nil total=328847
+[vmr] 13 #2 -> number,nil=1946157056
+[vm] 99 #12 t=3209.6 args=number,nil total=328849
+[vmr] 99 #12 -> number,nil=2010483712
+[vmr] D #2 -> number,nil=2010483712
+[vm] 17 #1 t=3209.6 args=nil,nil total=328851
+[vmr] 17 #1 -> number,nil=4294966271
+[vm] D #3 t=3209.6 args=number,number total=328853
+[vm] 99 #13 t=3209.6 args=number,nil total=328855
+[vmr] 99 #13 -> number,nil=3550344547
+[vm] 99 #14 t=3209.6 args=number,nil total=328857
+[vmr] 99 #14 -> number,nil=4294966271
+[vm] 99 #15 t=3209.6 args=number,nil total=328859
+[vmr] 99 #15 -> number,nil=62819
+[vm] 102 #5 t=3209.6 args=number,nil total=328861
+[vmr] 102 #5 -> number,nil=54173
+[vm] 99 #16 t=3209.6 args=number,nil total=328863
+[vmr] 99 #16 -> number,nil=64511
+[vm] 102 #6 t=3209.6 args=number,nil total=328865
+[vmr] 102 #6 -> number,nil=65535
+[vm] 99 #17 t=3209.6 args=number,nil total=328867
+[vmr] 99 #17 -> number,nil=49920
+[vm] 13 #3 t=3209.6 args=number,nil total=328869
+[vmr] 13 #3 -> number,nil=3271557120
+[vm] 99 #18 t=3209.6 args=number,nil total=328871
+[vmr] 99 #18 -> number,nil=3029106333
+[vmr] D #3 -> number,nil=3029106333
+[vm] G #3 t=3209.6 args=number,nil total=328873
+[vmr] G #3 -> number,nil=721220652
+[vm] 107 #1 t=3209.6 args=nil,nil total=328885
+[vmr] 107 #1 -> buffer,nil
+[vm] 78 #1 t=3209.6 args=nil,nil total=328887
+[vmr] 78 #1 -> table,nil
+[vm] 78 #2 t=3209.6 args=number,nil total=328889
+[vmr] 78 #2 -> table,nil
+[vm] 78 #3 t=3209.6 args=number,nil total=328891
+[vmr] 78 #3 -> table,nil
+[vm] 78 #4 t=3209.6 args=number,nil total=328893
+[vmr] 78 #4 -> table,nil
+[vm] 78 #5 t=3209.6 args=number,nil total=328895
+[vmr] 78 #5 -> table,nil
+[vm] 78 #6 t=3209.6 args=number,nil total=328897
+[vmr] 78 #6 -> table,nil
+[vm] 78 #7 t=3209.6 args=number,nil total=328899
+[vmr] 78 #7 -> table,nil
+[vm] 78 #8 t=3209.6 args=number,nil total=328901
+[vmr] 78 #8 -> table,nil
+[vm] 78 #9 t=3209.6 args=number,nil total=328903
+[vmr] 78 #9 -> table,nil
+[vm] 78 #10 t=3209.6 args=number,nil total=328905
+[vmr] 78 #10 -> table,nil
+[vm] 78 #11 t=3209.6 args=number,nil total=328907
+[vmr] 78 #11 -> table,nil
+[vm] 78 #12 t=3209.6 args=number,nil total=328909
+[vmr] 78 #12 -> table,nil
+[vm] 78 #13 t=3209.6 args=number,nil total=328911
+[vmr] 78 #13 -> table,nil
+[vm] 78 #14 t=3209.6 args=number,nil total=328913
+[vmr] 78 #14 -> table,nil
+[vm] 78 #15 t=3209.6 args=number,nil total=328915
+[vmr] 78 #15 -> table,nil
+[vm] 78 #16 t=3209.6 args=nil,nil total=328917
+[vmr] 78 #16 -> table,nil
+[vm] 78 #17 t=3209.6 args=number,nil total=328919
+[vmr] 78 #17 -> table,nil
+[vm] 78 #18 t=3209.6 args=number,nil total=328921
+[vmr] 78 #18 -> table,nil
+[vm] 78 #19 t=3209.6 args=number,nil total=328923
+[vmr] 78 #19 -> table,nil
+[vm] 78 #20 t=3209.6 args=number,nil total=328925
+[vmr] 78 #20 -> table,nil
+[vm] 78 #21 t=3209.6 args=number,nil total=328927
+[vmr] 78 #21 -> table,nil
+[vm] 78 #22 t=3209.6 args=number,nil total=328929
+[vmr] 78 #22 -> table,nil
+[vm] 78 #23 t=3209.6 args=number,nil total=328931
+[vmr] 78 #23 -> table,nil
+[vm] 78 #24 t=3209.6 args=number,nil total=328933
+[vmr] 78 #24 -> table,nil
+[vm] 78 #25 t=3209.6 args=number,nil total=328935
+[vmr] 78 #25 -> table,nil
+[vm] T #1 t=3209.6 args=table,number total=328937
+[vm] 8 #1 t=3209.6 args=number,table total=328939
+[vmr] 8 #1 -> table,nil
+[vm] 71 #1 t=3209.6 args=number,number total=328941
+[vmr] 71 #1 -> table,nil
+[vmr] T #1 -> nil,nil
+[vm] 78 #26 t=3209.6 args=number,nil total=328943
+[vmr] 78 #26 -> table,nil
+[vm] 78 #27 t=3209.6 args=number,nil total=328945
+[vmr] 78 #27 -> table,nil
+[vm] 78 #28 t=3209.6 args=number,nil total=328947
+[vmr] 78 #28 -> table,nil
+[vm] T #2 t=3209.6 args=table,number total=328949
+[vm] 8 #2 t=3209.6 args=number,table total=328951
+[vmr] 8 #2 -> table,nil
+[vm] 71 #2 t=3209.6 args=number,number total=328953
+[vmr] 71 #2 -> table,nil
+[vmr] T #2 -> nil,nil
+[vm] 85 #1 t=3209.6 args=number,number total=328957
+[vmr] 85 #1 -> nil,nil
+[vm] 85 #2 t=3209.6 args=number,number total=328961
+[vmr] 85 #2 -> nil,nil
+[vm] 85 #3 t=3209.6 args=number,number total=328965
+[vmr] 85 #3 -> nil,nil
+[vm] 85 #4 t=3209.6 args=number,number total=328969
+[vmr] 85 #4 -> nil,nil
+[vm] 85 #5 t=3209.6 args=number,number total=328973
+[vmr] 85 #5 -> nil,nil
+[vm] 85 #6 t=3209.6 args=number,number total=328977
+[vmr] 85 #6 -> nil,nil
+[vm] 85 #7 t=3209.6 args=number,number total=328981
+[vmr] 85 #7 -> nil,nil
+[vm] 85 #8 t=3209.6 args=number,number total=328985
+[vmr] 85 #8 -> nil,nil
+[vm] 48 #1 t=3209.6 args=number,buffer total=328991
+[vmr] 48 #1 -> nil,nil
+[vm] 85 #9 t=3209.6 args=number,number total=328999
+[vmr] 85 #9 -> nil,nil
+[vm] 48 #2 t=3209.6 args=number,buffer total=329003
+[vmr] 48 #2 -> nil,nil
+[vm] 85 #10 t=3209.6 args=number,number total=329013
+[vmr] 85 #10 -> nil,nil
+[vm] 48 #3 t=3209.6 args=number,buffer total=329017
+[vmr] 48 #3 -> nil,nil
+[vm] 85 #11 t=3209.6 args=number,number total=329025
+[vmr] 85 #11 -> nil,nil
+[vm] 85 #12 t=3209.6 args=number,number total=329029
+[vmr] 85 #12 -> nil,nil
+[vm] 85 #13 t=3209.6 args=number,number total=329033
+[vmr] 85 #13 -> nil,nil
+[vm] 85 #14 t=3209.6 args=number,number total=329037
+[vmr] 85 #14 -> nil,nil
+[vm] 85 #15 t=3209.6 args=number,number total=329041
+[vmr] 85 #15 -> nil,nil
+[vm] 85 #16 t=3209.6 args=number,number total=329045
+[vmr] 85 #16 -> nil,nil
+[vm] 85 #17 t=3209.6 args=number,number total=329049
+[vmr] 85 #17 -> nil,nil
+[vm] 85 #18 t=3209.6 args=number,number total=329053
+[vmr] 85 #18 -> nil,nil
+[vm] 85 #19 t=3209.6 args=number,number total=329057
+[vmr] 85 #19 -> nil,nil
+[vm] 85 #20 t=3209.6 args=number,number total=329061
+[vmr] 85 #20 -> nil,nil
+[vm] 85 #21 t=3209.6 args=number,number total=329065
+[vmr] 85 #21 -> nil,nil
+[vm] 85 #22 t=3209.6 args=number,number total=329069
+[vmr] 85 #22 -> nil,nil
+[vm] 85 #23 t=3209.6 args=number,number total=329073
+[vmr] 85 #23 -> nil,nil
+[vm] 85 #24 t=3209.6 args=number,number total=329077
+[vmr] 85 #24 -> nil,nil
+[vm] 85 #25 t=3209.6 args=number,number total=329081
+[vmr] 85 #25 -> nil,nil
+[vm] 85 #26 t=3209.6 args=number,number total=329085
+[vmr] 85 #26 -> nil,nil
+[vm] 85 #27 t=3209.6 args=number,number total=329089
+[vmr] 85 #27 -> nil,nil
+[vm] 85 #28 t=3209.6 args=number,number total=329093
+[vmr] 85 #28 -> nil,nil
+[vm] 85 #29 t=3209.6 args=number,number total=329097
+[vmr] 85 #29 -> nil,nil
+[vm] 48 #4 t=3209.6 args=number,buffer total=329101
+[vmr] 48 #4 -> nil,nil
+[vm] 85 #30 t=3209.6 args=number,number total=329109
+[vmr] 85 #30 -> nil,nil
+[vm] 48 #5 t=3209.6 args=number,buffer total=329111
+[vmr] 48 #5 -> nil,nil
+[vm] 85 #31 t=3209.6 args=number,number total=329119
+[vmr] 85 #31 -> nil,nil
+[vm] 48 #6 t=3209.6 args=number,buffer total=329123
+[vmr] 48 #6 -> nil,nil
+[vm] 85 #32 t=3209.6 args=number,number total=329131
+[vmr] 85 #32 -> nil,nil
+[vm] 48 #7 t=3209.6 args=number,buffer total=329133
+[vmr] 48 #7 -> nil,nil
+[vm] 85 #33 t=3209.6 args=number,number total=329141
+[vmr] 85 #33 -> nil,nil
+[vm] 48 #8 t=3209.6 args=number,buffer total=329145
+[vmr] 48 #8 -> nil,nil
+[vm] 85 #34 t=3209.6 args=number,number total=329153
+[vmr] 85 #34 -> nil,nil
+[vm] 48 #9 t=3209.6 args=number,buffer total=329155
+[vmr] 48 #9 -> nil,nil
+[vm] 85 #35 t=3209.6 args=number,number total=329163
+[vmr] 85 #35 -> nil,nil
+[vm] 85 #36 t=3209.6 args=number,number total=329169
+[vmr] 85 #36 -> nil,nil
+[vm] 85 #37 t=3209.6 args=number,number total=329173
+[vmr] 85 #37 -> nil,nil
+[vm] 85 #38 t=3209.6 args=number,number total=329177
+[vmr] 85 #38 -> nil,nil
+[vm] 85 #39 t=3209.6 args=number,number total=329181
+[vmr] 85 #39 -> nil,nil
+[vm] 85 #40 t=3209.6 args=number,number total=329183
+[vmr] 85 #40 -> nil,nil
+[vm] 85 #41 t=3209.6 args=number,number total=329187
+[vmr] 85 #41 -> nil,nil
+[vm] 85 #42 t=3209.6 args=number,number total=329193
+[vmr] 85 #42 -> nil,nil
+[vm] 85 #43 t=3209.6 args=number,number total=329197
+[vmr] 85 #43 -> nil,nil
+[vm] 85 #44 t=3209.6 args=number,number total=329201
+[vmr] 85 #44 -> nil,nil
+[vm] 85 #45 t=3209.6 args=number,number total=329205
+[vmr] 85 #45 -> nil,nil
+[vm] 85 #46 t=3209.6 args=number,number total=329209
+[vmr] 85 #46 -> nil,nil
+[vm] 85 #47 t=3209.6 args=number,number total=329211
+[vmr] 85 #47 -> nil,nil
+[vm] 85 #48 t=3209.6 args=number,number total=329215
+[vmr] 85 #48 -> nil,nil
+[vm] 85 #49 t=3209.6 args=number,number total=329219
+[vmr] 85 #49 -> nil,nil
+[vm] 85 #50 t=3209.6 args=number,number total=329223
+[vmr] 85 #50 -> nil,nil
+[vm] 48 #10 t=3209.6 args=number,buffer total=329229
+[vmr] 48 #10 -> nil,nil
+[vm] 85 #51 t=3209.6 args=number,number total=329237
+[vmr] 85 #51 -> nil,nil
+[vm] 48 #11 t=3209.6 args=number,buffer total=329241
+[vmr] 48 #11 -> nil,nil
+[vm] 85 #52 t=3209.6 args=number,number total=329249
+[vmr] 85 #52 -> nil,nil
+[vm] 85 #53 t=3209.6 args=number,number total=329253
+[vmr] 85 #53 -> nil,nil
+[vm] 85 #54 t=3209.6 args=number,number total=329257
+[vmr] 85 #54 -> nil,nil
+[vm] 85 #55 t=3209.6 args=number,number total=329261
+[vmr] 85 #55 -> nil,nil
+[vm] 85 #56 t=3209.6 args=number,number total=329263
+[vmr] 85 #56 -> nil,nil
+[vm] 85 #57 t=3209.6 args=number,number total=329267
+[vmr] 85 #57 -> nil,nil
+[vm] 85 #58 t=3209.6 args=number,number total=329271
+[vmr] 85 #58 -> nil,nil
+[vm] 85 #59 t=3209.6 args=number,number total=329275
+[vmr] 85 #59 -> nil,nil
+[vm] 85 #60 t=3209.6 args=number,number total=329279
+[vmr] 85 #60 -> nil,nil
+[vm] 85 #61 t=3209.6 args=number,number total=329283
+[vmr] 85 #61 -> nil,nil
+[vm] 85 #62 t=3209.6 args=number,number total=329287
+[vmr] 85 #62 -> nil,nil
+[vm] 85 #63 t=3209.6 args=number,number total=329291
+[vmr] 85 #63 -> nil,nil
+[vm] 85 #64 t=3209.6 args=number,number total=329295
+[vmr] 85 #64 -> nil,nil
+[vm] 85 #65 t=3209.6 args=number,number total=329299
+[vmr] 85 #65 -> nil,nil
+[vm] 85 #66 t=3209.6 args=number,number total=329303
+[vmr] 85 #66 -> nil,nil
+[vm] 85 #67 t=3209.6 args=number,number total=329307
+[vmr] 85 #67 -> nil,nil
+[vm] 85 #68 t=3209.6 args=number,number total=329311
+[vmr] 85 #68 -> nil,nil
+[vm] 85 #69 t=3209.6 args=number,number total=329315
+[vmr] 85 #69 -> nil,nil
+[vm] 85 #70 t=3209.6 args=number,number total=329319
+[vmr] 85 #70 -> nil,nil
+[vm] 85 #71 t=3209.6 args=number,number total=329323
+[vmr] 85 #71 -> nil,nil
+[vm] 85 #72 t=3209.6 args=number,number total=329327
+[vmr] 85 #72 -> nil,nil
+[vm] 48 #12 t=3209.6 args=number,buffer total=329333
+[vmr] 48 #12 -> nil,nil
+[vm] 85 #73 t=3209.6 args=number,number total=329341
+[vmr] 85 #73 -> nil,nil
+[vm] 85 #74 t=3209.6 args=number,number total=329345
+[vmr] 85 #74 -> nil,nil
+[vm] 48 #13 t=3209.6 args=number,buffer total=329349
+[vmr] 48 #13 -> nil,nil
+[vm] 85 #75 t=3209.6 args=number,number total=329357
+[vmr] 85 #75 -> nil,nil
+[vm] 85 #76 t=3209.6 args=number,number total=329361
+[vmr] 85 #76 -> nil,nil
+[vm] 85 #77 t=3209.6 args=number,number total=329365
+[vmr] 85 #77 -> nil,nil
+[vm] 85 #78 t=3209.6 args=number,number total=329369
+[vmr] 85 #78 -> nil,nil
+[vm] 85 #79 t=3209.6 args=number,number total=329371
+[vmr] 85 #79 -> nil,nil
+[vm] 85 #80 t=3209.6 args=number,number total=329375
+[vmr] 85 #80 -> nil,nil
+[vm] 85 #81 t=3209.6 args=number,number total=329379
+[vmr] 85 #81 -> nil,nil
+[vm] 85 #82 t=3209.6 args=number,number total=329383
+[vmr] 85 #82 -> nil,nil
+[vm] 85 #83 t=3209.6 args=number,number total=329387
+[vmr] 85 #83 -> nil,nil
+[vm] 85 #84 t=3209.6 args=number,number total=329391
+[vmr] 85 #84 -> nil,nil
+[vm] 85 #85 t=3209.6 args=number,number total=329395
+[vmr] 85 #85 -> nil,nil
+[vm] 85 #86 t=3209.6 args=number,number total=329399
+[vmr] 85 #86 -> nil,nil
+[vm] 85 #87 t=3209.6 args=number,number total=329401
+[vmr] 85 #87 -> nil,nil
+[vm] 85 #88 t=3209.6 args=number,number total=329405
+[vmr] 85 #88 -> nil,nil
+[vm] 85 #89 t=3209.6 args=number,number total=329409
+[vmr] 85 #89 -> nil,nil
+[vm] 85 #90 t=3209.6 args=number,number total=329413
+[vmr] 85 #90 -> nil,nil
+[vm] 85 #91 t=3209.6 args=number,number total=329417
+[vmr] 85 #91 -> nil,nil
+[vm] 85 #92 t=3209.6 args=number,number total=329421
+[vmr] 85 #92 -> nil,nil
+[vm] 85 #93 t=3209.6 args=number,number total=329425
+[vmr] 85 #93 -> nil,nil
+[vm] 85 #94 t=3209.6 args=number,number total=329427
+[vmr] 85 #94 -> nil,nil
+[vm] 48 #14 t=3209.6 args=number,buffer total=329435
+[vmr] 48 #14 -> nil,nil
+[vm] 85 #95 t=3209.6 args=number,number total=329443
+[vmr] 85 #95 -> nil,nil
+[vm] 48 #15 t=3209.6 args=number,buffer total=329449
+[vmr] 48 #15 -> nil,nil
+[vm] 85 #96 t=3209.6 args=number,number total=329457
+[vmr] 85 #96 -> nil,nil
+[vm] 48 #16 t=3209.6 args=number,buffer total=329459
+[vmr] 48 #16 -> nil,nil
+[vm] 85 #97 t=3209.6 args=number,number total=329467
+[vmr] 85 #97 -> nil,nil
+[vm] 85 #98 t=3209.6 args=number,number total=329471
+[vmr] 85 #98 -> nil,nil
+[vm] 85 #99 t=3209.6 args=number,number total=329475
+[vmr] 85 #99 -> nil,nil
+[vm] 85 #100 t=3209.6 args=number,number total=329479
+[vmr] 85 #100 -> nil,nil
+[vm] 85 #101 t=3209.6 args=number,number total=329483
+[vmr] 85 #101 -> nil,nil
+[vm] 85 #102 t=3209.6 args=number,number total=329487
+[vmr] 85 #102 -> nil,nil
+[vm] 85 #103 t=3209.6 args=number,number total=329491
+[vmr] 85 #103 -> nil,nil
+[vm] 48 #17 t=3209.6 args=number,buffer total=329497
+[vmr] 48 #17 -> nil,nil
+[vm] 85 #104 t=3209.6 args=number,number total=329505
+[vmr] 85 #104 -> nil,nil
+[vm] 85 #105 t=3209.6 args=number,number total=329509
+[vmr] 85 #105 -> nil,nil
+[vm] 85 #106 t=3209.6 args=number,number total=329511
+[vmr] 85 #106 -> nil,nil
+[vm] 48 #18 t=3209.6 args=number,buffer total=329517
+[vmr] 48 #18 -> nil,nil
+[vm] 85 #107 t=3209.6 args=number,number total=329525
+[vmr] 85 #107 -> nil,nil
+[vm] 85 #108 t=3209.6 args=number,number total=329529
+[vmr] 85 #108 -> nil,nil
+[vm] 48 #19 t=3209.6 args=number,buffer total=329535
+[vmr] 48 #19 -> nil,nil
+[vm] 85 #109 t=3209.6 args=number,number total=329543
+[vmr] 85 #109 -> nil,nil
+[vm] 48 #20 t=3209.6 args=number,buffer total=329547
+[vmr] 48 #20 -> nil,nil
+[vm] 85 #110 t=3209.6 args=number,number total=329555
+[vmr] 85 #110 -> nil,nil
+[vm] 85 #111 t=3209.6 args=number,number total=329559
+[vmr] 85 #111 -> nil,nil
+[vm] 48 #21 t=3209.6 args=number,buffer total=329565
+[vmr] 48 #21 -> nil,nil
+[vm] 48 #22 t=3209.6 args=number,buffer total=329571
+[vmr] 48 #22 -> nil,nil
+[vm] 85 #112 t=3209.6 args=number,number total=329579
+[vmr] 85 #112 -> nil,nil
+[vm] 48 #23 t=3209.6 args=number,buffer total=329583
+[vmr] 48 #23 -> nil,nil
+[vm] 48 #24 t=3209.6 args=number,buffer total=329589
+[vmr] 48 #24 -> nil,nil
+[vm] 85 #113 t=3209.6 args=number,number total=329597
+[vmr] 85 #113 -> nil,nil
+[vm] 85 #114 t=3209.6 args=number,number total=329601
+[vmr] 85 #114 -> nil,nil
+[vm] 48 #25 t=3209.6 args=number,buffer total=329605
+[vmr] 48 #25 -> nil,nil
+[vm] 85 #115 t=3209.6 args=number,number total=329613
+[vmr] 85 #115 -> nil,nil
+[vm] 85 #116 t=3209.6 args=number,number total=329617
+[vmr] 85 #116 -> nil,nil
+[vm] 85 #117 t=3209.6 args=number,number total=329621
+[vmr] 85 #117 -> nil,nil
+[vm] 48 #26 t=3209.6 args=number,buffer total=329627
+[vmr] 48 #26 -> nil,nil
+[vm] 85 #118 t=3209.6 args=number,number total=329635
+[vmr] 85 #118 -> nil,nil
+[vm] 48 #27 t=3209.6 args=number,buffer total=329641
+[vmr] 48 #27 -> nil,nil
+[vm] 85 #119 t=3209.6 args=number,number total=329649
+[vmr] 85 #119 -> nil,nil
+[vm] 48 #28 t=3209.6 args=number,buffer total=329655
+[vmr] 48 #28 -> nil,nil
+[vm] 85 #120 t=3209.6 args=number,number total=329663
+[vmr] 85 #120 -> nil,nil
+[vm] 48 #29 t=3209.6 args=number,buffer total=329667
+[vmr] 48 #29 -> nil,nil
+[vm] 85 #121 t=3209.6 args=number,number total=329675
+[vmr] 85 #121 -> nil,nil
+[vm] 48 #30 t=3209.6 args=number,buffer total=329679
+[vmr] 48 #30 -> nil,nil
+[vm] 48 #31 t=3209.6 args=number,buffer total=329685
+[vmr] 48 #31 -> nil,nil
+[vm] 85 #122 t=3209.6 args=number,number total=329693
+[vmr] 85 #122 -> nil,nil
+[vm] 85 #123 t=3209.6 args=number,number total=329697
+[vmr] 85 #123 -> nil,nil
+[vm] 48 #32 t=3209.6 args=number,buffer total=329701
+[vmr] 48 #32 -> nil,nil
+[vm] 48 #33 t=3209.6 args=number,buffer total=329705
+[vmr] 48 #33 -> nil,nil
+[vm] 85 #124 t=3209.6 args=number,number total=329713
+[vmr] 85 #124 -> nil,nil
+[vm] 48 #34 t=3209.6 args=number,buffer total=329719
+[vmr] 48 #34 -> nil,nil
+[vm] 85 #125 t=3209.6 args=number,number total=329727
+[vmr] 85 #125 -> nil,nil
+[vm] 85 #126 t=3209.6 args=number,number total=329729
+[vmr] 85 #126 -> nil,nil
+[vm] 85 #127 t=3209.6 args=number,number total=329733
+[vmr] 85 #127 -> nil,nil
+[vm] 48 #35 t=3209.6 args=number,buffer total=329737
+[vmr] 48 #35 -> nil,nil
+[vm] 85 #128 t=3209.6 args=number,number total=329745
+[vmr] 85 #128 -> nil,nil
+[vm] 48 #36 t=3209.6 args=number,buffer total=329749
+[vmr] 48 #36 -> nil,nil
+[vm] 85 #129 t=3209.6 args=number,number total=329757
+[vmr] 85 #129 -> nil,nil
+[vm] 48 #37 t=3209.6 args=number,buffer total=329761
+[vmr] 48 #37 -> nil,nil
+[vm] 85 #130 t=3209.6 args=number,number total=329769
+[vmr] 85 #130 -> nil,nil
+[vm] 85 #131 t=3209.6 args=number,number total=329773
+[vmr] 85 #131 -> nil,nil
+[vm] 48 #38 t=3209.6 args=number,buffer total=329777
+[vmr] 48 #38 -> nil,nil
+[vm] 85 #132 t=3209.6 args=number,number total=329785
+[vmr] 85 #132 -> nil,nil
+[vm] 48 #39 t=3209.6 args=number,buffer total=329791
+[vmr] 48 #39 -> nil,nil
+[vm] 85 #133 t=3209.6 args=number,number total=329799
+[vmr] 85 #133 -> nil,nil
+[vm] 48 #40 t=3209.6 args=number,buffer total=329803
+[vmr] 48 #40 -> nil,nil
+[vm] 85 #134 t=3209.6 args=number,number total=329811
+[vmr] 85 #134 -> nil,nil
+[vm] 48 #41 t=3209.6 args=number,buffer total=329817
+[vmr] 48 #41 -> nil,nil
+[vm] 85 #135 t=3209.6 args=number,number total=329823
+[vmr] 85 #135 -> nil,nil
+[vm] 48 #42 t=3209.6 args=number,buffer total=329831
+[vmr] 48 #42 -> nil,nil
+[vm] 48 #43 t=3209.6 args=number,buffer total=329835
+[vmr] 48 #43 -> nil,nil
+[vm] 85 #136 t=3209.6 args=number,number total=329843
+[vmr] 85 #136 -> nil,nil
+[vm] 85 #137 t=3209.6 args=number,number total=329847
+[vmr] 85 #137 -> nil,nil
+[vm] 85 #138 t=3209.6 args=number,number total=329851
+[vmr] 85 #138 -> nil,nil
+[vm] 85 #139 t=3209.6 args=number,number total=329855
+[vmr] 85 #139 -> nil,nil
+[vm] 85 #140 t=3209.6 args=number,number total=329859
+[vmr] 85 #140 -> nil,nil
+[vm] 85 #141 t=3209.6 args=number,number total=329863
+[vmr] 85 #141 -> nil,nil
+[vm] 48 #44 t=3209.6 args=number,buffer total=329869
+[vmr] 48 #44 -> nil,nil
+[vm] 85 #142 t=3209.6 args=number,number total=329877
+[vmr] 85 #142 -> nil,nil
+[vm] 85 #143 t=3209.6 args=number,number total=329881
+[vmr] 85 #143 -> nil,nil
+[vm] 85 #144 t=3209.6 args=number,number total=329885
+[vmr] 85 #144 -> nil,nil
+[vm] 85 #145 t=3209.6 args=number,number total=329889
+[vmr] 85 #145 -> nil,nil
+[vm] 85 #146 t=3209.6 args=number,number total=329893
+[vmr] 85 #146 -> nil,nil
+[vm] 85 #147 t=3209.6 args=number,number total=329895
+[vmr] 85 #147 -> nil,nil
+[vm] 85 #148 t=3209.6 args=number,number total=329901
+[vmr] 85 #148 -> nil,nil
+[vm] 48 #45 t=3209.6 args=number,buffer total=329909
+[vmr] 48 #45 -> nil,nil
+[vm] 85 #149 t=3209.6 args=number,number total=329917
+[vmr] 85 #149 -> nil,nil
+[vm] 85 #150 t=3209.6 args=number,number total=329921
+[vmr] 85 #150 -> nil,nil
+[vm] 85 #151 t=3209.6 args=number,number total=329925
+[vmr] 85 #151 -> nil,nil
+[vm] 85 #152 t=3209.6 args=number,number total=329929
+[vmr] 85 #152 -> nil,nil
+[vm] 85 #153 t=3209.6 args=number,number total=329933
+[vmr] 85 #153 -> nil,nil
+[vm] 85 #154 t=3209.6 args=number,number total=329937
+[vmr] 85 #154 -> nil,nil
+[vm] 85 #155 t=3209.6 args=number,number total=329941
+[vmr] 85 #155 -> nil,nil
+[vm] 85 #156 t=3209.6 args=number,number total=329945
+[vmr] 85 #156 -> nil,nil
+[vm] 85 #157 t=3209.6 args=number,number total=329947
+[vmr] 85 #157 -> nil,nil
+[vm] 85 #158 t=3209.6 args=number,number total=329951
+[vmr] 85 #158 -> nil,nil
+[vm] 85 #159 t=3209.6 args=number,number total=329955
+[vmr] 85 #159 -> nil,nil
+[vm] 48 #46 t=3209.6 args=number,buffer total=329959
+[vmr] 48 #46 -> nil,nil
+[vm] 85 #160 t=3209.6 args=number,number total=329967
+[vmr] 85 #160 -> nil,nil
+[vm] 48 #47 t=3209.6 args=number,buffer total=329971
+[vmr] 48 #47 -> nil,nil
+[vm] 85 #161 t=3209.6 args=number,number total=329979
+[vmr] 85 #161 -> nil,nil
+[vm] 85 #162 t=3209.6 args=number,number total=329983
+[vmr] 85 #162 -> nil,nil
+[vm] 48 #48 t=3209.6 args=number,buffer total=329989
+[vmr] 48 #48 -> nil,nil
+[vm] 48 #49 t=3209.6 args=number,buffer total=329995
+[vmr] 48 #49 -> nil,nil
+[vm] 85 #163 t=3209.6 args=number,number total=330003
+[vmr] 85 #163 -> nil,nil
+[vm] 48 #50 t=3209.6 args=number,buffer total=330009
+[vmr] 48 #50 -> nil,nil
+[vm] 85 #164 t=3209.6 args=number,number total=330017
+[vmr] 85 #164 -> nil,nil
+[vm] 48 #51 t=3209.6 args=number,buffer total=330019
+[vmr] 48 #51 -> nil,nil
+[vm] 85 #165 t=3209.6 args=number,number total=330027
+[vmr] 85 #165 -> nil,nil
+[vm] 48 #52 t=3209.6 args=number,buffer total=330033
+[vmr] 48 #52 -> nil,nil
+[vm] 85 #166 t=3209.6 args=number,number total=330041
+[vmr] 85 #166 -> nil,nil
+[vm] 48 #53 t=3209.6 args=number,buffer total=330047
+[vmr] 48 #53 -> nil,nil
+[vm] 85 #167 t=3209.6 args=number,number total=330055
+[vmr] 85 #167 -> nil,nil
+[vm] 48 #54 t=3209.6 args=number,buffer total=330059
+[vmr] 48 #54 -> nil,nil
+[vm] 48 #55 t=3209.6 args=number,buffer total=330065
+[vmr] 48 #55 -> nil,nil
+[vm] 85 #168 t=3209.6 args=number,number total=330071
+[vmr] 85 #168 -> nil,nil
+[vm] 85 #169 t=3209.6 args=number,number total=330075
+[vmr] 85 #169 -> nil,nil
+[vm] 85 #170 t=3209.6 args=number,number total=330081
+[vmr] 85 #170 -> nil,nil
+[vm] 85 #171 t=3209.6 args=number,number total=330083
+[vmr] 85 #171 -> nil,nil
+[vm] 48 #56 t=3209.6 args=number,buffer total=330091
+[vmr] 48 #56 -> nil,nil
+[vm] 85 #172 t=3209.6 args=number,number total=330099
+[vmr] 85 #172 -> nil,nil
+[vm] 48 #57 t=3209.6 args=number,buffer total=330105
+[vmr] 48 #57 -> nil,nil
+[vm] 85 #173 t=3209.6 args=number,number total=330113
+[vmr] 85 #173 -> nil,nil
+[vm] 85 #174 t=3209.6 args=number,number total=330117
+[vmr] 85 #174 -> nil,nil
+[vm] 85 #175 t=3209.6 args=number,number total=330121
+[vmr] 85 #175 -> nil,nil
+[vm] 85 #176 t=3209.6 args=number,number total=330125
+[vmr] 85 #176 -> nil,nil
+[vm] 85 #177 t=3209.6 args=number,number total=330127
+[vmr] 85 #177 -> nil,nil
+[vm] 85 #178 t=3209.6 args=number,number total=330131
+[vmr] 85 #178 -> nil,nil
+[vm] 85 #179 t=3209.6 args=number,number total=330135
+[vmr] 85 #179 -> nil,nil
+[vm] 48 #58 t=3209.6 args=number,buffer total=330143
+[vmr] 48 #58 -> nil,nil
+[vm] 85 #180 t=3209.6 args=number,number total=330149
+[vmr] 85 #180 -> nil,nil
+[vm] 48 #59 t=3209.6 args=number,buffer total=330153
+[vmr] 48 #59 -> nil,nil
+[vm] 48 #60 t=3209.6 args=number,buffer total=330159
+[vmr] 48 #60 -> nil,nil
+[vm] 85 #181 t=3209.6 args=number,number total=330165
+[vmr] 85 #181 -> nil,nil
+[vm] 48 #61 t=3209.6 args=number,buffer total=330169
+[vmr] 48 #61 -> nil,nil
+[vm] 85 #182 t=3209.6 args=number,number total=330177
+[vmr] 85 #182 -> nil,nil
+[vm] 48 #62 t=3209.6 args=number,buffer total=330181
+[vmr] 48 #62 -> nil,nil
+[vm] 48 #63 t=3209.6 args=number,buffer total=330187
+[vmr] 48 #63 -> nil,nil
+[vm] 48 #64 t=3209.6 args=number,buffer total=330193
+[vmr] 48 #64 -> nil,nil
+[vm] 85 #183 t=3209.6 args=number,number total=330201
+[vmr] 85 #183 -> nil,nil
+[vm] 48 #65 t=3209.6 args=number,buffer total=330205
+[vmr] 48 #65 -> nil,nil
+[vm] 85 #184 t=3209.6 args=number,number total=330213
+[vmr] 85 #184 -> nil,nil
+[vm] 48 #66 t=3209.6 args=number,buffer total=330221
+[vmr] 48 #66 -> nil,nil
+[vm] 85 #185 t=3209.6 args=number,number total=330229
+[vmr] 85 #185 -> nil,nil
+[vm] 48 #67 t=3209.6 args=number,buffer total=330231
+[vmr] 48 #67 -> nil,nil
+[vm] 85 #186 t=3209.6 args=number,number total=330239
+[vmr] 85 #186 -> nil,nil
+[vm] 48 #68 t=3209.6 args=number,buffer total=330243
+[vmr] 48 #68 -> nil,nil
+[vm] 48 #69 t=3209.6 args=number,buffer total=330249
+[vmr] 48 #69 -> nil,nil
+[vm] 48 #70 t=3209.6 args=number,buffer total=330255
+[vmr] 48 #70 -> nil,nil
+[vm] 85 #187 t=3209.6 args=number,number total=330263
+[vmr] 85 #187 -> nil,nil
+[vm] 85 #188 t=3209.6 args=number,number total=330265
+[vmr] 85 #188 -> nil,nil
+[vm] 85 #189 t=3209.6 args=number,number total=330269
+[vmr] 85 #189 -> nil,nil
+[vm] 85 #190 t=3209.6 args=number,number total=330273
+[vmr] 85 #190 -> nil,nil
+[vm] 85 #191 t=3209.6 args=number,number total=330277
+[vmr] 85 #191 -> nil,nil
+[vm] 85 #192 t=3209.6 args=number,number total=330281
+[vmr] 85 #192 -> nil,nil
+[vm] 85 #193 t=3209.6 args=number,number total=330285
+[vmr] 85 #193 -> nil,nil
+[vm] 48 #71 t=3209.6 args=number,buffer total=330291
+[vmr] 48 #71 -> nil,nil
+[vm] 85 #194 t=3209.6 args=number,number total=330299
+[vmr] 85 #194 -> nil,nil
+[vm] 85 #195 t=3209.6 args=number,number total=330303
+[vmr] 85 #195 -> nil,nil
+[vm] 85 #196 t=3209.6 args=number,number total=330307
+[vmr] 85 #196 -> nil,nil
+[vm] 48 #72 t=3209.6 args=number,buffer total=330313
+[vmr] 48 #72 -> nil,nil
+[vm] 85 #197 t=3209.6 args=number,number total=330321
+[vmr] 85 #197 -> nil,nil
+[vm] 85 #198 t=3209.6 args=number,number total=330325
+[vmr] 85 #198 -> nil,nil
+[vm] 48 #73 t=3209.6 args=number,buffer total=330329
+[vmr] 48 #73 -> nil,nil
+[vm] 85 #199 t=3209.6 args=number,number total=330337
+[vmr] 85 #199 -> nil,nil
+[vm] 48 #74 t=3209.6 args=number,buffer total=330341
+[vmr] 48 #74 -> nil,nil
+[vm] 85 #200 t=3209.6 args=number,number total=330349
+[vmr] 85 #200 -> nil,nil
+[vm] 85 #201 t=3209.6 args=number,number total=330353
+[vmr] 85 #201 -> nil,nil
+[vm] 85 #202 t=3209.6 args=number,number total=330357
+[vmr] 85 #202 -> nil,nil
+[vm] 85 #203 t=3209.6 args=number,number total=330359
+[vmr] 85 #203 -> nil,nil
+[vm] 85 #204 t=3209.6 args=number,number total=330363
+[vmr] 85 #204 -> nil,nil
+[vm] 85 #205 t=3209.6 args=number,number total=330367
+[vmr] 85 #205 -> nil,nil
+[vm] 85 #206 t=3209.6 args=number,number total=330371
+[vmr] 85 #206 -> nil,nil
+[vm] 85 #207 t=3209.6 args=number,number total=330373
+[vmr] 85 #207 -> nil,nil
+[vm] 85 #208 t=3209.6 args=number,number total=330377
+[vmr] 85 #208 -> nil,nil
+[vm] 85 #209 t=3209.6 args=number,number total=330381
+[vmr] 85 #209 -> nil,nil
+[vm] 85 #210 t=3209.6 args=number,number total=330383
+[vmr] 85 #210 -> nil,nil
+[vm] 85 #211 t=3209.6 args=number,number total=330387
+[vmr] 85 #211 -> nil,nil
+[vm] 85 #212 t=3209.6 args=number,number total=330391
+[vmr] 85 #212 -> nil,nil
+[vm] 85 #213 t=3209.6 args=number,number total=330395
+[vmr] 85 #213 -> nil,nil
+[vm] 85 #214 t=3209.6 args=number,number total=330399
+[vmr] 85 #214 -> nil,nil
+[vm] 85 #215 t=3209.6 args=number,number total=330403
+[vmr] 85 #215 -> nil,nil
+[vm] 85 #216 t=3209.6 args=number,number total=330405
+[vmr] 85 #216 -> nil,nil
+[vm] 48 #75 t=3209.6 args=number,buffer total=330411
+[vmr] 48 #75 -> nil,nil
+[vm] 85 #217 t=3209.6 args=number,number total=330419
+[vmr] 85 #217 -> nil,nil
+[vm] 48 #76 t=3209.6 args=number,buffer total=330425
+[vmr] 48 #76 -> nil,nil
+[vm] 85 #218 t=3209.6 args=number,number total=330433
+[vmr] 85 #218 -> nil,nil
+[vm] 48 #77 t=3209.6 args=number,buffer total=330437
+[vmr] 48 #77 -> nil,nil
+[vm] 48 #78 t=3209.6 args=number,buffer total=330443
+[vmr] 48 #78 -> nil,nil
+[vm] 85 #219 t=3209.6 args=number,number total=330451
+[vmr] 85 #219 -> nil,nil
+[vm] 48 #79 t=3209.6 args=number,buffer total=330457
+[vmr] 48 #79 -> nil,nil
+[vm] 85 #220 t=3209.6 args=number,number total=330465
+[vmr] 85 #220 -> nil,nil
+[vm] 48 #80 t=3209.6 args=number,buffer total=330467
+[vmr] 48 #80 -> nil,nil
+[vm] 85 #221 t=3209.6 args=number,number total=330475
+[vmr] 85 #221 -> nil,nil
+[vm] 85 #222 t=3209.6 args=number,number total=330479
+[vmr] 85 #222 -> nil,nil
+[vm] 85 #223 t=3209.6 args=number,number total=330483
+[vmr] 85 #223 -> nil,nil
+[vm] 85 #224 t=3209.6 args=number,number total=330487
+[vmr] 85 #224 -> nil,nil
+[vm] 85 #225 t=3209.6 args=number,number total=330491
+[vmr] 85 #225 -> nil,nil
+[vm] 85 #226 t=3209.6 args=number,number total=330495
+[vmr] 85 #226 -> nil,nil
+[vm] 48 #81 t=3209.6 args=number,buffer total=330499
+[vmr] 48 #81 -> nil,nil
+[vm] 85 #227 t=3209.6 args=number,number total=330507
+[vmr] 85 #227 -> nil,nil
+[vm] 48 #82 t=3209.6 args=number,buffer total=330511
+[vmr] 48 #82 -> nil,nil
+[vm] 85 #228 t=3209.6 args=number,number total=330519
+[vmr] 85 #228 -> nil,nil
+[vm] 85 #229 t=3209.6 args=number,number total=330523
+[vmr] 85 #229 -> nil,nil
+[vm] 85 #230 t=3209.6 args=number,number total=330525
+[vmr] 85 #230 -> nil,nil
+[vm] 48 #83 t=3209.6 args=number,buffer total=330531
+[vmr] 48 #83 -> nil,nil
+[vm] 85 #231 t=3209.6 args=number,number total=330539
+[vmr] 85 #231 -> nil,nil
+[vm] 48 #84 t=3209.6 args=number,buffer total=330545
+[vmr] 48 #84 -> nil,nil
+[vm] 85 #232 t=3209.6 args=number,number total=330553
+[vmr] 85 #232 -> nil,nil
+[vm] 48 #85 t=3209.6 args=number,buffer total=330559
+[vmr] 48 #85 -> nil,nil
+[vm] 85 #233 t=3209.6 args=number,number total=330567
+[vmr] 85 #233 -> nil,nil
+[vm] 85 #234 t=3209.6 args=number,number total=330571
+[vmr] 85 #234 -> nil,nil
+[vm] 48 #86 t=3209.6 args=number,buffer total=330575
+[vmr] 48 #86 -> nil,nil
+[vm] 85 #235 t=3209.6 args=number,number total=330583
+[vmr] 85 #235 -> nil,nil
+[vm] 48 #87 t=3209.6 args=number,buffer total=330589
+[vmr] 48 #87 -> nil,nil
+[vm] 85 #236 t=3209.6 args=number,number total=330597
+[vmr] 85 #236 -> nil,nil
+[vm] 48 #88 t=3209.6 args=number,buffer total=330599
+[vmr] 48 #88 -> nil,nil
+[vm] 85 #237 t=3209.6 args=number,number total=330607
+[vmr] 85 #237 -> nil,nil
+[vm] 48 #89 t=3209.6 args=number,buffer total=330611
+[vmr] 48 #89 -> nil,nil
+[vm] 85 #238 t=3209.6 args=number,number total=330617
+[vmr] 85 #238 -> nil,nil
+[vm] 48 #90 t=3209.6 args=number,buffer total=330621
+[vmr] 48 #90 -> nil,nil
+[vm] 85 #239 t=3209.6 args=number,number total=330629
+[vmr] 85 #239 -> nil,nil
+[vm] 48 #91 t=3209.6 args=number,buffer total=330631
+[vmr] 48 #91 -> nil,nil
+[vm] 85 #240 t=3209.6 args=number,number total=330639
+[vmr] 85 #240 -> nil,nil
+[vm] 48 #92 t=3209.6 args=number,buffer total=330641
+[vmr] 48 #92 -> nil,nil
+[vm] 85 #241 t=3209.6 args=number,number total=330649
+[vmr] 85 #241 -> nil,nil
+[vm] 48 #93 t=3209.6 args=number,buffer total=330653
+[vmr] 48 #93 -> nil,nil
+[vm] 85 #242 t=3209.6 args=number,number total=330661
+[vmr] 85 #242 -> nil,nil
+[vm] 48 #94 t=3209.6 args=number,buffer total=330665
+[vmr] 48 #94 -> nil,nil
+[vm] 85 #243 t=3209.6 args=number,number total=330673
+[vmr] 85 #243 -> nil,nil
+[vm] 48 #95 t=3209.6 args=number,buffer total=330677
+[vmr] 48 #95 -> nil,nil
+[vm] 85 #244 t=3209.6 args=number,number total=330685
+[vmr] 85 #244 -> nil,nil
+[vm] 48 #96 t=3209.6 args=number,buffer total=330691
+[vmr] 48 #96 -> nil,nil
+[vm] 85 #245 t=3209.6 args=number,number total=330699
+[vmr] 85 #245 -> nil,nil
+[vm] 48 #97 t=3209.6 args=number,buffer total=330705
+[vmr] 48 #97 -> nil,nil
+[vm] 48 #98 t=3209.6 args=number,buffer total=330709
+[vmr] 48 #98 -> nil,nil
+[vm] 48 #99 t=3209.6 args=number,buffer total=330715
+[vmr] 48 #99 -> nil,nil
+[vm] 85 #246 t=3209.6 args=number,number total=330723
+[vmr] 85 #246 -> nil,nil
+[vm] 85 #247 t=3209.6 args=number,number total=330727
+[vmr] 85 #247 -> nil,nil
+[vm] 48 #100 t=3209.6 args=number,buffer total=330733
+[vmr] 48 #100 -> nil,nil
+[vm] 85 #248 t=3209.6 args=number,number total=330741
+[vmr] 85 #248 -> nil,nil
+[vm] 48 #101 t=3209.6 args=number,buffer total=330747
+[vmr] 48 #101 -> nil,nil
+[vm] 85 #249 t=3209.6 args=number,number total=330755
+[vmr] 85 #249 -> nil,nil
+[vm] 85 #250 t=3209.6 args=number,number total=330759
+[vmr] 85 #250 -> nil,nil
+[vm] 85 #251 t=3209.6 args=number,number total=330763
+[vmr] 85 #251 -> nil,nil
+[vm] 85 #252 t=3209.6 args=number,number total=330767
+[vmr] 85 #252 -> nil,nil
+[vm] 85 #253 t=3209.6 args=number,number total=330771
+[vmr] 85 #253 -> nil,nil
+[vm] 85 #254 t=3209.6 args=number,number total=330773
+[vmr] 85 #254 -> nil,nil
+[vm] 85 #255 t=3209.6 args=number,number total=330777
+[vmr] 85 #255 -> nil,nil
+[vm] 85 #256 t=3209.6 args=number,number total=330781
+[vmr] 85 #256 -> nil,nil
+[vm] 85 #257 t=3209.6 args=number,number total=330785
+[vmr] 85 #257 -> nil,nil
+[vm] 85 #258 t=3209.6 args=number,number total=330789
+[vmr] 85 #258 -> nil,nil
+[vm] 85 #259 t=3209.6 args=number,number total=330793
+[vmr] 85 #259 -> nil,nil
+[vm] 85 #260 t=3209.6 args=number,number total=330797
+[vmr] 85 #260 -> nil,nil
+[vm] 48 #102 t=3209.6 args=number,buffer total=330803
+[vmr] 48 #102 -> nil,nil
+[vm] 85 #261 t=3209.6 args=number,number total=330811
+[vmr] 85 #261 -> nil,nil
+[vm] 85 #262 t=3209.6 args=number,number total=330815
+[vmr] 85 #262 -> nil,nil
+[vm] 48 #103 t=3209.6 args=number,buffer total=330821
+[vmr] 48 #103 -> nil,nil
+[vm] 85 #263 t=3209.6 args=number,number total=330829
+[vmr] 85 #263 -> nil,nil
+[vm] 48 #104 t=3209.6 args=number,buffer total=330833
+[vmr] 48 #104 -> nil,nil
+[vm] 85 #264 t=3209.6 args=number,number total=330841
+[vmr] 85 #264 -> nil,nil
+[vm] 48 #105 t=3209.6 args=number,buffer total=330847
+[vmr] 48 #105 -> nil,nil
+[vm] 85 #265 t=3209.6 args=number,number total=330855
+[vmr] 85 #265 -> nil,nil
+[vm] 48 #106 t=3209.6 args=number,buffer total=330857
+[vmr] 48 #106 -> nil,nil
+[vm] 85 #266 t=3209.6 args=number,number total=330865
+[vmr] 85 #266 -> nil,nil
+[vm] 85 #267 t=3209.6 args=number,number total=330869
+[vmr] 85 #267 -> nil,nil
+[vm] 85 #268 t=3209.6 args=number,number total=330873
+[vmr] 85 #268 -> nil,nil
+[vm] 85 #269 t=3209.6 args=number,number total=330877
+[vmr] 85 #269 -> nil,nil
+[vm] 48 #107 t=3209.6 args=number,buffer total=330883
+[vmr] 48 #107 -> nil,nil
+[vm] 48 #108 t=3209.6 args=number,buffer total=330889
+[vmr] 48 #108 -> nil,nil
+[vm] 48 #109 t=3209.6 args=number,buffer total=330895
+[vmr] 48 #109 -> nil,nil
+[vm] 85 #270 t=3209.6 args=number,number total=330903
+[vmr] 85 #270 -> nil,nil
+[vm] 85 #271 t=3209.6 args=number,number total=330909
+[vmr] 85 #271 -> nil,nil
+[vm] 48 #110 t=3209.6 args=number,buffer total=330915
+[vmr] 48 #110 -> nil,nil
+[vm] 48 #111 t=3209.6 args=number,buffer total=330921
+[vmr] 48 #111 -> nil,nil
+[vm] 85 #272 t=3209.6 args=number,number total=330929
+[vmr] 85 #272 -> nil,nil
+[vm] 48 #112 t=3209.6 args=number,buffer total=330935
+[vmr] 48 #112 -> nil,nil
+[vm] 85 #273 t=3209.6 args=number,number total=330943
+[vmr] 85 #273 -> nil,nil
+[vm] 48 #113 t=3209.6 args=number,buffer total=330947
+[vmr] 48 #113 -> nil,nil
+[vm] 48 #114 t=3209.6 args=number,buffer total=330953
+[vmr] 48 #114 -> nil,nil
+[vm] 85 #274 t=3209.6 args=number,number total=330961
+[vmr] 85 #274 -> nil,nil
+[vm] 85 #275 t=3209.6 args=number,number total=330965
+[vmr] 85 #275 -> nil,nil
+[vm] 48 #115 t=3209.6 args=number,buffer total=330971
+[vmr] 48 #115 -> nil,nil
+[vm] 85 #276 t=3209.6 args=number,number total=330977
+[vmr] 85 #276 -> nil,nil
+[vm] 48 #116 t=3209.6 args=number,buffer total=330981
+[vmr] 48 #116 -> nil,nil
+[vm] 85 #277 t=3209.6 args=number,number total=330989
+[vmr] 85 #277 -> nil,nil
+[vm] 48 #117 t=3209.6 args=number,buffer total=330993
+[vmr] 48 #117 -> nil,nil
+[vm] 85 #278 t=3209.6 args=number,number total=330999
+[vmr] 85 #278 -> nil,nil
+[vm] 48 #118 t=3209.6 args=number,buffer total=331005
+[vmr] 48 #118 -> nil,nil
+[vm] 85 #279 t=3209.6 args=number,number total=331013
+[vmr] 85 #279 -> nil,nil
+[vm] 85 #280 t=3209.6 args=number,number total=331017
+[vmr] 85 #280 -> nil,nil
+[vm] 48 #119 t=3209.6 args=number,buffer total=331019
+[vmr] 48 #119 -> nil,nil
+[vm] 85 #281 t=3209.6 args=number,number total=331027
+[vmr] 85 #281 -> nil,nil
+[vm] 48 #120 t=3209.6 args=number,buffer total=331033
+[vmr] 48 #120 -> nil,nil
+[vm] 85 #282 t=3209.6 args=number,number total=331041
+[vmr] 85 #282 -> nil,nil
+[vm] 48 #121 t=3209.6 args=number,buffer total=331045
+[vmr] 48 #121 -> nil,nil
+[vm] 85 #283 t=3209.6 args=number,number total=331053
+[vmr] 85 #283 -> nil,nil
+[vm] 85 #284 t=3209.6 args=number,number total=331057
+[vmr] 85 #284 -> nil,nil
+[vm] 85 #285 t=3209.6 args=number,number total=331061
+[vmr] 85 #285 -> nil,nil
+[vm] 85 #286 t=3209.6 args=number,number total=331065
+[vmr] 85 #286 -> nil,nil
+[vm] 85 #287 t=3209.6 args=number,number total=331067
+[vmr] 85 #287 -> nil,nil
+[vm] 48 #122 t=3209.6 args=number,buffer total=331071
+[vmr] 48 #122 -> nil,nil
+[vm] 85 #288 t=3209.6 args=number,number total=331079
+[vmr] 85 #288 -> nil,nil
+[vm] 85 #289 t=3209.6 args=number,number total=331083
+[vmr] 85 #289 -> nil,nil
+[vm] 85 #290 t=3209.6 args=number,number total=331087
+[vmr] 85 #290 -> nil,nil
+[vm] 85 #291 t=3209.6 args=number,number total=331089
+[vmr] 85 #291 -> nil,nil
+[vm] 85 #292 t=3209.6 args=number,number total=331093
+[vmr] 85 #292 -> nil,nil
+[vm] 85 #293 t=3209.6 args=number,number total=331097
+[vmr] 85 #293 -> nil,nil
+[vm] 48 #123 t=3209.6 args=number,buffer total=331103
+[vmr] 48 #123 -> nil,nil
+[vm] 48 #124 t=3209.6 args=number,buffer total=331111
+[vmr] 48 #124 -> nil,nil
+[vm] 85 #294 t=3209.6 args=number,number total=331119
+[vmr] 85 #294 -> nil,nil
+[vm] 48 #125 t=3209.6 args=number,buffer total=331121
+[vmr] 48 #125 -> nil,nil
+[vm] 48 #126 t=3209.6 args=number,buffer total=331129
+[vmr] 48 #126 -> nil,nil
+[vm] 48 #127 t=3209.6 args=number,buffer total=331135
+[vmr] 48 #127 -> nil,nil
+[vm] 48 #128 t=3209.6 args=number,buffer total=331143
+[vmr] 48 #128 -> nil,nil
+[vm] 85 #295 t=3209.6 args=number,number total=331149
+[vmr] 85 #295 -> nil,nil
+[vm] 48 #129 t=3209.6 args=number,buffer total=331153
+[vmr] 48 #129 -> nil,nil
+[vm] 85 #296 t=3209.6 args=number,number total=331161
+[vmr] 85 #296 -> nil,nil
+[vm] 48 #130 t=3209.6 args=number,buffer total=331163
+[vmr] 48 #130 -> nil,nil
+[vm] 85 #297 t=3209.6 args=number,number total=331171
+[vmr] 85 #297 -> nil,nil
+[vm] 48 #131 t=3209.6 args=number,buffer total=331175
+[vmr] 48 #131 -> nil,nil
+[vm] 85 #298 t=3209.6 args=number,number total=331183
+[vmr] 85 #298 -> nil,nil
+[vm] 48 #132 t=3209.6 args=number,buffer total=331189
+[vmr] 48 #132 -> nil,nil
+[vm] 85 #299 t=3209.6 args=number,number total=331197
+[vmr] 85 #299 -> nil,nil
+[vm] 85 #300 t=3209.6 args=number,number total=331201
+[vmr] 85 #300 -> nil,nil
+[vm] 48 #133 t=3209.6 args=number,buffer total=331207
+[vmr] 48 #133 -> nil,nil
+[vm] 85 #301 t=3209.6 args=number,number total=331215
+[vmr] 85 #301 -> nil,nil
+[vm] 48 #134 t=3209.6 args=number,buffer total=331219
+[vmr] 48 #134 -> nil,nil
+[vm] 48 #135 t=3209.6 args=number,buffer total=331225
+[vmr] 48 #135 -> nil,nil
+[vm] 85 #302 t=3209.6 args=number,number total=331233
+[vmr] 85 #302 -> nil,nil
+[vm] 48 #136 t=3209.6 args=number,buffer total=331239
+[vmr] 48 #136 -> nil,nil
+[vm] 48 #137 t=3209.6 args=number,buffer total=331245
+[vmr] 48 #137 -> nil,nil
+[vm] 85 #303 t=3209.6 args=number,number total=331253
+[vmr] 85 #303 -> nil,nil
+[vm] 48 #138 t=3209.6 args=number,buffer total=331257
+[vmr] 48 #138 -> nil,nil
+[vm] 48 #139 t=3209.6 args=number,buffer total=331263
+[vmr] 48 #139 -> nil,nil
+[vm] 48 #140 t=3209.6 args=number,buffer total=331269
+[vmr] 48 #140 -> nil,nil
+[vm] 85 #304 t=3209.6 args=number,number total=331277
+[vmr] 85 #304 -> nil,nil
+[vm] 48 #141 t=3209.6 args=number,buffer total=331279
+[vmr] 48 #141 -> nil,nil
+[vm] 48 #142 t=3209.6 args=number,buffer total=331285
+[vmr] 48 #142 -> nil,nil
+[vm] 85 #305 t=3209.6 args=number,number total=331293
+[vmr] 85 #305 -> nil,nil
+[vm] 85 #306 t=3209.6 args=number,number total=331297
+[vmr] 85 #306 -> nil,nil
+[vm] 85 #307 t=3209.6 args=number,number total=331301
+[vmr] 85 #307 -> nil,nil
+[vm] 85 #308 t=3209.6 args=number,number total=331303
+[vmr] 85 #308 -> nil,nil
+[vm] 85 #309 t=3209.6 args=number,number total=331307
+[vmr] 85 #309 -> nil,nil
+[vm] 48 #143 t=3209.6 args=number,buffer total=331313
+[vmr] 48 #143 -> nil,nil
+[vm] 85 #310 t=3209.6 args=number,number total=331321
+[vmr] 85 #310 -> nil,nil
+[vm] 48 #144 t=3209.6 args=number,buffer total=331323
+[vmr] 48 #144 -> nil,nil
+[vm] 85 #311 t=3209.6 args=number,number total=331331
+[vmr] 85 #311 -> nil,nil
+[vm] 48 #145 t=3209.6 args=number,buffer total=331337
+[vmr] 48 #145 -> nil,nil
+[vm] 85 #312 t=3209.6 args=number,number total=331345
+[vmr] 85 #312 -> nil,nil
+[vm] 85 #313 t=3209.6 args=number,number total=331349
+[vmr] 85 #313 -> nil,nil
+[vm] 85 #314 t=3209.6 args=number,number total=331351
+[vmr] 85 #314 -> nil,nil
+[vm] 85 #315 t=3209.6 args=number,number total=331355
+[vmr] 85 #315 -> nil,nil
+[vm] 48 #146 t=3209.6 args=number,buffer total=331359
+[vmr] 48 #146 -> nil,nil
+[vm] 85 #316 t=3209.6 args=number,number total=331367
+[vmr] 85 #316 -> nil,nil
+[vm] 85 #317 t=3209.6 args=number,number total=331371
+[vmr] 85 #317 -> nil,nil
+[vm] 48 #147 t=3209.6 args=number,buffer total=331379
+[vmr] 48 #147 -> nil,nil
+[vm] 85 #318 t=3209.6 args=number,number total=331387
+[vmr] 85 #318 -> nil,nil
+[vm] 48 #148 t=3209.6 args=number,buffer total=331393
+[vmr] 48 #148 -> nil,nil
+[vm] 85 #319 t=3209.6 args=number,number total=331401
+[vmr] 85 #319 -> nil,nil
+[vm] 48 #149 t=3209.6 args=number,buffer total=331405
+[vmr] 48 #149 -> nil,nil
+[vm] 85 #320 t=3209.6 args=number,number total=331413
+[vmr] 85 #320 -> nil,nil
+[vm] 85 #321 t=3209.6 args=number,number total=331419
+[vmr] 85 #321 -> nil,nil
+[vm] 85 #322 t=3209.6 args=number,number total=331423
+[vmr] 85 #322 -> nil,nil
+[vm] 85 #323 t=3209.6 args=number,number total=331425
+[vmr] 85 #323 -> nil,nil
+[vm] 85 #324 t=3209.6 args=number,number total=331429
+[vmr] 85 #324 -> nil,nil
+[vm] 85 #325 t=3209.6 args=number,number total=331433
+[vmr] 85 #325 -> nil,nil
+[vm] 85 #326 t=3209.6 args=number,number total=331437
+[vmr] 85 #326 -> nil,nil
+[vm] 85 #327 t=3209.6 args=number,number total=331439
+[vmr] 85 #327 -> nil,nil
+[vm] 48 #150 t=3209.6 args=number,buffer total=331445
+[vmr] 48 #150 -> nil,nil
+[vm] 85 #328 t=3209.6 args=number,number total=331453
+[vmr] 85 #328 -> nil,nil
+[vm] 85 #329 t=3209.6 args=number,number total=331457
+[vmr] 85 #329 -> nil,nil
+[vm] 85 #330 t=3209.6 args=number,number total=331459
+[vmr] 85 #330 -> nil,nil
+[vm] 48 #151 t=3209.6 args=number,buffer total=331465
+[vmr] 48 #151 -> nil,nil
+[vm] 85 #331 t=3209.6 args=number,number total=331473
+[vmr] 85 #331 -> nil,nil
+[vm] 85 #332 t=3209.6 args=number,number total=331477
+[vmr] 85 #332 -> nil,nil
+[vm] 85 #333 t=3209.6 args=number,number total=331481
+[vmr] 85 #333 -> nil,nil
+[vm] 85 #334 t=3209.6 args=number,number total=331485
+[vmr] 85 #334 -> nil,nil
+[vm] 48 #152 t=3209.6 args=number,buffer total=331491
+[vmr] 48 #152 -> nil,nil
+[vm] 85 #335 t=3209.6 args=number,number total=331499
+[vmr] 85 #335 -> nil,nil
+[vm] 85 #336 t=3209.6 args=number,number total=331503
+[vmr] 85 #336 -> nil,nil
+[vm] 85 #337 t=3209.6 args=number,number total=331507
+[vmr] 85 #337 -> nil,nil
+[vm] 85 #338 t=3209.6 args=number,number total=331509
+[vmr] 85 #338 -> nil,nil
+[vm] 85 #339 t=3209.6 args=number,number total=331513
+[vmr] 85 #339 -> nil,nil
+[vm] 85 #340 t=3209.6 args=number,number total=331517
+[vmr] 85 #340 -> nil,nil
+[vm] 85 #341 t=3209.6 args=number,number total=331521
+[vmr] 85 #341 -> nil,nil
+[vm] 85 #342 t=3209.6 args=number,number total=331523
+[vmr] 85 #342 -> nil,nil
+[vm] 85 #343 t=3209.6 args=number,number total=331527
+[vmr] 85 #343 -> nil,nil
+[vm] 85 #344 t=3209.6 args=number,number total=331531
+[vmr] 85 #344 -> nil,nil
+[vm] 85 #345 t=3209.6 args=number,number total=331533
+[vmr] 85 #345 -> nil,nil
+[vm] 85 #346 t=3209.6 args=number,number total=331537
+[vmr] 85 #346 -> nil,nil
+[vm] 85 #347 t=3209.6 args=number,number total=331541
+[vmr] 85 #347 -> nil,nil
+[vm] 48 #153 t=3209.6 args=number,buffer total=331545
+[vmr] 48 #153 -> nil,nil
+[vm] 85 #348 t=3209.6 args=number,number total=331553
+[vmr] 85 #348 -> nil,nil
+[vm] 48 #154 t=3209.6 args=number,buffer total=331555
+[vmr] 48 #154 -> nil,nil
+[vm] 85 #349 t=3209.6 args=number,number total=331563
+[vmr] 85 #349 -> nil,nil
+[vm] 85 #350 t=3209.6 args=number,number total=331567
+[vmr] 85 #350 -> nil,nil
+[vm] 85 #351 t=3209.6 args=number,number total=331571
+[vmr] 85 #351 -> nil,nil
+[vm] 85 #352 t=3209.6 args=number,number total=331573
+[vmr] 85 #352 -> nil,nil
+[vm] 85 #353 t=3209.6 args=number,number total=331577
+[vmr] 85 #353 -> nil,nil
+[vm] 85 #354 t=3209.6 args=number,number total=331581
+[vmr] 85 #354 -> nil,nil
+[vm] 85 #355 t=3209.6 args=number,number total=331583
+[vmr] 85 #355 -> nil,nil
+[vm] 85 #356 t=3209.6 args=number,number total=331587
+[vmr] 85 #356 -> nil,nil
+[vm] 85 #357 t=3209.6 args=number,number total=331589
+[vmr] 85 #357 -> nil,nil
+[vm] 85 #358 t=3209.6 args=number,number total=331593
+[vmr] 85 #358 -> nil,nil
+[vm] 85 #359 t=3209.6 args=number,number total=331595
+[vmr] 85 #359 -> nil,nil
+[vm] 85 #360 t=3209.6 args=number,number total=331599
+[vmr] 85 #360 -> nil,nil
+[vm] 85 #361 t=3209.6 args=number,number total=331603
+[vmr] 85 #361 -> nil,nil
+[vm] 85 #362 t=3209.6 args=number,number total=331605
+[vmr] 85 #362 -> nil,nil
+[vm] 85 #363 t=3209.6 args=number,number total=331609
+[vmr] 85 #363 -> nil,nil
+[vm] 85 #364 t=3209.6 args=number,number total=331611
+[vmr] 85 #364 -> nil,nil
+[vm] 85 #365 t=3209.6 args=number,number total=331615
+[vmr] 85 #365 -> nil,nil
+[vm] 85 #366 t=3209.6 args=number,number total=331619
+[vmr] 85 #366 -> nil,nil
+[vm] 85 #367 t=3209.6 args=number,number total=331621
+[vmr] 85 #367 -> nil,nil
+[vm] 85 #368 t=3209.6 args=number,number total=331625
+[vmr] 85 #368 -> nil,nil
+[vm] 85 #369 t=3209.6 args=number,number total=331627
+[vmr] 85 #369 -> nil,nil
+[vm] 85 #370 t=3209.6 args=number,number total=331631
+[vmr] 85 #370 -> nil,nil
+[vm] 85 #371 t=3209.6 args=number,number total=331633
+[vmr] 85 #371 -> nil,nil
+[vm] 85 #372 t=3209.6 args=number,number total=331637
+[vmr] 85 #372 -> nil,nil
+[vm] 85 #373 t=3209.6 args=number,number total=331641
+[vmr] 85 #373 -> nil,nil
+[vm] 85 #374 t=3209.6 args=number,number total=331643
+[vmr] 85 #374 -> nil,nil
+[vm] 85 #375 t=3209.6 args=number,number total=331647
+[vmr] 85 #375 -> nil,nil
+[vm] 85 #376 t=3209.6 args=number,number total=331649
+[vmr] 85 #376 -> nil,nil
+[vm] 85 #377 t=3209.6 args=number,number total=331653
+[vmr] 85 #377 -> nil,nil
+[vm] 85 #378 t=3209.6 args=number,number total=331655
+[vmr] 85 #378 -> nil,nil
+[vm] 85 #379 t=3209.6 args=number,number total=331659
+[vmr] 85 #379 -> nil,nil
+[vm] 85 #380 t=3209.6 args=number,number total=331661
+[vmr] 85 #380 -> nil,nil
+[vm] 85 #381 t=3209.6 args=number,number total=331665
+[vmr] 85 #381 -> nil,nil
+[vm] 85 #382 t=3209.6 args=number,number total=331667
+[vmr] 85 #382 -> nil,nil
+[vm] 85 #383 t=3209.6 args=number,number total=331671
+[vmr] 85 #383 -> nil,nil
+[vm] 85 #384 t=3209.6 args=number,number total=331675
+[vmr] 85 #384 -> nil,nil
+[vm] 85 #385 t=3209.6 args=number,number total=331677
+[vmr] 85 #385 -> nil,nil
+[vm] 85 #386 t=3209.6 args=number,number total=331681
+[vmr] 85 #386 -> nil,nil
+[vm] 85 #387 t=3209.6 args=number,number total=331683
+[vmr] 85 #387 -> nil,nil
+[vm] 85 #388 t=3209.6 args=number,number total=331687
+[vmr] 85 #388 -> nil,nil
+[vm] 85 #389 t=3209.6 args=number,number total=331689
+[vmr] 85 #389 -> nil,nil
+[vm] 85 #390 t=3209.6 args=number,number total=331693
+[vmr] 85 #390 -> nil,nil
+[vm] 85 #391 t=3209.6 args=number,number total=331695
+[vmr] 85 #391 -> nil,nil
+[vm] 85 #392 t=3209.6 args=number,number total=331699
+[vmr] 85 #392 -> nil,nil
+[vm] 85 #393 t=3209.6 args=number,number total=331701
+[vmr] 85 #393 -> nil,nil
+[vm] 85 #394 t=3209.6 args=number,number total=331705
+[vmr] 85 #394 -> nil,nil
+[vm] 85 #395 t=3209.6 args=number,number total=331709
+[vmr] 85 #395 -> nil,nil
+[vm] 85 #396 t=3209.6 args=number,number total=331711
+[vmr] 85 #396 -> nil,nil
+[vm] 85 #397 t=3209.6 args=number,number total=331715
+[vmr] 85 #397 -> nil,nil
+[vm] 85 #398 t=3209.6 args=number,number total=331717
+[vmr] 85 #398 -> nil,nil
+[vm] 85 #399 t=3209.6 args=number,number total=331721
+[vmr] 85 #399 -> nil,nil
+[vm] 85 #400 t=3209.6 args=number,number total=331723
+[vmr] 85 #400 -> nil,nil
+[vm] 48 #155 t=3209.6 args=number,buffer total=331785
+[vmr] 48 #155 -> nil,nil
+[vm] 48 #156 t=3209.6 args=number,buffer total=331809
+[vmr] 48 #156 -> nil,nil
+[vm] 48 #157 t=3209.6 args=number,buffer total=331823
+[vmr] 48 #157 -> nil,nil
+[vm] 48 #158 t=3209.6 args=number,buffer total=331835
+[vmr] 48 #158 -> nil,nil
+[vm] 48 #159 t=3209.6 args=number,buffer total=331851
+[vmr] 48 #159 -> nil,nil
+[vm] 48 #160 t=3209.6 args=number,buffer total=331865
+[vmr] 48 #160 -> nil,nil
+[vm] 48 #161 t=3209.6 args=number,buffer total=331881
+[vmr] 48 #161 -> nil,nil
+[vm] 48 #162 t=3209.6 args=number,buffer total=331887
+[vmr] 48 #162 -> nil,nil
+[vm] 48 #163 t=3209.6 args=number,buffer total=331963
+[vmr] 48 #163 -> nil,nil
+[vm] 48 #164 t=3209.6 args=number,buffer total=331981
+[vmr] 48 #164 -> nil,nil
+[vm] 48 #165 t=3209.6 args=number,buffer total=331987
+[vmr] 48 #165 -> nil,nil
+[vm] 48 #166 t=3209.6 args=number,buffer total=331993
+[vmr] 48 #166 -> nil,nil
+[vm] 48 #167 t=3209.6 args=number,buffer total=332011
+[vmr] 48 #167 -> nil,nil
+[vm] 48 #168 t=3209.6 args=number,buffer total=332021
+[vmr] 48 #168 -> nil,nil
+[vm] 48 #169 t=3209.6 args=number,buffer total=332079
+[vmr] 48 #169 -> nil,nil
+[vm] 48 #170 t=3209.6 args=number,buffer total=332089
+[vmr] 48 #170 -> nil,nil
+[vm] 48 #171 t=3209.6 args=number,buffer total=332133
+[vmr] 48 #171 -> nil,nil
+[vm] 48 #172 t=3209.6 args=number,buffer total=332159
+[vmr] 48 #172 -> nil,nil
+[vm] 48 #173 t=3209.6 args=number,buffer total=332177
+[vmr] 48 #173 -> nil,nil
+[vm] 48 #174 t=3209.6 args=number,buffer total=332187
+[vmr] 48 #174 -> nil,nil
+[vm] 48 #175 t=3209.6 args=number,buffer total=332213
+[vmr] 48 #175 -> nil,nil
+[vm] 48 #176 t=3209.6 args=number,buffer total=332227
+[vmr] 48 #176 -> nil,nil
+[vm] 48 #177 t=3209.6 args=number,buffer total=332235
+[vmr] 48 #177 -> nil,nil
+[vm] 48 #178 t=3209.6 args=number,buffer total=332241
+[vmr] 48 #178 -> nil,nil
+[vm] 48 #179 t=3209.6 args=number,buffer total=332247
+[vmr] 48 #179 -> nil,nil
+[vm] 48 #180 t=3209.6 args=number,buffer total=332259
+[vmr] 48 #180 -> nil,nil
+[vm] 48 #181 t=3209.6 args=number,buffer total=332265
+[vmr] 48 #181 -> nil,nil
+[vm] 48 #182 t=3209.6 args=number,buffer total=332279
+[vmr] 48 #182 -> nil,nil
+[vm] 48 #183 t=3209.6 args=number,buffer total=332291
+[vmr] 48 #183 -> nil,nil
+[vm] 48 #184 t=3209.6 args=number,buffer total=332303
+[vmr] 48 #184 -> nil,nil
+[vm] 48 #185 t=3209.6 args=number,buffer total=332313
+[vmr] 48 #185 -> nil,nil
+[vm] 48 #186 t=3209.6 args=number,buffer total=332325
+[vmr] 48 #186 -> nil,nil
+[vm] 48 #187 t=3209.6 args=number,buffer total=332331
+[vmr] 48 #187 -> nil,nil
+[vm] 48 #188 t=3209.6 args=number,buffer total=332337
+[vmr] 48 #188 -> nil,nil
+[vm] 48 #189 t=3209.6 args=number,buffer total=332351
+[vmr] 48 #189 -> nil,nil
+[vm] 48 #190 t=3209.6 args=number,buffer total=332365
+[vmr] 48 #190 -> nil,nil
+[vm] 48 #191 t=3209.6 args=number,buffer total=332373
+[vmr] 48 #191 -> nil,nil
+[vm] 48 #192 t=3209.6 args=number,buffer total=332437
+[vmr] 48 #192 -> nil,nil
+[vm] 48 #193 t=3209.6 args=number,buffer total=332503
+[vmr] 48 #193 -> nil,nil
+[vm] 48 #194 t=3209.6 args=number,buffer total=332517
+[vmr] 48 #194 -> nil,nil
+[vm] 48 #195 t=3209.6 args=number,buffer total=332527
+[vmr] 48 #195 -> nil,nil
+[vm] 48 #196 t=3209.6 args=number,buffer total=332533
+[vmr] 48 #196 -> nil,nil
+[vm] 48 #197 t=3209.6 args=number,buffer total=332539
+[vmr] 48 #197 -> nil,nil
+[vm] 48 #198 t=3209.6 args=number,buffer total=332551
+[vmr] 48 #198 -> nil,nil
+[vm] 48 #199 t=3209.6 args=number,buffer total=332585
+[vmr] 48 #199 -> nil,nil
+[vm] 48 #200 t=3209.6 args=number,buffer total=332597
+[vmr] 48 #200 -> nil,nil
+[vm] 48 #201 t=3209.6 args=number,buffer total=332609
+[vmr] 48 #201 -> nil,nil
+[vm] 48 #202 t=3209.6 args=number,buffer total=332615
+[vmr] 48 #202 -> nil,nil
+[vm] 48 #203 t=3209.6 args=number,buffer total=332657
+[vmr] 48 #203 -> nil,nil
+[vm] 48 #204 t=3209.6 args=number,buffer total=332669
+[vmr] 48 #204 -> nil,nil
+[vm] 48 #205 t=3209.6 args=number,buffer total=332711
+[vmr] 48 #205 -> nil,nil
+[vm] 48 #206 t=3209.6 args=number,buffer total=332741
+[vmr] 48 #206 -> nil,nil
+[vm] 48 #207 t=3209.6 args=number,buffer total=332757
+[vmr] 48 #207 -> nil,nil
+[vm] 48 #208 t=3209.6 args=number,buffer total=332763
+[vmr] 48 #208 -> nil,nil
+[vm] 48 #209 t=3209.6 args=number,buffer total=332777
+[vmr] 48 #209 -> nil,nil
+[vm] 48 #210 t=3209.6 args=number,buffer total=332793
+[vmr] 48 #210 -> nil,nil
+[vm] 48 #211 t=3209.6 args=number,buffer total=332811
+[vmr] 48 #211 -> nil,nil
+[vm] 48 #212 t=3209.6 args=number,buffer total=332823
+[vmr] 48 #212 -> nil,nil
+[vm] 48 #213 t=3209.6 args=number,buffer total=332859
+[vmr] 48 #213 -> nil,nil
+[vm] 48 #214 t=3209.6 args=number,buffer total=332881
+[vmr] 48 #214 -> nil,nil
+[vm] 48 #215 t=3209.6 args=number,buffer total=332891
+[vmr] 48 #215 -> nil,nil
+[vm] 48 #216 t=3209.6 args=number,buffer total=332897
+[vmr] 48 #216 -> nil,nil
+[vm] 48 #217 t=3209.6 args=number,buffer total=332903
+[vmr] 48 #217 -> nil,nil
+[vm] 48 #218 t=3209.6 args=number,buffer total=332915
+[vmr] 48 #218 -> nil,nil
+[vm] 48 #219 t=3209.6 args=number,buffer total=332917
+[vmr] 48 #219 -> nil,nil
+[vm] 48 #220 t=3209.6 args=number,buffer total=332951
+[vmr] 48 #220 -> nil,nil
+[vm] 48 #221 t=3209.6 args=number,buffer total=332965
+[vmr] 48 #221 -> nil,nil
+[vm] 48 #222 t=3209.6 args=number,buffer total=332971
+[vmr] 48 #222 -> nil,nil
+[vm] 48 #223 t=3209.6 args=number,buffer total=332983
+[vmr] 48 #223 -> nil,nil
+[vm] 48 #224 t=3209.6 args=number,buffer total=332989
+[vmr] 48 #224 -> nil,nil
+[vm] 48 #225 t=3209.6 args=number,buffer total=333003
+[vmr] 48 #225 -> nil,nil
+[vm] 48 #226 t=3209.6 args=number,buffer total=333013
+[vmr] 48 #226 -> nil,nil
+[vm] 48 #227 t=3209.6 args=number,buffer total=333069
+[vmr] 48 #227 -> nil,nil
+[vm] 48 #228 t=3209.6 args=number,buffer total=333079
+[vmr] 48 #228 -> nil,nil
+[vm] 48 #229 t=3209.6 args=number,buffer total=333091
+[vmr] 48 #229 -> nil,nil
+[vm] 48 #230 t=3209.6 args=number,buffer total=333103
+[vmr] 48 #230 -> nil,nil
+[vm] 48 #231 t=3209.6 args=number,buffer total=333117
+[vmr] 48 #231 -> nil,nil
+[vm] 48 #232 t=3209.6 args=number,buffer total=333127
+[vmr] 48 #232 -> nil,nil
+[vm] 48 #233 t=3209.6 args=number,buffer total=333135
+[vmr] 48 #233 -> nil,nil
+[vm] 48 #234 t=3209.6 args=number,buffer total=333151
+[vmr] 48 #234 -> nil,nil
+[vm] 48 #235 t=3209.6 args=number,buffer total=333163
+[vmr] 48 #235 -> nil,nil
+[vm] 48 #236 t=3209.6 args=number,buffer total=333175
+[vmr] 48 #236 -> nil,nil
+[vm] 48 #237 t=3209.6 args=number,buffer total=333187
+[vmr] 48 #237 -> nil,nil
+[vm] 48 #238 t=3209.6 args=number,buffer total=333191
+[vmr] 48 #238 -> nil,nil
+[vm] 48 #239 t=3209.6 args=number,buffer total=333197
+[vmr] 48 #239 -> nil,nil
+[vm] 48 #240 t=3209.6 args=number,buffer total=333203
+[vmr] 48 #240 -> nil,nil
+[vm] 48 #241 t=3209.6 args=number,buffer total=333217
+[vmr] 48 #241 -> nil,nil
+[vm] 48 #242 t=3209.6 args=number,buffer total=333221
+[vmr] 48 #242 -> nil,nil
+[vm] 48 #243 t=3209.6 args=number,buffer total=333227
+[vmr] 48 #243 -> nil,nil
+[vm] 48 #244 t=3209.6 args=number,buffer total=333259
+[vmr] 48 #244 -> nil,nil
+[vm] 48 #245 t=3209.6 args=number,buffer total=333273
+[vmr] 48 #245 -> nil,nil
+[vm] 48 #246 t=3209.6 args=number,buffer total=333295
+[vmr] 48 #246 -> nil,nil
+[vm] 48 #247 t=3209.6 args=number,buffer total=333305
+[vmr] 48 #247 -> nil,nil
+[vm] 48 #248 t=3209.6 args=number,buffer total=333309
+[vmr] 48 #248 -> nil,nil
+[vm] 48 #249 t=3209.6 args=number,buffer total=333325
+[vmr] 48 #249 -> nil,nil
+[vm] 48 #250 t=3209.6 args=number,buffer total=333331
+[vmr] 48 #250 -> nil,nil
+[vm] 48 #251 t=3209.6 args=number,buffer total=333337
+[vmr] 48 #251 -> nil,nil
+[vm] 48 #252 t=3209.6 args=number,buffer total=333353
+[vmr] 48 #252 -> nil,nil
+[vm] 48 #253 t=3209.6 args=number,buffer total=333367
+[vmr] 48 #253 -> nil,nil
+[vm] 48 #254 t=3209.6 args=number,buffer total=333381
+[vmr] 48 #254 -> nil,nil
+[vm] 48 #255 t=3209.6 args=number,buffer total=333391
+[vmr] 48 #255 -> nil,nil
+[vm] 48 #256 t=3209.6 args=number,buffer total=333405
+[vmr] 48 #256 -> nil,nil
+[vm] 48 #257 t=3209.6 args=number,buffer total=333411
+[vmr] 48 #257 -> nil,nil
+[vm] 48 #258 t=3209.6 args=number,buffer total=333423
+[vmr] 48 #258 -> nil,nil
+[vm] 48 #259 t=3209.6 args=number,buffer total=333427
+[vmr] 48 #259 -> nil,nil
+[vm] 48 #260 t=3209.6 args=number,buffer total=333433
+[vmr] 48 #260 -> nil,nil
+[vm] 48 #261 t=3209.6 args=number,buffer total=333451
+[vmr] 48 #261 -> nil,nil
+[vm] 48 #262 t=3209.6 args=number,buffer total=333463
+[vmr] 48 #262 -> nil,nil
+[vm] 48 #263 t=3209.6 args=number,buffer total=333473
+[vmr] 48 #263 -> nil,nil
+[vm] 48 #264 t=3209.6 args=number,buffer total=333479
+[vmr] 48 #264 -> nil,nil
+[vm] 48 #265 t=3209.6 args=number,buffer total=333489
+[vmr] 48 #265 -> nil,nil
+[vm] 48 #266 t=3209.6 args=number,buffer total=333503
+[vmr] 48 #266 -> nil,nil
+[vm] 48 #267 t=3209.6 args=number,buffer total=333515
+[vmr] 48 #267 -> nil,nil
+[vm] 48 #268 t=3209.6 args=number,buffer total=333553
+[vmr] 48 #268 -> nil,nil
+[vm] 48 #269 t=3209.6 args=number,buffer total=333567
+[vmr] 48 #269 -> nil,nil
+[vm] 48 #270 t=3209.6 args=number,buffer total=333581
+[vmr] 48 #270 -> nil,nil
+[vm] 48 #271 t=3209.6 args=number,buffer total=333613
+[vmr] 48 #271 -> nil,nil
+[vm] 48 #272 t=3209.6 args=number,buffer total=333619
+[vmr] 48 #272 -> nil,nil
+[vm] 48 #273 t=3209.6 args=number,buffer total=333633
+[vmr] 48 #273 -> nil,nil
+[vm] 48 #274 t=3209.6 args=number,buffer total=333643
+[vmr] 48 #274 -> nil,nil
+[vm] 48 #275 t=3209.6 args=number,buffer total=333675
+[vmr] 48 #275 -> nil,nil
+[vm] 48 #276 t=3209.6 args=number,buffer total=333685
+[vmr] 48 #276 -> nil,nil
+[vm] 48 #277 t=3209.6 args=number,buffer total=333725
+[vmr] 48 #277 -> nil,nil
+[vm] 48 #278 t=3209.6 args=number,buffer total=333731
+[vmr] 48 #278 -> nil,nil
+[vm] 48 #279 t=3209.6 args=number,buffer total=333753
+[vmr] 48 #279 -> nil,nil
+[vm] 48 #280 t=3209.6 args=number,buffer total=333765
+[vmr] 48 #280 -> nil,nil
+[vm] 48 #281 t=3209.6 args=number,buffer total=333777
+[vmr] 48 #281 -> nil,nil
+[vm] 48 #282 t=3209.6 args=number,buffer total=333787
+[vmr] 48 #282 -> nil,nil
+[vm] 48 #283 t=3209.6 args=number,buffer total=333797
+[vmr] 48 #283 -> nil,nil
+[vm] 48 #284 t=3209.6 args=number,buffer total=333897
+[vmr] 48 #284 -> nil,nil
+[vm] 48 #285 t=3209.6 args=number,buffer total=333915
+[vmr] 48 #285 -> nil,nil
+[vm] 48 #286 t=3209.6 args=number,buffer total=333929
+[vmr] 48 #286 -> nil,nil
+[vm] 48 #287 t=3209.6 args=number,buffer total=333933
+[vmr] 48 #287 -> nil,nil
+[vm] 48 #288 t=3209.6 args=number,buffer total=333941
+[vmr] 48 #288 -> nil,nil
+[vm] 48 #289 t=3209.6 args=number,buffer total=333945
+[vmr] 48 #289 -> nil,nil
+[vm] 48 #290 t=3209.6 args=number,buffer total=333963
+[vmr] 48 #290 -> nil,nil
+[vm] 48 #291 t=3209.6 args=number,buffer total=333973
+[vmr] 48 #291 -> nil,nil
+[vm] 48 #292 t=3209.6 args=number,buffer total=334001
+[vmr] 48 #292 -> nil,nil
+[vm] 48 #293 t=3209.6 args=number,buffer total=334011
+[vmr] 48 #293 -> nil,nil
+[vm] 48 #294 t=3209.6 args=number,buffer total=334035
+[vmr] 48 #294 -> nil,nil
+[vm] 48 #295 t=3209.6 args=number,buffer total=334047
+[vmr] 48 #295 -> nil,nil
+[vm] 48 #296 t=3209.6 args=number,buffer total=334059
+[vmr] 48 #296 -> nil,nil
+[vm] 48 #297 t=3209.6 args=number,buffer total=334067
+[vmr] 48 #297 -> nil,nil
+[vm] 48 #298 t=3209.6 args=number,buffer total=334075
+[vmr] 48 #298 -> nil,nil
+[vm] 48 #299 t=3209.6 args=number,buffer total=334091
+[vmr] 48 #299 -> nil,nil
+[vm] 48 #300 t=3209.6 args=number,buffer total=334097
+[vmr] 48 #300 -> nil,nil
+[vm] 48 #301 t=3209.6 args=number,buffer total=334113
+[vmr] 48 #301 -> nil,nil
+[vm] 48 #302 t=3209.6 args=number,buffer total=334123
+[vmr] 48 #302 -> nil,nil
+[vm] 48 #303 t=3209.6 args=number,buffer total=334129
+[vmr] 48 #303 -> nil,nil
+[vm] 48 #304 t=3209.6 args=number,buffer total=334135
+[vmr] 48 #304 -> nil,nil
+[vm] 48 #305 t=3209.6 args=number,buffer total=334141
+[vmr] 48 #305 -> nil,nil
+[vm] 48 #306 t=3209.6 args=number,buffer total=334161
+[vmr] 48 #306 -> nil,nil
+[vm] 48 #307 t=3209.6 args=number,buffer total=334167
+[vmr] 48 #307 -> nil,nil
+[vm] 48 #308 t=3209.6 args=number,buffer total=334173
+[vmr] 48 #308 -> nil,nil
+[vm] 48 #309 t=3209.6 args=number,buffer total=334187
+[vmr] 48 #309 -> nil,nil
+[vm] 48 #310 t=3209.6 args=number,buffer total=334197
+[vmr] 48 #310 -> nil,nil
+[vm] 48 #311 t=3209.6 args=number,buffer total=334203
+[vmr] 48 #311 -> nil,nil
+[vm] 48 #312 t=3209.6 args=number,buffer total=334215
+[vmr] 48 #312 -> nil,nil
+[vm] 48 #313 t=3209.6 args=number,buffer total=334227
+[vmr] 48 #313 -> nil,nil
+[vm] 48 #314 t=3209.6 args=number,buffer total=334239
+[vmr] 48 #314 -> nil,nil
+[vm] 48 #315 t=3209.6 args=number,buffer total=334243
+[vmr] 48 #315 -> nil,nil
+[vm] 48 #316 t=3209.6 args=number,buffer total=334249
+[vmr] 48 #316 -> nil,nil
+[vm] 48 #317 t=3209.6 args=number,buffer total=334267
+[vmr] 48 #317 -> nil,nil
+[vm] 48 #318 t=3209.6 args=number,buffer total=334277
+[vmr] 48 #318 -> nil,nil
+[vm] 48 #319 t=3209.6 args=number,buffer total=334283
+[vmr] 48 #319 -> nil,nil
+[vm] 48 #320 t=3209.6 args=number,buffer total=334295
+[vmr] 48 #320 -> nil,nil
+[vm] 48 #321 t=3209.6 args=number,buffer total=334307
+[vmr] 48 #321 -> nil,nil
+[vm] 48 #322 t=3209.6 args=number,buffer total=334319
+[vmr] 48 #322 -> nil,nil
+[vm] 48 #323 t=3209.6 args=number,buffer total=334337
+[vmr] 48 #323 -> nil,nil
+[vm] 48 #324 t=3209.6 args=number,buffer total=334351
+[vmr] 48 #324 -> nil,nil
+[vm] 48 #325 t=3209.6 args=number,buffer total=334357
+[vmr] 48 #325 -> nil,nil
+[vm] 48 #326 t=3209.6 args=number,buffer total=334367
+[vmr] 48 #326 -> nil,nil
+[vm] 48 #327 t=3209.6 args=number,buffer total=334379
+[vmr] 48 #327 -> nil,nil
+[vm] 48 #328 t=3209.6 args=number,buffer total=334391
+[vmr] 48 #328 -> nil,nil
+[vm] 48 #329 t=3209.6 args=number,buffer total=334401
+[vmr] 48 #329 -> nil,nil
+[vm] 48 #330 t=3209.6 args=number,buffer total=334417
+[vmr] 48 #330 -> nil,nil
+[vm] 48 #331 t=3209.6 args=number,buffer total=334457
+[vmr] 48 #331 -> nil,nil
+[vm] 48 #332 t=3209.6 args=number,buffer total=334467
+[vmr] 48 #332 -> nil,nil
+[vm] 48 #333 t=3209.6 args=number,buffer total=334481
+[vmr] 48 #333 -> nil,nil
+[vm] 48 #334 t=3209.6 args=number,buffer total=334499
+[vmr] 48 #334 -> nil,nil
+[vm] 48 #335 t=3209.6 args=number,buffer total=334511
+[vmr] 48 #335 -> nil,nil
+[vm] 48 #336 t=3209.6 args=number,buffer total=334517
+[vmr] 48 #336 -> nil,nil
+[vm] 48 #337 t=3209.6 args=number,buffer total=334539
+[vmr] 48 #337 -> nil,nil
+[vm] 48 #338 t=3209.6 args=number,buffer total=334545
+[vmr] 48 #338 -> nil,nil
+[vm] 48 #339 t=3209.6 args=number,buffer total=334553
+[vmr] 48 #339 -> nil,nil
+[vm] 48 #340 t=3209.6 args=number,buffer total=334561
+[vmr] 48 #340 -> nil,nil
+[vm] 48 #341 t=3209.6 args=number,buffer total=334575
+[vmr] 48 #341 -> nil,nil
+[vm] 48 #342 t=3209.6 args=number,buffer total=334589
+[vmr] 48 #342 -> nil,nil
+[vm] 48 #343 t=3209.6 args=number,buffer total=334611
+[vmr] 48 #343 -> nil,nil
+[vm] 48 #344 t=3209.6 args=number,buffer total=334623
+[vmr] 48 #344 -> nil,nil
+[vm] 48 #345 t=3209.6 args=number,buffer total=334633
+[vmr] 48 #345 -> nil,nil
+[vm] 48 #346 t=3209.6 args=number,buffer total=334639
+[vmr] 48 #346 -> nil,nil
+[vm] 48 #347 t=3209.6 args=number,buffer total=334645
+[vmr] 48 #347 -> nil,nil
+[vm] 48 #348 t=3209.6 args=number,buffer total=334653
+[vmr] 48 #348 -> nil,nil
+[vm] 48 #349 t=3209.6 args=number,buffer total=334671
+[vmr] 48 #349 -> nil,nil
+[vm] 48 #350 t=3209.6 args=number,buffer total=334681
+[vmr] 48 #350 -> nil,nil
+[vm] 48 #351 t=3209.6 args=number,buffer total=334691
+[vmr] 48 #351 -> nil,nil
+[vm] 48 #352 t=3209.6 args=number,buffer total=334701
+[vmr] 48 #352 -> nil,nil
+[vm] 48 #353 t=3209.6 args=number,buffer total=334711
+[vmr] 48 #353 -> nil,nil
+[vm] 48 #354 t=3209.6 args=number,buffer total=334723
+[vmr] 48 #354 -> nil,nil
+[vm] 48 #355 t=3209.6 args=number,buffer total=334733
+[vmr] 48 #355 -> nil,nil
+[vm] 48 #356 t=3209.6 args=number,buffer total=334743
+[vmr] 48 #356 -> nil,nil
+[vm] 48 #357 t=3209.6 args=number,buffer total=334753
+[vmr] 48 #357 -> nil,nil
+[vm] 48 #358 t=3209.6 args=number,buffer total=334765
+[vmr] 48 #358 -> nil,nil
+[vm] 48 #359 t=3209.6 args=number,buffer total=334775
+[vmr] 48 #359 -> nil,nil
+[vm] 48 #360 t=3209.6 args=number,buffer total=334787
+[vmr] 48 #360 -> nil,nil
+[vm] 48 #361 t=3209.6 args=number,buffer total=334797
+[vmr] 48 #361 -> nil,nil
+[vm] 48 #362 t=3209.6 args=number,buffer total=334807
+[vmr] 48 #362 -> nil,nil
+[vm] 48 #363 t=3209.6 args=number,buffer total=334819
+[vmr] 48 #363 -> nil,nil
+[vm] 48 #364 t=3209.6 args=number,buffer total=334829
+[vmr] 48 #364 -> nil,nil
+[vm] 48 #365 t=3209.6 args=number,buffer total=334851
+[vmr] 48 #365 -> nil,nil
+[vm] 48 #366 t=3209.6 args=number,buffer total=334863
+[vmr] 48 #366 -> nil,nil
+[vm] 48 #367 t=3209.6 args=number,buffer total=334873
+[vmr] 48 #367 -> nil,nil
+[vm] 48 #368 t=3209.6 args=number,buffer total=334891
+[vmr] 48 #368 -> nil,nil
+[vm] 48 #369 t=3209.6 args=number,buffer total=334905
+[vmr] 48 #369 -> nil,nil
+[vm] 48 #370 t=3209.6 args=number,buffer total=334917
+[vmr] 48 #370 -> nil,nil
+[vm] 48 #371 t=3209.6 args=number,buffer total=334927
+[vmr] 48 #371 -> nil,nil
+[vm] 48 #372 t=3209.6 args=number,buffer total=334939
+[vmr] 48 #372 -> nil,nil
+[vm] 48 #373 t=3209.6 args=number,buffer total=334949
+[vmr] 48 #373 -> nil,nil
+[vm] 48 #374 t=3209.6 args=number,buffer total=334965
+[vmr] 48 #374 -> nil,nil
+[vm] 48 #375 t=3209.6 args=number,buffer total=334971
+[vmr] 48 #375 -> nil,nil
+[vm] 48 #376 t=3209.6 args=number,buffer total=334981
+[vmr] 48 #376 -> nil,nil
+[vm] 48 #377 t=3209.6 args=number,buffer total=334993
+[vmr] 48 #377 -> nil,nil
+[vm] 48 #378 t=3209.6 args=number,buffer total=335007
+[vmr] 48 #378 -> nil,nil
+[vm] 48 #379 t=3209.6 args=number,buffer total=335021
+[vmr] 48 #379 -> nil,nil
+[vm] 48 #380 t=3209.6 args=number,buffer total=335033
+[vmr] 48 #380 -> nil,nil
+[vm] 48 #381 t=3209.6 args=number,buffer total=335047
+[vmr] 48 #381 -> nil,nil
+[vm] 48 #382 t=3209.6 args=number,buffer total=335059
+[vmr] 48 #382 -> nil,nil
+[vm] 48 #383 t=3209.6 args=number,buffer total=335069
+[vmr] 48 #383 -> nil,nil
+[vm] 48 #384 t=3209.6 args=number,buffer total=335075
+[vmr] 48 #384 -> nil,nil
+[vm] 48 #385 t=3209.6 args=number,buffer total=335089
+[vmr] 48 #385 -> nil,nil
+[vm] 48 #386 t=3209.6 args=number,buffer total=335095
+[vmr] 48 #386 -> nil,nil
+[vm] 48 #387 t=3209.6 args=number,buffer total=335101
+[vmr] 48 #387 -> nil,nil
+[vm] 48 #388 t=3209.6 args=number,buffer total=335107
+[vmr] 48 #388 -> nil,nil
+[vm] 48 #389 t=3209.6 args=number,buffer total=335117
+[vmr] 48 #389 -> nil,nil
+[vm] 48 #390 t=3209.6 args=number,buffer total=335129
+[vmr] 48 #390 -> nil,nil
+[vm] 48 #391 t=3209.6 args=number,buffer total=335139
+[vmr] 48 #391 -> nil,nil
+[vm] 48 #392 t=3209.6 args=number,buffer total=335151
+[vmr] 48 #392 -> nil,nil
+[vm] 48 #393 t=3209.6 args=number,buffer total=335161
+[vmr] 48 #393 -> nil,nil
+[vm] 48 #394 t=3209.6 args=number,buffer total=335171
+[vmr] 48 #394 -> nil,nil
+[vm] 48 #395 t=3209.6 args=number,buffer total=335183
+[vmr] 48 #395 -> nil,nil
+[vm] 48 #396 t=3209.6 args=number,buffer total=335227
+[vmr] 48 #396 -> nil,nil
+[vm] 48 #397 t=3209.6 args=number,buffer total=335239
+[vmr] 48 #397 -> nil,nil
+[vm] 48 #398 t=3209.6 args=number,buffer total=335249
+[vmr] 48 #398 -> nil,nil
+[vm] 48 #399 t=3209.6 args=number,buffer total=335255
+[vmr] 48 #399 -> nil,nil
+[vm] 48 #400 t=3209.6 args=number,buffer total=335277
+[vmr] 48 #400 -> nil,nil
+[vmr] h #1 -> buffer,nil
+[vm] h #2 t=3209.7 args=buffer,number total=439099
+[vm] 122 #2 t=3209.7 args=number,nil total=439101
+[vmr] 122 #2 -> number,nil=445514564
+[vm] G #4 t=3209.7 args=number,nil total=439103
+[vmr] G #4 -> number,nil=708407931
+[vm] G #5 t=3209.7 args=number,nil total=439105
+[vmr] G #5 -> number,nil=1024
+[vm] D #4 t=3209.7 args=number,number total=439107
+[vm] 99 #19 t=3209.7 args=number,nil total=439109
+[vmr] 99 #19 -> number,nil=731810028
+[vm] 99 #20 t=3209.7 args=number,nil total=439111
+[vmr] 99 #20 -> number,nil=4294967295
+[vm] 99 #21 t=3209.7 args=number,nil total=439113
+[vmr] 99 #21 -> number,nil=35052
+[vm] 102 #7 t=3209.7 args=number,nil total=439115
+[vmr] 102 #7 -> number,nil=11166
+[vm] 99 #22 t=3209.7 args=number,nil total=439117
+[vmr] 99 #22 -> number,nil=65535
+[vm] 102 #8 t=3209.7 args=number,nil total=439119
+[vmr] 102 #8 -> number,nil=65535
+[vm] 99 #23 t=3209.7 args=number,nil total=439121
+[vmr] 99 #23 -> number,nil=19318
+[vm] 13 #4 t=3209.7 args=number,nil total=439123
+[vmr] 13 #4 -> number,nil=1266024448
+[vm] 99 #24 t=3209.7 args=number,nil total=439125
+[vmr] 99 #24 -> number,nil=3563157268
+[vmr] D #4 -> number,nil=3563157268
+[vm] D #5 t=3209.7 args=number,number total=439127
+[vm] 99 #25 t=3209.7 args=number,nil total=439129
+[vmr] 99 #25 -> number,nil=3550344547
+[vm] 99 #26 t=3209.7 args=number,nil total=439131
+[vmr] 99 #26 -> number,nil=1024
+[vm] 99 #27 t=3209.7 args=number,nil total=439133
+[vmr] 99 #27 -> number,nil=62819
+[vm] 102 #9 t=3209.7 args=number,nil total=439135
+[vmr] 102 #9 -> number,nil=54173
+[vm] 99 #28 t=3209.7 args=number,nil total=439137
+[vmr] 99 #28 -> number,nil=1024
+[vm] 102 #10 t=3209.7 args=number,nil total=439139
+[vmr] 102 #10 -> number,nil=0
+[vm] 99 #29 t=3209.7 args=number,nil total=439141
+[vmr] 99 #29 -> number,nil=29696
+[vm] 13 #5 t=3209.7 args=number,nil total=439143
+[vmr] 13 #5 -> number,nil=1946157056
+[vm] 99 #30 t=3209.7 args=number,nil total=439145
+[vmr] 99 #30 -> number,nil=2010483712
+[vmr] D #5 -> number,nil=2010483712
+[vm] 17 #2 t=3209.7 args=nil,nil total=439147
+[vmr] 17 #2 -> number,nil=4294966271
+[vm] D #6 t=3209.7 args=number,number total=439149
+[vm] 99 #31 t=3209.7 args=number,nil total=439151
+[vmr] 99 #31 -> number,nil=3550344547
+[vm] 99 #32 t=3209.7 args=number,nil total=439153
+[vmr] 99 #32 -> number,nil=4294966271
+[vm] 99 #33 t=3209.7 args=number,nil total=439155
+[vmr] 99 #33 -> number,nil=62819
+[vm] 102 #11 t=3209.7 args=number,nil total=439157
+[vmr] 102 #11 -> number,nil=54173
+[vm] 99 #34 t=3209.7 args=number,nil total=439159
+[vmr] 99 #34 -> number,nil=64511
+[vm] 102 #12 t=3209.7 args=number,nil total=439161
+[vmr] 102 #12 -> number,nil=65535
+[vm] 99 #35 t=3209.7 args=number,nil total=439163
+[vmr] 99 #35 -> number,nil=49920
+[vm] 13 #6 t=3209.7 args=number,nil total=439165
+[vmr] 13 #6 -> number,nil=3271557120
+[vm] 99 #36 t=3209.7 args=number,nil total=439167
+[vmr] 99 #36 -> number,nil=3029106333
+[vmr] D #6 -> number,nil=3029106333
+[vm] G #6 t=3209.7 args=number,nil total=439169
+[vmr] G #6 -> number,nil=721220652
+[vm] 107 #2 t=3209.7 args=nil,nil total=439181
+[vmr] 107 #2 -> buffer,nil
+[vm] 78 #29 t=3209.7 args=nil,nil total=439183
+[vmr] 78 #29 -> table,nil
+[vm] 78 #30 t=3209.7 args=number,nil total=439185
+[vmr] 78 #30 -> table,nil
+[vm] 78 #31 t=3209.7 args=number,nil total=439187
+[vmr] 78 #31 -> table,nil
+[vm] 78 #32 t=3209.7 args=number,nil total=439189
+[vmr] 78 #32 -> table,nil
+[vm] 78 #33 t=3209.7 args=number,nil total=439191
+[vmr] 78 #33 -> table,nil
+[vm] 78 #34 t=3209.7 args=number,nil total=439193
+[vmr] 78 #34 -> table,nil
+[vm] 78 #35 t=3209.7 args=number,nil total=439195
+[vmr] 78 #35 -> table,nil
+[vm] 78 #36 t=3209.7 args=number,nil total=439197
+[vmr] 78 #36 -> table,nil
+[vm] 78 #37 t=3209.7 args=number,nil total=439199
+[vmr] 78 #37 -> table,nil
+[vm] 78 #38 t=3209.7 args=number,nil total=439201
+[vmr] 78 #38 -> table,nil
+[vm] 78 #39 t=3209.7 args=number,nil total=439203
+[vmr] 78 #39 -> table,nil
+[vm] 78 #40 t=3209.7 args=number,nil total=439205
+[vmr] 78 #40 -> table,nil
+[vm] 78 #41 t=3209.7 args=number,nil total=439207
+[vmr] 78 #41 -> table,nil
+[vm] 78 #42 t=3209.7 args=number,nil total=439209
+[vmr] 78 #42 -> table,nil
+[vm] 78 #43 t=3209.7 args=number,nil to

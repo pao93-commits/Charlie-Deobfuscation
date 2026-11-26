@@ -65,6 +65,9 @@ local SAMPLE_SIZE = __SAMPLE_SIZE__
 local BIG_NONSAMPLE_N = 0
 local PROBE_N = 0
 local TRACE_VM = __TRACE_VM__
+local SRC_DUMP = __SRC_DUMP__
+local NO_DEFER = __NO_DEFER__
+local DEFER_FIRST_ONLY = __DEFER_FIRST_ONLY__
 local FINAL_PARTS = __FINAL_PARTS__
 local function note_global(k)
   local c = (REPORT.globals[k] or 0) + 1
@@ -798,7 +801,7 @@ local function loadstring_log(src, name)
   if type(src) == "string" and #src > 1000 then
     safeprint("[runner] src#" .. n .. " head: " .. esc_bytes(string.sub(src, 1, 160)))
     safeprint("[runner] src#" .. n .. " tail: " .. esc_bytes(string.sub(src, -240)))
-    if TRACE_VM then
+    if TRACE_VM and SRC_DUMP then
       safeprint("\1@LOADSTRING_SRC@\1" .. n .. "@" .. #src .. "@\1" .. src)
     end
     if EXIT_AFTER_LOADS > 0 and TRACE_VM and #src ~= SAMPLE_SIZE then
@@ -815,7 +818,7 @@ local function loadstring_log(src, name)
     -- method call and multiply the boot sweep runtime)
     return f, e
   end
-  if type(f) == "function" and type(src) == "string" and #src > 1000 then
+  if type(f) == "function" and type(src) == "string" and #src > 1000 and not NO_DEFER and (not DEFER_FIRST_ONLY or n == 1) then
     local deferred = false
     -- DISABLED for bisect: source modification (stripping the :X() tail) is
     -- suspected of tripping a payload source-integrity check (0e656c33
@@ -1262,6 +1265,9 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = head.replace("__DB_IMPL__", "db_probe")
         head = head.replace("__FINAL_PARTS__", "{}")
         head = head.replace("__TRACE_VM__", "true")
+        head = head.replace("__SRC_DUMP__", "false" if os.environ.get("V151_NO_SRC_DUMP") == "1" else "true")
+        head = head.replace("__NO_DEFER__", "true" if os.environ.get("V151_NO_DEFER") == "1" else "false")
+        head = head.replace("__DEFER_FIRST_ONLY__", "true" if os.environ.get("V151_DEFER_FIRST_ONLY") == "1" else "false")
         head = head.replace("__CLOCK_SCALE__", scale_lit)
         head = head.replace("__UNPACK_PROBE__", "false")
         head = head.replace("__RETURN_RESULTS__", return_results)
@@ -1272,6 +1278,9 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = PRELUDE.replace("__MODE__", "final")
         head = head.replace("__DB_IMPL__", "db_final")
         head = head.replace("__TRACE_VM__", "false")
+        head = head.replace("__SRC_DUMP__", "false")
+        head = head.replace("__NO_DEFER__", "true")
+        head = head.replace("__DEFER_FIRST_ONLY__", "false")
         head = head.replace("__CLOCK_SCALE__", scale_lit)
         head = head.replace("__UNPACK_PROBE__", probe_lit)
         head = head.replace("__RETURN_RESULTS__", return_results)
