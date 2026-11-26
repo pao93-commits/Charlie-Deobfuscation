@@ -130,7 +130,16 @@ local ok, err = pcall(function()
                 }
             end,
         },
-        identifyexecutor = function() return "Wave", "1.0.0" end,
+        Rect = { new = function(a, b, c, d) return { Min = a, Max = b } end },
+    Region3 = { new = function(a, b) return { CFrame = a } end },
+    Ray = { new = function(a, b) return { Origin = a, Direction = b } end },
+    Faces = { new = function(...) return { Front = true, Top = true } end },
+    iscclosure = function(f) return type(f) == "function" and (f == tostring or f == print) end,
+    islclosure = function(f) return type(f) == "function" and not (f == tostring or f == print) end,
+    isexecutorclosure = function(f) return false end,
+    newcclosure = function(f) return f end,
+    getexecutorname = function() return "Wave", "1.0.0" end,
+    identifyexecutor = function() return "Wave", "1.0.0" end,
         game = { GetService = function(_, s) return fakeInstance(s) end },
         task = {
             cancel = function() end,

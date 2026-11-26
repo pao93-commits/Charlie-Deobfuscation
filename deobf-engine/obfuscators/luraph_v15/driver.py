@@ -19,7 +19,12 @@ import traceout as trace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAX_RERUNS = 12
-SPIN_CHECKS = 24    # watchdog checks (2^20 VM steps each) without environment access = endless loop
+# Watchdog checks (2^20 VM steps each) without environment access = endless
+# loop. DEOB_SPIN_CHECKS raises the floor for nested v15.1 machines whose
+# decode+dispatch phase legitimately runs hundreds of millions of pure-VM
+# steps before the payload's first environment touch (same class as the
+# v14.9 "minutes of statement-free VM CPU" wall; floor raised there too).
+SPIN_CHECKS = int(os.environ.get("DEOB_SPIN_CHECKS", "24"))
 
 
 def patch_spin(src):
@@ -187,8 +192,14 @@ def run(job):
     cfg = None
     for attempt in range(1, args.max_runs + 1):
         # (same keys as harness.base_cfg, in the order the harness always had)
+        # heartbeat=None disables harness.run_once's 20s stall kill: nested
+        # v15.x machines run hundreds of millions of pure-VM dispatch steps
+        # with no environment access (no heartbeat can flow) -- the same wall
+        # the v14.8/14.9 drivers hit; the hard --timeout remains the bound.
+        # DEOB_STALL_KILL=1 re-enables the old behaviour.
         cfg = {"time_budget": args.budget, "dump_strings": args.strings, "executor": args.executor,
-               "skip_protos": skip}
+               "skip_protos": skip,
+               "heartbeat": None if not os.environ.get("DEOB_STALL_KILL") else harness.HEARTBEAT}
         if args.input_text is not None:
             cfg["input_text"] = args.input_text
         if args.no_fold:
