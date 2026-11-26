@@ -69,3 +69,24 @@ loadstring length == file size; (2) `bin/luau-ast` SYNTAX-OK; (3) boot
 evidence (bounded deserialize milestones / vm finished / payload finished);
 then the 8-rule regex integrity check (v151_integrity.py). Commit after
 every 3 samples processed.
+
+## Slow-family decode structure (gauge + block-trace findings, 390ea6ac)
+
+* The decode allocates **buffer #2 = 157168 bytes** (the decoded payload
+  size for 390ea6ac!) plus a 53749-byte secondary buffer and many small
+  per-object buffers. It then re-reads the 157168B buffer with RANDOM
+  access (read offsets jump 156K -> 55K -> 58K across passes): a multi-pass
+  transform, not a single stream pass.
+* The block transform (readu32 -> readu8 ctrl -> writeu32) is DETERMINISTIC
+  in (in, ctrl) -- 3000 traced triples, 0 conflicts -- but has NO simple
+  closed form (XOR keystream, multiply, rotate, rotate-xor all ruled out):
+  it is a real mixer implemented inside the VM.
+* Aggregate library-call volume is in the billions of iterations
+  (72.8M band + 48.6M bxor + 48M unpack + 24M bor at 294s alone). This is
+  the DESIGNED anti-dump decode cost of the v15.1 slow family -- the
+  "3.9 billion iterations" scale seen earlier is this tier working as
+  intended, NOT a punishment loop. Native runs (zero source modification)
+  grind through it at ~27K readu32/s per core.
+* Consequence: slow-family samples need multi-hour background native runs
+  (babysitter queue keeps 2 cores saturated through cf96f658, 99ba879f,
+  e20f3887, 6a35e905 after 390ea6ac/5e5dcf27 finish).

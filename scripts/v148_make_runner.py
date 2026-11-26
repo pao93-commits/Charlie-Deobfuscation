@@ -1261,6 +1261,12 @@ if __UNPACK_PROBE__ then
       if __BLOCK_TRACE__ and k2 == "readu32" then
         __bufg[k2] = function(b, o)
           __bt_last_u32 = v2(b, o)
+          __bt_maxread = (__bt_maxread or 0)
+          if o > __bt_maxread then __bt_maxread = o end
+          __bt_nread = (__bt_nread or 0) + 1
+          if __bt_nread % 1000000 == 0 then
+            print("[btread] n=" .. __bt_nread .. " maxoff=" .. __bt_maxread .. " dt=" .. string.format("%.1f", REALG.os.clock() - __t0))
+          end
           return __bt_last_u32
         end
       elseif __BLOCK_TRACE__ and k2 == "readu8" then
