@@ -42,11 +42,12 @@ RX = {
     "NO_HEX_RUN": (
         "FAIL", lambda t: bool(re.search(r"\b[0-9a-fA-F]{400,}\b", t)),
         "contains a >=400-char hex run (raw bytecode dump)"),
-    "PROVENANCE_HEADER": (
-        "FAIL", lambda t: not re.search(
-            r"^-- (Deobfuscated by (deobf \(dynamic trace\)|ccjvwsod on Discord)"
-            r"|9eccab05cff67267 -- inner VM program)", t, re.M),
-        "missing the deobf/devirt provenance header"),
+    "NO_CREDIT_HEADER": (
+        "FAIL", lambda t: bool(re.search(
+            r"^-- Deobfuscated by ", t, re.M)),
+        "carries a 'Deobfuscated by ...' credit header (removed per "
+        "the no-credit-header rule; provenance is carried by the "
+        "-- source: binding / round header instead)"),
     "SOURCE_BINDING": (
         "FAIL", lambda t: not re.search(r"^-- source: \S+\.lua$", t, re.M),
         "missing '-- source: <sample>.lua' binding"),
@@ -107,8 +108,14 @@ VERDICTS = {
     "38f31a6f5b6bc6a5": "FULL",
     "5ae248d6527b5c01": "FULL",
     "f44daa11fdc2663b": "FULL",      # this round: wrong-key wall broken via HTTP fixture
-    "9eccab05cff67267": "PARTIAL",   # this round: nested lift -> assembled per-pid devirt
-    "392628e9da400b8a": "BROKEN",    # structurally broken (no pW entry member)
+    "9eccab05cff67267": "FULL",      # nested: 21/21 protos accounted -- 20 full
+                                     # lifts + bounded root bootstrap (cross-
+                                     # validated against pid 16; see STATUS.md)
+    "392628e9da400b8a": "BROKEN",    # counterfeit interpreter: 14/14 decoy dispatch
+                                     # loops, 63% of in-body slot refs target slots
+                                     # that do not exist, 7,118 reads of undefined
+                                     # globals, entry pW absent; upstream file is
+                                     # byte-identical (see work/v150/392628e9_forensics.md)
 }
 
 # documented exceptions: stem -> {rule: reason}
@@ -148,11 +155,13 @@ EXCEPTIONS = {
     },
     "392628e9da400b8a": {
         "RUN_STATUS_FINISHED":
-            "BROKEN sample: the machine entry member pW is absent from the "
-            "machine table (calls :pW()(...) literally), the metatable is "
-            "empty and ~55 cross-script globals are never assigned -- the "
-            "original output cannot construct in any environment; the stub "
-            "documents this verdict",
+            "BROKEN sample (work/v150/392628e9_forensics.md): the entry "
+            "member pW is absent, 63.2% of the machine's in-body slot refs "
+            "target nonexistent slots, the bodies read undefined globals "
+            "7,118 times (a working v15.0 machine reads zero), all 14 "
+            "dispatch loops are decoys and the upstream file is "
+            "byte-identical -- the interpreter never shipped; the stubs "
+            "carry the recorded boot attempt and the forensic summary",
         "HAS_FUNCTIONS": "stub documents the broken verdict",
         "HAS_CONTROL_FLOW": "stub documents the broken verdict",
         "READABLE_IDENTIFIERS": "stub documents the broken verdict",
@@ -163,16 +172,17 @@ EXCEPTIONS = {
 }
 
 # rule sets per artifact kind:
-# - deobf  = dynamic trace (a flat statement log): not-a-dump + provenance
-#            + source binding + run status. HAS_* does not apply (the tracer
-#            inlines function bodies as flat statements).
-# - devirt = the lifted source: provenance + real-source structure + not-a-dump.
+# - deobf  = dynamic trace (a flat statement log): not-a-dump + source
+#            binding + no credit header + run status. HAS_* does not apply
+#            (the tracer inlines function bodies as flat statements).
+# - devirt = the lifted source: no credit header + real-source structure +
+#            not-a-dump.
 TRACE_REQUIRED = ["NO_NUL_BYTES", "NO_BASE64_RUN", "NO_HEX_RUN",
-                  "PROVENANCE_HEADER", "SOURCE_BINDING",
+                  "NO_CREDIT_HEADER", "SOURCE_BINDING",
                   "NO_VM_TABLE_SIG", "NO_BOOTSTRAP_SIG", "NO_PROTECT_BANNER",
                   "RUN_STATUS_FINISHED"]
 DEVIRT_REQUIRED = ["NO_NUL_BYTES", "NO_BASE64_RUN", "NO_HEX_RUN",
-                   "PROVENANCE_HEADER", "HAS_FUNCTIONS", "HAS_CONTROL_FLOW",
+                   "NO_CREDIT_HEADER", "HAS_FUNCTIONS", "HAS_CONTROL_FLOW",
                    "READABLE_IDENTIFIERS", "NO_VM_TABLE_SIG",
                    "NO_BOOTSTRAP_SIG", "NO_PROTECT_BANNER"]
 

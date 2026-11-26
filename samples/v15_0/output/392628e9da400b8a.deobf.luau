@@ -1,5 +1,9 @@
--- Deobfuscated by deobf (dynamic trace)
 -- source: 392628e9da400b8a.lua
+-- VERDICT: BROKEN -- the machine's interpreter is counterfeit (see
+-- work/v150/392628e9_forensics.md + .json for the full evidence:
+-- entry pW absent, 63.2% of in-body slot refs target nonexistent slots,
+-- 7,118 reads of undefined globals, 14/14 decoy dispatch loops, upstream
+-- file byte-identical). The trace below is the recorded boot attempt.
 -- NOTE: reconstructed from observed behaviour; branches that were not taken
 --       during the trace are missing and conditions are only noted in comments.
 -- run status: script error: Script:3: attempt to call missing method 'pW' of table

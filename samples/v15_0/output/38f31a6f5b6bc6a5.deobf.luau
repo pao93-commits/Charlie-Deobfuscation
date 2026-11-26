@@ -1,4 +1,3 @@
--- Deobfuscated by deobf (dynamic trace)
 -- source: 38f31a6f5b6bc6a5.lua
 -- NOTE: reconstructed from observed behaviour; branches that were not taken
 --       during the trace are missing and conditions are only noted in comments.

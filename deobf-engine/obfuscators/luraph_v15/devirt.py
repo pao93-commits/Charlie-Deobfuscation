@@ -660,6 +660,12 @@ WALK_MAX_ERRORS = int(os.environ.get("DEVIRT_WALK_MAX_ERRORS", "500"))
 WALK_RESTARTS = int(os.environ.get("DEVIRT_WALK_RESTARTS", "256"))
 MAX_STACK_DEPTHS = int(os.environ.get("DEVIRT_MAX_STACK_DEPTHS", "32"))
 STACK_WALK_MAX = int(os.environ.get("DEVIRT_STACK_WALK_MAX", "150000"))
+# Walk budget for the final/request lifts.  400000 is the default; a smaller
+# budget (with DEVIRT_ALLOW_PARTIAL=1) gives a bounded, honest partial lift of
+# oversized VM plumbing such as the nested variant's root bootstrap (9ecc),
+# whose unrolled init loop explodes the SCCP walk (loop-varying tables mean
+# the facts never repeat, so the walk unrolls until the limit).
+LIFT_WALK_LIMIT = int(os.environ.get("DEVIRT_LIFT_LIMIT", "400000"))
 
 
 class WalkIncomplete(Unsupported):
@@ -3049,7 +3055,7 @@ class FunctionLifter:
         self.lifted.add(id(proto))
         lf = ProtoLifter(vm, self.prog.dump, vmobj, proto, upvals, self.prog.globals)
         st = make_stepper(vm, lf)
-        s0, order = self.prog.walk_stable(vm, lf, st, 400000, purpose="final")
+        s0, order = self.prog.walk_stable(vm, lf, st, LIFT_WALK_LIMIT, purpose="final")
         self.prog.requests |= lf.requests
 
         bad = unresolved_nodes(order)
@@ -3561,7 +3567,7 @@ def _walk_one(prog, vm, vmobj, proto, pkey):
         # walk converges: those nodes often contain exactly the missing lazy
         # constant requests needed by the next round.  Restart exhaustion, on
         # the other hand, is never treated as a successful walk.
-        s0, order = prog.walk_stable(vm, lf, st, 400000, purpose="request")
+        s0, order = prog.walk_stable(vm, lf, st, LIFT_WALK_LIMIT, purpose="request")
     except Unsupported:
         ent["errors"] = 1
         return ent
