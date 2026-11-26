@@ -1191,6 +1191,41 @@ end
 -- Diagnoses whether the storm is deferral-caused (v14.7 0e656c33 evidence).
 if __UNPACK_PROBE__ then
   local __t0 = REALG.os.clock()
+  -- V151_BLOCK_TRACE: correlate the decode's buffer block operations
+  -- (readu32 -> readu8 ctrl -> writeu32) and log (in, ctrl, out) triples so
+  -- the block transform can be replicated offline. Env-side only: the VM
+  -- source is untouched; the wrappers call the real functions.
+  local __BT = {}
+  local __bt_last_u32, __bt_last_u8 = nil, nil
+  local __bt_n = 0
+  local __BT_ON = os and os.getenv and false -- placeholder; set below
+  if __BLOCK_TRACE__ then
+    local __bufg_bt = {}
+    for k2, v2 in pairs(REALG.buffer) do
+      if k2 == "readu32" then
+        __bufg_bt[k2] = function(b, o)
+          __bt_last_u32 = v2(b, o)
+          return __bt_last_u32
+        end
+      elseif k2 == "readu8" then
+        __bufg_bt[k2] = function(b, o)
+          __bt_last_u8 = v2(b, o)
+          return __bt_last_u8
+        end
+      elseif k2 == "writeu32" then
+        __bufg_bt[k2] = function(b, o, val)
+          __bt_n = __bt_n + 1
+          if __bt_n <= 3000 then
+            print("[bt] n=" .. __bt_n .. " off=" .. o .. " in=" .. tostring(__bt_last_u32) .. " ctrl=" .. tostring(__bt_last_u8) .. " out=" .. tostring(val))
+          end
+          return v2(b, o, val)
+        end
+      else
+        __bufg_bt[k2] = v2
+      end
+    end
+    rawset(S0, "buffer", __bufg_bt)
+  end
   local function mkgauge(name, realfn)
     local __c = 0
     return function(...)
@@ -1223,7 +1258,27 @@ if __UNPACK_PROBE__ then
   if realtype(REALG.buffer) == "table" then
     local __bufg = {}
     for k2, v2 in pairs(REALG.buffer) do
-      __bufg[k2] = (realtype(v2) == "function") and mkgauge("buffer." .. k2, v2) or v2
+      if __BLOCK_TRACE__ and k2 == "readu32" then
+        __bufg[k2] = function(b, o)
+          __bt_last_u32 = v2(b, o)
+          return __bt_last_u32
+        end
+      elseif __BLOCK_TRACE__ and k2 == "readu8" then
+        __bufg[k2] = function(b, o)
+          __bt_last_u8 = v2(b, o)
+          return __bt_last_u8
+        end
+      elseif __BLOCK_TRACE__ and k2 == "writeu32" then
+        __bufg[k2] = function(b, o, val)
+          __bt_n = __bt_n + 1
+          if __bt_n <= 3000 then
+            print("[bt] n=" .. __bt_n .. " off=" .. o .. " in=" .. tostring(__bt_last_u32) .. " ctrl=" .. tostring(__bt_last_u8) .. " out=" .. tostring(val))
+          end
+          return v2(b, o, val)
+        end
+      else
+        __bufg[k2] = (realtype(v2) == "function") and mkgauge("buffer." .. k2, v2) or v2
+      end
     end
     rawset(S0, "buffer", __bufg)
   end
@@ -1272,6 +1327,7 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = head.replace("__DEFER_FIRST_ONLY__", "true" if os.environ.get("V151_DEFER_FIRST_ONLY") == "1" else "false")
         head = head.replace("__CLOCK_SCALE__", scale_lit)
         head = head.replace("__UNPACK_PROBE__", "true" if os.environ.get("V148_UNPACK_PROBE") == "1" else "false")
+        head = head.replace("__BLOCK_TRACE__", "true" if os.environ.get("V151_BLOCK_TRACE") == "1" else "false")
         head = head.replace("__RETURN_RESULTS__", return_results)
         head = head.replace("__EXIT_AFTER_LOADS__", exit_after)
         head = head.replace("__SAMPLE_SIZE__", str(len(src)))
@@ -1285,6 +1341,7 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = head.replace("__DEFER_FIRST_ONLY__", "false")
         head = head.replace("__CLOCK_SCALE__", scale_lit)
         head = head.replace("__UNPACK_PROBE__", probe_lit)
+        head = head.replace("__BLOCK_TRACE__", "false")
         head = head.replace("__RETURN_RESULTS__", return_results)
         head = head.replace("__EXIT_AFTER_LOADS__", "0")
         head = head.replace("__SAMPLE_SIZE__", str(len(src)))
