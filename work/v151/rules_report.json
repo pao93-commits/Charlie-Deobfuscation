@@ -1,0 +1,1043 @@
+{
+ "files": [
+  "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+  "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau"
+ ],
+ "errors": [
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "[i[5]]=(T+192033555)%268435456;i[6][i[5]]=(209971*i[6][i[5]]+150630519)%26843545"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "[6][i[5]]+150630519)%268435456;i[6][i[5]]=(195721*i[6][i[5]]+93984019)%268435456"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "i[6][i[5]]+93984019)%268435456;r,T,u=2,776807*i[6][i[5]]+6486311,268435456;else "
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "[6][i[5]]+236285319)%268435456;local u;g[6][g[5]]=(1*g[6][g[5]]+124397820)%26843"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "[6][g[5]]+124397820)%268435456;i[6][i[5]],r=(356553*i[6][i[5]]+64173243)%2684354"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "i[6][i[5]]+64173243)%268435456,1;else i[6][i[5]]=(581355*i[6][i[5]]+53304909)%26"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "i[6][i[5]]+53304909)%268435456;i[6][i[5]]=(694373*i[6][i[5]]+166430019)%26843545"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "[6][i[5]]+166430019)%268435456;i[6][i[5]]=(164125*i[6][i[5]]+65309)%268435456;r,"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "25*i[6][i[5]]+65309)%268435456;r,T=0,970327*i[6][i[5]];end;end;end;end;end;end,Q"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "[6][g[5]]+165185781)%268435456,0;end;end;end;end;end,[15]=string.rep,O={},My=fun"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "LIT_LPH",
+   "severity": "error",
+   "desc": "compressed LPH payload embedded in a string literal",
+   "line": 1,
+   "snippet": "LPH:"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "LIT_LPH",
+   "severity": "error",
+   "desc": "compressed LPH payload embedded in a string literal",
+   "line": 1,
+   "snippet": "LPH:"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "FMT_MINIFIED",
+   "severity": "error",
+   "desc": "minified line: 97174 chars, 5816 statement starters (beautified output required: one statement per line)",
+   "line": 1,
+   "snippet": "return setmetatable({p=function(r,i,g,T,u,z,X,P)if u<=66 then if u<=65"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "FMT_MINIFIED_GLOBAL",
+   "severity": "error",
+   "desc": "file looks minified: 1288 statements in 1 lines (beautified output required)",
+   "line": 1,
+   "snippet": "stmts=1288 lines=1"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "[5][v[4]]+250436497)%268435456,0;end;end;end;end;end,W=function(J,C,v,y,N,V,a,e,"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "[5][C[4]]+244429623)%268435456;C[5][C[4]]=(502109*C[5][C[4]]+24734067)%268435456"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "C[5][C[4]]+24734067)%268435456;C[5][C[4]]=(215629*C[5][C[4]]+68169805)%268435456"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "C[5][C[4]]+68169805)%268435456;C[5][C[4]],J=(939095*C[5][C[4]]+73412355)%2684354"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "C[5][C[4]]+73412355)%268435456,3;else C[5][C[4]]=(679187*C[5][C[4]]+120050333)%2"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "[5][C[4]]+120050333)%268435456;local y;v[5][v[4]]=(1*v[5][v[4]]+219002608)%26843"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "[5][v[4]]+219002608)%268435456;C[5][C[4]]=(989637*C[5][C[4]]+88840889)%268435456"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "C[5][C[4]]+88840889)%268435456;C[5][C[4]],J=(439439*C[5][C[4]]+163880733)%268435"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "[5][C[4]]+163880733)%268435456,2;end;else local v=J<=2;if v then C[5][C[4]]=(319"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "[5][C[4]]+225475755)%268435456;C[5][C[4]]=(193107*C[5][C[4]]+183469067)%26843545"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "[5][C[4]]+183469067)%268435456;C[5][C[4]]=(817309*C[5][C[4]]+7484973)%268435456;"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "*C[5][C[4]]+7484973)%268435456;C[5][C[4]],J=(742967*C[5][C[4]]+91858415)%2684354"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "RES_LCG_MOD",
+   "severity": "error",
+   "desc": "2^28 LCG modulus (anti-tamper/VM state churn)",
+   "line": 1,
+   "snippet": "C[5][C[4]]+91858415)%268435456,0;else return;end;end;end;end;end;end,_8=function"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "LIT_LPH",
+   "severity": "error",
+   "desc": "compressed LPH payload embedded in a string literal",
+   "line": 1,
+   "snippet": "LPH:"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "LIT_LPH",
+   "severity": "error",
+   "desc": "compressed LPH payload embedded in a string literal",
+   "line": 1,
+   "snippet": "LPH:"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "BALANCE_EXTRA_END",
+   "severity": "error",
+   "desc": "'end' without matching opener",
+   "line": 1,
+   "snippet": ""
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "FMT_MINIFIED",
+   "severity": "error",
+   "desc": "minified line: 249705 chars, 13859 statement starters (beautified output required: one statement per line)",
+   "line": 1,
+   "snippet": "return setmetatable({Y8={},G8=function(J,C,v,y,N,V,a,e,Y,G,l,Z)if G<=1"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "FMT_MINIFIED_GLOBAL",
+   "severity": "error",
+   "desc": "file looks minified: 2429 statements in 1 lines (beautified output required)",
+   "line": 1,
+   "snippet": "stmts=2429 lines=1"
+  }
+ ],
+ "warnings": [
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "FMT_GIANT_LINE",
+   "severity": "warn",
+   "desc": "single line > 20000 chars (minified residue)",
+   "line": 1,
+   "snippet": "len=97174"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "C_SEMI_BLOCK",
+   "severity": "warn",
+   "desc": "trailing semicolon after call (stylistic; legal Luau)",
+   "line": 1,
+   "snippet": ";end;end},{}):ly(...);"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: r, r, i, g"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: r, r, i"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: r, r, r, r"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: r, i, i"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: r, i, g, T, u, z, X, P, S, I, K, a, a, a, l, l, l, C"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: x, n, n, n"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: r, r, r, r"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: r, r, r, r, r"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: r, i, i"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: r, r, i, g"
+  },
+  {
+   "file": "samples/v15_1/output/2153b779fa7a87f2.chunk_97174_468383155.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: r, i, g, T, u, z, X, P, S, I, K, a, l, l, C, C, C, B"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "FMT_GIANT_LINE",
+   "severity": "warn",
+   "desc": "single line > 20000 chars (minified residue)",
+   "line": 1,
+   "snippet": "len=249705"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "C_SEMI_BLOCK",
+   "severity": "warn",
+   "desc": "trailing semicolon after call (stylistic; legal Luau)",
+   "line": 1,
+   "snippet": "tostring},{}):k6(...);"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, C, C, C"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, C, v, y, N, V, a, e, e, e, e, Y, G, l, l"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: F, x, x"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, C, C, C, C, C"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, J, C"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, C, v, y, N, V, a, e, e, Y, G, l, Z, D, o"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: S, g, g"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, C, v, y, N, V, a, e, e, Y, G, G, l, Z, D"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, J, J, J"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, J, C, v, y, N, V, a, e, Y, G, l"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, J, J, J"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, J"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, J, J, J"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, J, J"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, C, C, C"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, J, C, v, y, N, V, a"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, J, C"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, J, J, J, J"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, J, C, v, y, N, V, a, e"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, C, v, y, N, V, a, e, e, Y, G, G, l, Z, D, o, o"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, C, v, y, N, V, a, a, a, e, Y, Y, G, l, Z, Z, Z"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: z, B, B"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: J, C, C"
+  },
+  {
+   "file": "samples/v15_1/output/6a35e90516a17661.chunk_249705.luau",
+   "rule": "TRICK_DUP_PARAM",
+   "severity": "warn",
+   "desc": "duplicate parameter (shadowing trick)",
+   "line": 1,
+   "snippet": "params: C, v, v"
+  }
+ ],
+ "ok": false
+}
