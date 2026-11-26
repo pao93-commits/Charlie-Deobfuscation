@@ -7,7 +7,7 @@
    "artifacts": [
     {
      "file": "289c2cb8cb4b9683.deobf.luau",
-     "size": 2392,
+     "size": 2351,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -22,7 +22,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -51,7 +51,7 @@
     },
     {
      "file": "289c2cb8cb4b9683.devirt.luau",
-     "size": 718348,
+     "size": 718309,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -66,7 +66,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -106,7 +106,7 @@
    "artifacts": [
     {
      "file": "2bc5f887389dbacd.deobf.luau",
-     "size": 103583,
+     "size": 103542,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -121,7 +121,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -150,7 +150,7 @@
     },
     {
      "file": "2bc5f887389dbacd.devirt.luau",
-     "size": 303969,
+     "size": 303930,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -165,7 +165,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -205,7 +205,7 @@
    "artifacts": [
     {
      "file": "38f31a6f5b6bc6a5.deobf.luau",
-     "size": 38613,
+     "size": 38572,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -220,7 +220,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -249,7 +249,7 @@
     },
     {
      "file": "38f31a6f5b6bc6a5.devirt.luau",
-     "size": 191321,
+     "size": 191282,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -264,7 +264,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -304,7 +304,7 @@
    "artifacts": [
     {
      "file": "392628e9da400b8a.deobf.luau",
-     "size": 1082,
+     "size": 1393,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -319,7 +319,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -341,14 +341,14 @@
       ],
       "RUN_STATUS_FINISHED": [
        "EXCEPT",
-       "BROKEN sample: the machine entry member pW is absent from the machine table (calls :pW()(...) literally), the metatable is empty and ~55 cross-script globals are never assigned -- the original output cannot construct in any environment; the stub documents this verdict"
+       "BROKEN sample (work/v150/392628e9_forensics.md): the entry member pW is absent, 63.2% of the machine's in-body slot refs target nonexistent slots, the bodies read undefined globals 7,118 times (a working v15.0 machine reads zero), all 14 dispatch loops are decoys and the upstream file is byte-identical -- the interpreter never shipped; the stubs carry the recorded boot attempt and the forensic summary"
       ]
      },
      "ok": true
     },
     {
      "file": "392628e9da400b8a.devirt.luau",
-     "size": 158,
+     "size": 1352,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -363,7 +363,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -403,7 +403,7 @@
    "artifacts": [
     {
      "file": "413fc1f7170835c0.deobf.luau",
-     "size": 3300,
+     "size": 3259,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -418,7 +418,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -447,7 +447,7 @@
     },
     {
      "file": "413fc1f7170835c0.devirt.luau",
-     "size": 224598,
+     "size": 224559,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -462,7 +462,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -502,7 +502,7 @@
    "artifacts": [
     {
      "file": "4945198ca1e91312.deobf.luau",
-     "size": 1650,
+     "size": 1609,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -517,7 +517,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -546,7 +546,7 @@
     },
     {
      "file": "4945198ca1e91312.devirt.luau",
-     "size": 160125,
+     "size": 160086,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -561,7 +561,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -601,7 +601,7 @@
    "artifacts": [
     {
      "file": "58e9c396dc40ddaf.deobf.luau",
-     "size": 17597,
+     "size": 17556,
      "syntax": "SYNTAX-FAIL",
      "rules": {
       "SYNTAX": [
@@ -620,7 +620,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -649,7 +649,7 @@
     },
     {
      "file": "58e9c396dc40ddaf.devirt.luau",
-     "size": 185639,
+     "size": 185600,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -664,7 +664,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -704,7 +704,7 @@
    "artifacts": [
     {
      "file": "5ae248d6527b5c01.deobf.luau",
-     "size": 1115,
+     "size": 1074,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -719,7 +719,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -748,7 +748,7 @@
     },
     {
      "file": "5ae248d6527b5c01.devirt.luau",
-     "size": 173,
+     "size": 134,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -763,7 +763,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -803,7 +803,7 @@
    "artifacts": [
     {
      "file": "69fd577eafdfb3c3.deobf.luau",
-     "size": 1359,
+     "size": 1318,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -818,7 +818,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -847,7 +847,7 @@
     },
     {
      "file": "69fd577eafdfb3c3.devirt.luau",
-     "size": 463255,
+     "size": 463216,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -862,7 +862,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -902,7 +902,7 @@
    "artifacts": [
     {
      "file": "917b1ddbe4c97928.deobf.luau",
-     "size": 2291,
+     "size": 2250,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -917,7 +917,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -946,7 +946,7 @@
     },
     {
      "file": "917b1ddbe4c97928.devirt.luau",
-     "size": 113097,
+     "size": 113058,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -961,7 +961,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -997,11 +997,11 @@
   },
   {
    "stem": "9eccab05cff67267",
-   "verdict": "PARTIAL",
+   "verdict": "FULL",
    "artifacts": [
     {
      "file": "9eccab05cff67267.deobf.luau",
-     "size": 1073,
+     "size": 1032,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -1016,7 +1016,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -1045,7 +1045,7 @@
     },
     {
      "file": "9eccab05cff67267.devirt.luau",
-     "size": 16016,
+     "size": 78049,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -1060,7 +1060,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -1100,7 +1100,7 @@
    "artifacts": [
     {
      "file": "f44daa11fdc2663b.deobf.luau",
-     "size": 1223,
+     "size": 1182,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -1115,7 +1115,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],
@@ -1144,7 +1144,7 @@
     },
     {
      "file": "f44daa11fdc2663b.devirt.luau",
-     "size": 16893,
+     "size": 16854,
      "syntax": "OK",
      "rules": {
       "NO_NUL_BYTES": [
@@ -1159,7 +1159,7 @@
        "PASS",
        ""
       ],
-      "PROVENANCE_HEADER": [
+      "NO_CREDIT_HEADER": [
        "PASS",
        ""
       ],

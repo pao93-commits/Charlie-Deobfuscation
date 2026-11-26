@@ -44,6 +44,13 @@ With sources (ground truth for devirt readability).
   `DEVIRT_ERRS=1` walk errors, `DEVIRT_TIMING=1`, `DEOB_NO_SERVE=1` (fresh
   run per round), `DEOB_NO_FETCH=1` (no live requests),
   `DEVIRT_TB=1`, `DEVIRT_FULL_ROUNDS=1`.
+- Bounded partial lifts: `DEVIRT_LIFT_LIMIT=<states>` caps the final/request
+  walk (default 400000); with `DEVIRT_ALLOW_PARTIAL=1` the reachable graph is
+  lowered with explicit `error("devirt: unexplored successor <mode:pc>")`
+  markers at the boundary.  Use for oversized VM plumbing whose unrolled loop
+  carries loop-varying tables (the nested v15 variant's root bootstrap: the
+  facts never repeat between iterations, so the SCCP walk never converges --
+  9eccab05 pid 1 was lifted this way at 9,000 states).
 - `--debug` files: `*.deobf.luau` (trace), `*.devirt.luau`, `*.protos.json`,
   `*.chunk_<key>.luau`, `*.strings.txt` (`research/regress.py` and
   `research/devirt_check.py` need these).

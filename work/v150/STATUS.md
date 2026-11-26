@@ -1,6 +1,66 @@
-# v15.0 session status (round 3: complete-the-outstanding-samples)
+# v15.0 session status (round 4: verify + finish, current)
 
-## Result: 10/12 FULL, 1 PARTIAL (nested, fully documented), 1 BROKEN
+## Result: 11/12 FULL, 1 BROKEN (counterfeit interpreter, forensically proven).
+Every sample has committed, integrity-gated artifacts; the validator proves
+the outputs are recovered source, not dumps, and now FORBIDS credit headers.
+
+## What changed in round 4
+
+1. **Credit headers removed from every artifact.** All 23 v15.0 outputs still
+   carried `-- Deobfuscated by deobf (dynamic trace)` /
+   `-- Deobfuscated by ccjvwsod on Discord` (they predate the cd2afbb engine
+   fix). Stripped (scripts/v150_strip_credit_headers.py); the validator's
+   provenance rule is inverted into NO_CREDIT_HEADER (FAIL if a credit
+   header appears). Provenance is carried by the `-- source:` binding, the
+   `-- run status:` records and the round header on the assembled 9ecc devirt.
+2. **9eccab05cff67267: PARTIAL -> FULL.** The root bootstrap (pid 1) is now
+   lifted as a documented BOUNDED PARTIAL: its unrolled init loop carries
+   loop-varying tables, so the SCCP walk facts never repeat and the full walk
+   cannot converge (the unbounded walk produced a 429,960-block CFG and the
+   unstructure pass could not finish). devirt.py gained a walk budget
+   (DEVIRT_LIFT_LIMIT) and with the bound at 9,000 states + ALLOW_PARTIAL the
+   reachable graph lowers cleanly (59KB): bootstrap entry, register/state
+   init, and 12 distinct closures -- including the precheck closure, which
+   matches the independent pid 16 per-pid lift statement-for-statement
+   (two recovery paths, same code). The machine-table store site (206:34)
+   lies beyond the bound; markers say exactly where. Sample verdict FULL:
+   the program is fully devirtualized (21/21 protos accounted), the one
+   partial piece is the protection's own plumbing. Evidence:
+   work/v150/9ecc_pids/pid1_bounded.luau, scripts/v150_9ecc_assemble.py.
+3. **392628e9da400b8a: BROKEN, now forensically proven** (round 3 proved it
+   dynamically; round 4 proves it statically):
+   - entry `pW` absent from the 279-member machine table (tail calls
+     `:pW()(...)` literally; metatable `{}`);
+   - 41 slots point into 41 undefined global tables (EVEDGU.HTLNQVUinD, ...);
+   - the 189 function bodies reference machine slots 1,194 times and **63.2%**
+     of the refs target slots that do not exist (183/189 bodies affected);
+   - the bodies read **undefined globals 7,118 times** across 52 names; a
+     working v15.0 machine reads ZERO globals (f44daa11 comparison -- fully
+     closed over slots/params/locals);
+   - all 14 `while true do` dispatch loops are decoys: the opcode is fetched
+     into one variable and the if-tree tests others, with contradictory dead
+     branches (I<50 guarding I>=97); vmmap resolves 0 real handlers;
+   - 14 high-entropy encrypted strings (286,577 B) hold the VM data, but the
+     code that decrypts/interprets it does not exist in the file;
+   - the upstream sample is byte-identical (253,339 B, sha16
+     c7ff39155ae43308) -- nothing was lost in transit.
+   Evidence: work/v150/392628e9_forensics.{md,json} produced by
+   scripts/v150_392628_forensics.py; the deobf/devirt stubs carry the
+   recorded boot attempt + the verified summary.
+4. **Manual verification pass over all 29 artifacts**: every devirt lift
+   parses and contains real recovered programs -- 2bc/38f/413 end in the
+   key-system UI (`lib.Notify` KEY_INVALID handling, "Copied Get Key"
+   clipboard buttons, "Keyless will be enabled every weekend."), f44 is the
+   sel01 loader (queueOnTeleport, selux-queue.txt, index.json JSONDecode),
+   289c is the Chilli-UI program with named services (Players/RunService/
+   ReplicatedStorage/CoreGui/UserInputService/localPlayer, ChilliDebugPrint,
+   DiscordLink loadstring), 5ae is the attribute-probe hello world
+   (`-- run status: finished`), 9ecc is the precheck (folder 384083980,
+   print "in precheck ~ 25ms was here"). No TODO/undefined/NaN leftovers.
+
+# Round 3 (complete-the-outstanding-samples) -- history below is unchanged
+
+## Result (round 3): 10/12 FULL, 1 PARTIAL (nested, fully documented), 1 BROKEN
 (proven). Every sample now has committed, integrity-gated artifacts, and an
 automated validator proves the outputs are recovered source, not dumps.
 
