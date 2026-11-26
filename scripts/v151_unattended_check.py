@@ -129,7 +129,7 @@ def main():
         syntax = "SYNTAX-OK" if "SyntaxError" not in aout and pa.returncode == 0 else f"SYNTAX-FAIL: {aout[:160]}"
     except Exception as e:
         syntax = f"SYNTAX-ERR: {e}"
-    tail_ok = bool(re.search(rb"\}\):(\w+)\(\)?(\(.*\))?\s*;\s*$", src.rstrip()))
+    tail_ok = bool(re.search(rb"\}\):(\w+)\(.*\)?\s*;\s*$", src.rstrip()))
     print(f"stage3: written={wlen}B declared={ln} byte_exact={wlen == ln} "
           f"{syntax} tail_ok={tail_ok}")
 
