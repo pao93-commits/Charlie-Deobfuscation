@@ -1,0 +1,31 @@
+{
+ "sample": "engine_tests/batch/v147_01385d4abb32dd0a/01385d4abb32dd0a.lua",
+ "stem": "01385d4abb32dd0a",
+ "engine_seconds": 1.0,
+ "run_status": "script error: Script:3: name dtc [ripped from apt]",
+ "result_kind": "semantic",
+ "artifacts": {
+  "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_01385d4abb32dd0a/output/01385d4abb32dd0a.deobf.luau": {
+   "class": "trace",
+   "bytes": 647
+  },
+  "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_01385d4abb32dd0a/output/01385d4abb32dd0a.protos.json": {
+   "class": "protos",
+   "bytes": 77
+  },
+  "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_01385d4abb32dd0a/output/01385d4abb32dd0a.semantic.luau": {
+   "class": "semantic",
+   "bytes": 36
+  }
+ },
+ "intermediates": {},
+ "rules": {
+  "files": [
+   "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_01385d4abb32dd0a/output/01385d4abb32dd0a.semantic.luau"
+  ],
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "ok": true
+}

@@ -13,3 +13,8 @@ work/luaq/dump/boot_trace.txt
 work/luaq/dump/boot_trace2.txt
 work/luaq/recovered_ast.json
 work/luaq/recovered_ast.err
+
+# deobf-engine: keep the luau runtime binaries out of git (bootstrap copies
+# them from the tracked bin/ at run time)
+deobf-engine/bin/luau
+deobf-engine/bin/luau-ast

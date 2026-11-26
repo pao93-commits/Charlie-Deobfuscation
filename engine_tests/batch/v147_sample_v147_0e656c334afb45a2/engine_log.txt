@@ -1,0 +1,20 @@
+
+[*] obfuscator: Luraph v14.7 (detected, 1.00)
+[!] v14.x mapper found dispatch code but no closure makers; devirtualization capture may be incomplete
+[*] tracing /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_sample_v147_0e656c334afb45a2/sample_v147_0e656c334afb45a2.lua (run 1)...
+[*] script loadstring'd 1 new VM chunk(s); instrumenting and re-running
+[*] tracing /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_sample_v147_0e656c334afb45a2/sample_v147_0e656c334afb45a2.lua (run 2)...
+[*] constants decoded on request: calls=0 decoded=0 in 0.0s, 0 buffer patches
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_sample_v147_0e656c334afb45a2/output/sample_v147_0e656c334afb45a2.deobf.luau
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_sample_v147_0e656c334afb45a2/output/sample_v147_0e656c334afb45a2.protos.json
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_sample_v147_0e656c334afb45a2/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau
+/home/z/my-project/Charlie-Deobfuscation/deobf-engine/ir.py:182: SyntaxWarning: invalid escape sequence '\%'
+  return '"%s"' % "".join(chr(c) if 32 <= c < 127 and c not in (34, 92) else "\%d" % c for c in v)
+[*] devirt round 1: 1 functions (1 walked), 2 unlifted blocks, 0 new constant requests (0.6s)
+[*] v14.x quick walk has 2 unresolved VM state(s); continuing with partial full lift
+[*] devirtualizing (round 1)...
+[*]   20 functions, 7 unlifted blocks, 53 unstructured jumps, 0 new constant requests (22.7s)
+[!] refusing v14 static output: selected root is still Luraph VM/bootstrap scaffolding
+[*] run status: finished
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_sample_v147_0e656c334afb45a2/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua
+[*] using intercepted loadstring payload as recovery output (48084 bytes, chunk 48084_1548575097)
