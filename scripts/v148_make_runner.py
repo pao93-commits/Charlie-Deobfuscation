@@ -1197,7 +1197,9 @@ if __UNPACK_PROBE__ then
       __c = __c + 1
       if __c <= 10 then
         local a1, a2 = ...
-        print("[gauge1] " .. name .. " #" .. __c .. " " .. realtype(a1) .. "," .. realtype(a2))
+        local v1 = (realtype(a1) == "number") and tostring(a1) or realtype(a1)
+        local v2 = (realtype(a2) == "number") and tostring(a2) or realtype(a2)
+        print("[gauge1] " .. name .. " #" .. __c .. " " .. v1 .. "," .. v2)
       elseif __c % 200000 == 0 then
         print("[gauge] " .. name .. " #" .. __c .. " dt=" .. string.format("%.1f", REALG.os.clock() - __t0))
       end
@@ -1269,7 +1271,7 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = head.replace("__NO_DEFER__", "true" if os.environ.get("V151_NO_DEFER") == "1" else "false")
         head = head.replace("__DEFER_FIRST_ONLY__", "true" if os.environ.get("V151_DEFER_FIRST_ONLY") == "1" else "false")
         head = head.replace("__CLOCK_SCALE__", scale_lit)
-        head = head.replace("__UNPACK_PROBE__", "false")
+        head = head.replace("__UNPACK_PROBE__", "true" if os.environ.get("V148_UNPACK_PROBE") == "1" else "false")
         head = head.replace("__RETURN_RESULTS__", return_results)
         head = head.replace("__EXIT_AFTER_LOADS__", exit_after)
         head = head.replace("__SAMPLE_SIZE__", str(len(src)))

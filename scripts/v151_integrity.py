@@ -26,9 +26,11 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUTD = os.path.join(REPO, "work", "v151", "deob_out")
+CORPUS = os.environ.get("INTEG_CORPUS", "v151")  # v151 | v149 | v148
+CORPUS_DIR = {"v151": "v15_1", "v149": "v14_9", "v148": "v14_8"}
+OUTD = os.path.join(REPO, "work", CORPUS, "deob_out")
 AST = os.path.join(REPO, "bin", "luau-ast")
-SDIR = os.path.join(REPO, "samples", "v15_1")
+SDIR = os.path.join(REPO, "samples", CORPUS_DIR[CORPUS])
 
 HEADER_PAT = re.compile(r"deobfuscated\s+by|deobfuscated\s+with|--\s*\[==\[.*deobf", re.I)
 PLACEHOLDER_PAT = re.compile(r"\bTODO\b|\bFIXME\b|\bXXX\b|\bundefined\b|【|\____")
@@ -77,13 +79,14 @@ def check_file(path, declared_len=None):
     if not ok:
         res["fail"].append(f"R4 codeish={ratio:.2f}")
 
-    # R5 structure markers
+    # R5 structure markers (family-adaptive: setmetatable-based VMs (v15.1) or
+    # table-literal VMs ({...function...}):X(); (v14.8/v14.9) both qualify)
     t = raw.decode("latin1")
-    markers = ["setmetatable", "function"]
-    ok = all(m in t for m in markers)
-    res["rules"]["R5_structure"] = ok
-    res["rules"]["R5_tail_loader"] = bool(TAIL_PAT.search(raw.rstrip()))
-    if not ok:
+    tail_ok = bool(TAIL_PAT.search(raw.rstrip()))
+    structure_ok = ("function" in t) and ("setmetatable" in t or tail_ok)
+    res["rules"]["R5_structure"] = structure_ok
+    res["rules"]["R5_tail_loader"] = tail_ok
+    if not structure_ok:
         res["fail"].append("R5 missing structure markers")
 
     # R6 printable ratio
@@ -112,7 +115,7 @@ def check_file(path, declared_len=None):
 def declared_lens_from_runs():
     """Parse declared payload lengths from saved capture runs."""
     out = {}
-    run_dir = os.path.join(REPO, "work", "v151", "runs")
+    run_dir = os.path.join(REPO, "work", CORPUS, "runs")
     for fn in os.listdir(run_dir):
         if not (fn.endswith("_r1.txt") or fn.endswith("_natcap.txt") or fn.endswith("_natcap_bg.txt")):
             continue
