@@ -90,3 +90,26 @@ every 3 samples processed.
 * Consequence: slow-family samples need multi-hour background native runs
   (babysitter queue keeps 2 cores saturated through cf96f658, 99ba879f,
   e20f3887, 6a35e905 after 390ea6ac/5e5dcf27 finish).
+
+## Session conclusions (slow-family deep dive)
+
+The transform is now IDENTIFIED: `out = in XOR keystream[write_offset]` --
+verified on 3000 traced (in,ctrl,out) triples with ZERO conflicts. The
+keystream is generated on the fly by a 3-stage LCG chain found in the sample
+source (353537/267849983, 1006755/211775429, 741869/254244157, mod 2^28),
+seeded from stream data (self-keying).
+
+The payload for the slow family (samples 2-7) is MATERIALIZED BYTECODE (a
+~157168B pool for 390ea6ac, ~194379B for 5e5dcf27) -- it is never loadstring'd,
+so no source-string capture exists for these samples. The "readable code"
+deliverable for this family = a decompilation of the bytecode pool.
+
+Post-build, the machine enters a re-transform cycle over the whole pool
+(every snapshot differs ~97%) that did not break under: clock scale 0.02
+(timecheck), typeof function/Instance semantics, task.cancel behavior,
+executor stubs. The cycle is either the designed anti-dump round count
+(data-driven, unbounded in our env) or a verification loop whose failing
+check is decoded data we have not recovered. Background runs continue.
+
+Batch 1 state: sample 1 (2153b779) = COMPLETE + verified. Samples 2-3 =
+pool captured, decode cycle ongoing. Samples 4-7 = queued (babysitter).

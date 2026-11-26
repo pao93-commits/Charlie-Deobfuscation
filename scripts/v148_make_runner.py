@@ -195,8 +195,15 @@ BEHAVIOR["warn"] = function(...)
   safeprint("[warn]", ...)
   return nil
 end
+BEHAVIOR["task.cancel"] = function(...)
+  return nil
+end
 BEHAVIOR["typeof"] = function(v)
   if is_stub(v) then
+    local nm = rawget(v, "__stubname")
+    if BEHAVIOR[nm] ~= nil then
+      return "function"
+    end
     return "userdata"
   end
   return type(v)
@@ -647,6 +654,10 @@ FIELDS["warn"] = function(...)
 end
 FIELDS["typeof"] = function(v)
   if is_stub(v) then
+    local nm = rawget(v, "__stubname")
+    if BEHAVIOR[nm] ~= nil then
+      return "function"
+    end
     return "userdata"
   end
   return realtype(v)
@@ -974,6 +985,10 @@ setmetatable(S0, {
       if k == "type" then
         return function(v)
           if is_stub(v) then
+            local nm = rawget(v, "__stubname")
+            if BEHAVIOR[nm] ~= nil then
+              return "function"
+            end
             return "userdata"
           end
           return REALG.type(v)
@@ -1022,9 +1037,90 @@ do
   -- _G resolves to S0 itself: the payload can then define the cross-stage
   -- globals it expects via _G writes (the CLI's real _G is read-only).
   rawset(S0, "_G", S0)
+  -- typeof override: the REAL CLI typeof reports stub tables as "table";
+  -- a real executor reports functions as "function" and instances as
+  -- "userdata". Behavior-stubs -> "function", other stubs -> "userdata".
+  rawset(S0, "typeof", function(v)
+    if is_stub(v) then
+      local nm = rawget(v, "__stubname")
+      if BEHAVIOR[nm] ~= nil then
+        return "function"
+      end
+      if string.sub(nm, 1, 5) == "game." or string.sub(nm, 1, 9) == "Instance." then
+        return "Instance"
+      end
+      return "userdata"
+    end
+    if realtype(v) == "table" then
+      -- Roblox datatype models produced by the stub layer
+      local mt = REALG.getmetatable(v)
+      if mt ~= nil and rawget(mt, "__name") ~= nil then
+        return rawget(mt, "__name")
+      end
+      if v.X ~= nil and v.Y ~= nil and v.Z ~= nil and v.Magnitude ~= nil and v.Unit ~= nil then
+        return "Vector3"
+      end
+      if v.X ~= nil and v.Y ~= nil and v.Magnitude ~= nil and v.Z == nil then
+        return "Vector2"
+      end
+    end
+    return REALG.typeof and REALG.typeof(v) or REALG.type(v)
+  end)
+  if __ENV_TRACE__ then
+    local __envn = 0
+    local __escf = function(s, lim)
+      local out = {}
+      for i = 1, math.min(lim or 60, #s) do
+        local by = string.byte(s, i)
+        out[i] = (by >= 32 and by < 127) and string.char(by) or ("\\" .. by)
+      end
+      return table.concat(out)
+    end
+    local __wrapf = function(name, realfn, fmt)
+      return function(...)
+        local a1, a2 = ...
+        -- skip our own __stubname machinery probes
+        if a2 == "__stubname" or a1 == "__stubname" then
+          return realfn(...)
+        end
+        __envn = __envn + 1
+        local r = { realfn(...) }
+        if __envn <= 400 then
+          local desc = {}
+          for i = 1, 2 do
+            local a = select(i, ...)
+            local ta = realtype(a)
+            if ta == "string" then
+              desc[i] = "\"" .. __escf(a, 40) .. "\""
+            elseif ta == "number" then
+              desc[i] = tostring(a)
+            else
+              desc[i] = ta .. (rawget(a or {}, "__stubname") and ("(" .. tostring(rawget(a, "__stubname")) .. ")") or "")
+            end
+          end
+          local rv = r[1]
+          local rdesc = realtype(rv)
+          if rdesc == "string" then
+            rdesc = "\"" .. __escf(rv, 40) .. "\""
+          elseif rdesc == "table" and rawget(rv or {}, "__stubname") then
+            rdesc = "stub(" .. tostring(rawget(rv, "__stubname")) .. ")"
+          end
+          print("[env] #" .. __envn .. " " .. name .. "(" .. table.concat(desc, ", ") .. ") -> " .. rdesc)
+        end
+        return table.unpack(r, 1, table.maxn(r) > 0 and table.maxn(r) or 1)
+      end
+    end
+    rawset(S0, "rawget", __wrapf("rawget", REALG.rawget))
+    rawset(S0, "getfenv", __wrapf("getfenv", REALG.getfenv))
+    rawset(S0, "getmetatable", __wrapf("getmetatable", REALG.getmetatable))
+  end
   rawset(S0, "loadstring", loadstring_log)
   rawset(S0, "type", function(v)
     if is_stub(v) then
+      local nm = rawget(v, "__stubname")
+      if BEHAVIOR[nm] ~= nil then
+        return "function"
+      end
       return "userdata"
     end
     return REALG.type(v)
@@ -1317,10 +1413,19 @@ if __UNPACK_PROBE__ then
           __bt_nread = (__bt_nread or 0) + 1
           __bt_seen = __bt_seen or {}
           __bt_seen[o] = true
+          __bt_readbuf = b
           if __bt_nread % 2000000 == 0 then
             local cnt = 0
             for _ in pairs(__bt_seen) do cnt = cnt + 1 end
             print("[btread] n=" .. __bt_nread .. " distinct=" .. cnt .. " cur=" .. o .. " dt=" .. string.format("%.1f", REALG.os.clock() - __t0))
+            if __BUF_DUMP__ then
+              local s = REALG.buffer.tostring(__bt_readbuf)
+              print("[hotbuf] atread=" .. __bt_nread .. " len=" .. #s)
+              for ci = 1, #s, 8192 do
+                print("\1@BUFCHUNK@\1" .. (9000000 + __bt_nread) .. "@" .. (ci - 1) .. "@\1" .. string.sub(s, ci, ci + 8191))
+              end
+              print("[bufdump] #" .. (9000000 + __bt_nread) .. " end")
+            end
           end
           return __bt_last_u32
         end
@@ -1328,6 +1433,20 @@ if __UNPACK_PROBE__ then
         __bufg[k2] = function(b, o)
           __bt_last_u8 = v2(b, o)
           return __bt_last_u8
+        end
+      elseif __BLOCK_TRACE__ and k2 == "readstring" then
+        __bufg[k2] = function(b, o, n)
+          local s = v2(b, o, n)
+          __bt_nrs = (__bt_nrs or 0) + 1
+          if __bt_nrs <= 120 then
+            local esc = {}
+            for i = 1, math.min(#s, 90) do
+              local by = string.byte(s, i)
+              esc[i] = (by >= 32 and by < 127) and string.char(by) or ("\\" .. by)
+            end
+            print("[rstr] #" .. __bt_nrs .. " off=" .. tostring(o) .. " n=" .. tostring(n) .. " -> " .. table.concat(esc))
+          end
+          return s
         end
       elseif __BLOCK_TRACE__ and k2 == "writeu32" then
         __bufg[k2] = function(b, o, val)
@@ -1405,6 +1524,7 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = head.replace("__FNV_TRACE__", "true" if os.environ.get("V151_FNV_TRACE") == "1" else "false")
         head = head.replace("__BUF_DUMP__", "true" if os.environ.get("V151_BUF_DUMP") == "1" else "false")
         head = head.replace("__STR_TRACE__", "true" if os.environ.get("V151_STR_TRACE") == "1" else "false")
+        head = head.replace("__ENV_TRACE__", "true" if os.environ.get("V151_ENV_TRACE") == "1" else "false")
         head = head.replace("__RETURN_RESULTS__", return_results)
         head = head.replace("__EXIT_AFTER_LOADS__", exit_after)
         head = head.replace("__SAMPLE_SIZE__", str(len(src)))
@@ -1422,6 +1542,7 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = head.replace("__FNV_TRACE__", "false")
         head = head.replace("__BUF_DUMP__", "false")
         head = head.replace("__STR_TRACE__", "false")
+        head = head.replace("__ENV_TRACE__", "false")
         head = head.replace("__RETURN_RESULTS__", return_results)
         head = head.replace("__EXIT_AFTER_LOADS__", "0")
         head = head.replace("__SAMPLE_SIZE__", str(len(src)))
