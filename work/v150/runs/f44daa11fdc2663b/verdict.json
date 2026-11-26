@@ -1,0 +1,30 @@
+{
+  "stem": "f44daa11fdc2663b",
+  "phase1": {
+    "exit": null,
+    "timed_out": true,
+    "seconds": 60.1,
+    "loadstrings": [],
+    "payload_bufs": [],
+    "envprobes": [],
+    "end": null
+  },
+  "phase1_artifacts": {},
+  "decode_pass": false,
+  "phase1_engine_fallback": {
+    "exit": 0,
+    "timed_out": false,
+    "seconds": 10.0,
+    "cdone": null,
+    "return": [
+      "1",
+      "nil"
+    ],
+    "payload_src": null,
+    "payload_buf": null,
+    "yn215_repeats": 394,
+    "call_log_lines": 149334
+  },
+  "decode_vehicle": "engine-capture-wall",
+  "verdict": "BOOT-WALL"
+}

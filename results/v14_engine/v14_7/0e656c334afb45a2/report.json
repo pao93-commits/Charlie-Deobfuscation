@@ -1,0 +1,933 @@
+{
+ "sample": "samples/v14_7/sample_v147_0e656c334afb45a2.lua",
+ "stem": "sample_v147_0e656c334afb45a2",
+ "engine_seconds": 1.3,
+ "run_status": "finished",
+ "result_kind": "loadstring_recovered",
+ "artifacts": {
+  "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau": {
+   "class": "chunk",
+   "bytes": 48084
+  },
+  "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.deobf.luau": {
+   "class": "trace",
+   "bytes": 767
+  },
+  "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua": {
+   "class": "loadstring_recovered",
+   "bytes": 48084
+  }
+ },
+ "intermediates": {
+  "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau": {
+   "class": "chunk",
+   "bytes": 48084
+  },
+  "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua": {
+   "class": "loadstring_recovered",
+   "bytes": 48084
+  }
+ },
+ "intermediates_note": "VM-tier intermediates (raw intercepted payload, not deobfuscated source) -- violations expected, not gated",
+ "rules": {
+  "files": [
+   "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+   "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.deobf.luau",
+   "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua"
+  ],
+  "errors": [
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TAMPER_JUNK_LOOP",
+    "severity": "error",
+    "desc": "while-true loop without break/return (junk-loop / anti-tamper signature)",
+    "line": 1,
+    "snippet": "opened at line 1"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "FMT_MINIFIED",
+    "severity": "error",
+    "desc": "minified line: 48084 chars, 3203 statement starters (beautified output required: one statement per line)",
+    "line": 1,
+    "snippet": "local R=...;return({wT=function(c,H)for T=46,136,90 do if T==136 then "
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TAMPER_JUNK_LOOP",
+    "severity": "error",
+    "desc": "while-true loop without break/return (junk-loop / anti-tamper signature)",
+    "line": 1,
+    "snippet": "opened at line 1"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "FMT_MINIFIED",
+    "severity": "error",
+    "desc": "minified line: 48084 chars, 3203 statement starters (beautified output required: one statement per line)",
+    "line": 1,
+    "snippet": "local R=...;return({wT=function(c,H)for T=46,136,90 do if T==136 then "
+   }
+  ],
+  "warnings": [
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "FMT_GIANT_LINE",
+    "severity": "warn",
+    "desc": "single line > 20000 chars (minified residue)",
+    "line": 1,
+    "snippet": "len=48084"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "C_SEMI_BLOCK",
+    "severity": "warn",
+    "desc": "trailing semicolon after call (stylistic; legal Luau)",
+    "line": 1,
+    "snippet": "Y,c,S,T,V,l;end}):F();"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "STUB_EMPTY_BODY",
+    "severity": "warn",
+    "desc": "empty function body (stub)",
+    "line": 1,
+    "snippet": "5;return c,H;end,BD=function(c)end,VD=function(c,H,T,l)if l~=84.0 then if H[44]="
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "STUB_EMPTY_BODY",
+    "severity": "warn",
+    "desc": "empty function body (stub)",
+    "line": 1,
+    "snippet": "lse;return l;end,OD=function(R)end,_T=function(R,c,H,T,l,Y,z,V,S,x,A)local v;for"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l, Y"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l, Y"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l, Y"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: R, R, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: R, R, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: R, R, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: R, R, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: R, R"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.chunk_48084_1548575097.luau",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: R, R, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.deobf.luau",
+    "rule": "RES_LOADSTRING",
+    "severity": "warn",
+    "desc": "loadstring/load residue",
+    "line": 9,
+    "snippet": "                  )\\nloadstring(response)()\\n"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "FMT_GIANT_LINE",
+    "severity": "warn",
+    "desc": "single line > 20000 chars (minified residue)",
+    "line": 1,
+    "snippet": "len=48084"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "C_SEMI_BLOCK",
+    "severity": "warn",
+    "desc": "trailing semicolon after call (stylistic; legal Luau)",
+    "line": 1,
+    "snippet": "Y,c,S,T,V,l;end}):F();"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "STUB_EMPTY_BODY",
+    "severity": "warn",
+    "desc": "empty function body (stub)",
+    "line": 1,
+    "snippet": "5;return c,H;end,BD=function(c)end,VD=function(c,H,T,l)if l~=84.0 then if H[44]="
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "STUB_EMPTY_BODY",
+    "severity": "warn",
+    "desc": "empty function body (stub)",
+    "line": 1,
+    "snippet": "lse;return l;end,OD=function(R)end,_T=function(R,c,H,T,l,Y,z,V,S,x,A)local v;for"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l, Y"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l, Y"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l, Y"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T, l"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: c, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: R, R, c"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: R, R, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: R, R, c, H"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: R, R, c, H, T"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: R, R"
+   },
+   {
+    "file": "/home/z/my-project/engine_tests/batch/v147_0e656c33/output/sample_v147_0e656c334afb45a2.loadstring_recovered.lua",
+    "rule": "TRICK_DUP_PARAM",
+    "severity": "warn",
+    "desc": "duplicate parameter (shadowing trick)",
+    "line": 1,
+    "snippet": "params: R, R, c"
+   }
+  ],
+  "ok": false
+ },
+ "ok": false
+}

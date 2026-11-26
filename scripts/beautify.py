@@ -13,7 +13,8 @@ import re
 import subprocess
 import sys
 
-AST = '/home/z/my-project/Charlie-Deobfuscation/bin/luau-ast'
+import os as _os
+AST = _os.environ.get('LUAU_AST') or '/home/z/my-project/Charlie-Deobfuscation/bin/luau-ast'
 
 
 def ast_json(path):

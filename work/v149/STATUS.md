@@ -1,13 +1,16 @@
 # v14.9 session status (this round)
 
-## Result: 7/7 corpus deobfuscated + boot-validated unattended; random-3 PASS
+## Result: 7/7 corpus deobfuscated + boot-validated + constant pools extracted; ALL 7 unattended PASS
 
 The v14.9 corpus has 7 samples, all in ONE structural family (decoded-VM:
 gsub/ASCII-85-ish bootstrap decoder -> buffer.fromstring -> loadstring of a
 "Luraph   " payload -> VM table with `:X()` entry -> outer chain
 `end)()(...);`). Every sample ran its full self-deobfuscation lifecycle
 unattended, and every VM boot + deserialization completed BOUNDED -- one full
-stage past the v14.8 verified boundary.
+stage past the v14.8 verified boundary. Head-to-toe completion (this session)
+added: 7/7 single-command unattended validation, per-sample lifecycle records,
+the deserialized program's constant pool for all 7 samples, and byte-exact
+storm determinism proof.
 
 ## Per-sample results (all unattended, bin/luau --codegen)
 
@@ -43,6 +46,11 @@ PASS = deob chunk captured + vm finished ok=true:
 - ab0cc948f848bf0c: PASS (deob 100,755B + boot ok)
 - e462eaaccbac09b0: PASS (deob 73,772B + boot ok)
 
+Extended head-to-toe: the SAME single-command validation was then run on the
+remaining four samples (2358f770, bd874ba3, 77dca396, 1d15a018) -- 7/7 PASS.
+Evidence: work/v149/run_evidence/<stem>_unattended.txt; per-sample lifecycle
+records: work/v149/sandbox_streams/<stem>_deob_lifecycle.txt.
+
 ## The runner fix that unlocked v14.9 (vs v14.8)
 
 v148_make_runner.py's deferred-entry path ended with `return nil`, which
@@ -65,11 +73,41 @@ says this is the documented junk-padding livelock, not real program work:
 - RSS flat (e462eaac: 23036 -> 23052 kB over a 95s window, 16 kB drift)
 - zero environment reads during the phase (missing-globals: pairs*/rawset*
   only, all pre-storm)
-- deterministic hot-method profiles across runs
+- deterministic hot-method profiles across runs -- PROVEN byte-exact: two
+  independent 560s runs both reached TOTAL #279000000 with IDENTICAL counts
+  (R=51060396 W=43908448 v=43579208, equal to the last digit);
+  work/v149/run_evidence/e462eaaccbac09b0_storm_determinism.txt
 Matches work/v148/STATUS.md "The storm" and the skills/deobf §13
 bounded-vs-infinite discrimination. Treating it as an environment defect
 would be wrong; going past it requires static devirtualization of the v14.9
 VM (separate engagement).
+
+## Deserialized program content: constant pools (head-to-toe addition)
+
+The boot deserializer reads the program's string constant pool through the
+VM's top-level methods (e.g. iC/J_/q_/fC returning string). With the new
+V149_DUMP_VMSTATE=1 knob, vm_traced logs every string return (capped, escaped)
+and the runner walks the VM table after boot. Findings:
+
+- work/v149/vm_constants/<stem>_constants.txt: 176-186 unique strings per
+  sample, in deserialize order, with utf8 decoding + hex for encoded blobs.
+- Content is REAL program vocabulary: Roblox APIs (WaitForChild, Instance,
+  Clone, Destroy, Folder, UIPadding, StarterPlayer, PostAsync,
+  DescendantAdded/Removing, HumanoidRigType, MouseBehavior, PartType...),
+  Lua stdlib names (string, gsub, next, getmetatable, buffer, bxor...),
+  debug-info keys (source, linedefined, isvararg), and Luraph's own
+  hook-wrapper template literal:
+  ` --[[%s]] return setfenv(function(...) return %s(...) end, setmetatable({ ["%s"] = ... }, { __index ...`.
+- 164 constants are COMMON to all 7 samples (shared program core); each
+  sample adds 7-15 unique constants -- its own API surface plus Luraph's
+  ENCODED strings: bit-packed Hangul-range sequences (e.g.
+  '데먼녤륩팜쑼웂') that the VM decodes at runtime, and random-looking
+  generated identifiers (JsUeec, PGerbdyMh, CuqJJxAI, tnsqRj).
+- Anti-tamper: 43 nested tables in the VM table are READONLY (assignment
+  raises 'attempt to modify a readonly table'); the capture pcall-skips them.
+- Runner fix during this work: esc_bytes had to be forward-declared -- the
+  read-capture inside vm_traced referenced it before definition, which raised
+  'attempt to call a nil value' mid-boot and aborted the deserialize.
 
 ## v14.9 vs v14.8 at a glance
 
@@ -87,6 +125,9 @@ VM (separate engagement).
 - scripts/v149_process_sample.py: one-shot run+extract per sample
 - scripts/v149_boot_check.py: boot-completion evidence capture
 - scripts/v149_unattended_check.py: single-command PASS/FAIL validation
+- scripts/v149_extract_constants.py: constant-pool extraction from vmstate runs
 - scripts/storm_monitor.sh: RSS sampling during a run
-- scripts/v148_make_runner.py: + __RETURN_RESULTS__ template knob
-  (V149_RETURN_RESULTS=1)
+- scripts/v148_make_runner.py: + __RETURN_RESULTS__ (V149_RETURN_RESULTS=1),
+  + __DUMP_VMSTATE__ (V149_DUMP_VMSTATE=1: nested-table function capture with
+  readonly-skip + top-level string-return capture + post-boot VM-table walk),
+  esc_bytes forward declaration fix

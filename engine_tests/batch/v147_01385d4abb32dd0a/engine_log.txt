@@ -1,0 +1,16 @@
+
+[*] obfuscator: Luraph v14.7 (detected, 1.00)
+[!] v14.x mapper found dispatch code but no closure makers; devirtualization capture may be incomplete
+[*] tracing /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_01385d4abb32dd0a/01385d4abb32dd0a.lua (run 1)...
+[*] constants decoded on request: calls=0 decoded=0 in 0.0s, 0 buffer patches
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_01385d4abb32dd0a/output/01385d4abb32dd0a.deobf.luau
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_01385d4abb32dd0a/output/01385d4abb32dd0a.protos.json
+/home/z/my-project/Charlie-Deobfuscation/deobf-engine/ir.py:182: SyntaxWarning: invalid escape sequence '\%'
+  return '"%s"' % "".join(chr(c) if 32 <= c < 127 and c not in (34, 92) else "\%d" % c for c in v)
+[*] devirt round 1: 0 functions (0 walked), 0 unlifted blocks, 0 new constant requests (0.3s)
+[*] devirtualizing (round 1)...
+[*]   0 functions, 0 unlifted blocks, 0 unstructured jumps, 0 new constant requests (0.0s)
+[!] v14.x lifter captured no liftable VM functions; falling back to the behavior trace
+[*] run status: finished
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_01385d4abb32dd0a/output/01385d4abb32dd0a.semantic.luau
+[*] static v14 lift resolved to bootstrap/runtime scaffolding; using compact trace-assisted payload reconstruction

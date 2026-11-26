@@ -17,7 +17,7 @@ import json
 import os
 import sys
 
-PRELUDE = "/home/z/my-project/Charlie-Deobfuscation/work/v150/js_prelude.luau"
+PRELUDE = "/tmp/charlie/work/v150/js_prelude.luau"
 
 
 def item_frags(lines, tbl):

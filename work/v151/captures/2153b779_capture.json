@@ -1,0 +1,18 @@
+{
+  "loadstrings": [
+    [
+      "1",
+      "97174",
+      "Luraph"
+    ]
+  ],
+  "payload_len": 97174,
+  "pbufs": [
+    [
+      "1",
+      "194767"
+    ]
+  ],
+  "pbuf_len": 194767,
+  "pbuf_file": "work/v151/captures/2153b779_pbuf.bin"
+}

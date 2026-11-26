@@ -1,0 +1,27 @@
+{
+ "sample": "samples/v14_7/01385d4abb32dd0a.lua",
+ "stem": "01385d4abb32dd0a",
+ "engine_seconds": 1.0,
+ "run_status": "finished",
+ "result_kind": "semantic",
+ "artifacts": {
+  "/home/z/my-project/engine_tests/batch/v147_01385d4abb32dd0a/output/01385d4abb32dd0a.deobf.luau": {
+   "class": "trace",
+   "bytes": 1107
+  },
+  "/home/z/my-project/engine_tests/batch/v147_01385d4abb32dd0a/output/01385d4abb32dd0a.semantic.luau": {
+   "class": "semantic",
+   "bytes": 36
+  }
+ },
+ "intermediates": {},
+ "rules": {
+  "files": [
+   "/home/z/my-project/engine_tests/batch/v147_01385d4abb32dd0a/output/01385d4abb32dd0a.semantic.luau"
+  ],
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "ok": true
+}
