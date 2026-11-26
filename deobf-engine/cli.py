@@ -132,9 +132,9 @@ class Job:
         return str(p)
 
     def credit_header(self) -> str:
-        # No credit header in any output (removed per spec); --no-credit kept
-        # for CLI compatibility.
-        return ""
+        if self.args.no_credit:
+            return ""
+        return f"-- Devirtualized with Luraph v{self.args.engine_resolved} engine\n\n"
 
 
 def parser() -> argparse.ArgumentParser:

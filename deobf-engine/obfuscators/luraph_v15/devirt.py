@@ -1334,6 +1334,16 @@ class ProtoLifter:
                 if lib is not None:
                     # a whole library as a value (`R[a] = string`, Hardcode Globals)
                     return Global(lib)
+                scalar_array = (
+                    set(v.h) == set(range(1, len(v.h) + 1))
+                    and all(type(x) in (bool, int, float, bytes) for x in v.h.values())
+                )
+                if v.tid is None or scalar_array:
+                    keys = sorted(v.h, key=lambda k: (not isinstance(k, int), repr(k)))
+                    seq = keys == list(range(1, len(keys) + 1))
+                    items = [(None if seq else self.as_expr(k), self.value_of(v.h[k]))
+                             for k in keys]
+                    return S.NewTable(items)
                 raise Unsupported("storing a non-empty VM table into a register")
             return S.NewTable()
         return self.as_expr(v)

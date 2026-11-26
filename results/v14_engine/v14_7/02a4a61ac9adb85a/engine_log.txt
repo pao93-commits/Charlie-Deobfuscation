@@ -1,0 +1,15 @@
+[*] obfuscator: Luraph v14.7
+[*] tracing /home/z/my-project/engine_tests/batch/v147_02a4a61a/02a4a61ac9adb85a.lua (run 1)...
+[*] v14.x allocation fingerprint diverged; re-running once with lenient probe allocations
+[*] tracing /home/z/my-project/engine_tests/batch/v147_02a4a61a/02a4a61ac9adb85a.lua (run 2)...
+[*] constants decoded on request: calls=0 decoded=0 in 0.0s, 0 buffer patches
+[+] wrote /home/z/my-project/engine_tests/batch/v147_02a4a61a/output/02a4a61ac9adb85a.deobf.luau
+[+] wrote /home/z/my-project/engine_tests/batch/v147_02a4a61a/output/02a4a61ac9adb85a.protos.json
+/home/z/my-project/Charlie-Deobfuscation/deobf-engine/ir.py:182: SyntaxWarning: invalid escape sequence '\%'
+  return '"%s"' % "".join(chr(c) if 32 <= c < 127 and c not in (34, 92) else "\%d" % c for c in v)
+[*] devirt round 1: 0 functions (0 walked), 0 unlifted blocks, 0 new constant requests (0.3s)
+[*] devirtualizing (round 1)...
+[*]   0 functions, 0 unlifted blocks, 0 unstructured jumps, 0 new constant requests (0.0s)
+[!] v14.x lifter captured no liftable VM functions; falling back to the behavior trace
+[*] run status: script error: Script:3: attempt to index nil with number
+[!] devirtualization produced no source; returning behaviour trace because --trace-fallback was requested

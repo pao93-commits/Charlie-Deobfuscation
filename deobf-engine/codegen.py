@@ -10,6 +10,7 @@ Expression cleanup and Luau rendering for the devirtualizer.
 """
 import math
 import re
+import sys
 import unicodedata
 
 import luasym as S
@@ -1221,6 +1222,10 @@ def simplify_blocks(blocks, D):
             b.cond = conv(b.cond, D)
         if b.kind == "ret" and b.values is not None:
             b.values = conv_multi(b.values, D)
+    if len(blocks) > 50000:
+        print("[!] skipping block simplification for large CFG (%d blocks)" % len(blocks),
+              file=sys.stderr)
+        return
     for i in range(12):
         if i >= 3:
             # only continue while constant folding opens up more folding
@@ -1248,9 +1253,10 @@ def simplify_blocks(blocks, D):
             changed |= fold_tables(b)
         live_out = liveness(blocks)
         opened = open_registers(blocks)
+        tu = count_temp_uses(blocks)
         for b in blocks.values():
             copy_propagate(b, live_out[b.id], opened[b.id])
-            simplify_block(b, live_out[b.id], count_temp_uses(blocks), opened[b.id])
+            simplify_block(b, live_out[b.id], tu, opened[b.id])
         if not changed:
             break
 

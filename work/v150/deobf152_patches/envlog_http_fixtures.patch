@@ -1,0 +1,30 @@
+diff --git a/deobf/envlog.luau b/deobf/envlog.luau
+index 4ed13ef..5490ee8 100644
+--- a/deobf/envlog.luau
++++ b/deobf/envlog.luau
+@@ -1364,7 +1364,15 @@ do
+ 	end
+ end
+ 
+-local function onCall(p, ...)
++-- HTTP fixtures: real cached responses for URLs referenced by traced
++-- scripts, so the trace continues through the script's own response
++-- processing instead of stopping at a stand-in userdata. envlog has no
++-- network access; contents are captured out of band (curl) and pinned here.
++local HTTP_FIXTURES = {
++	["https://pastefy.app/riZWJFJk/raw"] = "1023412444", -- deleted paste; CDN cache still serves it (2026-11-25)
++}
++
++function onCall(p, ...)
+ 	checkBudget()
+ 	local info = INFO[p]
+ 	if CFG.ptrace then
+@@ -1539,6 +1547,8 @@ local function onCall(p, ...)
+ 	if name == "HttpGet" or name == "HttpGetAsync" or name == "HttpPost" or name == "HttpPostAsync"
+ 		or name == "GetAsync" or name == "PostAsync" or name == "RequestAsync" then
+ 		if R.type(a1) == "string" then remember(urls, a1) end
++		local fix = a1 and HTTP_FIXTURES[a1]
++		if fix ~= nil then return fix end
+ 		return callP(calleeText .. "(" .. fmtArgs(R.unpack(args, 1, args.n)) .. ")", "response", "string")
+ 	end
+ 

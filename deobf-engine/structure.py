@@ -155,6 +155,11 @@ def merge_equivalent(entry, blocks, D):
     different overlays produce copies that only converge later. Left alone,
     such copies make loops irreducible (a second entry into the body).
     Runs on the raw per-instruction CFG, where copies line up one to one."""
+    if len(blocks) > 5000:
+        print("[!] skipping equivalent-block merge for large CFG (%d blocks)" % len(blocks),
+              file=sys.stderr)
+        return entry, False
+
     def text(b):
         # the same instruction only: identical statements at different pcs are
         # the source's own repetition (merging them makes shared tails)
@@ -235,7 +240,7 @@ def merge_equivalent(entry, blocks, D):
         for bid in list(blocks):
             if rep[bid] != bid:
                 del blocks[bid]
-        seen = set()
+        seen = {}
         for b in blocks.values():
             b.succ = [rep[s] for s in b.succ]
             if rmap:
@@ -246,13 +251,33 @@ def merge_equivalent(entry, blocks, D):
 
 def thread_empty(entry, blocks):
     """Skip empty goto blocks (dispatcher hops, NOPs); merge straight-line chains."""
-    def target(bid, seen=None):
-        seen = seen or set()
-        b = blocks[bid]
-        while b.kind == "goto" and not b.stmts and b.succ[0] not in seen and b.id != b.succ[0]:
-            seen.add(b.id)
-            b = blocks[b.succ[0]]
-        return b.id
+    targets = {}
+
+    def target(bid):
+        if bid in targets:
+            return targets[bid]
+        path = []
+        seen = {}
+        cur = bid
+        while True:
+            if cur in targets:
+                result = targets[cur]
+                break
+            b = blocks[cur]
+            if b.kind != "goto" or b.stmts or b.id == b.succ[0]:
+                result = b.id
+                break
+            if b.succ[0] in seen:
+                result = b.id
+                for node in path[:seen[b.succ[0]]]:
+                    targets[node] = result
+                return result
+            seen[cur] = len(path)
+            path.append(cur)
+            cur = b.succ[0]
+        for node in path:
+            targets[node] = result
+        return result
     entry = target(entry)
     for b in blocks.values():
         b.succ = [target(s) for s in b.succ]
@@ -267,21 +292,25 @@ def thread_empty(entry, blocks):
         if bid not in reach:
             del blocks[bid]
     recompute_preds(blocks)
-    # merge a goto into its single-predecessor successor
-    changed = True
-    while changed:
-        changed = False
-        for b in list(blocks.values()):
-            if b.id not in blocks or b.kind != "goto":
-                continue
+    # Merge straight-line chains with local predecessor updates; rebuilding
+    # every predecessor list after each removed block is quadratic on large CFGs.
+    preds = {bid: set(b.preds) for bid, b in blocks.items()}
+    for bid in [b.id for b in blocks.values() if b.kind == "goto"]:
+        b = blocks.get(bid)
+        while b is not None and b.kind == "goto":
             s = blocks[b.succ[0]]
-            if s.id == b.id or len(s.preds) != 1 or s.id == entry:
-                continue
+            if s.id == b.id or len(preds[s.id]) != 1 or s.id == entry:
+                break
+            old_succ = s.succ
             b.stmts += s.stmts
             b.kind, b.cond, b.succ, b.values, b.error = s.kind, s.cond, s.succ, s.values, s.error
             del blocks[s.id]
-            recompute_preds(blocks)
-            changed = True
+            del preds[s.id]
+            for target_id in old_succ:
+                if target_id in preds:
+                    preds[target_id].discard(s.id)
+                    preds[target_id].add(b.id)
+    recompute_preds(blocks)
     return entry
 
 

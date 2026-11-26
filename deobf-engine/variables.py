@@ -17,6 +17,7 @@ variables. Here:
 """
 import codegen as CG
 import structure as ST
+from collections import deque
 from luasym import Reg, Const, Pseudo, ClosureExpr, LTable, Global
 
 
@@ -223,20 +224,24 @@ def webs(entry, blocks):
 
     IN = {bid: {} for bid in blocks}
     OUT = {bid: {} for bid in blocks}
-    changed = True
-    while changed:
-        changed = False
-        for bid in order:
-            inn = {}
-            for p in preds[bid]:
-                for r, ds in OUT[p].items():
-                    cur = inn.get(r)
-                    inn[r] = ds if cur is None else (cur | ds)
-            IN[bid] = inn
-            out = transfer(bid, inn)
-            if out != OUT[bid]:
-                OUT[bid] = out
-                changed = True
+    work = deque(order)
+    queued = set(order)
+    while work:
+        bid = work.popleft()
+        queued.remove(bid)
+        inn = {}
+        for p in preds[bid]:
+            for r, ds in OUT[p].items():
+                cur = inn.get(r)
+                inn[r] = ds if cur is None else (cur | ds)
+        IN[bid] = inn
+        out = transfer(bid, inn)
+        if out != OUT[bid]:
+            OUT[bid] = out
+            for succ in blocks[bid].succ:
+                if succ in blocks and succ not in queued:
+                    work.append(succ)
+                    queued.add(succ)
     uf = UF()
     use_web = {}
     def_web = {}

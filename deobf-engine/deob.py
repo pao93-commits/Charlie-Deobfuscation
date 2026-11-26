@@ -68,6 +68,36 @@ def maybe_reexec_pypy(args):
     sys.exit(subprocess.call([pypy, os.path.abspath(__file__)] + sys.argv[1:]))
 
 
+class _PluginParser:
+    """Wraps the parser for plugin add_arguments(): groups with the same title
+    share one real group, and options that are already registered are skipped
+    (the three v14 engines take the same --no-hooks/--max-runs/--devirt-rounds
+    flags; argparse rejects duplicates)."""
+
+    def __init__(self, ap):
+        self._ap = ap
+        self._groups = {}
+        self._seen = set()
+
+    def add_argument_group(self, title):
+        if title in self._groups:
+            return self._groups[title]
+        g = self._ap.add_argument_group(title)
+        guard = self
+
+        class _Group:
+            def add_argument(self, *a, **kw):
+                opts = [o for o in a if str(o).startswith("-")]
+                if opts and any(o in guard._seen for o in opts):
+                    return None
+                act = g.add_argument(*a, **kw)
+                guard._seen.update(o for o in a if str(o).startswith("-"))
+                return act
+
+        self._groups[title] = _Group()
+        return self._groups[title]
+
+
 def parser():
     ap = argparse.ArgumentParser(description="Deobfuscate a protected Roblox Luau script.")
     ap.add_argument("input")
@@ -99,6 +129,9 @@ def parser():
     ap.add_argument("--studio-wait", type=int, default=600, help="seconds to wait for Studio per run")
     ap.add_argument("--no-devirt", action="store_true",
                     help="fast: skip lifting VM bytecode; the output is the behaviour trace only")
+    ap.add_argument("--trace-fallback", action="store_true",
+                    help="when devirtualization produces no source, return the behaviour trace "
+                         "instead of failing (the drivers offer this in their error messages)")
     ap.add_argument("--devirt", action="store_true", help=argparse.SUPPRESS)   # the default now
     ap.add_argument("--debug", action="store_true",
                     help="write every intermediate file to the output folder (trace *.deobf.luau, "
@@ -106,8 +139,9 @@ def parser():
     ap.add_argument("--pypy", action="store_true",
                     help="run under PyPy even for a small script (default: only above %d bytes)" % PYPY_MIN_SIZE)
     ap.add_argument("--no-pypy", action="store_true", help="never switch to PyPy")
+    guard = _PluginParser(ap)
     for p in obfuscators.PLUGINS:
-        p.add_arguments(ap)
+        p.add_arguments(guard)
     return ap
 
 

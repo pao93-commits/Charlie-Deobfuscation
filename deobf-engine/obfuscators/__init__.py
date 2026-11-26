@@ -15,10 +15,10 @@ from obfuscators.ironbrew1 import Ironbrew1
 from obfuscators.generic import Generic
 
 PLUGINS = [
-    LuraphV15(),
     LuraphV147(),
     LuraphV148(),
     LuraphV149(),
+    LuraphV15(),
     Ironbrew1(),
     Generic(),      # fallback: behaviour trace only
 ]

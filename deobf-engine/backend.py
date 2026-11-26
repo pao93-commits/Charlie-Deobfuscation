@@ -118,6 +118,7 @@ def run_big_stack(fn, *a):
         except BaseException as ex:  # noqa: BLE001
             res["e"] = ex
     t = threading.Thread(target=target)
+    t.daemon = True
     t.start()
     t.join()
     if "e" in res:

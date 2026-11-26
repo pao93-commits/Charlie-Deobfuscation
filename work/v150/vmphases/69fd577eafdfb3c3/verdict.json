@@ -1,0 +1,51 @@
+{
+  "stem": "69fd577eafdfb3c3",
+  "phase1": {
+    "exit": 0,
+    "timed_out": false,
+    "seconds": 1.5,
+    "loadstrings": [
+      [
+        "1",
+        "168924",
+        "Luraph"
+      ]
+    ],
+    "payload_bufs": [
+      [
+        "1",
+        "803882"
+      ]
+    ],
+    "envprobes": [],
+    "end": [
+      "false",
+      "[string \"Luraph\"]:1: attempt to index nil with 'new'"
+    ]
+  },
+  "phase1_artifacts": {
+    "payload_src_hex_len": 168924,
+    "bytecode_hex_len": 803882
+  },
+  "decode_pass": true,
+  "phase2": {
+    "exit": 0,
+    "timed_out": false,
+    "seconds": 0.3,
+    "chain": {
+      "CAP1-BEGIN": 1,
+      "CAP1-END-STRINGS": 147697,
+      "CAP1-TRACE": 147716,
+      "CAP1-END-TRACE": 147729,
+      "HARNESS-DONE": 147745
+    },
+    "order_ok": true,
+    "return": [
+      "1",
+      "<function>"
+    ],
+    "runerr": null
+  },
+  "boot_pass": true,
+  "verdict": "BOOT-PASS"
+}

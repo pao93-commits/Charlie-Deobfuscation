@@ -1,0 +1,40 @@
+{
+  "stem": "58e9c396dc40ddaf",
+  "phase1": {
+    "exit": 0,
+    "timed_out": false,
+    "seconds": 0.2,
+    "loadstrings": [],
+    "payload_bufs": [],
+    "envprobes": [
+      "islclosure",
+      "iscclosure"
+    ],
+    "end": [
+      "false",
+      "sample:3: attempt to call a nil value"
+    ]
+  },
+  "phase1_artifacts": {},
+  "decode_pass": false,
+  "phase1_engine_fallback": {
+    "exit": 0,
+    "timed_out": false,
+    "seconds": 8.7,
+    "cdone": [
+      "false",
+      "s#72",
+      "73254"
+    ],
+    "return": [
+      "1",
+      "nil"
+    ],
+    "payload_src": null,
+    "payload_buf": null,
+    "yn215_repeats": 0,
+    "call_log_lines": 146458
+  },
+  "decode_vehicle": "engine-capture-wall",
+  "verdict": "BOOT-WALL"
+}

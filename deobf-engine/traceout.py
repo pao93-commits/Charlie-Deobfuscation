@@ -30,12 +30,10 @@ def take_strings(body):
 
 
 def header(input_path, notes=()):
-    h = (
-         "-- source: %s\n"
-         "-- yeah this ran at runtime and its gonna be shit\n"
-         "-- not gonna be full \n"
-         % os.path.basename(input_path))
-    return h + "".join("-- %s\n" % n for n in notes)
+    """No banner by default: result files are the payload source, not
+    diagnostics (the old credit/joke lines are gone; --raw still captures the
+    full run log separately). Notes go to stderr, not into the file."""
+    return ""
 
 
 def render(text, args, preamble=True):

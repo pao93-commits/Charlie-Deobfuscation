@@ -31,7 +31,7 @@ class LuraphV149(Obfuscator):
             return 0.42
         return 0.0
 
-    def _add_arguments_impl(self, ap):
+    def add_arguments(self, ap):
         g = ap.add_argument_group("Luraph v14.9")
         g.add_argument("--no-hooks", action="store_true",
                        help="do not instrument VM functions (no anti-tamper trap attribution, no lifting)")
@@ -54,15 +54,3 @@ def restore_header_newline(source):
     if m and source[m.end():m.end() + 1] not in ("", "\n", "\r"):
         return source[:m.end()] + "\n" + source[m.end():].lstrip(" \t")
     return source
-
-
-def _tolerant_add_arguments(self, ap):
-    """Register plugin options, skipping any another plugin already added
-    (all Luraph plugins share --no-hooks/--max-runs/--devirt-rounds)."""
-    import argparse as _ap
-    try:
-        self._add_arguments_impl(ap)
-    except _ap.ArgumentError:
-        pass
-
-LuraphV149.add_arguments = _tolerant_add_arguments

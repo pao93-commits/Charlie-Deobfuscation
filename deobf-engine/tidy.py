@@ -203,11 +203,9 @@ def preamble_plan(lines):
         m = GETSERVICE.match(lines[a])
         if re.search(r"\b%s\b" % m.group(1), rest):
             kept.append(lines[a])
-    removed = sum(b - a for a, b in drop) - len(kept)
-    note = ["removed at so its gonna be shit osrry!"]
     comments = [lines[i] for a, b in drop for i in range(a, b) if lines[i].startswith("-- ")
                 and not lines[i].startswith("-- [envlog]")]
-    return head, end, comments + note + kept
+    return head, end, comments + kept
 
 
 # ---------------------------------------------------------------------------
@@ -219,6 +217,34 @@ UI_OBJ = re.compile(r'^\t*local (\w+) = [\w.]+:(\w+)\(\{(?:\n\t*| )Title = "([^"
 LOADLIB = re.compile(r'^\t*local (result\d*) = loadstring\((\w+)\)\(\)$', re.M)
 SKIP_URL_PARTS = {"raw", "refs", "heads", "main", "master", "releases", "latest", "download", "blob",
                   "source", "src", "dist", "lua", "luau", "txt", "init", "loader", "script", "api"}
+
+# generic local names the trace renderer falls back to when it cannot infer
+# one (result7, arg2, fn3, ...): these are safe to rename from context
+GENERIC_VAR = re.compile(r"^(?:result|arg|value|fn|func|helper|thread|conn|v|tbl)\d*$")
+
+# name a generic local after the call that made it (functions included:
+# Connect handlers -> connection, task.spawn/coroutine -> thread, and the
+# child/service/URL finds name themselves)
+CALL_NAME_RULES = [
+    (re.compile(r'^\t*local (\w+) = [\w.]+(?:\.|:)GetService\("(\w+)"\)$', re.M),
+     lambda m: m.group(2)),
+    (re.compile(r'^\t*local (\w+) = [\w.]+:(?:WaitForChild|FindFirstChild|FindFirstAncestor)\("([^"\n]+)"\)$', re.M),
+     lambda m: re.sub(r"\W", "", m.group(2)) or None),
+    (re.compile(r'^\t*local (\w+) = [\w.]+:(?:FindFirstChildOfClass|FindFirstChildWhichIsA|'
+                r'FindFirstAncestorOfClass|FindFirstAncestorWhichIsA)\("(\w+)"\)$', re.M),
+     lambda m: m.group(2)),
+    (re.compile(r'^\t*local (\w+) = [\w.]+(?:\.|:)HttpGet(?:Async)?\("([^"]+)"\)$', re.M),
+     lambda m: lib_name(m.group(2))),
+    (re.compile(r'^\t*local (\w+) = (?:task\.(?:spawn|defer)|coroutine\.(?:wrap|create|resume))\(', re.M),
+     lambda m: "thread"),
+    (re.compile(r'^\t*local (\w+) = [\w.]+:(?:Connect|Once|ConnectParallel)\(', re.M),
+     lambda m: "connection"),
+    (re.compile(r'^\t*local (\w+) = [\w.]+:FireServer\(|^\t*local (\w+) = [\w.]+:InvokeServer\(', re.M),
+     lambda m: "response"),
+]
+# some rules offer two spellings (var captured in group 1 or 2)
+def _rule_var(m):
+    return next((g for g in m.groups() if g), None)
 
 
 def lib_name(url):
@@ -244,18 +270,35 @@ def name_instances(text):
         names.setdefault(nm.group(1), []).append((nm.start(), nm.group(2)))
     for m in NEW_INST.finditer(text):
         var, cls = m.group(1), m.group(2)
-        if not re.fullmatch(re.escape(cls) + r"\d*", var):
-            continue  # already named from context
+        # an instance var is renameable when it is the class + counter, or a
+        # generic fallback name (result1, arg2, ...)
+        if not re.fullmatch(re.escape(cls) + r"\d*", var) and not GENERIC_VAR.fullmatch(var):
+            continue
         sets = names.get(var, [])
         k = bisect.bisect_left(sets, (m.end(), ""))
-        if k == len(sets):
-            continue
-        base = re.sub(r"\W", "", sets[k][1])
-        if not base or base[0].isdigit() or base in RESERVED:
-            continue
-        new = namer.fresh(base)
-        if new:
-            mapping[var] = new
+        base = None
+        if k < len(sets):
+            base = re.sub(r"\W", "", sets[k][1])
+            if not base or base[0].isdigit() or base in RESERVED:
+                base = None
+        if base is None and GENERIC_VAR.fullmatch(var):
+            base = cls          # no .Name assignment: the class name is Roblox's default
+        if base:
+            new = namer.fresh(base)
+            if new:
+                mapping[var] = new
+    # generic locals named after the call that made them (services, child
+    # finds, HttpGet libraries, threads, connections, remote responses)
+    for pat, base_of in CALL_NAME_RULES:
+        for m in pat.finditer(text):
+            var = _rule_var(m)
+            if not var or not GENERIC_VAR.fullmatch(var):
+                continue
+            base = base_of(m)
+            if base:
+                new = namer.fresh(base)
+                if new:
+                    mapping[var] = new
     # UI library objects: `local Tab3 = Window:Tab({ Title = "Auto Farm" ...` -> AutoFarmTab
     for m in UI_OBJ.finditer(text):
         var, kind, title = m.group(1), m.group(2), m.group(3)
@@ -440,8 +483,6 @@ def tidy(text, preamble=True, fold_code=True):
     body = name_instances(body)
     stats = {}
     body = fold.fold(body, stats) if fold_code else fold.strip_markers(body)
-    if stats.get("helpers") or stats.get("loops"):
-        body = ("-- yeah this is gonna be shit ig")
     body = unwrap_parens(body)
     body = hoist_repeats(body)
     body = trim_params(body)

@@ -54,8 +54,8 @@ class Job:
         self.obfuscator = obfuscator
 
     def credit_header(self):
-        """First lines of a result file. Intentionally empty: outputs carry no
-        "deobfuscated/devirtualized by ..." credit header (removed per spec)."""
+        """First lines of a result file: none. Credit/ad banners removed --
+        result files contain only recovered source."""
         return ""
 
     @property

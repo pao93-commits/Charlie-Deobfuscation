@@ -22,29 +22,16 @@ import traceout as trace
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAX_RERUNS = 12
 SPIN_CHECKS = 24    # watchdog checks (2^20 VM steps each) without environment access = endless loop
+V14_SPIN_FLOOR = 900  # v14.x decode phases are bounded but long (hundreds of millions of
+                      # VM steps); 24 checks killed them mid-decode as "endless loop"
 
 
 def patch_spin(src):
     """Spin watchdog (envlog's --cfg spin): every VM dispatch loop head counts
     steps in __SPIN.n and calls __SPIN.f() every __SPIN.step of them. Table
-    operations only, plus that rare call (no locals: see patch_entries).
-
-    Covers every dispatch-head shape seen corpus-wide:
-      while true do t=k[i];            register VM dispatch (v14.7 outer VM)
-      while true do a,b=s:mth(...);    method-call dispatch (v14.8/14.9 payload)
-      while true do a,b=mod.fn(...);   index-call dispatch
-      while true do if c then ...      condition-first dispatch head
-    The storm loops are all condition-first or method-call heads: without the
-    broadened patterns they never abort internally and the run is killed by
-    the external timeout with every artifact lost."""
-    pats = (
-        r"while true do (?:local )?[A-Za-z_]+(?:,[A-Za-z_]+)*=\s*\(?[A-Za-z_]+\[[A-Za-z_]+\]\)?;",
-        r"while true do (?:local )?[A-Za-z_]+(?:,[A-Za-z_]+)*=\s*[A-Za-z_][\w.]*:[A-Za-z_]\w*\(",
-        r"while true do (?:local )?[A-Za-z_]+(?:,[A-Za-z_]+)*=\s*[A-Za-z_][\w.]*\.[A-Za-z_]\w*\(",
-        r"while true do if\b",
-    )
-    big = re.compile("|".join("(?:%s)" % p for p in pats))
-    return big.sub(lambda m: m.group(0) + "__SPIN.n=__SPIN.n+1;if __SPIN.n>=__SPIN.step then __SPIN.f()end;", src)
+    operations only, plus that rare call (no locals: see patch_entries)."""
+    return re.sub(r"while true do (?:local )?[A-Za-z_]+(?:,[A-Za-z_]+)*=\s*\(?[A-Za-z_]+\[[A-Za-z_]+\]\)?;",
+                  lambda m: m.group(0) + "__SPIN.n=__SPIN.n+1;if __SPIN.n>=__SPIN.step then __SPIN.f()end;", src)
 
 
 def patch_chunk(src, tmpdir):
@@ -470,18 +457,17 @@ def _v14_scaffold_score(text):
     caller_regs = text.count("the caller's registers")
     runtime = text.count("luraph_runtime")
     handlers = text.count("handlers[")
-    state_branches = len(re.findall(r"\b(?:if|elseif)\s+state\s*==", text))
-    dense_table = len(re.findall(r"^\s*\[\d+\]\s*=", text, re.M))
+    state_branches = len(re.findall(r"\\b(?:if|elseif)\\s+state\\s*==", text))
+    dense_table = len(re.findall(r"^\\s*\\[\\d+\\]\\s*=", text, re.M))
     score += min(80, caller_regs * 5)
-    score += min(18, runtime)
+    score += min(60, runtime * 2)
     score += min(40, handlers * 2)
     score += min(30, state_branches // 3)
     if dense_table >= 200:
         score += 30
     if "local ... = ..." in text:
         score += 40
-    if ("unresolved Luraph runtime helper" in text and runtime >= 6 and
-            (caller_regs or handlers or state_branches >= 6 or dense_table >= 200)):
+    if "unresolved Luraph runtime helper" in text and runtime >= 6:
         score += 20
     return score
 
@@ -537,7 +523,6 @@ def devirtualize(job, ppath, dpath, cfg, rerun, chunk_paths=(), live=None):
     requested = set()
     last_bufs = ""
     text = None
-    stats = {"functions": 0, "errors": 0, "fallbacks": 0}
     rounds = args.devirt_rounds
     # Intermediate rounds only need the constant requests and decrypted
     # strings, which come from walking each function: they skip the
@@ -562,14 +547,10 @@ def devirtualize(job, ppath, dpath, cfg, rerun, chunk_paths=(), live=None):
             if os.environ.get("DEVIRT_REQS"):
                 for rq in sorted(new):
                     print("[*]     request %s" % rq, file=sys.stderr)
-            if not new and stats.get("errors", 0):
-                if os.environ.get("DEVIRT_STRICT"):
-                    print("[!] v14.x quick walk has %d unresolved VM state(s); strict mode refuses partial output"
-                          % stats["errors"], file=sys.stderr)
-                    return False
-                print("[*] v14.x quick walk has %d unresolved VM state(s); continuing with partial full lift"
+            if (not new and stats.get("errors", 0) and not os.environ.get("DEVIRT_V14_PARTIAL")):
+                print("[!] v14.x quick walk has %d unresolved VM state(s); skipping expensive partial structuring"
                       % stats["errors"], file=sys.stderr)
-                full = True
+                return False
             if (not new and devirt.same_patches(last_bufs, bufs)) or rnd == rounds:
                 full = True
         if full:
@@ -660,16 +641,6 @@ def devirtualize(job, ppath, dpath, cfg, rerun, chunk_paths=(), live=None):
             break
         with open(ppath, "w", encoding="utf-8", newline="\n") as f:
             f.write(m.group(1))
-    if text is None:
-        print("[*] constant recovery stopped before a full lift; attempting best-effort partial lift",
-              file=sys.stderr)
-        try:
-            text, stats, _, _ = devirt.run_big_stack(
-                devirt.lift_program, job.source_path, ppath, chunk_paths, None)
-        except Exception as ex:
-            print("[!] best-effort partial lift failed: %s: %s" % (type(ex).__name__, ex),
-                  file=sys.stderr)
-
     finished = devirt.finish_text(text or "").strip()
     # The selected proto may be the v14 Roblox anti-analysis fingerprint.
     # Strip only the strongly-recognized probe suite; if nothing remains, this
@@ -685,11 +656,6 @@ def devirtualize(job, ppath, dpath, cfg, rerun, chunk_paths=(), live=None):
         print("[!] refusing v14 static output: selected root is still Luraph VM/bootstrap scaffolding",
               file=sys.stderr)
         return False
-    unresolved = stats.get("errors", 0) if isinstance(stats, dict) else 0
-    if unresolved:
-        finished = ("-- PARTIAL RECOVERY: %d unresolved VM state(s) remain\n"
-                    "-- Recovered regions below are static devirtualization output; unresolved paths were not guessed.\n\n"
-                    % unresolved) + finished
     header = job.credit_header()
     job.write(dpath, header + finished + "\n")
     return True
@@ -726,8 +692,11 @@ def run(job):
     lenient_alloc = False
     for attempt in range(1, args.max_runs + 1):
         # (same keys as harness.base_cfg, in the order the harness always had)
+        # heartbeat=None disables harness.run_once's 20s stall kill: the v14.x
+        # decode phase is minutes of pure VM CPU that emits no statements, so
+        # no heartbeat can flow -- the hard --timeout remains the bound.
         cfg = {"time_budget": args.budget, "dump_strings": args.strings, "executor": args.executor,
-               "skip_protos": skip}
+               "skip_protos": skip, "heartbeat": None}
         if args.input_text is not None:
             cfg["input_text"] = args.input_text
         if args.no_fold:
@@ -744,7 +713,7 @@ def run(job):
             cfg["v14_lenient_create"] = True
         harness.user_cfg(args, cfg)
         if spin:
-            cfg["spin"] = SPIN_CHECKS
+            cfg["spin"] = max(SPIN_CHECKS, V14_SPIN_FLOOR)
         print("[*] tracing %s (run %d)..." % (job.input, attempt), file=sys.stderr)
         body, err = runner.run(patched, cfg, chunks)
         if body is None and not spin and err.startswith("timed out") and not bridge:
@@ -754,7 +723,7 @@ def run(job):
             spin = True
             patched = patch_spin(patched)
             chunks = {k: patch_spin(v) for k, v in chunks.items()}
-            cfg["spin"] = SPIN_CHECKS
+            cfg["spin"] = max(SPIN_CHECKS, V14_SPIN_FLOOR)
             body, err = runner.run(patched, cfg, chunks)
         if body is None:
             harness.save_raw(args.raw)
@@ -926,12 +895,7 @@ def run(job):
             if not isinstance(src, str) or not src.strip():
                 continue
             rpath = job.path(".loadstring_recovered.lua")
-            banner = (
-                "-- Recovered from runtime-intercepted loadstring()\n"
-                "-- source: %s | chunk: %s | bytes: %d\n\n"
-                % (job.input, key, len(src.encode("latin-1", errors="replace")))
-            )
-            job.write(rpath, banner + src, encoding="latin-1")
+            job.write(rpath, src, encoding="latin-1")
             print(
                 "[*] using intercepted loadstring payload as recovery output "
                 "(%d bytes, chunk %s)" % (len(src.encode("latin-1", errors="replace")), key),
@@ -992,8 +956,9 @@ def run(job):
         if semantic is not None:
             llines = max(1, lifted.count("\n"))
             slines = max(1, semantic.count("\n"))
-            partial_static = "PARTIAL RECOVERY:" in lifted
-            unresolved = "devirt:" in lifted
+            unresolved = ("luraph_runtime" in lifted or
+                          "unresolved Luraph runtime helper" in lifted or
+                          "devirt:" in lifted)
             direct_observable = all(
                 (not ln.strip()) or ln.lstrip().startswith("--") or
                 re.match(r"^(?:print|warn)\s*\(", ln.strip())
@@ -1004,8 +969,7 @@ def run(job):
                 (("print(" in semantic and "print(" not in lifted) or
                  ("warn(" in semantic and "warn(" not in lifted))
             )
-            if (not partial_static and
-                    (unresolved or static_missed_observable or (llines > 200 and llines > slines * 10))):
+            if unresolved or static_missed_observable or (llines > 200 and llines > slines * 10):
                 return write_semantic_candidate(semantic)
 
         nil_calls = lifted.count("(nil)(")

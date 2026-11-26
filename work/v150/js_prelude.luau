@@ -1218,7 +1218,7 @@ return {
         ColorSequence = CSLib,
 }
  end)()
-local __CFG = {creator_id="1",decode_limit=12,devirt=true,executor="Wave",force_req="",game_id="3317771874",job_id="e215b1c7-4cf2-4f4a-9a1f-3d3f4b1f2b0d",max_stmts=250000,place_id="8912665946",probe_trace=false,skip_pids="",spin=24,spin_stall=200000,time_budget=90}
+local __CFG = {creator_id="1",decode_limit=12,devirt=true,executor="Wave",force_req="",game_id="3317771874",job_id="e215b1c7-4cf2-4f4a-9a1f-3d3f4b1f2b0d",max_stmts=250000,place_id="8912665946",probe_trace=true,skip_pids="",spin=24,spin_stall=200000,time_budget=90}
 local __P2D = {records={}}
 local __CHUNKS = {}
 local __RUN = function(...) --!nocheck
@@ -3059,12 +3059,17 @@ local function makeEnv()
                 return TICK, CLOCK
         end
         ENV.spawn = function(fn, ...)
-                -- deterministic: run immediately
-                local ok, err = pcall(fn, ...)
-                if not ok then emitStmt("-- task error: " .. tostring(err)) end
+                -- executor parity: spawn returns a still-suspended thread (the
+                -- scheduler runs it later) so payloads can probe
+                -- coroutine.close on the result; the fn itself is queued and
+                -- runs via drainDeferred exactly like task.defer.
+                if type(fn) ~= "function" then error("Expected function, got " .. (fn == nil and "no value" or typeof(fn)), 2) end
+                DEFERQ[#DEFERQ + 1] = { fn = fn, args = { ... } }
+                return coroutine.create(fn)
         end
         ENV.delay = function(t, fn, ...)
                 DEFERQ[#DEFERQ + 1] = { fn = fn, args = { ... } }
+                return coroutine.create(fn)
         end
         ENV.elapsedTime = function() CLOCK = CLOCK + 0.03; return CLOCK end
 
@@ -3094,10 +3099,12 @@ local function makeEnv()
                 defer = function(fn, ...)
                         if type(fn) ~= "function" then error("Expected function, got " .. (fn == nil and "no value" or typeof(fn)), 2) end
                         DEFERQ[#DEFERQ + 1] = { fn = fn, args = { ... } }
+                        return coroutine.create(fn)
                 end,
                 delay = function(t, fn, ...)
                         if type(fn) ~= "function" then error("Expected function, got " .. (fn == nil and "no value" or typeof(fn)), 2) end
                         DELAYQ[#DELAYQ + 1] = { t = tonumber(t) or 0, fn = fn, args = { ... } }
+                        return coroutine.create(fn)
                 end,
                 wait = function(t)
                         YIELDS = YIELDS + 1
@@ -3368,7 +3375,9 @@ local function makeEnv()
                 freezeLib(ENV.debug, "debug")
                 freezeLib(ENV.os, "os")
                 freezeLib(ENV.coroutine, "coroutine")
-                freezeLib(ENV.vector, "vector")
+                -- use the REAL CLI vector library: the fingerprint probes its exact
+                -- behavior; a custom sim model deviates from executor ground truth
+                ENV.vector = __RAW.stdlib.vector
         end
 
         -- preset executor globals (CFG.preset_globals = "K=V;K2=V2"; V parsed
@@ -4437,6 +4446,16 @@ local function run()
                 local tb = debug.traceback and debug.traceback(pr[2], 2) or ""
                 rawPrint("\0" .. MARK .. "-RUNERR " .. escJSON(emsg:sub(1, 4000)) .. "\n")
                 rawPrint("\0" .. MARK .. "-RUNTB " .. escJSON(tb:sub(1, 4000)) .. "\n")
+                -- a payload that dies at its fingerprint gate leaves the machine
+                -- in an unbounded pcall-retry spin; run the offline constant-
+                -- decryption oracle + proto dump HERE so the decoded VM state is
+                -- captured before the spin eats the whole time budget.
+                do
+                        local okf2, ferr2 = pcall(forceDecode)
+                        if not okf2 then rawPrint("\0" .. MARK .. "-FAIL force-on-err: " .. describe(ferr2) .. "\n") end
+                        local okd2, dump2 = pcall(dumpAll)
+                        if okd2 then rawPrint("\0" .. MARK .. "-PROTOS-ONERR " .. dump2 .. "\n") end
+                end
         end
 
         drainDeferred()
