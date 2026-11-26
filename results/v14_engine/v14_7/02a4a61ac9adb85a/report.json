@@ -3,14 +3,21 @@
  "stem": "02a4a61ac9adb85a",
  "engine_seconds": 0.9,
  "run_status": "script error: Script:3: attempt to index nil with number",
+ "result_kind": "trace",
  "artifacts": {
   "/home/z/my-project/engine_tests/batch/v147_02a4a61a/output/02a4a61ac9adb85a.deobf.luau": {
    "class": "trace",
    "bytes": 617
   }
  },
+ "intermediates": {},
  "rules": {
-  "error": "/home/z/.venv/bin/python3: can't open file '/home/z/my-project/Charlie-Deobfuscation/scripts/output_rules.py': [Errno 2] No such file or directory\n"
+  "files": [
+   "/home/z/my-project/engine_tests/batch/v147_02a4a61a/output/02a4a61ac9adb85a.deobf.luau"
+  ],
+  "errors": [],
+  "warnings": [],
+  "ok": true
  },
  "ok": true
 }

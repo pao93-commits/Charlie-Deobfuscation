@@ -44,7 +44,8 @@ def run_engine(sample, outdir, timeout, budget, max_runs):
 
 
 def rule_report(paths):
-    """output_rules.py --json on the artifacts."""
+    """output_rules.py --json on the artifacts. A rules-runner failure is a
+    hard error (never a silent zero verdict)."""
     if not paths:
         return {}
     p = subprocess.run([sys.executable, RULES] + paths + ["--json"],
@@ -52,7 +53,8 @@ def rule_report(paths):
     try:
         return json.loads(p.stdout)
     except json.JSONDecodeError:
-        return {"error": p.stdout[-500:] + p.stderr[-200:]}
+        raise SystemExit("output_rules.py failed to run: %s%s"
+                         % (p.stdout[-500:], p.stderr[-200:]))
 
 
 def main():
@@ -91,31 +93,53 @@ def main():
             return "trace"
         return "chunk"
 
+    # deliverable classes must pass the rules; "loadstring_recovered" and
+    # chunk_* files are VM-tier INTERMEDIATES (the raw intercepted payload,
+    # not deobfuscated source): their violations are reported, never gated
+    # Which artifact the ENGINE chose as its result (from its log), and the
+    # gate that follows from it:
+    #   devirt / semantic / trace  -> deliverable, must pass the rules
+    #   loadstring_recovered       -> VM-tier INTERMEDIATE (the raw
+    #                                 intercepted payload, i.e. dump-class):
+    #                                 reported, never counted as a PASS
+    def result_kind():
+        if any(p.endswith(".devirt.luau") for p in artifacts):
+            return "devirt"
+        if "using intercepted loadstring payload as recovery output" in log:
+            return "loadstring_recovered"
+        if "compact trace-assisted payload reconstruction" in log:
+            return "semantic"
+        if "returning behaviour trace" in log:
+            return "trace"
+        if any(p.endswith(".semantic.luau") for p in artifacts):
+            return "semantic"
+        if any(p.endswith(".deobf.luau") for p in artifacts):
+            return "trace"
+        return None
+
+    kind = result_kind()
     verdict = {"sample": a.sample, "stem": stem, "engine_seconds": round(elapsed, 1),
                "run_status": status.group(1) if status else None,
-               "artifacts": {}}
-    deliver = []
+               "result_kind": kind, "artifacts": {}, "intermediates": {}}
     for p in artifacts:
         verdict["artifacts"][p] = {"class": cls(p), "bytes": os.path.getsize(p)}
-        if cls(p) in ("devirt", "semantic", "loadstring_recovered"):
-            deliver.append(p)
-    # with --trace-fallback a blocked family's result IS the behaviour trace:
-    # count it as the deliverable so the rules gate applies to it too
-    if not deliver:
-        deliver = [p for p in artifacts if cls(p) == "trace"]
-    # rule-check every artifact, but the PASS gate is on deliverables
-    rr = rule_report(deliver or artifacts)
+        if cls(p) in ("loadstring_recovered", "chunk"):
+            verdict["intermediates"][p] = {"class": cls(p), "bytes": os.path.getsize(p)}
+    if verdict["intermediates"]:
+        verdict["intermediates_note"] = ("VM-tier intermediates (raw intercepted payload, not "
+                                         "deobfuscated source) -- violations expected, not gated")
+    # gate on the engine's chosen result; rule-check everything for the report
+    gate = [p for p in artifacts if kind and cls(p) == kind and kind not in ("loadstring_recovered", "chunk")]
+    rr = rule_report(gate or artifacts)
     verdict["rules"] = rr
-
-    ok = bool(deliver)
-    if "errors" in rr:
-        ok = ok and not rr["errors"]
+    ok = bool(gate) and not rr.get("errors")
     verdict["ok"] = ok
 
     with open(os.path.join(a.outdir, "report.json"), "w") as f:
         json.dump(verdict, f, indent=1)
     print(json.dumps({"stem": stem, "ok": ok, "status": verdict["run_status"],
-                      "deliverables": [os.path.basename(p) for p in deliver],
+                      "result": kind,
+                      "gate_artifacts": [os.path.basename(p) for p in gate],
                       "rule_errors": len(rr.get("errors", [])),
                       "rule_warnings": len(rr.get("warnings", []))}, indent=1))
     return 0 if ok else 1

@@ -3,7 +3,9 @@
  "stem": "cd666dfb20c03439",
  "engine_seconds": 100.1,
  "run_status": null,
+ "result_kind": null,
  "artifacts": {},
+ "intermediates": {},
  "rules": {},
  "ok": false
 }

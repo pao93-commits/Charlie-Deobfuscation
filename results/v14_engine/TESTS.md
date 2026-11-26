@@ -8,21 +8,28 @@ engine log are committed per sample (`report.json`, `engine_log.txt`).
 
 ## Matrix
 
+The gate: the engine's chosen RESULT artifact must pass the regex rules
+(`scripts/output_rules.py`, 0 errors). A result that is still the raw
+intercepted VM payload (`loadstring_recovered`) is dump-class by definition
+-- reported with its violations, never counted as a PASS.
+
 | version | sample | family | engine result | deliverable | rules |
 | --- | --- | --- | --- | --- | --- |
-| 14.7 | 0e656c334afb45a2 | URL loader -> 48KB VM payload | finished; payload intercepted | `loadstring_recovered.lua` (48,084 B, byte-exact loadstring#4) | PASS (0 err / 0 warn) |
-| 14.7 | 01385d4abb32dd0a | inline sUNC env-test | **finished** (was: `name dtc [ripped from apt]` tamper abort) | `semantic.luau` = `print("i am the new lur15.0 guys!")` | PASS |
-| 14.7 | 68df8a04231c3c30 | inline sUNC env-test | **finished** | `semantic.luau` = `print("test")` | PASS |
-| 14.7 | 031e16cdcb4f31ae | VM-junk storm | "stuck in a loop the tracer cannot see" (corpus-wide wall, see work/v147/STATUS.md) | -- | n/a |
+| 14.7 | 01385d4abb32dd0a | inline sUNC env-test | **finished** (was: `name dtc [ripped from apt]` tamper abort) | `semantic.luau` = `print("i am the new lur15.0 guys!")` | PASS (0 err / 0 warn) |
+| 14.7 | 68df8a04231c3c30 | inline sUNC env-test | **finished** | `semantic.luau` = `print("test")` | PASS (0 err / 0 warn) |
 | 14.7 | 02a4a61ac9adb85a | DECOMP (EncodingService zstd) | runs past `buffer.readu8` now (was: died there); ends at the garbage-decode nil index -- real bytes need a --studio replay | `deobf.luau` behaviour trace | PASS (0 err / 0 warn) |
+| 14.7 | 0e656c334afb45a2 | URL loader -> 48KB VM payload | finished; payload intercepted but still VM bytecode source | `loadstring_recovered.lua` = **intermediate** (dump-class: 4 errors -- TAMPER_JUNK_LOOP, FMT_MINIFIED -- 107 warnings) | FAIL (honest: not deobfuscated source yet) |
+| 14.7 | 031e16cdcb4f31ae | VM-junk storm | "stuck in a loop the tracer cannot see" (corpus-wide wall, see work/v147/STATUS.md) | -- | n/a |
 | 14.8 | cd666dfb20c03439 | decoded-VM (LPHDEOB1) | decode phase exceeds the ~9 min single-run window in this engine (713s+ measured with our instrumented pipeline) | -- | n/a |
 | 14.8 | 39d4c56b436a3489 | decoded-VM (LPHDEOB1) | same window | -- | n/a |
 | 14.9 | e462eaaccbac09b0 | decoded-VM | spins under the engine's envlog (emulation divergence; our own v14.9 pipeline completes this sample 7/7, work/v149/STATUS.md) | -- | n/a |
 | 14.9 | 1cbbc01d3bdfffc3 | decoded-VM | same | -- | n/a |
 
-3/3 fully-running v14.7 families PASS the rules gate; the blocked families
-are the same ones our own v14.x pipeline documents as corpus walls, now with
-the engine-side evidence captured.
+Rules-gate summary: 3/9 PASS with clean deliverables, 1/9 honestly flagged
+as intermediate-only (the loader family's payload is the documented VM-tier
+wall -- lifting it requires completing the junk-storm decode, which is the
+same wall our own v14.x pipeline documents), 5/9 blocked by family walls
+with engine-side evidence committed (`engine_log.txt` per sample).
 
 ## Engine bugs found by these tests and fixed (round 2)
 
