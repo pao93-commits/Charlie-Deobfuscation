@@ -1067,6 +1067,11 @@ do
   -- fnv1a bxor shim on a writable bit32 copy
   local FNV_OFFSET = 2166136261
   local FNV_FINAL = 1130359231
+  -- V15.1 finals/seeds observed in payload constant tables (C table ends with
+  -- 1130321932; v14.8 used 1130359231). Both recognized as chain closers.
+  local __FINALS = { [1130359231] = true, [1130321932] = true }
+  local __FNV_TRACE = __FNV_TRACE__
+  local __trace_n = 0
   local __ANCHORS = {
     graphemes = 1580185250, nfcnormalize = 3245763734, nfdnormalize = 2871118673,
     isfinite = 4075563477, isnan = 1699574985, isinf = 1710487655,
@@ -1087,6 +1092,10 @@ do
     end
     if __n == 2 then
       local a, b = ...
+      if __FNV_TRACE and __trace_n < 400 then
+        __trace_n = __trace_n + 1
+        print("[fnvtrace] #" .. __trace_n .. " a=" .. tostring(a) .. " b=" .. tostring(b) .. " sess=" .. tostring(__session))
+      end
       if realtype(a) == "number" and realtype(b) == "number"
         and a % 1 == 0 and b % 1 == 0
         and a >= 0 and a < 4294967296 and b >= 0 and b < 4294967296 then
@@ -1191,6 +1200,20 @@ end
 -- Diagnoses whether the storm is deferral-caused (v14.7 0e656c33 evidence).
 if __UNPACK_PROBE__ then
   local __t0 = REALG.os.clock()
+  local __rawtostring = REALG.tostring
+  __esc = function(s, n)
+    local out = {}
+    for i = 1, math.min(n, #s) do
+      local by = string.byte(s, i)
+      if by >= 32 and by < 127 then
+        out[i] = string.char(by)
+      else
+        out[i] = "\\" .. by
+      end
+    end
+    return table.concat(out)
+  end
+  __bt_prev_b = nil
   -- V151_BLOCK_TRACE: correlate the decode's buffer block operations
   -- (readu32 -> readu8 ctrl -> writeu32) and log (in, ctrl, out) triples so
   -- the block transform can be replicated offline. Env-side only: the VM
@@ -1254,6 +1277,36 @@ if __UNPACK_PROBE__ then
   for k2, v2 in pairs(REALG.string) do
     __stringg[k2] = ((k2 == "byte" or k2 == "char" or k2 == "sub" or k2 == "unpack") and realtype(v2) == "function") and mkgauge("string." .. k2, v2) or v2
   end
+  -- V151_STR_TRACE: log string.find/gsub/match calls (decrypted comparison
+  -- targets surface as arguments)
+  if __STR_TRACE__ then
+    local __strn = 0
+    local __strlog = function(name)
+      return function(f)
+        return function(...)
+          __strn = __strn + 1
+          if __strn <= 300 then
+            local args = {}
+            for i = 1, 4 do
+              local a = select(i, ...)
+              if realtype(a) == "string" then
+                args[i] = string.sub(a, 1, 80):gsub("[^%w%p ]", "?")
+              elseif a == nil then
+                args[i] = "nil"
+              else
+                args[i] = realtype(a)
+              end
+            end
+            print("[str] #" .. __strn .. " " .. name .. "(" .. table.concat(args, " | ") .. ")")
+          end
+          return f(...)
+        end
+      end
+    end
+    for _, nm in ipairs({"find", "gsub", "match", "gmatch"}) do
+      __stringg[nm] = __strlog(nm)(__stringg[nm] or REALG.string[nm])
+    end
+  end
   rawset(S0, "string", __stringg)
   if realtype(REALG.buffer) == "table" then
     local __bufg = {}
@@ -1261,11 +1314,13 @@ if __UNPACK_PROBE__ then
       if __BLOCK_TRACE__ and k2 == "readu32" then
         __bufg[k2] = function(b, o)
           __bt_last_u32 = v2(b, o)
-          __bt_maxread = (__bt_maxread or 0)
-          if o > __bt_maxread then __bt_maxread = o end
           __bt_nread = (__bt_nread or 0) + 1
-          if __bt_nread % 1000000 == 0 then
-            print("[btread] n=" .. __bt_nread .. " maxoff=" .. __bt_maxread .. " dt=" .. string.format("%.1f", REALG.os.clock() - __t0))
+          __bt_seen = __bt_seen or {}
+          __bt_seen[o] = true
+          if __bt_nread % 2000000 == 0 then
+            local cnt = 0
+            for _ in pairs(__bt_seen) do cnt = cnt + 1 end
+            print("[btread] n=" .. __bt_nread .. " distinct=" .. cnt .. " cur=" .. o .. " dt=" .. string.format("%.1f", REALG.os.clock() - __t0))
           end
           return __bt_last_u32
         end
@@ -1279,6 +1334,19 @@ if __UNPACK_PROBE__ then
           __bt_n = __bt_n + 1
           if __bt_n <= 3000 then
             print("[bt] n=" .. __bt_n .. " off=" .. o .. " in=" .. tostring(__bt_last_u32) .. " ctrl=" .. tostring(__bt_last_u8) .. " out=" .. tostring(val))
+          end
+          -- buffer-change detection: dump completed buffers (V151_BUF_DUMP)
+          if __BUF_DUMP__ then
+            if __bt_prev_b ~= nil and b ~= __bt_prev_b then
+              __bt_nbuf = (__bt_nbuf or 0) + 1
+              local s = REALG.buffer.tostring(__bt_prev_b)
+              print("[bufdump] #" .. __bt_nbuf .. " len=" .. #s .. " head=" .. __esc(s, 120))
+              for ci = 1, #s, 8192 do
+                print("\1@BUFCHUNK@\1" .. __bt_nbuf .. "@" .. (ci - 1) .. "@\1" .. string.sub(s, ci, ci + 8191))
+              end
+              print("[bufdump] #" .. __bt_nbuf .. " end")
+            end
+            __bt_prev_b = b
           end
           return v2(b, o, val)
         end
@@ -1334,6 +1402,9 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = head.replace("__CLOCK_SCALE__", scale_lit)
         head = head.replace("__UNPACK_PROBE__", "true" if os.environ.get("V148_UNPACK_PROBE") == "1" else "false")
         head = head.replace("__BLOCK_TRACE__", "true" if os.environ.get("V151_BLOCK_TRACE") == "1" else "false")
+        head = head.replace("__FNV_TRACE__", "true" if os.environ.get("V151_FNV_TRACE") == "1" else "false")
+        head = head.replace("__BUF_DUMP__", "true" if os.environ.get("V151_BUF_DUMP") == "1" else "false")
+        head = head.replace("__STR_TRACE__", "true" if os.environ.get("V151_STR_TRACE") == "1" else "false")
         head = head.replace("__RETURN_RESULTS__", return_results)
         head = head.replace("__EXIT_AFTER_LOADS__", exit_after)
         head = head.replace("__SAMPLE_SIZE__", str(len(src)))
@@ -1348,6 +1419,9 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = head.replace("__CLOCK_SCALE__", scale_lit)
         head = head.replace("__UNPACK_PROBE__", probe_lit)
         head = head.replace("__BLOCK_TRACE__", "false")
+        head = head.replace("__FNV_TRACE__", "false")
+        head = head.replace("__BUF_DUMP__", "false")
+        head = head.replace("__STR_TRACE__", "false")
         head = head.replace("__RETURN_RESULTS__", return_results)
         head = head.replace("__EXIT_AFTER_LOADS__", "0")
         head = head.replace("__SAMPLE_SIZE__", str(len(src)))
