@@ -60,6 +60,9 @@ local safepcall = REALG.pcall
 local saferawset = REALG.rawset
 local REPORT = { globals = {}, calls = {} }
 local RETURN_RESULTS = __RETURN_RESULTS__
+local EXIT_AFTER_LOADS = __EXIT_AFTER_LOADS__
+local SAMPLE_SIZE = __SAMPLE_SIZE__
+local BIG_NONSAMPLE_N = 0
 local PROBE_N = 0
 local TRACE_VM = __TRACE_VM__
 local FINAL_PARTS = __FINAL_PARTS__
@@ -798,6 +801,13 @@ local function loadstring_log(src, name)
     if TRACE_VM then
       safeprint("\1@LOADSTRING_SRC@\1" .. n .. "@" .. #src .. "@\1" .. src)
     end
+    if EXIT_AFTER_LOADS > 0 and TRACE_VM and #src ~= SAMPLE_SIZE then
+      BIG_NONSAMPLE_N = BIG_NONSAMPLE_N + 1
+      if BIG_NONSAMPLE_N >= EXIT_AFTER_LOADS then
+        safeprint("[runner] clean-exit after loadstring#" .. n .. " (full source flushed)")
+        REALG.os.exit(0)
+      end
+    end
   end
   if not TRACE_VM then
     -- final mode: zero overhead -- return the chunk untouched (no wrapper,
@@ -1244,7 +1254,8 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
     src = open(sample_path, "rb").read()
     sample_text = long_bracket(src).decode("utf8", "surrogateescape")
     scale_lit = "nil" if clock_scale is None else repr(float(clock_scale))
-    return_results = "true" if os.environ.get("V149_RETURN_RESULTS") == "1" else "false"
+    return_results = "true" if (os.environ.get("V149_RETURN_RESULTS") == "1" or os.environ.get("V151_RETURN_RESULTS") == "1") else "false"
+    exit_after = os.environ.get("V151_EXIT_AFTER_LOADS", "0")
     probe_lit = "true" if unpack_probe else "false"
     if mode == "probe":
         head = PRELUDE.replace("__MODE__", "probe")
@@ -1254,6 +1265,8 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = head.replace("__CLOCK_SCALE__", scale_lit)
         head = head.replace("__UNPACK_PROBE__", "false")
         head = head.replace("__RETURN_RESULTS__", return_results)
+        head = head.replace("__EXIT_AFTER_LOADS__", exit_after)
+        head = head.replace("__SAMPLE_SIZE__", str(len(src)))
         return head.replace("__SRC_LIT__", sample_text) + "\n"
     elif mode == "final":
         head = PRELUDE.replace("__MODE__", "final")
@@ -1262,6 +1275,8 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = head.replace("__CLOCK_SCALE__", scale_lit)
         head = head.replace("__UNPACK_PROBE__", probe_lit)
         head = head.replace("__RETURN_RESULTS__", return_results)
+        head = head.replace("__EXIT_AFTER_LOADS__", "0")
+        head = head.replace("__SAMPLE_SIZE__", str(len(src)))
         items = []
         for p in parts:
             items.append(lua_string_lit(p))
