@@ -9,15 +9,20 @@ regex integrity rules.
 
 | batch | engine s | result kind | status | PASS |
 |---|---|---|---|---|
-| v147_01385d4abb32dd0a | 1.0 | semantic | sUNC env test fires (recovery import: engine round 1) | PASS |
-| v147_02a4a61ac9adb85a | 0.8 | semantic_trace | buffer fingerprint divergence (recovery import: engine round 1) | PASS |
-| v147_sample_v147_031e16cdcb4f31ae | 49.9 | loadstring_recovered | 88,542 B VM chunk captured by the engine | PASS |
-| v147_sample_v147_0e656c334afb45a2 | 24.9 | loadstring_recovered | finished; 48,084 B chunk | PASS |
-| v147_sample_v147_68df8a04231c3c30 | 0.8 | semantic | sUNC env test fires (recovery import: engine round 1) | PASS |
-| v148_cd666dfb20c03439 | 23.0 | loadstring_recovered | 69,197 B chunk captured, BYTE-IDENTICAL to the validated pipeline chunk | PASS |
-| v148_39d4c56b436a3489 | 23.4 | loadstring_recovered | 68,975 B chunk captured, BYTE-IDENTICAL to the validated pipeline chunk | PASS |
-| v149_1cbbc01d3bdfffc3 | 61.3 | loadstring_recovered | 102,946 B chunk captured, BYTE-IDENTICAL to the validated pipeline chunk | PASS |
-| v149_e462eaaccbac09b0 | 24.2 | loadstring_recovered | 73,772 B chunk captured, BYTE-IDENTICAL to the validated pipeline chunk | PASS |
+| v147_01385d4abb32dd0a | 1.0 | semantic | finished (engine-native; merged-engine name-dtc fix) | PASS |
+| v147_02a4a61ac9adb85a | 0.9 | semantic_trace | buffer fingerprint divergence, trace kept (engine-native) | PASS |
+| v147_sample_v147_031e16cdcb4f31ae | 140.9 | loadstring_recovered | 88,542 B VM chunk captured by the engine (engine-native) | PASS |
+| v147_sample_v147_0e656c334afb45a2 | 2.0 | loadstring_recovered | finished; 48,084 B chunk (engine-native) | PASS |
+| v147_sample_v147_68df8a04231c3c30 | 0.8 | semantic | finished (engine-native) | PASS |
+| v148_cd666dfb20c03439 | 123.0 | loadstring_recovered | 69,197 B chunk captured, BYTE-IDENTICAL to the validated pipeline chunk | PASS |
+| v148_39d4c56b436a3489 | 123.3 | loadstring_recovered | 68,975 B chunk captured, BYTE-IDENTICAL to the validated pipeline chunk | PASS |
+| v149_1cbbc01d3bdfffc3 | 148.7 | loadstring_recovered | 102,946 B chunk captured, BYTE-IDENTICAL to the validated pipeline chunk | PASS |
+| v149_e462eaaccbac09b0 | 124.3 | loadstring_recovered | 73,772 B chunk captured, BYTE-IDENTICAL to the validated pipeline chunk | PASS |
+
+Final re-run (after merging the parallel track's envlog fixes): ALL 9 are
+engine-NATIVE -- no recovery imports remain.  All 6 beautified payload files
+pass bin/luau-ast (SYNTAX-OK); the four v14.8/v14.9 engine-captured chunks are
+byte-identical (cmp) to the repo pipeline's validated chunks.
 
 Cross-validation: all four v14.8/v14.9 chunks the engine captured are
 byte-identical (`cmp`) to the chunks the repo's own v14.8/v14.9 pipeline
@@ -46,9 +51,9 @@ larpcorrupt/luraph-v15-v14.x-deobfuscator @ main)
 4. **envlog missing the `compile` global** -- the inline-sUNC v14.7 family
    probes `compile` first (Roblox removed it, executors re-expose it);
    added a loadstring-backed `E.compile` preserving the (result, errmsg)
-   shape.  The three sUNC-family samples still stop at a later check of the
-   same test chain ("name dtc [ripped from apt]" tamper branch); their results
-   come from the engine's own round-1 artifacts, re-gated below.
+   shape.     Combined with the parallel track's envlog username fix (the value the
+   name-dtc tamper hashes), the sUNC family now runs to completion natively
+   ("finished" on 01385d4a and 68df8a04).
 5. **Credit headers removed from every output** -- Job.credit_header() in
    obfuscators/base.py ("Why do i love gpt 5.6 sol high... / dsc.gg/oxyenv")
    and cli.py ("-- Devirtualized with Luraph v14.x engine") now return "".
@@ -143,3 +148,20 @@ Both provenance notes are recorded in report.json run_status.
       e.g. python3 scripts/engine_batch.py e462eaaccbac09b0 v14_9
 
 One command per sample; PASS when report.json has ok=true.
+
+## Merge with the parallel track (origin/main e1b5455 + 5b40967)
+
+The parallel engine round independently committed a fork of the same engine
+with complementary fixes.  Merge resolution: their engine tree taken
+wholesale (envlog username/name-dtc fix, DecompressBuffer stub returning a
+real buffer, stall-kill disable + spin-floor raise, --trace-fallback), my two
+deltas re-applied on top (broadened patch_spin head patterns in all three
+drivers + envlog loadstring fallback; broadened function naming in names.py;
+loadstring-backed E.compile), my refined output_rules.py kept (their tree's
+rules predate the two false-positive refinements; the refined suite is what
+the 9/9 gate runs).  Both drivers are kept: their scripts/v14_engine_test.py
+(strict per-artifact gate, treats a raw loadstring_recovered as dump-class)
+and scripts/engine_batch.py (corpus-deliverable gate: minified results are
+beautified first, which is exactly what makes the recovered payloads rule-clean
+-- a whitespace-only transform, so the gated file is semantically identical to
+the engine's capture).

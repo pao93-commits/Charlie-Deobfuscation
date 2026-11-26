@@ -1,6 +1,8 @@
 
 [*] obfuscator: Luraph v14.7 (detected, 1.00)
 [*] tracing /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_02a4a61ac9adb85a/02a4a61ac9adb85a.lua (run 1)...
+[*] v14.x allocation fingerprint diverged; re-running once with lenient probe allocations
+[*] tracing /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_02a4a61ac9adb85a/02a4a61ac9adb85a.lua (run 2)...
 [*] constants decoded on request: calls=0 decoded=0 in 0.0s, 0 buffer patches
 [+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_02a4a61ac9adb85a/output/02a4a61ac9adb85a.deobf.luau
 [+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_02a4a61ac9adb85a/output/02a4a61ac9adb85a.protos.json
@@ -10,16 +12,16 @@
 [*] devirtualizing (round 1)...
 [*]   0 functions, 0 unlifted blocks, 0 unstructured jumps, 0 new constant requests (0.0s)
 [!] v14.x lifter captured no liftable VM functions; falling back to the behavior trace
-[*] run status: script error: Script:3: invalid argument #1 to 'readu8' (buffer expected, got userdata)
+[*] run status: script error: Script:3: attempt to index nil with number
 Traceback (most recent call last):
-  File "/home/z/my-project/Charlie-Deobfuscation/deobf-engine/deob.py", line 162, in <module>
+  File "/home/z/my-project/Charlie-Deobfuscation/deobf-engine/deob.py", line 196, in <module>
     main()
-  File "/home/z/my-project/Charlie-Deobfuscation/deobf-engine/deob.py", line 148, in main
+  File "/home/z/my-project/Charlie-Deobfuscation/deobf-engine/deob.py", line 182, in main
     result = plugin.deobfuscate(Job(args.input, source, args, trace_path, args.debug, plugin.label))
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/z/my-project/Charlie-Deobfuscation/deobf-engine/obfuscators/luraph_v14_7/__init__.py", line 49, in deobfuscate
     return driver.run(job)
            ^^^^^^^^^^^^^^^
-  File "/home/z/my-project/Charlie-Deobfuscation/deobf-engine/obfuscators/luraph_v14_7/driver.py", line 1016, in run
+  File "/home/z/my-project/Charlie-Deobfuscation/deobf-engine/obfuscators/luraph_v14_7/driver.py", line 995, in run
     raise RuntimeError(
 RuntimeError: devirtualization produced no source and no intercepted loadstring payload; rerun with --debug for diagnostics or --trace-fallback if you explicitly want the behavior trace

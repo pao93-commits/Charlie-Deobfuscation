@@ -357,8 +357,18 @@ class Namer:
                 info["hint"] = nm
 
     def function_name(self, fn):
-        """toggleShield for `function() S.Shield = not S.Shield ...`, createFrame for a
-        function returning the local it made with Instance.new("Frame")."""
+        """Semantic name for a local holding a function literal. Broadened to
+        cover the common payload shapes beyond toggle/create:
+
+          function() S.Shield = not S.Shield end      -> toggleShield
+          function() local f = Instance.new("Frame") ... return f end -> createFrame
+          function() return game:GetService("Players") end -> getPlayers
+          function() return x:FindFirstChild("Head") end -> getHead
+          function() return Instance.new("Frame") end -> makeFrame
+          function() return tostring(n) end / return tick() -> getStr / getNow
+          function(...) x.Event:Connect(cb) end -> attachEvent
+          function(...) return pcall(f) end -> tryCall
+        """
         body = fn.get("body", {}).get("body", [])
         if not body:
             return None
@@ -379,6 +389,34 @@ class Namer:
                     if v.get("type") == "AstExprCall" and dotted(v["func"]) in ("Instance.new", "Drawing.new") \
                             and v.get("args") and const_str(v["args"][0]):
                         return camel("create " + const_str(v["args"][0]))
+        # -- broadened function naming (token-level, GENERATED locals only) --
+        if len(body) == 1 and last["type"] == "AstStatReturn" and len(last.get("list", [])) == 1:
+            r = last["list"][0]
+            if r.get("type") == "AstExprCall":
+                f = r.get("func", {})
+                d = dotted(f)
+                if f.get("type") == "AstExprIndexName" and f.get("op") == ":":
+                    m = f["index"]
+                    arg = const_str(r["args"][0]) if r.get("args") else None
+                    if m in ("GetService",) and arg and re.match(r"^[A-Za-z]\w*$", arg):
+                        return camel("get " + arg)
+                    if m.startswith(("Get", "Find")) and len(m) > 3:
+                        return camel("get " + m[3:] if not arg else arg)
+                if d in ("Instance.new", "Drawing.new") and r.get("args") and const_str(r["args"][0]):
+                    return camel("make " + const_str(r["args"][0]))
+                if d in GLOBAL_CALLS:
+                    return camel("get " + GLOBAL_CALLS[d])
+                if d in ("pcall", "xpcall"):
+                    return "tryCall"
+                if f.get("type") == "AstExprIndexName" and f.get("index") in ("Connect", "Once"):
+                    return camel("attach " + camel(f["expr"].get("index", "") if
+                                                   f.get("expr", {}).get("type") == "AstExprIndexName" else "event"))
+        # a function that only connects a callback: attach<event>
+        if len(body) == 1 and body[0].get("type") in ("AstStatExpr", "AstStatExprCall"):
+            f = body[0].get("expr", {}).get("func", {})
+            if f.get("type") == "AstExprIndexName" and f.get("index") in ("Connect", "Once") \
+                    and f.get("expr", {}).get("type") == "AstExprIndexName":
+                return camel("attach " + f["expr"]["index"])
         return None
 
     def same(self, a, b):

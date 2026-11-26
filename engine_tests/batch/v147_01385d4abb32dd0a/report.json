@@ -2,12 +2,12 @@
  "sample": "engine_tests/batch/v147_01385d4abb32dd0a/01385d4abb32dd0a.lua",
  "stem": "01385d4abb32dd0a",
  "engine_seconds": 1.0,
- "run_status": "script error: Script:3: name dtc [ripped from apt]",
+ "run_status": "finished",
  "result_kind": "semantic",
  "artifacts": {
   "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_01385d4abb32dd0a/output/01385d4abb32dd0a.deobf.luau": {
    "class": "trace",
-   "bytes": 647
+   "bytes": 1098
   },
   "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_01385d4abb32dd0a/output/01385d4abb32dd0a.protos.json": {
    "class": "protos",

@@ -1,13 +1,5 @@
--- source: 01385d4abb32dd0a.lua
--- yeah this ran at runtime and its gonna be shit
--- not gonna be full 
--- run status: script error: Script:3: name dtc [ripped from apt]
---   /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_01385d4abb32dd0a/output/01385d4abb32dd0a.deobf.luau.harness.luau:5431
---   Script:3
---   Script:3
---   /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_01385d4abb32dd0a/output/01385d4abb32dd0a.deobf.luau.harness.luau:5436
---   
+-- run status: finished
 -- 1 statements recorded in 0.03s
--- non-standard globals touched: cr, Uu, Qu, d, o, Vr, Ku, Ou, Zu, D, au, Nu, Vu, Z, Iu
+-- non-standard globals touched: cr, Uu, Qu, d, o, Vr, Ku, Ou, Zu, D, au, Nu, Vu, Z, Iu, CIC, UOG, jOx, qCK, %85, fVv, UVA, mfd, sru, %83, C, y, %BC, *, %C4, T0A, edk, Brp, t1p, %80, LTh, vml, wpJ, aP2, %CE, %E3, G, a64, %10, %8F, %DA, o_G, g3q, sRX, LH5, ahS, ZDY, P, c_h, %CB, %DF, Urs, jkx, tiC, %1A, vGa, bQS, a, G2P, hEP, yJz, %D5, GzZ, <, %95, %82, ICr, w0U, iHK, %A8, UkF, YVF, %03, %B8, Mid, V, Ko6, %B4, KeQ, %EB, ], f, Om2, %86, oQo, BFR, %E0, (, K, RnU, EUz, %DD, J3B, kjl, whX, S3I, EMZ, x9N, %D8, pPU, %AC, UOi, %DC, EVw, M4t, %D6, U, cF7, TDB, %9C, %F2, z, %FD, WZY, O, NeK, %E7, %0D, ;, %A3, Quq, x2L, 7, PIx, IJy, ixT, S, %A5, rQG, %94, AEF, %15,  , QTJ, Ngs, =, %16, %BB, %AB, %11, %AF, kEh, wvV, %ED, cbb, eRy, cOM, Hkq, %01, H8L, %C7, %0C, v0q, RfD, T, p, hYl, ", raq, %C3, %9B, cJt, TWn, Fyc, %84, uJr, qiw, zHP, WGo, qHN, %BF, %13, Rkl, %8A, UTv, AaY, jMi, %B6, KkK, XhL, jPD, gtx, %D9, x, %E2, %B0, Zyd, g, %DE, nMR, %EF, cOd, AFq, FqG, sYW, qjH, %0B, UJC, %1E, %1D, p0b, %F0, Hb2
 
-game.Players.LocalPlayer.Name:find(" ")
+print("i am the new lur15.0 guys!")

@@ -1,6 +1,3 @@
--- Recovered from runtime-intercepted loadstring()
--- source: /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v148_cd666dfb20c03439/cd666dfb20c03439.lua | chunk: 69197_46359243 | bytes: 69197
-
 local k=...;
 return({ln=function(X,X,d,P)
     X=(P[d[42]()]);

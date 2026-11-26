@@ -29,9 +29,24 @@ V14_SPIN_FLOOR = 900  # v14.x decode phases are bounded but long (hundreds of mi
 def patch_spin(src):
     """Spin watchdog (envlog's --cfg spin): every VM dispatch loop head counts
     steps in __SPIN.n and calls __SPIN.f() every __SPIN.step of them. Table
-    operations only, plus that rare call (no locals: see patch_entries)."""
-    return re.sub(r"while true do (?:local )?[A-Za-z_]+(?:,[A-Za-z_]+)*=\s*\(?[A-Za-z_]+\[[A-Za-z_]+\]\)?;",
-                  lambda m: m.group(0) + "__SPIN.n=__SPIN.n+1;if __SPIN.n>=__SPIN.step then __SPIN.f()end;", src)
+    operations only, plus that rare call (no locals: see patch_entries).
+
+    Covers every dispatch-head shape seen corpus-wide:
+      while true do t=k[i];            register VM dispatch (v14.7 outer VM)
+      while true do a,b=s:mth(...);    method-call dispatch (v14.8/14.9 payload)
+      while true do a,b=mod.fn(...);   index-call dispatch
+      while true do if c then ...      condition-first dispatch head
+    The storm loops are all condition-first or method-call heads: without the
+    broadened patterns they never abort internally and the run is killed by
+    the external timeout with every artifact lost."""
+    pats = (
+        r"while true do (?:local )?[A-Za-z_]+(?:,[A-Za-z_]+)*=\s*\(?[A-Za-z_]+\[[A-Za-z_]+\]\)?;",
+        r"while true do (?:local )?[A-Za-z_]+(?:,[A-Za-z_]+)*=\s*[A-Za-z_][\w.]*:[A-Za-z_]\w*\(",
+        r"while true do (?:local )?[A-Za-z_]+(?:,[A-Za-z_]+)*=\s*[A-Za-z_][\w.]*\.[A-Za-z_]\w*\(",
+        r"while true do if\b",
+    )
+    big = re.compile("|".join("(?:%s)" % p for p in pats))
+    return big.sub(lambda m: m.group(0) + "__SPIN.n=__SPIN.n+1;if __SPIN.n>=__SPIN.step then __SPIN.f()end;", src)
 
 
 def patch_chunk(src, tmpdir):

@@ -1,6 +1,3 @@
--- Recovered from runtime-intercepted loadstring()
--- source: /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_1cbbc01d3bdfffc3/1cbbc01d3bdfffc3.lua | chunk: 102946_2052835062 | bytes: 102946
-
 local Z=...;
 return({Ad=function(s,z,d,_,X)
     if not(X>227.0)then

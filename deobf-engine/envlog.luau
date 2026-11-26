@@ -2542,8 +2542,15 @@ E.loadstring = function(src, chunkname)
 		-- spin watchdog (see E.__SPIN): a chunk the driver never saw (the run
 		-- that would report it hung) gets its dispatch heads patched here
 		if CFG.spin and not (patched and R.find(patched, "__SPIN.n", 1, true)) then
-			patched = R.gsub(patched or src, "while true do [%w_, ]-=[%a_][%w_]*%[[%a_][%w_]*%];",
+			-- broadened to every v14.x dispatch-head shape (see driver.patch_spin)
+			local head = patched or src
+			head = R.gsub(head, "while true do [%w_, ]-=[%a_][%w_]*%[[%a_][%w_]*%];",
 				"%0__SPIN.n=__SPIN.n+1;if __SPIN.n>=__SPIN.step then __SPIN.f()end;")
+			head = R.gsub(head, "while true do [%w_, ]-=[%a_][%w_.]*:[%a_]%w*%(",
+				"%0__SPIN.n=__SPIN.n+1;if __SPIN.n>=__SPIN.step then __SPIN.f()end;")
+			head = R.gsub(head, "while true do if ",
+				"__SPIN.n=__SPIN.n+1;if __SPIN.n>=__SPIN.step then __SPIN.f()end;if ")
+			patched = head
 		end
 	end
 	local f, err = R.loadstring(patched or src, chunkname)
@@ -3200,6 +3207,17 @@ E.islclosure = function(f)
 	return R.type(f) == "function" and not isC(f)
 end
 E.isexecutorclosure = function(f) return false end
+-- sUNC-style environment tests (the inline-sUNC v14.7 family) probe a `compile`
+-- global first: Roblox removed it, executors re-expose it as a loadstring-backed
+-- compiler.  Preserve the (result, errmsg) return shape and look native.
+E.compile = function(src, chunkname, ...)
+	local f, e = R.loadstring(src, chunkname)
+	if not f then return nil, e end
+	R.setfenv(f, ENV)
+	return f, e
+end
+CFUNCS[E.compile] = true
+if CNAME and CNAME[E.compile] == nil then CNAME[E.compile] = "compile" end
 E.checkclosure = function(...) return E.isexecutorclosure(...) end
 E.newcclosure = function(f)
 	CFUNCS[f] = true

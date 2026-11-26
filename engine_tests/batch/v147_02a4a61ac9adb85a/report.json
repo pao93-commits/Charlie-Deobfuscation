@@ -1,13 +1,13 @@
 {
  "sample": "engine_tests/batch/v147_02a4a61ac9adb85a/02a4a61ac9adb85a.lua",
  "stem": "02a4a61ac9adb85a",
- "engine_seconds": 0.8,
- "run_status": "script error: Script:3: invalid argument #1 to 'readu8' (buffer expected, got userdata) (recovery import: engine_round1:semantic_trace:02a4a61ac9adb85a.deobf.luau)",
+ "engine_seconds": 0.9,
+ "run_status": "script error: Script:3: attempt to index nil with number",
  "result_kind": "semantic_trace",
  "artifacts": {
   "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_02a4a61ac9adb85a/output/02a4a61ac9adb85a.deobf.luau": {
    "class": "trace",
-   "bytes": 963
+   "bytes": 677
   },
   "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_02a4a61ac9adb85a/output/02a4a61ac9adb85a.protos.json": {
    "class": "protos",

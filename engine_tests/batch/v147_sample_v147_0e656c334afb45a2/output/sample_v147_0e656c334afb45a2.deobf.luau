@@ -1,6 +1,3 @@
--- source: sample_v147_0e656c334afb45a2.lua
--- yeah this ran at runtime and its gonna be shit
--- not gonna be full 
 -- run status: finished
 -- 4 statements recorded in 0.43s
 -- URLs requested:
