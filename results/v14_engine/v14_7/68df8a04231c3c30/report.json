@@ -1,0 +1,20 @@
+{
+ "sample": "samples/v14_7/sample_v147_68df8a04231c3c30.lua",
+ "stem": "sample_v147_68df8a04231c3c30",
+ "engine_seconds": 0.8,
+ "run_status": "finished",
+ "artifacts": {
+  "/home/z/my-project/engine_tests/batch/v147_68df8a04/output/sample_v147_68df8a04231c3c30.deobf.luau": {
+   "class": "trace",
+   "bytes": 571
+  },
+  "/home/z/my-project/engine_tests/batch/v147_68df8a04/output/sample_v147_68df8a04231c3c30.semantic.luau": {
+   "class": "semantic",
+   "bytes": 14
+  }
+ },
+ "rules": {
+  "error": "/home/z/.venv/bin/python3: can't open file '/home/z/my-project/Charlie-Deobfuscation/scripts/output_rules.py': [Errno 2] No such file or directory\n"
+ },
+ "ok": true
+}

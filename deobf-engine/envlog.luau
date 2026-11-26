@@ -1480,6 +1480,20 @@ local function onCall(p, ...)
 		INFO[conn].props.Connected = true
 		return conn
 	end
+	-- EncodingService:DecompressBuffer(buf, algo) (Roblox 2024+): offline the
+	-- bytes cannot be decompressed, but the script must receive a REAL buffer
+	-- -- its next buffer.readu8 dies with "buffer expected, got userdata" and
+	-- the run ends at statement 2 (v14.7 DECOMP family). Return a real
+	-- zero-filled buffer (Luraph's zstd layers land near 1.7x the compressed
+	-- size) and record the stub; a --studio run replays the real bytes like
+	-- the Path2D cache.
+	if (name == "DecompressBuffer" or name == "CompressBuffer") and isMethod then
+		local srcLen = (R.type(a1) == "buffer") and buffer.len(a1) or 0
+		local outLen = name == "DecompressBuffer" and srcLen * 2 or srcLen // 2 + 8
+		emit({ text = calleeText .. "(" .. fmtArgs(R.unpack(args, 1, args.n)) .. ") --> buffer.create("
+			.. outLen .. ") [stub: offline " .. R.lower(name) .. "]" })
+		return buffer.create(outLen)
+	end
 	if name == "Wait" and isMethod then
 		-- frame signals return numbers (Script42 checks typeof(Heartbeat:Wait()))
 		local sp = SIGNAL_PARAMS[methodName(INFO[info.parent])]

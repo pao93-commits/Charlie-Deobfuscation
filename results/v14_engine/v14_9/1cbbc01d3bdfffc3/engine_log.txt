@@ -1,0 +1,4 @@
+[*] obfuscator: Luraph v14.7
+[!] v14.x mapper found dispatch code but no closure makers; devirtualization capture may be incomplete
+[*] tracing /home/z/my-project/engine_tests/batch/v149_1cbbc01d/1cbbc01d3bdfffc3.lua (run 1)...
+[!] timed out after 100s (script is stuck in a loop the tracer cannot see)

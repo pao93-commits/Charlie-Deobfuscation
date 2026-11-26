@@ -22,6 +22,8 @@ import traceout as trace
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAX_RERUNS = 12
 SPIN_CHECKS = 24    # watchdog checks (2^20 VM steps each) without environment access = endless loop
+V14_SPIN_FLOOR = 900  # v14.x decode phases are bounded but long (hundreds of millions of
+                      # VM steps); 24 checks killed them mid-decode as "endless loop"
 
 
 def patch_spin(src):
@@ -690,8 +692,11 @@ def run(job):
     lenient_alloc = False
     for attempt in range(1, args.max_runs + 1):
         # (same keys as harness.base_cfg, in the order the harness always had)
+        # heartbeat=None disables harness.run_once's 20s stall kill: the v14.x
+        # decode phase is minutes of pure VM CPU that emits no statements, so
+        # no heartbeat can flow -- the hard --timeout remains the bound.
         cfg = {"time_budget": args.budget, "dump_strings": args.strings, "executor": args.executor,
-               "skip_protos": skip}
+               "skip_protos": skip, "heartbeat": None}
         if args.input_text is not None:
             cfg["input_text"] = args.input_text
         if args.no_fold:
@@ -708,7 +713,7 @@ def run(job):
             cfg["v14_lenient_create"] = True
         harness.user_cfg(args, cfg)
         if spin:
-            cfg["spin"] = SPIN_CHECKS
+            cfg["spin"] = max(SPIN_CHECKS, V14_SPIN_FLOOR)
         print("[*] tracing %s (run %d)..." % (job.input, attempt), file=sys.stderr)
         body, err = runner.run(patched, cfg, chunks)
         if body is None and not spin and err.startswith("timed out") and not bridge:
@@ -718,7 +723,7 @@ def run(job):
             spin = True
             patched = patch_spin(patched)
             chunks = {k: patch_spin(v) for k, v in chunks.items()}
-            cfg["spin"] = SPIN_CHECKS
+            cfg["spin"] = max(SPIN_CHECKS, V14_SPIN_FLOOR)
             body, err = runner.run(patched, cfg, chunks)
         if body is None:
             harness.save_raw(args.raw)
