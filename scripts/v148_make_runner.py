@@ -60,6 +60,7 @@ local safepcall = REALG.pcall
 local saferawset = REALG.rawset
 local REPORT = { globals = {}, calls = {} }
 local RETURN_RESULTS = __RETURN_RESULTS__
+local DUMP_VMSTATE = __DUMP_VMSTATE__
 local PROBE_N = 0
 local TRACE_VM = __TRACE_VM__
 local FINAL_PARTS = __FINAL_PARTS__
@@ -670,6 +671,8 @@ FIELDS["game.CreatorType"] = "User"
 BEHAVIOR[".DecompressBuffer"] = __DB_IMPL__
 local log_loads = {}
 local vm_counts = {}
+local vm_readlog = 0
+local esc_bytes  -- forward decl: vm_traced's read capture uses it (defined below)
 local VM_TRACE_DEPTH = 400
 VM_TOTAL = 0
 local function vm_total_tick()
@@ -739,6 +742,17 @@ local function vm_traced(mname, fn)
     if c <= VM_TRACE_DEPTH then
       safeprint("[vmr] " .. mname .. " #" .. c .. " -> " .. realtype(rets[1]) .. "," .. realtype(rets[2]) .. (realtype(rets[1]) == "number" and ("=" .. tostring(rets[1])) or "") .. (realtype(rets[3]) == "number" and (" r3=" .. tostring(rets[3])) or ""))
     end
+    -- v14.9 head-to-toe: capture string CONTENT returned by top-level VM
+    -- methods (the boot deserializer reads the program constant pool through
+    -- e.g. iC) -- capped, escaped.
+    if DUMP_VMSTATE and vm_readlog < 50000 then
+      for ri = 1, rets.n do
+        if realtype(rets[ri]) == "string" and #rets[ri] >= 3 then
+          vm_readlog = vm_readlog + 1
+          safeprint("[vmread] " .. mname .. " r" .. ri .. " len=" .. #rets[ri] .. " " .. esc_bytes(string.sub(rets[ri], 1, 160)))
+        end
+      end
+    end
     return table.unpack(rets, 1, rets.n)
   end
 end
@@ -775,7 +789,7 @@ local function vm_wrap_table(t)
   end
   return t
 end
-local function esc_bytes(s3)
+esc_bytes = function(s3)
   local out = {}
   for i = 1, #s3 do
     local b = string.byte(s3, i)
@@ -858,6 +872,46 @@ local function loadstring_log(src, name)
       if realtype(r[1]) == "table" then
         safeprint("[runner] vm-table wrapped")
         vm_wrap_table(r[1])
+        if DUMP_VMSTATE then
+          -- wrap nested-table functions BEFORE the entry runs: the boot
+          -- deserializer reads the program constant pool through these, so
+          -- every string they return/accept is program content.
+          local dumplog = 0
+          local nro = 0
+          for k2, v2 in pairs(r[1]) do
+            if realtype(v2) == "table" then
+              for k3, v3 in pairs(v2) do
+                if realtype(v3) == "function" then
+                  local orig = v3
+                  local wrapped = function(...)
+                    local rets = table.pack(orig(...))
+                    for ri = 1, rets.n do
+                      if realtype(rets[ri]) == "string" and #rets[ri] >= 3 and dumplog < 4000 then
+                        dumplog = dumplog + 1
+                        safeprint("[vmread] " .. tostring(k2) .. "." .. tostring(k3) .. " r" .. ri .. " len=" .. #rets[ri] .. " " .. esc_bytes(string.sub(rets[ri], 1, 160)))
+                      end
+                    end
+                    local nargs = select("#", ...)
+                    for ri = 1, nargs do
+                      local a = select(ri, ...)
+                      if realtype(a) == "string" and #a >= 3 and dumplog < 4000 then
+                        dumplog = dumplog + 1
+                        safeprint("[vmread] " .. tostring(k2) .. "." .. tostring(k3) .. " a" .. ri .. " len=" .. #a .. " " .. esc_bytes(string.sub(a, 1, 160)))
+                      end
+                    end
+                    return table.unpack(rets, 1, rets.n)
+                  end
+                  -- nested tables may be readonly (Luraph anti-tamper): pcall
+                  local okw = pcall(function() v2[k3] = wrapped end)
+                  if not okw then
+                    nro = nro + 1
+                  end
+                end
+              end
+            end
+          end
+          safeprint("[vmstate] nested-table function capture ON readonly_skipped=" .. nro)
+        end
         if deferred then
           safeprint("[runner] vm running under trace")
           local ok2, e2
@@ -884,6 +938,45 @@ local function loadstring_log(src, name)
           end
           table.sort(top)
           safeprint("[runner] vm-calls: " .. table.concat(top, " "))
+          -- v14.9 head-to-toe: post-boot VM-state dump (constants, strings,
+          -- buffer head) -- runs right after boot completes, before the outer
+          -- chain calls the returned program entry.
+          if DUMP_VMSTATE then
+            safeprint("[vmstate] dumping VM table post-boot")
+            local nstr = 0
+            for k2, v2 in pairs(r[1]) do
+              local tv = realtype(v2)
+              if tv == "string" then
+                nstr = nstr + 1
+                safeprint("[vmstate] S " .. tostring(k2) .. " len=" .. #v2 .. " " .. esc_bytes(string.sub(v2, 1, 100)))
+              elseif tv == "buffer" then
+                local bl = buffer.len(v2)
+                safeprint("[vmstate] BUF " .. tostring(k2) .. " len=" .. bl)
+                local acc = ""
+                for bi = 0, math.min(bl, 512) - 1 do
+                  acc = acc .. string.format("%02x", buffer.readu8(v2, bi))
+                end
+                safeprint("[vmstate] BUFHEAD " .. tostring(k2) .. " " .. acc)
+              elseif tv == "table" then
+                local ns, nn, no = 0, 0, 0
+                for k3, v3 in pairs(v2) do
+                  local t3 = realtype(v3)
+                  if t3 == "string" then
+                    ns = ns + 1
+                    if ns <= 60 then
+                      safeprint("[vmstate] T" .. tostring(k2) .. "." .. tostring(k3) .. " len=" .. #v3 .. " " .. esc_bytes(string.sub(v3, 1, 80)))
+                    end
+                  elseif t3 == "number" then
+                    nn = nn + 1
+                  else
+                    no = no + 1
+                  end
+                end
+                safeprint("[vmstate] T " .. tostring(k2) .. " strings=" .. ns .. " numbers=" .. nn .. " other=" .. no)
+              end
+            end
+            safeprint("[vmstate] dump done strings=" .. nstr)
+          end
           -- v14.9+: the entry method (e.g. :C()) may RUN the whole VM phase
           -- (bounded) and RETURN the program's next phase (a function) -- the
           -- sample's outer chain (end)()(...); then calls it. Returning nil
@@ -1245,6 +1338,7 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
     sample_text = long_bracket(src).decode("utf8", "surrogateescape")
     scale_lit = "nil" if clock_scale is None else repr(float(clock_scale))
     return_results = "true" if os.environ.get("V149_RETURN_RESULTS") == "1" else "false"
+    dump_vmstate = "true" if os.environ.get("V149_DUMP_VMSTATE") == "1" else "false"
     probe_lit = "true" if unpack_probe else "false"
     if mode == "probe":
         head = PRELUDE.replace("__MODE__", "probe")
@@ -1254,6 +1348,7 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = head.replace("__CLOCK_SCALE__", scale_lit)
         head = head.replace("__UNPACK_PROBE__", "false")
         head = head.replace("__RETURN_RESULTS__", return_results)
+        head = head.replace("__DUMP_VMSTATE__", dump_vmstate)
         return head.replace("__SRC_LIT__", sample_text) + "\n"
     elif mode == "final":
         head = PRELUDE.replace("__MODE__", "final")
@@ -1262,6 +1357,7 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
         head = head.replace("__CLOCK_SCALE__", scale_lit)
         head = head.replace("__UNPACK_PROBE__", probe_lit)
         head = head.replace("__RETURN_RESULTS__", return_results)
+        head = head.replace("__DUMP_VMSTATE__", dump_vmstate)
         items = []
         for p in parts:
             items.append(lua_string_lit(p))

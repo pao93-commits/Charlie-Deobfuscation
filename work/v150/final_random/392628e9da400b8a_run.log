@@ -1,0 +1,6 @@
+minrun -> /home/z/my-project/Charlie-Deobfuscation/work/v150/minrun/392628e9da400b8a/minrun.luau (259885 bytes)
+[phase1] exit=0 to=False 0.0s ls=[] bufs=[] probes=['DTGCGO']
+[phase1] end=('false', "sample:3: attempt to index nil with 'IFKI'") artifacts={}
+capture harness -> /home/z/my-project/Charlie-Deobfuscation/work/v150/runs/392628e9da400b8a/harness_capture.luau (796585 bytes, source 263321 bytes, 279 members, 55 provisioned globals)
+[phase1-engine] exit=0 to=False 0.1s cdone=('false', 's#59', '0') return=('1', 'nil') payload_src=None buf=None yn215=0 calls_logged=0
+[verdict] 392628e9da400b8a: BROKEN-SAMPLE (s:plugin_rt:284: attempt to call missing method 'pW' of table)

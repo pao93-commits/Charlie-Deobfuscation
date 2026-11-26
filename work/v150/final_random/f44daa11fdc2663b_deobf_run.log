@@ -1,0 +1,11 @@
+[*] obfuscator: Luraph v15 (detected, 1.00)
+[*] tracing /home/z/my-project/Charlie-Deobfuscation/samples/v15_0/f44daa11fdc2663b.lua (run 1)...
+[*] 14 Path2D answers computed by the offline engine model
+[*] constants decoded on request: calls=0 decoded=0 in 0.1s, 0 buffer patches
+/tmp/deobf152/deobf/ir.py:182: SyntaxWarning: invalid escape sequence '\%'
+  return '"%s"' % "".join(chr(c) if 32 <= c < 127 and c not in (34, 92) else "\%d" % c for c in v)
+[*] devirt round 1: 1 functions (1 walked), 1 unlifted blocks, 0 new constant requests (0.8s)
+[*] devirtualizing (round 1)...
+[*]   1 functions, 1 unlifted blocks, 0 unstructured jumps, 0 new constant requests (0.1s)
+[*] run status: script error: Script:3: invalid argument #1 to 'band' (number expected, got userdata)
+[+] result: /home/z/my-project/Charlie-Deobfuscation/samples/v15_0/output/f44daa11fdc2663b.lua

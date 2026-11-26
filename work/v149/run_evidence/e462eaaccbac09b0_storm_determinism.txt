@@ -1,0 +1,29 @@
+v14.9 storm determinism evidence: e462eaaccbac09b0 (post-entry program phase)
+
+Two independent 560s runs of the same probe (work/v149/runs/probe_e462eaac.luau,
+bin/luau --codegen, unattended):
+
+  run A: work/v149/runs/e462eaac_probe_return3.txt
+  run B: work/v149/runs/e462eaac_probe_return4.txt
+
+Both reached exactly TOTAL #279000000 method calls in the window with
+BYTE-IDENTICAL hot-method profiles:
+
+  run A: TOTAL #279000000 t=2017.7 HOT: R=51060396 W=43908448 v=43579208
+  run B: TOTAL #279000000 t=4628.8 HOT: R=51060396 W=43908448 v=43579208
+
+R, W, v call counts identical to the LAST DIGIT across independent runs ->
+the post-entry phase is a deterministic bytecode sequence (junk-padding
+computation), not environment-dependent program behavior.
+
+Four-signal classification (skills/deobf section 13):
+  1. constant frames:      W args=nil,nil; R args=number,number (identical every call)
+  2. RSS flat:             23036 -> 23052 kB over a 95s window (16 kB drift)
+  3. zero env reads:       missing-globals shows pairs*/rawset* only, pre-storm
+  4. deterministic:        byte-identical profiles across runs (this file)
+
+Conclusion: same junk-storm class as v14.8 (work/v148/STATUS.md 'The storm').
+The verified runnable boundary for v14.9 is the full self-deobfuscation
+lifecycle + bounded VM boot + entry return + program-content extraction
+(constant pools in work/v149/vm_constants/). Going past the storm requires
+static devirtualization of the v14.9 VM (separate engagement).
