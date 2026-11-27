@@ -26,8 +26,10 @@ RUNS = os.path.join(REPO, "work", os.environ.get("V15XWORK", "v151"), "runs")
 SDIR = os.path.join(REPO, "samples", os.environ.get("V15X", "v15_1"))
 BIN = os.path.join(REPO, "bin", "luau-ast")
 
-TAIL_A = re.compile(r"\}\s*,\s*\{\}\)\s*:\s*([\w_]+)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
-TAIL_B = re.compile(r"\}\s*,\s*\{\}\)\s*:\s*([\w_]+)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
+TAIL_A = re.compile(
+    r"\}\s*(?:\s*,\s*\{\})?\s*\)\s*:\s*([\w_]+)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
+TAIL_B = re.compile(
+    r"\}\s*(?:\s*,\s*\{\})?\s*\)\s*:\s*([\w_]+)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
 
 
 def check(stem):
@@ -63,7 +65,11 @@ def check(stem):
     if os.path.exists(qtxt):
         qt = open(qtxt, encoding="utf8", errors="surrogateescape").read()
         decls = re.findall(r"\x01QDUMP\x01\w+\x01\d+\x01(\d+)\n", qt)
-        if decls:
+        # Family A only when a captured loadstring source IS the deob
+        # artifact (declared length == written chunk size). A small runtime
+        # loadstring (e.g. a 2.4KB nested script) does not make the sample
+        # a Family A loader.
+        if decls and any(int(x) == len(raw) for x in decls):
             family = "A"
             decl = max(int(x) for x in decls)
     res["family"] = family

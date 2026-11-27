@@ -132,3 +132,23 @@
     contract empirically (zero-buffer test) before declaring it broken; the
     honest verdict is structural PASS + documented missing stage, not a
     fabricated boot.
+
+## PROCESS LESSONS added 2026-11-27 (v14.6.2 round)
+
+34. v14.x table-literal VM family: `return({...}):entry()(...);` with
+    numeric-literal obfuscated handlers; program embedded as numeric
+    constants in handler code (no string blobs, no loadstring refs).
+35. A Lua `return` must be the LAST statement of a chunk and `(...)` parens
+    wrap exactly ONE expression — tail-deferral for table-literal VMs must
+    use the two-value form `return(T),{__entry="X"};` (both naive forms are
+    syntax errors).
+36. Family detection in the integrity checker: a small runtime loadstring
+    capture does NOT make a sample Family A — require declared length ==
+    the deob chunk size (bug found by v14.6.2 e45f80fb's 2482B nested
+    script; fixed; regression-checked v15.2 = 6/6 still PASS).
+37. v14.6.2 programs may complete FULLY in the quiet CLI env (e45f80fb
+    ok=true, its nested payload captured byte-exact at runtime). The task
+    shim storm reproduces on v14.6.2 exactly as on v15.1 (6b8f051b:
+    no-op cancel shim -> unbounded zero-output main loop) — the natural
+    task.cancel stop remains the honest bounded verdict (LESSONS 24 holds
+    across v14-v15).

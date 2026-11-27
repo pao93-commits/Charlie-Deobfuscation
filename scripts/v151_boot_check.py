@@ -82,9 +82,11 @@ for _, w2 in ipairs(%UNKGLOBALS%) do
         })
     end
 end
--- defer the entry. Two tail shapes:
---   Family A:  return setmetatable(T,{}):ly(...);      -> ent(T, vmbuf)
---   Family B:  return setmetatable(T,{}):rH()(...);    -> ent(T)
+-- defer the entry. Four tail shapes:
+--   A:  return setmetatable(T,{}):ly(...);      -> ent(T, vmbuf)
+--   B:  return setmetatable(T,{}):rH()(...);    -> ent(T)
+--   C:  return (T):j(...);   (v14.x table-literal, direct arg call)
+--   D:  return (T):j()(...); (v14.x table-literal, double call)
 local deferred = string.gsub(DEOBSRC,
     "%}%s*,%s*%{%}%)%s*%:%s*([%w_]+)%s*%(%s*%.%.%.%s*%)%s*;%s*$",
     "},{__entry=\"%1\"});")
@@ -94,6 +96,18 @@ if deferred == DEOBSRC then
     deferred = string.gsub(DEOBSRC,
         "%}%s*,%s*%{%}%)%s*%:%s*([%w_]+)%s*%(%s*%)%s*%(%s*%.%.%.%s*%)%s*;%s*$",
         "},{__entry=\"%1\"});")
+end
+if deferred == DEOBSRC then
+    tailshape = "C"
+    deferred = string.gsub(DEOBSRC,
+        "%:%s*([%w_]+)%s*%(%s*%.%.%.%s*%)%s*;%s*$",
+        ",{__entry=\"%1\"};")
+end
+if deferred == DEOBSRC then
+    tailshape = "D"
+    deferred = string.gsub(DEOBSRC,
+        "%:%s*([%w_]+)%s*%(%s*%)%s*%(%s*%.%.%.%s*%)%s*;%s*$",
+        ",{__entry=\"%1\"};")
 end
 if deferred == DEOBSRC then
     print("BOOT-DEFER-FAIL: tail pattern not matched")
@@ -121,6 +135,15 @@ if entname == nil then
     local mt = getmetatable(vmt)
     if type(mt) == "table" then
         entname = rawget(mt, "__entry")
+    end
+end
+if entname == nil then
+    entname = rawget(getfenv(1), "__VMT_ENTRY__")
+end
+if entname == nil then
+    -- C/D deferral returns (vmt, {__entry=...}) as two return values
+    if type(r0[3]) == "table" then
+        entname = rawget(r0[3], "__entry")
     end
 end
 -- decoy-tail override: some variants declare a nonexistent tail entry; the

@@ -15,6 +15,7 @@ QUIET by design (LESSONS.md Rule 1 - FAST-DECODE):
 Usage:
   python3 scripts/v151_make_quiet_runner.py <sample.lua> <out.luau>
 """
+import os
 import re
 import sys
 
@@ -132,6 +133,11 @@ for _, nm in ipairs({"Rect", "UDim", "UDim2", "Vector2", "Vector3", "Color3",
         })
     end
 end
+-- optional minimal task shim (opt-in via V15X_TASK_SHIM=1; LESSONS rule 24:
+-- task shims can trigger storms in some v15.x VMs -- FAST-DECODE gates use)
+if %TASKSHIM% then
+    S0.task = { cancel = function() end }
+end
 local SAMPLE = %SAMPLE%
 local f = real_ls(SAMPLE)
 if not f then
@@ -147,7 +153,9 @@ def main():
     sample_path, out_path = sys.argv[1], sys.argv[2]
     raw = open(sample_path, "rb").read()
     lit = long_bracket(raw).decode("utf8", errors="surrogateescape")
-    runner = PRELUDE.replace("%SAMPLE%", lit)
+    taskshim = "true" if os.environ.get("V15X_TASK_SHIM") == "1" else "false"
+    runner = (PRELUDE.replace("%SAMPLE%", lit)
+              .replace("%TASKSHIM%", taskshim))
     with open(out_path, "w", encoding="utf8", errors="surrogateescape") as f:
         f.write(runner)
     print(f"WROTE {out_path} ({len(runner)} bytes, sample {len(raw)}B byte-identical)")

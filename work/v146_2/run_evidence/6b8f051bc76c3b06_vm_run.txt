@@ -1,0 +1,6 @@
+v15 boot check: 6b8f051bc76c3b06
+run_seconds=90 rc=0 timed_out=False
+
+TAILSHAPE D
+VMT-OK entry=j type=function
+VM-FINISHED(noargs) ok=false ret_type=string err=Luraph Script:(internal): [string "deob_deferred"]:1: attempt to index nil with 'cancel'
