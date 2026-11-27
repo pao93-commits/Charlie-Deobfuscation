@@ -3,17 +3,22 @@
 ## HARD RULES (user-mandated, never violate)
 
 1. **FAST-DECODE RULE (anti-tamper detector)**: decode is ALWAYS fast on normal
-   runs (v14.9 = <100s for the full self-deob lifecycle). If a run takes a long
-   time (e.g. ~540s / hundreds of seconds for a 212KB sample), SOMETHING IS
-   WRONG — almost certainly the instrumentation (marker injection, env vars,
-   deferred-entry modification) triggered a Luraph ANTI-TAMPER response that
-   burns billions of decoy iterations instead of doing real work.
+   runs (v15.1: FULL pipeline <1s/sample with the quiet runner; v14.9 <100s).
+   If a run takes a long time (e.g. ~540s / billions of iterations), SOMETHING
+   IS WRONG -- the instrumentation triggered a Luraph anti-tamper whirlpool.
+   CONFIRMED MECHANISM (v15.1, 2026-11-27): heavy probes that (a) wrap the VM
+   table's methods with counters (note_call/vm_wrap_table), (b) auto-stub
+   every missing global, or (c) strip the sample tail and re-loadstring it,
+   trip the machine's environment fingerprint (islclosure/iscclosure checks)
+   -> it enters a multi-billion-iteration re-transform/dispatch whirlpool.
+   The SAME samples in the quiet env (global loadstring/load wrap ONLY +
+   minimal Roblox-type shims, sample source byte-identical) complete their
+   whole boot+decode in <1s.
    => Treat slow decode as a FAILURE SIGNAL, not normal behavior:
       - stop the run, do not wait it out;
-      - switch to a QUIET runner (minimal footprint, no markers, no env vars);
-      - classify the anti-tamper loop's code as DECOY and strip it from output
-        while preserving real code;
-      - re-run: decode must return to "fast" (<~100s class) to count as PASS.
+      - switch to the QUIET runner (v151_make_quiet_runner.py pattern);
+      - never wrap VM methods, never auto-stub globals, never tail-strip;
+      - classify whirlpool loops as DECOY/instrumentation-induced, not real.
       - NEVER report a slow run as success; never wait for a multi-minute run.
 
 2. **NO .deobf vs .devirt EXPLANATIONS**: user has heard them; stop explaining.
