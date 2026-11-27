@@ -240,6 +240,31 @@
     bounded verdict is the deferred boot (extends the v15.x Family A
     contract back into v14.5.x).
 
+
+## PROCESS LESSONS added 2026-11-27 (v14.6 round)
+
+57. D2 BARE TAIL SHAPE: v14.6 chunks end `}):entry();` (entry called with NO
+    args). Boot check defers via the two-value form `return(T),{__entry=...};`;
+    integrity R3 got TAIL_D2.
+58. STRING DATA CONTRACT (QSB): v14.6 loader chunks take their program data
+    as a plain STRING passed as the CHUNK's vararg (VM captures via `...`
+    upvalue) -- NOT an entry arg, NOT a buffer. Quiet runner dumps long
+    string args as QSB hex; boot check replays via pcall(f, datastr).
+    Signature: deferred boot fails `invalid argument #1 to 'byte'` while the
+    quiet run's QCALL shows n=1 string.
+59. STDBUF -o0 CAPTURE: run quiet captures under `stdbuf -o0` -- kills no
+    longer lose the stdio buffer (73ef0c92's 105008B QSB recovered
+    complete). Fixes the LESSONS 51 buffered-tail-loss class at its root;
+    keep the probe-recovery path as fallback.
+60. ENV-BOUNDARY VERDICT: v14.6 program phases stop on real Roblox APIs
+    (task.cancel, SortOrder, GetService, ...) identically in the unmodified
+    quiet run AND the deferred boot = honest bounded verdict (extends
+    LESSONS 24/37). Detector: VMT-OK + env-boundary token in the boot log.
+61. Version status after this session: 15 full-corpus versions + v14.2/
+    v14.4.1/v14.4.2/v14.5.2/v14.3/v14.6 polymorphism slices (20 each);
+    v14.6 QSB also uncovered that 'byte'-error boots WITHOUT data replay
+    are a MISSING-DATA bug, not an env stop -- always replay before judging.
+
 ## SESSION SUMMARY 2026-11-27 (v15.2 + version-expansion round)
 
 48. Status: 13 versions now supported end-to-end -- v14.0.2 (11/11),
