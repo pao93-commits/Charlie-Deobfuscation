@@ -15,9 +15,9 @@
 | 37f7e23e817c | A | 455844 | :xD | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 3c57657ec985 | A | 569450 | :it | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 3fd063ac1980 | A | 474198 | :yH | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
-| 401bb41dfedc | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| 43101dbbd9a4 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| 462e8267c47e | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| 401bb41dfedc | A | 490985 | :PU | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 43101dbbd9a4 | A | 426041 | :CX | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 462e8267c47e | A | 470624 | :Eu | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 48ece34e87ec | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 5b4cb6e5ae01 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 636e9eb9f83c | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -39,4 +39,4 @@
 | f016d28cd1d3 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | f45a938a61dc | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 
-RESULT: 18/36 samples pass all applicable rules
+RESULT: 21/36 samples pass all applicable rules
