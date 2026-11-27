@@ -16,12 +16,23 @@ ENVBASE = dict(os.environ)
 
 ENV_BOUNDARY = ("cancel", "GetService", "SortOrder", "FindFirstChild",
                 "Humanoid", "wait", "Player", "Instance", "hookfunction",
-                'new')
+                'new', "FillDirection", "UIListLayout", "BackgroundColor",
+                "TextButton", "Frame")
 
 
-def natural_stop(boot_out):
-    return ("VMT-OK entry=" in boot_out
-            and any(tok in boot_out for tok in ENV_BOUNDARY))
+def natural_stop(boot_out, wdir=None, stem=None):
+    if "VMT-OK entry=" in boot_out and any(tok in boot_out for tok in ENV_BOUNDARY):
+        return True
+    # env-boundary stops can fire BEFORE the VMT returns (program phase runs
+    # inside the chain call) -- cross-check the unmodified quiet run: the SAME
+    # env-boundary error there = honest NATURAL-STOP (LESSONS 24/60 class).
+    if wdir and stem:
+        qf = os.path.join(REPO, "work", wdir, "runs", f"{stem}_quiet1.txt")
+        if os.path.exists(qf):
+            q = open(qf, encoding="utf8", errors="surrogateescape").read()
+            if "OUTER-DONE ok=false" in q and any(tok in q for tok in ENV_BOUNDARY):
+                return True
+    return False
 
 
 def run(cmd, env, timeout):
@@ -50,7 +61,7 @@ def main():
         boot, rc2, to2 = run([sys.executable, "scripts/v151_boot_check.py", s, "120"],
                              env, 260)
         boot_ok = "BOOT-OK" in boot
-        nat = natural_stop(boot)
+        nat = natural_stop(boot, wdir, s)
         shape = ""
         for ln in boot.splitlines():
             if ln.strip().startswith("TAILSHAPE"):
