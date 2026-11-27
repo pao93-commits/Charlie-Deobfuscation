@@ -10,9 +10,9 @@
 | 7dd30bae1b4e | B | 690173 | :N | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 9140c6bb62c3 | B | 147168 | :J | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | bb669ced64ce | B | 76705 | :x | OK | OK | OK | OK | OK | OK | FAIL | n/a | FAIL |
-| c12b6f718098 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| c12b6f718098 | B | 511272 | :J | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | cd666dfb20c0 | B | 69197 | :W | OK | OK | OK | OK | OK | OK | FAIL | n/a | FAIL |
-| d555dc2d9437 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| e81607b82647 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| d555dc2d9437 | B | 690174 | :N | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| e81607b82647 | B | 438673 | :w | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 
-RESULT: 6/12 samples pass all applicable rules
+RESULT: 9/12 samples pass all applicable rules
