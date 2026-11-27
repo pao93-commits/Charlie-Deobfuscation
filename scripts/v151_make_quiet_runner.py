@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""v151 quiet runner generator (Family A: loadstring-carrying samples).
+
+QUIET by design (LESSONS.md Rule 1 - FAST-DECODE):
+  * the obfuscated sample source is embedded BYTE-IDENTICAL in a long-bracket
+    string -- no marker injection, no textual modification of any payload;
+  * capture happens ONLY by wrapping the global `loadstring` / `load` before
+    the sample chunk is loaded, so the sample's `[115]=loadstring` reference
+    picks up the wrapper transparently;
+  * the wrapper dumps any string arg with a small prefix and forwards to the
+    real loadstring -- return values untouched;
+  * runs are bounded (FAST-DECODE RULE): anything slower than ~100s for the
+    decode phase is treated as an anti-tamper failure signal.
+
+Usage:
+  python3 scripts/v151_make_quiet_runner.py <sample.lua> <out.luau>
+"""
+import re
+import sys
+
+
+def long_bracket(src: bytes) -> bytes:
+    runs = re.findall(rb"\](=*)\]", src)
+    m = max((len(r) for r in runs), default=0)
+    eq = b"=" * (m + 1)
+    return b"[" + eq + b"[\n" + src + b"\n]" + eq + b"]"
+
+
+PRELUDE = r"""-- v151 quiet runner: byte-identical sample + global loadstring/load wrap
+-- env shims: Roblox datatypes only (decoded VM chunks construct constants);
+-- NO source modification, NO marker injection, NO deferred entry rewrite.
+-- NOTE: Luau CLI globals are readonly -> wrap via writable getfenv(1) env.
+local QIDX = 0
+local real_ls = loadstring
+local real_load = load
+local function qwrap(real, tag)
+    return function(src, chunkname, ...)
+        if type(src) == "string" and #src > 64 then
+            QIDX = QIDX + 1
+            print("\x01QDUMP\x01" .. tag .. "\x01" .. QIDX .. "\x01" .. #src)
+            print(src)
+            print("\x01QEND\x01")
+            -- report how this chunk is later called (args), then forward
+            local res = table.pack(real(src, chunkname, ...))
+            if type(res[1]) == "function" then
+                local f = res[1]
+                return function(...)
+                    local n = select("#", ...)
+                    local kinds = {}
+                    for i = 1, math.min(n, 6) do
+                        local v = select(i, ...)
+                        local k = type(v)
+                        if k == "table" then
+                            local cnt = 0
+                            for _ in pairs(v) do cnt = cnt + 1 end
+                            k = k .. "(" .. cnt .. ")"
+                        end
+                        kinds[i] = k
+                    end
+                    print("\x01QCALL\x01" .. QIDX .. "\x01n=" .. n
+                          .. "\x01" .. table.concat(kinds, ","))
+                    -- dump buffer args byte-exact via hex (binary-safe)
+                    for i = 1, n do
+                        local v = select(i, ...)
+                        if type(v) == "buffer" and buffer.len(v) > 0 then
+                            local s2 = buffer.tostring(v)
+                            local HEXC = "0123456789abcdef"
+                            local parts = table.create(math.ceil(#s2 / 4096))
+                            local acc = {}
+                            local na = 0
+                            for j = 1, #s2 do
+                                local b2 = string.byte(s2, j)
+                                na = na + 1
+                                acc[na] = string.sub(HEXC,
+                                    math.floor(b2 / 16) + 1,
+                                    math.floor(b2 / 16) + 1)
+                                    .. string.sub(HEXC, b2 % 16 + 1, b2 % 16 + 1)
+                                if na >= 4096 then
+                                    parts[#parts + 1] = table.concat(acc)
+                                    acc = {}
+                                    na = 0
+                                end
+                            end
+                            if na > 0 then
+                                parts[#parts + 1] = table.concat(acc)
+                            end
+                            print("\x01QBUF\x01" .. QIDX .. "\x01" .. i
+                                  .. "\x01" .. #s2)
+                            print(table.concat(parts))
+                            print("\x01QBUFEND\x01")
+                        end
+                    end
+                    return f(...)
+                end
+            end
+            return table.unpack(res, 1, res.n)
+        end
+        return real(src, chunkname, ...)
+    end
+end
+loadstring = qwrap(real_ls, "ls")
+load = qwrap(real_load, "ld")
+-- minimal Roblox datatype shims: constructor stores args on a tagged table
+local SHIMMT = {
+    __name = "rbxshim",
+    __tostring = function(s) return "rbxshim:" .. tostring(s[0]) end,
+    __index = function(s, k) return nil end,
+    __call = function(s) return nil end,
+}
+local function shimctor(name)
+    return function(...)
+        local n = select("#", ...)
+        local t = table.create(n + 1)
+        t[0] = name
+        for i = 1, n do t[i] = select(i, ...) end
+        return setmetatable(t, SHIMMT)
+    end
+end
+local S0 = getfenv(1)   -- writable script env; loaded chunks inherit it
+S0.loadstring = qwrap(real_ls, "ls")
+S0.load = qwrap(real_load, "ld")
+for _, nm in ipairs({"Rect", "UDim", "UDim2", "Vector2", "Vector3", "Color3",
+                     "CFrame", "NumberSequence", "ColorSequence",
+                     "NumberRange", "Random", "Region3", "TweenInfo"}) do
+    -- never override real Luau builtins (Random etc.); shim only missing types
+    if S0[nm] == nil then
+        -- type table: any member access yields a constructor (Rect.new, ...)
+        S0[nm] = setmetatable({}, {
+            __index = function(tt, k)
+                return shimctor(nm .. "." .. tostring(k))
+            end,
+        })
+    end
+end
+local SAMPLE = %SAMPLE%
+local f = real_ls(SAMPLE)
+if not f then
+    print("OUTER-LOADFAIL")
+    return
+end
+local ok, err = pcall(f, ...)
+print("OUTER-DONE ok=" .. tostring(ok) .. (ok and "" or (" err=" .. tostring(err))))
+"""
+
+
+def main():
+    sample_path, out_path = sys.argv[1], sys.argv[2]
+    raw = open(sample_path, "rb").read()
+    lit = long_bracket(raw).decode("utf8", errors="surrogateescape")
+    runner = PRELUDE.replace("%SAMPLE%", lit)
+    with open(out_path, "w", encoding="utf8", errors="surrogateescape") as f:
+        f.write(runner)
+    print(f"WROTE {out_path} ({len(runner)} bytes, sample {len(raw)}B byte-identical)")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,8 @@
+v15.1 boot check: 6a35e90516a17661
+run_seconds=120 rc=0 timed_out=False
+
+VMT-OK entry=k6 type=function
+VM-FINISHED(noargs) ok=false ret_type=string err=[string "deob_deferred"]:1: invalid argument #1 to 'readu8' (buffer expected, got nil)
+VMBUF len=1270741
+VM-FINISHED ok=true ret_type=function
+BOOT-OK: entry call completed (vm finished)
