@@ -49,7 +49,8 @@ def check(stem):
         res["entry"] = m.group(1)
     res["rules"]["R3_vm_structure"] = m is not None
     # R4/R5 residue
-    res["rules"]["R4_no_banner"] = "protected using Luraph" not in t
+    res["rules"]["R4_no_banner"] = re.search(
+        r"was (protected|generated) using Luraph", t) is None
     res["rules"]["R5_no_header"] = "deobfuscated by" not in t.lower()
     # R6 readability proxies
     nfun = len(re.findall(r"\bfunction\b", t))
@@ -91,7 +92,9 @@ def check(stem):
         sraw = open(smp, "rb").read()
         # Family B: deob = sample minus banner line(s)
         st_ = sraw.decode("utf8", "surrogateescape")
-        stripped = re.sub(r"^--[^\n]*protected using Luraph[^\n]*\n+\s*", "", st_)
+        stripped = re.sub(
+            r"^--[^\n]*was (protected|generated) using Luraph[^\n]*\n+\s*",
+            "", st_)
         res["rules"]["R7_byte_exact"] = len(stripped.encode(
             "utf8", "surrogateescape")) == len(raw)
     return res

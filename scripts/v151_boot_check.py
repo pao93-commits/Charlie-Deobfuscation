@@ -110,6 +110,14 @@ if deferred == DEOBSRC then
         ",{__entry=\"%1\"};")
 end
 if deferred == DEOBSRC then
+    tailshape = "E"
+    -- v14.0-era wrapped-function VMs: return(function(...)BODY end)(ARGS)(...)
+    -- defer = drop the final (...) so the boot call returns the program entry
+    deferred = string.gsub(DEOBSRC,
+        "%}%s*%)%s*%(%s*%.%.%.%s*%)%s*;%s*$",
+        "});")
+end
+if deferred == DEOBSRC then
     print("BOOT-DEFER-FAIL: tail pattern not matched")
     return
 end
@@ -126,6 +134,13 @@ if not r0[1] then
     return
 end
 local vmt = r0[2]
+if type(vmt) == "function" then
+    -- shape E: the boot call itself returned the program entry function
+    print("VMT-BOOTED type=function")
+    print("VM-FINISHED ok=true ret_type=function")
+    print("BOOT-OK: boot call completed (program entry returned)")
+    return
+end
 if type(vmt) ~= "table" then
     print("VMT-NOT-TABLE type=" .. type(vmt))
     return

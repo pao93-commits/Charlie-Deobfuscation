@@ -7,6 +7,7 @@ Also baselines a quiet unmodified run for boot evidence.
 Usage: python3 scripts/v151_capture_family_b.py <stem>
 """
 import os
+import re
 import subprocess
 import sys
 
@@ -25,11 +26,12 @@ def main():
     lines = raw.split("\n")
     body_start = 0
     for i, ln in enumerate(lines[:5]):
-        if ln.startswith("-- This file was protected using Luraph"):
+        if re.match(r"^-- This file was (protected|generated) using Luraph", ln):
             body_start = i + 1
         elif ln.strip() == "" and body_start == i:
             body_start = i + 1
     body = "\n".join(lines[body_start:])
+    os.makedirs(RUNS, exist_ok=True)
     os.makedirs(OUTD, exist_ok=True)
     outp = os.path.join(OUTD, f"{stem}_deob_chunk.lua")
     with open(outp, "w", encoding="utf8", errors="surrogateescape") as f:
