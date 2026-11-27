@@ -1,0 +1,6 @@
+TRUNCATED-UPSTREAM evidence 7d4dba1daf43d44a (v14.4.2, 4000B):
+  1. published file is only 4000B and ends MID-PARAMETER-LIST: tail = 'urn o;end,FN=bit32.lshift,Gb=function(g,o,Y,T,r,s,y,a,O,m,i,'
+  2. no closing }) or entry tail -- the table-literal VM definition is cut off mid-function
+  3. bin/luau-ast: Expected identifier ... got <eof> at (0,3921) -- chunk ends mid-expression
+  4. banner-stripped body (runs/<stem>_body_TRUNCATED.lua) unrepairable: unknown amount of trailing content missing
+  5. same honest class as 318f4427491a166a + LESSONS 48 precedent

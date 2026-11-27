@@ -54,3 +54,19 @@ load-bearing `})` of `return({...}):X()(...);` producing
 embed __entry INTO the table literal: `return({... , __entry="X"});`
 (with a double-comma guard for trailing-comma tables). The 5.4 boot
 prelude also treats a nil boot-call return as program-completed (shape G).
+
+## FULL-CORPUS SWEEP COMPLETE (user-directed expansion, 2026-11-28)
+
+The original 20-sample slice is now expanded to the FULL 160-sample corpus.
+RESULT: 158/160 integrity R1-R8 PASS + pretty renders 156/158 (2 goto-VMs
+= documented pretty N/A per the v14.4 precedent, LESSONS 45/55); 2 samples
+published-broken upstream, both documented with evidence (runs/):
+  - 318f4427491a166a: ends mid-ASCII85 payload, [==[LPH} blob never closed
+  - 7d4dba1daf43d44a: 4000B file ends mid-parameter-list
+1 goto-dispatch VM (460e7dbd608f71d5) booted via the 5.4 harness (VMT-OK
+entry=mf, VM-FINISHED ok=true, BOOT-OK; evidence in run_evidence/).
+Shape mix across all 160: 83x C chain-call VMs + 76x F loader chains +
+1 truncated. Quiet decode FAST everywhere (Rule 1). Processed in 3-3-3
+batches (47 batches, one commit each).
+
+v14.4.2 is now a FULL-CORPUS version (160/160 processed).
