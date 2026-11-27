@@ -42,9 +42,24 @@ def check(stem):
     res["rules"]["R1_nonblank"] = len(raw) > 1000
     t = raw.decode("utf8", "surrogateescape")
     res["size"] = len(raw)
-    # R2 syntax
+    # R2 syntax: luau-ast first; lua5.4 fallback for goto-dispatch VMs
+    # (Luau deliberately has no goto; some v14.4 VMs dispatch via goto --
+    #  those are valid Lua 5.4 and boot under bin/lua5.4 with a bit shim)
     r = subprocess.run([BIN, p], capture_output=True, timeout=120)
     res["rules"]["R2_syntax"] = r.returncode == 0
+    res["syntax_engine"] = "luau-ast"
+    if not res["rules"]["R2_syntax"]:
+        try:
+            env54 = dict(os.environ, CHUNK_PATH=p)
+            r54 = subprocess.run(
+                [os.path.join(REPO, "bin", "lua5.4"), "-e",
+                 "assert(loadfile(os.getenv('CHUNK_PATH')))"],
+                capture_output=True, timeout=120, env=env54)
+            if r54.returncode == 0:
+                res["rules"]["R2_syntax"] = True
+                res["syntax_engine"] = "lua5.4"
+        except Exception:
+            pass
     # R3 vm structure
     res["entry"] = None
     m = TAIL_B.search(t) or TAIL_A.search(t)
@@ -112,7 +127,10 @@ def check(stem):
 
 if __name__ == "__main__":
     stems = sorted(s[:-4] for s in os.listdir(SDIR) if s.endswith(".lua"))
-    rows = [check(s) for s in stems]
+    rows = []
+    for s in stems:
+        rows.append(check(s))
+        print(s, 'done', flush=True)
     RULES = ["R1_nonblank", "R2_syntax", "R3_vm_structure", "R4_no_banner",
              "R5_no_header", "R6_readable", "R7_byte_exact", "R8_vm_data"]
     lines = ["# v15.1 integrity report (regex rules R1-R8)", "",

@@ -188,3 +188,19 @@
     (unit-tested); all embed sites now use it.
 44. v14.5 loader chunks carry entry names up to 2 chars incl. underscores
     (:__), consistent with the [%w_]+ entry pattern (LESSONS 20).
+
+## PROCESS LESSONS added 2026-11-27 (v14.4 round)
+
+45. LUAU HAS NO GOTO (deliberate). Some v14.4 VMs dispatch via goto/labels:
+    bin/luau-ast SEGFAULTS on them and bin/luau cannot load them, but they
+    are valid Lua 5.4. Boot them under bin/lua5.4 with the new harness
+    (scripts/v14x_boot54_harness.lua): bit32 shim on 5.4 native integer ops
+    (5.4 REMOVED bit32), getfenv/setfenv shims (5.4 removed them), env
+    passed via load(SRC, SRC, "t", E). Integrity R2 falls back to
+    `lua5.4 -e "assert(loadfile(os.getenv('CHUNK_PATH')))"` -- NEVER pass
+    the file as a script argument (lua EXECUTES it, hanging the checker).
+46. Lua 5.4 removes bit32 AND getfenv/setfenv; v14.x VMs reference all of
+    them through their env-slot tables.
+47. A silent capture failure (empty deob chunk -> integrity FAIL with
+    size=0) can come from tooling states fixed mid-round -- always rerun the
+    capture with FORCE_RERUN=1 before diagnosing the sample itself.
