@@ -43,3 +43,11 @@ Shape mix: 17x C chain-call VMs (banner-strip, `):entry()(...)` tails) +
 - The 5 remaining corpus "?" shapes (06cfff87/4c86ddc1/8bec67e7/9fe96b13/
   f679bec3) include data-blob tails and a B2 VM with trailing `%` garbage
   and one mid-expression truncation -- candidates for a follow-up slice.
+
+## SLICE EXPANSION (user-directed, 2026-11-28)
+
+Polymorphism-coverage slice expanded 20 -> 62 samples (14 batches of 3).
+RESULT: 62/62 integrity R1-R8 PASS, pretty renders all SYNTAX-OK.
+Mix per expansion batches: shape-C chain-call VMs + F loader chains,
+matching the corpus mix. Quiet decode FAST everywhere (Rule 1).
+v14.4.1 corpus = 697 samples; slice = 62 (8.9%).
