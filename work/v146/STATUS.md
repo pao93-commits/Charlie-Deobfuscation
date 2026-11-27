@@ -54,3 +54,14 @@ Shape mix: 10x C chain-call VMs (banner-strip) + 10x F loader chains
 
 Every program-phase stop was confirmed identical in the unmodified quiet
 run and the deferred boot -- no deferral artifacts, no anti-tamper (Rule 1).
+
+## SLICE EXPANSION (user-directed, 2026-11-28)
+
+Polymorphism-coverage slice expanded 20 -> 62 samples (14 batches of 3).
+RESULT: 62/62 integrity R1-R8 PASS, pretty renders all SYNTAX-OK.
+Mix per expansion batches: shape-C chain-call VMs + F loader chains
+(F-loaders mostly NATURAL-STOP env-boundary boots: task.cancel /
+FillDirection class, error identical in unmodified quiet runs = honest
+bounded verdict, LESSONS 24/60). Batch driver natural-stop detector
+extended accordingly (quiet-run cross-evidence + UI-property tokens).
+v14.6 corpus = 1026 samples; slice = 62 (6.0%).
