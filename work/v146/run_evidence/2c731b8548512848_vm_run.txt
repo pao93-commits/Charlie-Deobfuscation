@@ -1,4 +1,9 @@
 v15 boot check: 2c731b8548512848
 run_seconds=120 rc=0 timed_out=False
 
-BOOT-DEFER-FAIL: tail pattern not matched
+TAILSHAPE D2
+VMSTR len=1850426 (chunk vararg)
+VMT-OK entry=g type=function
+VM-FINISHED(noargs) ok=false ret_type=string err=[string "deob_deferred"]:1: attempt to index nil with 'cancel'
+VMSTR len=1850426
+VM-FINISHED ok=false ret_type=string err=[string "deob_deferred"]:1: attempt to index nil with 'cancel'

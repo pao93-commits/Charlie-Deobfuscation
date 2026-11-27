@@ -134,6 +134,15 @@ if deferred == DEOBSRC then
         ",{__entry=\"%1\"};")
 end
 if deferred == DEOBSRC then
+    tailshape = "D2"
+    -- v14.6 bare method tail: return({...}):v();  (entry called with no
+    -- args) -- defer by the two-value form; the boot code reads the entry
+    -- name from r0[3]
+    deferred = string.gsub(DEOBSRC,
+        "%:%s*([%w_]+)%s*%(%s*%)%s*;%s*$",
+        ",{__entry=\"%1\"};")
+end
+if deferred == DEOBSRC then
     tailshape = "E"
     -- v14.0-era wrapped-function VMs: return(function(...)BODY end)(ARGS)(...)
     -- defer = drop the final (...) so the boot call returns the program entry
@@ -169,7 +178,24 @@ if type(f) ~= "function" then
     print("BOOT-LOADFAIL: " .. tostring(f))
     return
 end
-local r0 = table.pack(pcall(f))
+-- v14.6 string-data contract: the LOADER passed the program data as the
+-- CHUNK's vararg (the VM captures it via ... upvalue), so the deferred boot
+-- must call the chunk WITH the data string, not the entry
+local function hex2strEarly(h)
+    local t = {}
+    for j = 1, #h, 2 do
+        t[#t + 1] = string.char(tonumber(string.sub(h, j, j + 1), 16))
+    end
+    return table.concat(t)
+end
+local STRHEXS_EARLY = %STRHEXS%
+local r0
+if STRHEXS_EARLY ~= "" then
+    print("VMSTR len=" .. #hex2strEarly(STRHEXS_EARLY) .. " (chunk vararg)")
+    r0 = table.pack(pcall(f, hex2strEarly(STRHEXS_EARLY)))
+else
+    r0 = table.pack(pcall(f))
+end
 if not r0[1] then
     print("VMT-FAIL err=" .. tostring(r0[2]))
     return
@@ -228,18 +254,29 @@ local r1 = table.pack(pcall(ent, vmt))
 print("VM-FINISHED(noargs) ok=" .. tostring(r1[1]) .. " ret_type=" .. type(r1[2])
       .. (r1[1] and "" or (" err=" .. tostring(r1[2]))))
 -- VM data contract (Family A): decompressor calls the chunk with ONE buffer
+-- (QBUF replay) or ONE long string (QSB replay -- v14.6 string data arg)
 local HEXS = %HEX%
-if HEXS ~= "" then
-    local function hex2str(h)
-        local t = {}
-        for j = 1, #h, 2 do
-            t[#t + 1] = string.char(tonumber(string.sub(h, j, j + 1), 16))
-        end
-        return table.concat(t)
+local STRHEXS = %STRHEXS%
+local function hex2str(h)
+    local t = {}
+    for j = 1, #h, 2 do
+        t[#t + 1] = string.char(tonumber(string.sub(h, j, j + 1), 16))
     end
+    return table.concat(t)
+end
+if HEXS ~= "" then
     local vmbuf = buffer.fromstring(hex2str(HEXS))
     print("VMBUF len=" .. buffer.len(vmbuf))
     local r2 = table.pack(pcall(ent, vmt, vmbuf))
+    print("VM-FINISHED ok=" .. tostring(r2[1]) .. " ret_type=" .. type(r2[2])
+          .. (r2[1] and "" or (" err=" .. tostring(r2[2]))))
+    if r2[1] then
+        print("BOOT-OK: entry call completed (vm finished)")
+    end
+elseif STRHEXS ~= "" then
+    local datastr = hex2str(STRHEXS)
+    print("VMSTR len=" .. #datastr)
+    local r2 = table.pack(pcall(ent, vmt, datastr))
     print("VM-FINISHED ok=" .. tostring(r2[1]) .. " ret_type=" .. type(r2[2])
           .. (r2[1] and "" or (" err=" .. tostring(r2[2]))))
     if r2[1] then
@@ -261,6 +298,7 @@ def main():
         print("NO DEOB CHUNK for", stem)
         return 1
     hexs = ""
+    strhexs = ""
     for q in (1, 2, 3, 4):
         cand = os.path.join(RUNS, f"{stem}_vmbuf_{q}_1.hex")
         if os.path.exists(cand):
@@ -271,6 +309,16 @@ def main():
         cands = sorted(glob.glob(os.path.join(RUNS, f"{stem}_vmbuf_*.hex")))
         if cands:
             hexs = open(cands[0]).read().strip()
+    for q in (1, 2, 3, 4):
+        cand = os.path.join(RUNS, f"{stem}_vmstr_{q}_1.hex")
+        if os.path.exists(cand):
+            strhexs = open(cand).read().strip()
+            break
+    if strhexs == "":
+        import glob
+        cands = sorted(glob.glob(os.path.join(RUNS, f"{stem}_vmstr_*.hex")))
+        if cands:
+            strhexs = open(cands[0]).read().strip()
     raw = open(chunk_path, "rb").read()
     import sys as _sys, os as _os
     _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
@@ -295,6 +343,7 @@ def main():
     toks = sorted(toks)
     gameshim = "true" if os.environ.get("V15X_GAME_SHIM") == "1" else "false"
     harness = (HARNESS.replace("%DEOB%", lit).replace("%HEX%", repr(hexs))
+               .replace("%STRHEXS%", repr(strhexs))
                .replace("%GAMESHIM%", gameshim)
                .replace("%UNKGLOBALS%", "{" + ", ".join(chr(39) + t + chr(39) for t in toks) + "}")
                .replace("%ENTRYOVERRIDE%", repr(os.environ.get("V15X_ENTRY", ""))))

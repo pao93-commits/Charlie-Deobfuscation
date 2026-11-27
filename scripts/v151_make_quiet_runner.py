@@ -60,11 +60,18 @@ local function qwrap(real, tag)
                     end
                     print("\x01QCALL\x01" .. QIDX .. "\x01n=" .. n
                           .. "\x01" .. table.concat(kinds, ","))
-                    -- dump buffer args byte-exact via hex (binary-safe)
+                    -- dump buffer/string args byte-exact via hex (binary-safe)
+                    -- QBUF = buffer args (replayed as buffer); QSB = long
+                    -- string args (replayed as string) -- v14.6 VM chunks
+                    -- take their program data as a plain string vararg
                     for i = 1, n do
                         local v = select(i, ...)
-                        if type(v) == "buffer" and buffer.len(v) > 0 then
-                            local s2 = buffer.tostring(v)
+                        local isbuf = type(v) == "buffer"
+                        local isstr = (not isbuf) and type(v) == "string"
+                            and #v > 256
+                        if isbuf and buffer.len(v) > 0 or isstr then
+                            local s2 = isbuf and buffer.tostring(v) or v
+                            local MARK = isbuf and "QBUF" or "QSB"
                             local HEXC = "0123456789abcdef"
                             local parts = table.create(math.ceil(#s2 / 4096))
                             local acc = {}
@@ -85,10 +92,10 @@ local function qwrap(real, tag)
                             if na > 0 then
                                 parts[#parts + 1] = table.concat(acc)
                             end
-                            print("\x01QBUF\x01" .. QIDX .. "\x01" .. i
+                            print("\x01" .. MARK .. "\x01" .. QIDX .. "\x01" .. i
                                   .. "\x01" .. #s2)
                             print(table.concat(parts))
-                            print("\x01QBUFEND\x01")
+                            print("\x01" .. MARK .. "END\x01")
                         end
                     end
                     return f(...)

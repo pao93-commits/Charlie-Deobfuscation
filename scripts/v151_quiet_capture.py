@@ -98,6 +98,14 @@ def main():
         with open(hp, "w") as f:
             f.write(hexs)
         print(f"QBUF q={q} arg{argi} len={blen} hex_ok={ok} -> {hp}")
+    # long STRING args (v14.6 VM data contract: program data as plain string)
+    for m in _re.finditer(r"\x01QSB\x01(\d+)\x01(\d+)\x01(\d+)\n([0-9a-f]+)\n", t):
+        q, argi, slen, hexs = m.group(1), m.group(2), int(m.group(3)), m.group(4)
+        ok = len(hexs) == slen * 2
+        hp = os.path.join(RUNS, f"{stem}_vmstr_{q}_{argi}.hex")
+        with open(hp, "w") as f:
+            f.write(hexs)
+        print(f"QSB q={q} arg{argi} len={slen} hex_ok={ok} -> {hp}")
     if not bufs:
         print("NO QBUF (no buffer args captured)")
     return 0
