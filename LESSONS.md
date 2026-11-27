@@ -205,6 +205,28 @@
     size=0) can come from tooling states fixed mid-round -- always rerun the
     capture with FORCE_RERUN=1 before diagnosing the sample itself.
 
+## PROCESS LESSONS added 2026-11-27 (v14.1 + v14.5.1 rounds)
+
+51. BUFFERED-TAIL LOSS ON TIMEOUT KILL (v14.5.1, 5 samples): quiet run shows
+    QDUMP declared len N but extracted chunk < N by 1-2KB, no QEND marker,
+    deterministic, 100% CPU burn -- the chunk print COMPLETED; the run then
+    entered the DATA-DRIVEN program phase (unbounded Roblox task.wait loops)
+    and the OS kill dropped the unflushed stdio buffer.
+    => Prefix-match the extracted chunk against a marker-protocol PROBE run
+       (v148_make_runner; probe exits before the program phase) and recover
+       the chunk byte-exact from there. Clean prefix match = tooling class,
+       not a sample bug.
+52. v14.1 taxonomy: 32x shape-E wrapped-fn VMs (v14.0.x generation; the VM
+    call's arg list now carries {PROGRAM-CLOSURE} + numeric KEYS table --
+    polymorphic per sample, boot evidence unaffected) + 3x F-loader chains
+    whose decoded chunks are themselves shape-E VMs.
+53. v14.5.1 taxonomy: 9x shape-C chain-call VMs (banner-strip artifact) +
+    27x F-loader chains (decoded chunks tail `}):entry()(...);`).
+54. Deferred no-arg boot of a decoded loader chunk = ok=true ret=function
+    even when the data-driven program phase is unbounded -- the honest
+    bounded verdict is the deferred boot (extends the v15.x Family A
+    contract back into v14.5.x).
+
 ## SESSION SUMMARY 2026-11-27 (v15.2 + version-expansion round)
 
 48. Status: 13 versions now supported end-to-end -- v14.0.2 (11/11),

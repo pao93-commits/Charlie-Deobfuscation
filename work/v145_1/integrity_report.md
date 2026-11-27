@@ -37,6 +37,6 @@
 | d7aaca75785d | B | 466682 | :l4 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | eb1b5fff08f1 | A | 374978 | :VU | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | f016d28cd1d3 | A | 430267 | :sV | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
-| f45a938a61dc | B | 479213 | :None | OK | FAIL | FAIL | OK | OK | OK | FAIL | n/a | FAIL |
+| f45a938a61dc | A | 480002 | :Jb | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 
-RESULT: 35/36 samples pass all applicable rules
+RESULT: 36/36 samples pass all applicable rules
