@@ -118,6 +118,15 @@ if deferred == DEOBSRC then
         "});")
 end
 if deferred == DEOBSRC then
+    tailshape = "F"
+    -- v14.0.3 loader chains: (function(...)BODY end)()(...)  (bootstrap with
+    -- no args returns the program; trailing (...) calls it) -- defer by
+    -- dropping the final (...) so the bootstrap runs and returns the entry
+    deferred = string.gsub(DEOBSRC,
+        "%(%s*%)%s*%(%s*%.%.%.%s*%)%s*;%s*$",
+        "();")
+end
+if deferred == DEOBSRC then
     print("BOOT-DEFER-FAIL: tail pattern not matched")
     return
 end

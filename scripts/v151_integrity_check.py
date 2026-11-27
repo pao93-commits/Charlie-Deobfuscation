@@ -31,6 +31,7 @@ TAIL_A = re.compile(
 TAIL_B = re.compile(
     r"\}\s*(?:\s*,\s*\{\})?\s*\)\s*:\s*([\w_]+)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
 TAIL_E = re.compile(r"\}\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
+TAIL_F = re.compile(r"\)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
 
 
 def check(stem):
@@ -49,7 +50,7 @@ def check(stem):
     if m:
         res["entry"] = m.group(1)
     else:
-        m = TAIL_E.search(t)
+        m = TAIL_E.search(t) or TAIL_F.search(t)
         if m:
             res["entry"] = "bootcall"
     res["rules"]["R3_vm_structure"] = m is not None
