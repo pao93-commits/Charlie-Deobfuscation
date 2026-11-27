@@ -1,0 +1,10 @@
+[*] obfuscator: Luraph v15 (detected, 1.00)
+[*] tracing /home/z/my-project/Charlie-Deobfuscation/samples/v15_0/392628e9da400b8a.lua (run 1)...
+[*] constants decoded on request: calls=0 decoded=0 in 0.0s, 0 buffer patches
+/tmp/deobf152/deobf/ir.py:182: SyntaxWarning: invalid escape sequence '\%'
+  return '"%s"' % "".join(chr(c) if 32 <= c < 127 and c not in (34, 92) else "\%d" % c for c in v)
+[*] devirt round 1: 0 functions (0 walked), 0 unlifted blocks, 0 new constant requests (0.5s)
+[*] devirtualizing (round 1)...
+[*]   0 functions, 0 unlifted blocks, 0 unstructured jumps, 0 new constant requests (0.0s)
+[*] run status: script error: Script:3: attempt to call missing method 'pW' of table
+[+] result: /home/z/my-project/Charlie-Deobfuscation/samples/v15_0/output/392628e9da400b8a.lua

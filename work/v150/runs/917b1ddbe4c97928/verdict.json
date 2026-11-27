@@ -1,0 +1,26 @@
+{
+  "stem": "917b1ddbe4c97928",
+  "verdict": "TIMEOUT",
+  "exit": null,
+  "seconds": 540.1,
+  "markers": {
+    "CAP1-BEGIN": true,
+    "BOOT-START": true,
+    "CAP1-END-STRINGS": false,
+    "CAP1-TRACE": false,
+    "CAP1-END-TRACE": false,
+    "HARNESS-DONE": false
+  },
+  "order_ok": false,
+  "boot": {
+    "cdone_ok": null,
+    "cdone_payload": null,
+    "cdone_calls": null,
+    "payload_line": false,
+    "payload_ok": false,
+    "capture-limit": false,
+    "read-limit": false,
+    "boot_error": null
+  },
+  "output_bytes": 6508544
+}

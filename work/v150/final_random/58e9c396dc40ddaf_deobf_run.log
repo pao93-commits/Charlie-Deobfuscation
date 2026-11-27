@@ -1,0 +1,13 @@
+[*] obfuscator: Luraph v15 (detected, 1.00)
+[*] tracing /home/z/my-project/Charlie-Deobfuscation/samples/v15_0/58e9c396dc40ddaf.lua (run 1)...
+[*] 9 Path2D answers computed by the offline engine model
+[*] constants decoded on request: calls=0 decoded=0 in 0.3s, 0 buffer patches
+/tmp/deobf152/deobf/ir.py:182: SyntaxWarning: invalid escape sequence '\%'
+  return '"%s"' % "".join(chr(c) if 32 <= c < 127 and c not in (34, 92) else "\%d" % c for c in v)
+[*] devirt round 1: 282 functions (282 walked), 20 unlifted blocks, 1126 new constant requests (8.2s)
+[*] devirt round 2: 316 functions (212 walked), 0 unlifted blocks, 96 new constant requests (96 decoded live) (6.2s)
+[*] devirt round 3: 316 functions (29 walked), 0 unlifted blocks, 0 new constant requests (1.8s)
+[*] devirtualizing (round 3)...
+[*]   316 functions, 0 unlifted blocks, 0 unstructured jumps, 0 new constant requests (22.9s)
+[*] run status: finished
+[+] result: /home/z/my-project/Charlie-Deobfuscation/samples/v15_0/output/58e9c396dc40ddaf.lua

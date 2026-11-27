@@ -1,0 +1,15 @@
+{
+  "stem": "2bc5f887389dbacd",
+  "phase1": {
+    "exit": null,
+    "timed_out": true,
+    "seconds": 150.1,
+    "loadstrings": [],
+    "payload_bufs": [],
+    "envprobes": [],
+    "end": null
+  },
+  "phase1_artifacts": {},
+  "decode_pass": false,
+  "verdict": "DECODE-FAIL"
+}

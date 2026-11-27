@@ -60,8 +60,15 @@ local safepcall = REALG.pcall
 local saferawset = REALG.rawset
 local REPORT = { globals = {}, calls = {} }
 local RETURN_RESULTS = __RETURN_RESULTS__
+local EXIT_AFTER_LOADS = __EXIT_AFTER_LOADS__
+local SAMPLE_SIZE = __SAMPLE_SIZE__
+local BIG_NONSAMPLE_N = 0
+local DUMP_VMSTATE = __DUMP_VMSTATE__
 local PROBE_N = 0
 local TRACE_VM = __TRACE_VM__
+local SRC_DUMP = __SRC_DUMP__
+local NO_DEFER = __NO_DEFER__
+local DEFER_FIRST_ONLY = __DEFER_FIRST_ONLY__
 local FINAL_PARTS = __FINAL_PARTS__
 local function note_global(k)
   local c = (REPORT.globals[k] or 0) + 1
@@ -189,8 +196,15 @@ BEHAVIOR["warn"] = function(...)
   safeprint("[warn]", ...)
   return nil
 end
+BEHAVIOR["task.cancel"] = function(...)
+  return nil
+end
 BEHAVIOR["typeof"] = function(v)
   if is_stub(v) then
+    local nm = rawget(v, "__stubname")
+    if BEHAVIOR[nm] ~= nil then
+      return "function"
+    end
     return "userdata"
   end
   return type(v)
@@ -641,6 +655,10 @@ FIELDS["warn"] = function(...)
 end
 FIELDS["typeof"] = function(v)
   if is_stub(v) then
+    local nm = rawget(v, "__stubname")
+    if BEHAVIOR[nm] ~= nil then
+      return "function"
+    end
     return "userdata"
   end
   return realtype(v)
@@ -670,6 +688,8 @@ FIELDS["game.CreatorType"] = "User"
 BEHAVIOR[".DecompressBuffer"] = __DB_IMPL__
 local log_loads = {}
 local vm_counts = {}
+local vm_readlog = 0
+local esc_bytes  -- forward decl: vm_traced's read capture uses it (defined below)
 local VM_TRACE_DEPTH = 400
 VM_TOTAL = 0
 local function vm_total_tick()
@@ -739,6 +759,17 @@ local function vm_traced(mname, fn)
     if c <= VM_TRACE_DEPTH then
       safeprint("[vmr] " .. mname .. " #" .. c .. " -> " .. realtype(rets[1]) .. "," .. realtype(rets[2]) .. (realtype(rets[1]) == "number" and ("=" .. tostring(rets[1])) or "") .. (realtype(rets[3]) == "number" and (" r3=" .. tostring(rets[3])) or ""))
     end
+    -- v14.9 head-to-toe: capture string CONTENT returned by top-level VM
+    -- methods (the boot deserializer reads the program constant pool through
+    -- e.g. iC) -- capped, escaped.
+    if DUMP_VMSTATE and vm_readlog < 50000 then
+      for ri = 1, rets.n do
+        if realtype(rets[ri]) == "string" and #rets[ri] >= 3 then
+          vm_readlog = vm_readlog + 1
+          safeprint("[vmread] " .. mname .. " r" .. ri .. " len=" .. #rets[ri] .. " " .. esc_bytes(string.sub(rets[ri], 1, 160)))
+        end
+      end
+    end
     return table.unpack(rets, 1, rets.n)
   end
 end
@@ -775,7 +806,7 @@ local function vm_wrap_table(t)
   end
   return t
 end
-local function esc_bytes(s3)
+esc_bytes = function(s3)
   local out = {}
   for i = 1, #s3 do
     local b = string.byte(s3, i)
@@ -795,8 +826,15 @@ local function loadstring_log(src, name)
   if type(src) == "string" and #src > 1000 then
     safeprint("[runner] src#" .. n .. " head: " .. esc_bytes(string.sub(src, 1, 160)))
     safeprint("[runner] src#" .. n .. " tail: " .. esc_bytes(string.sub(src, -240)))
-    if TRACE_VM then
+    if TRACE_VM and SRC_DUMP then
       safeprint("\1@LOADSTRING_SRC@\1" .. n .. "@" .. #src .. "@\1" .. src)
+    end
+    if EXIT_AFTER_LOADS > 0 and TRACE_VM and #src ~= SAMPLE_SIZE then
+      BIG_NONSAMPLE_N = BIG_NONSAMPLE_N + 1
+      if BIG_NONSAMPLE_N >= EXIT_AFTER_LOADS then
+        safeprint("[runner] clean-exit after loadstring#" .. n .. " (full source flushed)")
+        REALG.os.exit(0)
+      end
     end
   end
   if not TRACE_VM then
@@ -805,7 +843,7 @@ local function loadstring_log(src, name)
     -- method call and multiply the boot sweep runtime)
     return f, e
   end
-  if type(f) == "function" and type(src) == "string" and #src > 1000 then
+  if type(f) == "function" and type(src) == "string" and #src > 1000 and not NO_DEFER and (not DEFER_FIRST_ONLY or n == 1) then
     local deferred = false
     -- DISABLED for bisect: source modification (stripping the :X() tail) is
     -- suspected of tripping a payload source-integrity check (0e656c33
@@ -858,6 +896,46 @@ local function loadstring_log(src, name)
       if realtype(r[1]) == "table" then
         safeprint("[runner] vm-table wrapped")
         vm_wrap_table(r[1])
+        if DUMP_VMSTATE then
+          -- wrap nested-table functions BEFORE the entry runs: the boot
+          -- deserializer reads the program constant pool through these, so
+          -- every string they return/accept is program content.
+          local dumplog = 0
+          local nro = 0
+          for k2, v2 in pairs(r[1]) do
+            if realtype(v2) == "table" then
+              for k3, v3 in pairs(v2) do
+                if realtype(v3) == "function" then
+                  local orig = v3
+                  local wrapped = function(...)
+                    local rets = table.pack(orig(...))
+                    for ri = 1, rets.n do
+                      if realtype(rets[ri]) == "string" and #rets[ri] >= 3 and dumplog < 4000 then
+                        dumplog = dumplog + 1
+                        safeprint("[vmread] " .. tostring(k2) .. "." .. tostring(k3) .. " r" .. ri .. " len=" .. #rets[ri] .. " " .. esc_bytes(string.sub(rets[ri], 1, 160)))
+                      end
+                    end
+                    local nargs = select("#", ...)
+                    for ri = 1, nargs do
+                      local a = select(ri, ...)
+                      if realtype(a) == "string" and #a >= 3 and dumplog < 4000 then
+                        dumplog = dumplog + 1
+                        safeprint("[vmread] " .. tostring(k2) .. "." .. tostring(k3) .. " a" .. ri .. " len=" .. #a .. " " .. esc_bytes(string.sub(a, 1, 160)))
+                      end
+                    end
+                    return table.unpack(rets, 1, rets.n)
+                  end
+                  -- nested tables may be readonly (Luraph anti-tamper): pcall
+                  local okw = pcall(function() v2[k3] = wrapped end)
+                  if not okw then
+                    nro = nro + 1
+                  end
+                end
+              end
+            end
+          end
+          safeprint("[vmstate] nested-table function capture ON readonly_skipped=" .. nro)
+        end
         if deferred then
           safeprint("[runner] vm running under trace")
           local ok2, e2
@@ -884,6 +962,45 @@ local function loadstring_log(src, name)
           end
           table.sort(top)
           safeprint("[runner] vm-calls: " .. table.concat(top, " "))
+          -- v14.9 head-to-toe: post-boot VM-state dump (constants, strings,
+          -- buffer head) -- runs right after boot completes, before the outer
+          -- chain calls the returned program entry.
+          if DUMP_VMSTATE then
+            safeprint("[vmstate] dumping VM table post-boot")
+            local nstr = 0
+            for k2, v2 in pairs(r[1]) do
+              local tv = realtype(v2)
+              if tv == "string" then
+                nstr = nstr + 1
+                safeprint("[vmstate] S " .. tostring(k2) .. " len=" .. #v2 .. " " .. esc_bytes(string.sub(v2, 1, 100)))
+              elseif tv == "buffer" then
+                local bl = buffer.len(v2)
+                safeprint("[vmstate] BUF " .. tostring(k2) .. " len=" .. bl)
+                local acc = ""
+                for bi = 0, math.min(bl, 512) - 1 do
+                  acc = acc .. string.format("%02x", buffer.readu8(v2, bi))
+                end
+                safeprint("[vmstate] BUFHEAD " .. tostring(k2) .. " " .. acc)
+              elseif tv == "table" then
+                local ns, nn, no = 0, 0, 0
+                for k3, v3 in pairs(v2) do
+                  local t3 = realtype(v3)
+                  if t3 == "string" then
+                    ns = ns + 1
+                    if ns <= 60 then
+                      safeprint("[vmstate] T" .. tostring(k2) .. "." .. tostring(k3) .. " len=" .. #v3 .. " " .. esc_bytes(string.sub(v3, 1, 80)))
+                    end
+                  elseif t3 == "number" then
+                    nn = nn + 1
+                  else
+                    no = no + 1
+                  end
+                end
+                safeprint("[vmstate] T " .. tostring(k2) .. " strings=" .. ns .. " numbers=" .. nn .. " other=" .. no)
+              end
+            end
+            safeprint("[vmstate] dump done strings=" .. nstr)
+          end
           -- v14.9+: the entry method (e.g. :C()) may RUN the whole VM phase
           -- (bounded) and RETURN the program's next phase (a function) -- the
           -- sample's outer chain (end)()(...); then calls it. Returning nil
@@ -961,6 +1078,10 @@ setmetatable(S0, {
       if k == "type" then
         return function(v)
           if is_stub(v) then
+            local nm = rawget(v, "__stubname")
+            if BEHAVIOR[nm] ~= nil then
+              return "function"
+            end
             return "userdata"
           end
           return REALG.type(v)
@@ -1009,9 +1130,90 @@ do
   -- _G resolves to S0 itself: the payload can then define the cross-stage
   -- globals it expects via _G writes (the CLI's real _G is read-only).
   rawset(S0, "_G", S0)
+  -- typeof override: the REAL CLI typeof reports stub tables as "table";
+  -- a real executor reports functions as "function" and instances as
+  -- "userdata". Behavior-stubs -> "function", other stubs -> "userdata".
+  rawset(S0, "typeof", function(v)
+    if is_stub(v) then
+      local nm = rawget(v, "__stubname")
+      if BEHAVIOR[nm] ~= nil then
+        return "function"
+      end
+      if string.sub(nm, 1, 5) == "game." or string.sub(nm, 1, 9) == "Instance." then
+        return "Instance"
+      end
+      return "userdata"
+    end
+    if realtype(v) == "table" then
+      -- Roblox datatype models produced by the stub layer
+      local mt = REALG.getmetatable(v)
+      if mt ~= nil and rawget(mt, "__name") ~= nil then
+        return rawget(mt, "__name")
+      end
+      if v.X ~= nil and v.Y ~= nil and v.Z ~= nil and v.Magnitude ~= nil and v.Unit ~= nil then
+        return "Vector3"
+      end
+      if v.X ~= nil and v.Y ~= nil and v.Magnitude ~= nil and v.Z == nil then
+        return "Vector2"
+      end
+    end
+    return REALG.typeof and REALG.typeof(v) or REALG.type(v)
+  end)
+  if __ENV_TRACE__ then
+    local __envn = 0
+    local __escf = function(s, lim)
+      local out = {}
+      for i = 1, math.min(lim or 60, #s) do
+        local by = string.byte(s, i)
+        out[i] = (by >= 32 and by < 127) and string.char(by) or ("\\" .. by)
+      end
+      return table.concat(out)
+    end
+    local __wrapf = function(name, realfn, fmt)
+      return function(...)
+        local a1, a2 = ...
+        -- skip our own __stubname machinery probes
+        if a2 == "__stubname" or a1 == "__stubname" then
+          return realfn(...)
+        end
+        __envn = __envn + 1
+        local r = { realfn(...) }
+        if __envn <= 400 then
+          local desc = {}
+          for i = 1, 2 do
+            local a = select(i, ...)
+            local ta = realtype(a)
+            if ta == "string" then
+              desc[i] = "\"" .. __escf(a, 40) .. "\""
+            elseif ta == "number" then
+              desc[i] = tostring(a)
+            else
+              desc[i] = ta .. (rawget(a or {}, "__stubname") and ("(" .. tostring(rawget(a, "__stubname")) .. ")") or "")
+            end
+          end
+          local rv = r[1]
+          local rdesc = realtype(rv)
+          if rdesc == "string" then
+            rdesc = "\"" .. __escf(rv, 40) .. "\""
+          elseif rdesc == "table" and rawget(rv or {}, "__stubname") then
+            rdesc = "stub(" .. tostring(rawget(rv, "__stubname")) .. ")"
+          end
+          print("[env] #" .. __envn .. " " .. name .. "(" .. table.concat(desc, ", ") .. ") -> " .. rdesc)
+        end
+        return table.unpack(r, 1, table.maxn(r) > 0 and table.maxn(r) or 1)
+      end
+    end
+    rawset(S0, "rawget", __wrapf("rawget", REALG.rawget))
+    rawset(S0, "getfenv", __wrapf("getfenv", REALG.getfenv))
+    rawset(S0, "getmetatable", __wrapf("getmetatable", REALG.getmetatable))
+  end
   rawset(S0, "loadstring", loadstring_log)
   rawset(S0, "type", function(v)
     if is_stub(v) then
+      local nm = rawget(v, "__stubname")
+      if BEHAVIOR[nm] ~= nil then
+        return "function"
+      end
       return "userdata"
     end
     return REALG.type(v)
@@ -1054,6 +1256,11 @@ do
   -- fnv1a bxor shim on a writable bit32 copy
   local FNV_OFFSET = 2166136261
   local FNV_FINAL = 1130359231
+  -- V15.1 finals/seeds observed in payload constant tables (C table ends with
+  -- 1130321932; v14.8 used 1130359231). Both recognized as chain closers.
+  local __FINALS = { [1130359231] = true, [1130321932] = true }
+  local __FNV_TRACE = __FNV_TRACE__
+  local __trace_n = 0
   local __ANCHORS = {
     graphemes = 1580185250, nfcnormalize = 3245763734, nfdnormalize = 2871118673,
     isfinite = 4075563477, isnan = 1699574985, isinf = 1710487655,
@@ -1074,6 +1281,10 @@ do
     end
     if __n == 2 then
       local a, b = ...
+      if __FNV_TRACE and __trace_n < 400 then
+        __trace_n = __trace_n + 1
+        print("[fnvtrace] #" .. __trace_n .. " a=" .. tostring(a) .. " b=" .. tostring(b) .. " sess=" .. tostring(__session))
+      end
       if realtype(a) == "number" and realtype(b) == "number"
         and a % 1 == 0 and b % 1 == 0
         and a >= 0 and a < 4294967296 and b >= 0 and b < 4294967296 then
@@ -1178,13 +1389,64 @@ end
 -- Diagnoses whether the storm is deferral-caused (v14.7 0e656c33 evidence).
 if __UNPACK_PROBE__ then
   local __t0 = REALG.os.clock()
+  local __rawtostring = REALG.tostring
+  __esc = function(s, n)
+    local out = {}
+    for i = 1, math.min(n, #s) do
+      local by = string.byte(s, i)
+      if by >= 32 and by < 127 then
+        out[i] = string.char(by)
+      else
+        out[i] = "\\" .. by
+      end
+    end
+    return table.concat(out)
+  end
+  __bt_prev_b = nil
+  -- V151_BLOCK_TRACE: correlate the decode's buffer block operations
+  -- (readu32 -> readu8 ctrl -> writeu32) and log (in, ctrl, out) triples so
+  -- the block transform can be replicated offline. Env-side only: the VM
+  -- source is untouched; the wrappers call the real functions.
+  local __BT = {}
+  local __bt_last_u32, __bt_last_u8 = nil, nil
+  local __bt_n = 0
+  local __BT_ON = os and os.getenv and false -- placeholder; set below
+  if __BLOCK_TRACE__ then
+    local __bufg_bt = {}
+    for k2, v2 in pairs(REALG.buffer) do
+      if k2 == "readu32" then
+        __bufg_bt[k2] = function(b, o)
+          __bt_last_u32 = v2(b, o)
+          return __bt_last_u32
+        end
+      elseif k2 == "readu8" then
+        __bufg_bt[k2] = function(b, o)
+          __bt_last_u8 = v2(b, o)
+          return __bt_last_u8
+        end
+      elseif k2 == "writeu32" then
+        __bufg_bt[k2] = function(b, o, val)
+          __bt_n = __bt_n + 1
+          if __bt_n <= 3000 then
+            print("[bt] n=" .. __bt_n .. " off=" .. o .. " in=" .. tostring(__bt_last_u32) .. " ctrl=" .. tostring(__bt_last_u8) .. " out=" .. tostring(val))
+          end
+          return v2(b, o, val)
+        end
+      else
+        __bufg_bt[k2] = v2
+      end
+    end
+    rawset(S0, "buffer", __bufg_bt)
+  end
   local function mkgauge(name, realfn)
     local __c = 0
     return function(...)
       __c = __c + 1
       if __c <= 10 then
         local a1, a2 = ...
-        print("[gauge1] " .. name .. " #" .. __c .. " " .. realtype(a1) .. "," .. realtype(a2))
+        local v1 = (realtype(a1) == "number") and tostring(a1) or realtype(a1)
+        local v2 = (realtype(a2) == "number") and tostring(a2) or realtype(a2)
+        print("[gauge1] " .. name .. " #" .. __c .. " " .. v1 .. "," .. v2)
       elseif __c % 200000 == 0 then
         print("[gauge] " .. name .. " #" .. __c .. " dt=" .. string.format("%.1f", REALG.os.clock() - __t0))
       end
@@ -1204,11 +1466,105 @@ if __UNPACK_PROBE__ then
   for k2, v2 in pairs(REALG.string) do
     __stringg[k2] = ((k2 == "byte" or k2 == "char" or k2 == "sub" or k2 == "unpack") and realtype(v2) == "function") and mkgauge("string." .. k2, v2) or v2
   end
+  -- V151_STR_TRACE: log string.find/gsub/match calls (decrypted comparison
+  -- targets surface as arguments)
+  if __STR_TRACE__ then
+    local __strn = 0
+    local __strlog = function(name)
+      return function(f)
+        return function(...)
+          __strn = __strn + 1
+          if __strn <= 300 then
+            local args = {}
+            for i = 1, 4 do
+              local a = select(i, ...)
+              if realtype(a) == "string" then
+                args[i] = string.sub(a, 1, 80):gsub("[^%w%p ]", "?")
+              elseif a == nil then
+                args[i] = "nil"
+              else
+                args[i] = realtype(a)
+              end
+            end
+            print("[str] #" .. __strn .. " " .. name .. "(" .. table.concat(args, " | ") .. ")")
+          end
+          return f(...)
+        end
+      end
+    end
+    for _, nm in ipairs({"find", "gsub", "match", "gmatch"}) do
+      __stringg[nm] = __strlog(nm)(__stringg[nm] or REALG.string[nm])
+    end
+  end
   rawset(S0, "string", __stringg)
   if realtype(REALG.buffer) == "table" then
     local __bufg = {}
     for k2, v2 in pairs(REALG.buffer) do
-      __bufg[k2] = (realtype(v2) == "function") and mkgauge("buffer." .. k2, v2) or v2
+      if __BLOCK_TRACE__ and k2 == "readu32" then
+        __bufg[k2] = function(b, o)
+          __bt_last_u32 = v2(b, o)
+          __bt_nread = (__bt_nread or 0) + 1
+          __bt_seen = __bt_seen or {}
+          __bt_seen[o] = true
+          __bt_readbuf = b
+          if __bt_nread % 2000000 == 0 then
+            local cnt = 0
+            for _ in pairs(__bt_seen) do cnt = cnt + 1 end
+            print("[btread] n=" .. __bt_nread .. " distinct=" .. cnt .. " cur=" .. o .. " dt=" .. string.format("%.1f", REALG.os.clock() - __t0))
+            if __BUF_DUMP__ then
+              local s = REALG.buffer.tostring(__bt_readbuf)
+              print("[hotbuf] atread=" .. __bt_nread .. " len=" .. #s)
+              for ci = 1, #s, 8192 do
+                print("\1@BUFCHUNK@\1" .. (9000000 + __bt_nread) .. "@" .. (ci - 1) .. "@\1" .. string.sub(s, ci, ci + 8191))
+              end
+              print("[bufdump] #" .. (9000000 + __bt_nread) .. " end")
+            end
+          end
+          return __bt_last_u32
+        end
+      elseif __BLOCK_TRACE__ and k2 == "readu8" then
+        __bufg[k2] = function(b, o)
+          __bt_last_u8 = v2(b, o)
+          return __bt_last_u8
+        end
+      elseif __BLOCK_TRACE__ and k2 == "readstring" then
+        __bufg[k2] = function(b, o, n)
+          local s = v2(b, o, n)
+          __bt_nrs = (__bt_nrs or 0) + 1
+          if __bt_nrs <= 120 then
+            local esc = {}
+            for i = 1, math.min(#s, 90) do
+              local by = string.byte(s, i)
+              esc[i] = (by >= 32 and by < 127) and string.char(by) or ("\\" .. by)
+            end
+            print("[rstr] #" .. __bt_nrs .. " off=" .. tostring(o) .. " n=" .. tostring(n) .. " -> " .. table.concat(esc))
+          end
+          return s
+        end
+      elseif __BLOCK_TRACE__ and k2 == "writeu32" then
+        __bufg[k2] = function(b, o, val)
+          __bt_n = __bt_n + 1
+          if __bt_n <= 3000 then
+            print("[bt] n=" .. __bt_n .. " off=" .. o .. " in=" .. tostring(__bt_last_u32) .. " ctrl=" .. tostring(__bt_last_u8) .. " out=" .. tostring(val))
+          end
+          -- buffer-change detection: dump completed buffers (V151_BUF_DUMP)
+          if __BUF_DUMP__ then
+            if __bt_prev_b ~= nil and b ~= __bt_prev_b then
+              __bt_nbuf = (__bt_nbuf or 0) + 1
+              local s = REALG.buffer.tostring(__bt_prev_b)
+              print("[bufdump] #" .. __bt_nbuf .. " len=" .. #s .. " head=" .. __esc(s, 120))
+              for ci = 1, #s, 8192 do
+                print("\1@BUFCHUNK@\1" .. __bt_nbuf .. "@" .. (ci - 1) .. "@\1" .. string.sub(s, ci, ci + 8191))
+              end
+              print("[bufdump] #" .. __bt_nbuf .. " end")
+            end
+            __bt_prev_b = b
+          end
+          return v2(b, o, val)
+        end
+      else
+        __bufg[k2] = (realtype(v2) == "function") and mkgauge("buffer." .. k2, v2) or v2
+      end
     end
     rawset(S0, "buffer", __bufg)
   end
@@ -1244,24 +1600,48 @@ def build(sample_path: str, mode: str, parts=None, clock_scale=None, unpack_prob
     src = open(sample_path, "rb").read()
     sample_text = long_bracket(src).decode("utf8", "surrogateescape")
     scale_lit = "nil" if clock_scale is None else repr(float(clock_scale))
-    return_results = "true" if os.environ.get("V149_RETURN_RESULTS") == "1" else "false"
+    return_results = "true" if (os.environ.get("V149_RETURN_RESULTS") == "1" or os.environ.get("V151_RETURN_RESULTS") == "1") else "false"
+    exit_after = os.environ.get("V151_EXIT_AFTER_LOADS", "0")
+    dump_vmstate = "true" if os.environ.get("V149_DUMP_VMSTATE") == "1" else "false"
     probe_lit = "true" if unpack_probe else "false"
     if mode == "probe":
         head = PRELUDE.replace("__MODE__", "probe")
         head = head.replace("__DB_IMPL__", "db_probe")
         head = head.replace("__FINAL_PARTS__", "{}")
         head = head.replace("__TRACE_VM__", "true")
+        head = head.replace("__SRC_DUMP__", "false" if os.environ.get("V151_NO_SRC_DUMP") == "1" else "true")
+        head = head.replace("__NO_DEFER__", "true" if os.environ.get("V151_NO_DEFER") == "1" else "false")
+        head = head.replace("__DEFER_FIRST_ONLY__", "true" if os.environ.get("V151_DEFER_FIRST_ONLY") == "1" else "false")
         head = head.replace("__CLOCK_SCALE__", scale_lit)
-        head = head.replace("__UNPACK_PROBE__", "false")
+        head = head.replace("__UNPACK_PROBE__", "true" if os.environ.get("V148_UNPACK_PROBE") == "1" else "false")
+        head = head.replace("__BLOCK_TRACE__", "true" if os.environ.get("V151_BLOCK_TRACE") == "1" else "false")
+        head = head.replace("__FNV_TRACE__", "true" if os.environ.get("V151_FNV_TRACE") == "1" else "false")
+        head = head.replace("__BUF_DUMP__", "true" if os.environ.get("V151_BUF_DUMP") == "1" else "false")
+        head = head.replace("__STR_TRACE__", "true" if os.environ.get("V151_STR_TRACE") == "1" else "false")
+        head = head.replace("__ENV_TRACE__", "true" if os.environ.get("V151_ENV_TRACE") == "1" else "false")
         head = head.replace("__RETURN_RESULTS__", return_results)
+        head = head.replace("__EXIT_AFTER_LOADS__", exit_after)
+        head = head.replace("__SAMPLE_SIZE__", str(len(src)))
+        head = head.replace("__DUMP_VMSTATE__", dump_vmstate)
         return head.replace("__SRC_LIT__", sample_text) + "\n"
     elif mode == "final":
         head = PRELUDE.replace("__MODE__", "final")
         head = head.replace("__DB_IMPL__", "db_final")
         head = head.replace("__TRACE_VM__", "false")
+        head = head.replace("__SRC_DUMP__", "false")
+        head = head.replace("__NO_DEFER__", "true")
+        head = head.replace("__DEFER_FIRST_ONLY__", "false")
         head = head.replace("__CLOCK_SCALE__", scale_lit)
         head = head.replace("__UNPACK_PROBE__", probe_lit)
+        head = head.replace("__BLOCK_TRACE__", "false")
+        head = head.replace("__FNV_TRACE__", "false")
+        head = head.replace("__BUF_DUMP__", "false")
+        head = head.replace("__STR_TRACE__", "false")
+        head = head.replace("__ENV_TRACE__", "false")
         head = head.replace("__RETURN_RESULTS__", return_results)
+        head = head.replace("__EXIT_AFTER_LOADS__", "0")
+        head = head.replace("__SAMPLE_SIZE__", str(len(src)))
+        head = head.replace("__DUMP_VMSTATE__", dump_vmstate)
         items = []
         for p in parts:
             items.append(lua_string_lit(p))

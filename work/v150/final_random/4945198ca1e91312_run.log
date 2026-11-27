@@ -1,0 +1,6 @@
+minrun -> /home/z/my-project/Charlie-Deobfuscation/work/v150/minrun/4945198ca1e91312/minrun.luau (509899 bytes)
+[phase1] exit=0 to=False 0.7s ls=[('1', '166718')] bufs=[('1', '357711')] probes=[]
+[phase1] end=('false', '[string "Luraph"]:1: attempt to index nil with \'new\'') artifacts={'payload_src_hex_len': 166718, 'bytecode_hex_len': 357711}
+vmphase harness -> /home/z/my-project/Charlie-Deobfuscation/work/v150/vmphases/4945198ca1e91312/harness_vmphase.luau (1415430 bytes, payload 166718 bytes, bytecode 357711 bytes)
+[phase2] exit=0 to=False 0.2s chain={'CAP1-BEGIN': True, 'CAP1-END-STRINGS': True, 'CAP1-TRACE': True, 'CAP1-END-TRACE': True, 'HARNESS-DONE': True} return=('1', '<function>') runerr=None
+[verdict] 4945198ca1e91312: BOOT-PASS
