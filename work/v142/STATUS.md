@@ -42,3 +42,20 @@ Shape mix in slice: 16x E wrapped-fn VMs + 4x F loader chains
   or "protected" banner variants -- both handled); the F-loader decoded
   chunks boot standalone. No buffered-tail-loss cases in this slice.
 - Quiet decode FAST everywhere (Rule 1 held for all 20).
+
+## FULL-CORPUS SWEEP COMPLETE (user-directed expansion, 2026-11-28)
+
+The original 20-sample slice is now expanded to the FULL 83-sample corpus
+(user: "20 was a rough estimate, do more"). RESULT: 82/83 integrity R1-R8
+PASS + pretty renders 82/82 SYNTAX-OK; 1 sample published-broken upstream
+(f8712c604f36720b, documented with 5-point evidence in
+runs/f8712c604f36720b_verdict.txt -- newline lost in publish comments out
+the whole body; banner-stripped body has multiple byte losses, unrepairable
+by evidence; same honest class as the v14.4.2 truncated-upstream case).
+
+Shape mix across all 83: 75x E wrapped-fn VM (banner-strip artifact) +
+8x F loader chains (decoded chunks). Quiet decode FAST everywhere (Rule 1).
+Processed in 3-3-3 batches (21 batches), each committed: expansion batches
+1-20 in git history + this STATUS commit.
+
+v14.2 is now a FULL-CORPUS version (83/83 processed).
