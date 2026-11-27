@@ -13,7 +13,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 ENV_BOUNDARY = ("cancel", "GetService", "SortOrder", "FindFirstChild",
                 "Humanoid", "wait", "Player", "Instance", "hookfunction",
-                ".new'")
+                'new')
 
 
 def natural_stop(boot_out):

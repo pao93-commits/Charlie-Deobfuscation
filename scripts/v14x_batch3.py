@@ -16,7 +16,7 @@ ENVBASE = dict(os.environ)
 
 ENV_BOUNDARY = ("cancel", "GetService", "SortOrder", "FindFirstChild",
                 "Humanoid", "wait", "Player", "Instance", "hookfunction",
-                ".new'")
+                'new')
 
 
 def natural_stop(boot_out):
