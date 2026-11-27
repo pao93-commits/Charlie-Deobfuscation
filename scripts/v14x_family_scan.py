@@ -51,6 +51,10 @@ def classify(src: str):
         info["shape"] = "B table-literal VM"
         m = re.search(r"return\s*\(\s*\{[\s\S]*?\}\s*\)\s*:\s*([\w_]+)\s*\(\s*\)\s*;\s*$", src)
         info["entry"] = m.group(1)
+    elif re.search(r"return\s*\(\s*\{[\s\S]*\}\s*\)\s*:\s*([\w_]+)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$", src):
+        info["shape"] = "B2 table-literal chain-call VM"
+        m = re.search(r"\}\s*\)\s*:\s*([\w_]+)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$", src)
+        info["entry"] = m.group(1)
     else:
         info["shape"] = "?"
         info["entry"] = None
