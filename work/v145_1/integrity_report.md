@@ -29,14 +29,14 @@
 | a99a4c060256 | A | 513552 | :G4 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | ab2f2217356d | B | 129277 | :TS | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | b8cd2028e7ac | A | 483490 | :kz | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
-| bb7014851d64 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| bb7014851d64 | A | 203005 | :ei | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | bd3cbff0c26c | B | 169426 | :to | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
-| bffcf8b3e446 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| ce01c82aa099 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| bffcf8b3e446 | B | 413677 | :None | OK | FAIL | FAIL | OK | OK | OK | FAIL | n/a | FAIL |
+| ce01c82aa099 | A | 393015 | :xh | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | d032e5f27043 | B | 417229 | :EQ | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | d7aaca75785d | B | 466682 | :l4 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | eb1b5fff08f1 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | f016d28cd1d3 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | f45a938a61dc | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 
-RESULT: 30/36 samples pass all applicable rules
+RESULT: 32/36 samples pass all applicable rules
