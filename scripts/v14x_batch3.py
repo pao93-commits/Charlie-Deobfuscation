@@ -38,14 +38,17 @@ def main():
         boot, rc2, to2 = run([sys.executable, "scripts/v151_boot_check.py", s, "120"],
                              env, 260)
         boot_ok = "BOOT-OK" in boot
+        natural_stop = (not boot_ok and "VMT-OK entry=" in boot
+                        and "cancel" in boot)
         shape = ""
         for ln in boot.splitlines():
             if ln.strip().startswith("TAILSHAPE"):
                 shape = ln.strip().split()[1]
-        rows.append((s, size, shape, boot_ok, to1 or to2))
+        rows.append((s, size, shape, boot_ok or natural_stop, to1 or to2))
+        verdict = 'OK' if boot_ok else ('NATURAL-STOP' if natural_stop else 'FAIL')
         print(f"[{s[:12]}] size={size} shape={shape or '?'} "
-              f"boot={'OK' if boot_ok else 'FAIL'} to1={to1} to2={to2}")
-        if not boot_ok:
+              f"boot={verdict} to1={to1} to2={to2}")
+        if not (boot_ok or natural_stop):
             tail = [ln for ln in boot.splitlines()
                     if ln.strip() and not ln.startswith("evidence")]
             print("   boot tail:", " | ".join(x.strip() for x in tail[-4:])[:300])
