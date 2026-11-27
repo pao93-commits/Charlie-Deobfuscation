@@ -3,9 +3,9 @@
 | sample | family | size | entry | R1_nonblank | R2_syntax | R3_vm_structure | R4_no_banner | R5_no_header | R6_readable | R7_byte_exact | R8_vm_data | PASS |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 05db8e18a059 | B | 976364 | :Y7 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
-| 0713517ceea0 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| 096b0f995b3b | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| 0999fbc75b1c | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| 0713517ceea0 | A | 422996 | :T_ | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 096b0f995b3b | A | 377412 | :lG | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 0999fbc75b1c | A | 452267 | :ec | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 18749b1de831 | B | 136665 | :Cv | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 1964c013e8b8 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 1d0d48c80737 | B | 82531 | :A_ | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
@@ -39,4 +39,4 @@
 | f016d28cd1d3 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | f45a938a61dc | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 
-RESULT: 9/36 samples pass all applicable rules
+RESULT: 12/36 samples pass all applicable rules
