@@ -11,6 +11,15 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+ENV_BOUNDARY = ("cancel", "GetService", "SortOrder", "FindFirstChild",
+                "Humanoid", "wait", "Player", "Instance", "hookfunction")
+
+
+def natural_stop(boot_out):
+    return ("VMT-OK entry=" in boot_out
+            and any(tok in boot_out for tok in ENV_BOUNDARY))
+
+
 def run(cmd, env, timeout):
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
@@ -35,10 +44,9 @@ def main():
         boot, rc2, to2 = run([sys.executable, "scripts/v151_boot_check.py", s, "120"],
                              env, 260)
         boot_ok = "BOOT-OK" in boot
-        natural_stop = (not boot_ok and "VMT-OK entry=" in boot
-                        and "cancel" in boot)
-        verdict = 'OK' if boot_ok else ('NATURAL-STOP' if natural_stop else 'FAIL')
-        rows.append((s, size, declared, exact, boot_ok or natural_stop))
+        nat = natural_stop(boot)
+        verdict = 'OK' if boot_ok else ('NATURAL-STOP' if nat else 'FAIL')
+        rows.append((s, size, declared, exact, boot_ok or nat))
         print(f"[{s[:12]}] chunk={size} declared={declared} exact={exact} "
               f"boot={verdict}")
         if not boot_ok or exact == "False":

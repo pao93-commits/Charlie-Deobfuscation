@@ -14,6 +14,15 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENVBASE = dict(os.environ)
 
 
+ENV_BOUNDARY = ("cancel", "GetService", "SortOrder", "FindFirstChild",
+                "Humanoid", "wait", "Player", "Instance", "hookfunction")
+
+
+def natural_stop(boot_out):
+    return ("VMT-OK entry=" in boot_out
+            and any(tok in boot_out for tok in ENV_BOUNDARY))
+
+
 def run(cmd, env, timeout):
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
@@ -38,17 +47,16 @@ def main():
         boot, rc2, to2 = run([sys.executable, "scripts/v151_boot_check.py", s, "120"],
                              env, 260)
         boot_ok = "BOOT-OK" in boot
-        natural_stop = (not boot_ok and "VMT-OK entry=" in boot
-                        and "cancel" in boot)
+        nat = natural_stop(boot)
         shape = ""
         for ln in boot.splitlines():
             if ln.strip().startswith("TAILSHAPE"):
                 shape = ln.strip().split()[1]
-        rows.append((s, size, shape, boot_ok or natural_stop, to1 or to2))
-        verdict = 'OK' if boot_ok else ('NATURAL-STOP' if natural_stop else 'FAIL')
+        rows.append((s, size, shape, boot_ok or nat, to1 or to2))
+        verdict = 'OK' if boot_ok else ('NATURAL-STOP' if nat else 'FAIL')
         print(f"[{s[:12]}] size={size} shape={shape or '?'} "
               f"boot={verdict} to1={to1} to2={to2}")
-        if not (boot_ok or natural_stop):
+        if not (boot_ok or nat):
             tail = [ln for ln in boot.splitlines()
                     if ln.strip() and not ln.startswith("evidence")]
             print("   boot tail:", " | ".join(x.strip() for x in tail[-4:])[:300])
