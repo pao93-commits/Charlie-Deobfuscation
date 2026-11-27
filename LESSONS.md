@@ -72,3 +72,30 @@
 16. v15.1 corpus: EVERY sample devirtualized to readable code, verified
     manually (3 checks) + regex rules, decoy/anti-tamper code removed with
     preservation verified, ALL samples succeed, commit per batch of 3.
+
+## PROCESS LESSONS added 2026-11-27 (v15.1/v15.0 rounds)
+
+17. Lua pattern tails: the `)` between `{}` and `:` is load-bearing:
+    `},{}):ly(...)`. Missing `%)` silently fails the match (hit twice).
+18. Lua array literals use `{}` -- Python `repr(list)` emits `[]` which is
+    INDEXING syntax in Lua and breaks the harness parse. Convert explicitly.
+19. Extracting undefined globals: use Python slot-based extraction
+    (`[N]=NAME` / `[N]=NAME.SUF`, base name not a real library) -- Lua
+    gmatch scans are fragile; random names MIX CASE and digits (TROinI).
+20. VM entry names may contain underscores (`:X_(...)`) -- patterns must use
+    `[%w_]+`, not `%w+`.
+21. Template replacement with an empty string can produce invalid Lua
+    (`local X =` + newline) -- always repr() defaults with quotes.
+22. Decoy-tail variants exist: declared tail entry (`:pW`) need not exist.
+    Real entry = a numeric field (e.g. vmt[62]); discover via
+    scripts/v151_entry_scan.py (tries every function field, bounded).
+23. Wrapping a library table (buffer) in the harness: capture the REAL
+    library in a local FIRST or the __index handler recurses forever
+    (C stack overflow).
+24. task shims are FORBIDDEN: shimming task.cancel/wait lets the program
+    phase continue into the multi-billion-step storm (measured: 60s timeout
+    with zero useful output). The natural CLI stop = error at task.cancel.
+25. v15.0 corpus state: 12/12 complete (5 Family A byte-exact chunks +
+    buffers, 7 Family B chunks + boot ok=true, 392628e9 via entry-scan
+    override [62]; integrity 12/12 PASS; pretty renders 12/12 SYNTAX-OK).
+    Back-catalog v14.8+v14.9: 10/10 chunks pass R1-R7.
