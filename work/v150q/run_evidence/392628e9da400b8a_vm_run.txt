@@ -1,0 +1,8 @@
+v15 boot check: 392628e9da400b8a
+run_seconds=60 rc=0 timed_out=False
+
+TAILSHAPE B
+ENTRY-OVERRIDE 62
+VMT-OK entry=62 type=function
+VM-FINISHED(noargs) ok=true ret_type=function
+BOOT-OK: entry call completed (vm finished)

@@ -21,13 +21,13 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUTD = os.path.join(REPO, "work", "v151", "deob_out")
-RUNS = os.path.join(REPO, "work", "v151", "runs")
-SDIR = os.path.join(REPO, "samples", "v15_1")
+OUTD = os.path.join(REPO, "work", os.environ.get("V15XWORK", "v151"), "deob_out")
+RUNS = os.path.join(REPO, "work", os.environ.get("V15XWORK", "v151"), "runs")
+SDIR = os.path.join(REPO, "samples", os.environ.get("V15X", "v15_1"))
 BIN = os.path.join(REPO, "bin", "luau-ast")
 
-TAIL_A = re.compile(r"\}\s*,\s*\{\}\)\s*:\s*(\w+)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
-TAIL_B = re.compile(r"\}\s*,\s*\{\}\)\s*:\s*(\w+)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
+TAIL_A = re.compile(r"\}\s*,\s*\{\}\)\s*:\s*([\w_]+)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
+TAIL_B = re.compile(r"\}\s*,\s*\{\}\)\s*:\s*([\w_]+)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
 
 
 def check(stem):
@@ -117,6 +117,6 @@ if __name__ == "__main__":
             f" | {'PASS' if ok else 'FAIL'} |")
     lines.append("")
     lines.append(f"RESULT: {npass}/{len(rows)} samples pass all applicable rules")
-    rep = os.path.join(REPO, "work", "v151", "integrity_report.md")
+    rep = os.path.join(REPO, "work", os.environ.get("V15XWORK", "v151"), "integrity_report.md")
     open(rep, "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))

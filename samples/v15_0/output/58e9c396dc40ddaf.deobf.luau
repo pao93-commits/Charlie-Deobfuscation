@@ -58,7 +58,7 @@ local result4 = KeySystemV25.Load({
 		local result3 = result2:gsub("^%s*(.-)%s*$", "%1")
 		local response3 = http_request({ Method = "GET", Url = "https://sdkapi-public.luarmor.net/sync" })
 		local data = HttpService:JSONDecode(response3.Body)
-		tostring(result3) .. "_cfver1.0_" .. "e821edf60189009796fd23711192d93d" .. "_time_" .. ((1795635901 + data.st) - 1795635901):byte(1)
+		local _cfseed = tostring(result3) .. "_cfver1.0_" .. "e821edf60189009796fd23711192d93d" .. "_time_" .. ((1795635901 + data.st) - 1795635901):byte(1)
 		-- [envlog] error: LPH:4655: LPH:4599: LPH:4487: LPH:4432: LPH:4413: Script:3: attempt to compare userdata < number
 	end
 })

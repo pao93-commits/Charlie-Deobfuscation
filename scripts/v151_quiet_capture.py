@@ -9,9 +9,9 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RUNS = os.path.join(REPO, "work", "v151", "runs")
-OUTD = os.path.join(REPO, "work", "v151", "deob_out")
-SDIR = os.path.join(REPO, "samples", "v15_1")
+RUNS = os.path.join(REPO, "work", os.environ.get("V15XWORK", "v151"), "runs")
+OUTD = os.path.join(REPO, "work", os.environ.get("V15XWORK", "v151"), "deob_out")
+SDIR = os.path.join(REPO, "samples", os.environ.get("V15X", "v15_1"))
 BIN = os.path.join(REPO, "bin", "luau")
 
 

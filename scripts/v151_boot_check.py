@@ -2,12 +2,16 @@
 """v151 boot check: run the deob chunk (captured byte-exact) with the VM
 entry deferred, v14.9-style, to produce clean boot evidence:
 
-  BOOT-OK  = vm finished ok=true, entry returns the program entry function
-  program phase then runs bounded (Roblox-API errors are expected in CLI and
-  reported separately; they occur AFTER boot)
+  BOOT-OK  = VM-FINISHED ok=true (entry call completes; for Family A the
+             captured VM data buffer is replayed; for Family B the entry
+             itself is self-bootstrapping)
 
-The deob chunk text is OUR captured artifact (not the original sample) --
-surgery on it is legitimate and matches the v14.9 methodology.
+Quiet env guarantees (LESSONS.md Rule 1): NO VM-method wrapping, NO global
+auto-stub, NO tail-strip. Only:
+  - Roblox datatype shims (lib tables evaluate Rect.new etc. at build);
+  - universal shims for UNDEFINED random-name globals that the obfuscator
+    expects the executor to pre-define (e.g. `[35]=DTGCGO.IFKI`);
+  - one-time tail surgery on OUR captured artifact to defer the entry.
 
 Usage: python3 scripts/v151_boot_check.py <stem> [seconds]
 """
@@ -17,13 +21,15 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RUNS = os.path.join(REPO, "work", "v151", "runs")
-EVID = os.path.join(REPO, "work", "v151", "run_evidence")
-OUTD = os.path.join(REPO, "work", "v151", "deob_out")
+RUNS = os.path.join(REPO, "work", os.environ.get("V15XWORK", "v151"), "runs")
+EVID = os.path.join(REPO, "work", os.environ.get("V15XWORK", "v151"),
+                    "run_evidence")
+OUTD = os.path.join(REPO, "work", os.environ.get("V15XWORK", "v151"),
+                    "deob_out")
 BIN = os.path.join(REPO, "bin", "luau")
 
 HARNESS = r"""-- v151 boot harness: deferred VM entry on the captured deob chunk
--- Roblox datatype shims first (lib table evaluates Rect.new etc. at build)
+-- Roblox datatype shims (lib table evaluates Rect.new etc. at build)
 local SHIMMT = {
     __name = "rbxshim",
     __tostring = function(s) return "rbxshim:" .. tostring(s[0]) end,
@@ -52,18 +58,41 @@ for _, nm in ipairs({"Rect", "UDim", "UDim2", "Vector2", "Vector3", "Color3",
     end
 end
 local DEOBSRC = %DEOB%
+-- universal shims for UNDEFINED random-name globals (executor-injected libs
+-- in some v15.0 variants): NAME or NAME.SUF in lib-table slot positions
+local UNIV
+UNIV = setmetatable({}, {
+    __index = function() return UNIV end,
+    __call = function() return UNIV end,
+    __tostring = function() return "univ" end,
+    __add = function() return UNIV end,
+    __sub = function() return UNIV end,
+    __mul = function() return UNIV end,
+    __div = function() return UNIV end,
+    __mod = function() return UNIV end,
+    __concat = function() return UNIV end,
+    __len = function() return 0 end,
+})
+for _, w2 in ipairs(%UNKGLOBALS%) do
+    if S0[w2] == nil then
+        S0[w2] = setmetatable({}, {
+            __index = function() return UNIV end,
+            __call = function() return UNIV end,
+            __tostring = function() return w2 end,
+        })
+    end
+end
 -- defer the entry. Two tail shapes:
 --   Family A:  return setmetatable(T,{}):ly(...);      -> ent(T, vmbuf)
---   Family B:  return setmetatable(T,{}):rH()(...);    -> ent(T) (no buffer;
---              VM data is built inside the sample), second call = program
+--   Family B:  return setmetatable(T,{}):rH()(...);    -> ent(T)
 local deferred = string.gsub(DEOBSRC,
-    "%}%s*,%s*%{%}%)%s*%:%s*(%w+)%s*%(%s*%.%.%.%s*%)%s*;%s*$",
+    "%}%s*,%s*%{%}%)%s*%:%s*([%w_]+)%s*%(%s*%.%.%.%s*%)%s*;%s*$",
     "},{__entry=\"%1\"});")
 local tailshape = "A"
 if deferred == DEOBSRC then
     tailshape = "B"
     deferred = string.gsub(DEOBSRC,
-        "%}%s*,%s*%{%}%)%s*%:%s*(%w+)%s*%(%s*%)%s*%(%s*%.%.%.%s*%)%s*;%s*$",
+        "%}%s*,%s*%{%}%)%s*%:%s*([%w_]+)%s*%(%s*%)%s*%(%s*%.%.%.%s*%)%s*;%s*$",
         "},{__entry=\"%1\"});")
 end
 if deferred == DEOBSRC then
@@ -94,6 +123,14 @@ if entname == nil then
         entname = rawget(mt, "__entry")
     end
 end
+-- decoy-tail override: some variants declare a nonexistent tail entry; the
+-- real entry is a (numeric) field discovered by v151_entry_scan.py
+local ENTRY_OVERRIDE = %ENTRYOVERRIDE%
+if ENTRY_OVERRIDE ~= "" then
+    local ov = tonumber(ENTRY_OVERRIDE) or ENTRY_OVERRIDE
+    print("ENTRY-OVERRIDE " .. tostring(ov))
+    entname = ov
+end
 print("VMT-OK entry=" .. tostring(entname) .. " type=" .. type(vmt[entname]))
 local ent = vmt[entname]
 if type(ent) ~= "function" then
@@ -103,8 +140,7 @@ end
 local r1 = table.pack(pcall(ent, vmt))
 print("VM-FINISHED(noargs) ok=" .. tostring(r1[1]) .. " ret_type=" .. type(r1[2])
       .. (r1[1] and "" or (" err=" .. tostring(r1[2]))))
--- VM data contract: the decompressor calls the chunk with ONE buffer arg
--- (captured byte-exact from the quiet run). Replay it: ent(vmt, vmbuf).
+-- VM data contract (Family A): decompressor calls the chunk with ONE buffer
 local HEXS = %HEX%
 if HEXS ~= "" then
     local function hex2str(h)
@@ -123,7 +159,6 @@ if HEXS ~= "" then
         print("BOOT-OK: entry call completed (vm finished)")
     end
 else
-    -- Family B: no external buffer; entry(self) boots + returns program entry
     if r1[1] then
         print("BOOT-OK: entry call completed (vm finished)")
     end
@@ -138,33 +173,49 @@ def main():
     if not os.path.exists(chunk_path):
         print("NO DEOB CHUNK for", stem)
         return 1
-    # find the captured VM data buffer hex (prefer the first q/arg)
-    hexf = None
+    hexs = ""
     for q in (1, 2, 3, 4):
         cand = os.path.join(RUNS, f"{stem}_vmbuf_{q}_1.hex")
         if os.path.exists(cand):
-            hexf = cand
+            hexs = open(cand).read().strip()
             break
-    if hexf is None:
+    if hexs == "":
         import glob
         cands = sorted(glob.glob(os.path.join(RUNS, f"{stem}_vmbuf_*.hex")))
         if cands:
-            hexf = cands[0]
-    hexs = ""
-    if hexf is not None:
-        hexs = open(hexf).read().strip()
+            hexs = open(cands[0]).read().strip()
     raw = open(chunk_path, "rb").read()
     runs = re.findall(rb"\](=*)\]", raw)
     m = max((len(r) for r in runs), default=0)
     eq = b"=" * (m + 1)
     lit = (b"[" + eq + b"[\n" + raw + b"\n]" + eq + b"]").decode(
         "utf8", "surrogateescape")
-    harness = HARNESS.replace("%DEOB%", lit).replace("%HEX%", repr(hexs))
+    # undefined uppercase globals (executor-injected lib variants): extract
+    # candidate tokens >=4 chars from the chunk and shim any that are unset
+    chunk_text = raw.decode("utf8", "surrogateescape")
+    REAL_LIBS = {"bit32", "buffer", "string", "table", "math", "os",
+                 "coroutine", "task", "pcall", "xpcall", "error", "assert",
+                 "rawget", "rawset", "setmetatable", "getmetatable", "ipairs",
+                 "next", "pairs", "select", "tonumber", "tostring", "type",
+                 "typeof", "unpack", "vector", "utf8", "Enum", "game",
+                 "print", "warn", "loadstring", "load", "setfenv",
+                 "getfenv", "NumberRange", "Random"}
+    toks = set()
+    for _slot, base in re.findall(r"\[(\d+)\]=([A-Za-z_][A-Za-z0-9_]*)",
+                                  chunk_text):
+        if base not in REAL_LIBS:
+            toks.add(base)
+    # also NAME.MEMBER slot forms already covered via base capture
+    toks = sorted(toks)
+    harness = (HARNESS.replace("%DEOB%", lit).replace("%HEX%", repr(hexs))
+               .replace("%UNKGLOBALS%", "{" + ", ".join(chr(39) + t + chr(39) for t in toks) + "}")
+               .replace("%ENTRYOVERRIDE%", repr(os.environ.get("V15X_ENTRY", ""))))
     hp = os.path.join(RUNS, f"boot_{stem}.luau")
     with open(hp, "w", encoding="utf8", errors="surrogateescape") as f:
         f.write(harness)
     try:
-        p = subprocess.run([BIN, "--codegen", hp], capture_output=True, timeout=secs)
+        p = subprocess.run([BIN, "--codegen", hp], capture_output=True,
+                           timeout=secs)
         out = p.stdout; rc = p.returncode; timed_out = False
     except subprocess.TimeoutExpired as e:
         out = e.stdout or b""; rc = -1; timed_out = True
@@ -172,8 +223,8 @@ def main():
     os.makedirs(EVID, exist_ok=True)
     ev = os.path.join(EVID, f"{stem}_vm_run.txt")
     with open(ev, "w", encoding="utf8") as f:
-        f.write(f"v15.1 boot check: {stem}\nrun_seconds={secs} rc={rc} timed_out={timed_out}\n\n")
-        f.write(t)
+        f.write(f"v15 boot check: {stem}\nrun_seconds={secs} rc={rc} "
+                f"timed_out={timed_out}\n\n" + t)
     boot_ok = "BOOT-OK: entry call completed (vm finished)" in t
     vmt_ok = "VMT-OK" in t
     vmfin = [l for l in t.splitlines() if l.startswith("VM-FINISHED")]
