@@ -152,3 +152,13 @@
     no-op cancel shim -> unbounded zero-output main loop) — the natural
     task.cancel stop remains the honest bounded verdict (LESSONS 24 holds
     across v14-v15).
+
+## PROCESS LESSONS added 2026-11-27 (v14.0.2 round)
+
+38. THIRD VM generation (v14.0.x): "GENERATED using" banner + wrapped-
+    function VM `return(function(~46 params)BODY end)(ARG-TABLE)(...);` --
+    shape E deferral = drop the trailing `(...)`; the boot call returns the
+    program entry function directly (VMT-BOOTED). No method-table entries.
+39. luau-ast parse time is content-dependent: v15.1 97KB chunks took ~4min
+    while v14.0.2 1.2MB chunks parse in 0.03s -- never assume size predicts
+    parse time.
