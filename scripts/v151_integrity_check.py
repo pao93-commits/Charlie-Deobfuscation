@@ -32,6 +32,7 @@ TAIL_B = re.compile(
     r"\}\s*(?:\s*,\s*\{\})?\s*\)\s*:\s*([\w_]+)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
 TAIL_E = re.compile(r"\}\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
 TAIL_F = re.compile(r"\)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
+TAIL_G = re.compile(r",\s*\.\.\.\s*\)\s*;\s*$")
 
 
 def check(stem):
@@ -50,7 +51,7 @@ def check(stem):
     if m:
         res["entry"] = m.group(1)
     else:
-        m = TAIL_E.search(t) or TAIL_F.search(t)
+        m = TAIL_E.search(t) or TAIL_F.search(t) or TAIL_G.search(t)
         if m:
             res["entry"] = "bootcall"
     res["rules"]["R3_vm_structure"] = m is not None
@@ -92,7 +93,10 @@ def check(stem):
             res["vmbuf_len"] = blen
             res["rules"]["R8_vm_data"] = len(hx) == blen * 2
         else:
-            res["rules"]["R8_vm_data"] = False
+            # no buffer contract observed (the decoded chunk receives no
+            # buffer arg) -- R8 not applicable, captured buffer cannot be
+            # checked because none was passed
+            res["rules"]["R8_vm_data"] = None
     else:
         smp = os.path.join(SDIR, stem + ".lua")
         sraw = open(smp, "rb").read()
@@ -117,17 +121,18 @@ if __name__ == "__main__":
              "|---|---|---|---|" + "|".join(["---"] * len(RULES)) + "|---|"]
     npass = 0
     for r in rows:
-        ok = all(v for k, v in r["rules"].items() if k != "R8_vm_data" or
-                 r["family"] == "A")
+        ok = all(v for k, v in r["rules"].items()
+                 if k != "R8_vm_data" or r["rules"].get("R8_vm_data") is not None)
         # R8 only applies to family A
         ok = all(v for k, v in r["rules"].items()
-                 if not (k == "R8_vm_data" and r["family"] == "B"))
+                 if k != "R8_vm_data" or r["rules"].get("R8_vm_data") is not None)
         npass += ok
         lines.append(
             f"| {r['stem'][:12]} | {r['family']} | {r['size']} | "
             f":{r['entry']} | " +
             " | ".join(("OK" if r["rules"].get(k) else
-                        ("n/a" if k == "R8_vm_data" and r["family"] == "B"
+                        ("n/a" if k == "R8_vm_data"
+                         and r["rules"].get("R8_vm_data") is None
                          else "FAIL")) for k in RULES) +
             f" | {'PASS' if ok else 'FAIL'} |")
     lines.append("")

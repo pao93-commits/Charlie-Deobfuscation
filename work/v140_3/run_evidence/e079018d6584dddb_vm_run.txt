@@ -1,0 +1,8 @@
+v15 boot check: e079018d6584dddb
+run_seconds=90 rc=0 timed_out=False
+
+TAILSHAPE G
+Kiosk successfully booted
+VMT-BOOTED type=nil (program ran to completion)
+VM-FINISHED ok=true ret_type=nil
+BOOT-OK: boot call completed (program finished)

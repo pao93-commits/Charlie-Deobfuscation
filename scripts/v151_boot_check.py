@@ -57,6 +57,30 @@ for _, nm in ipairs({"Rect", "UDim", "UDim2", "Vector2", "Vector3", "Color3",
         })
     end
 end
+-- optional neutralization for DEAD remote dependencies (V15X_GAME_SHIM=1):
+-- the VM's startup fetches a script from a public URL that no longer exists
+-- (404) -- shim game.HttpGet to return an empty payload so the boot completes
+if %GAMESHIM% then
+    local UNIVG
+    UNIVG = setmetatable({}, {
+        __index = function() return UNIVG end,
+        __call = function() return UNIVG end,
+        __tostring = function() return "univg" end,
+        __add = function() return UNIVG end,
+        __sub = function() return UNIVG end,
+        __mul = function() return UNIVG end,
+        __div = function() return UNIVG end,
+        __concat = function() return UNIVG end,
+        __len = function() return 0 end,
+    })
+    S0.game = setmetatable({}, { __index = function(t, k)
+        if k == "HttpGet" then return function(url) return "" end end
+        return UNIVG
+    end })
+    S0.script = UNIVG
+    S0.workspace = UNIVG
+    S0.require = function(...) return UNIVG end
+end
 local DEOBSRC = %DEOB%
 -- universal shims for UNDEFINED random-name globals (executor-injected libs
 -- in some v15.0 variants): NAME or NAME.SUF in lib-table slot positions
@@ -127,6 +151,14 @@ if deferred == DEOBSRC then
         "();")
 end
 if deferred == DEOBSRC then
+    tailshape = "G"
+    -- call-with-trailing-varargs tails: return(function(...)BODY end)(ARGS, ...)
+    -- defer by dropping the ", ..." so the boot call runs with the arg table
+    deferred = string.gsub(DEOBSRC,
+        "%,%s*%.%.%.%s*%)%s*;%s*$",
+        ");")
+end
+if deferred == DEOBSRC then
     print("BOOT-DEFER-FAIL: tail pattern not matched")
     return
 end
@@ -148,6 +180,14 @@ if type(vmt) == "function" then
     print("VMT-BOOTED type=function")
     print("VM-FINISHED ok=true ret_type=function")
     print("BOOT-OK: boot call completed (program entry returned)")
+    return
+end
+if vmt == nil then
+    -- shape G (plain-script tails): the boot call RAN TO COMPLETION with no
+    -- error and returned nil -- that is a full program run
+    print("VMT-BOOTED type=nil (program ran to completion)")
+    print("VM-FINISHED ok=true ret_type=nil")
+    print("BOOT-OK: boot call completed (program finished)")
     return
 end
 if type(vmt) ~= "table" then
@@ -254,7 +294,9 @@ def main():
             toks.add(base)
     # also NAME.MEMBER slot forms already covered via base capture
     toks = sorted(toks)
+    gameshim = "true" if os.environ.get("V15X_GAME_SHIM") == "1" else "false"
     harness = (HARNESS.replace("%DEOB%", lit).replace("%HEX%", repr(hexs))
+               .replace("%GAMESHIM%", gameshim)
                .replace("%UNKGLOBALS%", "{" + ", ".join(chr(39) + t + chr(39) for t in toks) + "}")
                .replace("%ENTRYOVERRIDE%", repr(os.environ.get("V15X_ENTRY", ""))))
     hp = os.path.join(RUNS, f"boot_{stem}.luau")

@@ -162,3 +162,19 @@
 39. luau-ast parse time is content-dependent: v15.1 97KB chunks took ~4min
     while v14.0.2 1.2MB chunks parse in 0.03s -- never assume size predicts
     parse time.
+
+## PROCESS LESSONS added 2026-11-27 (v14.0.3 round)
+
+40. v14.0.3 adds shapes F (loader chain `end)()(...);` with the
+    load/loadstring error string; decoded VM chunk captured via the global
+    loadstring wrap; chunk boots standalone with NO buffer contract) and G
+    (plain-script tails `",...);` = arg table + chunk varargs; deferral =
+    drop the `, ...`).
+41. Dead remote dependencies exist IN SAMPLES: `loadstring(game:HttpGet(url))`
+    with a 404 upstream (Tesker-103/.../Java). Verify the URL first; if dead,
+    neutralize via the V15X_GAME_SHIM knob (game=UNIV + HttpGet->"") and
+    record the honest evidence -- the VM boots past the dead fetch.
+42. A clean nil return from the deferred boot call = the program ran to
+    completion (plain-script tails); the harness records it as BOOT-OK.
+    e079018d even printed its own success banner: "Kiosk successfully
+    booted".
