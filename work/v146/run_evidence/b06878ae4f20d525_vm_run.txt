@@ -1,0 +1,6 @@
+v15 boot check: b06878ae4f20d525
+run_seconds=120 rc=0 timed_out=False
+
+TAILSHAPE D
+VMT-OK entry=I type=function
+VM-FINISHED(noargs) ok=false ret_type=string err=[string "deob_deferred"]:1: attempt to index nil with 'cancel'
