@@ -99,3 +99,15 @@ producing its deob corpus), which is a separate engagement.
 - The PAT lives at /home/z/my-project/luraph-deob/.env (git-ignored); the
   sandbox recycle wipes it and can roll the repo back -- recover with
   git fetch origin && git reset --hard origin/main.
+
+## ROUND COMPLETE ADDENDUM (this session)
+
+v14.8 is now 12/12 integrity R1-R8 PASS:
+- 3 legacy self-deob chunks (39d4c56b/bb669ced/cd666dfb) re-verified
+  byte-exact against their LPHDEOB1-CHUNK declared lens via
+  runs/<stem>_declared_len.txt evidence links.
+- 9 direct-VM chain-call samples (0942aaa4/2b8eea00/2f30b13f/432ae3a8/
+  7dd30bae/9140c6bb/c12b6f71/d555dc2d/e81607b8) banner-stripped byte-exact
+  (111805B-1253834B outputs); boots: 2 ok=true ret=function, 7 honest
+  env-boundary stops (`.new` Roblox constructors -- identical stops in the
+  unmodified quiet runs). Pretty renders 12/12 SYNTAX-OK.
