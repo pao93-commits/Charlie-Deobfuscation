@@ -90,7 +90,7 @@
 | 8b7337c47512 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 8d2800bbfb06 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 8e5f16f09eee | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| 8f18781d687d | B | 517232 | :Sh | OK | OK | OK | OK | OK | OK | FAIL | n/a | FAIL |
+| 8f18781d687d | A | 517232 | :Sh | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 8f4226ded457 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 8f81748ceb03 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 908fdc0573a1 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -163,4 +163,4 @@
 | fd66a4cbca0c | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | ff7774f38876 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 
-RESULT: 18/160 samples pass all applicable rules
+RESULT: 19/160 samples pass all applicable rules
