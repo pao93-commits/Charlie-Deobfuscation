@@ -205,6 +205,19 @@
     size=0) can come from tooling states fixed mid-round -- always rerun the
     capture with FORCE_RERUN=1 before diagnosing the sample itself.
 
+55. LUA 5.4-DIALECT SAMPLES (v14.4.2 8f18781d): some v14.x samples use
+    NATIVE 5.4 operators (>> << & |) -- Luau's parser rejects them outright
+    and every Luau tool fails. Capture + boot under bin/lua5.4 with
+    scripts/v14x_quiet_runner54.py (bit32 shim on native ops, env-table
+    load, flushed writes). Signature: luau-ast parse error near '>'.
+56. TABLE-LITERAL TAIL DEFER (5.4 runner): `return({...}):X()(...);` must
+    be deferred by embedding __entry INSIDE the table literal
+    (`return({... , __entry="X"});`) -- never consume the load-bearing `})`
+    (produces invalid `end},{__entry=...`). Two-value return form puts the
+    marker table at r0[2] where rawget(__entry) works only if you then read
+    the METHOD from the FIRST table -- in-table form avoids that entirely.
+    Guard against double commas from trailing-comma tables.
+
 ## PROCESS LESSONS added 2026-11-27 (v14.1 + v14.5.1 rounds)
 
 51. BUFFERED-TAIL LOSS ON TIMEOUT KILL (v14.5.1, 5 samples): quiet run shows
