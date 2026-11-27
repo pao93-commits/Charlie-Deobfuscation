@@ -30,6 +30,8 @@ TAIL_A = re.compile(
     r"\}\s*(?:\s*,\s*\{\})?\s*\)\s*:\s*([\w_]+)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
 TAIL_B = re.compile(
     r"\}\s*(?:\s*,\s*\{\})?\s*\)\s*:\s*([\w_]+)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
+TAIL_D2 = re.compile(
+    r"\}\s*\)\s*:\s*([\w_]+)\s*\(\s*\)\s*;\s*$")
 TAIL_E = re.compile(r"\}\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
 TAIL_F = re.compile(r"\)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$")
 TAIL_G = re.compile(r",\s*\.\.\.\s*\)\s*;\s*$")
@@ -62,7 +64,7 @@ def check(stem):
             pass
     # R3 vm structure
     res["entry"] = None
-    m = TAIL_B.search(t) or TAIL_A.search(t)
+    m = TAIL_B.search(t) or TAIL_A.search(t) or TAIL_D2.search(t)
     if m:
         res["entry"] = m.group(1)
     else:
