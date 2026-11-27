@@ -18,10 +18,10 @@ AST = _os.environ.get('LUAU_AST') or '/home/z/my-project/Charlie-Deobfuscation/b
 
 
 def ast_json(path):
-    p = subprocess.run([AST, path], capture_output=True, text=True, timeout=60)
+    p = subprocess.run([AST, path], capture_output=True, timeout=600)
     if p.returncode != 0:
-        raise RuntimeError('luau-ast failed: ' + p.stderr[:300])
-    return json.loads(p.stdout)['root']
+        raise RuntimeError('luau-ast failed: ' + p.stderr.decode('utf8', 'replace')[:300])
+    return json.loads(p.stdout.decode('utf8', 'surrogateescape'))['root']
 
 
 def loc_span(loc):
@@ -155,10 +155,12 @@ def beautify(src, tab='    '):
 
 def main():
     inp, outp = sys.argv[1], sys.argv[2]
-    src = open(inp).read()
-    open('/tmp/_beautify_input.luau', 'w').write(src)
+    # binary-safe: deob chunks may carry non-UTF8 bytes (surrogateescape)
+    src = open(inp, 'rb').read().decode('utf8', 'surrogateescape')
+    open('/tmp/_beautify_input.luau', 'w', encoding='utf8',
+         errors='surrogateescape').write(src)
     res = beautify(src)
-    open(outp, 'w').write(res)
+    open(outp, 'w', encoding='utf8', errors='surrogateescape').write(res)
     print('beautified %s -> %s (%d -> %d bytes)' % (inp, outp, len(src), len(res)))
 
 

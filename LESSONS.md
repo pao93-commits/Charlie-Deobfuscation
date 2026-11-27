@@ -99,3 +99,36 @@
     buffers, 7 Family B chunks + boot ok=true, 392628e9 via entry-scan
     override [62]; integrity 12/12 PASS; pretty renders 12/12 SYNTAX-OK).
     Back-catalog v14.8+v14.9: 10/10 chunks pass R1-R7.
+
+## PROCESS LESSONS added 2026-11-27 (v15.2 round)
+
+26. v15.2 shape taxonomy (confirmed): Family B = inline VM (banner-stripped
+    output, entry `:X()(...)`, boots standalone); Family A = loader +
+    loadstring'd VM chunk (chunk + data buffer captured byte-exact); the VM
+    chunk's entry reads program data from the FIRST ENTRY ARGUMENT
+    (`readu8(K.F, K[113])`, `K.F` = first chunk vararg) — same contract
+    v15.1 Family A used. Boot for Family A = replay the captured buffer.
+27. Entry-scan ok=true ret=function is NOT sufficient to identify the real
+    entry: trivial wrappers (closure-returning helpers) also return
+    functions with zero work. Discriminate by WORK EVIDENCE: wrap slot [66]
+    (readu8 counter) + check state mutation (e.g. eT size) — the real
+    deserialize does thousands of reads.
+28. `rawget(vmt, "__entry")` is nil for deferred chunks: __entry lives in
+    the METATABLE (setmetatable(T,{__entry=...})). Always fall back to
+    getmetatable(vmt).
+29. The v15.2 session keychain is a VM table field H = {1=<data length>,
+    2..9=32-bit keys}; H[1] names the expected program-data size.
+30. "attempt to call a nil value" at the harness call site usually means the
+    entry LOOKUP returned nil (metatable field), not a VM bug.
+31. buffer.create("size out of range") during v15.2 deserialize with zero
+    data = negative varint size (the format expects bytes >= 128 at
+    continuation positions); it is the honest failure of wrong data, not a
+    harness bug.
+32. beautify.py: luau-ast JSON echoes string constants — run the tool with
+    capture_output bytes and decode surrogateescape; the deob chunks contain
+    non-UTF8 bytes (position ~7.7MB).
+33. 776fcb7d precedent: a corpus sample can be a SECOND-STAGE VM chunk
+    (loadstring'd shape) published without its loader/data — verify the
+    contract empirically (zero-buffer test) before declaring it broken; the
+    honest verdict is structural PASS + documented missing stage, not a
+    fabricated boot.
