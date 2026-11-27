@@ -41,3 +41,11 @@ Shape mix: 18x E wrapped-fn VMs (v14.0.x generation) + 2x F loader chains.
   v14x_quiet_runner54 boot path handled it unchanged.
 - Quiet decode FAST everywhere; the 5.4-dialect sample's whole quiet run
   even completed ok=true (program phase exited cleanly in the CLI env).
+
+## SLICE EXPANSION (user-directed, 2026-11-28)
+
+Polymorphism-coverage slice expanded 20 -> 62 samples (14 batches of 3).
+RESULT: 62/62 integrity R1-R8 PASS, pretty renders all SYNTAX-OK.
+Mix per expansion batches: shape-E wrapped-fn VMs + F loader chains,
+matching the corpus mix. Quiet decode FAST everywhere (Rule 1).
+v14.3 corpus = 858 samples; slice = 62 (7.2%).
