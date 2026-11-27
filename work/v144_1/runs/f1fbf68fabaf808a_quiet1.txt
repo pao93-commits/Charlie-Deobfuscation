@@ -1,0 +1,19 @@
+OUTER-DONE ok=false err=Luraph Script:7: [string "-- This file was protected using Luraph Obfuscator v14.4.1 [https://lura.ph/]..."]:3: 
+    You we're caught by @elfandtears_ndk:
+       ,            _..._            ,
+      {'.         .'     '.         .'}
+     { ~ '.      _|=    __|_      .'  ~}
+    { ~  ~ '-._ (___________) _.-'~  ~  }
+   {~  ~  ~   ~.'           '. ~    ~    }
+  {  ~   ~  ~ /   /\     /\   \   ~    ~  }
+  {   ~   ~  /    __     __    \ ~   ~    }
+   {   ~  /\/  -<( o)   ( o)>-  \/\ ~   ~}
+    { ~   ;(      \/ .-. \/      );   ~ }
+     { ~ ~\_  ()  ^ (   ) ^  ()  _/ ~  }
+      '-._~ \   (`-._'-'_.-')   / ~_.-'
+          '--\   `'._'"'_.'`   /--'
+              \     \`-'/     /
+               `\    '-'    /'
+                `\         /'
+                  ''-...-''
+                Hands Up Skid
