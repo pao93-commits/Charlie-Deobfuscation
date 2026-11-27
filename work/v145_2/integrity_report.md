@@ -2,7 +2,7 @@
 
 | sample | family | size | entry | R1_nonblank | R2_syntax | R3_vm_structure | R4_no_banner | R5_no_header | R6_readable | R7_byte_exact | R8_vm_data | PASS |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 00154536f701 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| 00154536f701 | A | 265253 | :EV | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 025bba8f1bb8 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 054474f571fa | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 07896aca2704 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -86,7 +86,7 @@
 | 8583e944fda7 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 8586fbe77e31 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 8a21516c45b1 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| 8a24c6bc77bb | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| 8a24c6bc77bb | B | 347776 | :vb | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 8d0741f029d1 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 8e4f87b9984a | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 8f0519fb066d | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -135,7 +135,7 @@
 | cf5412afa10d | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | d240ea190054 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | d3fd87e65852 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| d4514b90f9f6 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| d4514b90f9f6 | B | 66429 | :K7 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | d61ee37c6936 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | d6e67902ce87 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | d73d25d323ff | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -160,4 +160,4 @@
 | fd5668cfd30a | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | ffe01bbff35c | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 
-RESULT: 3/157 samples pass all applicable rules
+RESULT: 6/157 samples pass all applicable rules
