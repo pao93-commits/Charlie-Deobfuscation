@@ -7,6 +7,10 @@ Quiet env: no VM wrapping, no auto-stubs, sample source byte-identical.
 """
 import os
 import re
+
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from longbracket import bracket_level
 import subprocess
 import sys
 
@@ -122,9 +126,7 @@ def main():
         print("NO DEOB CHUNK for", stem)
         return 1
     raw = open(chunk_path, "rb").read()
-    runs = re.findall(rb"\](=*)\]", raw)
-    m = max((len(r) for r in runs), default=0)
-    eq = b"=" * (m + 1)
+    eq = b"=" * bracket_level(raw)
     lit = (b"[" + eq + b"[\n" + raw + b"\n]" + eq + b"]").decode(
         "utf8", "surrogateescape")
     harness = HARNESS.replace("%DEOB%", lit)

@@ -21,10 +21,10 @@ import sys
 
 
 def long_bracket(src: bytes) -> bytes:
-    runs = re.findall(rb"\](=*)\]", src)
-    m = max((len(r) for r in runs), default=0)
-    eq = b"=" * (m + 1)
-    return b"[" + eq + b"[\n" + src + b"\n]" + eq + b"]"
+    import sys as _sys, os as _os
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    from longbracket import embed as _embed
+    return _embed(src)
 
 
 PRELUDE = r"""-- v151 quiet runner: byte-identical sample + global loadstring/load wrap

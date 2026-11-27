@@ -7,6 +7,10 @@ Usage: python3 scripts/v151_entry_scan.py <stem> [seconds]
 """
 import os
 import re
+
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from longbracket import bracket_level
 import subprocess
 import sys
 
@@ -131,9 +135,7 @@ def main():
         if base not in REAL_LIBS:
             toks.add(base)
     toks = sorted(toks)
-    runs = re.findall(rb"\](=*)\]", raw)
-    m = max((len(r) for r in runs), default=0)
-    eq = b"=" * (m + 1)
+    eq = b"=" * bracket_level(raw)
     lit = (b"[" + eq + b"[\n" + raw + b"\n]" + eq + b"]").decode(
         "utf8", "surrogateescape")
     harness = (HARNESS.replace("%DEOB%", lit)

@@ -272,11 +272,10 @@ def main():
         if cands:
             hexs = open(cands[0]).read().strip()
     raw = open(chunk_path, "rb").read()
-    runs = re.findall(rb"\](=*)\]", raw)
-    m = max((len(r) for r in runs), default=0)
-    eq = b"=" * (m + 1)
-    lit = (b"[" + eq + b"[\n" + raw + b"\n]" + eq + b"]").decode(
-        "utf8", "surrogateescape")
+    import sys as _sys, os as _os
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    from longbracket import embed as _embed
+    lit = _embed(raw).decode("utf8", "surrogateescape")
     # undefined uppercase globals (executor-injected lib variants): extract
     # candidate tokens >=4 chars from the chunk and shim any that are unset
     chunk_text = raw.decode("utf8", "surrogateescape")

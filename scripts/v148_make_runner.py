@@ -16,13 +16,15 @@ Usage:
 import json
 import os
 import re
+
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from longbracket import bracket_level
 import sys
 
 
 def long_bracket(src: bytes) -> str:
-    runs = re.findall(rb"\](=*)\]", src)
-    m = max((len(r) for r in runs), default=0)
-    eq = b"=" * (m + 1)
+    eq = b"=" * bracket_level(src)
     return b"[" + eq + b"[" + src + b"]" + eq + b"]"
 
 
