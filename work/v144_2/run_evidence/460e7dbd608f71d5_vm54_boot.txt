@@ -1,0 +1,3 @@
+VMT-OK entry=mf type=function
+VM-FINISHED(noargs) ok=true ret_type=function
+BOOT-OK: entry call completed (vm finished)

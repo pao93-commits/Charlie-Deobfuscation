@@ -1,0 +1,5 @@
+v15 boot check: 460e7dbd608f71d5
+run_seconds=120 rc=0 timed_out=False
+
+TAILSHAPE D
+BOOT-LOADFAIL: nil
