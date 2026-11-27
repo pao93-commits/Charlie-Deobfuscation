@@ -87,7 +87,13 @@ def check(stem):
     family = "B"
     decl = None
     qtxt = os.path.join(RUNS, f"{stem}_quiet1.txt")
-    if os.path.exists(qtxt):
+    dlen_txt = os.path.join(RUNS, f"{stem}_declared_len.txt")
+    if os.path.exists(dlen_txt):
+        # legacy-pipeline evidence: declared len recorded from the original
+        # capture protocol stream (e.g. v14.8 LPHDEOB1-CHUNK <len>:<tag>)
+        family = "A"
+        decl = int(open(dlen_txt).read().strip())
+    elif os.path.exists(qtxt):
         qt = open(qtxt, encoding="utf8", errors="surrogateescape").read()
         decls = re.findall(r"\x01QDUMP\x01\w+\x01\d+\x01(\d+)\n", qt)
         # Family A only when a captured loadstring source IS the deob
