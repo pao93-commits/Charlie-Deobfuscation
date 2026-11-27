@@ -267,11 +267,14 @@
 
 ## SESSION SUMMARY 2026-11-27 (v15.2 + version-expansion round)
 
-48. Status: 13 versions now supported end-to-end -- v14.0.2 (11/11),
-    v14.0.3 (19/19), v14.4 (21/21), v14.5 (13/13), v14.6.0 (1/1),
-    v14.6.2 (2/2), v14.7 (payload), v14.8 (3/12 PASS), v14.9 (7/7),
-    v15.0 (12/12), v15.1 (7/7), v15.2 (6/6). All commits pushed to
-    origin/main via master:main.
+48. Status (UPDATED after the 6-corpus session): FULL-corpus versions --
+    v14.0.2 (11/11), v14.0.3 (19/19), v14.1 (35/35), v14.4 (21/21),
+    v14.5 (13/13), v14.5.1 (36/36), v14.6.0 (1/1), v14.6.2 (2/2),
+    v14.7 (payload), v14.8 (12/12), v14.9 (7/7), v15.0 (12/12),
+    v15.1 (7/7), v15.2 (6/6); POLYMORPHISM SLICES (20 each, user-directed
+    for the big corpora) -- v14.2 (20/20), v14.3 (20/20), v14.4.1 (20/20),
+    v14.4.2 (19/20 + 1 truncated-upstream), v14.5.2 (20/20), v14.6 (20/20).
+    All commits pushed to origin/main via master:main.
 49. Three VM generations now handled: (a) v14.0.x wrapped-function VMs
     (shape E/F/G tails), (b) v14.4-14.6.2 table-literal VMs + loader
     chains, (c) v15.x setmetatable VMs with the entry-arg data contract.
