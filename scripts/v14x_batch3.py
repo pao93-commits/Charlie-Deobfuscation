@@ -36,6 +36,8 @@ def run(cmd, env, timeout):
 def main():
     sdir, wdir = sys.argv[1], sys.argv[2]
     stems = sys.argv[3:]
+    if sdir.startswith("samples/"):
+        sdir = sdir[len("samples/"):]
     env = dict(ENVBASE, V15XWORK=wdir, V15X=sdir)
     rows = []
     for s in stems:

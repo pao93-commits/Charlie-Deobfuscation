@@ -3,8 +3,8 @@
 | sample | family | size | entry | R1_nonblank | R2_syntax | R3_vm_structure | R4_no_banner | R5_no_header | R6_readable | R7_byte_exact | R8_vm_data | PASS |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 0cf49b3ab6ad | B | 853566 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
-| 0f0748cfd049 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| 0f423fe550af | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| 0f0748cfd049 | B | 406413 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 0f423fe550af | B | 336344 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 0f4558c872d0 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 0f811e93a3a2 | A | 230164 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 137ad9892532 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -37,7 +37,7 @@
 | 518a82bb885f | B | 111373 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 553d89f09532 | A | 53592 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 5881851c8d80 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| 5ba12e0a7872 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| 5ba12e0a7872 | B | 168572 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 5d73786bf53f | B | 308428 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 634bbccfba68 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 63ee4a115585 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -86,4 +86,4 @@
 | fb54fd7b9a2e | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | fc10129c5fd7 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 
-RESULT: 20/83 samples pass all applicable rules
+RESULT: 23/83 samples pass all applicable rules
