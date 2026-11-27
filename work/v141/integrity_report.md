@@ -35,7 +35,7 @@
 | ea0cbcd1c5ae | B | 168710 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | ee05ffed3a41 | B | 311823 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | f2e831690ad4 | B | 107251 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
-| f6836f56143e | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| f7ae9b716f66 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| f6836f56143e | B | 169275 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| f7ae9b716f66 | B | 158252 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 
-RESULT: 33/35 samples pass all applicable rules
+RESULT: 35/35 samples pass all applicable rules
