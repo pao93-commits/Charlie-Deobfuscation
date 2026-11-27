@@ -18,7 +18,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def classify(src: str):
-    info = {}
+    info = {"entry": None}
     mb = re.search(r"--\s*This file was (protected|generated) using Luraph", src)
     info["banner"] = mb.group(1) if mb else None
     info["loads"] = len(re.findall(r"\bloadstring\b|\bload\b\s*\(", src))
@@ -40,7 +40,8 @@ def classify(src: str):
         info["shape"] = "D entry+varargs"
         m = re.search(r"\}\s*,\s*\{\}\s*\)\s*:\s*([\w_]+)\s*\(\s*\.\.\.\s*\)\s*;\s*$", src)
         info["entry"] = m.group(1)
-    elif re.search(r"return\s*\(\s*\{[\s\S]*?\}\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$", src):
+    elif "return(function(" in src[:300] and \
+            re.search(r"\}\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$", src):
         info["shape"] = "E wrapped-fn VM (drop trailing (...))"
     elif re.search(r"\)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)\s*;\s*$", src):
         info["shape"] = "F loader chain end)()(...)"
