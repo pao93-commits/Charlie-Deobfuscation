@@ -122,7 +122,7 @@
 | be29a33649e9 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | c281622efd63 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | c3ddd4f79849 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| c3fa89795303 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| c3fa89795303 | B | 335353 | :w3 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | c46c6beed5d0 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | c5e2df1d95eb | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | c6becce539ef | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -130,7 +130,7 @@
 | ce5f28047095 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | d01889c23a79 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | d06f945fd2fb | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| d2f26a7813a3 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| d2f26a7813a3 | B | 287193 | :oN | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | d4b9ceb37b8d | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | d6afb35f3ab1 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | db5cf44935b4 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -138,7 +138,7 @@
 | dd501ed34aa4 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | de4c49a952f7 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | dea33f28f351 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| dfb8119c2209 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| dfb8119c2209 | B | 57353 | :VC | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | e096b5630a1d | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | e0c6e79a8997 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | e1f20634f3df | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -163,4 +163,4 @@
 | fd66a4cbca0c | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | ff7774f38876 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 
-RESULT: 5/160 samples pass all applicable rules
+RESULT: 8/160 samples pass all applicable rules
