@@ -284,3 +284,35 @@
     v14.1 (35), v14.2 (83), v14.4.2 (160), v14.5.2 (157), v14.4.1 (697),
     v14.3 (858), v14.6 (1000). The current tooling (shapes A-G + 5.4 boot
     + quiet captures) should cover most shapes; process 3-3-3.
+
+## PROCESS LESSONS added 2026-11-28 (expansion round: full-corpus v14.2/v14.5.2/v14.4.2 + slices 62)
+
+68. Batch driver env convention: V15X=<dirname> ONLY (v14_2), never
+    "samples/v14_2" -- the capture script joins REPO/samples/<V15X>, so a
+    prefixed value double-paths to samples/samples/... (silent 0-byte
+    captures). v14x_batch3.py now normalizes the prefix defensively.
+69. CORRUPT-UPSTREAM class (v14.2 f8712c604f36720b): published file has
+    ZERO newlines -> banner comment swallows the whole VM body (parses as
+    an empty chunk); banner-stripped body loses several bytes mid-body
+    (parse errors at multiple offsets) -> unrepairable by evidence. Do NOT
+    guess-repair: document with a verdict file and keep the broken body in
+    runs/ as evidence.
+70. TRUNCATED-UPSTREAM class grew by two (v14.4.2): 318f4427491a166a ends
+    mid-ASCII85-payload ([==[LPH} blob never closed) and 7d4dba1daf43d44a
+    (4000B) ends mid-parameter-list. Same verdict protocol as lesson 69.
+71. Env-boundary stops can fire BEFORE the VMT returns (the program phase
+    runs inside the chain call): the natural-stop detector must
+    cross-check the unmodified quiet run -- the SAME env-boundary error
+    there (OUTER-DONE ok=false + token) = honest NATURAL-STOP. UI-property
+    tokens added: FillDirection, UIListLayout, BackgroundColor,
+    TextButton, Frame.
+72. Corpus status after this round: FULL -- v14.0.2 11/11, v14.0.3 19/19,
+    v14.1 35/35, v14.2 83/83, v14.4 21/21, v14.4.2 160/160, v14.5 13/13,
+    v14.5.1 36/36, v14.5.2 157/157, v14.6.0 1/1, v14.6.2 2/2, v14.7
+    (payload), v14.8 12/12, v14.9 7/7, v15.0 12/12, v15.1 7/7, v15.2 6/6;
+    SLICES at 62 samples each: v14.3 (of 858), v14.4.1 (of 697),
+    v14.6 (of 1026). Every sample verified manually (syntax + boot +
+    byte-exact) AND via regex rules R1-R8; commits per 3-3-3 batch.
+73. Single-batch driver v14x_check3.py = capture+boot+integrity+pretty in
+    one command per 3-3-3 batch; pretty renders for goto-dispatch VMs are
+    a documented N/A (luau-ast cannot parse goto; 5.4 harness boots them).
