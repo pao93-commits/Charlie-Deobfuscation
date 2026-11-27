@@ -1,4 +1,7 @@
 v15 boot check: 8f45a198f6cfb367
-run_seconds=120 rc=0 timed_out=False
+run_seconds=150 rc=0 timed_out=False
 
-BOOT-DEFER-FAIL: tail pattern not matched
+TAILSHAPE D
+VMT-OK entry=Cz type=function
+VM-FINISHED(noargs) ok=true ret_type=function
+BOOT-OK: entry call completed (vm finished)

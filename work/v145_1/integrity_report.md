@@ -25,7 +25,7 @@
 | 80fd044294d9 | A | 495392 | :ZN | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 875437da738c | A | 465373 | :mT | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 8db93a7a3493 | A | 376701 | :vT | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
-| 8f45a198f6cf | B | 425965 | :None | OK | FAIL | FAIL | OK | OK | OK | FAIL | n/a | FAIL |
+| 8f45a198f6cf | A | 427404 | :Cz | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | a99a4c060256 | A | 513552 | :G4 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | ab2f2217356d | B | 129277 | :TS | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | b8cd2028e7ac | A | 483490 | :kz | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
@@ -39,4 +39,4 @@
 | f016d28cd1d3 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | f45a938a61dc | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 
-RESULT: 29/36 samples pass all applicable rules
+RESULT: 30/36 samples pass all applicable rules
