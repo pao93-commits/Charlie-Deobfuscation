@@ -32,10 +32,10 @@
 | c42f98d6f533 | B | 468612 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | cc8ad83efc36 | A | 149217 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | d3020c215866 | B | 100045 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
-| ea0cbcd1c5ae | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| ee05ffed3a41 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| f2e831690ad4 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| ea0cbcd1c5ae | B | 168710 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| ee05ffed3a41 | B | 311823 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| f2e831690ad4 | B | 107251 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | f6836f56143e | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | f7ae9b716f66 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 
-RESULT: 30/35 samples pass all applicable rules
+RESULT: 33/35 samples pass all applicable rules
