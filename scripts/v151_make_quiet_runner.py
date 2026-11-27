@@ -154,6 +154,8 @@ def main():
     raw = open(sample_path, "rb").read()
     lit = long_bracket(raw).decode("utf8", errors="surrogateescape")
     taskshim = "true" if os.environ.get("V15X_TASK_SHIM") == "1" else "false"
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)) or ".",
+                exist_ok=True)
     runner = (PRELUDE.replace("%SAMPLE%", lit)
               .replace("%TASKSHIM%", taskshim))
     with open(out_path, "w", encoding="utf8", errors="surrogateescape") as f:
