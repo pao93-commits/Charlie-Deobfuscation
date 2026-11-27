@@ -225,3 +225,54 @@ No credit headers, no placeholder tokens, no dump-class artifacts passed off
 as source: the honest verdict is 0/7 devirtualized to source this round,
 with the wall and the maker_info gap documented above as the scoped
 follow-up.
+
+
+=== UPDATE (this session, 2026-11-27): CORPUS COMPLETE 7/7 ===
+
+**Anti-tamper mystery RESOLVED (user was right).** The "3.9B iterations in
+540s dispatch wall" was INSTRUMENTATION-INDUCED, not the designed decode
+cost:
+
+* Native-direct run of 390ea6ac (`bin/luau sample.lua`): errors INSTANTLY
+  (`attempt to index nil with 'new'`, line 3). No storm.
+* The "native" runs that hit the wall were actually the v14.7-style probe
+  (v151_make_runner template): VM-method wrapping (note_call/vm_wrap_table)
+  + global auto-stub + tail-strip re-loadstring. Those trip the machine's
+  islclosure/iscclosure environment fingerprint -> multi-billion-iteration
+  re-transform whirlpool.
+* QUIET env (global loadstring/load wrap ONLY + minimal Roblox-type shims,
+  sample source byte-identical): the SAME samples complete everything <1s.
+
+**Codified as LESSONS.md Rule 1 (FAST-DECODE):** decode is always fast on
+normal runs; slow = failure signal; never wait it out; never wrap VM methods,
+never auto-stub, never tail-strip.
+
+**Final per-sample state (all verified this session):**
+
+| stem | family | deob chunk | boot | pools | integrity |
+|---|---|---|---|---|---|
+| 2153b779fa7a87f2 | A (nested) | 97174B byte-exact, entry :ly | ok=true ret=function | VM data buffer 194767B (QBUF hex) | 8/8 PASS |
+| 6a35e90516a17661 | A (nested) | 249705B byte-exact, entry :k6 | ok=true ret=function | VM data buffer 1270741B | 8/8 PASS |
+| 390ea6acb88b8f9f | B (inline) | 286180B banner-stripped, entry :rH | ok=true ret=function | 199880B + 157168B | 7/7 PASS |
+| 5e5dcf27e9390a08 | B | 343671B, entry :o9 | ok=true ret=function | 248830B + 194355B | 7/7 PASS |
+| 99ba879f8b2ec51c | B | 1542128B, entry :WS | ok=true ret=function | 1389075B + 193017B | 7/7 PASS |
+| cf96f658de290478 | B | 356484B, entry :qA | ok=true ret=function | 257095B + 200160B | 7/7 PASS |
+| e20f3887d419069f | B | 345064B, entry :ou | ok=true ret=function | 245805B + 190901B | 7/7 PASS |
+
+* Integrity: scripts/v151_integrity_check.py -> work/v151/integrity_report.md
+  (7/7 PASS). Back-catalog: scripts/v14x_integrity_check.py ->
+  work/integrity_report_v14.md (10/10 PASS: 7 v14.9 + 3 v14.8 chunks).
+* Readability: every chunk has a <stem>_deob_pretty.lua (beautify.py,
+  whitespace-only, syntax-verified). Family B pools (decoded bytecode tier)
+  captured byte-exact hex in <1s each -- the tier the parallel session
+  ground against for hours.
+* VM data contract (Family A): the outer decompressor calls the decoded
+  chunk with ONE buffer arg = serialized program data; the deferred-entry
+  boot harness replays it (buffer.fromstring) to reproduce boot ok=true.
+* Family B program phase: errors fast at `task.cancel` in CLI (no Roblox
+  task lib). Shimming task makes it enter the storm -> per FAST-DECODE RULE
+  the .cancel stop is the natural CLI bound; task shims are FORBIDDEN in
+  the standard pipeline.
+
+**Commits this session:** ab193e9 (samples+LESSONS), 67d3a08 (Family A 2/2),
+d7f2880 (7/7 integrity), cc366de (merge parallel), e9e622e (pools 5/5).
