@@ -30,7 +30,7 @@
 | 2e4ddc43ee61 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 2e82d5d7b6eb | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 3012b5b98939 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| 30eff9adb617 | B | 606189 | :None | OK | FAIL | FAIL | OK | OK | OK | FAIL | n/a | FAIL |
+| 30eff9adb617 | A | 607550 | :D5 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 31e2c4d0b8c8 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 33cc9f32bae0 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 36680d588047 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -160,4 +160,4 @@
 | fd5668cfd30a | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | ffe01bbff35c | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 
-RESULT: 8/157 samples pass all applicable rules
+RESULT: 9/157 samples pass all applicable rules
