@@ -2,7 +2,7 @@
 
 | sample | family | size | entry | R1_nonblank | R2_syntax | R3_vm_structure | R4_no_banner | R5_no_header | R6_readable | R7_byte_exact | R8_vm_data | PASS |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0106a363738e | B | 330376 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 0106a363738e | A | 479692 | :m_ | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 0201081861a7 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 0298e409cc65 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 042f5c66936d | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
