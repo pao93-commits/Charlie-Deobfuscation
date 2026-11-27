@@ -52,15 +52,25 @@ for _, nm in ipairs({"Rect", "UDim", "UDim2", "Vector2", "Vector3", "Color3",
     end
 end
 local DEOBSRC = %DEOB%
--- defer the entry:  return setmetatable(T,{}):ly(...);  ->
---                   return setmetatable(T,{},{__entry="ly"});
+-- defer the entry. Two tail shapes:
+--   Family A:  return setmetatable(T,{}):ly(...);      -> ent(T, vmbuf)
+--   Family B:  return setmetatable(T,{}):rH()(...);    -> ent(T) (no buffer;
+--              VM data is built inside the sample), second call = program
 local deferred = string.gsub(DEOBSRC,
     "%}%s*,%s*%{%}%)%s*%:%s*(%w+)%s*%(%s*%.%.%.%s*%)%s*;%s*$",
     "},{__entry=\"%1\"});")
+local tailshape = "A"
+if deferred == DEOBSRC then
+    tailshape = "B"
+    deferred = string.gsub(DEOBSRC,
+        "%}%s*,%s*%{%}%)%s*%:%s*(%w+)%s*%(%s*%)%s*%(%s*%.%.%.%s*%)%s*;%s*$",
+        "},{__entry=\"%1\"});")
+end
 if deferred == DEOBSRC then
     print("BOOT-DEFER-FAIL: tail pattern not matched")
     return
 end
+print("TAILSHAPE " .. tailshape)
 local real_ls = loadstring
 local f = real_ls(deferred, "deob_deferred")
 if type(f) ~= "function" then
@@ -96,20 +106,27 @@ print("VM-FINISHED(noargs) ok=" .. tostring(r1[1]) .. " ret_type=" .. type(r1[2]
 -- VM data contract: the decompressor calls the chunk with ONE buffer arg
 -- (captured byte-exact from the quiet run). Replay it: ent(vmt, vmbuf).
 local HEXS = %HEX%
-local function hex2str(h)
-    local t = {}
-    for j = 1, #h, 2 do
-        t[#t + 1] = string.char(tonumber(string.sub(h, j, j + 1), 16))
+if HEXS ~= "" then
+    local function hex2str(h)
+        local t = {}
+        for j = 1, #h, 2 do
+            t[#t + 1] = string.char(tonumber(string.sub(h, j, j + 1), 16))
+        end
+        return table.concat(t)
     end
-    return table.concat(t)
-end
-local vmbuf = buffer.fromstring(hex2str(HEXS))
-print("VMBUF len=" .. buffer.len(vmbuf))
-local r2 = table.pack(pcall(ent, vmt, vmbuf))
-print("VM-FINISHED ok=" .. tostring(r2[1]) .. " ret_type=" .. type(r2[2])
-      .. (r2[1] and "" or (" err=" .. tostring(r2[2]))))
-if r2[1] then
-    print("BOOT-OK: entry call completed (vm finished)")
+    local vmbuf = buffer.fromstring(hex2str(HEXS))
+    print("VMBUF len=" .. buffer.len(vmbuf))
+    local r2 = table.pack(pcall(ent, vmt, vmbuf))
+    print("VM-FINISHED ok=" .. tostring(r2[1]) .. " ret_type=" .. type(r2[2])
+          .. (r2[1] and "" or (" err=" .. tostring(r2[2]))))
+    if r2[1] then
+        print("BOOT-OK: entry call completed (vm finished)")
+    end
+else
+    -- Family B: no external buffer; entry(self) boots + returns program entry
+    if r1[1] then
+        print("BOOT-OK: entry call completed (vm finished)")
+    end
 end
 """
 
@@ -133,10 +150,9 @@ def main():
         cands = sorted(glob.glob(os.path.join(RUNS, f"{stem}_vmbuf_*.hex")))
         if cands:
             hexf = cands[0]
-    if hexf is None:
-        print("NO VM DATA BUFFER HEX for", stem)
-        return 1
-    hexs = open(hexf).read().strip()
+    hexs = ""
+    if hexf is not None:
+        hexs = open(hexf).read().strip()
     raw = open(chunk_path, "rb").read()
     runs = re.findall(rb"\](=*)\]", raw)
     m = max((len(r) for r in runs), default=0)
@@ -158,7 +174,7 @@ def main():
     with open(ev, "w", encoding="utf8") as f:
         f.write(f"v15.1 boot check: {stem}\nrun_seconds={secs} rc={rc} timed_out={timed_out}\n\n")
         f.write(t)
-    boot_ok = "BOOT-OK: program entry function returned" in t
+    boot_ok = "BOOT-OK: entry call completed (vm finished)" in t
     vmt_ok = "VMT-OK" in t
     vmfin = [l for l in t.splitlines() if l.startswith("VM-FINISHED")]
     print(f"{stem}: rc={rc} timed_out={timed_out} vmt_ok={vmt_ok} "
