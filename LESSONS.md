@@ -204,3 +204,20 @@
 47. A silent capture failure (empty deob chunk -> integrity FAIL with
     size=0) can come from tooling states fixed mid-round -- always rerun the
     capture with FORCE_RERUN=1 before diagnosing the sample itself.
+
+## SESSION SUMMARY 2026-11-27 (v15.2 + version-expansion round)
+
+48. Status: 13 versions now supported end-to-end -- v14.0.2 (11/11),
+    v14.0.3 (19/19), v14.4 (21/21), v14.5 (13/13), v14.6.0 (1/1),
+    v14.6.2 (2/2), v14.7 (payload), v14.8 (3/12 PASS), v14.9 (7/7),
+    v15.0 (12/12), v15.1 (7/7), v15.2 (6/6). All commits pushed to
+    origin/main via master:main.
+49. Three VM generations now handled: (a) v14.0.x wrapped-function VMs
+    (shape E/F/G tails), (b) v14.4-14.6.2 table-literal VMs + loader
+    chains, (c) v15.x setmetatable VMs with the entry-arg data contract.
+    The boot harness defers ALL SIX tail shapes A-G; integrity covers
+    tails A-G with family-adaptive rules.
+50. Remaining unsupported 14.x corpora (ordered by size): v14.5.1 (36),
+    v14.1 (35), v14.2 (83), v14.4.2 (160), v14.5.2 (157), v14.4.1 (697),
+    v14.3 (858), v14.6 (1000). The current tooling (shapes A-G + 5.4 boot
+    + quiet captures) should cover most shapes; process 3-3-3.
