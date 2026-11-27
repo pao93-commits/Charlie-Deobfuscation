@@ -1,0 +1,7 @@
+v15 boot check: 026cbd0ee77e958c
+run_seconds=120 rc=0 timed_out=False
+
+TAILSHAPE E
+VMT-BOOTED type=function
+VM-FINISHED ok=true ret_type=function
+BOOT-OK: boot call completed (program entry returned)
