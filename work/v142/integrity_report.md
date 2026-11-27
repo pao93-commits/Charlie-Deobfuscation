@@ -6,7 +6,7 @@
 | 0f0748cfd049 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 0f423fe550af | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 0f4558c872d0 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| 0f811e93a3a2 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| 0f811e93a3a2 | A | 230164 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 137ad9892532 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 16fb667644e9 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 180e038755da | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -20,7 +20,7 @@
 | 2a1bf6ab892e | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 2a7cf28f2213 | B | 336344 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 2c3b0567b41a | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| 32e79985c55d | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| 32e79985c55d | A | 113587 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 39c9150511b4 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 3c059e325611 | B | 341290 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 3ca3d2c503d1 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -32,7 +32,7 @@
 | 48e8d3d2e1e5 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 4bbe25eca542 | B | 78290 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 4c7383b88f2f | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| 4fcf8284d9bb | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| 4fcf8284d9bb | A | 129482 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 4ffa4f8ec64f | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | 518a82bb885f | B | 111373 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | 553d89f09532 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -66,7 +66,7 @@
 | a73afe314f44 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | a7da01abfb34 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | ab74f4bd4e1f | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
-| aef0e1200469 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
+| aef0e1200469 | B | 1062030 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
 | b0ec400de37b | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | ba716d0e3028 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | bc916ee009f0 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
@@ -86,4 +86,4 @@
 | fb54fd7b9a2e | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 | fc10129c5fd7 | B | 0 | :None | FAIL | FAIL | FAIL | OK | OK | FAIL | FAIL | n/a | FAIL |
 
-RESULT: 15/83 samples pass all applicable rules
+RESULT: 19/83 samples pass all applicable rules
