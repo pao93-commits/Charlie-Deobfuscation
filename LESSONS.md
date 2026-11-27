@@ -178,3 +178,13 @@
     completion (plain-script tails); the harness records it as BOOT-OK.
     e079018d even printed its own success banner: "Kiosk successfully
     booted".
+
+## PROCESS LESSONS added 2026-11-27 (v14.5 round)
+
+43. LONG-BRACKET LEVEL BUG (fixed everywhere): re.findall(r"\\](=*)\\]")
+    misses an ]=] that overlaps a consumed ]] pair -> level too low ->
+    embedded literal closes early mid-content (parse error at the exact
+    content offset). Shared scripts/longbracket.py = overlap-safe byte scan
+    (unit-tested); all embed sites now use it.
+44. v14.5 loader chunks carry entry names up to 2 chars incl. underscores
+    (:__), consistent with the [%w_]+ entry pattern (LESSONS 20).
