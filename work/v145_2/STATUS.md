@@ -41,3 +41,14 @@ SYNTAX-OK, all boots bounded fast. v14.5.2 marked COVERED.
   chain stage, 607550B VM chunk, 2478B nested payload) -- the multi-source
   loader variant is polymorphism worth noting; the correct VM chunk was
   selected by declared length (607550).
+
+## FULL-CORPUS SWEEP COMPLETE (user-directed expansion, 2026-11-28)
+
+The original 20-sample slice is now expanded to the FULL 157-sample corpus.
+RESULT: 157/157 integrity R1-R8 PASS + pretty renders 157/157 SYNTAX-OK --
+a perfect round, zero corrupt-upstream samples. Shape mix across all 157:
+54x C chain-call VMs (banner-strip artifact) + 103x F loader chains
+(decoded chunks boot standalone). Quiet decode FAST everywhere (Rule 1).
+Processed in 3-3-3 batches (46 batches, one commit each).
+
+v14.5.2 is now a FULL-CORPUS version (157/157 processed).
