@@ -1,0 +1,4 @@
+CTXDUMPS-DONE 0
+RUN-STOP ok=false err=./work/devirt/v142/fc10129c5fd7e085_devirt_runner.lua:187: attempt to index nil with 'Kick'
+
+--stderr--
