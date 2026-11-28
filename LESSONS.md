@@ -382,3 +382,54 @@
     outer call is end)(ARGS); -- locate via rfind('end)(') + balanced
     bracket walk to the closing ')'. Param lookahead in renames must
     allow end-of-string (?=[\s,)]|$) -- Z at '(ctx,Z)' group end.
+
+## PROCESS LESSONS added 2026-11-28 (Track B round: v15.2 ground truth)
+
+86. luau-ast location format is "line,col - line,col": for one-line chunks
+    the COLUMN is the byte offset (line is always 0). Parsing the LINE as
+    the start offset broke every source slice until fixed (loc_of).
+87. luau-ast JSON shapes: AstStatIf uses 'thenbody' (NOT 'body');
+    AstExprLocal's name lives in node['local']['name']; then/else bodies
+    may be AstStatBlocks wrapping a single if -- normalize with stats_of()
+    before the single-if recursion test, else whole subtrees collapse into
+    one leaf (the 'w=w+1' mislabel bug).
+88. Dispatch-tree interval logic must use INTERVAL SETS: `if DI~=64 then A
+    else B end` means A = range minus {64}, B = {64}. Tuple (lo,hi) walks
+    double-assign ops; the set walk resolved 255/255 ops with 0 conflicts.
+89. The v15.2 interpreter while body = [local DI=h[w];, dispatch tree,
+    w=w+1]: the implicit advance is a SEPARATE trailing statement. Ops that
+    jump set w=target-1; self-rewriters (op 14/22) set w=w-1 to re-execute
+    themselves; op 20 = EMPTY LEAF = NOP = the dispatch re-entry point the
+    transformers rewrite themselves into.
+90. op 40/41 = COMPUTED (register-indirect) jumps: `w = U[m[w]]` -- jump
+    targets live in registers, not in operand arrays.
+91. v15.x closure makers are 3-level chains; the ARRAYS arrive at the
+    OUTERMOST maker (18 params: T,D,D,h,x,J,J,u,Q,Q,S,E,E,E,m,b,w,R).
+    Hooking fns[-2:] only captured the VM table; hook fns[-3:] + fns[0].
+    Maker-arg identities (bde0c0e3): param4 h = opcode array (n=9046,
+    encrypted), param2 D = operand array A (n=9042), params 9/10 = operand
+    array B (n=9045), param5 x = initial pc (75), u[5] = the 142947B data
+    buffer, u[4] = second buffer region.
+92. Luau register tables are 0-indexed + sparse: rawlen(U) returns 0 and
+    U[0] is nil for table.create storage. Dump registers via a pairs scan
+    for the max numeric key (capped) then iterate 0..hi.
+93. EXECUTED-PREFIX REALITY (bde0c0e3, deterministic 95 steps): pcs 4..74 =
+    VM init loop (constant-pool cell writes / lookup build), pcs 75..118 =
+    the entry proto which RETURNS at pc 118 (op 73). The task.cancel error
+    fires AFTER the main proto returns, inside spawned helper protos. NO
+    program strings/functions ever enter registers before the stop => the
+    trace-driven lift reconstructs VM INFRASTRUCTURE, not program logic
+    (honest NO_REAL_CODE verdict for the lifted artifact).
+94. Static-decrypt chain (next Track B step): block decryptors ops 57/76/78
+    decrypt the NEXT Q[w] instructions in place; mix =
+    band(bxor(N,lshift(N,13)),536870911); bxor(N,p(N,13));
+    band(bxor(N,lshift(N,14)),536870911); per-instruction slices =
+    bits 0/7/14/21 of N -> m/D/Q/h. Seeds are trace-recoverable
+    (X=3712633891, TI=1183882980 final captures). The handler functions
+    (D/N/w/...) double as arithmetic helpers when called directly --
+    transcribing them is the remaining work for full static decryption.
+95. DISPLAY MANGLE WARNING: terminal/Read output can DROP characters in
+    code text (observed: 'm' of U[m[w]] rendered as U[w]] in BOTH bash
+    output and file reads). The files on disk are byte-correct (hexdump-
+    verified). For any load-bearing op body, verify via Python byte counts,
+    never by eyeballing rendered text.

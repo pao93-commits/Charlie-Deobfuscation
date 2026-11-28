@@ -46,3 +46,21 @@ DATA, not closures -- they need a VM-state lifter:
    (v14.4-14.6.x) whose handlers are already readable Lua.
 4. Emit lifted programs as *_lifted.lua; verify with luau-ast + strict
    rules S1-S8 + manual reads; 3-3-3 commits.
+
+## Status update 2026-11-28 (ground-truth session)
+
+Steps 1+2 COMPLETE for v15.2 (bde0c0e312f47bbc ground truth):
+
+1. Deserializer/maker/interpreter facts established (see v152/SEMANTICS.md):
+   3-level maker chain, opcode array h + operand arrays m/D/Q, the 142947B
+   data buffer in u[5], 255/255 opcodes resolved byte-exactly (0 conflicts),
+   stdlib slot map extracted (buffer/bit32/coroutine/string slots).
+2. Runtime captures: 95-step deterministic trace with per-step register
+   snapshots + FULL post-run arrays. Decrypted region = pcs 3..148.
+   Executed prefix = VM init only; program protos never run (LESSONS 93).
+3. Lifter v1 (trace-driven) shipped: bde0c0e312f47bbc_lifted.lua (honest
+   NO_REAL_CODE -- it is the init phase, correctly flagged by S8).
+4. NEXT: Python replay of the block decryptors (ops 57/76/78, mix =
+   band(bxor(N,shl(N,13)),536870911) chain, bits 0/7/14/21 -> m/D/Q/h) with
+   trace-recovered seeds; then the handler-primitive transcription; then
+   the per-proto static lift emitting real program code.

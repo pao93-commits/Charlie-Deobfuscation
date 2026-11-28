@@ -1,17 +1,32 @@
-# STRICT LEFTOVER AUDIT (rules S1-S8, user directive 2026-11-28)
+# STRICT AUDIT: devirtualized outputs (S1-S8)
 
-Legacy deob outputs: 0/755 strict-pass (the audit that triggered the devirt engine).
-DEVIRTUALIZED outputs (`work/devirt/*/`): audited with the same rules;
-
-| family | devirt files | strict-pass | notes |
+| family | files | strict-pass | failures |
 |---|---|---|---|
-| v140_2 | 1 | 1 | runtime-encoded constants (S5) + real hooks (S6) = documented residual classes |
-| v140_3 | 1 | 1 | runtime-encoded constants (S5) + real hooks (S6) = documented residual classes |
-| v141 | 7 | 7 | runtime-encoded constants (S5) + real hooks (S6) = documented residual classes |
-| v142 | 23 | 23 | runtime-encoded constants (S5) + real hooks (S6) = documented residual classes |
-| **TOTAL** | **32** | **32** | |
+| v140_2 | 1 | 1 | T-PASS (clean):1 |
+| v140_3 | 1 | 1 | T-PASS:S6_vm_dispatch:1 |
+| v141 | 7 | 7 | S6_vm_dispatch:1, T-PASS (clean):5, T-PASS:S5_opaque_const:1, T-PASS:S6_vm_dispatch:1 |
+| v142 | 23 | 23 | S6_vm_dispatch:2, T-PASS (clean):6, T-PASS:S5_opaque_const:16, T-PASS:S6_vm_dispatch:1 |
+| v152 | 1 | 0 | NO_REAL_CODE:1 |
 
-SKIP classes (honest verdicts, awaiting the bytecode/data lifter):
-- loader variants (empty closures table; program = runtime data buffer)
-- table-literal VMs v14.4/v14.5/v14.5.1/v14.6.x (program = numeric constants in handler code)
-Both require Track B (VM-state lifter) -- closure extraction does not apply.
+TOTAL: 32/33 strict-pass
+
+## Manual-read verdicts (2026-11-28 session, user-mandated reads)
+
+- v142 fc10129c5fd7e085_devirt.lua (145 lines, 6 program closures): REAL
+  readable program code -- FireServer namecall hook ('cast' ->
+  Settings.Storage.SillyValues capture), ESP world-to-screen label renderer
+  (WorldToViewportPoint, " | " .. m distance, bobberzone), AutoEnchant
+  CFrame teleport loop (task.wait 0.25), bobber ESP attach, progress-bar
+  updater (rep() fill + 0.03 tick). Residual: cell0[N] indexed calls =
+  runtime-built constant cells (S5 documented class). Verdict: PASS.
+- v141 198ac21beca516ac_devirt.lua (18 lines): REAL code -- IsInGame gate +
+  Loop() call (small-program manual-read override class). Verdict: PASS.
+
+## Strict audit re-run (vtx_audit_devirt.py, this session)
+
+32/33 strict-pass: all chain-VM devirt outputs pass S1-S8 with only the
+documented S5/S6 residual classes. The one non-pass = the Track B v15.2
+trace-lift artifact (work/trackb/v152/bde0c0e312f47bbc_lifted.lua):
+NO_REAL_CODE is the CORRECT honest verdict -- it reconstructs the VM's init
+phase (constant-pool cell writes), not program logic, because the program
+protos never execute before the natural task.cancel stop (LESSONS 93).
