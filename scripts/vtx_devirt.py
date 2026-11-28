@@ -479,16 +479,15 @@ def decode_strings(code):
 
 IDENT_RE = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
 
-def rename_idents(code):
+def rename_idents(code, param='o'):
     """Token-level rename for one closure body.
     Broadened per standing fix 13: the ctx param AND every single-letter
-    local that is bound to a VM cell (local X=o[k]) gets a descriptive
+    local that is bound to a VM cell (local X=param[k]) gets a descriptive
     name; all uses renamed consistently (shadowing preserved)."""
-    # 1. collect cell bindings: local X=o[k]  (X single letter)
+    p = re.escape(param)
     cellmap = {}
-    for m in re.finditer(r'local\s+([A-Za-z])\s*=\s*o\[(\d+)\]', code):
+    for m in re.finditer(r'local\s+([A-Za-z])\s*=\s*' + p + r'\[(\d+)\]', code):
         cellmap[m.group(1)] = 'cell' + m.group(2)
-    # 2. token scan: rename o -> ctx and cell-bound letters -> cellN
     out = []
     i, n = 0, len(code)
     while i < n:
@@ -508,7 +507,7 @@ def rename_idents(code):
             while j < n and (code[j].isalnum() or code[j] == '_'):
                 j += 1
             word = code[i:j]
-            if word == 'o':
+            if word == param:
                 out.append('ctx')
             elif word in cellmap:
                 out.append(cellmap[word])
@@ -584,12 +583,17 @@ def rewrite_chunk(chunk_text, stem, outdir):
     raw_path = os.path.join(outdir, f'{stem}_devirt_raw.lua')
     for i, cl in enumerate(clos, 1):
         raw = cl.strip()
-        # chain-VM closure shape: function(o) <body> end -- strip outer
-        # header AND its matching final end so progN(ctx) IS the interface
-        if raw.startswith('function(o)') and raw.endswith('end'):
-            raw = raw[len('function(o)'):-len('end')].strip()
+        # chain-VM closure shape: function(PARAM) <body> end -- strip outer
+        # header AND its matching final end so progN(ctx) IS the interface.
+        # the param name is polymorphic per sample (o / w / W / ...)
+        m0 = re.match(r'^function\((\w+)\)', raw)
+        if m0 and raw.endswith('end'):
+            param = m0.group(1)
+            raw = raw[len(m0.group(0)):-len('end')].strip()
+        else:
+            param = None
         cleaned = decode_strings(raw)
-        cleaned = rename_idents(cleaned)
+        cleaned = rename_idents(cleaned, param or 'o')
         cleaned = rename_var_locals(cleaned)
         role = role_hints.get(i, 'program function')
         parts.append(f'-- program function {i}: {role}')

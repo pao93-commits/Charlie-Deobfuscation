@@ -1,0 +1,56 @@
+{
+ "total": 2,
+ "pass": 2,
+ "results": [
+  {
+   "stem": "0cf49b3ab6ad0641",
+   "vm_bytes": 851730,
+   "chunk_bytes": 853566,
+   "n_closures": 2,
+   "keys_idx": 31,
+   "closures_shape_ok": true,
+   "closure_bytes": 1280,
+   "devirt": "work/devirt/v142/0cf49b3ab6ad0641_devirt.lua",
+   "devirt_bytes": 3106,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 2,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "0f423fe550af31f8",
+   "vm_bytes": 334519,
+   "chunk_bytes": 336344,
+   "n_closures": 2,
+   "keys_idx": 28,
+   "closures_shape_ok": true,
+   "closure_bytes": 1281,
+   "devirt": "work/devirt/v142/0f423fe550af31f8_devirt.lua",
+   "devirt_bytes": 3106,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 2,
+   "verdict": "DEVIRT-PASS"
+  }
+ ]
+}

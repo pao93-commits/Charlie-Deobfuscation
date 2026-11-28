@@ -139,7 +139,7 @@ def rule_vm_only(t):
     long_strs = [s for s in strs
                  if len(s) >= 8 and all(0x20 <= ord(c) < 0x7F or c in '\n\t' for c in s)]
     names = set(re.findall(r'\blocal\s+function\s+([A-Za-z_]\w{4,})', t))
-    names |= set(re.findall(r'(?:^|[;\n])\s*local\s+([A-Za-z_]\w{5,})\s*=', t, re.M))
+    names |= set(re.findall(r'(?:^|[;\n])\s*local\s+([A-Za-z_]\w{4,})\s*=', t, re.M))
     known_apis = len(re.findall(r'\b(?:game|workspace|Instance|Vector3|Vector2|CFrame|UDim2|Color3|Enum|task\.wait| tostring|print|warn|pcall)\b', t))
     real_calls = len(re.findall(r'\b(?:FindFirstChild|WaitForChild|GetService|HumanoidRootPart|Character|Humanoid|LocalPlayer|MouseButton1Click|Connect|Destroy|IsA)\b', t))
     evidence = {
@@ -148,9 +148,12 @@ def rule_vm_only(t):
         'named_locals_5plus': len(names),
         'roblox_api_refs': known_apis + real_calls,
     }
-    real = (len(long_strs) >= 1
-            and (len(names) >= 5 or len(long_strs) >= 3
-                 or known_apis + real_calls >= 5))
+    # real-code evidence: named functions/locals are the strongest signal;
+    # printable strings and API calls corroborate. Runtime-encoded strings
+    # (VM numeric decoding) legitimately leave ZERO printable literals.
+    real = (len(names) >= 5
+            or (len(long_strs) >= 3 and known_apis + real_calls >= 3)
+            or known_apis + real_calls >= 6)
     score = 0 if real else (1 if len(long_strs) >= 1 or len(names) >= 2 else 3)
     return (0 if real else score), evidence
 

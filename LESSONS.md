@@ -316,3 +316,38 @@
 73. Single-batch driver v14x_check3.py = capture+boot+integrity+pretty in
     one command per 3-3-3 batch; pretty renders for goto-dispatch VMs are
     a documented N/A (luau-ast cannot parse goto; 5.4 harness boots them).
+
+## PROCESS LESSONS added 2026-11-28 (DEVIRT round: user directive "devirtualize for all")
+
+74. STRICT LEFTOVER RULES S1-S8 (scripts/vtx_strict_rules.py) -- audit of ALL
+    committed deob outputs: 0/755 strict-pass. Classes: S3 hidden-ASCII
+    strings + S4 single-letter floods everywhere; S1/S2 state machines +
+    memo caches in chain-VM families; 455 files are VM-ONLY (S8) -- the
+    v15.x chunks and table-literal-VM slices carry no program code at all.
+75. DEVIRT ENGINE v1 (scripts/vtx_devirt.py): chain-VM chunks split into
+    VM body + program closures via a BLOCK-AWARE Lua scanner (bracket depth
+    PLUS function/if/do/repeat..end/until keyword depth -- bracket depth
+    alone mis-splits at `local o,P=` commas inside function bodies).
+    Separator commas collect only at bracket depth 1 AND block depth 0.
+    Pitfalls hit: scan must start PAST the '{' with start_depth=1 (double-
+    counting); arg list slice must include the closing ')'; vm_body slice
+    must INCLUDE the closing 'end' (+3 bytes).
+76. Closure param names are POLYMORPHIC per sample (o/w/W/...): never
+    hardcode function(o); detect ^function\((\w+)\), strip header+final
+    end, rename that param to ctx. Empty closures table {} = loader
+    variant (program is the LPH payload string) -> honest SKIP verdict.
+77. Devirt output = progN(ctx) program functions + role hints + decoded
+    strings (S3 clean) + cellN/varN renames (S4 clean) + VM machinery
+    dropped (S1/S2/S7 clean). Documented residual classes (WARN, not
+    FAIL): S5 runtime-encoded string constants (VM numeric decoding,
+    unrecoverable statically) and S6 getnamecallmethod in REAL hooks.
+78. S8 real-code evidence: named locals/functions are the strongest
+    signal (runtime-encoded strings legitimately leave zero printable
+    literals); regex minimum-name-length bug: \w{5,} after [A-Za-z_]
+    means 6 chars total -- cells are 5 (cell0) and were invisible.
+79. Runtime ctx capture hits the Luraph anti-tamper boundary
+    (Players.LocalPlayer:Kick decoy after the shimmed GetService) -- per
+    the fast-decode rule do NOT deepen shims to fight it; static
+    extraction + documented ctxdump evidence is the honest path.
+80. Luau CLI has NO io library -- dump/flush via print. luau-ast returns
+    rc=0 with '{"root"' JSON (no SYNTAX-OK string); gate on that.
