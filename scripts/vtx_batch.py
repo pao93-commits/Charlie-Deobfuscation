@@ -60,7 +60,7 @@ def process_one(chunk, outdir):
         res['n_closures'] = len(clos)
         res['keys_idx'] = ki
         res['closures_shape_ok'] = all(
-            re.match(r'^function\(\w+\)', c.strip()) for c in clos)
+            re.match(r'^function\(\w*\)', c.strip()) for c in clos)
         res['closure_bytes'] = sum(len(c) for c in clos)
         # 2. rewrite
         outpath = vtx.rewrite_chunk(text, stem, outdir)

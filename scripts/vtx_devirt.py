@@ -124,21 +124,24 @@ def split_args(argbytes):
 def parse_chunk(text):
     """Parse  return(function(...)...end)(ARGS)(...);  into components."""
     b = text.encode('latin-1')
+    # noargs tail variant:  return(function(...) VM end)()(...);
+    m2 = re.search(rb'end\)\(\)\((\(\.\.\.\)|\.\.\.)\)\s*;\s*$', b)
+    if m2:
+        return {'vm_body': b[:m2.start() + 3].decode('latin-1'), 'args': []}
     # strip trailing (...); deferred call -- find the LAST top-level call
     # boundary: the argument list of the middle call ends with '})(' + '(...);'
-    m = re.search(rb'\}\)\((\.\.\.)\)\s*;\s*$', b)
-    if not m:
-        m = re.search(rb'\}\)\(\.\.\.\)\s*;\s*$', b)
-        if not m:
-            raise ValueError('tail (...); not found')
+    m = re.search(rb'\}\)\((\(\.\.\.\)|\.\.\.)\)\s*;\s*$', b)
     # find the '(' that opens the middle-call arg list: scan back from tail
     # the middle call arg list starts after  end)(
     endidx = b.rfind(b'end)(', 0, m.start())
     if endidx < 0:
         raise ValueError('end)( boundary not found')
     args_start = endidx + len(b'end)')
-    argbytes = b[args_start:m.start() + 1]  # include the closing ')'
-    args = split_args(argbytes)
+    argsbytes_tail = b[args_start:m.start() + 1]  # include the closing ')'
+    if argsbytes_tail.strip() == b'()':
+        args = []
+    else:
+        args = split_args(argsbytes_tail)
     # VM body = everything up to AND INCLUDING the closing 'end' of the
     # outer function (endidx points at 'end' inside 'end)(')
     vm_body = b[:endidx + 3]
@@ -428,8 +431,9 @@ def main():
 # ------------------------------------------------------------ rewrite
 
 def decode_lua_string(s):
-    """Decode a Lua string literal body (without quotes) resolving \\ddd,
-    keeping standard escapes; re-encode control chars safely."""
+    r"""Decode a Lua string literal body (without quotes) resolving \ddd,
+    \xHH, and Luau unknown-escape (\s -> 's') forms; re-encode control
+    chars and quotes safely."""
     out = []
     i = 0
     while i < len(s):
@@ -457,7 +461,50 @@ def decode_lua_string(s):
                     out.append('\\' + num)
                 i = j
                 continue
-            out.append(c); out.append(n)
+            if n in 'xX' and i + 2 < len(s):
+                hexs = s[i+2:i+4]
+                if len(hexs) == 2 and all(h in '0123456789abcdefABCDEF' for h in hexs):
+                    v = int(hexs, 16)
+                    ch = chr(v)
+                    if 0x20 <= v < 0x7F and ch not in ('\\', '"', "'"):
+                        out.append(ch)
+                    else:
+                        out.append('\\x' + hexs)
+                    i += 4
+                    continue
+            if n == 'z':
+                # \z skips following whitespace
+                j = i + 2
+                while j < len(s) and s[j] in ' \t\r\n':
+                    j += 1
+                i = j
+                continue
+            if n == 'u' and i + 2 < len(s) and s[i+2] == '{':
+                j = s.find('}', i + 3)
+                if j > 0:
+                    try:
+                        v = int(s[i+3:j], 16) & 0xFF
+                        ch = chr(v)
+                        if 0x20 <= v < 0x7F and ch not in ('\\', '"', "'"):
+                            out.append(ch)
+                        else:
+                            out.append('\\u{' + s[i+3:j] + '}')
+                        i = j + 1
+                        continue
+                    except ValueError:
+                        pass
+            # unknown escape: Lua/Luau emit the escaped char itself
+            ch = n
+            if ch in ('n',):
+                out.append('\\n'); i += 2; continue
+            if ch in ('t',):
+                out.append('\\t'); i += 2; continue
+            if ch in ('r',):
+                out.append('\\r'); i += 2; continue
+            if ch not in ('\\', '"', "'"):
+                out.append(ch)
+            else:
+                out.append('\\' + ch)
             i += 2
             continue
         out.append(c)
@@ -470,11 +517,12 @@ def decode_strings(code):
     """Decode \\ddd escapes in every string literal (skip comments handled by
     leaving them intact -- chunks have no comments)."""
     def repl(m):
+        # decode_lua_string already re-encodes quotes/backslashes in
+        # literal-ready form -- never re-escape here (that corrupts the
+        # \" case: \" -> \\" which breaks the table syntax)
         if m.group(1) is not None:
-            dec = decode_lua_string(m.group(1))
-            return '"' + dec.replace('"', '\\"') + '"'
-        dec = decode_lua_string(m.group(2))
-        return "'" + dec.replace("'", "\\'") + "'"
+            return '"' + decode_lua_string(m.group(1)) + '"'
+        return "'" + decode_lua_string(m.group(2)) + "'"
     return STR_LIT.sub(repl, code)
 
 IDENT_RE = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
@@ -520,17 +568,24 @@ def rename_idents(code, param='o'):
     return ''.join(out)
 
 def rename_var_locals(code):
-    """Rename remaining single-letter LOCALS (local X= / for X=) to varN.
+    """Rename remaining single-letter LOCALS (local X= / for X=) AND
+    inner-function single-letter parameters to varN.
     Numbered per first appearance; globals and library names untouched."""
     taken = set()
-    ren = {}
     order = []
     for m in re.finditer(r'(?:local\s+|for\s+)([A-Za-z])(?=[\s,=,\)\(])', code):
         L = m.group(1)
-        if L in ('e',) or L in taken:
+        if L == 'e' or L in taken:
             continue
         taken.add(L)
         order.append(L)
+    for m in re.finditer(r'function\s*\(([^)]*)\)', code):
+        for pm in re.finditer(r'(?<![\w.])([A-Za-z])(?=[\s,)]|$)', m.group(1)):
+            L = pm.group(1)
+            if L == 'e' or L in taken:
+                continue
+            taken.add(L)
+            order.append(L)
     if not order:
         return code
     mapping = {L: f'var{i+1}' for i, L in enumerate(order)}
@@ -586,18 +641,18 @@ def rewrite_chunk(chunk_text, stem, outdir):
         # chain-VM closure shape: function(PARAM) <body> end -- strip outer
         # header AND its matching final end so progN(ctx) IS the interface.
         # the param name is polymorphic per sample (o / w / W / ...)
-        m0 = re.match(r'^function\((\w+)\)', raw)
+        m0 = re.match(r'^function\((\w*)\)', raw)
         if m0 and raw.endswith('end'):
-            param = m0.group(1)
+            param = m0.group(1) or None
             raw = raw[len(m0.group(0)):-len('end')].strip()
         else:
             param = None
         cleaned = decode_strings(raw)
-        cleaned = rename_idents(cleaned, param or 'o')
+        cleaned = rename_idents(cleaned, param or '\x00')
         cleaned = rename_var_locals(cleaned)
         role = role_hints.get(i, 'program function')
         parts.append(f'-- program function {i}: {role}')
-        parts.append(f'local function prog{i}(ctx)')
+        parts.append(f'local function prog{i}(' + ('ctx)' if param else ')'))
         parts.append(indent_code(cleaned))
         parts.append('end')
         parts.append('')
