@@ -1,0 +1,138 @@
+{
+ "sample": "messages",
+ "chunk": "samples/attachments/messages.txt",
+ "chunk_bytes": 1497568,
+ "census": {
+  "total": 10,
+  "numfun": 9,
+  "namefun": 1,
+  "vals": 0
+ },
+ "classes": {
+  "PROG": 1,
+  "SMALL": 6,
+  "AMBIG": 2,
+  "NESTED_VM": 1
+ },
+ "entries": [
+  {
+   "kind": "num",
+   "key": "12409",
+   "class": "PROG",
+   "features": {
+    "len": 277,
+    "dispatch": 0,
+    "cmps": 0,
+    "slots": 2,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     ":Connect",
+     ":GetChildren"
+    ],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "11165",
+   "class": "AMBIG",
+   "features": {
+    "len": 468,
+    "dispatch": 0,
+    "cmps": 0,
+    "slots": 2,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [],
+    "rstrs": 1,
+    "sample_strings": [
+     "Downed"
+    ]
+   }
+  },
+  {
+   "kind": "num",
+   "key": "82",
+   "class": "AMBIG",
+   "features": {
+    "len": 207,
+    "dispatch": 0,
+    "cmps": 0,
+    "slots": 0,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     ":FindFirstChild"
+    ],
+    "rstrs": 2,
+    "sample_strings": [
+     "Animations",
+     "Animation"
+    ]
+   }
+  },
+  {
+   "kind": "num",
+   "key": "5637",
+   "class": "NESTED_VM",
+   "features": {
+    "len": 1495064,
+    "dispatch": 349,
+    "cmps": 833,
+    "slots": 2261,
+    "lcg": 14,
+    "instr": 1283,
+    "apis": [
+     "Instance.new",
+     "GetService",
+     ":Connect",
+     "task.wait",
+     "task.spawn",
+     "task.defer",
+     "Enum.",
+     "Color3",
+     "UDim",
+     "Vector3",
+     "Vector2",
+     "CFrame",
+     "os.clock",
+     "math.rad",
+     "math.max",
+     "math.min",
+     "string.format",
+     ":GetChildren",
+     ":GetDescendants",
+     ":FindFirstChild",
+     "WorldToViewport",
+     "FireServer",
+     "getgenv",
+     "getrawmetatable",
+     "newcclosure",
+     "Drawing.new",
+     "Raycast",
+     "AssemblyLinear",
+     "Humanoid",
+     "Character",
+     "%.1f",
+     "table.insert",
+     "table.remove",
+     "pcall",
+     "rawget",
+     "setmetatable"
+    ],
+    "rstrs": 941,
+    "sample_strings": [
+     "number",
+     "minicopter",
+     "Medium Gift",
+     "large present",
+     "Humanoid",
+     "Downed"
+    ]
+   }
+  }
+ ],
+ "value_entries": []
+}
