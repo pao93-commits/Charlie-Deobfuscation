@@ -32,10 +32,16 @@ WORK = os.environ.get('V15XWORK', os.path.join(REPO, 'work', 'v152'))
 STASH_HOOK = r"""
 __STASH_N = 0
 __STASH = {}
+__STASHL = {}
 local function __stashv(v)
     if type(v) == "table" or type(v) == "buffer" then
         __STASH_N = __STASH_N + 1
         __STASH[__STASH_N] = v
+    end
+end
+local function __stashl(tag, v)
+    if type(v) == "table" or type(v) == "buffer" then
+        __STASHL[tag] = v
     end
 end
 """
@@ -70,6 +76,83 @@ do
             kinds[k] = (kinds[k] or 0) + 1
         end
         for k, n in pairs(kinds) do print("__STASHKIND " .. k .. " " .. n) end
+        -- labeled stash: shape + sample of each maker arg
+        for tag, v in pairs(__STASHL) do
+            if type(v) == "table" then
+                local arr, kv = 0, 0
+                for k2, vv in pairs(v) do
+                    if type(k2) == "number" then arr = arr + 1 else kv = kv + 1 end
+                end
+                print("__STL " .. tag .. " tid=" .. __TID(v) .. " arr=" .. arr
+                      .. " kv=" .. kv)
+                -- full dump for small tables; bounded head for big ones
+                if arr + kv <= 24 then
+                    local parts = {}
+                    for k2, vv in pairs(v) do
+                        local t2 = type(vv)
+                        if t2 == "number" then
+                            parts[#parts+1] = tostring(k2) .. "=n"
+                                .. string.format("%.17g", vv)
+                        elseif t2 == "string" then
+                            local hx4 = {}
+                            for j = 1, math.min(#vv, 80) do
+                                hx4[#hx4+1] = string.format("%02x", string.byte(vv, j))
+                            end
+                            parts[#parts+1] = tostring(k2) .. "=s" .. #vv
+                                .. ":" .. table.concat(hx4)
+                        elseif t2 == "table" then
+                            local nn = 0
+                            for _ in pairs(vv) do nn = nn + 1 end
+                            local mt2 = getmetatable(vv)
+                            parts[#parts+1] = tostring(k2) .. "=t" .. nn
+                                .. (mt2 and "*mt" or "")
+                        elseif t2 == "buffer" then
+                            parts[#parts+1] = tostring(k2) .. "=B" .. buffer.len(vv)
+                        else
+                            parts[#parts+1] = tostring(k2) .. "=" .. t2
+                        end
+                    end
+                    print("__STLFULL " .. tag .. " {" .. table.concat(parts, ",") .. "}")
+                else
+                    -- big table: first 12 entries in key order
+                    local keys = {}
+                    for k2 in pairs(v) do keys[#keys+1] = k2 end
+                    table.sort(keys, function(a3, b3)
+                        if type(a3) == "number" and type(b3) == "number" then
+                            return a3 < b3
+                        end
+                        return tostring(a3) < tostring(b3)
+                    end)
+                    local parts = {}
+                    for i2 = 1, math.min(#keys, 12) do
+                        local k2 = keys[i2]
+                        local vv = v[k2]
+                        local t2 = type(vv)
+                        if t2 == "number" then
+                            parts[#parts+1] = tostring(k2) .. "=n"
+                                .. string.format("%.17g", vv)
+                        elseif t2 == "table" then
+                            local nn = 0
+                            local c4, k6 = nil, nil
+                            for k3, v3 in pairs(vv) do
+                                nn = nn + 1
+                                if k3 == 4 then c4 = type(v3) end
+                                if k3 == 6 then k6 = tostring(v3) end
+                            end
+                            parts[#parts+1] = tostring(k2) .. "=t" .. nn
+                                .. (c4 and ("[4=" .. c4 .. ",6=" .. (k6 or "?") .. "]") or "")
+                        else
+                            parts[#parts+1] = tostring(k2) .. "=" .. t2
+                        end
+                    end
+                    print("__STLHEAD " .. tag .. " {" .. table.concat(parts, ",") .. "}")
+                end
+            elseif type(v) == "buffer" then
+                print("__STL " .. tag .. " tid=-2 buf=" .. buffer.len(v))
+            else
+                print("__STL " .. tag .. " " .. type(v))
+            end
+        end
         -- stash inventory: shape of each stashed value (post-boot state)
         for i = 1, __STASH_N do
             local v = __STASH[i]
@@ -144,7 +227,7 @@ do
             print("__CELL " .. __TID(c) .. " parent=" .. __TID(parents[c])
                   .. " {" .. table.concat(parts, ",") .. "}")
         end
-        -- proxy shapes (first 12) + [-1] map sizes
+        -- proxy shapes (first 12) + [-1] map sizes + [-2] state content
         for i = 1, math.min(#proxies, 12) do
             local p = proxies[i]
             local m1 = rawget(p, -1)
@@ -163,6 +246,33 @@ do
                   .. " m1type=" .. type(m1) .. " m1n=" .. m1n
                   .. " m2type=" .. type(m2) .. " m2n=" .. m2n
                   .. " mtidx=" .. mthas)
+            -- dump the decode state content (bounded, shallow)
+            if type(m2) == "table" then
+                local parts = {}
+                local n2 = 0
+                for kk, vv in pairs(m2) do
+                    n2 = n2 + 1
+                    if n2 <= 24 then
+                        local t2 = type(vv)
+                        if t2 == "number" then
+                            parts[#parts+1] = tostring(kk) .. "=n"
+                                .. string.format("%.17g", vv)
+                        elseif t2 == "string" then
+                            local hx3 = {}
+                            for j = 1, math.min(#vv, 60) do
+                                hx3[#hx3+1] = string.format("%02x", string.byte(vv, j))
+                            end
+                            parts[#parts+1] = tostring(kk) .. "=s" .. #vv
+                                .. ":" .. table.concat(hx3)
+                        elseif t2 == "buffer" then
+                            parts[#parts+1] = tostring(kk) .. "=B" .. buffer.len(vv)
+                        else
+                            parts[#parts+1] = tostring(kk) .. "=" .. t2
+                        end
+                    end
+                end
+                print("__STATE p=" .. __TID(p) .. " {" .. table.concat(parts, ",") .. "}")
+            end
         end
         -- cell[5] pool objects: dump their shape
         local pools = {}
@@ -197,6 +307,8 @@ do
                     for ni = 1, #__KEYS do
                         local k = __KEYS[ni]
                         if m1[k] ~= nil then
+                            print("__OFF " .. __TID(p) .. " " .. k .. " "
+                                  .. string.format("%.17g", m1[k]))
                             local ok, v = pcall(function() return p[k] end)
                             if not ok then
                                 print("__CERR " .. __TID(p) .. " " .. k .. " "
@@ -298,6 +410,26 @@ def main():
         argnames = [a for a in args if a != '...']
         call = ''.join('__stashv(%s);' % a for a in argnames)
         edits.append((m.end(), call))
+    # level-1 maker signature: function(T,D,D,h,x,J,J,u,Q,Q,S,E,E,E,m,b,w,R)
+    # (find_hook_fns may not include it; stash ALL 18 params explicitly)
+    L1SIG = re.compile(
+        r'function\(T,D,D,h,x,J,J,u,Q,Q,S,E,E,E,m,b,w,R\)')
+    for m in L1SIG.finditer(src):
+        edits.append((m.end(),
+                      '__stashl("L1.T",T);__stashl("L1.D",D);'
+                      '__stashl("L1.h",h);__stashl("L1.x",x);'
+                      '__stashl("L1.J",J);__stashl("L1.u",u);'
+                      '__stashl("L1.Q",Q);__stashl("L1.S",S);'
+                      '__stashl("L1.E",E);__stashl("L1.m",m);'
+                      '__stashl("L1.b",b);__stashl("L1.w",w);'
+                      '__stashl("L1.R",R);'))
+        print('level-1 maker signature at %d' % m.start())
+    # middle-maker signature: stash W (cells) + O + z
+    MM = re.compile(r'function\(W,O,z\)')
+    for m in MM.finditer(src):
+        edits.append((m.end(), '__stashl("MM.W",W);__stashl("MM.O",O);'
+                                '__stashl("MM.z",z);'))
+        print('middle-maker signature at %d' % m.start())
     print("stash hooks:", len(edits))
 
     for at, txt in sorted(edits, reverse=True):
@@ -407,25 +539,42 @@ A_TGET = {70, 71, 72}
 
 
 def build_key_lua(stem):
-    """Compute the const-slot key list from the TRUE stream (tb_replay output)
-    and emit Lua __KEYS/__KEYCLASSES literals."""
-    spath = os.path.join(OUT, stem + '_stream_plain.json')
-    if not os.path.exists(spath):
-        return '-- no stream_plain: keys unavailable\n'
-    d = json.load(open(spath))
-    h = d['h']
+    """Compute the const-slot key list. Preference order:
+    1. the executed-pc trace (v152_progtrace output) -- the program's real
+       instruction prefix;
+    2. the static const-class slots from the TRUE stream."""
+    trace = os.path.join(OUT, stem + '_progtrace.txt')
     keys, cls = [], {}
-    for k in range(1, len(h)):
-        v = h[k]
-        if v is None:
-            continue
-        for ops, name in ((B_READ, 'B_READ'), (B_TGET, 'B_TGET'),
-                          (A_READ, 'A_READ'), (A_TGET, 'A_TGET')):
-            if v in ops:
-                keys.append(k)
-                cls[k] = name
-                break
-    print('const keys computed:', len(keys))
+    if os.path.exists(trace):
+        pcs = []
+        for ln in open(trace):
+            p = ln.split(' ')
+            # __PS N w x m D Q f  -- p[1]=step N, p[2]=pc w
+            if len(p) >= 7 and p[0] == '__PS':
+                pc = int(p[2])
+                if pc not in pcs:
+                    pcs.append(pc)
+        keys = pcs
+        for k in keys:
+            cls[k] = 'EXEC'
+        print('const keys from EXEC trace:', len(keys))
+    else:
+        spath = os.path.join(OUT, stem + '_stream_plain.json')
+        if not os.path.exists(spath):
+            return '-- no stream_plain: keys unavailable\n'
+        d = json.load(open(spath))
+        h = d['h']
+        for k in range(1, len(h)):
+            v = h[k]
+            if v is None:
+                continue
+            for ops, name in ((B_READ, 'B_READ'), (B_TGET, 'B_TGET'),
+                              (A_READ, 'A_READ'), (A_TGET, 'A_TGET')):
+                if v in ops:
+                    keys.append(k)
+                    cls[k] = name
+                    break
+        print('const keys computed:', len(keys))
     lua = ['__KEYS = {' + ','.join(str(k) for k in keys) + '};']
     lua.append('__KEYCLASSES = {' + ','.join(
         '[%d]="%s"' % (k, cls[k]) for k in keys) + '};')
