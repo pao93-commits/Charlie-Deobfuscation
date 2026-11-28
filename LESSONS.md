@@ -595,3 +595,63 @@
      param). Regex needs [\w.\s]*? -- 'function prog1(' has a space; [\w.]*
      alone never matches named headers. Both flagship outputs regenerated:
      SYNTAX-OK + STRICT-PASS (clean).
+
+## PROCESS LESSONS added 2026-11-28 (Track B v15.2 GROUND-TRUTH round: pools)
+
+120. THE LAZY CONSTANT POOLS ARE DRIVEN BY THE OPERAND ARRAYS THEMSELVES:
+     three pool proxies P = {[-1]=array, [-2]=decode-state, __index=CQ
+     closure}; P[k] decodes the record at offset array[k] through the TQ
+     state machine (~60 sub-decoders, ~0.35s per record in Luau). The
+     maker's "immediate arrays" S/E/J = THE POOLS (S[-1]=m, E[-1]=D,
+     J[-1]=Q); arms like op71 U[Q[w]]=bxor(E[w],S[w]) and op161
+     r[D]=r[m][J[w]] read POOL CONSTANTS as their immediate operands.
+121. CONSTANT MATERIALIZATION NEEDS NO TQ TRANSCRIPTION: boot in the quiet
+     harness with stash-only maker hooks (v152_constdrive.py), then a
+     post-stop driver deep-scans the stashed tables for proxies
+     (rawget [-1]/[-2] + __index mt) and reads p[k] for the key list --
+     the __index -> CQ -> TQ chain decodes natively. Iterate the proxy's
+     OWN [-1] map keys (or an injected __KEYS list); a 1..N loop hits
+     absent selectors (readu8 nil errors).
+122. The machine table (M) does NOT reference pools/cells through its
+     table graph (protos live in maker-closure upvalues). Stash EVERY
+     maker hook's table args (by reference -- W cells fill AFTER the
+     maker returns, so post-boot stash state = filled cells).
+123. MAKER-ARG MAP (terrorlua v15.2 build, byte-verified):
+     level-1 maker function(T,D,D,h,x,J,J,u,Q,Q,S,E,E,E,m,b,w,R) with
+     T=machine(127 slots), h=opcodes(9046), m=operands(9046), D=operands
+     (9042), Q=operands(9045), S/E/J=THE POOL PROXIES, u=state
+     {u[4]=142947B buffer, u[5]=686-entry table}; helpers c=table.create,
+     l=bxor, I=band, p=rshift, o=lshift, C=bor, P=bnot, q=readu8,
+     Y=readu32, j=writei16, L=writeu8, g=table.move, a=table.pack,
+     e=unpack, i=next, A=T.tQ, F=coroutine.wrap (from the level-1 prologue
+     local R,n,v,...=T[117],T[73],T[0],T[4],T[105],T[100],T[2],T[80],
+     T[111],T[98],T[79],T[9],T[107],T[119],T[88],T.tQ,T[44],T[89]).
+124. The interpreter has THREE modes in ONE closure: b==74 -> the DI
+     (loader) loop; after a switch op sets f, f==97 -> x,b loop0 and
+     f==46 -> x,b loop1 (the PROGRAM VMs). Each x,b loop = a FULL
+     dispatcher (ops 0..139+); op gaps (63 in loop1, 38 in loop0) = the
+     obfuscator emits no such op (if x~=63 with NO else).
+125. v152_opsconst.py + hexdump verification: const-load classes VM-A
+     READ{38,39,40} TGET{70,71,72} WRITE{23,24,25}; VM-B READ{13,14,35,36,
+     37,113,115} TGET{32,33,34,57,58,89,90,103,104} WRITE{79,80,179,180,
+     181}. Display-mangle rule (lesson 95) applies to repr() too: only
+     hexdump is authoritative; K=W[w]] renders for K=W[m[w]].
+126. PROGRAM-VM TRACE (v152_progtrace.py): minimal per-step __PS probes on
+     the two x,b loop heads = 154 executed steps (boot + program prefix)
+     ending at r11 = task.cancel (the honest stop). The executed pcs span
+     31..9041 -- the program jumps across the whole stream; the dispatch
+     hub = pc 30 (r107 = target register, computed jumps through it).
+127. LIFTER v2 (v152_lift2.py): trace-driven statement emission with the
+     per-op semantics transcribed from the byte-verified arm texts + pool
+     constants inlined (pool identity via __OFF lines matched against the
+     trace's own runtime operands). The executed prefix's real logic:
+     constant-record tag-dispatch chains (if r47<=N), the ASCII-art
+     banner store machine["Y"]="...@@...", task lib load + task.cancel.
+128. NEVER pipe these long runs through head/tail -- SIGPIPE kills the
+     python driver mid-run (the runner was built, the run never started,
+     stale artifacts got analyzed). Redirect to a log file, then inspect.
+129. v15.2 corpus = TWO builds: bde0c0e312f47bbc = Family A (maker chain,
+     buffer contract -- lifted); the other 5 (5569e537/aba1f1ef/af47cc61/
+     ec572d80/776fcb7d) = FAMILY B: NO maker chain, state-machine
+     handlers (r=function(T,I,U,l,z,w,_,h)...), entries :Ms()/:Mb()/:pA()/
+     :yv()(...) -- a different VM generation needing its own ground truth.
