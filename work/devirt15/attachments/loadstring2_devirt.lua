@@ -6,7 +6,7 @@
 -- identities documented in the sibling _manifest.json
 
 -- program function 1: slot [3] (VirtualInput, VirtualUser)
-local function prog1(S,S,S,S,S,S,S)
+local function prog1(p1_S, p2_S, p3_S, p4_S, p5_S, p6_S, S)
     return function(args)
         local ctx=args[1];
         local state=args[2];
@@ -24,7 +24,7 @@ local function prog1(S,S,S,S,S,S,S)
 end
 
 -- program function 2: slot [121] (math.rad, math.max, flag()
-local function prog2(S,S,S,S,S)
+local function prog2(p1_S, p2_S, p3_S, p4_S, S)
     return function(res,res,res,ctx,ctx)
         local ctx=res[1];
         return function(res,out)
@@ -39,7 +39,7 @@ local function prog2(S,S,S,S,S)
 end
 
 -- program function 3: slot [8906] (Vector3, CFrame, os.clock, AssemblyLinear)
-local function prog3(S,S,S,S,S,S,S)
+local function prog3(p1_S, p2_S, p3_S, p4_S, p5_S, p6_S, S)
     return function(res,ctx)
         local ctx=res[1];
         local state=res[2];
@@ -81,7 +81,7 @@ local function prog3(S,S,S,S,S,S,S)
 end
 
 -- program function 4: slot [110] (task.wait, :GetDescendants, pcall)
-local function prog4(S,S,S,S,S,S)
+local function prog4(p1_S, p2_S, p3_S, p4_S, p5_S, S)
     return function(item,item)
         local ctx=item[1];
         local state=item[2];
@@ -104,7 +104,7 @@ local function prog4(S,S,S,S,S,S)
 end
 
 -- program function 5: slot [6] (pcall)
-local function prog5(S,S,S,S)
+local function prog5(p1_S, p2_S, p3_S, S)
     return function(state,ctx,ctx)
         local ctx=state[1];
         return function()
@@ -143,7 +143,7 @@ local function prog5(S,S,S,S)
 end
 
 -- program function 6: slot [1438] (:FindFirstChild, Humanoid)
-local function prog6(S,S,S,S)
+local function prog6(p1_S, p2_S, p3_S, S)
     return function(state,ctx)
         local ctx=state[1];
         return function()
@@ -157,7 +157,7 @@ local function prog6(S,S,S,S)
 end
 
 -- program function 7: slot [26] (:GetDescendants, Character, isOn()
-local function prog7(S,C,C,C,C,C)
+local function prog7(S, p2_C, p3_C, p4_C, p5_C, C)
     return function(item)
         local ctx=item[1];
         local state=item[2];
@@ -187,7 +187,7 @@ local function prog7(S,C,C,C,C,C)
 end
 
 -- program function 8: slot [119] (os.clock, math.max, :GetChildren, :FindFirstChild)
-local function prog8(S,S,S,S,S)
+local function prog8(p1_S, p2_S, p3_S, p4_S, S)
     return function(acc,acc)
         local ctx=acc[1];
         local state=acc[2];
@@ -263,7 +263,7 @@ local function prog8(S,S,S,S,S)
 end
 
 -- program function 9: slot [44] (Vector3, math.min, AssemblyLinear, rawget)
-local function prog9(S,S,S,S,S,S)
+local function prog9(p1_S, p2_S, p3_S, p4_S, p5_S, S)
     return function(out,out,ctx,ctx)
         local ctx=out[1];
         local state=out[2];
@@ -293,7 +293,7 @@ local function prog9(S,S,S,S,S,S)
 end
 
 -- program function 10: slot [62] (math.min, flag()
-local function prog10(S,S,S,S,S,S)
+local function prog10(p1_S, p2_S, p3_S, p4_S, p5_S, S)
     return function(res,ctx)
         local ctx=res[1];
         local state=res[2];

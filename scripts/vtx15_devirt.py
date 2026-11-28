@@ -476,6 +476,34 @@ def rename_closure(code):
     return rename_token(code, mapping)
 
 
+
+def dedup_params(code):
+    """Collapse repeated short params in one header: obfuscators emit
+    function(S,S,S,S,S,S,S) shadow-padding. Rename occurrences 1..n-1 to
+    p2..pN positionally and KEEP the last occurrence's name, so body
+    references (which bind to the last param) still resolve."""
+    from collections import Counter as _C
+
+    def fix_header(m):
+        header, params = m.group(0), m.group(1)
+        if not params.strip():
+            return header
+        names = [p.strip() for p in params.split(',')]
+        cnt = _C(names)
+        if not any(v > 1 and len(k) <= 2 for k, v in cnt.items()):
+            return header
+        seen = {}
+        out_names = []
+        for i, nm in enumerate(names):
+            if len(nm) <= 2 and cnt[nm] > 1 and i < len(names) - 1:
+                seen[nm] = seen.get(nm, 0) + 1
+                out_names.append('p%d_%s' % (i + 1, nm))
+            else:
+                out_names.append(nm)
+        return header.replace('(' + params + ')', '(' + ', '.join(out_names) + ')')
+
+    return re.sub(r'function[\w.\s]*?\(([^()]{1,200})\)', fix_header, code)
+
 def indent_body(code, pad='    '):
     """Minimal structural indentation (beautify.py refines whitespace)."""
     lines, buf = [], ''
@@ -538,9 +566,12 @@ def devirt_chunk(chunk_path, outdir, stem=None):
         val = e['val'].decode('latin-1')
         m0 = re.match(r'^function\(([^)]*)\)', val)
         params = m0.group(1) if m0 else ''
+        # dedup the header params too (obfuscator shadow-padding S,S,S,...)
+        params = dedup_params('function(' + params + ')')[len('function('):-1]
         body = val[m0.end():-len('end')].strip() if (m0 and val.endswith('end')) else val
         cleaned = decode_strings_raw(body)
         cleaned = rename_closure(cleaned)
+        cleaned = dedup_params(cleaned)
         role = ', '.join(e['features']['apis'][:4]) if e['features']['apis'] else 'program function'
         parts.append(f'-- program function {i}: slot [{e["key"]}] ({role})')
         parts.append(f'local function prog{i}({params})')

@@ -6,7 +6,7 @@
 -- identities documented in the sibling _manifest.json
 
 -- program function 1: slot [12409] (:Connect, :GetChildren)
-local function prog1(m,m,m,m,m)
+local function prog1(p1_m, p2_m, p3_m, p4_m, m)
     return function(args,args,res)
         return function(res,state)
             if not(res)then

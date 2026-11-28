@@ -551,3 +551,47 @@
      (V15XWORK/V15XOUT env). bde0c0e3 = the validated reference; every
      other v15.x sample needs the structural generalization (lesson 112)
      before the batch runs clean.
+
+114. ATTACHMENT ROUND 3 (new uploads): loadstring22.txt == upload loadstring2.txt
+     (md5 2829a4bb, 634054B, entry :p) - QUIET CAPTURE SUCCESS: payload deob
+     chunk 273647B byte-identical to samples/attachments/loadstring3.txt (sha16
+     5dcd50ba503c7c31, entry :kR) + VM data buffer QBUF 452265B captured. The
+     program = the :kR machine's encrypted pools (Track B class); the outer
+     anti-tamper hits task.cancel after the capture (evidence, not failure).
+115. ENV-PROBE METHODOLOGY (v151_make_quiet_runner.py V15X_ENVPROBE=1): log
+     missing globals by CHAINING the sandbox metatable -- getfenv(1) already
+     HAS a metatable (Luau CLI readonly-globals sandbox); REPLACING it breaks
+     builtin resolution (pcall -> nil, C stack overflow if __index resolves
+     globals). Pattern: capture getmetatable(S0), __index logs then defers to
+     the original __index. Diagnosed message3333: task cancel -> Instance.new
+     miss -> endless-loop storm (boot-blocked tier).
+116. LUARMOR SAMPLES = WRAPPER AROUND LURAPH: luarmorsample1.txt = _bsdata0
+     key table + ldrupd8m long string (Luarmor V4 bootstrapper, itself
+     Luraph-VM obfuscated, entry :cE) + loadstring(ldrupd8m)(chunkname). The
+     readable part is ONLY the banner + superflow_bytecode data. Full-sample
+     quiet run captures ldrupd8m byte-exact through the loadstring wrap; the
+     inner VM = boot-blocked tier (cancel error without task shim; storm at
+     115s AND 555s with shim = scheduler-dependent endless loop).
+117. PUMP GENERATOR PORTABILITY (v15_make_pump.py): three per-build bugs
+     fixed -- (a) hardcoded /tmp/charlie prelude path -> repo-relative;
+     (b) hardcoded 5ae entry :cO -> per-sample tail regex :ENTRY; (c) slot
+     wraps with FIXED ARITY (b,pos) broke builds where the slot number maps
+     to a 5-arg function ([88]=table.move) -- wraps are now varargs
+     passthrough, but the wrap LIST stays exactly {125,92,74,33,63,30,18,88,
+     87,54,113,29}: slots 100/89/123/22 must stay RAW (closure-identity
+     anti-tamper; wrapping a raw C slot flips identity and trips decoy
+     loops). debug.info(2,"sl") traces a shim call back to plugin_rt line N.
+118. V15.0 NON-5AE BUILDS = DESERIALIZE-STORM TIER (current knowledge):
+     4945198c/69fd577e/917b1ddbe/f44daa11 all now RUN their deserializers
+     deep after the fixes but never complete the C phase (100-555s, few
+     wrapped calls = slow internal loop; 400k-cap probe rules out call
+     storms; nowrap variant rules out wrap interference). FAST-DECODE rule
+     applies: abort, classify, move on. The remaining unlifted step for
+     these builds = the same Track B static-lift program (lazy pools).
+119. DEVIRT ENGINE PARAM DEDUP (vtx15_devirt.py): obfuscators emit
+     shadow-padding params function(S,S,S,S,S,S,S) (Luau later-params
+     shadow). dedup_params() renames occurrences 1..n-1 to p1_S..pN_S
+     positionally and KEEPS the LAST name (body references bind to the last
+     param). Regex needs [\w.\s]*? -- 'function prog1(' has a space; [\w.]*
+     alone never matches named headers. Both flagship outputs regenerated:
+     SYNTAX-OK + STRICT-PASS (clean).
