@@ -109,6 +109,8 @@ local function __ser(v, depth)
         return '"' .. __escstr(v) .. '"'
     elseif tv == "boolean" then
         return tostring(v)
+    elseif tv == "buffer" then
+        return __serbuf(v)
     elseif tv == "table" then
         if __DUMP_SEEN[v] and depth > 3 then
             return '{"t":"ref","tid":' .. __TID(v) .. '}'
@@ -226,6 +228,8 @@ def main():
             continue
         argnames = [a for a in args if a != '...']
         call = '__DUMP("M%d"%s);' % (i, ''.join(',' + a for a in argnames))
+        # the W constant pool + u state = chunk-scope upvalues visible here
+        call += 'pcall(function() __DUMP("WPD%d", W, u, J, E, S); end);' % i
         edits.append((m.end(), call))
     # per-step probes
     for k, (ws, we, bs, head) in enumerate(loops):
@@ -245,6 +249,20 @@ def main():
         edits.append((we, '__DUMP("FULL%d",h,m,D,Q,J,E,W,u,X,f,TI);' % k))
     # decryptor probes (same original-source coordinate space)
     edits += decryptor_edits(src)
+    # W constant-pool probe: the middle maker `function(W,O,z)` receives
+    # each proto's constant pool as arg1 -- dump it on every proto creation.
+    mpat = 'function(W,O,z)'
+    mi = src.find(mpat)
+    if mi >= 0:
+        body_at = mi + len(mpat)
+        edits.append((body_at, '__DUMP("MM",W,O,z);'))
+        print('middle-maker W dump injected')
+    # op-70 handler probe (backup path)
+    wpat = 'K=W[w]];U[D[w]]=K[4][K[6]][U[Q[w]]];'
+    wi = src.find(wpat)
+    if wi >= 0:
+        edits.append((wi, '__DUMP("WP",W,u);'))
+        print('W-pool probe injected at op-70 handler')
     print("total edits:", len(edits))
     for at, txt in sorted(edits, reverse=True):
         src = src[:at] + txt + src[at:]
