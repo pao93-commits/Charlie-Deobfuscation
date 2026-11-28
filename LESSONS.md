@@ -674,3 +674,42 @@
      returned interpreter fn (pcall(r1[2])) -- previously the program
      phase never ran and traces came back EMPTY. 5569e537: 248 steps to
      the SAME honest stop (task.cancel nil-index).
+
+## PROCESS LESSONS added 2026-11-29 (family B DEVIRT COMPLETE for 5569e537)
+
+133. PROBE-SAFETY RULE (family B): the operand arrays j/p/Y/h/w/z are
+     LAZY-DECODE PROXIES -- indexing them from a probe DURING the run
+     desyncs the stream (readu8(nil) error, run dies before step 2).
+     Passing them as ARGUMENTS is safe (plain upvalue reads). The safe
+     probe = pc/op/TF + X/S/T/v/f/G reprs + REGISTER SNAPSHOT (r is a
+     plain table; rawget/pairs/next safe). NEVER index `a` (cells) either.
+     Bisect protocol that found this: NOINJECT -> prelude OK; PROBE_ARGS
+     min/mid -> OK; ops/regs with correct arg count -> isolate.
+134. POST-STOP OPERAND DUMP: the VM's own arm reads memoize/rewrite the
+     operand slots, so AFTER the honest stop a driver can read back
+     j/p/Y/h/w/z at every EXECUTED pc (pcall per read; stash-1 of the 4
+     [38] calls = the interpreter that ran). Final-state caveat: slots
+     rewritten by later decryptors show the LAST state; decryptor steps
+     themselves are annotated, not lifted.
+135. FAMILY B MODE MAP: TF=221 -> loop1 (L1), TF=37 -> loop2 (L2),
+     TF=67 -> loop3 (L3); op numbers are GLOBAL but semantics are
+     PER-LOOP (e.g. op 56: L1 move / L2 64-bit-mul / L3 bxor-const).
+     Loop tail does W=W+1 after EVERY arm: jumps land at target+1;
+     op 24/29/31/100-class (W=W-1) re-execute the SAME pc.
+136. L1-73 = pack(program varargs): r[Y+Q-1] = pack(select(Q,...)) --
+     the program's call arguments; L1-27 = pack regs j..p -> r[Y].
+     L2-39/L1-30 = MODE SWITCH (TF=p[W], pc=Y/j[W]+1). L3-35 = r[Y]=task
+     (GLOBAL task -- nil in CLI sandbox = the honest stop mechanism).
+     L3-128 = machine[w]=z (real machine stores, e.g. machine["F"]=
+     2311B ASCII-art banner). L3-47 = tag-dispatch le-jumps (r67=146).
+137. The family-B executed prefix (5569e537) shows a REAL program:
+     40+ unique decoded string constants = the payload's vocabulary
+     (ScreenGui/Frame/Folder/Path2D/CornerWedge/GetService/IsClient/
+     IsServer/Connect/Clone/Destroy/GetChildren/WaitForChild/
+     GetPositionOnCurve[ArcLength]/GetTangentOnCurve[ArcLength]/
+     PointToWorldSpace/fromMatrix/NextUnitVector/NextInteger/NextNumber/
+     Shuffle/byte/char/len/create/unpack/traceback/info/setmetatable/
+     getmetatable/nfcnormalize/'The metatable is locked'/suspended/
+     spawn/cancel/close/<I4 format specs). Tag 146 dispatch resolves to
+     the banner-store + task.cancel prefix. STRICT-PASS (S5 warn = real
+     program keys), manual read recorded.
