@@ -131,38 +131,27 @@ def main():
     # numeric slot wrappers -- identity-critical for the payload's anti-tamper
     # (Luau closure vs raw C closure); logging kept lean (counters only)
     sa("""
-local real125, real92, real100, real74, real33 = M[125], M[92], M[100], M[74], M[33]
-local real63, real30, real18, real88, real87 = M[63], M[30], M[18], M[88], M[87]
-local real54, real113, real29, real89, real123, real22 = M[54], M[113], M[29], M[89], M[123], M[22]
+-- GENERIC SLOT WRAPS: slot maps differ per build (polymorphism) -- e.g. 5ae
+-- [88]=buffer.read? (2-arg) vs 917b1ddbe [88]=table.move (5-arg). Any wrapper
+-- with a fixed arity breaks other builds; forward EVERYTHING instead.
+local __WRAPPED = {}
 local __READN = 0
-M[125] = function(n) __ck(); local b = real125(n); return b end
-M[92] = function(s) __ck(); return real92(s) end
-M[74] = function(a, b2, c, d, e) __ck(); return real74(a, b2, c, d, e) end
-M[33] = function(a, b2, c, d) __ck(); __READN = __READN + 1; return real33(a, b2, c, d) end
-local function __R(slot)
-  return function(b, pos)
-    __ck(); __READN = __READN + 1
-    return slot(b, pos)
+local function __wrap(slot, count_reads)
+  if type(slot) ~= 'function' then return slot end
+  if __WRAPPED[slot] then return slot end
+  __WRAPPED[slot] = true
+  return function(...)
+    __ck()
+    if count_reads then __READN = __READN + 1 end
+    return slot(...)
   end
 end
-M[18] = __R(real18)
-M[88] = __R(real88)
-M[87] = __R(real87)
-M[54] = __R(real54)
-M[113] = __R(real113)
-M[29] = function(b, pos, n) __ck(); __READN = __READN + 1; return real29(b, pos, n) end
-local function __W(slot)
-  return function(b, pos, val)
-    __ck(); __READN = __READN + 1
-    return slot(b, pos, val)
-  end
+-- wrap ONLY the slots the 5ae-era code wrapped; 100/89/123/22 must stay RAW
+-- (payload anti-tamper checks closure identity: Luau closure vs raw C
+-- closure -- wrapping a raw slot flips identity and trips the decoy loop)
+for _, nk in ipairs({125, 92, 74, 33, 63, 30, 18, 88, 87, 54, 113, 29}) do
+  M[nk] = __wrap(M[nk], true)
 end
-M[63] = __W(real63)
-M[30] = __W(real30)
-M[100] = real100
-M[89] = real89
-M[123] = real123
-M[22] = real22
 """)
     # named handler wrappers (lean: count only)
     sa("""
