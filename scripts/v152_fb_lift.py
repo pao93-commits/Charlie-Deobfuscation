@@ -75,7 +75,7 @@ def parse_trace(path):
             m = re.search(r' S=(\S+)', rich)
             if m:
                 S = parse_val(m.group(1))
-            m = re.search(r' R\{(.*)\}', rich)
+            m = re.search(r'R\{(.*)\}', rich)
             if m:
                 for item in m.group(1).split('|'):
                     if item.startswith('n='):
@@ -100,10 +100,9 @@ def parse_opdump(path):
             continue  # stash 1 = the interpreter instance that ran
         pc = int(p[2])
         fields = {}
-        for key in ('I', 'z', 'w2', 'h', 'j', 'p', 'Y'):
-            m = re.search(r'\b%s=([^(]*)\(([^)]*)\)' % key, ln)
-            if m:
-                fields[key] = (parse_val(m.group(1).strip()), m.group(2))
+        for m in re.finditer(r'(\w+)=([^(]*)\(([^)]*)\)', ln):
+            fields[m.group(1)] = (parse_val(m.group(2).strip()),
+                                  m.group(3))
         ops[pc] = fields
     return ops
 
@@ -127,9 +126,19 @@ def ident_safe(v):
 
 
 class Lift:
-    def __init__(self, steps, dump):
+    # operand-array dump key names per build (the generic stash dumps the
+    # interpreter's own array variables, names differ per build)
+    OPKEYS = {
+        '5569e537fd1553ef': ['I', 'p', 'j', 'Y', 'h', 'w', 'z', 'U'],
+        'aba1f1ef5b0cf302': ['l', 'Y', 's', 'a', 'u', 't', 'E', 'i'],
+    }
+
+    def __init__(self, steps, dump, stem):
         self.steps = steps
         self.dump = dump
+        self.stem = stem
+        self.opkeys = self.OPKEYS.get(
+            stem, ['I', 'p', 'j', 'Y', 'h', 'w', 'z', 'U'])
         self.lines = []
 
     def opv(self, pc, key):
@@ -170,170 +179,221 @@ class Lift:
         # absent register == nil (the snapshot records only non-nil slots)
         return regs.get(k, None)
 
+    # per-sample semantic tables: (tf, op) -> (role, operand keys...)
+    SEM = {
+        '5569e537fd1553ef': {
+            (221, 1): ('load2', 'j', 'p', 'Y'),
+            (37, 0): ('load2', 'j', 'p', 'Y'),
+            (67, 77): ('load2', 'j', 'p', 'Y'),
+            (221, 7): ('cjump', 'Y'),
+            (37, 4): ('cjump', 'p'),
+            (67, 133): ('cjump', 'p'),
+            (221, 24): ('instrdec',),
+            (37, 29): ('instrdec',),
+            (67, 31): ('instrdec',),
+            (67, 100): ('instrdec',),
+            (221, 26): ('streamdec',),
+            (221, 65): ('streamdec',),
+            (37, 36): ('streamdec',),
+            (37, 65): ('streamdec',),
+            (67, 66): ('streamdec',),
+            (37, 15): ('batchdec', 'p', 'Y'),
+            (67, 140): ('batchdec', 'p', 'Y'),
+            (221, 27): ('pack', 'j', 'p', 'Y'),
+            (221, 30): ('switch', 'p', 'Y'),
+            (37, 39): ('switch', 'p', 'j'),
+            (221, 56): ('move', 'p', 'j'),
+            (37, 45): ('move', 'Y', 'p'),
+            (67, 155): ('move', 'Y', 'p'),
+            (221, 59): ('jump', 'j'),
+            (37, 59): ('jump', 'p'),
+            (67, 131): ('jump', 'j'),
+            (37, 3): ('imm', 'p', 'Y'),
+            (67, 3): ('imm', 'j', 'Y'),
+            (221, 77): ('imm', 'Y', 'p'),
+            (221, 73): ('varargs', 'j', 'Y'),
+            (67, 20): ('getfield', 'j', 'Y', 'h'),
+            (67, 35): ('taskload', 'Y'),
+            (67, 40): ('bxor', 'p', 'w', 'z'),
+            (67, 128): ('machstore', 'w', 'z'),
+            (67, 47): ('lejump', 'Y', 'j', 'p'),
+        },
+        'aba1f1ef5b0cf302': {
+            (234, 1): ('varargs', 's', 'a'),
+            (234, 5): ('streamdec',),
+            (234, 7): ('switch', 's', 'Y'),
+            (234, 9): ('move', 'a', 'Y'),
+            (234, 28): ('batchdec', 'Y', 'a'),
+            (234, 36): ('load2', 's', 'Y', 'a'),
+            (234, 54): ('imm', 'Y', 'a'),
+            (234, 61): ('jump', 'a'),
+            (234, 67): ('streamdec',),
+            (234, 69): ('cjump', 'a'),
+            (234, 76): ('instrdec',),
+            (140, 10): ('streamdec',),
+            (140, 20): ('jump', 'l'),
+            (140, 25): ('imm', 'Y', 'a'),
+            (140, 26): ('streamdec',),
+            (140, 43): ('batchdec', 'l', 'a'),
+            (140, 45): ('move', 'a', 'Y'),
+            (140, 56): ('load2', 'Y', 'l', 'a'),
+            (140, 61): ('cjump', 'Y'),
+            (140, 65): ('instrdec',),
+            (140, 71): ('switch', 'Y', 'a'),
+            (16, 9): ('move', 'l', 'a'),
+            (16, 19): ('streamdec',),
+            (16, 20): ('lejump', 'l', 'a', 'Y'),
+            (16, 47): ('instrdec',),
+            (16, 56): ('switch', 'a', 'l'),
+            (16, 73): ('cjump', 'Y'),
+            (16, 81): ('jump', 'a'),
+            (16, 120): ('load2', 'l', 'a', 'Y'),
+            (16, 125): ('streamdec',),
+            (16, 131): ('imm', 'a', 'l'),
+            (16, 135): ('batchdec', 'Y', 'l'),
+        },
+    }
+
     def step(self, st, nxt):
         pc, op, tf = st['pc'], st['op'], st['tf']
         L = 'L%d' % tf
         tag = '[pc=%d op=%d %s]' % (pc, op, L)
-        j = self.opv(pc, 'j')
-        p = self.opv(pc, 'p')
-        Y = self.opv(pc, 'Y')
-        h = self.opv(pc, 'h')
-        w2 = self.opv(pc, 'w2')
-        z = self.opv(pc, 'z')
+        V = {k: self.opv(pc, k) for k in self.opkeys}
+        j, p, Y = V.get('j'), V.get('p'), V.get('Y')
+        h, w2, z = V.get('h'), V.get('w'), V.get('z')
         npx = nxt['pc'] if nxt else None
-        same_pc_next = (nxt is not None and nxt['pc'] == pc)
         post = self.regs_post(st)
 
         def wr(k):
             # absent register == nil (snapshot records non-nil slots only)
             return post.get(k, None)
 
-        # ---- per (tf, op) emitters (arm texts byte-verified) ----------
-        if (tf, op) == (221, 1) or (tf, op) == (37, 0) or (tf, op) == (67, 77):
-            self.emit('%s %s, %s = %s, %s' % (tag, _r(j), _r(j + 1) if isinstance(j, int) else 'r?+1', _r(p), _r(Y)))
-            self.emit('    -- values: %s = %s ; %s = %s'
-                      % (_r(j), lua_repr(wr(j)), _r(j + 1) if isinstance(j, int) else 'r?+1',
-                         lua_repr(wr((j + 1) if isinstance(j, int) else -1))))
-        elif (tf, op) == (221, 7):
-            rv = self.val_of(self.regs_pre(st), Y)
-            self.emit('%s pc = %s (= %s) + 1   -- computed jump -> %s'
-                      % (tag, _r(Y), lua_repr(rv), npx))
-        elif (tf, op) == (37, 4):
-            rv = self.val_of(self.regs_pre(st), p)
-            self.emit('%s pc = %s (= %s) + 1   -- computed jump -> %s'
-                      % (tag, _r(p), lua_repr(rv), npx))
-        elif (tf, op) == (67, 133):
-            rv = self.val_of(self.regs_pre(st), p)
-            self.emit('%s pc = %s (= %s) + 1   -- computed jump -> %s'
-                      % (tag, _r(p), lua_repr(rv), npx))
-        elif (tf, op) == (221, 24) or (tf, op) == (37, 29) \
-                or (tf, op) == (67, 31) or (tf, op) == (67, 100):
-            realop = self.opv(pc, 'I')
-            self.emit('%s -- instruction decryptor: decodes this slot in '
-                      'place; re-executes as op %s'
-                      % (tag, realop if realop is not None else '?'))
-        elif (tf, op) == (221, 26) or (tf, op) == (221, 65) \
-                or (tf, op) == (37, 36) or (tf, op) == (37, 65) \
-                or (tf, op) == (67, 66):
-            self.emit('%s -- stream self-decryptor: rewrites the instruction '
-                      'window; this slot becomes a no-op'
-                      % tag)
-        elif (tf, op) == (37, 15) or (tf, op) == (67, 140):
-            self.emit('%s -- batch operand decryptor: decodes %s slots from '
-                      'pc %s on; this slot becomes a no-op'
-                      % (tag, lua_repr(p) if p is not None else '?',
-                         lua_repr(Y) if Y is not None else '?'))
-        elif (tf, op) == (221, 27):
-            self.emit('%s %s = pack(%s .. %s)  -- n=%s'
-                      % (tag, _r(Y), _r(j), _r(p),
-                         (p - j + 1) if isinstance(j, int) and isinstance(p, int) else '?'))
-            self.emit('    -- packed: %s' % lua_repr(wr(Y)))
-        elif (tf, op) == (221, 30):
-            self.emit('%s TF = %s ; pc = %s + 1   -- MODE SWITCH -> loop %s'
-                      % (tag, lua_repr(p), lua_repr(Y),
-                         'L2' if p == 37 else ('L3' if p == 67 else p)))
-        elif (tf, op) == (37, 39):
-            self.emit('%s TF = %s ; pc = %s + 1   -- MODE SWITCH -> loop %s'
-                      % (tag, lua_repr(p), lua_repr(j),
-                         'L3' if p == 67 else p))
-        elif (tf, op) == (221, 56):
-            self.emit('%s %s = %s   -- value: %s'
-                      % (tag, _r(p), _r(j), lua_repr(wr(p))))
-        elif (tf, op) == (37, 45) or (tf, op) == (67, 155):
-            self.emit('%s %s = %s   -- value: %s'
-                      % (tag, _r(Y), _r(p), lua_repr(wr(Y))))
-        elif (tf, op) == (221, 59):
-            self.emit('%s pc = %s + 1   -- jump -> %s'
-                      % (tag, lua_repr(j), npx))
-        elif (tf, op) == (37, 59):
-            self.emit('%s pc = %s + 1   -- jump -> %s'
-                      % (tag, lua_repr(p), npx))
-        elif (tf, op) == (67, 131):
-            self.emit('%s pc = %s + 1   -- jump -> %s'
-                      % (tag, lua_repr(j), npx))
-        elif (tf, op) == (37, 3):
-            self.emit('%s %s = %s   -- imm' % (tag, _r(p), lua_repr(Y)))
-        elif (tf, op) == (67, 3):
-            self.emit('%s %s = %s   -- imm' % (tag, _r(j), lua_repr(Y)))
-        elif (tf, op) == (221, 77):
-            self.emit('%s %s = %s   -- imm' % (tag, _r(Y), lua_repr(p)))
-        elif (tf, op) == (37, 4):
-            self.emit('%s pc = %s   -- computed jump -> %s'
-                      % (tag, _r(p), npx))
-        elif (tf, op) == (67, 133):
-            self.emit('%s pc = %s   -- computed jump -> %s'
-                      % (tag, _r(p), npx))
-        elif (tf, op) == (37, 0):
-            pass  # handled with load2 above
-        elif (tf, op) == (37, 4):
-            pass
-        elif (tf, op) == (221, 73):
-            # Q=j; k={...}; n(k,1,Q-1,Y,r); r[Y+Q-1] = pack(select(Q, ...))
-            Q = j
-            dest = (Y + Q - 1) if isinstance(Q, int) and isinstance(Y, int) else None
-            if isinstance(Q, int) and Q > 1:
-                self.emit('%s %s .. %s = program arguments 1..%s'
-                          % (tag, _r(Y), _r(Y + Q - 2), Q - 1))
-            self.emit('%s %s = pack(program arguments from %s on)'
-                      % (tag, _r(dest), Q))
-            if dest is not None:
-                self.emit('    -- packed: %s' % lua_repr(wr(dest)))
-        elif (tf, op) == (67, 20):
-            key = h
-            self.emit('%s %s = %s%s   -- value: %s'
-                      % (tag, _r(j), _r(Y), ident_safe(key)
-                         if key is not None else '[?]',
-                         lua_repr(wr(j))))
-        elif (tf, op) == (67, 35):
-            self.emit('%s %s = task   -- Roblox task library' % (tag, _r(Y)))
-        elif (tf, op) == (67, 40):
-            if isinstance(w2, int) and isinstance(z, int):
-                val = (w2 ^ z) & 0xFFFFFFFF
-                self.emit('%s %s = bxor(%d, %d) = %d (0x%08X)'
-                          % (tag, _r(p), w2, z, val, val))
-            else:
-                self.emit('%s %s = bxor(%s, %s)'
-                          % (tag, _r(p), lua_repr(w2), lua_repr(z)))
-        elif (tf, op) == (67, 128):
-            self.emit('%s machine[%s] = %s'
-                      % (tag, lua_repr(w2), lua_repr(z)))
-        elif (tf, op) == (67, 47):
-            rv = self.val_of(self.regs_pre(st), Y)
-            taken = None
-            if isinstance(rv, int) and isinstance(j, int):
-                taken = pc if rv <= j else p
-            self.emit('%s if %s (= %s) <= %s then continue else pc = %s + 1%s'
-                      % (tag, _r(Y), lua_repr(rv), lua_repr(j),
-                         lua_repr(p),
-                         '' if taken is None else
-                         ('   -- fell through' if taken == pc
-                          else '   -- jumped to %d' % ((p + 1) if isinstance(p, int) else p))))
-        elif (tf, op) == (221, 1):
-            pass
+        sem = self.SEM.get(self.stem, {}).get((tf, op))
+        if sem is None:
+            self.emit('%s -- UNTRANSCRIBED (operands %s)'
+                      % (tag, ' '.join('%s=%s' % (k, lua_repr(v))
+                                       for k, v in sorted(V.items())
+                                       if v is not None)))
         else:
-            self.emit('%s -- UNTRANSCRIBED (operands j=%s p=%s Y=%s h=%s '
-                      'w=%s z=%s)'
-                      % (tag, lua_repr(j), lua_repr(p), lua_repr(Y),
-                         lua_repr(h), lua_repr(w2), lua_repr(z)))
-        # decoded string-constant evidence: the h/w/z operand columns carry
-        # the program's pool strings at executed pcs (batch decryptors decode
-        # whole windows; the strings sit in the array slots)
+            role, keys = sem[0], sem[1:]
+            a = [V.get(k) for k in keys]
+            if role == 'load2':
+                d1, s1, s2 = a
+                self.emit('%s %s, %s = %s, %s' % (tag, _r(d1), _r(d1 + 1)
+                         if isinstance(d1, int) else 'r?+1', _r(s1), _r(s2)))
+                self.emit('    -- values: %s = %s ; %s = %s'
+                          % (_r(d1), lua_repr(wr(d1)), _r(d1 + 1)
+                             if isinstance(d1, int) else 'r?+1',
+                             lua_repr(wr((d1 + 1) if isinstance(d1, int)
+                                        else -1))))
+            elif role == 'move':
+                d, sr = a
+                self.emit('%s %s = %s   -- value: %s'
+                          % (tag, _r(d), _r(sr), lua_repr(wr(d))))
+            elif role == 'imm':
+                d, v = a
+                self.emit('%s %s = %s   -- imm' % (tag, _r(d), lua_repr(v)))
+            elif role == 'jump':
+                self.emit('%s pc = %s + 1   -- jump -> %s'
+                          % (tag, lua_repr(a[0]), npx))
+            elif role == 'cjump':
+                rv = self.val_of(self.regs_pre(st), a[0])
+                self.emit('%s pc = %s (= %s) + 1   -- computed jump -> %s'
+                          % (tag, _r(a[0]), lua_repr(rv), npx))
+            elif role == 'lejump':
+                rk, imm, els = a
+                rv = self.val_of(self.regs_pre(st), rk)
+                taken = None
+                if isinstance(rv, int) and isinstance(imm, int):
+                    taken = pc if rv <= imm else els
+                self.emit('%s if %s (= %s) <= %s then continue else '
+                          'pc = %s + 1%s'
+                          % (tag, _r(rk), lua_repr(rv), lua_repr(imm),
+                             lua_repr(els),
+                             '' if taken is None else
+                             ('   -- fell through' if taken == pc
+                              else '   -- jumped to %d'
+                              % ((els + 1) if isinstance(els, int)
+                                 else els))))
+            elif role == 'switch':
+                mv, dest = a
+                self.emit('%s TF = %s ; pc = %s + 1   -- MODE SWITCH -> '
+                          'loop %s'
+                          % (tag, lua_repr(mv), lua_repr(dest),
+                             'L2' if mv == 37 else ('L3' if mv == 67 else mv)))
+            elif role == 'instrdec':
+                realop = self.opv(pc, 'I')
+                self.emit('%s -- instruction decryptor: decodes this slot '
+                          'in place; re-executes as op %s'
+                          % (tag, realop if realop is not None else '?'))
+            elif role == 'streamdec':
+                self.emit('%s -- stream self-decryptor: rewrites the '
+                          'instruction window; this slot becomes a no-op'
+                          % tag)
+            elif role == 'batchdec':
+                cnt, frm = a
+                self.emit('%s -- batch operand decryptor: decodes %s slots '
+                          'from pc %s on; this slot becomes a no-op'
+                          % (tag, lua_repr(cnt), lua_repr(frm)))
+            elif role == 'pack':
+                lo, hi, d = a
+                self.emit('%s %s = pack(%s .. %s)  -- n=%s'
+                          % (tag, _r(d), _r(lo), _r(hi),
+                             (hi - lo + 1) if isinstance(lo, int)
+                             and isinstance(hi, int) else '?'))
+                self.emit('    -- packed: %s' % lua_repr(wr(d)))
+            elif role == 'varargs':
+                Q, d = a
+                dest = (d + Q - 1) if isinstance(Q, int) \
+                    and isinstance(d, int) else None
+                if isinstance(Q, int) and Q > 1:
+                    self.emit('%s %s .. %s = program arguments 1..%s'
+                              % (tag, _r(d), _r(d + Q - 2), Q - 1))
+                self.emit('%s %s = pack(program arguments from %s on)'
+                          % (tag, _r(dest), Q))
+                if dest is not None:
+                    self.emit('    -- packed: %s' % lua_repr(wr(dest)))
+            elif role == 'getfield':
+                d, base, keyk = a
+                key = V.get(keyk)
+                self.emit('%s %s = %s%s   -- value: %s'
+                          % (tag, _r(d), _r(base),
+                             ident_safe(key) if key is not None else '[?]',
+                             lua_repr(wr(d))))
+            elif role == 'taskload':
+                self.emit('%s %s = task   -- Roblox task library'
+                          % (tag, _r(a[0])))
+            elif role == 'bxor':
+                d, xk, yk = a
+                xv, yv = V.get(xk), V.get(yk)
+                if isinstance(xv, int) and isinstance(yv, int):
+                    val = (xv ^ yv) & 0xFFFFFFFF
+                    self.emit('%s %s = bxor(%d, %d) = %d (0x%08X)'
+                              % (tag, _r(d), xv, yv, val, val))
+                else:
+                    self.emit('%s %s = bxor(%s, %s)'
+                              % (tag, _r(d), lua_repr(xv), lua_repr(yv)))
+            elif role == 'machstore':
+                self.emit('%s machine[%s] = %s'
+                          % (tag, lua_repr(a[0]), lua_repr(a[1])))
+            else:
+                self.emit('%s -- role %s unhandled' % (tag, role))
+        # decoded string-constant evidence
         consts = []
-        for key in ('h', 'z', 'w2'):
-            v = self.opv(pc, key)
-            if isinstance(v, str) and v:
+        for key in self.opkeys:
+            v = V.get(key)
+            if isinstance(v, str) and v and key not in ('__REG',):
                 consts.append((key, v))
         if consts:
             self.emit('    -- pool consts: %s'
                       % ', '.join('%s=%s' % (k, lua_repr(v))
                                   for k, v in consts[:3]))
-        # register-diff evidence line for every step (skip the final step:
-        # there is no post snapshot -- the honest stop errors mid-arm)
+        # register-diff evidence (skip final step: no post snapshot)
         dr = self.diff_regs(st) if nxt is not None else []
         if dr:
             self.emit('    -- regs: %s' % '; '.join(
-                '%s: %s -> %s' % (k, lua_repr(a), lua_repr(b))
-                for k, a, b in dr[:6]))
+                '%s: %s -> %s' % (k, lua_repr(aa), lua_repr(bb))
+                for k, aa, bb in dr[:6]))
 
 
 def _r(k):
@@ -349,21 +409,26 @@ def main():
     steps = parse_trace(os.path.join(OUT, stem + '_fbtrace.txt'))
     dump = parse_opdump(os.path.join(OUT, stem + '_fbopdump.txt'))
     print('steps:', len(steps), ' opdump pcs:', len(dump))
-    l = Lift(steps, dump)
+    l = Lift(steps, dump, stem)
     l.run()
     # the decoded string-constant pool (h column at executed pcs)
     pool = {}
     for pc, f in dump.items():
-        v = f.get('h', (None,))[0]
-        if isinstance(v, str) and len(v) >= 2:
-            pool.setdefault(v, pc)
+        for key, (v, _t) in f.items():
+            if isinstance(v, str) and len(v) >= 2 and key != '__REG':
+                pool.setdefault(v, pc)
     outp = os.path.join(OUT, stem + '_devirt.lua')
     with open(outp, 'w') as fo:
         fo.write('-- devirtualized executed prefix of %s '
                  '(v15.2 family B program VM)\n' % stem)
-        fo.write('-- %d executed steps over %d unique pcs; modes L1(tf=221) '
-                 'setup / L2(tf=37) decode / L3(tf=67) main\n'
-                 % (len(steps), len(set(s['pc'] for s in steps))))
+        tfs = []
+        for s2 in steps:
+            if s2['tf'] not in tfs:
+                tfs.append(s2['tf'])
+        fo.write('-- %d executed steps over %d unique pcs; modes (in order '
+                 'of first entry): %s\n'
+                 % (len(steps), len(set(s2['pc'] for s2 in steps)),
+                    ', '.join('tf=%d' % t for t in tfs)))
         fo.write('-- honest stop: r58 = task.cancel -- task is nil in the '
                  'CLI sandbox (anti-tamper boundary; LESSONS 24)\n')
         fo.write('-- ground truth: per-step probes (pc/op/TF + register '

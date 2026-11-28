@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""v152_fb_opdump.py -- post-stop OPERAND DUMP for the v15.2 FAMILY B VM.
+"""v152_fb_opdump.py -- post-stop OPERAND DUMP for the v15.2 FAMILY B VM
+(generic across builds: 5569e537 / aba1f1ef / af47cc61 / ec572d80).
 
-The operand arrays (j/p/Y/h/w/z) are lazy-decode proxies: indexing them from
-a probe DURING the run desyncs the stream (LESSONS probe-safety rule). But
-the VM's own arm reads decode+memoize the executed pcs' operands, so AFTER
-the honest stop a driver can read them back:
+Finds the interpreter trio by its PROLOGUE SHAPE (register file + the four
+mode locals `local r=O(T);local T,G,X,iI;`) rather than by fixed names,
+injects:
+  __PB(<pc>,<op>,<MODE>,<regfile>)  at each of the three loop heads
+  a first-step __STASH(<arrays from the loop bodies>, <regfile>)
+then runs the quiet harness (noargs path -> returned interpreter) and
+post-stop dumps the operand arrays at every executed pc.
 
-  1. inject __STASH(...) at the [38] interpreter-builder head (stash-only
-     hook, constdrive-proven pattern: no wrapping, params by reference)
-  2. run the standard xsg probe trace (248 steps, cancel stop)
-  3. post-stop: for every executed pc, read j/p/Y/h/w/z via pcall'd
-     indexing of the stashed arrays -> __OP lines (values + raw reprs)
+LESSONS probe-safety: NEVER index the operand arrays during the run; only
+pc/op/mode scalars + the register file (plain table) are read live. The
+arrays are read back post-stop (the VM's own arm reads memoized them).
 
-Output: work/trackb/v152/<stem>_fbopdump.txt (+ the xsg trace refresh)
+Output: work/trackb/v152/<stem>_fbtrace.txt / _fbopdump.txt
 """
 import os
 import re
@@ -24,6 +26,7 @@ sys.path.insert(0, os.path.join(REPO, 'scripts'))
 import longbracket as LB  # noqa: E402
 import v151_boot_check as BOOT  # noqa: E402
 import v152_capture as VC  # noqa: E402
+from v152_ops_ast import loc_of, stats_of  # noqa: E402
 
 OUT = os.environ.get('V15XOUT', os.path.join(REPO, 'work', 'trackb', 'v152'))
 WORK = os.environ.get('V15XWORK', os.path.join(REPO, 'work', 'v152'))
@@ -55,10 +58,9 @@ end
 """
 
 PROBE = r"""
-__PBM = "__PBM__"
+__PBREV = __PBREV__
 __PBN = 0
 __PBPCLIST = {}
--- global so the harness-side post-stop driver can reuse it
 function __val(v)
     local t = type(v)
     if t == "number" then
@@ -93,20 +95,12 @@ function __val(v)
         return t .. "?"
     end
 end
-function __PB(pc, op, tf, X, S, T, v, f, G, j, p, Y, h, w, z, a, r)
+function __PB(pc, op, tf, r)
     __PBN = __PBN + 1
     if __PBN > 40000 then return end
     __PBPCLIST[__PBN] = pc
     print("__PB " .. tostring(__PBN) .. " " .. tostring(pc) .. " "
         .. tostring(op) .. " " .. tostring(tf))
-    local buf = {}
-    buf[#buf + 1] = "X=" .. __val(X)
-    buf[#buf + 1] = "S=" .. __val(S)
-    buf[#buf + 1] = "T=" .. __val(T)
-    buf[#buf + 1] = "v=" .. __val(v)
-    buf[#buf + 1] = "f=" .. __val(f)
-    buf[#buf + 1] = "G=" .. __val(G)
-    -- register snapshot (array part then hash part)
     local regs = {}
     local n = #r
     local head = "n=" .. tostring(n)
@@ -127,15 +121,11 @@ function __PB(pc, op, tf, X, S, T, v, f, G, j, p, Y, h, w, z, a, r)
             regs[#regs + 1] = "r[" .. k .. "]=" .. __val(x)
         end
     end
-    buf[#buf + 1] = "R{" .. table.concat(regs, "|") .. "}"
-    print(table.concat(buf, " "))
+    print("R{" .. table.concat(regs, "|") .. "}")
 end
 """
 
 POSTSTOP = r"""
--- post-stop operand dump: the run has ended at the honest stop; reading
--- the stashed operand arrays is best-effort (pcall per read) because
--- never-executed operand slots were never memoized by the VM's own reads.
 print("== POSTSTOP opdump ==")
 local function rd1(t, pc)
     if type(t) ~= "table" and type(t) ~= "userdata" then
@@ -147,51 +137,54 @@ local function rd1(t, pc)
     end
     return __val(v), type(v)
 end
-local N = __PBPCLIST.n or #__PBPCLIST
-if N == 0 and __PBPCLIST[1] == nil then
-    -- probes stored by index 1..N, not sequential ipairs-able if sparse
-    N = 0
-    for k in next, __PBPCLIST do
-        if type(k) == "number" and k > N then N = k end
-    end
+local N = 0
+for k in next, __PBPCLIST do
+    if type(k) == "number" and k > N then N = k end
+end
+-- __PBREV: iterate the executed-pc list in reverse. A hung on-demand
+-- decode kills the process at ONE pc; forward+reverse runs merge to
+-- maximize coverage (python-side union of the two dump files).
+local order = {}
+for i = 1, N do
+    if __PBPCLIST[i] ~= nil then order[#order + 1] = __PBPCLIST[i] end
+end
+if __PBREV then
+    local rev = {}
+    for i = #order, 1, -1 do rev[#rev + 1] = order[i] end
+    order = rev
 end
 for si, st in ipairs(__STASHES) do
-    if type(st) == "table" and st.n == 16 then
-        -- [38] params: (T,I,U,l,z,w,w,_,h,j,j,j,p,E,W,Y)
-        -- lexical names bind to the LAST duplicate: j=st[12], w=st[7]
-        local arrnames = {{"I", 2}, {"z", 5}, {"w2", 7}, {"h", 9},
-                          {"j", 12}, {"p", 13}, {"Y", 16}}
-        for i = 1, N do
-            local pc = __PBPCLIST[i]
-            if pc ~= nil then
-                local parts = {"__OP", tostring(si), tostring(pc)}
-                for _, an in ipairs(arrnames) do
-                    local v, ty = rd1(st[an[2]], pc)
-                    parts[#parts + 1] = an[1] .. "=" .. v
+    if type(st) == "table" then
+        local names = __STASHNAMES or {}
+        for _, pc in ipairs(order) do
+            local parts = {"__OP", tostring(si), tostring(pc)}
+            for ai, nm in ipairs(names) do
+                if type(st[ai]) == "table" or type(st[ai]) == "userdata" then
+                    local v, ty = rd1(st[ai], pc)
+                    parts[#parts + 1] = nm .. "=" .. v
                     parts[#parts + 1] = "(" .. ty .. ")"
+                else
+                    parts[#parts + 1] = nm .. "=nil"
+                    parts[#parts + 1] = "(skip)"
                 end
-                print(table.concat(parts, " "))
             end
+            print(table.concat(parts, " "))
         end
-    else
-        print("STASH " .. tostring(si) .. " skipped (n="
-              .. tostring(type(st) == "table" and st.n or "?") .. ")")
     end
 end
 print("== POSTSTOP done ==")
 """
 
 
-def main():
-    stem = sys.argv[1]
-    secs = int(sys.argv[2]) if len(sys.argv) > 2 else 110
-    chunk = os.path.join(WORK, 'deob_out', stem + '_deob_chunk.lua')
-    hexfile = os.path.join(WORK, 'runs', stem + '_vmbuf_1_1.hex')
-    os.makedirs(OUT, exist_ok=True)
-    src = open(chunk, 'rb').read().decode('latin-1')
-    root = VC.load_ast(chunk)
-    from v152_ops_ast import loc_of, stats_of
-
+def find_trio(src, root):
+    """Locate the family-B interpreter: prologue `local REG=FN(PC);local
+    A,B,C,MODE;` + the following while-true dispatch loops with heads
+    `local OP[,V2]=ARR[PC];`. Returns (prologue_off, regfile, pcvar, mode,
+    [(head_off, opvar, arr)])."""
+    cands = []
+    for m in re.finditer(r'local (\w+)=\w+\(\w+\);local (\w+),(\w+),(\w+),(\w+);',
+                         src):
+        cands.append(m)
     hits = []
 
     def rec(n):
@@ -214,30 +207,77 @@ def main():
         a, b = loc_of(body[0])
         head = src[a:a + 40]
         mm = re.match(r'local (\w+)(?:,(\w+))?=(\w+)\[(\w+)\];', head)
-        if mm and mm.group(3) == 'I' and mm.group(4) == 'W':
-            loops.append((a, mm.group(1)))
+        if mm:
+            loops.append((a, mm.group(1), mm.group(3), mm.group(4), lp))
     loops.sort()
-    print('family-B loop heads found:', loops)
-    assert len(loops) == 3, 'expected 3 family-B loops'
+    best = None
+    for m in cands:
+        pro = m.start()
+        pcvar = m.group(2)
+        mode = m.group(5)
+        regfile = m.group(1)
+        trio = [lp for lp in loops if lp[0] > pro and lp[3] == pcvar]
+        # trio = first 3 loops after the prologue sharing the pcvar
+        trio = trio[:3]
+        if len(trio) == 3:
+            span = trio[2][0] - pro
+            if best is None or span < best[0]:
+                best = (span, pro, regfile, pcvar, mode, trio)
+    if best is None:
+        sys.exit('interpreter trio not found')
+    _span, pro, regfile, pcvar, mode, trio = best
+    arrs = [(t[0], t[1], t[2]) for t in trio]
+    return pro, regfile, pcvar, mode, arrs
+
+
+def array_names_in_loops(src, trio, pcvar):
+    """All NAME[pcvar] identifiers indexed inside the three loop bodies
+    (the operand arrays of this interpreter)."""
+    names = []
+    for i, (a, opvar, arr) in enumerate(trio):
+        end = trio[i + 1][0] if i + 1 < len(trio) else a + 200000
+        for mm in re.finditer(r'(\w+)\[' + re.escape(pcvar) + r'\]', src[a:end]):
+            if mm.group(1) not in names:
+                names.append(mm.group(1))
+    return names
+
+
+def main():
+    stem = sys.argv[1]
+    secs = int(sys.argv[2]) if len(sys.argv) > 2 else 110
+    chunk = os.path.join(WORK, 'deob_out', stem + '_deob_chunk.lua')
+    hexfile = os.path.join(WORK, 'runs', stem + '_vmbuf_1_1.hex')
+    os.makedirs(OUT, exist_ok=True)
+    src = open(chunk, 'rb').read().decode('latin-1')
+    root = VC.load_ast(chunk)
+    pro, regfile, pcvar, mode, trio = find_trio(src, root)
+    names = array_names_in_loops(src, [(t[0], t[1], t[2]) for t in trio],
+                                 pcvar)
+    print('interpreter prologue at', pro, 'regfile', regfile,
+          'pc', pcvar, 'mode', mode)
+    print('trio loops:', [(t[0], t[1], t[2]) for t in trio])
+    print('operand array names:', names)
 
     edits = []
-    for a, opvar in loops:
+    for i, (a, opvar, arr) in enumerate(trio):
         head_end = a + len(re.match(r'local (\w+)(?:,(\w+))?=\w\[\w\];',
                                     src[a:a + 40]).group(0))
         edits.append((head_end,
-                      '__PB(W,%s,TF,X,S,T,v,f,G,j,p,Y,h,w,z,a,r);' % opvar))
-    # [38] interpreter-builder head: stash the params (T,I,U,l,z,w,w,_,h,
-    # j,j,j,p,E,W,Y) by reference -- stash-only hook, no wrapping.
-    m38 = re.search(r'\[38\]=function\(T,I,U,l,z,w,w,_,h,j,j,j,p,E,W,Y\)',
-                    src)
-    assert m38, '[38] interpreter-builder not found'
-    at38 = m38.end()
-    edits.append((at38, '__STASH(T,I,U,l,z,w,w,_,h,j,j,j,p,E,W,Y);'))
+                      '__PB(%s,%s,%s,%s);' % (pcvar, opvar, mode, regfile)))
+        if i == 0:
+            stashargs = ','.join(names + [regfile])
+            edits.append((head_end,
+                          '\nif __STASHN==0 then __STASH(%s);__SETNAMES(%s);end\n'
+                          % (stashargs,
+                             json_names(names + ['__REG']))))
     for at, txt in sorted(edits, reverse=True):
         src = src[:at] + txt + src[at:]
+    rev = bool(os.environ.get('REVERSE'))
     src = TID + '\n' + STASH + '\n' + PROBE + '\n' + src
-    src = src.replace('__PBM = "__PBM__"', '__PBM = "xsg"', 1)
-    assert '__PBM = "xsg"' in src
+    src = src.replace('__PBREV = __PBREV__', '__PBREV = %s' % ('true' if rev else 'false'), 1)
+    src = src.replace('function __STASH(...)',
+                      'function __SETNAMES(t) __STASHNAMES = t end\n'
+                      'function __STASH(...)', 1)
     ppath = os.path.join(OUT, stem + '_fbopdump.lua')
     with open(ppath, 'wb') as fo:
         fo.write(src.encode('latin-1'))
@@ -279,7 +319,9 @@ end
     with open(rpath, 'w') as fo:
         fo.write(harness)
     print('runner:', rpath)
-    rawpath = os.path.join(OUT, stem + '_fbopdump_raw.txt')
+    rev = bool(os.environ.get('REVERSE'))
+    suffix = '_rev' if rev else ''
+    rawpath = os.path.join(OUT, stem + '_fbopdump_raw%s.txt' % suffix)
     with open(rawpath, 'w') as rawf, open(rawpath + '.err', 'w') as errf:
         try:
             run = subprocess.run(['stdbuf', '-o0', VC.LUAU, rpath],
@@ -288,7 +330,6 @@ end
         except subprocess.TimeoutExpired:
             print('TIMEOUT after %ds' % secs)
     out = open(rawpath, errors='replace').read()
-    # refresh the merged probe trace from THIS run (same probes)
     lines = out.splitlines()
     recs = []
     i = 0
@@ -296,8 +337,7 @@ end
         ln = lines[i]
         if ln.startswith('__PB '):
             rich = ''
-            if i + 1 < len(lines) and not lines[i + 1].startswith('__PB ') \
-                    and lines[i + 1].startswith(('X=', 'R{')):
+            if i + 1 < len(lines) and lines[i + 1].startswith('R{'):
                 rich = lines[i + 1]
                 i += 1
             recs.append(ln + (' | ' + rich if rich else ''))
@@ -305,14 +345,19 @@ end
     with open(os.path.join(OUT, stem + '_fbtrace.txt'), 'w') as fo:
         fo.write('\n'.join(recs) + '\n')
     opdump = [l for l in lines if l.startswith('__OP ')]
-    stashmarks = [l for l in lines if l.startswith(('STASH ', '== POSTSTOP'))]
-    with open(os.path.join(OUT, stem + '_fbopdump.txt'), 'w') as fo:
+    marks = [l for l in lines if l.startswith(('STASH', '== POSTSTOP',
+                                               'PROG-RUN', 'BOOT-OK',
+                                               'VM-FINISHED'))]
+    with open(os.path.join(OUT, stem + '_fbopdump%s.txt' % suffix), 'w') as fo:
         fo.write('\n'.join(opdump) + '\n')
     print('steps:', len(recs), ' opdump lines:', len(opdump))
-    print('\n'.join(stashmarks[:6]))
-    # sample
-    for l in opdump[:3]:
-        print(l[:200])
+    print('\n'.join(marks[:8]))
+    for l in opdump[:2]:
+        print(l[:190])
+
+
+def json_names(names):
+    return '{"' + '","'.join(names) + '"}'
 
 
 if __name__ == '__main__':
