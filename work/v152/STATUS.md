@@ -69,3 +69,46 @@ lesson 24 the error is the expected bounded stop). No anti-tamper storms.
 * `scripts/beautify.py` — now binary-safe (surrogateescape) + luau-ast
   timeout raised to 600s (big single-line chunks parse slowly).
 * `scripts/v151_integrity_check.py` — R1-R8, corpus-agnostic via env.
+
+## SESSION 2026-11-28 (Track B ground truth + first real-code v15.x devirt)
+
+PIPELINE BUILT (scripts, all committed):
+  v152_progtrace.py  -- quiet per-step trace of the program VM's two x,b
+                        loops (f=97/f=46 modes); 154 executed steps.
+  v152_constdrive.py -- boot + stash-only maker hooks + post-stop driver
+                        that drives the LIVE pool proxies (__index->CQ->TQ)
+                        to materialize constants with NO TQ transcription.
+  v152_opsconst.py   -- byte-verified const-load op classes (both trees).
+  v152_lift2.py      -- trace-driven devirt: readable Lua statements with
+                        real pool constants inlined (S=m-pool, E=D-pool,
+                        J=Q-pool; identities byte-verified via __OFF).
+
+FLAGSHIP OUTPUT: work/trackb/v152/bde0c0e312f47bbc_lifted2.lua
+  154 statements = the executed prefix 1:1; strict S-rules S1-S4/S6-S7
+  CLEAN (S5 = magic keys inside -- annotations = documented).
+
+MANUAL READ VERDICT (recorded per the user mandate, full file read):
+  1. The program VM's dispatch = a HUB pattern: pc 30 = the hub, register
+     r107 = the next target, computed jumps `pc = r107` (op 97/60).
+  2. The constant machinery = the tag-dispatch chains `if r47 <= N` over
+     the constant-record decoders (op 131/6/70 = the u[5] region readers,
+     key = operand ^ mix(TI/X), the 221202151 cell XOR confirmed live).
+  3. REAL PROGRAM LOGIC decoded: `machine["Y"] = "<2311B @@ ASCII-art
+     banner>"` (J-pool constant), `r15 = task` (Roblox task library),
+     `r11 = task.cancel` = the FINAL executed op = the honest env stop
+     (the anti-tamper boundary; LESSONS 24).
+  4. The pools' contents = real strings (getupvalues/getstack/suspended =
+     the VM's executor-env facade; GetService/IsClient/IsStudio/Clone/
+     Parent = the program's game API surface) + 32-bit magic keys.
+  5. The banner string = the Luraph logo art -> the sample = a
+     banner-printing executor-style payload; the lift documents every
+     layer honestly (self-decryptors annotated in place).
+
+CORPUS STATE: v15.2 = 1/6 lifted (bde0c0e3 = Family A). The other 5 =
+FAMILY B (no maker chain, state-machine handlers, entries :Ms()/:Mb()/
+:pA()/:yv()) = a different VM generation -> its own ground-truth round
+(the interpreter loop lives inside the :Ms boot's closures; 0
+find_interp_loops hits -> the loop-pattern set needs the Family B
+analogues). v15.1/v15.0/zain20m chunks carry neither signature = separate
+builds; the pipeline structure (trace -> const-drive -> lift) transfers,
+the per-build tables (maker signature, op numbering, pool wiring) do not.
