@@ -1,0 +1,93 @@
+{
+ "sample": "loadstring22",
+ "chunk": "samples/attachments/loadstring22.txt",
+ "chunk_bytes": 634054,
+ "census": {
+  "total": 13,
+  "numfun": 0,
+  "namefun": 3,
+  "vals": 10
+ },
+ "classes": {
+  "SMALL": 1,
+  "VALUE_other": 3,
+  "VALUE_global": 5,
+  "VALUE_longstring": 2,
+  "VM_DECOMP": 1,
+  "AMBIG": 1
+ },
+ "entries": [
+  {
+   "kind": "name",
+   "key": "U",
+   "class": "AMBIG",
+   "features": {
+    "len": 3305,
+    "dispatch": 0,
+    "cmps": 6,
+    "slots": 28,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     "pcall"
+    ],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  }
+ ],
+ "value_entries": [
+  {
+   "kind": "num",
+   "key": "41",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "93",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "23",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "L",
+   "value_kind": "longstring"
+  },
+  {
+   "kind": "num",
+   "key": "116",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "118",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "97",
+   "value_kind": "other"
+  },
+  {
+   "kind": "name",
+   "key": "m",
+   "value_kind": "longstring"
+  },
+  {
+   "kind": "num",
+   "key": "94",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "67",
+   "value_kind": "global"
+  }
+ ],
+ "string_pool": "work/devirt15/attachments/loadstring22_strings.txt",
+ "string_pool_unique": 8
+}

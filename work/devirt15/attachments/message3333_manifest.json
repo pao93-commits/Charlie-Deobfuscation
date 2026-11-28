@@ -1,0 +1,175 @@
+{
+ "sample": "message3333",
+ "chunk": "samples/attachments/message3333.txt",
+ "chunk_bytes": 727699,
+ "census": {
+  "total": 56,
+  "numfun": 5,
+  "namefun": 34,
+  "vals": 17
+ },
+ "classes": {
+  "SMALL": 23,
+  "VALUE_global": 14,
+  "VM_HANDLER": 13,
+  "VALUE_other": 2,
+  "NESTED_VM": 3,
+  "VALUE_string": 1
+ },
+ "entries": [
+  {
+   "kind": "num",
+   "key": "97",
+   "class": "NESTED_VM",
+   "features": {
+    "len": 17691,
+    "dispatch": 0,
+    "cmps": 54,
+    "slots": 77,
+    "lcg": 0,
+    "instr": 228,
+    "apis": [],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "59",
+   "class": "NESTED_VM",
+   "features": {
+    "len": 12062,
+    "dispatch": 0,
+    "cmps": 37,
+    "slots": 154,
+    "lcg": 0,
+    "instr": 168,
+    "apis": [],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "94",
+   "class": "NESTED_VM",
+   "features": {
+    "len": 680391,
+    "dispatch": 367,
+    "cmps": 868,
+    "slots": 2122,
+    "lcg": 14,
+    "instr": 1576,
+    "apis": [
+     "Color3",
+     "UDim",
+     "Vector2",
+     "string.format",
+     "rep(",
+     "table.insert",
+     "pcall",
+     "rawget",
+     "setmetatable"
+    ],
+    "rstrs": 6,
+    "sample_strings": [
+     "eyoW>q",
+     "oIlru?wx;X",
+     ")Sq+.dgUpaimze",
+     "fx.uicb3jMDSiMt:e*",
+     "yhe-u2u.hFqq<l",
+     "eDXcoBvg"
+    ]
+   }
+  }
+ ],
+ "value_entries": [
+  {
+   "kind": "num",
+   "key": "22",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "57",
+   "value_kind": "other"
+  },
+  {
+   "kind": "name",
+   "key": "ZK",
+   "value_kind": "string"
+  },
+  {
+   "kind": "num",
+   "key": "116",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "27",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "74",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "38",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "115",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "117",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "0",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "18",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "111",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "86",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "54",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "61",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "84",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "106",
+   "value_kind": "global"
+  }
+ ],
+ "string_pool": "work/devirt15/attachments/message3333_strings.txt",
+ "string_pool_unique": 6
+}

@@ -61,3 +61,11 @@ during machine boot and storms under every shim.  Per LESSONS Rule 1 the
 correct handling is: never wait it out, never widen the shim surface;
 process via the corpus siblings where they exist, keep the bounded evidence
 committed, and re-visit only with a real Roblox-env harness.
+
+## Attachment round 3 (session adds, 2026-11-29)
+
+| file | size | entry | verdict |
+|---|---|---|---|
+| loadstring22.txt (== upload loadstring2.txt, md5 2829a4bb) | 634054 | :p | payload deob chunk 273647B byte-identical to loadstring3.txt (sha16 5dcd50ba503c7c31, :kR) -> SIBLING of the loadstring3 program; VM data buffer QBUF 452265B captured byte-exact |
+| message3333.txt | 727699 | :RK | boot-blocked tier (task.cancel -> Instance.new miss -> endless-loop storm; env-probe evidence in work/zain20m/runs/message3333_*.txt) |
+| luarmorsample1.txt | 731908 | Luarmor V4 wrapper + inner :cE machine | inner bootstrapper extracted (731001B, sha16 fc6c5a5dfd3aac6a); readable part = banner + superflow_bytecode only; boot-blocked tier (cancel / storm at 115s+555s with task shim) |
