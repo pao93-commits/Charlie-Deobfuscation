@@ -30,3 +30,8 @@ trace-lift artifact (work/trackb/v152/bde0c0e312f47bbc_lifted.lua):
 NO_REAL_CODE is the CORRECT honest verdict -- it reconstructs the VM's init
 phase (constant-pool cell writes), not program logic, because the program
 protos never execute before the natural task.cancel stop (LESSONS 93).
+- v140_2 f46662c77bbbb5cf_devirt.lua (38 lines): REAL fully-readable code --
+  getrawmetatable(game) __index hook (newcclosure) implementing silent-aim
+  (Hit -> PrimaryPart CFrame + Velocity*0.1 lead, Model/Part branches),
+  noclip passthrough, Spawn1 Position spoof via HumanoidRootPart. Zero
+  leftovers. Verdict: PASS.
