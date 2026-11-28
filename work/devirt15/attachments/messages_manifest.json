@@ -122,7 +122,7 @@
      "rawget",
      "setmetatable"
     ],
-    "rstrs": 941,
+    "rstrs": 301,
     "sample_strings": [
      "number",
      "minicopter",
@@ -134,5 +134,7 @@
    }
   }
  ],
- "value_entries": []
+ "value_entries": [],
+ "string_pool": "work/devirt15/attachments/messages_strings.txt",
+ "string_pool_unique": 171
 }

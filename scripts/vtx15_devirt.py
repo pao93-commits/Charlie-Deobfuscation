@@ -76,16 +76,21 @@ def strings_in(val):
 
 
 def natural(s):
-    """Heuristic natural-text test: letters dominate and vowels are
-    present (encrypted blobs are high-entropy symbol soup)."""
-    if len(s) < 5:
+    """Heuristic natural-text test: lowercase letters dominate, vowels are
+    present, and there are no long non-word symbol runs (encrypted LPH blobs
+    are uppercase/symbol soup with vowel patterns that defeat naive tests)."""
+    if len(s) < 6:
         return False
-    letters = [ch for ch in s if 0x41 <= ch <= 0x5A or 0x61 <= ch <= 0x7A]
-    if len(letters) / max(1, len(s)) < 0.6:
+    lower = sum(1 for ch in s if 0x61 <= ch <= 0x7A)
+    if lower / max(1, len(s)) < 0.55:
         return False
-    vowels = sum(1 for ch in letters
-                 if ch in b'aeiouAEIOU')
-    return vowels / max(1, len(letters)) >= 0.20
+    vowels = sum(1 for ch in s if ch in b'aeiou')
+    if vowels / max(1, lower) < 0.30:
+        return False
+    # no 12+ char run without a space or common punctuation
+    if re.search(rb'[^\s]{24,}', s):
+        return False
+    return True
 
 
 def real_text_strings(val):

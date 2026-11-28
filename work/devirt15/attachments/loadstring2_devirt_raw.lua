@@ -1,7 +1,7 @@
 -- DEVIRTUALIZED PROGRAM (extracted from the Luraph v15.x VM chunk)
 -- sample: loadstring2
--- source: chunk 2271173B = VM machinery/dropped 62 fun entries
---         + 11 program closures (kept below)
+-- source: chunk 2271173B = VM machinery/dropped 63 fun entries
+--         + 10 program closures (kept below)
 -- VM slot tables (ctx[N]) resolve to the obfuscator runtime cells;
 -- identities documented in the sibling _manifest.json
 
@@ -35,29 +35,24 @@ local function prog6(S,S,S,S)
     return function(state,ctx)local ctx=state[1];return function()local state=ctx();if not(state)then return nil;end;return state:FindFirstChildOfClass("Humanoid");end;end;
 end
 
--- program function 7: slot [11] (Enum.)
-local function prog7(S,S,S,S,S)
-    return function(state,state,state,state,ctx)local ctx=state[1];return function(state)if ctx.LowOriginals[state]then return;end;if state:IsA("BasePart")then ctx.LowOriginals[state]={Material=state.Material,Reflectance=state.Reflectance,CastShadow=state.CastShadow};state.Material=Enum.Material.SmoothPlastic;state.Reflectance=0;state.CastShadow=false;elseif state:IsA("Decal")or state:IsA("Texture")then ctx.LowOriginals[state]={Transparency=state.Transparency};state.Transparency=1;elseif ctx.EffectClasses[state.ClassName]then ctx.LowOriginals[state]={Enabled=state.Enabled};state.Enabled=false;end;end;end;
-end
-
--- program function 8: slot [26] (:GetDescendants, Character, isOn()
-local function prog8(S,C,C,C,C,C)
+-- program function 7: slot [26] (:GetDescendants, Character, isOn()
+local function prog7(S,C,C,C,C,C)
     return function(item)local ctx=item[1];local state=item[2];local args=item[3];local res=item[4];local out=item[5];return function()local item=ctx.Character;local ctx=(if item then not(state.isOn("NoClip")or args.autoNoClip())else not item)or res.Race and res.Race.reserved();if ctx then if next(args.NoClipParts)~=nil then args.restoreNoClip();end;return;end;ctx=S[12](item:GetDescendants());for item,item in out(S:xZ(ctx))do if item:IsA("BasePart")then if item.CanCollide then args.NoClipParts[item]=true;item.CanCollide=false;end;end;end;end;end;
 end
 
--- program function 9: slot [119] (os.clock, math.max, :GetChildren, :FindFirstChild)
-local function prog9(S,S,S,S,S)
+-- program function 8: slot [119] (os.clock, math.max, :GetChildren, :FindFirstChild)
+local function prog8(S,S,S,S,S)
     return function(acc,acc)local ctx=acc[1];local state=acc[2];local args=acc[3];local res=acc[4];local out=acc[5];local item=acc[6];return function(acc,fn,key)local obj={};local part,q=ctx.IgnoreStuns==true and ctx.MountPatched==true,key.AssemblyLinearVelocity.Magnitude;local val=math.max(160,q*0.9);local function f(Y,e,m)if(Y-key.Position).Magnitude>val then return;end;local key,T=acc:Project(Y,fn,10,val);if T>22 then return;end;local fn,val,T=acc:FrameAt(key),table.insert,{Distance=key};T.Side,T.Clearance,T.Kind=(Y-fn.Position):Dot(fn.RightVector),e,m;val(obj,T);end;if not(part)then local acc=ctx.Splats or{};for fn,key in state(acc)do if os.clock()-key.At>46 then ctx.Splats[fn]=nil;else f(key.Position,10,"Egg");end;end;acc=ctx.krakenMarks;for fn,fn in args(acc())do f(fn.Position,fn.Size.Y*0.5+3,"Kraken");end;acc=ctx.Drillas or{};for fn,key in state(acc)do if os.clock()>key.Until then ctx.Drillas[fn]=nil;else f(key.Position,12,"Drilla");end;end;end;local acc=res.Character;part=ctx.mountRace();local function ctx(state)if state then if state:IsA("BasePart")then if not(acc and(state:IsDescendantOf(acc)))then if state.AssemblyLinearVelocity.Magnitude<q-5 then f(state.Position,8,"Racer");end;end;end;end;end;local acc=part and part.MountTag or"RaceMount";for state,state in args(out:GetTagged(acc))do ctx(state:IsA("BasePart")and state or state:FindFirstChild("Hitbox")or state:IsA("Model")and state.PrimaryPart or nil);end;part=item:FindFirstChild("RaceBots");acc=part and part:GetChildren()or{};for state,state in args(acc)do if state:IsA("Model")then ctx(state.PrimaryPart or state:FindFirstChild("HumanoidRootPart"));end;end;return obj;end;end;
 end
 
--- program function 10: slot [44] (Vector3, math.min, AssemblyLinear, rawget)
-local function prog10(S,S,S,S,S,S)
+-- program function 9: slot [44] (Vector3, math.min, AssemblyLinear, rawget)
+local function prog9(S,S,S,S,S,S)
     return function(out,out,ctx,ctx)local ctx=out[1];local state=out[2];return function(out,item)local args=rawget(out,"Rig");local res,L=type(args)=="table"and args.Root or nil,tonumber(rawget(out,"AirSeconds"))or 0;if ctx.Driving then if ctx.BoostScale==nil then return;elseif typeof(res)~="Instance"then return;elseif type(item)~="number"then return;elseif L<=0 then return;elseif L>1.5 then return;elseif rawget(out,"Grounded")==true then return;elseif rawget(out,"Launched")==true then return;elseif rawget(out,"StickMinRatio")~=nil then return;elseif type(out.IsHeld)=="function"then if out:IsHeld()then return;end;end;else return;end;res.AssemblyLinearVelocity=res.AssemblyLinearVelocity-Vector3.new(0,state.Gravity*2*math.min(item,0.03333333333333333),0);end;end;
 end
 
--- program function 11: slot [62] (math.min, flag()
-local function prog11(S,S,S,S,S,S)
+-- program function 10: slot [62] (math.min, flag()
+local function prog10(S,S,S,S,S,S)
     return function(res,ctx)local ctx=res[1];local state=res[2];return function(res,...)local args,A=ctx(res,...),state.BoostScale;if A==nil then return args;end;local res,ctx,r=math.min,args*A,state.safeSpeed()/state.flag("TopSpeed",110);return res(ctx,r);end;end;
 end
 
-return {prog1, prog2, prog3, prog4, prog5, prog6, prog7, prog8, prog9, prog10, prog11}
+return {prog1, prog2, prog3, prog4, prog5, prog6, prog7, prog8, prog9, prog10}

@@ -457,3 +457,41 @@
      statically unreachable -- static replay cannot cross the stop. The
      boundary is the environment, not the tooling: full VM spec + trace +
      arrays + init lift are the honest Track B v15.x deliverable.
+
+101. LUAU IF-EXPRESSIONS BREAK BLOCK COUNTERS: `x=if c then a else b`,
+     `if <if-expr> then ...`, and nested/chain forms have NO closing `end`.
+     A naive open/close word counter drifts permanently (entry [121] absorbed
+     99.8% of a 2.2MB chunk).  Fix = if-expression stack with aggressive
+     pop-on-terminator (scripts/vtx15_devirt.py scan15).  Paren-depth-only
+     splitting is ALSO wrong (multiple-assignment commas sit at bracket
+     depth 1 inside function bodies).  Correct separator test =
+     depth==start AND block==0 with the if-expr machinery.
+102. ENTRY CLASSIFIER for v15 setmetatable chunks: VM_HANDLER (dense binary
+     dispatch `return N,...` + zero real text), NESTED_VM (opcode dispatch +
+     instruction-array fetches, tolerant of embedded string pools), DECOY
+     (LCG `%268435456` state machines), VM_DECOMP (Luraph decompressor
+     fingerprints: 'Decompression Error' / LPH! / `4, 6, 64, 4, 14, 4, 16,
+     3, 3, 8, 8` prelude), PROG (>=2 real APIs, or API + natural-text
+     strings).  Natural-text filter: lowercase-dominant + vowel ratio +
+     no long symbol runs (encrypted LPH blobs defeat naive letter-ratio).
+103. ZAIN20M RE-OBFUSCATION TIERS: two boot behaviors.  Tier 1 boots in the
+     quiet env (6 familyA captures byte-exact + QBUF, 1 familyB
+     banner-stripped).  Tier 2 REQUIRES the real task library during boot:
+     plain quiet runner -> `attempt to index nil with 'cancel'`;
+     V15X_TASK_SHIM -> whirlpool storm (0 bytes in 100s bounded run);
+     V15X_GAME_SHIM -> same cancel error; deobf-engine env -> "endless loop
+     in the script's own code".  Per Rule 1: abort, never wait, never widen
+     shims.  Tier-2 samples are re-obfuscations of corpus samples -- prove
+     the mapping (entry name + slot map + deob-chunk/QBUF sha identity) and
+     reuse the sibling's committed evidence (SIBLING_MAP.md).
+104. SIBLING PROOF PROTOCOL: same entry method + identical first slot map
+     + (where capturable) byte-exact deob chunk and VM data buffer sha256
+     = same program.  Two full end-to-end proofs: v151_c8a474915a0b1450 ==
+     2153b779fa7a87f2 (chunk 90274fbe6cc43bb4 / QBUF 5bfde3e72c64126b),
+     v152_0b474037e43cf434 == bde0c0e312f47bbc (67225ed6d22a3547 /
+     5b2b52eeac139a43).
+105. Style-2 chunks (interpreter + encrypted pools): honest deliverable =
+     manifest + natural-string pool + VM_PAYLOAD verdict; strict
+     NO_REAL_CODE is the CORRECT S8 verdict for a VM-shell artifact, not a
+     pipeline failure.  Real program strings only surface after the
+     interpreter decrypts its pools at runtime.

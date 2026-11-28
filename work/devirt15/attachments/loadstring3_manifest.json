@@ -114,14 +114,14 @@
      "pcall",
      "setmetatable"
     ],
-    "rstrs": 745,
+    "rstrs": 577,
     "sample_strings": [
-     "Unknown",
-     "Clear",
      "Return",
-     "Pause",
      "Escape",
-     "Space"
+     "LeftBracket",
+     "RightBracked",
+     "Delete",
+     "Keypad0"
     ]
    }
   }
@@ -419,5 +419,5 @@
   }
  ],
  "string_pool": "work/devirt15/attachments/loadstring3_strings.txt",
- "string_pool_unique": 132
+ "string_pool_unique": 95
 }

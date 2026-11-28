@@ -9,7 +9,7 @@
   "vals": 32
  },
  "classes": {
-  "PROG": 11,
+  "PROG": 10,
   "VALUE_global": 23,
   "DECOY": 3,
   "SMALL": 26,
@@ -17,6 +17,7 @@
   "VALUE_number": 2,
   "VALUE_table": 1,
   "VALUE_other": 6,
+  "AMBIG": 1,
   "NESTED_VM": 2
  },
  "entries": [
@@ -118,10 +119,8 @@
      "isOn(",
      "moveWindow"
     ],
-    "rstrs": 1,
-    "sample_strings": [
-     "RedLightBypass"
-    ]
+    "rstrs": 0,
+    "sample_strings": []
    }
   },
   {
@@ -174,12 +173,11 @@
     "apis": [
      "pcall"
     ],
-    "rstrs": 5,
+    "rstrs": 4,
     "sample_strings": [
      "function",
      "function",
      "function",
-     "table",
      "thread"
     ]
    }
@@ -208,7 +206,7 @@
   {
    "kind": "num",
    "key": "11",
-   "class": "PROG",
+   "class": "AMBIG",
    "features": {
     "len": 520,
     "dispatch": 0,
@@ -219,10 +217,9 @@
     "apis": [
      "Enum."
     ],
-    "rstrs": 3,
+    "rstrs": 2,
     "sample_strings": [
      "BasePart",
-     "Decal",
      "Texture"
     ]
    }
@@ -287,14 +284,14 @@
      "Character",
      "table.insert"
     ],
-    "rstrs": 11,
+    "rstrs": 8,
     "sample_strings": [
      "Kraken",
      "Drilla",
      "BasePart",
-     "Racer",
      "RaceMount",
-     "BasePart"
+     "BasePart",
+     "Hitbox"
     ]
    }
   },
@@ -315,14 +312,14 @@
      "AssemblyLinear",
      "rawget"
     ],
-    "rstrs": 8,
+    "rstrs": 6,
     "sample_strings": [
-     "table",
      "AirSeconds",
-     "Instance",
      "number",
      "Grounded",
-     "Launched"
+     "Launched",
+     "StickMinRatio",
+     "function"
     ]
    }
   },
@@ -382,14 +379,14 @@
      "rawget",
      "setmetatable"
     ],
-    "rstrs": 89,
+    "rstrs": 57,
     "sample_strings": [
      "TopSpeed",
-     "Boost",
      "Heading",
-     "Speed",
      "Vector3",
-     "number"
+     "number",
+     "Vector3",
+     "Vector3"
     ]
    }
   }
@@ -555,5 +552,7 @@
    "key": "58",
    "value_kind": "global"
   }
- ]
+ ],
+ "string_pool": "work/devirt15/attachments/loadstring2_strings.txt",
+ "string_pool_unique": 35
 }

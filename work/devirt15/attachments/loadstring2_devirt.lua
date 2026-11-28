@@ -1,7 +1,7 @@
 -- DEVIRTUALIZED PROGRAM (extracted from the Luraph v15.x VM chunk)
 -- sample: loadstring2
--- source: chunk 2271173B = VM machinery/dropped 62 fun entries
---         + 11 program closures (kept below)
+-- source: chunk 2271173B = VM machinery/dropped 63 fun entries
+--         + 10 program closures (kept below)
 -- VM slot tables (ctx[N]) resolve to the obfuscator runtime cells;
 -- identities documented in the sibling _manifest.json
 
@@ -156,30 +156,8 @@ local function prog6(S,S,S,S)
     end;
 end
 
--- program function 7: slot [11] (Enum.)
-local function prog7(S,S,S,S,S)
-    return function(state,state,state,state,ctx)
-        local ctx=state[1];
-        return function(state)
-            if ctx.LowOriginals[state]then
-                return;
-            end;
-            if state:IsA("BasePart")then
-                ctx.LowOriginals[state]={Material=state.Material,Reflectance=state.Reflectance,CastShadow=state.CastShadow};
-                state.Material=Enum.Material.SmoothPlastic;
-                state.Reflectance=0;
-                state.CastShadow=false;elseif state:IsA("Decal")or state:IsA("Texture")then
-                ctx.LowOriginals[state]={Transparency=state.Transparency};
-                state.Transparency=1;elseif ctx.EffectClasses[state.ClassName]then
-                ctx.LowOriginals[state]={Enabled=state.Enabled};
-                state.Enabled=false;
-            end;
-        end;
-    end;
-end
-
--- program function 8: slot [26] (:GetDescendants, Character, isOn()
-local function prog8(S,C,C,C,C,C)
+-- program function 7: slot [26] (:GetDescendants, Character, isOn()
+local function prog7(S,C,C,C,C,C)
     return function(item)
         local ctx=item[1];
         local state=item[2];
@@ -208,8 +186,8 @@ local function prog8(S,C,C,C,C,C)
     end;
 end
 
--- program function 9: slot [119] (os.clock, math.max, :GetChildren, :FindFirstChild)
-local function prog9(S,S,S,S,S)
+-- program function 8: slot [119] (os.clock, math.max, :GetChildren, :FindFirstChild)
+local function prog8(S,S,S,S,S)
     return function(acc,acc)
         local ctx=acc[1];
         local state=acc[2];
@@ -284,8 +262,8 @@ local function prog9(S,S,S,S,S)
     end;
 end
 
--- program function 10: slot [44] (Vector3, math.min, AssemblyLinear, rawget)
-local function prog10(S,S,S,S,S,S)
+-- program function 9: slot [44] (Vector3, math.min, AssemblyLinear, rawget)
+local function prog9(S,S,S,S,S,S)
     return function(out,out,ctx,ctx)
         local ctx=out[1];
         local state=out[2];
@@ -314,8 +292,8 @@ local function prog10(S,S,S,S,S,S)
     end;
 end
 
--- program function 11: slot [62] (math.min, flag()
-local function prog11(S,S,S,S,S,S)
+-- program function 10: slot [62] (math.min, flag()
+local function prog10(S,S,S,S,S,S)
     return function(res,ctx)
         local ctx=res[1];
         local state=res[2];
@@ -330,4 +308,4 @@ local function prog11(S,S,S,S,S,S)
     end;
 end
 
-return {prog1, prog2, prog3, prog4, prog5, prog6, prog7, prog8, prog9, prog10, prog11}
+return {prog1, prog2, prog3, prog4, prog5, prog6, prog7, prog8, prog9, prog10}
