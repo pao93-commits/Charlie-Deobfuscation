@@ -48,28 +48,53 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     src = open(chunk, 'rb').read().decode('latin-1')
     root = VC.load_ast(chunk)
-    loops = VC.find_interp_loops(root, src)
+    # generic while-true scan (family A + family B interpreter heads)
+    def _rec(n, out):
+        if isinstance(n, dict):
+            if n.get('type') == 'AstStatWhile' and \
+                    n.get('condition', {}).get('value') is True:
+                out.append(n)
+            for v in n.values():
+                _rec(v, out)
+        elif isinstance(n, list):
+            for v in n:
+                _rec(v, out)
+    wnodes = []
+    _rec(root, wnodes)
+    from v152_ops_ast import loc_of as _loc, stats_of as _stats
+    loops = []
+    for lp in wnodes:
+        blk = lp.get('body')
+        body = _stats(blk)
+        if not body:
+            continue
+        a, b = _loc(body[0])
+        wa, _we = _loc(lp)
+        loops.append((wa, _we, a, src[a:a + 40]))
     edits = []
     n_probe = 0
+    # generic interpreter-loop probes: any while-true whose first statement
+    # is `local V[,V2]=ARR[PC];` (family A: local x,b=h[w]; family B:
+    # local IF=I[W]; / local l=I[W]; / local l,_=I[W];)
+    HEADRX = re.compile(r'local (\w+)(?:,(\w+))?=(\w+)\[(\w+)\];')
     for ws, we, bs, head in loops:
-        mm = re.match(r'local x,b=h\[w\];', head)
+        mm = HEADRX.match(head)
         if not mm:
             continue
-        # probe right after the pc read: __PS pc h m D Q f
-        probe = ('__PS(%s,%s,%s[%s],D[%s],Q[%s],f);'
-                 % ('x', 'h[w]', 'm', 'w', 'w', 'w'))
-        # variables in scope at the loop head: x,b (just read), w, f, m/D/Q/h
-        probe = ('__PS(w,x,m[w],D[w],Q[w],f);')
-        edits.append((bs + len('local x,b=h[w];'), probe))
+        opvar, _, arrvar, pcvar = mm.group(1), mm.group(2), mm.group(3), mm.group(4)
+        probe = '__PS(%s,%s,%s);' % (pcvar, opvar, arrvar)
+        edits.append((bs + len('local ' + mm.group(1)
+                               + ((',' + mm.group(2)) if mm.group(2) else '')
+                               + '=' + arrvar + '[' + pcvar + '];'), probe))
         n_probe += 1
-    print('x-loop probes injected:', n_probe)
+    print('interpreter-loop probes injected:', n_probe)
     for at, txt in sorted(edits, reverse=True):
         src = src[:at] + txt + src[at:]
-    src = TID + '\n__PSN = 0\nfunction __PS(w, x, m, D, Q, f)\n' \
+    src = TID + '\n__PSN = 0\nfunction __PS(pc, op, oparr)\n' \
         '    __PSN = __PSN + 1\n' \
         '    if __PSN <= 40000 then\n' \
-        '        print("__PS " .. __PSN .. " " .. w .. " " .. x .. " "\n' \
-        '            .. m .. " " .. D .. " " .. Q .. " " .. tostring(f))\n' \
+        '        print("__PS " .. __PSN .. " " .. tostring(pc) .. " "\n' \
+        '            .. tostring(op) .. " " .. tostring(oparr))\n' \
         '    end\nend\n' + src
 
     ppath = os.path.join(OUT, stem + '_progtrace.lua')
@@ -105,6 +130,24 @@ elseif STRHEXS ~= "" then'''
         print("BOOT-OK: entry call completed (vm finished)")
     end
 elseif STRHEXS ~= "" then''', prog_run, 1)
+    # no-data path (family B: the noargs boot returns the interpreter fn --
+    # call it to run the program phase)
+    harness = harness.replace('''else
+    if r1[1] then
+        print("BOOT-OK: entry call completed (vm finished)")
+    end
+end
+''', '''else
+    if r1[1] then
+        print("BOOT-OK: entry call completed (vm finished)")
+        if type(r1[2]) == "function" then
+            local r4 = table.pack(pcall(r1[2]))
+            print("PROG-RUN ok=" .. tostring(r4[1])
+                  .. (r4[1] and (" n=" .. tostring(r4.n)) or (" err=" .. tostring(r4[2]))))
+        end
+    end
+end
+''', 1)
 
     rpath = os.path.join(OUT, stem + '_progtrace_runner.luau')
     with open(rpath, 'w') as fo:

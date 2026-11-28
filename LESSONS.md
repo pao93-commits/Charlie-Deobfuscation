@@ -655,3 +655,22 @@
      ec572d80/776fcb7d) = FAMILY B: NO maker chain, state-machine
      handlers (r=function(T,I,U,l,z,w,_,h)...), entries :Ms()/:Mb()/:pA()/
      :yv()(...) -- a different VM generation needing its own ground truth.
+
+## PROCESS LESSONS added 2026-11-28 (family B groundwork)
+
+130. v152_capture.load_ast cached to a FIXED path -> ANY chunk parsed after
+     the first one got the FIRST chunk's AST (loc_of offsets = from the
+     wrong file; the family-B interpreter loops were invisible). Fixed:
+     per-chunk cache path. ALWAYS bust this cache when switching chunks.
+131. FAMILY B interpreter located (5569e537): THREE dispatch loops in one
+     closure (heads `local IF=I[W];` / `local l=I[W];` / `local l,_=I[W];`
+     at offsets 14230/21501/30006), registers r, pc W, operand arrays
+     I(opcodes)/j/p/Y/h/w/z, cells a[I[W]] with {[6]=pool,[5]=key} (the
+     pool access r[p[W]]=a-cell[6][cell[5]]), materialization pattern
+     l[6]=l;l[4]=r[U];l[5]=4 (same shape as family A's).
+132. v152_progtrace.py generalized: ANY while-true whose first statement
+     matches `local V[,V2]=ARR[PC];` gets a minimal __PS probe (3 args).
+     The harness's NO-DATA path (family B boots standalone) now calls the
+     returned interpreter fn (pcall(r1[2])) -- previously the program
+     phase never ran and traces came back EMPTY. 5569e537: 248 steps to
+     the SAME honest stop (task.cancel nil-index).

@@ -29,7 +29,7 @@ OUT = os.path.join(REPO, 'work', 'trackb', 'v152')
 ASTBIN = os.path.join(REPO, 'bin', 'luau-ast')
 LUAU = os.path.join(REPO, 'bin', 'luau')
 
-AST_PATH = '/tmp/_v152_ast.json'
+AST_PATH = '/tmp/_v152_ast.json'  # legacy fixed path (kept for callers)
 
 DUMPER = r"""
 -- __DUMP: maker-arg serializer (Track B). Table ops + print only: the
@@ -147,15 +147,19 @@ def col(loc):
 
 
 def load_ast(chunk):
-    if os.path.exists(AST_PATH):
-        with open(AST_PATH) as f:
+    # per-chunk cache: the legacy fixed path returned a STALE AST for any
+    # chunk other than the one that populated it (bit the family-B round)
+    cache = '/tmp/_v152_ast_%s.json' % re.sub(r'[^A-Za-z0-9_.]', '_',
+                                              os.path.basename(str(chunk)))
+    if os.path.exists(cache):
+        with open(cache) as f:
             return json.load(f)
     r = subprocess.run([ASTBIN, chunk], capture_output=True)
     if r.returncode != 0:
         sys.exit('luau-ast failed: ' + r.stderr.decode()[:400])
-    with open(AST_PATH, 'wb') as f:
+    with open(cache, 'wb') as f:
         f.write(r.stdout)
-    return json.load(open(AST_PATH))
+    return json.load(open(cache))
 
 
 def find_hook_fns(root):

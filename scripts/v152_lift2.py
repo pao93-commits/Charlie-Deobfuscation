@@ -50,10 +50,12 @@ def parse_consts(path):
     return consts
 
 
-def pool_names_from_raw(rawpath, consts):
-    """tid -> 'S'|'E'|'J' via the __OFF lines (S=m-pool, E=D-pool, J=Q-pool)."""
-    d = json.load(open(os.path.join(OUT, 'bde0c0e312f47bbc_stream_plain.json')))
-    m, D, Q = d['m'], d['D'], d['Q']
+def pool_names_from_raw(rawpath, consts, steps):
+    """tid -> 'S'|'E'|'J' via the __OFF lines matched against the TRACE's own
+    runtime operands (m/D/Q per pc). S=m-pool, E=D-pool, J=Q-pool."""
+    tr_m = {pc: m for (_, pc, _, m, D, Q, f) in steps}
+    tr_D = {pc: D for (_, pc, _, m, D, Q, f) in steps}
+    tr_Q = {pc: Q for (_, pc, _, m, D, Q, f) in steps}
     offs = {}
     for ln in open(rawpath, errors='replace'):
         if ln.startswith('__OFF '):
@@ -61,9 +63,9 @@ def pool_names_from_raw(rawpath, consts):
             offs.setdefault(p[1], {})[int(p[2])] = float(p[3])
     names = {}
     for tid, kv in offs.items():
-        mh = sum(1 for k, v in kv.items() if k < len(m) and m[k] == v)
-        dh = sum(1 for k, v in kv.items() if k < len(D) and D[k] == v)
-        qh = sum(1 for k, v in kv.items() if k < len(Q) and Q[k] == v)
+        mh = sum(1 for k, v in kv.items() if tr_m.get(k) == v)
+        dh = sum(1 for k, v in kv.items() if tr_D.get(k) == v)
+        qh = sum(1 for k, v in kv.items() if tr_Q.get(k) == v)
         best = max(('S', mh), ('E', dh), ('J', qh), key=lambda t: t[1])
         names[tid] = best[0]
     return names
@@ -286,8 +288,40 @@ DISPATCH = {
 }
 
 
+def ensure_opsem(stem):
+    """Per-sample op semantics (loop0 = f97, loop1 = f46) via the interval-set
+    tree walk; builds <stem>_opsemB{0,1}.json if missing."""
+    p0 = os.path.join(OUT, stem + '_opsemB0.json')
+    p1 = os.path.join(OUT, stem + '_opsemB1.json')
+    if os.path.exists(p0) and os.path.exists(p1):
+        return
+    sys.path.insert(0, os.path.join(REPO, 'scripts'))
+    import v152_capture as VC  # noqa: E402
+    from v152_disasm import tree_set, while_loops_var  # noqa: E402
+    from v152_ops_ast import stats_of  # noqa: E402
+    WORK = os.environ.get('V15XWORK', os.path.join(REPO, 'work', 'v152'))
+    chunk = os.path.join(WORK, 'deob_out', stem + '_deob_chunk.lua')
+    src = open(chunk, 'rb').read().decode('latin-1')
+    root = VC.load_ast(chunk)
+    loops = while_loops_var(src, root, 'x')
+    for li, lp in enumerate(loops[:2]):
+        blk = lp.get('body')
+        body = blk.get('body') if isinstance(blk, dict) else (blk or [])
+        opmap = {}
+        for st in (body or [])[1:]:
+            if st.get('type') == 'AstStatIf':
+                for ranges, text in tree_set(src, st, [(0, 1 << 30)], 'x'):
+                    for a, b in ranges:
+                        for op in range(a, min(b, 400) + 1):
+                            opmap.setdefault(op, text)
+        json.dump({str(k): v for k, v in sorted(opmap.items())},
+                  open(os.path.join(OUT, stem + '_opsemB%d.json' % li), 'w'))
+        print('opsemB%d: %d ops' % (li, len(opmap)))
+
+
 def main():
     stem = sys.argv[1] if len(sys.argv) > 1 else 'bde0c0e312f47bbc'
+    ensure_opsem(stem)
     tpath = os.path.join(OUT, stem + '_progtrace.txt')
     cpath = os.path.join(OUT, stem + '_consts.jsonl')
     rawpath = os.path.join(OUT, stem + '_constdrive_raw.txt')
@@ -298,7 +332,7 @@ def main():
             steps.append((int(p[1]), int(p[2]), int(p[3]), int(p[4]),
                           int(p[5]), int(p[6]), int(p[7])))
     consts = parse_consts(cpath)
-    pool_of = pool_names_from_raw(rawpath, consts)
+    pool_of = pool_names_from_raw(rawpath, consts, steps)
     consts_named = {}
     for tid, kv in consts.items():
         nm = pool_of.get(tid, '?')
