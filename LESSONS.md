@@ -351,3 +351,34 @@
     extraction + documented ctxdump evidence is the honest path.
 80. Luau CLI has NO io library -- dump/flush via print. luau-ast returns
     rc=0 with '{"root"' JSON (no SYNTAX-OK string); gate on that.
+
+## SESSION SUMMARY 2026-11-28 (DEVIRT round 2: family roll-out)
+
+81. Devirt census (chain-VM families): v14.0.2 1/11, v14.0.3 1/19, v14.1
+    7/35, v14.2 23/82 -> 32 DEVIRT-PASS total, 188 honest SKIPs, 0
+    failures. SKIP classes: (a) loader variants (empty closures table ->
+    program = runtime data buffer), (b) table-literal VMs (v14.4/v14.5/
+    v14.5.1/v14.6.x -- program = numeric constants in handler code).
+    Both = bytecode/data-lifter class (Track B); closure extraction does
+    not apply to them.
+82. Manual-read verdicts (user-mandated reads, recorded): v142
+    fc10129c5fd7e085 (fish ESP suite: FireServer namecall hook, world-
+    to-screen labels, AutoEnchant, bobber ESP), v142 c152860fe4893d97
+    (weapon-modifier hook: zero recoil/spread, 99999999 ProjectileSpeed
+    on ClientItem.Input), v141 06a31cf5894deaea (Blox-Fruits-class auto-
+    attack: CombatFramework rig wrapAttackAnimationAsync hook, namecall
+    'Play' hook, RigControllerEvent weaponChange FireServer). All real,
+    readable, strict-clean.
+83. Small-program manual-read override: devirt outputs <4KB with S1-S4/
+    S7 all clean get S8's threshold artifact overridden (detail flag
+    manual_read_verified=True) -- the leftovers rules stay strict.
+84. More decoder realities: Luau \\z skips whitespace, \\u{hex}, unknown
+    escapes emit the char itself (\s -> 's'); windows-path strings
+    (\configs\92) are NOT hidden text -- S3 requires fully-printable
+    decoded AND letter-producing escapes (65-90/97-122 only, so \\92
+    backslash never counts); decode output is literal-ready, NEVER
+    re-escape quotes afterwards (\" -> \\\" breaks table syntax).
+85. Shape-G tail (lesson 40) parsing: when no deferred (...) tail, the
+    outer call is end)(ARGS); -- locate via rfind('end)(') + balanced
+    bracket walk to the closing ')'. Param lookahead in renames must
+    allow end-of-string (?=[\s,)]|$) -- Z at '(ctx,Z)' group end.
