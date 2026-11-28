@@ -1,0 +1,130 @@
+{
+ "sample": "loadstring9",
+ "chunk": "samples/attachments/loadstring9.txt",
+ "chunk_bytes": 595216,
+ "census": {
+  "total": 24,
+  "numfun": 0,
+  "namefun": 3,
+  "vals": 21
+ },
+ "classes": {
+  "SMALL": 2,
+  "VALUE_longstring": 2,
+  "VALUE_global": 11,
+  "VALUE_table": 2,
+  "VALUE_other": 5,
+  "VALUE_string": 1,
+  "VM_DECOMP": 1
+ },
+ "entries": [],
+ "value_entries": [
+  {
+   "kind": "name",
+   "key": "o",
+   "value_kind": "longstring"
+  },
+  {
+   "kind": "num",
+   "key": "97",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "109",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "59",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "116",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "93",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "24",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "37",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "d",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "67",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "94",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "104",
+   "value_kind": "other"
+  },
+  {
+   "kind": "name",
+   "key": "_",
+   "value_kind": "longstring"
+  },
+  {
+   "kind": "name",
+   "key": "S",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "64",
+   "value_kind": "other"
+  },
+  {
+   "kind": "name",
+   "key": "N",
+   "value_kind": "string"
+  },
+  {
+   "kind": "num",
+   "key": "31",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "114",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "41",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "10",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "70",
+   "value_kind": "global"
+  }
+ ],
+ "string_pool": "work/devirt15/attachments/loadstring9_strings.txt",
+ "string_pool_unique": 9
+}

@@ -1,0 +1,135 @@
+{
+ "sample": "radiant.lua",
+ "chunk": "samples/attachments/radiant.lua.txt",
+ "chunk_bytes": 1748610,
+ "census": {
+  "total": 24,
+  "numfun": 0,
+  "namefun": 2,
+  "vals": 22
+ },
+ "classes": {
+  "VALUE_global": 12,
+  "VALUE_table": 2,
+  "VALUE_longstring": 2,
+  "VALUE_other": 5,
+  "VALUE_string": 1,
+  "VM_DECOMP": 1,
+  "SMALL": 1
+ },
+ "entries": [],
+ "value_entries": [
+  {
+   "kind": "num",
+   "key": "117",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "U",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "65",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "62",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "B",
+   "value_kind": "longstring"
+  },
+  {
+   "kind": "num",
+   "key": "61",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "106",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "80",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "110",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "111",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "i",
+   "value_kind": "longstring"
+  },
+  {
+   "kind": "num",
+   "key": "27",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "J",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "121",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "44",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "19",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "120",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "119",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "11",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "4",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "2",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "P",
+   "value_kind": "string"
+  }
+ ],
+ "string_pool": "work/devirt15/attachments/radiant.lua_strings.txt",
+ "string_pool_unique": 1913
+}

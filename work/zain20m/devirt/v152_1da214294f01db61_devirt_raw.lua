@@ -1,0 +1,8 @@
+-- DEVIRTUALIZED PROGRAM (extracted from the Luraph v15.x VM chunk)
+-- sample: v152_1da214294f01db61
+-- source: chunk 96417B = VM machinery/dropped 148 fun entries
+--         + 0 program closures (kept below)
+-- VM slot tables (ctx[N]) resolve to the obfuscator runtime cells;
+-- identities documented in the sibling _manifest.json
+
+return {}

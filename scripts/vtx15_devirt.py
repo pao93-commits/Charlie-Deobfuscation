@@ -556,6 +556,22 @@ def devirt_chunk(chunk_path, outdir, stem=None):
         with open(out_path, 'w', encoding='latin-1') as f:
             f.write(text)
 
+    # program-evidence strings: natural-text strings pooled across the whole
+    # chunk (VM data pools carry the program's string constants)
+    import collections
+    pool = collections.Counter()
+    for e in entries:
+        for s in real_text_strings(e['val']):
+            pool[s] += 1
+    strpath = os.path.join(outdir, f'{stem}_strings.txt')
+    with open(strpath, 'w', encoding='latin-1') as f:
+        f.write(f'# program string pool extracted from {chunk_path}\n')
+        f.write(f'# {len(pool)} unique natural-text strings\n')
+        for s, cnt in pool.most_common():
+            f.write(f'{cnt}\t{s.decode("latin-1", "replace")}\n')
+    manifest['string_pool'] = strpath
+    manifest['string_pool_unique'] = len(pool)
+
     with open(os.path.join(outdir, f'{stem}_manifest.json'), 'w') as f:
         json.dump(manifest, f, indent=1, default=str)
     return out_path, manifest

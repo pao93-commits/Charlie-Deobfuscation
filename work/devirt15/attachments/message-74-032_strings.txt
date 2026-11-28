@@ -1,0 +1,6 @@
+# program string pool extracted from samples/attachments/message-74-032.txt
+# 4 unique natural-text strings
+1	8Ed.E
+1	GP>Ur
+1	MiEP5
+1	.aZd_

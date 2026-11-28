@@ -1,0 +1,199 @@
+{
+ "sample": "v152_0b474037e43cf434",
+ "chunk": "/home/z/my-project/Charlie-Deobfuscation/work/zain20m/deob_out/v152_0b474037e43cf434_deob_chunk.lua",
+ "chunk_bytes": 107785,
+ "census": {
+  "total": 57,
+  "numfun": 3,
+  "namefun": 28,
+  "vals": 26
+ },
+ "classes": {
+  "VM_HANDLER": 12,
+  "VALUE_global": 19,
+  "SMALL": 17,
+  "VALUE_table": 2,
+  "VALUE_other": 5,
+  "DECOY": 1,
+  "NESTED_VM": 1
+ },
+ "entries": [
+  {
+   "kind": "num",
+   "key": "72",
+   "class": "DECOY",
+   "features": {
+    "len": 320,
+    "dispatch": 0,
+    "cmps": 1,
+    "slots": 19,
+    "lcg": 2,
+    "instr": 0,
+    "apis": [],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "21",
+   "class": "NESTED_VM",
+   "features": {
+    "len": 95993,
+    "dispatch": 275,
+    "cmps": 578,
+    "slots": 808,
+    "lcg": 13,
+    "instr": 732,
+    "apis": [
+     "Color3",
+     "UDim",
+     "Vector3",
+     "Vector2",
+     "CFrame",
+     "string.format",
+     "table.insert",
+     "pcall",
+     "rawget",
+     "setmetatable"
+    ],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  }
+ ],
+ "value_entries": [
+  {
+   "kind": "num",
+   "key": "19",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "88",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "n",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "12",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "62",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "34",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "ZQ",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "87",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "56",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "17",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "71",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "8",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "89",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "83",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "49",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "100",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "127",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "55",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "101",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "40",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "98",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "30",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "0",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "jQ",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "9",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "27",
+   "value_kind": "global"
+  }
+ ],
+ "string_pool": "/home/z/my-project/Charlie-Deobfuscation/work/zain20m/devirt/v152_0b474037e43cf434_strings.txt",
+ "string_pool_unique": 0
+}

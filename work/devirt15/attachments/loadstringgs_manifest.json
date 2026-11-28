@@ -1,0 +1,74 @@
+{
+ "sample": "loadstringgs",
+ "chunk": "samples/attachments/loadstringgs.txt",
+ "chunk_bytes": 456574,
+ "census": {
+  "total": 13,
+  "numfun": 0,
+  "namefun": 3,
+  "vals": 10
+ },
+ "classes": {
+  "VALUE_global": 5,
+  "VALUE_other": 3,
+  "VALUE_table": 1,
+  "VM_DECOMP": 2,
+  "SMALL": 1,
+  "VALUE_string": 1
+ },
+ "entries": [],
+ "value_entries": [
+  {
+   "kind": "num",
+   "key": "50",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "110",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "92",
+   "value_kind": "other"
+  },
+  {
+   "kind": "name",
+   "key": "y",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "3",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "52",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "49",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "95",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "o",
+   "value_kind": "string"
+  },
+  {
+   "kind": "num",
+   "key": "111",
+   "value_kind": "other"
+  }
+ ],
+ "string_pool": "work/devirt15/attachments/loadstringgs_strings.txt",
+ "string_pool_unique": 704
+}

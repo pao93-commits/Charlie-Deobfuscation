@@ -577,5 +577,7 @@
    "key": "100",
    "value_kind": "other"
   }
- ]
+ ],
+ "string_pool": "/home/z/my-project/Charlie-Deobfuscation/work/zain20m/devirt/v150_b88d27811c408631_strings.txt",
+ "string_pool_unique": 170
 }
