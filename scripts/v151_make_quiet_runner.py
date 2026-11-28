@@ -129,7 +129,12 @@ S0.loadstring = qwrap(real_ls, "ls")
 S0.load = qwrap(real_load, "ld")
 for _, nm in ipairs({"Rect", "UDim", "UDim2", "Vector2", "Vector3", "Color3",
                      "CFrame", "NumberSequence", "ColorSequence",
-                     "NumberRange", "Random", "Region3", "TweenInfo"}) do
+                     "NumberRange", "Random", "Region3", "TweenInfo",
+                     "Instance", "DateTime", "Font", "Ray", "PhysicalProperties",
+                     "Faces", "Axes", "CatalogSearchParams", "FloatCurveKey",
+                     "Secret", "NumberRange", "Path2DControlPoint",
+                     "SharedTable", "RaycastParams", "OverlapParams",
+                     "TweenInfo", "DockWidgetPluginGuiInfo"}) do
     -- never override real Luau builtins (Random etc.); shim only missing types
     if S0[nm] == nil then
         -- type table: any member access yields a constructor (Rect.new, ...)
@@ -168,6 +173,27 @@ if %GAMESHIM% then
     S0.workspace = UNIVG
     S0.require = function(...) return UNIVG end
 end
+
+-- optional env-probe: log every missing global the chunk reads (V15X_ENVPROBE=1)
+if %ENVPROBE% then
+    -- Luau CLI globals are readonly: getfenv(1) already HAS a sandbox
+    -- metatable. REPLACING it breaks builtin resolution (pcall -> nil).
+    -- CHAIN it: log missing names, then defer to the original __index.
+    local _t, _p, _gm = type, print, getmetatable(S0)
+    local seen = {}
+    setmetatable(S0, { __index = function(t, k)
+        local v = nil
+        if _gm and _gm.__index then
+            if _t(_gm.__index) == "function" then v = _gm.__index(t, k)
+            else v = _gm.__index[k] end
+        end
+        if v == nil and _t(k) == "string" and not seen[k] then
+            seen[k] = true
+            _p("\x01ENVMISS\x01" .. k)
+        end
+        return v
+    end })
+end
 local SAMPLE = %SAMPLE%
 local f = real_ls(SAMPLE)
 if not f then
@@ -184,12 +210,14 @@ def main():
     raw = open(sample_path, "rb").read()
     lit = long_bracket(raw).decode("utf8", errors="surrogateescape")
     taskshim = "true" if os.environ.get("V15X_TASK_SHIM") == "1" else "false"
+    envprobe = "true" if os.environ.get("V15X_ENVPROBE") == "1" else "false"
     gameshim = "true" if os.environ.get("V15X_GAME_SHIM") == "1" else "false"
     os.makedirs(os.path.dirname(os.path.abspath(out_path)) or ".",
                 exist_ok=True)
     runner = (PRELUDE.replace("%SAMPLE%", lit)
               .replace("%TASKSHIM%", taskshim)
-              .replace("%GAMESHIM%", gameshim))
+              .replace("%GAMESHIM%", gameshim)
+              .replace("%ENVPROBE%", envprobe))
     with open(out_path, "w", encoding="utf8", errors="surrogateescape") as f:
         f.write(runner)
     print(f"WROTE {out_path} ({len(runner)} bytes, sample {len(raw)}B byte-identical)")
