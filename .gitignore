@@ -26,3 +26,5 @@ work/v148/runs/
 work/v149/runs/
 work/v150/gfl9ecc/
 work/v150/9ecc_standalone/output/
+.env
+.cred-helper.sh
