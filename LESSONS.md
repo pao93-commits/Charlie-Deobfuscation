@@ -495,3 +495,59 @@
      NO_REAL_CODE is the CORRECT S8 verdict for a VM-shell artifact, not a
      pipeline failure.  Real program strings only surface after the
      interpreter decrypts its pools at runtime.
+
+106. DUMP SERIALIZER ARRAY BASE: the JSON dump emits the Lua array part
+     1..n, but v15.x VM arrays (and Luau register tables) are 0-INDEXED --
+     plain_json[i] = array slot i+1. Every cross-dump comparison must
+     subtract 1. The dump table "id" fields restart per __DUMP call: ids
+     are NOT comparable across dump lines (use the weak-key __TID stable
+     ids from v152_probe2.py instead).
+107. The v15.2 interpreter contains TWO dispatch loops over the SAME
+     arrays: loop A (`local DI=h[w];`, the loader VM) and loop B
+     (`local x,b=h[w];`, gated by `if f==97` -- the program VM with its
+     own opcode space). Op 73 (`f=D[w]; w=m[w]+1; break`) = the
+     continuation switch between them. The maker chain =
+     [21]=function(T,D,D,h,x,J,J,u,Q,Q,S,E,E,E,m,b,w,R) ->
+     function(W,O,z) -> interpreter; param16 b = the VM selector
+     (74 = loop A, 97 = loop B); U = table.create(param17 w).
+108. THE DECRYPTOR-ARM COVERS [80,inf): the dispatch tree resolves
+     op-78's arm as DI==78 UNION DI>=80 -- EVERY opcode value >= 80
+     executes the block decryptor body. The stream is therefore mostly
+     DECRYPTOR JUNK: 7186 of 9046 slots (bde0c0e3) = padding whose
+     h-values are >= 80; the real program = the ~1800 slots with
+     h < 80. Junk slots are jumped over by the real control flow and
+     must be EXCLUDED, not lifted.
+109. STATIC DECRYPTION IS COMPLETE AND VERIFIED (bde0c0e3): the op-78
+     at slot 16 decrypts slots 85..9041 in ONE call (seed 14673738,
+     K=85, count=8957, X=3712633891, TI=1183882980 -- both key regs
+     CONSTANT through the whole executed prefix). Python replay of the
+     mix chain reproduces the runtime decryption 8951/8957 byte-exact;
+     the 6 diffs = the runtime self-rewrites (h[w]=20 NOPs at executed
+     decryptor slots + op-14 self-decrypts). THE TRUE STREAM = the
+     pre-run maker dump for slots 1..84 + the chain replay for 85+.
+110. CONSTANT-POOL DECRYPTION VERIFIED 20/20: the data-decryptor ops
+     (17/74/64) replay statically: cell = u5[si] ^ K_cell (toggle per
+     call), off = cell+1, len = offset-128 varint, data ^= seed*16843009
+     (4-wide) + seed (tail). ALL 20 executed calls' regions land exactly
+     inside the runtime-decrypted diff ranges. The u[4] constant buffer
+     = full_vmdbuf[2003:144950] (anchor-match; the SEMANTICS 5399 figure
+     was wrong). For slots >= 85 the TRUE operands come from the replay,
+     never the post-run dump (self-rewrites m[w]=79/112 corrupt it).
+111. THE CONSTANTS ARE LAZY: u[6] = {__index=fn} metatable; the W cells
+     = {[4]=pool,[6]=key}; pool[index] decodes ON DEMAND through
+     T:CQ(D,E,S) -> T:TQ(...) -- a ~60-sub-decoder state machine over
+     the decrypted regions. Transcribing TQ + callees = the remaining
+     step to the actual string/number constant VALUES (the decrypted
+     regions alone = further-encoded records, not plaintext).
+112. ZAIN20M v15.x = A DIFFERENT OBFUSCATOR BUILD of the same VM family:
+     same mix algorithm (536870911) but op-18 = the block decryptor,
+     cell-XOR constant 99715046 (vs 221202151), names x/o/_/u/t/J/a_
+     (vs h/m/D/Q/U/w/DI), head without `s,U=b==74,c(w)`. The pipeline
+     must be STRUCTURAL: fingerprint the decryptor arms by the mix
+     constant, extract names/indices from the matched arm text, and
+     read the cell-XOR constant out of the data-decryptor arm. Hardcoded
+     bde0c0e3 patterns match NOTHING in these chunks.
+113. Per-sample probe -> replay -> consts pipeline = tb_batch.sh
+     (V15XWORK/V15XOUT env). bde0c0e3 = the validated reference; every
+     other v15.x sample needs the structural generalization (lesson 112)
+     before the batch runs clean.

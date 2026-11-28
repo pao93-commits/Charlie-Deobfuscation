@@ -224,3 +224,34 @@ further -- i.e. an environment that answers the program's probes past the
 task.cancel boundary (the ancestor pipeline's unsolved Path2D-class blocker).
 The honest Track B v15.x deliverable = full VM spec + deterministic trace +
 arrays + init-phase lift (all committed here).
+
+## UPDATE 2026-11-28 (late session): STATIC DECRYPTION LAYER COMPLETE
+
+Corrections to the facts above (superseded):
+- The u[4] constant buffer = full_vmdbuf[2003:144950] (NOT 5399).
+- "Decrypted region = pcs 3..148" was WRONG: the op-78 at slot 16
+  decrypts slots 85..9041 in ONE call; post-run FULL0 arrays = the
+  fully decrypted stream (minus the ~6 runtime self-rewrites). The
+  old M29-vs-FULL0 "mutation ranges" compared DIFFERENT protos' arrays.
+- Op-78's arm covers DI==78 UNION DI>=80: every h >= 80 = the block
+  decryptor body = the junk-padding layer (7186/9046 slots). The real
+  program = the ~1800 slots with h < 80.
+- The interpreter = TWO VMs: loop A (DI, loader) + loop B (x, gated by
+  f==97, the program VM). Op 73 = the continuation switch. Proto VMs =
+  the maker's b arg (74 = A, 97 = B). The maker T[21] = exposed to the
+  program as a callable slot (closure creation).
+
+Verified pipeline (scripts):
+  v152_probe2.py  -- per-step decryptor probes, stable weak-key tids,
+                     ref-expanding serializer, decryptor windows, the
+                     middle-maker (W,O,z) pool dump
+  tb_replay.py    -- op-78 chain replay, 8951/8957 byte-exact vs runtime
+  v152_disasm.py  -- interval-SET dual-tree disassembler (76 VM-A +
+                     258 VM-B arms), junk census
+  v152_consts.py  -- data-decryptor static replay, 20/20 executed calls
+                     byte-verified inside the runtime-decrypted ranges
+
+Remaining to real code: (1) TQ constant-record transcription (lesson
+111), (2) the structural generalization for the zain20m build (lesson
+112), (3) the lifter rendering the ~1800 real instructions as Lua per
+proto (the op semantics = the 76 VM-A arms, all readable).

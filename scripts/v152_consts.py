@@ -17,7 +17,7 @@ import json
 import os
 import sys
 
-OUT = '/home/z/my-project/Charlie-Deobfuscation/work/trackb/v152'
+OUT = os.environ.get('V15XOUT', '/home/z/my-project/Charlie-Deobfuscation/work/trackb/v152')
 M29K = 536870911
 MASK32 = 0xFFFFFFFF
 XOR_K = 221202151
@@ -104,12 +104,12 @@ def load_true_stream(stem):
 
 def main():
     stem = sys.argv[1] if len(sys.argv) > 1 else 'bde0c0e312f47bbc'
+    WORKDIR = os.environ.get('V15XWORK', '/home/z/my-project/Charlie-Deobfuscation/work/v152')
     dumps, h, mtrue, Dtrue, Qtrue = load_true_stream(stem)
     m29 = dumps['M29']
     u = m29[7]
     u5 = u['arr'][4]['arr']
-    hexfile = ('/home/z/my-project/Charlie-Deobfuscation/work/v152/runs/'
-               + stem + '_vmbuf_1_1.hex')
+    hexfile = os.path.join(WORKDIR, 'runs', stem + '_vmbuf_1_1.hex')
     full = bytes.fromhex(open(hexfile).read().strip())
     # align u[4] against the post-run dump (anchor match): offset 2000
     post0 = bytes.fromhex(dumps['FULL0'][7]['arr'][3]['hex'])
@@ -134,8 +134,7 @@ def main():
     OP74ARM = 'local hI=w;if DI>=73'
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import v152_disasm as VD
-    chunk = ('/home/z/my-project/Charlie-Deobfuscation/work/v152/deob_out/'
-             + stem + '_deob_chunk.lua')
+    chunk = os.path.join(WORKDIR, 'deob_out', stem + '_deob_chunk.lua')
     src = open(chunk, 'rb').read().decode('latin-1')
     root = json.load(open('/tmp/_v152_ast.json'))
     armsA = VD.extract_tree(src, root, 'DI')

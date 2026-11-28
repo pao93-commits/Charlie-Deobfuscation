@@ -25,8 +25,8 @@ import longbracket as LB  # noqa: E402
 import v151_boot_check as BOOT  # noqa: E402
 import v152_capture as VC  # noqa: E402
 
-OUT = VC.OUT
-WORK = VC.WORK
+OUT = os.environ.get('V15XOUT', VC.OUT)
+WORK = os.environ.get('V15XWORK', VC.WORK)
 
 DUMPER2 = r"""
 -- stable table identity (weak keys: no GC interference)

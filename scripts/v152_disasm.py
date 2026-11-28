@@ -23,8 +23,8 @@ sys.path.insert(0, os.path.join(REPO, 'scripts'))
 import v152_capture as VC  # noqa: E402
 from v152_ops_ast import di_cond, stats_of, loc_of, slice_stats  # noqa: E402
 
-WORK = VC.WORK
-OUT = VC.OUT
+WORK = os.environ.get('V15XWORK', VC.WORK)
+OUT = os.environ.get('V15XOUT', VC.OUT)
 ASTBIN = VC.ASTBIN
 AST_PATH = '/tmp/_v152_ast.json'
 
