@@ -1,0 +1,103 @@
+{
+ "total": 19,
+ "pass": 1,
+ "results": [
+  {
+   "stem": "003723842fc26791",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "1e5f4519ec756219",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "2385cb8d71ed0894",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "3969b7a73ee11cf4",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "43bce581c7d5b909",
+   "vm_bytes": 69945,
+   "chunk_bytes": 190462,
+   "n_closures": 2,
+   "keys_idx": null,
+   "closures_shape_ok": true,
+   "closure_bytes": 796,
+   "devirt": "work/devirt/v140_3/43bce581c7d5b909_devirt.lua",
+   "devirt_bytes": 1774,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S6_vm_dispatch",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 0,
+    "S6_vm_dispatch": 1,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 2,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "572f6b7e225feba7",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "5934890ff1b486d2",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "636ef1e9a51ba171",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "6666a101019f8de9",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "7b01a4b1c00e2897",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "7b20471245672e70",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "7c6c1049d38ede39",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "864ef44684fe3a72",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "9607d0da83cf5df0",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "bf01b71176c22efe",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "d360e6a791398e2f",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "e079018d6584dddb",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "ec6018987beeee70",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "ed5a3266fbcabcce",
+   "verdict": "SKIP:no-closures-table"
+  }
+ ]
+}

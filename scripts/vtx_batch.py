@@ -84,6 +84,12 @@ def process_one(chunk, outdir):
                                            and res['closures_shape_ok']
                                            and aud['verdict'].startswith('STRICT-PASS')) \
             else 'DEVIRT-FAIL'
+    except vtx.ErrNoOuterCall as e:
+        tail = text[-40:].replace('\n', ' ')
+        if '}):' in tail:
+            res['verdict'] = 'SKIP:table-literal-VM (data-driven; bytecode-lifter class)'
+        else:
+            res['verdict'] = 'ERROR:structure-unparsed tail=' + tail
     except Exception as e:
         res['verdict'] = 'ERROR:' + repr(e)[:150]
     return res

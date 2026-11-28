@@ -29,6 +29,9 @@ BIN = os.path.join(REPO, 'bin')
 
 # ------------------------------------------------------------ byte utils
 
+class ErrNoOuterCall(ValueError):
+    pass
+
 def skip_string(b, i):
     """b[i] is a quote; return index just past the closing quote."""
     q = b[i]
@@ -131,6 +134,39 @@ def parse_chunk(text):
     # strip trailing (...); deferred call -- find the LAST top-level call
     # boundary: the argument list of the middle call ends with '})(' + '(...);'
     m = re.search(rb'\}\)\((\(\.\.\.\)|\.\.\.)\)\s*;\s*$', b)
+    if not m:
+        # shape-G fallback (lesson 40): no deferred (...) tail -- the outer
+        # call is  end)(ARGS);  with args possibly ending in ',...'
+        endidx = b.rfind(b'end)(')
+        if endidx >= 0:
+            pos = endidx + 4
+            depth = 0
+            i = pos
+            n = len(b)
+            close = None
+            while i < n:
+                c = b[i:i+1]
+                if c in (b'"', b"'"):
+                    i = skip_string(b, i); continue
+                if c == b'[' and re.match(rb'\[(=*)\[', b[i:i+64]):
+                    i = skip_lbracket(b, i); continue
+                if c == b'-' and b[i:i+2] == b'--':
+                    j = b.find(b'\n', i)
+                    i = (j + 1) if j >= 0 else n
+                    continue
+                if c in (b'(', b'{', b'['):
+                    depth += 1
+                elif c in (b')', b'}', b']'):
+                    depth -= 1
+                    if depth == 0:
+                        close = i
+                        break
+                i += 1
+            if close is not None:
+                args = split_args(b[pos:close + 1])
+                return {'vm_body': b[:endidx + 3].decode('latin-1'),
+                        'args': [a.decode('latin-1') for a in args]}
+        raise ErrNoOuterCall('tail (...); not found')
     # find the '(' that opens the middle-call arg list: scan back from tail
     # the middle call arg list starts after  end)(
     endidx = b.rfind(b'end)(', 0, m.start())
