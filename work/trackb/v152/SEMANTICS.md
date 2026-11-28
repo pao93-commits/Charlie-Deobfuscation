@@ -52,28 +52,40 @@ Runtime-verified maker args (M29 dump):
 - 4 parallel instruction arrays: h (opcode), m, D, Q. Blocks are ENCRYPTED;
   transformer ops decrypt IN PLACE and self-rewrite.
 
-## Stdlib slot map (numeric keys of the VM table)
+## Stdlib slot map (outer VM table, depth-1 parse -- VERIFIED)
 
-0=h(handler) 1=Q(handler) 2=D(handler) 3=R(handler) 4=N(handler) 5=w(handler)
-6=T(handler) 7,14,21,38,43,58,72,77,81,112,124=function(handlers) 8=r 9=t
-11=tostring 12=string.char 15=Vector2.new 16=string.gmatch 17=rawset
-18=coroutine.status 19=buffer.writef32 20=table.concat 22=string.unpack
-26=buffer.tostring 27=coroutine.isyieldable 29=vector.create 30=string.gsub
-32=Rect.new 33=string.rep 34=Vector3.new 35=ipairs 40=buffer.fill
-42=buffer.writestring 44=next 45=buffer.len 47=string.format
-49=buffer.fromstring 50=buffer.readu16 52=buffer.readf32 54=buffer.readi32
-55=typeof 56=pcall 57=string.find 60=rawget 61=buffer.readbits
-62=coroutine.running 63=coroutine.create 65=error 66=string.match
-68=getmetatable 69=coroutine.close 71=buffer.writeu16 73=bit32.bxor
-74=setmetatable 78=buffer.readstring 79=table.move 80=bit32.band 81=fn
-82=UDim.new 83=type 84=pairs 85=buffer.create 86=buffer.writef64
-87=coroutine.resume 88=coroutine.wrap 89=bit32.bnot 91=bit32.countlz
-92=tonumber 95=buffer.readi16 96=assert 98=bit32.bor 99=table.insert
-100=buffer.writeu8 101=string.sub 102=table.clear 103=buffer.copy
-105=buffer.readu32 106=xpcall 107=unpack 108=bit32.lrotate 110=coroutine.yield
-111=bit32.lshift 115=m(handler) 117=table.create 119=select 120=buffer.writebits
-121=bit32.rrotate 122=buffer.writei32 123=string.byte 125=string.pack
-126=bit32.countrz 127=UDim2.new
+0=buffer.readu8 1=buffer.readi8 2=bit32.rshift 3=buffer.readf64
+4=buffer.writeu32 5=Color3.new 6=buffer.writei8 7=fn(handler) 8=buffer.writei16
+9=table.pack 11=tostring 12=string.char 14=fn 15=Vector2.new 16=string.gmatch
+17=rawset 18=coroutine.status 19=buffer.writef32 20=table.concat 21=fn
+22=string.unpack 26=buffer.tostring 27=coroutine.isyieldable 29=vector.create
+30=string.gsub 32=Rect.new 33=string.rep 34=Vector3.new 35=ipairs 38=fn
+40=buffer.fill 42=buffer.writestring 43=fn 44=next 45=buffer.len
+47=string.format 49=buffer.fromstring 50=buffer.readu16 52=buffer.readf32
+54=buffer.readi32 55=typeof 56=pcall 57=string.find 58=fn 60=rawget
+61=buffer.readbits 62=coroutine.running 63=coroutine.create 65=error
+66=string.match 68=getmetatable 69=coroutine.close 71=buffer.writeu16
+73=bit32.bxor 74=setmetatable 77=fn 78=buffer.readstring 79=table.move
+80=bit32.band 81=fn 82=UDim.new 83=type 84=pairs 85=buffer.create
+86=buffer.writef64 87=coroutine.resume 88=coroutine.wrap 89=bit32.bnot
+91=bit32.countlz 92=tonumber 95=buffer.readi16 96=assert 98=bit32.bor
+99=table.insert 100=buffer.writeu8 101=string.sub 102=table.clear
+103=buffer.copy 105=buffer.readu32 106=xpcall 107=unpack 108=bit32.lrotate
+110=coroutine.yield 111=bit32.lshift 112=fn 115=(0) 117=table.create
+119=select 120=buffer.writebits 121=bit32.rrotate 122=buffer.writei32
+123=string.byte 124=fn 125=string.pack 126=bit32.countrz 127=UDim2.new
+
+IMPORTANT: a naive regex over the chunk text picks up NESTED table literals
+(handlers return {[1]=..., [2]=...} slot tables -- e.g. [2]=bit32.rshift at
+offset 94826) and produces a WRONG map. Only the depth-1 parse of the outer
+setmetatable({...},{}) constructor is authoritative.
+
+With this map the interpreter aliases resolve byte-consistently:
+p = bit32.rshift, o = bit32.lshift, I = bit32.band, l = bit32.bxor,
+q = buffer.readu8, Y = buffer.readu32, j = buffer.writeu32, L = buffer.writeu8.
+The constant decryptor (ops 64/17/74) decrypts a region OF THE DATA BUFFER
+(u[4]) 4 bytes at a time via writeu32(bxor(readu32(...), key)) with
+key = seed * 16843009 (01010101h repeat), tail bytes via writeu8.
 
 ## Opcode semantics (main interpreter, DI=h[w], all byte-verified)
 
@@ -196,3 +208,19 @@ per instruction: m[K]^=band(N,127); D[K]^=bits7; Q[K]^=bits14; h[K]^=bits21
 - v152_resolve.py / v152_analyze.py: dump graph resolution + census.
 - v152_lift.py: trace-driven statement lift (init-phase artifact:
   bde0c0e312f47bbc_lifted.lua).
+
+## DECRYPTION CHAIN BOUNDARY (established this session)
+
+The block-decryption chain is EXECUTION-DRIVEN: each block decryptor (ops
+57/76/78) decrypts the NEXT Q[w] instructions; the next decryptor sits
+INSIDE the newly decrypted block. Beyond the runtime stop (pc 148 in the
+ground truth), the next decryptor is still encrypted and its location is
+unknowable statically. Static replay of the mix (now fully specified:
+seed = bxor(D[w], band(bxor(TI, band(rshift(TI,29),7)), 536870911)) for op
+76, X-variant for op 78, m[w] for op 57; N-mix as above; per-instruction
+slices bits 0/7/14/21 via band(rshift(N,k),127)) can re-verify the executed
+blocks but CANNOT cross the stop. Decrypting further requires executing
+further -- i.e. an environment that answers the program's probes past the
+task.cancel boundary (the ancestor pipeline's unsolved Path2D-class blocker).
+The honest Track B v15.x deliverable = full VM spec + deterministic trace +
+arrays + init-phase lift (all committed here).

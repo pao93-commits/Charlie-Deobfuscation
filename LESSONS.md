@@ -433,3 +433,27 @@
     output and file reads). The files on disk are byte-correct (hexdump-
     verified). For any load-bearing op body, verify via Python byte counts,
     never by eyeballing rendered text.
+
+97. SLOT-MAP CONTAMINATION: a regex over the whole chunk finds [k]=stdlib
+    assignments INSIDE nested handler-returned tables ({[2]=bit32.rshift,...}
+    at offset 94826) and yields a WRONG outer slot map. Only the depth-1
+    parse of the outer setmetatable({...},{}) constructor entries is
+    authoritative (scripts must split entries at brace depth 1). Corrected
+    map: T[0]=buffer.readu8, T[2]=bit32.rshift, T[4]=buffer.writeu32,
+    T[9]=table.pack, T[115]=(0) -- the earlier map wrongly showed handlers.
+98. With the corrected map, every interpreter alias is byte-consistent:
+    p=rshift, o=lshift, I=band, l=bxor, q=readu8, Y=readu32, j=writeu32,
+    L=writeu8. The op-76 key = bxor(D[w], band(bxor(TI, band(rshift(TI,29),
+    7)), 536870911)); the mix = band(bxor(N,shl(N,13)),536870911) /
+    bxor(N,rshift(N,13)) / band(bxor(N,shl(N,14)),536870911); instruction
+    slices = band(rshift(N,0/7/14/21),127) -> m/D/Q/h.
+99. The constant decryptor (ops 64/17/74) decrypts THE DATA BUFFER (u[4]):
+    varint length at offset D[w] (bxor 221202151), then 4-byte-wide
+    writeu32(bxor(readu32(buf,pos), seed*16843009)) + writeu8 tail. The
+    constant pool = decrypted buffer regions, materialized lazily.
+100. DECRYPTION CHAIN IS EXECUTION-DRIVEN: block decryptors decrypt the NEXT
+     Q[w] instructions; the NEXT decryptor lives inside the decrypted block.
+     Past the honest runtime stop, the next decryptor is encrypted and
+     statically unreachable -- static replay cannot cross the stop. The
+     boundary is the environment, not the tooling: full VM spec + trace +
+     arrays + init lift are the honest Track B v15.x deliverable.
