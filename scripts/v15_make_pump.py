@@ -17,7 +17,7 @@ import json
 import os
 import sys
 
-PRELUDE = "/tmp/charlie/work/v150/js_prelude.luau"
+PRELUDE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'work', 'v150', 'js_prelude.luau')
 
 
 def item_frags(lines, tbl):
@@ -62,6 +62,11 @@ def main():
         return "\n".join(parts)
     table_src = verbatim(t0)
     meta_src = verbatim(meta) if meta is not None and meta.get("type") == "AstExprTable" else None
+    # per-sample VM entry: the tail calls setmetatable(T,{}):ENTRY(...)
+    import re as _re
+    tail_txt = "\n".join(lines[-3:])
+    _m = _re.search(r'\}\s*,\s*\{\s*\}\s*\):\s*(\w+)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)', tail_txt)
+    entry_name = _m.group(1) if _m else "cO"
 
     S = []
     sa = S.append
@@ -163,7 +168,7 @@ M[22] = real22
     sa("""
 local __NAMES = {}
 for k, val in pairs(M) do
-  if type(k) == 'string' and type(val) == 'function' and k ~= 'X' and k ~= 'cO' and k ~= 'F0' and k ~= 'w0' and k ~= 'j0' then
+  if type(k) == 'string' and type(val) == 'function' and k ~= __ENTRY then
     __NAMES[k] = true
   end
 end
@@ -269,7 +274,16 @@ end
 print('\\0BOOT-START\\0')
 __CAP.SCRIPT_KEY = 'DEOB-KEY'
 __CAP.EXECUTING = nil
-local ok, payload = pcall(function() return M:cO() end)
+local __ENTRY = nil
+for k, val in pairs(M) do
+  if type(k) == 'string' and type(val) == 'function' then
+    -- the entry is the string-keyed function the sample tail calls
+    __ENTRY = __ENTRY or k
+  end
+end
+-- prefer the real entry detected from the sample tail at gen time
+__ENTRY = %ENTRYNAME%
+local ok, payload = pcall(function() return M[__ENTRY](M) end)
 print('\\0C done\\0 ok=' .. tostring(ok) .. ' payload=' .. __ser(payload) .. ' calls=' .. __CAPN)
 if ok and type(payload) == 'function' then
   local pok, perr = pcall(payload)
@@ -291,6 +305,7 @@ print('\\0BOOT-DONE\\0')
         src = src.replace("__INJECT_JSON__", inj_lua)
     else:
         src = src.replace("__INJECT_JSON__", "nil")
+    src = src.replace("%ENTRYNAME%", '"' + entry_name + '"')
 
     prelude = open(PRELUDE, encoding="latin1").read()
     prelude = prelude.replace(
