@@ -20,9 +20,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 32,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 32
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -90,9 +90,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 34,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 34
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -160,9 +160,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 35,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 35
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -230,9 +230,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 48,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 48
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -300,9 +300,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 34,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 34
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -371,9 +371,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -432,9 +432,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -496,9 +496,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 32,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 32
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -566,9 +566,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 18,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 18
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -636,9 +636,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 25,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 25
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -706,9 +706,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 37,
+     "score": 12,
      "detail": {
-      "hidden_ascii_strings": 37
+      "hidden_ascii_strings": 12
      }
     },
     "S4_single_letter": {
@@ -782,9 +782,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -846,9 +846,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -909,9 +909,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -979,9 +979,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -1046,9 +1046,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -1117,9 +1117,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -1180,9 +1180,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -1243,9 +1243,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -1310,9 +1310,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -1446,9 +1446,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -1512,9 +1512,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -1579,9 +1579,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -1645,9 +1645,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -1711,9 +1711,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -1778,9 +1778,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -1842,9 +1842,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 15,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 15
      }
     },
     "S4_single_letter": {
@@ -1910,9 +1910,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -1977,9 +1977,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -2049,9 +2049,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -2120,9 +2120,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -2185,9 +2185,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 33,
+     "score": 30,
      "detail": {
-      "hidden_ascii_strings": 33
+      "hidden_ascii_strings": 30
      }
     },
     "S4_single_letter": {
@@ -2256,9 +2256,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -2322,9 +2322,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -2392,9 +2392,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -2457,9 +2457,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -2521,9 +2521,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 15,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 15
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -2591,9 +2591,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -2720,9 +2720,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -2783,9 +2783,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -2846,9 +2846,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 15,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 15
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -2981,9 +2981,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -3045,9 +3045,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -3114,9 +3114,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -3178,9 +3178,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -3241,9 +3241,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 39,
+     "score": 13,
      "detail": {
-      "hidden_ascii_strings": 39
+      "hidden_ascii_strings": 13
      }
     },
     "S4_single_letter": {
@@ -3311,9 +3311,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -3374,9 +3374,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -3436,9 +3436,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -3500,9 +3500,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -3567,9 +3567,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 315,
+     "score": 127,
      "detail": {
-      "hidden_ascii_strings": 315
+      "hidden_ascii_strings": 127
      }
     },
     "S4_single_letter": {
@@ -3637,9 +3637,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -3703,9 +3703,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -3770,9 +3770,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -3833,9 +3833,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 315,
+     "score": 127,
      "detail": {
-      "hidden_ascii_strings": 315
+      "hidden_ascii_strings": 127
      }
     },
     "S4_single_letter": {
@@ -3903,9 +3903,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -3966,9 +3966,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -4031,9 +4031,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -4100,9 +4100,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 78,
+     "score": 21,
      "detail": {
-      "hidden_ascii_strings": 78
+      "hidden_ascii_strings": 21
      }
     },
     "S4_single_letter": {
@@ -4170,9 +4170,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -4231,9 +4231,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -4298,9 +4298,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -4371,9 +4371,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -4434,9 +4434,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 131,
+     "score": 43,
      "detail": {
-      "hidden_ascii_strings": 131
+      "hidden_ascii_strings": 43
      }
     },
     "S4_single_letter": {
@@ -4504,9 +4504,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -4567,9 +4567,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 406,
+     "score": 114,
      "detail": {
-      "hidden_ascii_strings": 406
+      "hidden_ascii_strings": 114
      }
     },
     "S4_single_letter": {
@@ -4637,9 +4637,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -4700,9 +4700,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -4770,9 +4770,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -4836,9 +4836,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -4899,9 +4899,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -4964,9 +4964,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -5032,9 +5032,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -5097,9 +5097,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -5165,9 +5165,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -5230,9 +5230,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -5296,9 +5296,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -5362,9 +5362,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 126,
+     "score": 56,
      "detail": {
-      "hidden_ascii_strings": 126
+      "hidden_ascii_strings": 56
      }
     },
     "S4_single_letter": {
@@ -5433,9 +5433,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -5496,9 +5496,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 34,
+     "score": 11,
      "detail": {
-      "hidden_ascii_strings": 34
+      "hidden_ascii_strings": 11
      }
     },
     "S4_single_letter": {
@@ -5566,9 +5566,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -5631,9 +5631,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -5698,9 +5698,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 51,
+     "score": 14,
      "detail": {
-      "hidden_ascii_strings": 51
+      "hidden_ascii_strings": 14
      }
     },
     "S4_single_letter": {
@@ -5768,9 +5768,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -5831,9 +5831,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 126,
+     "score": 56,
      "detail": {
-      "hidden_ascii_strings": 126
+      "hidden_ascii_strings": 56
      }
     },
     "S4_single_letter": {
@@ -5902,9 +5902,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -5965,9 +5965,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -6033,9 +6033,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -6098,9 +6098,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -6165,9 +6165,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -6229,9 +6229,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -6297,9 +6297,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 96,
+     "score": 42,
      "detail": {
-      "hidden_ascii_strings": 96
+      "hidden_ascii_strings": 42
      }
     },
     "S4_single_letter": {
@@ -6367,9 +6367,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -6435,9 +6435,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -6499,9 +6499,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -6564,9 +6564,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -6628,9 +6628,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -6761,9 +6761,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -6830,9 +6830,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -6894,9 +6894,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -6962,9 +6962,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -7025,9 +7025,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -7088,9 +7088,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 25,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 25
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -7158,9 +7158,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -7223,9 +7223,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -7286,9 +7286,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -7349,9 +7349,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -7477,9 +7477,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 406,
+     "score": 114,
      "detail": {
-      "hidden_ascii_strings": 406
+      "hidden_ascii_strings": 114
      }
     },
     "S4_single_letter": {
@@ -7547,9 +7547,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -7610,9 +7610,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -7673,9 +7673,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 136,
+     "score": 42,
      "detail": {
-      "hidden_ascii_strings": 136
+      "hidden_ascii_strings": 42
      }
     },
     "S4_single_letter": {
@@ -7744,9 +7744,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 39,
+     "score": 31,
      "detail": {
-      "hidden_ascii_strings": 39
+      "hidden_ascii_strings": 31
      }
     },
     "S4_single_letter": {
@@ -7815,9 +7815,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -7883,9 +7883,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -7946,9 +7946,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -8079,9 +8079,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -8142,9 +8142,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -8187,7 +8187,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 165279
    },
    "a19f68c693abf801_deob_pretty.lua": {
@@ -8207,9 +8207,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -8250,7 +8250,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S3_escaped_ascii+S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
     "bytes": 36642
    },
    "a2399a3dc04c948e_deob_pretty.lua": {
@@ -8270,9 +8270,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -8333,9 +8333,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -8396,9 +8396,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 406,
+     "score": 114,
      "detail": {
-      "hidden_ascii_strings": 406
+      "hidden_ascii_strings": 114
      }
     },
     "S4_single_letter": {
@@ -8466,9 +8466,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -8593,9 +8593,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 170,
+     "score": 154,
      "detail": {
-      "hidden_ascii_strings": 170
+      "hidden_ascii_strings": 154
      }
     },
     "S4_single_letter": {
@@ -8726,9 +8726,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -8853,9 +8853,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -8921,9 +8921,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 479,
+     "score": 184,
      "detail": {
-      "hidden_ascii_strings": 479
+      "hidden_ascii_strings": 184
      }
     },
     "S4_single_letter": {
@@ -8991,9 +8991,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -9056,9 +9056,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 25,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 25
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -9126,9 +9126,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -9189,9 +9189,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 251,
+     "score": 77,
      "detail": {
-      "hidden_ascii_strings": 251
+      "hidden_ascii_strings": 77
      }
     },
     "S4_single_letter": {
@@ -9259,9 +9259,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -9325,9 +9325,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -9392,9 +9392,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -9521,9 +9521,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -9584,9 +9584,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -9706,9 +9706,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -9773,9 +9773,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -9807,7 +9807,7 @@
      }
     },
     "S8_vm_only_real_code": {
-     "score": 1,
+     "score": 0,
      "detail": {
       "readable_strings_8plus": 2,
       "sample_strings": [
@@ -9818,7 +9818,7 @@
       "roblox_api_refs": 8
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 674036
    }
   }
@@ -9844,9 +9844,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -9910,9 +9910,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -10106,9 +10106,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -10173,9 +10173,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -10217,7 +10217,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 157916
    },
    "01acf7548bbc9ffd_deob_pretty.lua": {
@@ -10237,9 +10237,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -10365,9 +10365,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -10497,9 +10497,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -10562,9 +10562,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -10628,9 +10628,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -10672,7 +10672,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 191678
    },
    "029c8053af2d1f87_deob_pretty.lua": {
@@ -10755,9 +10755,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 19,
+     "score": 15,
      "detail": {
-      "hidden_ascii_strings": 19
+      "hidden_ascii_strings": 15
      }
     },
     "S4_single_letter": {
@@ -10826,9 +10826,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -10892,9 +10892,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -10958,9 +10958,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -11089,9 +11089,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -11152,9 +11152,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 16,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 16
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -11222,9 +11222,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -11287,9 +11287,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -11351,9 +11351,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -11414,9 +11414,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -11480,9 +11480,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -11545,9 +11545,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -11608,9 +11608,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -11677,9 +11677,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -11745,9 +11745,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -11809,9 +11809,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -11875,9 +11875,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -12127,9 +12127,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 151,
+     "score": 96,
      "detail": {
-      "hidden_ascii_strings": 151
+      "hidden_ascii_strings": 96
      }
     },
     "S4_single_letter": {
@@ -12198,9 +12198,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -12705,9 +12705,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -12770,9 +12770,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -12901,9 +12901,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -12966,9 +12966,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -13031,9 +13031,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -13076,7 +13076,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 149933
    },
    "67d1c85ea45fa4a7_deob_pretty.lua": {
@@ -13096,9 +13096,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -13163,9 +13163,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -13233,9 +13233,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -13297,9 +13297,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -13363,9 +13363,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -13428,9 +13428,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -13618,9 +13618,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -13686,9 +13686,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 23,
+     "score": 17,
      "detail": {
-      "hidden_ascii_strings": 23
+      "hidden_ascii_strings": 17
      }
     },
     "S4_single_letter": {
@@ -13756,9 +13756,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -13825,9 +13825,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -13895,9 +13895,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -13966,9 +13966,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -14036,9 +14036,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -14086,7 +14086,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 181020
    },
    "2770c930bdd09023_deob_pretty.lua": {
@@ -14106,9 +14106,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -14157,7 +14157,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 138280
    },
    "29187a6c83fefe98_deob_pretty.lua": {
@@ -14177,9 +14177,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -14248,9 +14248,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 29,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 29
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -14319,9 +14319,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -14389,9 +14389,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -14459,9 +14459,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -14529,9 +14529,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -14599,9 +14599,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -14670,9 +14670,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 16,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 16
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -14741,9 +14741,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -14811,9 +14811,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 15,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 15
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -14881,9 +14881,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -14951,9 +14951,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 17,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 17
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -15021,9 +15021,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -15091,9 +15091,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 29,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 29
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -15162,9 +15162,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -15239,9 +15239,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 17,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 17
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -15309,9 +15309,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -15380,9 +15380,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -15450,9 +15450,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 14,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 14
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -15520,9 +15520,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -15570,7 +15570,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 175780
    },
    "01058fbd0bb6bcb7_deob_pretty.lua": {
@@ -15590,9 +15590,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 108,
+     "score": 34,
      "detail": {
-      "hidden_ascii_strings": 108
+      "hidden_ascii_strings": 34
      }
     },
     "S4_single_letter": {
@@ -15660,9 +15660,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -15730,9 +15730,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -15798,9 +15798,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 16,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 16
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -15868,9 +15868,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -15938,9 +15938,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 19,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 19
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -16008,9 +16008,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -16076,9 +16076,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 12,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 12
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -16146,9 +16146,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -16196,7 +16196,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 137201
    },
    "0459de1e5056f98a_deob_pretty.lua": {
@@ -16216,9 +16216,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -16286,9 +16286,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 40,
+     "score": 12,
      "detail": {
-      "hidden_ascii_strings": 40
+      "hidden_ascii_strings": 12
      }
     },
     "S4_single_letter": {
@@ -16357,9 +16357,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -16427,9 +16427,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 25,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 25
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -16495,9 +16495,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -16565,9 +16565,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -16633,9 +16633,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 16,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 16
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -16703,9 +16703,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -16773,9 +16773,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -16843,9 +16843,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -16911,9 +16911,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -16979,9 +16979,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 44,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 44
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -17049,9 +17049,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -17119,9 +17119,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -17187,9 +17187,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 34,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 34
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -17257,9 +17257,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -17305,7 +17305,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S3_escaped_ascii+S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
     "bytes": 49723
    },
    "0ad47d8bd2be1376_deob_pretty.lua": {
@@ -17325,9 +17325,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -17395,9 +17395,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -17465,9 +17465,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -17533,9 +17533,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -17583,7 +17583,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 302036
    },
    "0c3b1330d7735bab_deob_pretty.lua": {
@@ -17603,9 +17603,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -17743,9 +17743,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 20,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 20
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -17813,9 +17813,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -17881,9 +17881,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -17949,9 +17949,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 34,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 34
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -18017,9 +18017,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -18065,7 +18065,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S3_escaped_ascii+S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
     "bytes": 83444
    },
    "1137ffb58be060c8_deob_pretty.lua": {
@@ -18085,9 +18085,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -18153,9 +18153,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -18201,7 +18201,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S3_escaped_ascii+S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
     "bytes": 54784
    },
    "16bc554eb6cb99df_deob_pretty.lua": {
@@ -18221,9 +18221,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 19,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 19
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -18289,9 +18289,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 14,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 14
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -18360,9 +18360,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -18431,9 +18431,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 28,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 28
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -18571,9 +18571,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -18642,9 +18642,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -18712,9 +18712,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -18762,7 +18762,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 184140
    },
    "7412fb606bd58162_deob_pretty.lua": {
@@ -18782,9 +18782,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -18852,9 +18852,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2216,
+     "score": 1748,
      "detail": {
-      "hidden_ascii_strings": 2216
+      "hidden_ascii_strings": 1748
      }
     },
     "S4_single_letter": {
@@ -18923,9 +18923,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -18973,7 +18973,7 @@
       "roblox_api_refs": 5
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 180814
    },
    "98b6b83df0581301_deob_pretty.lua": {
@@ -18993,9 +18993,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -19063,9 +19063,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -19133,9 +19133,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 39,
+     "score": 12,
      "detail": {
-      "hidden_ascii_strings": 39
+      "hidden_ascii_strings": 12
      }
     },
     "S4_single_letter": {
@@ -19203,9 +19203,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -19273,9 +19273,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 63,
+     "score": 16,
      "detail": {
-      "hidden_ascii_strings": 63
+      "hidden_ascii_strings": 16
      }
     },
     "S4_single_letter": {
@@ -19343,9 +19343,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -19414,9 +19414,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 27,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 27
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -19484,9 +19484,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 274,
+     "score": 67,
      "detail": {
-      "hidden_ascii_strings": 274
+      "hidden_ascii_strings": 67
      }
     },
     "S4_single_letter": {
@@ -19560,9 +19560,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 16,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 16
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -19630,9 +19630,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -19700,9 +19700,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -19768,9 +19768,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -19838,9 +19838,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -19906,9 +19906,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 29,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 29
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -19974,9 +19974,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 26,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 26
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -20042,9 +20042,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 32,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 32
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -20110,9 +20110,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -20180,9 +20180,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -20248,9 +20248,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 26,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 26
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -20316,9 +20316,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -20386,9 +20386,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -20456,9 +20456,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 23,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 23
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -20524,9 +20524,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 14,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 14
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -20592,9 +20592,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -20660,9 +20660,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 15,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 15
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -20730,9 +20730,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 12,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 12
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -20798,9 +20798,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -20868,9 +20868,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -20916,7 +20916,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S3_escaped_ascii+S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
     "bytes": 129601
    },
    "26a51396b7804fde_deob_pretty.lua": {
@@ -20936,9 +20936,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 35,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 35
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -21006,9 +21006,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 12,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 12
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -21074,9 +21074,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 22,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 22
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -21142,9 +21142,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 23,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 23
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -21212,9 +21212,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 17,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 17
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -21282,9 +21282,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -21350,9 +21350,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -21418,9 +21418,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 23,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 23
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -21488,9 +21488,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 104,
+     "score": 21,
      "detail": {
-      "hidden_ascii_strings": 104
+      "hidden_ascii_strings": 21
      }
     },
     "S4_single_letter": {
@@ -21556,9 +21556,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -21626,9 +21626,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 25,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 25
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -21694,9 +21694,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -21764,9 +21764,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 23,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 23
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -21834,9 +21834,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 38,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 38
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -21904,9 +21904,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 52,
+     "score": 15,
      "detail": {
-      "hidden_ascii_strings": 52
+      "hidden_ascii_strings": 15
      }
     },
     "S4_single_letter": {
@@ -21972,9 +21972,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 26,
+     "score": 11,
      "detail": {
-      "hidden_ascii_strings": 26
+      "hidden_ascii_strings": 11
      }
     },
     "S4_single_letter": {
@@ -22040,9 +22040,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -22111,9 +22111,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -22181,9 +22181,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -22251,9 +22251,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -22321,9 +22321,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 42,
+     "score": 12,
      "detail": {
-      "hidden_ascii_strings": 42
+      "hidden_ascii_strings": 12
      }
     },
     "S4_single_letter": {
@@ -22389,9 +22389,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -22457,9 +22457,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -22525,9 +22525,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 15,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 15
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -22593,9 +22593,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 27,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 27
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -22661,9 +22661,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -22711,7 +22711,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 181285
    },
    "50066dc8440aa91d_deob_pretty.lua": {
@@ -22731,9 +22731,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 19,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 19
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -22801,9 +22801,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 23,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 23
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -22869,9 +22869,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -22939,9 +22939,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 39,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 39
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -23007,9 +23007,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 16,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 16
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -23075,9 +23075,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 28,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 28
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -23146,9 +23146,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -23216,9 +23216,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -23284,9 +23284,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -23354,9 +23354,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -23404,7 +23404,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 179271
    },
    "5cd1c53590e04cb7_deob_pretty.lua": {
@@ -23424,9 +23424,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -23474,7 +23474,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 176806
    },
    "5e52a4aa46398bc1_deob_pretty.lua": {
@@ -23494,9 +23494,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -23562,9 +23562,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -23630,9 +23630,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -23678,7 +23678,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S3_escaped_ascii+S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
     "bytes": 48211
    },
    "6721db034a9c664f_deob_pretty.lua": {
@@ -23698,9 +23698,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 30,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 30
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -23768,9 +23768,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -23836,9 +23836,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -23906,9 +23906,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -23956,7 +23956,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 128826
    },
    "718a4082317fe039_deob_pretty.lua": {
@@ -23976,9 +23976,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 22,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 22
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -24044,9 +24044,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 30,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 30
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -24114,9 +24114,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -24185,9 +24185,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -24256,9 +24256,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 23,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 23
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -24324,9 +24324,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -24374,7 +24374,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 372911
    },
    "7de16f3852d4eb37_deob_pretty.lua": {
@@ -24394,9 +24394,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -24464,9 +24464,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 35,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 35
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -24532,9 +24532,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 17,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 17
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -24600,9 +24600,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 22,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 22
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -24668,9 +24668,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 12,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 12
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -24736,9 +24736,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 18,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 18
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -24804,9 +24804,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 44,
+     "score": 13,
      "detail": {
-      "hidden_ascii_strings": 44
+      "hidden_ascii_strings": 13
      }
     },
     "S4_single_letter": {
@@ -24872,9 +24872,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 27,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 27
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -24942,9 +24942,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -24992,7 +24992,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 155122
    },
    "87c8c5cc4e20cd35_deob_pretty.lua": {
@@ -25012,9 +25012,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -25080,9 +25080,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 43,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 43
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -25148,9 +25148,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -25216,9 +25216,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 32,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 32
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -25284,9 +25284,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 28,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 28
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -25352,9 +25352,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 12,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 12
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -25420,9 +25420,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 23,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 23
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -25488,9 +25488,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -25558,9 +25558,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -25626,9 +25626,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 19,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 19
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -25694,9 +25694,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -25765,9 +25765,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -25833,9 +25833,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -25901,9 +25901,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 164,
+     "score": 84,
      "detail": {
-      "hidden_ascii_strings": 164
+      "hidden_ascii_strings": 84
      }
     },
     "S4_single_letter": {
@@ -25972,9 +25972,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 27,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 27
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -26040,9 +26040,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 18,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 18
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -26108,9 +26108,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 22,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 22
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -26176,9 +26176,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 18,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 18
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -26244,9 +26244,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -26314,9 +26314,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 103,
+     "score": 17,
      "detail": {
-      "hidden_ascii_strings": 103
+      "hidden_ascii_strings": 17
      }
     },
     "S4_single_letter": {
@@ -26382,9 +26382,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -26450,9 +26450,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -26520,9 +26520,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 74,
+     "score": 20,
      "detail": {
-      "hidden_ascii_strings": 74
+      "hidden_ascii_strings": 20
      }
     },
     "S4_single_letter": {
@@ -26588,9 +26588,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -26656,9 +26656,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -26726,9 +26726,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 28,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 28
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -26796,9 +26796,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -26846,7 +26846,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 176589
    },
    "adc4f62c3192cfba_deob_pretty.lua": {
@@ -26866,9 +26866,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -26934,9 +26934,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 26,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 26
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -27002,9 +27002,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -27072,9 +27072,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 43,
+     "score": 23,
      "detail": {
-      "hidden_ascii_strings": 43
+      "hidden_ascii_strings": 23
      }
     },
     "S4_single_letter": {
@@ -27142,9 +27142,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -27210,9 +27210,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -27280,9 +27280,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 14,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 14
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -27348,9 +27348,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -27418,9 +27418,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -27486,9 +27486,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 23,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 23
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -27554,9 +27554,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 39,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 39
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -27624,9 +27624,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -27694,9 +27694,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 44,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 44
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -27765,9 +27765,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -27833,9 +27833,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -27903,9 +27903,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -27971,9 +27971,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 35,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 35
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -28041,9 +28041,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 25,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 25
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -28111,9 +28111,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 15,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 15
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -28181,9 +28181,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 18,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 18
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -28249,9 +28249,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -28319,9 +28319,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 28,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 28
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -28387,9 +28387,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -28457,9 +28457,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -28507,7 +28507,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 373633
    },
    "de4c49a952f7daf3_deob_pretty.lua": {
@@ -28527,9 +28527,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 12,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 12
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -28597,9 +28597,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -28668,9 +28668,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -28738,9 +28738,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4980,
+     "score": 372,
      "detail": {
-      "hidden_ascii_strings": 4980
+      "hidden_ascii_strings": 372
      }
     },
     "S4_single_letter": {
@@ -28809,9 +28809,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -28879,9 +28879,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -28947,9 +28947,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 15,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 15
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -29017,9 +29017,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -29087,9 +29087,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -29137,7 +29137,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 194938
    },
    "e7803fa5d80e0c7f_deob_pretty.lua": {
@@ -29157,9 +29157,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -29227,9 +29227,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -29277,7 +29277,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 200860
    },
    "ea662cbbb3a4ab2f_deob_pretty.lua": {
@@ -29297,9 +29297,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 39,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 39
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -29367,9 +29367,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 17,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 17
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -29435,9 +29435,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 40,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 40
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -29505,9 +29505,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 12,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 12
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -29573,9 +29573,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -29643,9 +29643,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -29713,9 +29713,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -29783,9 +29783,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -29834,7 +29834,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 146822
    },
    "f767bb30ccdff34e_deob_pretty.lua": {
@@ -29854,9 +29854,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -29904,7 +29904,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 187961
    },
    "f886730782e75002_deob_pretty.lua": {
@@ -29924,9 +29924,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 44,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 44
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -29994,9 +29994,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -30064,9 +30064,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 20,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 20
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -30132,9 +30132,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 19,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 19
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -30200,9 +30200,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -30250,7 +30250,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 212334
    },
    "ff7774f388764276_deob_pretty.lua": {
@@ -30270,9 +30270,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 22,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 22
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -30344,9 +30344,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 22,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 22
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -30414,9 +30414,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -30484,9 +30484,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -30554,9 +30554,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -30624,9 +30624,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -30694,9 +30694,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -30764,9 +30764,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -30815,7 +30815,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 194752
    },
    "c975ca3fe5e45e18_deob_pretty.lua": {
@@ -30835,9 +30835,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -30885,7 +30885,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 508258
    },
    "dd0fc3e82a78b88d_deob_pretty.lua": {
@@ -30905,9 +30905,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 15,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 15
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -30975,9 +30975,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -31045,9 +31045,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 12,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 12
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -31115,9 +31115,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 17,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 17
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -31185,9 +31185,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 15,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 15
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -31262,9 +31262,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 39,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 39
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -31332,9 +31332,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 28,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 28
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -31402,9 +31402,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 15,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 15
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -31472,9 +31472,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 16,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 16
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -31542,9 +31542,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -31612,9 +31612,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 12,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 12
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -31682,9 +31682,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -31732,7 +31732,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 176717
    },
    "27265606a2a969b4_deob_pretty.lua": {
@@ -31752,9 +31752,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -31822,9 +31822,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 19,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 19
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -31892,9 +31892,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 60,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 60
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -31962,9 +31962,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 16,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 16
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -32032,9 +32032,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 17,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 17
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -32103,9 +32103,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -32173,9 +32173,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 17,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 17
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -32244,9 +32244,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -32314,9 +32314,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -32385,9 +32385,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 29,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 29
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -32455,9 +32455,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 12,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 12
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -32525,9 +32525,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 28,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 28
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -32595,9 +32595,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -32665,9 +32665,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -32735,9 +32735,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -32805,9 +32805,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -32875,9 +32875,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -32945,9 +32945,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -32995,7 +32995,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 835447
    },
    "ab2f2217356d7ea4_deob_pretty.lua": {
@@ -33015,9 +33015,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -33085,9 +33085,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 14,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 14
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -33155,9 +33155,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -33225,9 +33225,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -33295,9 +33295,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 17,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 17
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -33365,9 +33365,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 14,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 14
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -33435,9 +33435,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 17,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 17
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -33505,9 +33505,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 44,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 44
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -33576,9 +33576,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -33646,9 +33646,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 29,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 29
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -33716,9 +33716,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 19,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 19
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -33793,9 +33793,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -33863,9 +33863,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 40,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 40
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -33931,9 +33931,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 50,
+     "score": 14,
      "detail": {
-      "hidden_ascii_strings": 50
+      "hidden_ascii_strings": 14
      }
     },
     "S4_single_letter": {
@@ -33999,9 +33999,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 47,
+     "score": 12,
      "detail": {
-      "hidden_ascii_strings": 47
+      "hidden_ascii_strings": 12
      }
     },
     "S4_single_letter": {
@@ -34067,9 +34067,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 19,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 19
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -34135,9 +34135,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 38,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 38
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -34203,9 +34203,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 14,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 14
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -34271,9 +34271,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 33,
+     "score": 13,
      "detail": {
-      "hidden_ascii_strings": 33
+      "hidden_ascii_strings": 13
      }
     },
     "S4_single_letter": {
@@ -34341,9 +34341,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 31,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 31
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -34409,9 +34409,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 20,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 20
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -34477,9 +34477,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 27,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 27
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -34545,9 +34545,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 35,
+     "score": 11,
      "detail": {
-      "hidden_ascii_strings": 35
+      "hidden_ascii_strings": 11
      }
     },
     "S4_single_letter": {
@@ -34613,9 +34613,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 25,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 25
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -34681,9 +34681,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 49,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 49
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -34749,9 +34749,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -34819,9 +34819,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 28,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 28
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -34887,9 +34887,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -34955,9 +34955,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 51,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 51
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -35023,9 +35023,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -35091,9 +35091,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 39,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 39
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -35159,9 +35159,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -35209,7 +35209,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 340251
    },
    "2a500ba963723df0_deob_pretty.lua": {
@@ -35229,9 +35229,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 41,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 41
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -35299,9 +35299,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 33,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 33
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -35369,9 +35369,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -35439,9 +35439,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -35509,9 +35509,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 26,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 26
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -35577,9 +35577,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 25,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 25
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -35645,9 +35645,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 38,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 38
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -35713,9 +35713,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 16,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 16
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -35784,9 +35784,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -35854,9 +35854,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 42,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 42
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -35922,9 +35922,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -35992,9 +35992,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 35,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 35
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -36060,9 +36060,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 37,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 37
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -36128,9 +36128,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 25,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 25
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -36196,9 +36196,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -36246,7 +36246,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 241588
    },
    "407301163b63abc7_deob_pretty.lua": {
@@ -36266,9 +36266,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 22,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 22
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -36334,9 +36334,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -36384,7 +36384,7 @@
       "roblox_api_refs": 10
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 301898
    },
    "42ab504af51abf5e_deob_pretty.lua": {
@@ -36404,9 +36404,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 27,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 27
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -36472,9 +36472,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 37,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 37
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -36540,9 +36540,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 19,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 19
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -36608,9 +36608,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 41,
+     "score": 11,
      "detail": {
-      "hidden_ascii_strings": 41
+      "hidden_ascii_strings": 11
      }
     },
     "S4_single_letter": {
@@ -36676,9 +36676,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -36747,9 +36747,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 23,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 23
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -36815,9 +36815,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 18,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 18
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -36883,9 +36883,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 36,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 36
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -36951,9 +36951,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -37019,9 +37019,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -37089,9 +37089,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 31,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 31
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -37157,9 +37157,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 20,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 20
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -37227,9 +37227,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -37297,9 +37297,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 15,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 15
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -37347,7 +37347,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 441271
    },
    "591228142633f283_deob_pretty.lua": {
@@ -37367,9 +37367,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 32,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 32
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -37437,9 +37437,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 28,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 28
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -37485,7 +37485,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S3_escaped_ascii+S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
     "bytes": 317553
    },
    "592dcc4faf42acb1_deob_pretty.lua": {
@@ -37505,9 +37505,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 40,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 40
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -37573,9 +37573,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 40,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 40
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -37641,9 +37641,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 16,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 16
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -37711,9 +37711,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 31,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 31
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -37779,9 +37779,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 15,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 15
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -37849,9 +37849,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 29,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 29
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -37917,9 +37917,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 31,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 31
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -37985,9 +37985,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -38053,9 +38053,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -38103,7 +38103,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 424631
    },
    "612c5bb820db58b4_deob_pretty.lua": {
@@ -38123,9 +38123,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -38193,9 +38193,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 39,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 39
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -38261,9 +38261,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 55,
+     "score": 16,
      "detail": {
-      "hidden_ascii_strings": 55
+      "hidden_ascii_strings": 16
      }
     },
     "S4_single_letter": {
@@ -38329,9 +38329,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -38397,9 +38397,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -38467,9 +38467,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -38537,9 +38537,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 25,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 25
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -38605,9 +38605,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 16,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 16
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -38675,9 +38675,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 39,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 39
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -38745,9 +38745,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 30,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 30
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -38813,9 +38813,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 27,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 27
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -38883,9 +38883,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 32,
+     "score": 11,
      "detail": {
-      "hidden_ascii_strings": 32
+      "hidden_ascii_strings": 11
      }
     },
     "S4_single_letter": {
@@ -38951,9 +38951,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 43,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 43
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -39019,9 +39019,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -39089,9 +39089,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 27,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 27
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -39159,9 +39159,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 30,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 30
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -39229,9 +39229,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -39297,9 +39297,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 25,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 25
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -39365,9 +39365,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 28,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 28
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -39433,9 +39433,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 41,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 41
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -39501,9 +39501,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 37,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 37
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -39569,9 +39569,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -39639,9 +39639,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 30,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 30
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -39707,9 +39707,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 36,
+     "score": 11,
      "detail": {
-      "hidden_ascii_strings": 36
+      "hidden_ascii_strings": 11
      }
     },
     "S4_single_letter": {
@@ -39775,9 +39775,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 25,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 25
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -39843,9 +39843,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 35,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 35
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -39911,9 +39911,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 40,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 40
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -39979,9 +39979,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 20,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 20
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -40047,9 +40047,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 17,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 17
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -40117,9 +40117,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -40187,9 +40187,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 38,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 38
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -40255,9 +40255,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 34,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 34
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -40323,9 +40323,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 32,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 32
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -40391,9 +40391,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -40459,9 +40459,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -40529,9 +40529,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 31,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 31
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -40599,9 +40599,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 43,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 43
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -40667,9 +40667,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 47,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 47
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -40735,9 +40735,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -40803,9 +40803,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -40871,9 +40871,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 58,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 58
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -40941,9 +40941,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 19,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 19
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -41009,9 +41009,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 26,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 26
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -41080,9 +41080,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 30,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 30
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -41148,9 +41148,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 43,
+     "score": 12,
      "detail": {
-      "hidden_ascii_strings": 43
+      "hidden_ascii_strings": 12
      }
     },
     "S4_single_letter": {
@@ -41216,9 +41216,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 30,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 30
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -41284,9 +41284,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 34,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 34
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -41352,9 +41352,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 17,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 17
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -41422,9 +41422,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 34,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 34
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -41490,9 +41490,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -41561,9 +41561,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -41631,9 +41631,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -41699,9 +41699,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -41769,9 +41769,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 33,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 33
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -41837,9 +41837,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 18,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 18
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -41905,9 +41905,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 26,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 26
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -41973,9 +41973,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 123,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 123
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -42023,7 +42023,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 839784
    },
    "bd4496002ebd8760_deob_pretty.lua": {
@@ -42043,9 +42043,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 30,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 30
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -42113,9 +42113,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 30,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 30
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -42181,9 +42181,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -42231,7 +42231,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 309125
    },
    "c5e3bc93a8b76fc6_deob_pretty.lua": {
@@ -42251,9 +42251,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 38,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 38
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -42319,9 +42319,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 31,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 31
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -42389,9 +42389,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 23,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 23
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -42457,9 +42457,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -42527,9 +42527,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -42595,9 +42595,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 39,
+     "score": 12,
      "detail": {
-      "hidden_ascii_strings": 39
+      "hidden_ascii_strings": 12
      }
     },
     "S4_single_letter": {
@@ -42663,9 +42663,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 33,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 33
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -42731,9 +42731,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 37,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 37
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -42799,9 +42799,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 258,
+     "score": 65,
      "detail": {
-      "hidden_ascii_strings": 258
+      "hidden_ascii_strings": 65
      }
     },
     "S4_single_letter": {
@@ -42869,9 +42869,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 34,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 34
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -42937,9 +42937,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -42987,7 +42987,7 @@
       "roblox_api_refs": 7
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 160680
    },
    "d61ee37c69367e84_deob_pretty.lua": {
@@ -43007,9 +43007,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 50,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 50
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -43075,9 +43075,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -43145,9 +43145,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 40,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 40
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -43213,9 +43213,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 27,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 27
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -43281,9 +43281,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -43349,9 +43349,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 41,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 41
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -43417,9 +43417,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 37,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 37
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -43485,9 +43485,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 60,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 60
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -43555,9 +43555,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 34,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 34
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -43623,9 +43623,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 25,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 25
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -43691,9 +43691,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 32,
+     "score": 12,
      "detail": {
-      "hidden_ascii_strings": 32
+      "hidden_ascii_strings": 12
      }
     },
     "S4_single_letter": {
@@ -43759,9 +43759,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 34,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 34
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -43827,9 +43827,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -43895,9 +43895,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 33,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 33
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -43963,9 +43963,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 17,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 17
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -44031,9 +44031,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 31,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 31
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -44099,9 +44099,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 40,
+     "score": 9,
      "detail": {
-      "hidden_ascii_strings": 40
+      "hidden_ascii_strings": 9
      }
     },
     "S4_single_letter": {
@@ -44167,9 +44167,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -44237,9 +44237,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -44307,9 +44307,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 32,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 32
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -44375,9 +44375,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 30,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 30
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -44443,9 +44443,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 36,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 36
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -44511,9 +44511,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -44587,9 +44587,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -44637,7 +44637,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 199583
    },
    "0071ac5dd309f5e7_deob_pretty.lua": {
@@ -44657,9 +44657,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -44727,9 +44727,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 119,
+     "score": 25,
      "detail": {
-      "hidden_ascii_strings": 119
+      "hidden_ascii_strings": 25
      }
     },
     "S4_single_letter": {
@@ -44795,9 +44795,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -44865,9 +44865,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 26,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 26
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -44933,9 +44933,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -44983,7 +44983,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 335854
    },
    "00d0ae1f32908a05_deob_pretty.lua": {
@@ -45003,9 +45003,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 38,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 38
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -45071,9 +45071,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -45141,9 +45141,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 15,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 15
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -45209,9 +45209,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 19,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 19
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -45279,9 +45279,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 4,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 4
      }
     },
     "S4_single_letter": {
@@ -45349,9 +45349,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -45399,7 +45399,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 261951
    },
    "0263df0c305ec8fb_deob_pretty.lua": {
@@ -45419,9 +45419,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -45489,9 +45489,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 21,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 21
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -45557,9 +45557,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -45627,9 +45627,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 84,
+     "score": 8,
      "detail": {
-      "hidden_ascii_strings": 84
+      "hidden_ascii_strings": 8
      }
     },
     "S4_single_letter": {
@@ -45695,9 +45695,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -45745,7 +45745,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 155496
    },
    "030a91db3fbd669c_deob_pretty.lua": {
@@ -45765,9 +45765,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -45813,7 +45813,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S3_escaped_ascii+S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
     "bytes": 56781
    },
    "033ace499e523d8f_deob_pretty.lua": {
@@ -45833,9 +45833,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -45884,7 +45884,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 268250
    },
    "03a53807ee635722_deob_pretty.lua": {
@@ -45904,9 +45904,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 55,
+     "score": 7,
      "detail": {
-      "hidden_ascii_strings": 55
+      "hidden_ascii_strings": 7
      }
     },
     "S4_single_letter": {
@@ -45972,9 +45972,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 136,
+     "score": 34,
      "detail": {
-      "hidden_ascii_strings": 136
+      "hidden_ascii_strings": 34
      }
     },
     "S4_single_letter": {
@@ -46040,9 +46040,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -46110,9 +46110,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 26,
+     "score": 10,
      "detail": {
-      "hidden_ascii_strings": 26
+      "hidden_ascii_strings": 10
      }
     },
     "S4_single_letter": {
@@ -46178,9 +46178,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -46246,9 +46246,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -46294,7 +46294,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S3_escaped_ascii+S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S4_single_letter+S5_opaque_const+WEAK_CODE_EVIDENCE",
     "bytes": 59436
    },
    "06a498924b909c49_deob_pretty.lua": {
@@ -46314,9 +46314,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 91,
+     "score": 11,
      "detail": {
-      "hidden_ascii_strings": 91
+      "hidden_ascii_strings": 11
      }
     },
     "S4_single_letter": {
@@ -46382,9 +46382,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -46450,9 +46450,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -46500,7 +46500,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 219090
    },
    "06e93a83f8a19a87_deob_pretty.lua": {
@@ -46520,9 +46520,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 37,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 37
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -46590,9 +46590,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -46660,9 +46660,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 13,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 13
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -46730,9 +46730,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -46800,9 +46800,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -46871,9 +46871,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -46941,9 +46941,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -46991,7 +46991,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 246187
    },
    "0bffcb15c0ac7e94_deob_pretty.lua": {
@@ -47011,9 +47011,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -47081,9 +47081,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -47131,7 +47131,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 147851
    },
    "0c63dcea2b61413f_deob_pretty.lua": {
@@ -47151,9 +47151,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -47201,7 +47201,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 193857
    },
    "0c68d91757aaee4f_deob_pretty.lua": {
@@ -47221,9 +47221,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 16,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 16
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -47291,9 +47291,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -47362,9 +47362,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -47432,9 +47432,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -47482,7 +47482,7 @@
       "roblox_api_refs": 1
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 192266
    },
    "0f83f42ed94e6345_deob_pretty.lua": {
@@ -47502,9 +47502,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -47552,7 +47552,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 204188
    },
    "1144fc8f97cb5d58_deob_pretty.lua": {
@@ -47572,9 +47572,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 6,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 6
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -47642,9 +47642,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -47685,7 +47685,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 348846
    },
    "2c731b8548512848_deob_pretty.lua": {
@@ -47705,9 +47705,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -47768,9 +47768,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -47813,7 +47813,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 324811
    },
    "44af692ef29fde82_deob_pretty.lua": {
@@ -47833,9 +47833,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -47894,9 +47894,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 8,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 8
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -47964,9 +47964,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -48014,7 +48014,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 327322
    },
    "67b8c2c521f8fa58_deob_pretty.lua": {
@@ -48034,9 +48034,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 42,
+     "score": 21,
      "detail": {
-      "hidden_ascii_strings": 42
+      "hidden_ascii_strings": 21
      }
     },
     "S4_single_letter": {
@@ -48105,9 +48105,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -48168,9 +48168,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 57,
+     "score": 12,
      "detail": {
-      "hidden_ascii_strings": 57
+      "hidden_ascii_strings": 12
      }
     },
     "S4_single_letter": {
@@ -48303,9 +48303,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -48369,9 +48369,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -48433,9 +48433,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 30,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 30
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -48503,9 +48503,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -48573,9 +48573,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 12,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 12
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -48643,9 +48643,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 17,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 17
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -48713,9 +48713,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -48758,7 +48758,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S2_memo_cache+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 337342
    },
    "ee6ff404dda868b0_deob_pretty.lua": {
@@ -48778,9 +48778,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 4,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 4
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -48848,9 +48848,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 26,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 26
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -48924,9 +48924,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 7,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 7
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -48995,9 +48995,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 10,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 10
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -49071,9 +49071,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -49142,9 +49142,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 14,
+     "score": 1,
      "detail": {
-      "hidden_ascii_strings": 14
+      "hidden_ascii_strings": 1
      }
     },
     "S4_single_letter": {
@@ -49213,9 +49213,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 60,
+     "score": 17,
      "detail": {
-      "hidden_ascii_strings": 60
+      "hidden_ascii_strings": 17
      }
     },
     "S4_single_letter": {
@@ -49285,9 +49285,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -49351,9 +49351,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 195,
+     "score": 22,
      "detail": {
-      "hidden_ascii_strings": 195
+      "hidden_ascii_strings": 22
      }
     },
     "S4_single_letter": {
@@ -49421,9 +49421,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 42,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 42
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -49492,9 +49492,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 11,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 11
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -49563,9 +49563,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -49628,9 +49628,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 19,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 19
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -49698,9 +49698,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 5,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 5
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -49766,9 +49766,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 42,
+     "score": 5,
      "detail": {
-      "hidden_ascii_strings": 42
+      "hidden_ascii_strings": 5
      }
     },
     "S4_single_letter": {
@@ -49837,9 +49837,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 14,
+     "score": 6,
      "detail": {
-      "hidden_ascii_strings": 14
+      "hidden_ascii_strings": 6
      }
     },
     "S4_single_letter": {
@@ -49914,9 +49914,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -49959,7 +49959,7 @@
       "roblox_api_refs": 3
      }
     },
-    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 457158
    },
    "2bc5f887389dbacd_deob_pretty.lua": {
@@ -49979,9 +49979,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -50028,7 +50028,7 @@
       "roblox_api_refs": 3
      }
     },
-    "verdict": "FAIL:S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 1016765
    },
    "38f31a6f5b6bc6a5_deob_pretty.lua": {
@@ -50048,9 +50048,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 31,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 31
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -50122,9 +50122,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 3,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 3
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -50173,7 +50173,7 @@
       "roblox_api_refs": 0
      }
     },
-    "verdict": "FAIL:S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 412356
    },
    "413fc1f7170835c0_deob_pretty.lua": {
@@ -50193,9 +50193,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -50243,7 +50243,7 @@
       "roblox_api_refs": 3
      }
     },
-    "verdict": "FAIL:S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 867126
    },
    "4945198ca1e91312_deob_pretty.lua": {
@@ -50263,9 +50263,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -50308,7 +50308,7 @@
       "roblox_api_refs": 3
      }
     },
-    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 404281
    },
    "58e9c396dc40ddaf_deob_pretty.lua": {
@@ -50328,9 +50328,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -50378,7 +50378,7 @@
       "roblox_api_refs": 3
      }
     },
-    "verdict": "FAIL:S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 752754
    },
    "5ae248d6527b5c01_deob_pretty.lua": {
@@ -50398,9 +50398,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -50446,7 +50446,7 @@
       "roblox_api_refs": 3
      }
     },
-    "verdict": "FAIL:S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 266076
    },
    "69fd577eafdfb3c3_deob_pretty.lua": {
@@ -50466,9 +50466,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -50511,7 +50511,7 @@
       "roblox_api_refs": 3
      }
     },
-    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 414932
    },
    "917b1ddbe4c97928_deob_pretty.lua": {
@@ -50531,9 +50531,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -50576,7 +50576,7 @@
       "roblox_api_refs": 3
      }
     },
-    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 393696
    },
    "9eccab05cff67267_deob_pretty.lua": {
@@ -50596,9 +50596,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -50641,7 +50641,7 @@
       "roblox_api_refs": 3
      }
     },
-    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 367716
    },
    "f44daa11fdc2663b_deob_pretty.lua": {
@@ -50661,9 +50661,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -50713,7 +50713,7 @@
       "roblox_api_refs": 3
      }
     },
-    "verdict": "FAIL:S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 448262
    }
   }
@@ -50739,9 +50739,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -50784,7 +50784,7 @@
       "roblox_api_refs": 5
      }
     },
-    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 323026
    },
    "390ea6acb88b8f9f_deob_pretty.lua": {
@@ -50804,9 +50804,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 22,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 22
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -50878,9 +50878,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -50925,7 +50925,7 @@
       "roblox_api_refs": 5
      }
     },
-    "verdict": "FAIL:S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
     "bytes": 543109
    },
    "6a35e90516a17661_deob_pretty.lua": {
@@ -50945,9 +50945,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -50982,7 +50982,7 @@
      }
     },
     "S8_vm_only_real_code": {
-     "score": 1,
+     "score": 0,
      "detail": {
       "readable_strings_8plus": 2,
       "sample_strings": [
@@ -50993,7 +50993,7 @@
       "roblox_api_refs": 7
      }
     },
-    "verdict": "FAIL:S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 986563
    },
    "99ba879f8b2ec51c_deob_pretty.lua": {
@@ -51013,9 +51013,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -51058,7 +51058,7 @@
       "roblox_api_refs": 5
      }
     },
-    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 2008043
    },
    "cf96f658de290478_deob_pretty.lua": {
@@ -51078,9 +51078,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -51123,7 +51123,7 @@
       "roblox_api_refs": 5
      }
     },
-    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 574229
    },
    "e20f3887d419069f_deob_pretty.lua": {
@@ -51143,9 +51143,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 24,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 24
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -51223,9 +51223,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -51260,7 +51260,7 @@
      }
     },
     "S8_vm_only_real_code": {
-     "score": 1,
+     "score": 0,
      "detail": {
       "readable_strings_8plus": 2,
       "sample_strings": [
@@ -51271,7 +51271,7 @@
       "roblox_api_refs": 13
      }
     },
-    "verdict": "FAIL:S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch+WEAK_CODE_EVIDENCE",
+    "verdict": "FAIL:S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 451226
    },
    "776fcb7df2cee0f9_deob_pretty.lua": {
@@ -51291,9 +51291,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -51336,7 +51336,7 @@
       "roblox_api_refs": 5
      }
     },
-    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 754995
    },
    "aba1f1ef5b0cf302_deob_pretty.lua": {
@@ -51356,9 +51356,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 20,
+     "score": 2,
      "detail": {
-      "hidden_ascii_strings": 20
+      "hidden_ascii_strings": 2
      }
     },
     "S4_single_letter": {
@@ -51430,9 +51430,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 9,
+     "score": 3,
      "detail": {
-      "hidden_ascii_strings": 9
+      "hidden_ascii_strings": 3
      }
     },
     "S4_single_letter": {
@@ -51504,9 +51504,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 1,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 1
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -51541,7 +51541,7 @@
      }
     },
     "S8_vm_only_real_code": {
-     "score": 3,
+     "score": 0,
      "detail": {
       "readable_strings_8plus": 0,
       "sample_strings": [],
@@ -51549,7 +51549,7 @@
       "roblox_api_refs": 23
      }
     },
-    "verdict": "FAIL:NO_REAL_CODE+S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 310388
    },
    "ec572d807889632c_deob_pretty.lua": {
@@ -51569,9 +51569,9 @@
      }
     },
     "S3_escaped_ascii": {
-     "score": 2,
+     "score": 0,
      "detail": {
-      "hidden_ascii_strings": 2
+      "hidden_ascii_strings": 0
      }
     },
     "S4_single_letter": {
@@ -51620,7 +51620,7 @@
       "roblox_api_refs": 14
      }
     },
-    "verdict": "FAIL:S1_state_machine+S3_escaped_ascii+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
+    "verdict": "FAIL:S1_state_machine+S4_single_letter+S5_opaque_const+S6_vm_dispatch",
     "bytes": 463679
    }
   }
