@@ -145,6 +145,29 @@ end
 if %TASKSHIM% then
     S0.task = { cancel = function() end }
 end
+-- optional neutralization for DEAD remote dependencies (V15X_GAME_SHIM=1):
+-- UNIVG universal object for game/script/workspace/require (boot_check pattern)
+if %GAMESHIM% then
+    local UNIVG
+    UNIVG = setmetatable({}, {
+        __index = function() return UNIVG end,
+        __call = function() return UNIVG end,
+        __tostring = function() return "univg" end,
+        __add = function() return UNIVG end,
+        __sub = function() return UNIVG end,
+        __mul = function() return UNIVG end,
+        __div = function() return UNIVG end,
+        __concat = function() return UNIVG end,
+        __len = function() return 0 end,
+    })
+    S0.game = setmetatable({}, { __index = function(t, k)
+        if k == "HttpGet" then return function(url) return "" end end
+        return UNIVG
+    end })
+    S0.script = UNIVG
+    S0.workspace = UNIVG
+    S0.require = function(...) return UNIVG end
+end
 local SAMPLE = %SAMPLE%
 local f = real_ls(SAMPLE)
 if not f then
@@ -161,10 +184,12 @@ def main():
     raw = open(sample_path, "rb").read()
     lit = long_bracket(raw).decode("utf8", errors="surrogateescape")
     taskshim = "true" if os.environ.get("V15X_TASK_SHIM") == "1" else "false"
+    gameshim = "true" if os.environ.get("V15X_GAME_SHIM") == "1" else "false"
     os.makedirs(os.path.dirname(os.path.abspath(out_path)) or ".",
                 exist_ok=True)
     runner = (PRELUDE.replace("%SAMPLE%", lit)
-              .replace("%TASKSHIM%", taskshim))
+              .replace("%TASKSHIM%", taskshim)
+              .replace("%GAMESHIM%", gameshim))
     with open(out_path, "w", encoding="utf8", errors="surrogateescape") as f:
         f.write(runner)
     print(f"WROTE {out_path} ({len(runner)} bytes, sample {len(raw)}B byte-identical)")
