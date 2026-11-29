@@ -365,6 +365,8 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--shuffle", type=int, default=0)
     ap.add_argument("--json-out")
+    ap.add_argument("--deadline", type=int, default=520,
+                    help="stop starting new samples after this many seconds")
     args = ap.parse_args()
 
     if args.batch:
@@ -376,24 +378,57 @@ def main():
             random.shuffle(files)
         if args.limit:
             files = files[:args.limit]
+        deadline = time.time() + args.deadline
         recs = []
+        prevmap = {}
+        if args.json_out and os.path.exists(args.json_out):
+            try:
+                prevmap = {p["sample"]: p for p in
+                           json.load(open(args.json_out)) if isinstance(p, dict)}
+            except Exception:
+                prevmap = {}
         for i, f in enumerate(files):
+            if time.time() > deadline:
+                print(f"deadline reached, stopping after {i} samples", flush=True)
+                break
+            stem = f[:-4]
+            pr = prevmap.get(stem)
+            if pr and (pr.get("deob") or pr.get("artifact")) and \
+                    pr.get("syntax") == "OK" and str(pr.get("rules", "")).startswith("PASS"):
+                recs.append(pr)
+                continue  # already verified in a previous batch run
             r = process_sample(os.path.join(d, f), args.label, args.secs)
             recs.append(r)
-            dflag = "DEOB" if r.get("deob") else "----"
+            dflag = "DEOB" if r.get("deob") else ("ART" if r.get("artifact") else "----")
             print(f"[{i+1}/{len(files)}] {f} v={r['version']} fam={r['family']} "
                   f"{dflag} syn={r['syntax']} rules={str(r['rules'])[:40]} "
                   f"boot={r['boot']} wall={r['wall']}s "
                   f"{('ERR:' + r['error'][:80]) if r['error'] else ''}",
                   flush=True)
             if (i + 1) % 3 == 0 and args.json_out:
+                # checkpoint: write MERGED status (never clobber with partial)
+                for r in recs:
+                    prevmap[r["sample"]] = r
                 with open(args.json_out, "w") as fj:
-                    json.dump(recs, fj, indent=1)
+                    json.dump(sorted(prevmap.values(), key=lambda r: r["sample"]),
+                              fj, indent=1)
         if args.json_out:
+            for r in recs:
+                prevmap[r["sample"]] = r
+            merged = sorted(prevmap.values(), key=lambda r: r["sample"])
             with open(args.json_out, "w") as fj:
-                json.dump(recs, fj, indent=1)
-        n_ok = sum(1 for r in recs if r.get("deob") and r["syntax"] == "OK")
-        print(f"== BATCH {args.label}: {n_ok}/{len(recs)} deob+syntax OK")
+                json.dump(merged, fj, indent=1)
+            total_ok = sum(1 for r in merged
+                           if (r.get("deob") or r.get("artifact"))
+                           and r.get("syntax") == "OK"
+                           and str(r.get("rules", "")).startswith("PASS"))
+            print(f"== BATCH {args.label}: {total_ok}/{len(files)} dir files "
+                  f"verified ({len(merged)} records; +{len(recs)} this run)")
+        else:
+            n_ok = sum(1 for r in recs if r.get("deob") and r["syntax"] == "OK")
+            n_art = sum(1 for r in recs if r.get("artifact") and r["syntax"] == "OK")
+            print(f"== BATCH {args.label}: +{len(recs)} this run "
+                  f"({n_ok} deob, {n_art} source-artifact)")
         return 0
 
     if not args.sample:
