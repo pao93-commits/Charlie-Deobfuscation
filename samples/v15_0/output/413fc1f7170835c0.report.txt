@@ -1,0 +1,21 @@
+== toolchain banner lines moved out of 413fc1f7170835c0.deobf.luau ==
+-- source: 413fc1f7170835c0.lua
+-- NOTE: reconstructed from observed behaviour; branches that were not taken
+--       during the trace are missing and conditions are only noted in comments.
+-- run status: finished
+-- 75 statements recorded in 1.02s
+-- URLs requested:
+--   https://raw.githubusercontent.com/AhmadV99/Main/refs/heads/main/Library/Key%20System/Encrypted
+--   https://raw.githubusercontent.com/AhmadV99/Main/refs/heads/main/Library/Lib_5.5.0.lua
+-- non-standard globals touched: decompile, load
+-- [deobf] folded 6 repeated calls into 1 helper functions and 0 unrolled runs into loops
+-- [deobf] removed 29 lines of the obfuscator's environment/anti-tamper probes
+-- loadstring() of 794 bytes: " \n  function LPH_NO_VIRTUALIZE(f) return f end;\n  function LPH_JIT_MAX(f) return f end;\n  function LPH_JIT(f) return f end;\n\n  function LPH_ENCNUM(n, ...) return n end;\n  function LPH_ENCSTR(s, ...) r"
+	-- identifyexecutor() -> "Wave"
+	-- loadstring() of 966 bytes: "local a={}do function a:Toggle(b,c,d,e,f,g,h)c=c or\"\"d=d or\"\"e=e or false;f=f or false;g=g or function()end;h=h or\"\"return b:AddToggle({Title=c,Content=d,Default=e,Callback=g,Saver=f,Warnings=h})end;f"
+	-- [envlog] error: LPH:2158: LPH:1160: LPH:1081: LPH:1013: LPH:253: Script:3: invalid argument #1 to 'getfenv' (number expected, got userdata)
+
+
+== toolchain banner lines moved out of 413fc1f7170835c0.devirt.luau ==
+-- Detected obfuscation: Luraph v15
+-- Local names are inferred from use (the original names are not in the bytecode)

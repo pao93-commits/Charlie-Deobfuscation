@@ -1,0 +1,4 @@
+== toolchain banner lines moved out of v152_1da214294f01db61.deobf.luau ==
+-- run status: aborted: endless loop in the script's own code (no environment access)
+-- 7 statements recorded in 4.78s
+-- loadstring() of 96417 bytes: "return setmetatable({UI=function(Q,a,x,z)local E,F,N,u,Z,o,_,h,O,R,j,M=Q:J();local k,L,P,W,C,y,q,d,f,t,g,i,G,J=F,N,a,x,z,u,Z,o,_,h,O,R,j,M;while E do if k<=14 then if k<=6 then if k<=2 then k,C,f,t=Q:"

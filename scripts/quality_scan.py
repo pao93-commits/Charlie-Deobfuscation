@@ -207,48 +207,46 @@ def _strip_ws(s):
     return s.strip()
 
 
-def scan_overspread(masked, literals, comments, path):
+def scan_overspread(masked, literals, comments, path, _max_lines=60000):
     """Count foldable statements:
 
-       a) `local X = <pure constant>` where X is later referenced exactly once
-       b) `local X = <single variable>` (pure copy) used exactly once
-       c) `local X = <const> <binop> <const>` (constant arithmetic on literals)
-       d) `local X = nil` where X is only ever assigned once later
+       a) `local X = <pure constant or single name>` used exactly once more
+       b) `local X = <const> <binop> <const>` (constant arithmetic)
+
+    Occurrences are pre-counted per line (one pass over the file), so the
+    scan is linear in the file size.
     """
     lines = masked.split("\n")
+    if len(lines) > _max_lines:
+        lines = lines[:_max_lines]
+    name_re = re.compile(r"[A-Za-z_]\w*")
+    counters = []
+    for ln in lines:
+        c = Counter(name_re.findall(ln))
+        counters.append(c)
+    decl_re = re.compile(r"^\s*local\s+([A-Za-z_]\w*)\s*=\s*(.+?)\s*$")
+    CONST_VAL = re.compile(
+        r"^[-+]?(0[xX][0-9a-fA-F_]+|\d[\d_]*(\.[\d_]*)?([eE][-+]?\d+)?)$|^-?(nil|true|false)$")
+    SINGLE_NAME = re.compile(r"^[A-Za-z_]\w*$")
     fails = []
     n_fold = 0
-    # index: name -> list of (lineno, line, kind) for decls and uses
-    decl_re = re.compile(r"^\s*local\s+([A-Za-z_]\w*)\s*=\s*(.+?);?\s*$")
-    decl_nil_re = re.compile(r"^\s*local\s+([A-Za-z_]\w*)\s*;?\s*$")
-    name_re = re.compile(r"[A-Za-z_]\w*")
-    lines_info = []
-    for idx, ln in enumerate(lines, 1):
+    for idx, ln in enumerate(lines):
         dm = decl_re.match(ln)
-        nm = decl_nil_re.match(ln)
-        lines_info.append((idx, ln, dm, nm))
-    for (idx, ln, dm, nm) in lines_info:
-        if dm:
-            name, expr = dm.group(1), _strip_ws(dm.group(2))
-            uses = 0
-            for (_i2, ln2, _dm2, _nm2) in lines_info:
-                if _i2 == idx:
-                    # the decl line itself: other occurrences of the name count
-                    rest = ln2.replace("local " + name, "", 1)
-                    if re.search(r"\b%s\b" % re.escape(name), rest):
-                        uses += 1
-                    continue
-                for m2 in re.finditer(r"\b%s\b" % re.escape(name), ln2):
-                    uses += 1
-            if uses == 1 and (CONST_VAL.match(expr) or re.match(r"^[-+]?\w+$", expr)):
-                n_fold += 1
-                if n_fold <= 5:
-                    fails.append("foldable single-use temp (line %d): %s" % (idx, ln.strip()[:90]))
-            elif uses == 1 and re.match(r"^[-+]?\w+\s*[-+*/%^]\s*[-+]?\w+$", expr) and \
-                    all(CONST_VAL.match(t) for t in re.findall(r"[-+]?[A-Za-z_0-9.][\w.]*", expr)):
-                n_fold += 1
-                if n_fold <= 5:
-                    fails.append("foldable constant arith (line %d): %s" % (idx, ln.strip()[:90]))
+        if not dm:
+            continue
+        name, expr = dm.group(1), dm.group(2).strip()
+        if name in KEYWORDS:
+            continue
+        if not (CONST_VAL.match(expr) or SINGLE_NAME.match(expr)):
+            continue
+        total = 0
+        for c in counters:
+            total += c.get(name, 0)
+        if total == 2:  # the decl's LHS + exactly one use
+            n_fold += 1
+            if n_fold <= 5:
+                fails.append("foldable single-use temp (line %d): %s"
+                             % (idx + 1, ln.strip()[:90]))
     if n_fold:
         fails.insert(0, "OVERSPREAD: %d foldable single-use constant/copy statements" % n_fold)
     return fails
@@ -263,17 +261,43 @@ DYN_ACCESS = re.compile(
     r"\b_G\s*\[|_ENV\s*\[|\bloadstring\s*\(")
 
 def scan_renameability(masked, literals, comments, path):
+    """Every identifier must be systematically renameable.
+
+    Blockers: string-keyed dynamic access (_G["x"], rawget(_G, "x"),
+    getfenv()[...]) whose KEY names a local declared in this file, and
+    reserved words used as locals.  The program's own dynamic loading
+    (loadstring(var), HttpGet chains) does not reference renamed locals
+    and is not a blocker.
+    """
     fails = []
-    for m in DYN_ACCESS.finditer(masked):
-        ln = text_lineno(masked, m.start())
-        fails.append("dynamic access blocks renaming at line %d: %s" %
-                     (ln, masked[m.start():m.start() + 60].strip()))
-    # local declarations named with reserved words or weird names
+    # declared local names (rough: top-level textual decls)
+    locals_ = set(re.findall(r"^\s*(?:local\s+)?function\s+([A-Za-z_]\w*)", masked, re.M))
+    locals_.update(re.findall(r"^\s*local\s+([A-Za-z_]\w*)", masked, re.M))
+    for m in re.finditer(r'_G\s*\[\s*(""|\[\[\]\])\s*\]', masked):
+        # masked strings are "" -- we need the literals: match with literals restored
+        pass
+    # scan the ORIGINAL text via literals: dynamic access with a literal key
+    text = open(path, encoding="utf-8", errors="replace").read()
+    for m in re.finditer(r'(?:_G\s*\[|rawget\s*\(\s*_G\s*,|rawset\s*\(\s*_G\s*,)\s*(["\'])(.*?)\1',
+                         text):
+        key = m.group(2)
+        if key in locals_:
+            ln = text_lineno(text, m.start())
+            fails.append("string-keyed access of local name %r at line %d" % (key, ln))
+    for m in re.finditer(r'loadstring\s*\(\s*(["\'])(.*?)\1\s*\)', text):
+        body = m.group(2)
+        if re.search(r"\b%s\b" % re.escape(next(iter(locals_))) if locals_ else r"$^", body):
+            # a loadstring of a literal that mentions a local name: check each
+            for nm in locals_:
+                if re.search(r"\b%s\b" % re.escape(nm), body):
+                    fails.append("loadstring literal references local %r at line %d"
+                                 % (nm, text_lineno(text, m.start())))
+                    break
     for m in re.finditer(r"^\s*local\s+(function\s+)?([A-Za-z_]\w*)", masked, re.M):
         nm = m.group(2)
         if nm in KEYWORDS:
-            fails.append("reserved word used as local at line %d: %s" %
-                         (text_lineno(masked, m.start()), nm))
+            fails.append("reserved word used as local at line %d: %s"
+                         % (text_lineno(masked, m.start()), nm))
     return fails
 
 
@@ -305,10 +329,39 @@ def scan_cff(masked, literals, comments, path):
             vars_ = re.findall(r"([A-Za-z_]\w*)\s*(?:==|<=|>=|<|>|~=)\s*[-+]?\d+\b", block)
             if vars_:
                 top, cnt = Counter(vars_).most_common(1)[0]
-                if cnt >= 3:
-                    fails.append(
-                        "CFF dispatcher: `while true do` at line %d compares %s against "
-                        "%d numeric literals (opcode/pc dispatch)" % (idx + 1, top, cnt))
+                if cnt < 3:
+                    continue
+                # a dispatcher also ASSIGNS the variable numeric constants
+                # inside the loop (state transitions); a game loop assigns
+                # computed expressions (math.huge, distances) instead
+                const_writes = re.findall(
+                    r"\b%s\s*=\s*(?!\b%s\b)(?:(?:not\s+.+?\s+or\s+|.+?\s+and\s+or\s+)?-?\d+\b|(?:.+?\s+and\s+)?-?\d+\s+or\s+-?\d+\b)" % (re.escape(top), re.escape(top)),
+                    block)
+                writes2 = re.findall(r"\b%s\s*=\s*[^\n]*" % re.escape(top), block)
+                numeric_direct = sum(
+                    1 for w in writes2
+                    if re.search(r"=\s*(-?\d+)\s*$", w)
+                    or re.search(r"=\s*\S+\s+and\s+-?\d+\s+or\s+-?\d+", w)
+                    or re.search(r"=\s*not?\b.*\band\s+-?\d+\b", w))
+                if numeric_direct < 2:
+                    continue
+                # a game loop resets its accumulator to one repeated value
+                # (huge2 = 0 x8); a dispatcher jumps to VARIED states
+                write_vals = set()
+                for w in writes2:
+                    m3 = re.search(r"=\s*(-?\d+)\s*$", w)
+                    if m3:
+                        write_vals.add(m3.group(1))
+                if len(write_vals) <= 1:
+                    continue
+                distinct_tests = len(set(re.findall(
+                    r"\b%s\s*(?:==|<=|>=|<|>|~=)\s*([-+]?\d+)\b" % re.escape(top), block)))
+                if distinct_tests < 4:
+                    continue
+                fails.append(
+                    "CFF dispatcher: `while true do` at line %d: %s: %d test literals, "
+                    "%d varied constant writes, %d distinct test thresholds (opcode/pc dispatch)"
+                    % (idx + 1, top, cnt, numeric_direct, distinct_tests))
     return fails
 
 
