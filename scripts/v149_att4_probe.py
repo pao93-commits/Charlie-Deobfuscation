@@ -46,7 +46,7 @@ local function __vrepr(v)
         end
         return string.format("%.17g", v)
     elseif tv == "string" then
-        if #v <= 48 then return string.format("%q", v) end
+        if #v <= 512 then return string.format("%q", v) end
         return "str(" .. tostring(#v) .. ")"
     elseif tv == "table" then
         local n = 0
