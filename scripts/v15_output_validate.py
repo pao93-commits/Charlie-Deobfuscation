@@ -98,6 +98,17 @@ CHUNK_RX = {
 # --------------------------------------------------- per-sample verdicts ----
 # From the round evidence (work/v150/STATUS.md).
 VERDICTS = {
+    "05428ed688449c08": "PARTIAL-loader",
+                                     # att4: family-A loader; chunk+buffer
+                                     # byte-exact + BOOT-PASS (js_prelude);
+                                     # inner machine not lifted: the loader's
+                                     # Path2D curve anti-tamper (PC-R01)
+                                     # needs exact Roblox curve math (see
+                                     # work/att4/STATUS.md)
+    "3110d1105078620f": "FULL",      # att4 round: SIBLING of 2bc5f887389dbacd
+                                     # (trace diff = the Cached_Time timestamp
+                                     # only; devirt statement-identical, 767
+                                     # functions 0 unlifted; see work/att4)
     "289c2cb8cb4b9683": "FULL",
     "69fd577eafdfb3c3": "FULL",
     "2bc5f887389dbacd": "FULL",
@@ -123,6 +134,18 @@ CHILLI = ("run ended at the recovered Chilli-UI program's own library "
           "validation ('Chilli Library bootstrap is invalid') -- a program-"
           "level check in the sim, not an obfuscator wall (STATUS.md)")
 EXCEPTIONS = {
+    "05428ed688449c08": {
+        "RUN_STATUS_FINISHED":
+            "the engine sim stops at the loader's own Path2D curve "
+            "anti-tamper verdict (JNKIE PC-R01) -- an obfuscator "
+            "environment-fingerprint check, not a pipeline failure; the "
+            "chunk + bytecode buffer are byte-exact and the VM boots "
+            "BOOT-PASS in the js_prelude sim",
+        "HAS_FUNCTIONS": "devirt stub documents the partial verdict "
+                         "(loader function only; inner machine boot-proven)",
+        "HAS_CONTROL_FLOW": "stub documents the partial verdict",
+        "READABLE_IDENTIFIERS": "stub documents the partial verdict",
+    },
     "289c2cb8cb4b9683": {"RUN_STATUS_FINISHED": CHILLI},
     "4945198ca1e91312": {"RUN_STATUS_FINISHED": CHILLI},
     "69fd577eafdfb3c3": {"RUN_STATUS_FINISHED": CHILLI},

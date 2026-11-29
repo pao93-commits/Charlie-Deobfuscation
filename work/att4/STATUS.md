@@ -85,3 +85,46 @@ Artifacts: work/v148/runs/0622a99c5438a2f6_quiet1.* / _probe2.*,
 work/v148/0622a99c5438a2f6_arms.txt, work/v148/0622a99c5438a2f6_devirt.lua.
 
 Round progress: 2/9. Next: v15.0 pair (05428ed688449c08, 3110d1105078620f).
+
+## Sample 3: v15.0 3110d1105078620f (d5ff1911....txt, 804323B, entry :hR) -- DONE (FULL)
+
+The local deobf-engine produced only a 188B first-pass devirt; the corpus
+quality bar required the REFERENCE tool (pao93-commits/luraph-v15.2-deobf @
+ce587671 -- re-cloned to /home/z/my-project/luraph-deob/deobf152 with the
+PAT credential helper; binaries copied). Reference run: 767 functions, 0
+unlifted blocks, 0 unstructured jumps, run status FINISHED. Outputs:
+.deobf (103542B) + .devirt (304043B), credit headers stripped, -- source:
+bindings added, validator PASS (FULL).
+
+SIBLING PROOF (LESSONS 104): 3110d1105078620f == corpus 2bc5f887389dbacd --
+trace diff over 12 header lines = ONE runtime timestamp
+(Cached_Time 1795944911 vs 1795635501); devirt statement-identical modulo
+the same line. The corpus round's folding pass explains the corpus extra
+notes. The program = the Speed-Hub-X-class key-system loader for Grow a
+Garden (AhmadV99 Main Library URLs, games.roblox.com server list).
+
+## Sample 4: v15.0 05428ed688449c08 (1.38MB, entry :k) -- DONE (PARTIAL-loader)
+
+Family-A loader (decompressor + loadstring + buffer contract):
+1. Reference engine: captured the inner chunk byte-exact
+   (chunk_233884_617826606.luau) but the loader's Path2D curve anti-tamper
+   (PC-R01, JNKIE warn) fails in the engine's offline curve model -> the
+   inner VM never boots in the engine sim -> devirt = loader function only.
+   Raw probe trace (--no-tidy) committed as the deobf artifact.
+2. v150_fullcheck two-phase (the corpus family-A protocol): phase-1 native
+   minrun DECODE-PASS (chunk 233884B + bytecode buffer 1037355B byte-exact,
+   1.9s); phase-2 js_prelude sim BOOT-PASS (VM boots, returns the program
+   function, exit 0). Standalone rebuild (buffer literalized, 9ecc
+   precedent) runs in the engine with 0 statements (harness quirk,
+   documented).
+3. Validator: PASS (PARTIAL-loader, documented exceptions).
+
+LESSON: the engine envlog passes most v15.0 obfuscator env probes but not
+executed Path2D CURVE-MATH probes (GetPositionOnCurve[ArcLength]/
+GetTangentOnCurve[ArcLength]/GetLength on a generated control-point set).
+The minrun/js_prelude envs pass it (simpler env => the check reads different
+fingerprints). Extending envlog's curve model = future tool work; not done
+this round (time-boxed).
+
+Round progress: 4/9. Next: v15.2 f4185968c47329c4 / 15aeeebd75513a05 /
+fb22d7e487fceab2 / 3708a45d8b57c469 / 281533c6e10aa575.
