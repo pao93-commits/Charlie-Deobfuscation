@@ -1248,10 +1248,60 @@ if type(chunk) ~= "function" then
   print("[runner] sample failed to load: " .. tostring(chunk))
   error("sample-load-failed")
 end
-local ok, err = pcall(chunk)
+local rvp = table.pack(pcall(chunk))
+local ok, err = rvp[1], rvp[2]
+local rv_shell = nil
+if ok and realtype(rvp[2]) == "table" then
+  rv_shell = rvp[2]
+end
 print("[runner] payload finished ok=" .. tostring(ok))
 if not ok then
   print("[runner] payload error: " .. tostring(err))
+end
+-- BUGFIX (engine round): v15.x LIBRARY-SHELL samples return their VM
+-- metatable without calling the decode entry -- `payload finished ok=true`
+-- in milliseconds, no loadstring, no chunk. Drill the returned table: call
+-- each function field with (self) and (self, payload) for embedded big LPH
+-- strings so the on-demand decode runs and the loadstring hook captures it.
+do
+  local shell = rv_shell
+  if realtype(shell) == "table" then
+    local cands = {}
+    local strs = {}
+    local function scan(t)
+      for k, v in pairs(t) do
+        if realtype(v) == "function" then
+          cands[#cands + 1] = { k, v, t }
+        elseif realtype(v) == "string" and #v > 1000 then
+          strs[#strs + 1] = { k, v }
+        end
+      end
+    end
+    scan(shell)
+    local meta = REALG.getmetatable(shell)
+    if realtype(meta) == "table" then
+      scan(meta)
+    end
+    table.sort(cands, function(a, b)
+      return tostring(a[1]) < tostring(b[1])
+    end)
+    safeprint("[runner] shell-drill: " .. #cands .. " fn(s), "
+      .. #strs .. " payload string(s)")
+    local ncall = 0
+    for ci = 1, #cands do
+      local c = cands[ci]
+      if ncall >= 16 then break end
+      ncall = ncall + 1
+      safeprint("[runner] shell-drill call ." .. tostring(c[1]) .. " (self)")
+      pcall(c[2], c[3])
+      for si = 1, #strs do
+        if ncall >= 16 then break end
+        ncall = ncall + 1
+        safeprint("[runner] shell-drill call ." .. tostring(c[1]) .. " (self,payload#" .. si .. ")")
+        pcall(c[2], c[3], strs[si][2])
+      end
+    end
+  end
 end
 -- drain the deferred spawn queue (beacons/callbacks enqueued during boot)
 for qi = 1, #SPAWNQ do
