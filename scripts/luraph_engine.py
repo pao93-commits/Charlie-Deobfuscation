@@ -156,10 +156,14 @@ def syntax_check(path):
     return False, "ast timeout"
 
 
-def rules_check(path):
+def rules_check(path, vm=False, vm_source=False):
     try:
-        r = subprocess.run([sys.executable, RULES, path, "--json"],
-                           capture_output=True, text=True, timeout=120)
+        cmd = [sys.executable, RULES, path, "--json"]
+        if vm:
+            cmd.append("--vm")
+        if vm_source:
+            cmd.append("--vm-source")
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
         if r.returncode == 0:
             return True, "PASS"
         try:
@@ -212,8 +216,21 @@ def process_sample(sample, label, secs=80, keep_runs=True):
         pt = pout.decode("utf8", "replace")
         loads = parse_loads(pout)
         ssize = os.path.getsize(sample)
+        sample_bytes = open(sample, "rb").read()
+        def is_input_echo(s):
+            # v15.x polymorphic shells sometimes loadstring their own source
+            # back (a wrapper around the same obfuscated text). That is NOT a
+            # deob artifact -- the user explicitly rejects beautified-input
+            # echoes. Detect near-identity and discard.
+            if abs(len(s) - ssize) < 64:
+                import difflib
+                a = s[:20000].decode("utf8", "replace")
+                b = sample_bytes[:20000].decode("utf8", "replace")
+                if difflib.SequenceMatcher(None, a, b).ratio() > 0.9:
+                    return True
+            return False
         good = [(n, ln, s) for (n, ln, s) in loads
-                if ln > 1000 and ln != ssize]
+                if ln > 1000 and ln != ssize and not is_input_echo(s)]
         if good:
             rec["family"] = "SELFDECODING"
             final_out = pout
@@ -249,7 +266,8 @@ def process_sample(sample, label, secs=80, keep_runs=True):
                 final_text = fout.decode("utf8", "replace")
                 loads = parse_loads(fout)
                 good = [(n, ln, s) for (n, ln, s) in loads
-                        if ln > 1000 and ln != ssize]
+                        if ln > 1000 and ln != ssize
+                        and not is_input_echo(s)]
             else:
                 rec["family"] = "INLINE/UNKNOWN"
                 final_out = pout
@@ -271,12 +289,21 @@ def process_sample(sample, label, secs=80, keep_runs=True):
             ok, msg = syntax_check(cp)
             rec["syntax"] = "OK" if ok else f"FAIL: {msg[:160]}"
             if ok:
+                # sanitize anti-parser underscore numerals (semantics-preserving)
+                cp2 = os.path.join(outd, f"{stem}_deob_clean.lua")
+                if not os.path.exists(cp2):
+                    sb = subprocess.run(
+                        [sys.executable,
+                         os.path.join(REPO, "scripts", "sanitize_numerals.py"),
+                         cp, cp2], capture_output=True, text=True, timeout=120)
+                    if sb.returncode != 0:
+                        cp2 = cp
                 # pretty-print (whitespace-only transform) for review + rules
                 pp = os.path.join(outd, f"{stem}_deob_pretty.lua")
                 if not os.path.exists(pp):
                     rb = subprocess.run(
                         [sys.executable, os.path.join(REPO, "scripts", "beautify.py"),
-                         cp, pp], capture_output=True, text=True, timeout=240)
+                         cp2, pp], capture_output=True, text=True, timeout=240)
                     if rb.returncode != 0:
                         rec["pretty"] = "FAIL: " + (rb.stderr or rb.stdout)[-200:]
                         pp = None
@@ -284,18 +311,45 @@ def process_sample(sample, label, secs=80, keep_runs=True):
                     rec["pretty"] = os.path.basename(pp)
                     ok2, msg2 = syntax_check(pp)
                     if ok2:
-                        rok, rmsg = rules_check(pp)
+                        rok, rmsg = rules_check(pp, vm=True)
                         rec["rules"] = "PASS" if rok else f"FAIL: {rmsg[:300]}"
                     else:
                         rec["rules"] = f"PRETTY-SYN-FAIL: {msg2[:160]}"
                 else:
-                    rok, rmsg = rules_check(cp)
+                    rok, rmsg = rules_check(cp, vm=True)
                     rec["rules"] = ("RAW-RULES " + ("PASS" if rok else f"FAIL: {rmsg[:200]}"))
             else:
                 rec["rules"] = "SKIP (syntax)"
         else:
             rec["deob"] = None
             rec["error"] = rec["error"] or "no deob chunk captured"
+            # DIRECT-VM family: the sample itself is the VM (chain-call entry
+            # like `}):b()(...);` or a polymorphic closure-VM); there is no
+            # second-stage loadstring. Ship the sanitized+beautified SAMPLE
+            # source as the stage-1 artifact (string constants already decoded
+            # in-place by the sample's own bootstrap).
+            sc = os.path.join(outd, f"{stem}_source_clean.lua")
+            sp = os.path.join(outd, f"{stem}_source_pretty.lua")
+            if not os.path.exists(sc):
+                sb = subprocess.run(
+                    [sys.executable, os.path.join(REPO, "scripts",
+                     "sanitize_numerals.py"), sample, sc],
+                    capture_output=True, text=True, timeout=180)
+                if sb.returncode != 0:
+                    sc = sample
+            if not os.path.exists(sp):
+                rb = subprocess.run(
+                    [sys.executable, os.path.join(REPO, "scripts", "beautify.py"),
+                     sc, sp], capture_output=True, text=True, timeout=300)
+            if os.path.exists(sp):
+                rec["artifact"] = os.path.basename(sp)
+                ok2, msg2 = syntax_check(sp)
+                rec["syntax"] = "OK" if ok2 else f"FAIL: {msg2[:160]}"
+                if ok2:
+                    rok, rmsg = rules_check(sp, vm=True, vm_source=True)
+                    rec["rules"] = "PASS" if rok else f"FAIL: {rmsg[:300]}"
+            else:
+                rec["pretty"] = "FAIL: " + (rb.stderr or rb.stdout)[-200:]
     except Exception as e:
         rec["error"] = str(e)[:300]
     rec["wall"] = round(time.time() - t0, 1)

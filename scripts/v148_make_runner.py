@@ -817,6 +817,13 @@ local function loadstring_log(src, name)
     safeprint("[runner] src#" .. n .. " tail: " .. esc_bytes(string.sub(src, -240)))
     if TRACE_VM then
       safeprint("\1@LOADSTRING_SRC@\1" .. n .. "@" .. #src .. "@\1" .. src)
+      -- BUGFIX (engine round): stdout is block-buffered (stdio, 4KB); the
+      -- chunk print leaves its last <4KB in the userspace buffer and a
+      -- timeout SIGKILL (process never exits) loses it -> captured chunk is
+      -- 1-3KB short of the declared length and fails the byte-exact check.
+      -- Printing a >=4KB filler pushes every pending byte through; the
+      -- LOADSTRING_END marker lets the extractor detect completeness.
+      safeprint(string.rep("=", 4096) .. "\1@LOADSTRING_END@\1" .. n .. "@" .. #src .. "@")
     end
   end
   if not TRACE_VM then

@@ -17,10 +17,12 @@ AST = '/home/z/my-project/Charlie-Deobfuscation/bin/luau-ast'
 
 
 def ast_json(path):
-    p = subprocess.run([AST, path], capture_output=True, text=True, timeout=60)
+    p = subprocess.run([AST, path], capture_output=True, timeout=120)
     if p.returncode != 0:
-        raise RuntimeError('luau-ast failed: ' + p.stderr[:300])
-    return json.loads(p.stdout)['root']
+        raise RuntimeError('luau-ast failed: ' + p.stderr.decode('utf8', 'replace')[:300])
+    # the AST JSON may echo raw payload bytes (invalid UTF-8); decode losslessly
+    out = p.stdout.decode('utf8', 'surrogateescape')
+    return json.loads(out)['root']
 
 
 def loc_span(loc):
@@ -154,10 +156,12 @@ def beautify(src, tab='    '):
 
 def main():
     inp, outp = sys.argv[1], sys.argv[2]
-    src = open(inp).read()
-    open('/tmp/_beautify_input.luau', 'w').write(src)
+    # surrogateescape: Luraph payloads may contain raw non-UTF-8 bytes inside
+    # string literals; the luau-ast subprocess path uses latin-1-safe writes
+    src = open(inp, "rb").read().decode("utf8", "surrogateescape")
+    open('/tmp/_beautify_input.luau', 'w', errors="surrogateescape").write(src)
     res = beautify(src)
-    open(outp, 'w').write(res)
+    open(outp, 'w', errors="surrogateescape").write(res)
     print('beautified %s -> %s (%d -> %d bytes)' % (inp, outp, len(src), len(res)))
 
 
