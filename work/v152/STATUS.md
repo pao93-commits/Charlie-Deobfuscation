@@ -112,3 +112,29 @@ find_interp_loops hits -> the loop-pattern set needs the Family B
 analogues). v15.1/v15.0/zain20m chunks carry neither signature = separate
 builds; the pipeline structure (trace -> const-drive -> lift) transfers,
 the per-build tables (maker signature, op numbering, pool wiring) do not.
+
+## SESSION 2026-11-29 (FAMILY B DEVIRT COMPLETE)
+
+All 4 runnable family-B builds devirtualized (work/trackb/v152/*_devirt.lua;
+STRICT-PASS + manual read recorded for each):
+
+| stem | modes | steps | tag | honest stop | strings |
+|---|---|---|---|---|---|
+| 5569e537fd1553ef | 221/37/67 | 248 | r67=146 | machine[F]=banner -> r43=task.cancel | 40+ |
+| aba1f1ef5b0cf302 | 234/140/16 | 201 | r46=176 | HttpService GetAsync phase, final switch to loop 191 | 73 |
+| af47cc614d349e10 | 2/3 (nested) | 132 | r58=34 | machine[E]=banner -> machine["task"].cancel | 64 |
+| ec572d807889632c | 217/10/206 | 238 | r64=169 | machine[z]=banner -> r52=task.cancel | 96 |
+| 776fcb7df2cee0f9 | -- | -- | -- | entry-data chunk without its data stage (impossible, section above) | -- |
+
+Pipeline (all committed, generic across builds):
+  v152_fb_opdump.py  -- trio finder (prologue shape / pcvar-group fallback /
+                        TRIO_OVERRIDES) + guarded per-loop stashes + fwd/rev
+                        post-stop operand dump (merge on wedged pcs)
+  v152_fb_opsem2.py  -- per-loop op->arm-text extraction (override-aware)
+  v152_fb_lift.py    -- table-driven lift: per-stem SEM maps (tf,op)->role,
+                        OPKEYS per build, 19 roles; strict-rules clean.
+
+Corpus state: v15.2 = 6/6 (1 family A lifted2 + 4 family B devirt +
+1 impossible). The devirt outputs carry the executed prefixes with real
+program constants (banner ASCII art, machine stores, task.cancel boundary,
+the payload's full Roblox API vocabulary).
