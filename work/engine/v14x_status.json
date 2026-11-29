@@ -1,0 +1,36 @@
+[
+ {
+  "sample": "38efd642c16bd672",
+  "tag": "38efd642c16bd672_3910f33e",
+  "version": "14.6.0",
+  "size": 946722,
+  "family": "INLINE/UNKNOWN",
+  "deob": null,
+  "syntax": "OK",
+  "rules": "PASS",
+  "boot": true,
+  "secs": 90,
+  "probe_rc": 0,
+  "final_rc": 0,
+  "error": "no deob chunk captured",
+  "artifact": "38efd642c16bd672_source_pretty.lua",
+  "wall": 5.2
+ },
+ {
+  "sample": "6b8f051bc76c3b06",
+  "tag": "6b8f051bc76c3b06_af2654c5",
+  "version": "14.6.2",
+  "size": 161338,
+  "family": "INLINE/UNKNOWN",
+  "deob": null,
+  "syntax": "OK",
+  "rules": "PASS",
+  "boot": false,
+  "secs": 90,
+  "probe_rc": -1,
+  "final_rc": -1,
+  "error": "no deob chunk captured",
+  "artifact": "6b8f051bc76c3b06_source_pretty.lua",
+  "wall": 91.4
+ }
+]

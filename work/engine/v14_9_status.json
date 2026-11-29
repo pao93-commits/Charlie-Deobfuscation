@@ -1,0 +1,156 @@
+[
+ {
+  "sample": "1cbbc01d3bdfffc3",
+  "tag": "1cbbc01d3bdfffc3_aef8a5a2",
+  "version": "14.9",
+  "size": 2073892,
+  "family": "SELFDECODING",
+  "deob": {
+   "loadstring_n": 4,
+   "declared_len": 102946,
+   "bytes": 102946,
+   "path": "/home/z/my-project/Charlie-Deobfuscation/work/engine/v14_9/1cbbc01d3bdfffc3_deob_chunk.lua"
+  },
+  "syntax": "OK",
+  "rules": "PASS",
+  "boot": true,
+  "secs": 70,
+  "probe_rc": -1,
+  "final_rc": -1,
+  "error": null,
+  "pretty": "1cbbc01d3bdfffc3_deob_pretty.lua",
+  "wall": 72.1
+ },
+ {
+  "sample": "1d15a018dc5c5b9f",
+  "tag": "1d15a018dc5c5b9f_3e98d9df",
+  "version": "14.9",
+  "size": 2418666,
+  "family": "SELFDECODING",
+  "deob": {
+   "loadstring_n": 4,
+   "declared_len": 102346,
+   "bytes": 102346,
+   "path": "/home/z/my-project/Charlie-Deobfuscation/work/engine/v14_9/1d15a018dc5c5b9f_deob_chunk.lua"
+  },
+  "syntax": "OK",
+  "rules": "PASS",
+  "boot": true,
+  "secs": 70,
+  "probe_rc": -1,
+  "final_rc": -1,
+  "error": null,
+  "pretty": "1d15a018dc5c5b9f_deob_pretty.lua",
+  "wall": 72.0
+ },
+ {
+  "sample": "2358f7701ef122a8",
+  "tag": "2358f7701ef122a8_66fc209e",
+  "version": "14.9",
+  "size": 1746886,
+  "family": "SELFDECODING",
+  "deob": {
+   "loadstring_n": 4,
+   "declared_len": 92415,
+   "bytes": 92415,
+   "path": "/home/z/my-project/Charlie-Deobfuscation/work/engine/v14_9/2358f7701ef122a8_deob_chunk.lua"
+  },
+  "syntax": "OK",
+  "rules": "PASS",
+  "boot": true,
+  "secs": 70,
+  "probe_rc": -1,
+  "final_rc": -1,
+  "error": null,
+  "pretty": "2358f7701ef122a8_deob_pretty.lua",
+  "wall": 72.0
+ },
+ {
+  "sample": "77dca39661a9917e",
+  "tag": "77dca39661a9917e_02591981",
+  "version": "14.9",
+  "size": 2179399,
+  "family": "SELFDECODING",
+  "deob": {
+   "loadstring_n": 4,
+   "declared_len": 99836,
+   "bytes": 99836,
+   "path": "/home/z/my-project/Charlie-Deobfuscation/work/engine/v14_9/77dca39661a9917e_deob_chunk.lua"
+  },
+  "syntax": "OK",
+  "rules": "PASS",
+  "boot": true,
+  "secs": 70,
+  "probe_rc": -1,
+  "final_rc": -1,
+  "error": null,
+  "pretty": "77dca39661a9917e_deob_pretty.lua",
+  "wall": 72.1
+ },
+ {
+  "sample": "ab0cc948f848bf0c",
+  "tag": "ab0cc948f848bf0c_1265e4a1",
+  "version": "14.9",
+  "size": 2244873,
+  "family": "SELFDECODING",
+  "deob": {
+   "loadstring_n": 4,
+   "declared_len": 100755,
+   "bytes": 100755,
+   "path": "/home/z/my-project/Charlie-Deobfuscation/work/engine/v14_9/ab0cc948f848bf0c_deob_chunk.lua"
+  },
+  "syntax": "OK",
+  "rules": "PASS",
+  "boot": true,
+  "secs": 70,
+  "probe_rc": -1,
+  "final_rc": -1,
+  "error": null,
+  "pretty": "ab0cc948f848bf0c_deob_pretty.lua",
+  "wall": 72.0
+ },
+ {
+  "sample": "bd874ba30272d915",
+  "tag": "bd874ba30272d915_00c20f1b",
+  "version": "14.9",
+  "size": 2037637,
+  "family": "SELFDECODING",
+  "deob": {
+   "loadstring_n": 4,
+   "declared_len": 100455,
+   "bytes": 100455,
+   "path": "/home/z/my-project/Charlie-Deobfuscation/work/engine/v14_9/bd874ba30272d915_deob_chunk.lua"
+  },
+  "syntax": "OK",
+  "rules": "PASS",
+  "boot": true,
+  "secs": 70,
+  "probe_rc": -1,
+  "final_rc": -1,
+  "error": null,
+  "pretty": "bd874ba30272d915_deob_pretty.lua",
+  "wall": 72.6
+ },
+ {
+  "sample": "e462eaaccbac09b0",
+  "tag": "e462eaaccbac09b0_d62cacfe",
+  "version": "14.9",
+  "size": 212717,
+  "family": "SELFDECODING",
+  "deob": {
+   "loadstring_n": 4,
+   "declared_len": 73772,
+   "bytes": 73772,
+   "path": "/home/z/my-project/Charlie-Deobfuscation/work/engine/v14_9/e462eaaccbac09b0_deob_chunk.lua"
+  },
+  "syntax": "OK",
+  "rules": "PASS",
+  "boot": true,
+  "secs": 70,
+  "probe_rc": -1,
+  "final_rc": -1,
+  "error": null,
+  "pretty": "e462eaaccbac09b0_deob_pretty.lua",
+  "wall": 71.5
+ }
+]
