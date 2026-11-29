@@ -124,6 +124,7 @@ local function stub_for(name)
   })
   return t
 end
+local YIELD_BUDGET = 16
 local function run_now(f, ...)
   if type(f) ~= "function" then
     return nil
@@ -132,6 +133,23 @@ local function run_now(f, ...)
   if not ok then
     safeprint("[runner] spawn-error: " .. tostring(e))
   end
+  return nil
+end
+-- BUGFIX (engine round): spawn/task.spawn used to run the function INLINE.
+-- Any sample with an infinite `while true ... task.wait()` beacon (very common
+-- as a presence/heartbeat prelude) would spin forever (wait returns 0) and
+-- hang the entire run before the obfuscated payload ever starts.
+-- task.defer was mapped to BEHAVIOR["wait"], so deferred callbacks were
+-- silently DROPPED (never executed at all).
+-- Fix: enqueue spawns; drain the queue after the main chunk returns; give
+-- every drain a small wait-yield budget so infinite beacon loops terminate
+-- cleanly with a [runner] spawn-error instead of hanging the process.
+local SPAWNQ = {}
+local function run_later(f, ...)
+  if type(f) ~= "function" then
+    return nil
+  end
+  SPAWNQ[#SPAWNQ + 1] = { f, table.pack(...) }
   return nil
 end
 local function db_probe(self, buf, enum)
@@ -167,16 +185,22 @@ BEHAVIOR["game.GetService"] = function(self, svc)
   return stub_for("game." .. tostring(svc))
 end
 BEHAVIOR["wait"] = function(t)
+  YIELD_BUDGET = YIELD_BUDGET - 1
+  if YIELD_BUDGET < 0 then
+    error("[runner] wait budget exhausted (infinite wait loop)", 0)
+  end
   return 0
 end
 BEHAVIOR["task.wait"] = BEHAVIOR["wait"]
-BEHAVIOR["task.defer"] = BEHAVIOR["wait"]
+BEHAVIOR["task.defer"] = function(f, ...)
+  return run_later(f, ...)
+end
 BEHAVIOR["spawn"] = function(f, ...)
-  return run_now(f, ...)
+  return run_later(f, ...)
 end
 BEHAVIOR["task.spawn"] = BEHAVIOR["spawn"]
 BEHAVIOR["delay"] = function(t, f)
-  return run_now(f)
+  return run_later(f)
 end
 BEHAVIOR["task.delay"] = BEHAVIOR["delay"]
 BEHAVIOR["Instance.new"] = function(cls, parent)
@@ -612,28 +636,24 @@ FIELDS["CFrame.Angles"] = function(...)
   return stub_for("CFrame()")
 end
 FIELDS["task.spawn"] = function(f, ...)
-  return run_now(f, ...)
+  return run_later(f, ...)
 end
 FIELDS["task.defer"] = function(f, ...)
-  return run_now(f, ...)
+  return run_later(f, ...)
 end
 FIELDS["task.delay"] = function(t, f)
-  return run_now(f)
+  return run_later(f)
 end
-FIELDS["task.wait"] = function(t)
-  return 0
-end
+FIELDS["task.wait"] = BEHAVIOR["wait"]
 FIELDS["task.cancel"] = function(t)
   return nil
 end
-FIELDS["wait"] = function(t)
-  return 0
-end
+FIELDS["wait"] = BEHAVIOR["wait"]
 FIELDS["spawn"] = function(f, ...)
-  return run_now(f, ...)
+  return run_later(f, ...)
 end
 FIELDS["delay"] = function(t, f)
-  return run_now(f)
+  return run_later(f)
 end
 FIELDS["warn"] = function(...)
   safeprint("[warn]", ...)
@@ -1162,11 +1182,13 @@ do
   end
   rawset(S0, "debug", __dbgcopy)
   -- concrete task library (real Luau CLI has none): raw keys for next()
+  -- BUGFIX: spawn/defer used to run inline (infinite beacon prelude hung runs);
+  -- defer dropped callbacks entirely. Now enqueued + drained post-chunk.
   rawset(S0, "task", {
-    spawn = function(f, ...) return run_now(f, ...) end,
-    defer = function(f, ...) return run_now(f, ...) end,
-    delay = function(t, f) return run_now(f) end,
-    wait = function(t) return 0 end,
+    spawn = function(f, ...) return run_later(f, ...) end,
+    defer = function(f, ...) return run_later(f, ...) end,
+    delay = function(t, f) return run_later(f) end,
+    wait = BEHAVIOR["wait"],
     cancel = function(t) return nil end,
     synchronize = function() return nil end,
     desynchronize = function() return nil end,
@@ -1223,6 +1245,15 @@ local ok, err = pcall(chunk)
 print("[runner] payload finished ok=" .. tostring(ok))
 if not ok then
   print("[runner] payload error: " .. tostring(err))
+end
+-- drain the deferred spawn queue (beacons/callbacks enqueued during boot)
+for qi = 1, #SPAWNQ do
+  local t = SPAWNQ[qi]
+  if type(t[1]) == "function" then
+    YIELD_BUDGET = 4
+    safeprint("[runner] drain-spawn#" .. qi)
+    run_now(t[1], table.unpack(t[2], 1, t[2].n))
+  end
 end
 local gl = {}
 for k, v in pairs(REPORT.globals) do
