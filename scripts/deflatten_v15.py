@@ -273,6 +273,7 @@ def emit_seq15(self, S, stops, loop, toplevel, out):
 Structurer.emit_seq = emit_seq15
 
 RE_WHILE_TRUE = re.compile(r"^\s*while true do\s*$")
+RE_WHILE_GUARD = re.compile(r"^\s*while\s+([A-Za-z_]\w*)\s*(<=|<|>|>=)\s*(-?\d+)\s*do\s*$")
 RE_LOCAL_NUM = re.compile(r"^\s*local\s+([A-Za-z_]\w*)\s*=\s*(-?\d+)\s*;?\s*$")
 RE_BLOCK_OPEN = re.compile(
     r"^(if\b.*\bthen|while\b.*\bdo|for\b.*\bdo|repeat\b|function\b|do\b|local function\b)")
@@ -280,6 +281,7 @@ RE_IF_OPEN = re.compile(r"^if\s+(.+?)\s+then$")
 RE_ASSIGN_NUM = re.compile(r"^([A-Za-z_]\w*)\s*=\s*(-?\d+)$")
 RE_ASSIGN_COND = re.compile(r"^([A-Za-z_]\w*)\s*=\s*(.+?)\s+and\s+(-?\d+)\s+or\s+(-?\d+)$")
 RE_ASSIGN_COND1 = re.compile(r"^([A-Za-z_]\w*)\s*=\s*(.+?)\s+and\s+(-?\d+)$")
+RE_ASSIGN_ORMERGE = re.compile(r"^([A-Za-z_]\w*)\s*=\s*\1\s+or\s+(-?\d+)$")
 RE_RETURN = re.compile(r"^return\b")
 
 
@@ -375,17 +377,19 @@ class Machine:
        hands the graph to the proven luaq_deflatten Structurer.
     """
 
-    def __init__(self, lines, init_idx, while_idx, var, init):
+    def __init__(self, lines, init_idx, while_idx, var, init, guard=None):
         self.lines = lines
         self.init_idx = init_idx
         self.while_idx = while_idx
         self.var = var
         self.init = init
+        self.guard = guard  # (op, K) for `while VAR op K do` machines
         self.while_end = block_span(lines, while_idx)  # matching `end` of while
         self.span = (init_idx, self.while_end)
         self.replace_end = None  # set when post-machine code is consumed
         self.entry = init
         self.states = {init}
+        self._targets = set()
         self.nodes = {}          # node id -> Block
         self._alloc = 0
         self.heads = {}          # state value -> head node id
@@ -409,6 +413,7 @@ class Machine:
         m = RE_ASSIGN_NUM.match(s)
         if m:
             self.states.add(int(m.group(2)))
+            self._targets.add(int(m.group(2)))
             return ("uncond", int(m.group(2)))
         ma = RE_ASSIGN_COND.match(s)
         if ma:
@@ -418,6 +423,11 @@ class Machine:
             self.states.add(t)
             self.states.add(f)
             return ("branch", cond_txt, t, f)
+        mo = RE_ASSIGN_ORMERGE.match(s)
+        if mo:
+            # or-merge without a paired one-armed write: the nil arm came
+            # from an earlier state's one-armed write (cross-leaf pairing)
+            raise Unstructurable("cross-leaf or-merge: %s" % s[:50])
         ma = RE_ASSIGN_COND1.match(s)
         if ma:
             # one-armed write: the false arm stores nil, which would crash
@@ -459,6 +469,13 @@ class Machine:
         return False
 
     # ---- pass 1: collect state values ------------------------------------
+
+    def _guard_exits(self, v):
+        """True when state value v fails the `while VAR op K` guard."""
+        if not self.guard:
+            return False
+        op, k = self.guard
+        return {"<=": v > k, "<": v >= k, ">": v < k, ">=": v <= k}[op]
 
     def collect_states(self):
         self.states = {self.init}
@@ -771,6 +788,9 @@ class Machine:
             return self._expand_flat(lines, cur)
         first = lines[0].strip()
         if first.startswith(("while", "for", "repeat")) or first == "do":
+            if self.MARKER_ERR.match(lines[0].strip()) or \
+                    any(self.MARKER_ERR.match(x.strip()) for x in lines[1:-1]):
+                raise Unstructurable("marker inside loop block")
             if self._contains_write(lines):
                 raise Unstructurable("state write inside loop")
             nid = self._new(lines, "uncond", None, cur, None)
@@ -780,9 +800,19 @@ class Machine:
         nid = self._new(lines, "uncond", None, cur, None)
         return ("node", nid)
 
+    MARKER_ERR = re.compile(r'^error\("devirt:')
+
     def _expand_flat(self, lines, cur):
         """A straight-line run: state writes are markers; the last write on
-        the run is the terminal (post-write statements still execute)."""
+        the run is the terminal (post-write statements still execute).
+        Lifter boundary markers (`error("devirt: ...")`) are dropped; the
+        recovered region ends there (terminal return)."""
+        if any(self.MARKER_ERR.match(ln.strip()) for ln in lines):
+            kept = [ln for ln in lines if not self.MARKER_ERR.match(ln.strip())]
+            if cur[0] == "node":
+                raise Unstructurable("marker mid-run")
+            nid = self._new(kept, "ret", None, "return", None)
+            return ("node", nid)
         write_idx = [p for p, ln in enumerate(lines)
                      if self._is_write(ln.strip())]
         if write_idx:
@@ -874,6 +904,16 @@ class Machine:
                 else:
                     tail = term
                 self.heads[val] = self.expand(stmts, tail)
+        # guard machines: transitions to states failing the guard exit the
+        # loop -> route them to the machine-exit node
+        if self.guard:
+            exit_id = self._new([], "ret", None, "__GUARDEXIT__", None)
+            self._guard_exit_id = exit_id
+            for nid, b in list(self.nodes.items()):
+                for attr in ("tgt", "fall"):
+                    t = getattr(b, attr)
+                    if isinstance(t, tuple) and t and t[0] == "S" and self._guard_exits(t[1]):
+                        setattr(b, attr, ("exit",))
         # resolve ("S", N) / terminal-spec references (materializing specs can
         # create new nodes with spec targets -> iterate to fixpoint)
         for _round in range(64):
@@ -909,7 +949,7 @@ class Machine:
         self.collect_states()
         self.build_graph()
         # machine exit: route through the post-machine statements
-        has_exit = any(b.kind == "ret" and b.tgt == "break"
+        has_exit = any(b.kind == "ret" and b.tgt in ("break", "__GUARDEXIT__")
                        for b in self.nodes.values())
         if has_exit:
             post, closer = self._post_machine_stmts()
@@ -925,9 +965,14 @@ class Machine:
             else:
                 exit_id = self._new([], "ret", None, "return", None)
             for nid, b in list(self.nodes.items()):
-                if b.kind == "ret" and b.tgt == "break":
+                if b.kind == "ret" and b.tgt in ("break", "__GUARDEXIT__"):
                     self.nodes[nid] = Block(b.stmts, "uncond", None, exit_id, None)
         entry = self.heads[self.entry]
+        if self.guard:
+            roots = [v for v in sorted(self.states) if v not in self._targets]
+            if roots:
+                self.entry = roots[0]
+                entry = self.heads[self.entry]
         # self-loops with a body: spin states -> `while true do ... end`
         for nid in list(self.nodes):
             b = self.nodes[nid]
@@ -995,7 +1040,10 @@ class Machine:
 
     def _post_machine_stmts(self):
         """Straight-line statements after the machine until its enclosing
-        block closes."""
+        block closes. Lifter boundary blocks are allowed and lowered:
+        `if C then error("devirt: ...") end` -> `if C then return end`
+        (the recovered region ends there; the boundary list is documented
+        in the report)."""
         stmts = []
         depth = 0
         k = self.while_end + 1
@@ -1005,6 +1053,15 @@ class Machine:
             kd = stmt_kind(self.lines[k])
             if kd == +1:
                 if depth == 0:
+                    # a boundary if-block: if C then error("devirt:...") end
+                    close = block_span(self.lines, k)
+                    body = [x.strip() for x in self.lines[k + 1:close] if x.strip()]
+                    cond = re.match(r"^if\s+(.+?)\s+then$", s)
+                    if cond and body and \
+                            all(self.MARKER_ERR.match(x) for x in body):
+                        stmts.append("if %s then return end" % cond.group(1))
+                        k = close + 1
+                        continue
                     return None, None
                 depth += 1
             elif kd == -1:
@@ -1013,14 +1070,18 @@ class Machine:
                 depth -= 1
             elif kd == 0 and s:
                 if depth == 0:
-                    if s.startswith(("if ", "while ", "for ", "repeat", "do")):
+                    if s.startswith(("while ", "for ", "repeat", "do")):
                         return None, None
                     if s.startswith("--"):
                         k += 1
                         continue
+                    if self.MARKER_ERR.match(s):
+                        k += 1
+                        continue
                     stmts.append(s)
             k += 1
-        return None, None
+        # EOF: the remaining collected stmts are the exit content
+        return stmts, n
 
 
 # ---------------------------------------------------------------- detection
@@ -1036,6 +1097,25 @@ def find_machines(lines):
             continue
         var, init = m.group(1), int(m.group(2))
         for k in range(i + 1, min(i + 45, n)):
+            gm = RE_WHILE_GUARD.match(lines[k])
+            if gm and gm.group(1) == var:
+                # guard machine: `while VAR <= K do` -- the loop exits when
+                # the guard fails; transitions beyond K route to the tail
+                try:
+                    wend = block_span(lines, k)
+                except Unstructurable:
+                    break
+                body = lines[k + 1:wend]
+                for b in body:
+                    bs = b.strip()
+                    if not bs:
+                        continue
+                    mm = RE_IF_OPEN.match(bs)
+                    if mm and var in mm.group(1):
+                        machines.append(Machine(lines, i, k, var, init,
+                                                guard=(gm.group(2), int(gm.group(3)))))
+                    break
+                break
             if RE_WHILE_TRUE.match(lines[k]):
                 try:
                     wend = block_span(lines, k)
@@ -1078,11 +1158,12 @@ def passes(text, max_passes=8, verbose=True):
         machines = find_machines(lines)
         if not machines:
             break
-        # only machines that contain no other machine (innermost first)
+        # outermost first: a nested machine rides inside an outer leaf as
+        # opaque text and is processed after the outer is replaced
         chosen = []
         for m in machines:
             a, b = m.span
-            if any(other is not m and a <= other.span[0] and other.span[1] <= b
+            if any(other is not m and other.span[0] <= a and b <= other.span[1]
                    for other in machines):
                 continue
             chosen.append(m)

@@ -723,6 +723,7 @@ class ProtoLifter:
         self.pack_killed = set()     # (reg, text) unread packs overwritten somewhere
         self.ov = None          # overlay of the current run (child of the state's)
         self.ov_base = None
+        self.sym_tables = set()
         self.in_prologue = False
         self.cur_scope = None
         self.jstack = None           # LPH_JIT functions: the loop stack (JitFrame)
@@ -1146,6 +1147,10 @@ class ProtoLifter:
                     # a closure op reading its not yet decoded proto
                     # (`P[P[1]]`): requested already, walk on
                     return Missing(None)
+                if id(obj) in self.sym_tables:
+                    # the program stored with a dynamic key: the slot value is
+                    # unknown to the lift, symbolic value flows on
+                    return Missing(key)
                 if os.environ.get("DEVIRT_TB"):
                     print("   table tid=%s path=%s items=%s" % (obj.tid, self.dump.paths().get(obj.tid), str(list(obj.h.items())[:12])), file=sys.stderr)
                 raise Unsupported("symbolic index into a concrete VM table (key %s)" % fmt_expr(key))
@@ -1279,7 +1284,13 @@ class ProtoLifter:
             return
         if isinstance(obj, LTable):
             if is_sym(key):
-                raise Unsupported("symbolic key store into a concrete VM table")
+                # dynamic key into a dump table: emit the store and mark the
+                # table polluted (its concrete contents no longer cover every
+                # slot); reads of known keys still resolve from the base
+                self.emit(Assign(Index(self.as_expr(obj), self.as_expr(key)),
+                                 self.value_of(v)))
+                self.sym_tables.add(id(obj))
+                return
             if id(obj) in self.proto_arrays:
                 self.mutated = True
             if self.ov_base is not None and obj.tid is not None:

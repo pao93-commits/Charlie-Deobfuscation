@@ -1,15 +1,3 @@
--- source: 05428ed688449c08.lua
--- NOTE: reconstructed from observed behaviour; branches that were not taken
---       during the trace are missing and conditions are only noted in comments.
--- run status: script error: [string "Luraph"]:1: attempt to get length of a number value
---   /home/z/my-project/Charlie-Deobfuscation/samples/v15_0/output/05428ed688449c08.deobf.luau.harness.luau:5337
---   [string "Luraph"]:1
---   Script:3
---   /home/z/my-project/Charlie-Deobfuscation/samples/v15_0/output/05428ed688449c08.deobf.luau.harness.luau:5342
---   
--- 50 statements recorded in 2.28s
-
--- loadstring() of 233884 bytes: "return setmetatable({Rr=function(j,B,P,O,K,Z,T,i)if i<=17 then local i=j[106](O,2+B);return not not(128<=i)and 32 or 19,O,B,i;else local i,k,q,c=j[106](O,B+3),2097152*(K-128),Z-128,(T-128)*16384;local"
 task.spawn(function(...)
 end)
 task.spawn(function(...)
