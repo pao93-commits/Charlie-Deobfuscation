@@ -785,3 +785,16 @@
      decoder (memoized per 5-char group); the numeric-state machines =
      BOTH the loader AND the dispatcher. Track-B treatment applies but
      with a WORD-format VM (new ground truth needed).
+
+145. v13.8.1 INTERPRETER LOCATED (116d612 sample): i4=function(y4,P4) at
+     col 90616. Instructions = TABLES (Xg[5]=op, Xg[4]/[6]/[7]=operands),
+     register file hg=_4(k4) (args copied in), pc R4 starting at 1,
+     interval-tree dispatch on cg=Xg[5] (45/22/33/39/42/40...). Protos =
+     {instr-array,...} built by the tail loader; helper table
+     {K=math.min,X=bit32.bxor,T=bit32.rrotate,...} bound at the final
+     runner call. Instructions PRE-PARSED => the post-stop dump reads
+     them directly (no lazy-decode proxies). Next-session pipeline:
+     probe the i4 loop head + register snapshot + instruction-table dump
+     -> SEM map -> v152_fb_lift with v13.8.1 SEM/OPKEYS -> strict rules
+     -> manual read -> 3-3-3 batches over the 11 samples. Full plan in
+     work/v13_8_1/STATUS.md.
