@@ -31,6 +31,13 @@ extracted chunk length equals the declared loadstring length.
 
 ## Anti-tamper / runner behavior
 
+- **THE 20-SECOND RULE (user directive, permanent): if a sample has not decoded
+  within 20 seconds, you are failing the anti-tamper. No sample needs a 100s
+  decode window.** A >20s hang means the runner got tripped (env probing,
+  call counters, timing checks). The response is to switch to a QUIETER runner
+  (cleaner env, no debug hooks, entry invoked once, results forwarded) --
+  never to raise the window to 100s and wait. Bounded call-counter probes are
+  for evidence runs only, never attached during the decode itself.
 - Fast decode == normal. Slow decode == the runner was detected (instrumented).
   Fix = quieter runner; treat anti-tamper loops as decoys, do not chase them.
 - v14.9+ entry methods (`:C()`/`:l()`/`:F()`/`:s()`/`:Z()`/`:i()`) run the whole
@@ -112,3 +119,26 @@ extracted chunk length equals the declared loadstring length.
    goto/::label::; Centurion v6.2 (Zain root) is NOT Luraph -- out of scope.
 8. **py dependency**: zstandard required for the DECOMP family (installed).
 9. Round result: 322/322 samples verified corpus-wide (see work/engine/INVENTORY.md).
+
+## Output quality bar (user directive round, applies to EVERY artifact)
+
+10. **No toolchain error() calls in outputs.** An `error(...)` in a `.devirt`
+    output must be the original program's own logic, never a devirtualizer
+    bail-out, never a placeholder. The devirt-error scan flags these.
+11. **Zero comment lines in outputs.** Evidence, provenance and limitation
+    notes move to a sibling `<stem>.report.txt` (or the round STATUS), never
+    into the `.luau`. The no-comment scan (literal-aware) enforces this.
+12. **No over-spread.** Single-use temporaries fold back into their use site
+    (`local a=6; local b=7; local c=a+b; print(c)` -> `print(13)`): constant
+    folding, copy propagation, single-use local inlining. The over-spread
+    scan flags unfolded chains (incl. `local x = nil` decls never assigned
+    before a single use).
+13. **Everything renameable.** Systematic renaming must be safe: no
+    string-keyed dynamic access of a name that is also a local, no reserved
+    collisions. The renameability scan enforces this.
+14. **CFF inverted.** A lifted output must not keep a `while true do
+    local op/pc = ... if op == K then ... end end` dispatcher; recover the
+    structured form. The CFF scan flags remaining dispatch loops.
+15. Every output still passes `bin/luau-ast` (rc==0) before commit.
+16. **Autonomous fixing**: when a scan fails, fix the artifact (or the engine)
+    immediately and keep going; do not stop to ask the user.
