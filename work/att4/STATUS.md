@@ -128,3 +128,37 @@ this round (time-boxed).
 
 Round progress: 4/9. Next: v15.2 f4185968c47329c4 / 15aeeebd75513a05 /
 fb22d7e487fceab2 / 3708a45d8b57c469 / 281533c6e10aa575.
+
+## Sample 5: v15.2 f4185968c47329c4 (loader.txt, 283581B, entry :Ow) -- DONE
+
+v15.2 polymorphism round 1 (family-B methodology generalized):
+1. Quiet run = clean boot to the honest task.cancel stop, no loadstring
+   (inline VM). deob chunk = banner-stripped WITHOUT the leading blank line
+   (the corpus strip leaves no leading newline -- a leading \n shifts every
+   luau-ast column by 1 and silently breaks find_trio's head matching).
+2. NEW SHAPE: a FOUR-loop VM (heads @235554/243772/252325/266504, all
+   pcvar=h; opcode arrays U/p/U/p; regfile i in all loops; operand arrays
+   per loop: {U,j,p,s,R,K,u} / {p,j,s,U,c,R} / {U,s,K,j,u,p,R} / {p,s,j,U,u,c,R}).
+   The family-B trio finder needed TRIO_OVERRIDES (all 4 loops; only 3
+   entered in the executed prefix).
+3. regfile-detection heuristic gap: nested-index writes (i[p[h]]=...) evade
+   the old regex -> regfile '?' in the injected probe (parse fail). Fixed
+   empirically via the overrides (regfile=i verified per loop by write-target
+   counts 51/51/121/47).
+4. NEW ROLE 'pooldec' (constant-pool region decryptor): the 5 pool-decode
+   arms (L1 5/21, L2 4/80, L3 144) decode a varint length FROM THE POOL at
+   the operand offset, decrypt that pool region (4-wide XOR + tail) and
+   REWRITE THE CURRENT SLOT (it re-executes as the rewritten opcode) --
+   distinct from batchdec (operand-window) and streamdec (instruction
+   window).
+5. 268 executed steps (tf=1: 92, tf=2: 83, tf=3: 93; 37 distinct ops).
+   Lifted with SEM (tf,op)->role over dump keys ['U','j','p','s','R','K','u',
+   'c']. STRICT-PASS (clean). Real-code: 201 readable strings 8+, 30
+   Roblox-api refs; 89 decoded pool constants.
+6. MANUAL READ: L1 = VM init (hub register r66 computed jumps, decryptor
+   passes); L2 = register-file fill (r8..r133); L3 = the program VM:
+   machine["task"] -> machine.task.cancel = the honest stop. Vocabulary =
+   the executor-env facade (GetService/GetAsync/PostAsync/NextInteger/
+   IsStudio/IsClient/IsServer/ScreenGui/Folder/"The metatable is locked"/
+   "<I4"/">I4"/"<f"/input.lua:161 error string/nfcnormalize). The 4-loop
+   generation is a NEW v15.2 taxonomy entry (corpus builds = 3 loops).

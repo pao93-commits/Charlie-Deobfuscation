@@ -184,6 +184,14 @@ print("== POSTSTOP done ==")
 # stem -> [(head_off, pcvar, opvar, regfile), ...] in source order;
 # tf reported by the probe = loop index (1-based)
 TRIO_OVERRIDES = {
+    # att4: f4185968c47329c4 = a FOUR-loop h-pcvar VM (extends the family-B
+    # 3-loop model); regfile i in all loops; overrides give all 4 loops
+    'f4185968c47329c4': [
+        (235554, 'h', 'oQ', 'i'),
+        (243772, 'h', 'S', 'i'),
+        (252325, 'h', 'S', 'i'),
+        (266504, 'h', 'o', 'i'),
+    ],
     'af47cc614d349e10': [
         (18757, 'C', 'l', 'j'),
         (35599, 'M', 'qh', 'H'),

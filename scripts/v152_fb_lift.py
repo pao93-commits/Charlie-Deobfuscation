@@ -129,6 +129,9 @@ class Lift:
     # operand-array dump key names per build (the generic stash dumps the
     # interpreter's own array variables, names differ per build)
     OPKEYS = {
+        # att4: f4185968c47329c4 = FOUR-loop h-pcvar VM; dump columns
+        # U(opcode L1/L3) j p s R K u c (+ i = regfile via __REG)
+        'f4185968c47329c4': ['U', 'j', 'p', 's', 'R', 'K', 'u', 'c'],
         '5569e537fd1553ef': ['I', 'p', 'j', 'Y', 'h', 'w', 'z', 'U'],
         'aba1f1ef5b0cf302': ['l', 'Y', 's', 'a', 'u', 't', 'E', 'i'],
         'af47cc614d349e10': ['f', 'V', 'a', 'I', 'Z', 'w', 'v', 'B'],
@@ -183,6 +186,48 @@ class Lift:
 
     # per-sample semantic tables: (tf, op) -> (role, operand keys...)
     SEM = {
+        'f4185968c47329c4': {
+            # tf=1 (head local oQ=U[h]): opcode U, operands j/p/s
+            (1, 0): ('move', 'p', 's'),
+            (1, 5): ('pooldec',),
+            (1, 12): ('load2', 's', 'p', 'j'),
+            (1, 21): ('pooldec',),
+            (1, 37): ('cjump', 'p'),
+            (1, 50): ('pack', 'p', 's', 'j'),
+            (1, 52): ('move', 'p', 's'),
+            (1, 55): ('streamdec',),
+            (1, 66): ('instrdec',),
+            (1, 67): ('streamdec',),
+            (1, 68): ('jump', 's'),
+            (1, 72): ('varargs', 'j', 's'),
+            (1, 80): ('switch', 'j', 'p'),
+            # tf=2 (head local S=p[h]): opcode p, operands j/s/U
+            (2, 4): ('pooldec',),
+            (2, 9): ('load2', 'U', 'j', 's'),
+            (2, 13): ('move', 's', 'U'),
+            (2, 33): ('instrdec',),
+            (2, 35): ('cjump', 's'),
+            (2, 39): ('switch', 'U', 'j'),
+            (2, 49): ('jump', 'U'),
+            (2, 52): ('imm', 'j', 'U'),
+            (2, 60): ('streamdec',),
+            (2, 80): ('pooldec',),
+            # tf=3 (head local S,g=U[h]): opcode U, operands s/K/j/u/p/R
+            (3, 23): ('streamdec',),
+            (3, 27): ('streamdec',),
+            (3, 43): ('jump', 'j'),
+            (3, 50): ('instrdec',),
+            (3, 57): ('cjump', 'p'),
+            (3, 60): ('load2', 'p', 'j', 's'),
+            (3, 68): ('imm', 's', 'j'),
+            (3, 72): ('bxor', 'j', 'K', 'R'),
+            (3, 87): ('machload', 'j', 'K'),
+            (3, 91): ('lejump', 's', 'p', 'j'),
+            (3, 113): ('move', 's', 'j'),
+            (3, 134): ('getfield', 's', 'j', 'K'),
+            (3, 144): ('pooldec',),
+            (3, 145): ('machstore', 'u', 'K'),
+        },
         '5569e537fd1553ef': {
             (221, 1): ('load2', 'j', 'p', 'Y'),
             (37, 0): ('load2', 'j', 'p', 'Y'),
@@ -402,6 +447,12 @@ class Lift:
                 self.emit('%s -- stream self-decryptor: rewrites the '
                           'instruction window; this slot becomes a no-op'
                           % tag)
+            elif role == 'pooldec':
+                self.emit('%s -- constant-pool region decryptor: decodes a '
+                          'varint length from the pool at the operand '
+                          'offset, decrypts that region (4-wide XOR + tail), '
+                          'then REWRITES this slot (it re-executes as the '
+                          'rewritten opcode)' % tag)
             elif role == 'batchdec':
                 cnt, frm = a
                 self.emit('%s -- batch operand decryptor: decodes %s slots '
