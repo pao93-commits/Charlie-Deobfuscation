@@ -246,3 +246,36 @@ byte-exact = declared len) + the bytecode buffer (QBUF 1145537B byte-exact)
    Luraph ASCII-art banner, r64 = <task>, r76 = r64.cancel = the honest
    stop. Vocabulary = the standard executor-env facade (Angle/Range/
    codepoint/lastlinedefined/"The metatable is locked" debug-lexer names).
+
+## Sample 9: v15.2 15aeeebd75513a05 (celsius_loader, 440162B, entry :A + outer
+## wrap arg "m4rK-4pAP-HsVI-aD9Q-aGWSR", getgenv script_hash) -- DONE
+
+1. Quiet run initially failed at getgenv() (nil) -- the quiet prelude now
+   shims getgenv() = the shared env (executor-env fidelity; harmless for
+   samples that never call it). Rerun: the loader captured the VM chunk
+   (191435B, byte-exact = declared len) + the bytecode buffer (304690B
+   byte-exact) + the VM ran to the honest task.cancel stop.
+2. Marker stage on the chunk: SEVEN loops, only TWO execute (ids 5/6
+   @104099/@146521, pcvar _, opvars MJ/M, opcode array G, regfile N;
+   138 steps). A TWO-loop VM generation (the smallest yet).
+3. tf1 shared chain (ops 104/106/114/122/126) resolved per-op via the
+   numeric-descent resolver (the bfm resolver generalizes: proper string
+   states + if-expression skip + elseif links + keyword next-char check).
+4. NEW ROLES: cacheload/cacherestore (op 90/17: rJ scratch register cache),
+   machstore2 (op 144: machine[r] = <pool proxy>), sub (op 26), norm
+   (op 153: float->int normalize x-x%1 NaN->0). op 81 = a DUAL-MODE arm
+   (`if M==82 then truthyjump else lejump`) -- resolved to lejump for the
+   tf2 mode. op 5 = xload from the cross-group sJ array.
+5. Lift: SEM over dump keys ['F','j','r','k','b','E','sJ']; 0 UNTRANSCRIBED.
+   STRICT-PASS:S5_opaque_const (facade slot constants); 105 strings 8+,
+   10 Roblox refs; 82 pool constants.
+6. MANUAL READ: L1 = the loader VM (pooldec passes, computed jumps via r/
+   the machine-cached value, pack/varargs); L2 = the program VM:
+   machine["F"] = the Luraph ASCII-art banner, machine[r4] = the pool
+   proxy (the task module slot), r5 = cached.rJ (the task load chain),
+   the r9 = <task> xload, then the r.cancel honest stop. Vocabulary =
+   the standard executor-env facade (identifyexecutor/Magnitude/Unit/
+   GetTangentOnCurve/NextInteger/IsServer/IsClient/WaitForChild/": [^%a%A]*?"
+   debug-pattern/position/Value/IsA/Spawn). The getgenv script_hash =
+   the sha256 of the d5ff1911 v15.0 loader payload (a loader/payload
+   pair with att4 sample 3's sibling family).

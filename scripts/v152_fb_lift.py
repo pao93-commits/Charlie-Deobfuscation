@@ -129,6 +129,8 @@ class Lift:
     # operand-array dump key names per build (the generic stash dumps the
     # interpreter's own array variables, names differ per build)
     OPKEYS = {
+        # att4: 15aeeebd75513a05 (celsius chunk): dump columns F j r k b E sJ
+        '15aeeebd75513a05': ['F', 'j', 'r', 'k', 'b', 'E', 'sJ'],
         # att4: fb22d7e487fceab2 (bf_main chunk): dump columns I p a j x t E u
         'fb22d7e487fceab2': ['I', 'p', 'a', 'j', 'x', 't', 'E', 'u'],
         # att4: 3708a45d8b57c469 (BloxFruits): dump columns G V P T Z S F u
@@ -193,6 +195,36 @@ class Lift:
 
     # per-sample semantic tables: (tf, op) -> (role, operand keys...)
     SEM = {
+        '15aeeebd75513a05': {
+            # tf=1 (head local MJ=G[_]): opcode G, operands F/j/r/k/b/E
+            (1, 9): ('cjump', 'j'),
+            (1, 13): ('pooldec',),
+            (1, 21): ('move', 'j', 'r'),
+            (1, 46): ('load2', 'F', 'j', 'r'),
+            (1, 51): ('cjump', 'j'),
+            (1, 57): ('pack', 'F', 'j', 'F'),
+            (1, 104): ('switch', 'F', 'r'),
+            (1, 106): ('pooldec',),
+            (1, 114): ('instrdec',),
+            (1, 122): ('imm', 'F', 'r'),
+            (1, 126): ('varargs', 'F', 'j'),
+            # tf=2 (head local M=G[_]): opcode G, operands F/j/r/k/b/E
+            (2, 5): ('xload', 'F', 'sJ', 'k'),
+            (2, 17): ('cacherestore', 'j'),
+            (2, 18): ('streamdec',),
+            (2, 19): ('cjump', 'r'),
+            (2, 25): ('move', 'j', 'F'),
+            (2, 26): ('sub', 'F', 'r', 'j'),
+            (2, 63): ('machstore', 'k', 'b'),
+            (2, 66): ('bxor', 'F', 'E', 'k'),
+            (2, 81): ('lejump', 'r', 'j', 'F'),
+            (2, 90): ('cacheload', 'F'),
+            (2, 98): ('instrdec',),
+            (2, 99): ('cjump', 'F'),
+            (2, 117): ('getfield', 'F', 'r', 'E'),
+            (2, 144): ('machstore2', 'r'),
+            (2, 153): ('norm', 'r', 'j'),
+        },
         'fb22d7e487fceab2': {
             # tf=1 (head local Is=I[Z]): opcode I, operands p/a/j/x/t/E
             (1, 2): ('load2', 'a', 'p', 'j'),
@@ -585,6 +617,35 @@ class Lift:
                 self.emit('%s -- stream self-decryptor: rewrites the '
                           'instruction window; this slot becomes a no-op'
                           % tag)
+            elif role == 'cacheload':
+                self.emit('%s cached.rJ = %s   -- register cache load'
+                          % (tag, _r(a[0])))
+            elif role == 'cacherestore':
+                self.emit('%s %s = cached.rJ   -- restore cached value'
+                          % (tag, _r(a[0])))
+            elif role == 'machstore2':
+                self.emit('%s machine[%s] = <pool proxy>   -- machine store'
+                          % (tag, _r(a[0])))
+            elif role == 'sub':
+                d, xk, yk = a
+                xv = V.get(xk) if isinstance(V.get(xk), (int, float)) else None
+                yv = V.get(yk) if isinstance(V.get(yk), (int, float)) else None
+                if xv is not None and yv is not None:
+                    self.emit('%s %s = %s - %s = %s'
+                              % (tag, _r(d), xv, yv, xv - yv))
+                else:
+                    self.emit('%s %s = %s - %s'
+                              % (tag, _r(d), _r(xk), _r(yk)))
+            elif role == 'norm':
+                d, srck = a
+                v = V.get(srck) if isinstance(V.get(srck), (int, float)) else None
+                if v is not None:
+                    iv = v - v % 1
+                    self.emit('%s %s = normalize(%s) = %s   -- float->int '
+                              '(x - x%%1, NaN -> 0)' % (tag, _r(d), v, iv))
+                else:
+                    self.emit('%s %s = normalize(%s)   -- float->int'
+                              % (tag, _r(d), _r(srck)))
             elif role == 'callv':
                 d, base = a
                 self.emit('%s %s = %s(table.unpack(%s, 1, %s.n))   -- call '

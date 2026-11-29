@@ -193,6 +193,12 @@ TRIO_OVERRIDES = {
     # the classic trio executes (ids 110/111/112 = 241 steps)
     # att4: fb22d7e487fceab2 (bf_main chunk, 489546B + 1145537B buffer):
     # 4-loop Z-pcvar VM; marker round (17 loops marked) -> ids 6-9 execute
+    # att4: 15aeeebd75513a05 (celsius chunk, 191435B + 304690B buffer):
+    # 2-loop _-pcvar VM (loops 5/6 of 7; ids from the marker round)
+    '15aeeebd75513a05': [
+        (104099, '_', 'MJ', 'N'),
+        (146521, '_', 'M', 'N'),
+    ],
     'fb22d7e487fceab2': [
         (87152, 'Z', 'Is', 'F'),
         (106165, 'Z', 'V', 'F'),

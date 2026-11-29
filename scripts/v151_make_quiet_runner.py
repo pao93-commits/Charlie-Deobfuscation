@@ -127,6 +127,9 @@ end
 local S0 = getfenv(1)   -- writable script env; loaded chunks inherit it
 S0.loadstring = qwrap(real_ls, "ls")
 S0.load = qwrap(real_load, "ld")
+-- executor env fidelity: getgenv() returns the shared global env (some
+-- loaders store script_hash there); harmless for samples that never call it
+S0.getgenv = function() return S0 end
 for _, nm in ipairs({"Rect", "UDim", "UDim2", "Vector2", "Vector3", "Color3",
                      "CFrame", "NumberSequence", "ColorSequence",
                      "NumberRange", "Random", "Region3", "TweenInfo",
