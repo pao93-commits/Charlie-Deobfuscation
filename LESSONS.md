@@ -72,3 +72,43 @@ extracted chunk length equals the declared loadstring length.
 3. rerun in final/forwarding mode -> `vm finished ok=true` (boot);
 4. `output_rules.py` on extracted chunk + report;
 5. manual read of head/tail + handlers; commit batch.
+
+## Engine round (this session) -- new lessons
+
+1. **Unified engine**: `scripts/luraph_engine.py` is the one entry point
+   (single sample or `--batch dir --label L --json-out S --secs N --deadline D`).
+   Idempotent: run outputs cached by content-hash tag; batch merges status JSON
+   and skips already-verified samples; `--deadline` keeps batches inside the
+   sandbox window. Output rules now live in repo `scripts/output_rules.py`.
+2. **Runner bugs fixed this round**:
+   - task.spawn/spawn ran INLINE -> infinite beacon preludes hung runs; now
+     enqueued (SPAWNQ) and drained post-chunk with a wait-yield budget.
+   - task.defer was mapped to `wait` -> deferred callbacks silently dropped.
+   - stdout is block-buffered: a chunk dump printed at the end loses its last
+     <4KB on timeout SIGKILL (byte-exact check failed). Fix: print a >=4KB
+     filler + `\1@LOADSTRING_END@\1` right after the LOADSTRING_SRC dump.
+   - v15.x library-shell samples `return setmetatable(...)` without calling
+     their decode entry: shell-driller calls each function field with (self)
+     and (self, payload) for embedded big LPH strings.
+3. **luau-ast quirks**: prints JSON AST on success (never the literal
+   "SYNTAX-OK"; success = rc==0 and stdout starts `{"root":`); REJECTS lone `;`
+   empty statements; does NOT parse `goto`/`::label::` -- neutralize
+   (length-preserving) for AST/location passes only, keep original text in
+   deliverables.
+4. **Sanitizer**: `scripts/sanitize_numerals.py` strips anti-parser underscore
+   numerals AND comments (literal-aware, `mask_strings_only`). Whitespace-only
+   transform, semantics preserved.
+5. **Rules modes**: `--vm` downgrades VM-inherent constructs to warnings
+   (getfenv/loadstring/handler tables/capture cells/LCG/native names/empty
+   stubs/LIT_GARBAGE/LIT_PLACEHOLDER `<?>` in charset data/LIT_LPH bytecode
+   blob data/heuristic BALANCE_* false positives). `--vm-source` additionally
+   for direct-VM whole-source artifacts. Hard bans stay hard.
+6. **Input-echo discard**: v15.x shells sometimes loadstring their own source
+   back; near-identity chunks (len within 64B, 90% ratio on 20KB prefix) are
+   NOT deob artifacts -- discard (the user rejects beautified-input echoes).
+7. **Family map additions**: v14.0.2/v14.6.x = direct-VM (no second
+   loadstring; artifact = sanitized+beautified sample source); v14.0.3/v14.1
+   small samples decode in <1s (ASCII-banner payloads ~2.9KB); v14.4.x uses
+   goto/::label::; Centurion v6.2 (Zain root) is NOT Luraph -- out of scope.
+8. **py dependency**: zstandard required for the DECOMP family (installed).
+9. Round result: 322/322 samples verified corpus-wide (see work/engine/INVENTORY.md).
