@@ -1,0 +1,94 @@
+# v14.9 att4 op arms v2 (per-op tree descent); treehead@7289; executed_ops=31
+
+===== OP 6 steps=4 span=[23830,23839) len=9 =====
+b=(R[Q]);
+
+===== OP 21 steps=1 span=[22521,22566) len=45 =====
+D=d[Q];l=(j[P[Q]]);j[D+0X1]=l;j[D]=(l[T[Q]]);
+
+===== OP 23 steps=4 span=[22666,22673) len=7 =====
+l=K[Q];
+
+===== OP 26 steps=5 span=[22292,22299) len=7 =====
+D[l]=b;
+
+===== OP 30 steps=50 span=[22364,22382) len=18 =====
+(j)[t[Q]]=E[K[Q]];
+
+===== OP 57 steps=1 span=[15939,15956) len=17 =====
+H,u=f[0X38](...);
+
+===== OP 62 steps=1 span=[18711,18733) len=22 =====
+b=(E);V=(K[Q]);b=b[V];
+
+===== OP 63 steps=3 span=[18737,18753) len=16 =====
+(j)[d[Q]]=(nil);
+
+===== OP 64 steps=3 span=[15466,15486) len=20 =====
+l=T[Q];b=j;V=(P[Q]);
+
+===== OP 71 steps=7 span=[15182,15209) len=27 =====
+(j)[d[Q]]=j[t[Q]][j[P[Q]]];
+
+===== OP 75 steps=1 span=[15088,15112) len=24 =====
+b=(j);V=(P[Q]);b=(b[V]);
+
+===== OP 80 steps=3 span=[7410,7430) len=20 =====
+b=(b[V]);(D)[l]=(b);
+
+===== OP 85 steps=27 span=[8158,8190) len=32 =====
+if j[d[Q]]~=R[Q]then Q=t[Q];end;
+
+===== OP 91 steps=18 span=[12192,12240) len=48 =====
+if not(not(j[P[Q]]<K[Q]))then else Q=(t[Q]);end;
+
+===== OP 96 steps=1 span=[11833,11858) len=25 =====
+V=T[Q];b=b[V];(D)[l]=(b);
+
+===== OP 112 steps=49 span=[29628,29652) len=24 =====
+(j[d[Q]])[T[Q]]=j[P[Q]];
+
+===== OP 126 steps=5 span=[28849,28869) len=20 =====
+D=j;l=t[Q];D=(D[l]);
+
+===== OP 131 steps=3 span=[28067,28087) len=20 =====
+j[d[Q]]=f[37][P[Q]];
+
+===== OP 134 steps=32 span=[28187,28235) len=48 =====
+if not(not(K[Q]<j[P[Q]]))then else Q=(t[Q]);end;
+
+===== OP 138 steps=136 span=[28590,28599) len=9 =====
+Q=(P[Q]);
+
+===== OP 141 steps=3 span=[28505,28514) len=9 =====
+D=(D[l]);
+
+===== OP 150 steps=110 span=[27934,27953) len=19 =====
+j[t[Q]][K[Q]]=R[Q];
+
+===== OP 153 steps=1 span=[27749,27764) len=15 =====
+(j)[t[Q]]=({});
+
+===== OP 156 steps=3 span=[25729,25778) len=49 =====
+if not(not(j[t[Q]]<=R[Q]))then else Q=(d[Q]);end;
+
+===== OP 164 steps=76 span=[25965,25991) len=26 =====
+(j)[d[Q]]=(j[P[Q]][T[Q]]);
+
+===== OP 174 steps=1 span=[26622,26661) len=39 =====
+D={...};for m=0B1,t[Q]do j[m]=D[m];end;
+
+===== OP 184 steps=1 span=[25351,25364) len=13 =====
+D=j;l=(t[Q]);
+
+===== OP 187 steps=1 span=[25070,25099) len=29 =====
+D=P[Q];j[D]=j[D](j[D+1]);W=D;
+
+===== OP 202 steps=31 span=[24878,24893) len=15 =====
+(j)[t[Q]]=K[Q];
+
+===== OP 205 steps=1 span=[24344,24702) len=358 =====
+D=(R[Q]);l=(D[0B1010]);b=(#l);V=(b>0b00 and{});y=f[0X39](D,V);f[0x1A](y,E);j[d[Q]]=(y);if V then for A=0X1,b do D=l[A];y=D[1];G=(D[0B11]);if y==3 then(V)[A-0B1]=s[G];elseif y==0B01 then if not(not _)then else _={};end;h=(_[G]);if not(not h)then else h=({[1]=j,[0B11]=G});(_)[G]=(h);end;(V)[A-0X1]=(h);else if y~=0B0 then else V[A-0B1]=(j[G]);end;end;end;end;
+
+===== OP 206 steps=4 span=[24707,24718) len=11 =====
+D=j;l=d[Q];

@@ -1,0 +1,14 @@
+
+[*] obfuscator: Luraph v14.9 (detected, 1.00)
+[*] tracing /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/bfa33b1cc040408c.lua (run 1)...
+[*] 14 Path2D answers computed by the offline engine model
+[*] constants decoded on request: calls=0 decoded=0 in 0.4s, 0 buffer patches
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.deobf.luau
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.protos.json
+/home/z/my-project/Charlie-Deobfuscation/deobf-engine/ir.py:182: SyntaxWarning: invalid escape sequence '\%'
+  return '"%s"' % "".join(chr(c) if 32 <= c < 127 and c not in (34, 92) else "\%d" % c for c in v)
+[*] devirt round 1: 1 functions (1 walked), 1 unlifted blocks, 0 new constant requests (0.6s)
+[!] v14.x quick walk has 1 unresolved VM state(s); skipping expensive partial structuring
+[*] run status: script error: attempt to call a nil value
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.semantic.luau
+[*] static v14 lift resolved to bootstrap/runtime scaffolding; using compact trace-assisted payload reconstruction
