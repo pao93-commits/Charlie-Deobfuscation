@@ -49,13 +49,16 @@ end
 STASH = r"""
 __STASHN = 0
 __STASHES = {}
+-- __STASH(names_table, arr1, arr2, ...) -- names travel with the stash
 function __STASH(...)
     __STASHN = __STASHN + 1
     if __STASHN <= 64 then
         __STASHES[__STASHN] = table.pack(...)
     end
 end
+__STASHED = {}
 """
+
 
 PROBE = r"""
 __PBREV = __PBREV__
@@ -154,11 +157,12 @@ if __PBREV then
     order = rev
 end
 for si, st in ipairs(__STASHES) do
-    if type(st) == "table" then
-        local names = __STASHNAMES or {}
+    if type(st) == "table" and st.n and st.n >= 2 then
+        local names = st[1]
         for _, pc in ipairs(order) do
             local parts = {"__OP", tostring(si), tostring(pc)}
-            for ai, nm in ipairs(names) do
+            for ai = 2, st.n do
+                local nm = names[ai - 1] or ("a" .. ai)
                 if type(st[ai]) == "table" or type(st[ai]) == "userdata" then
                     local v, ty = rd1(st[ai], pc)
                     parts[#parts + 1] = nm .. "=" .. v
@@ -174,6 +178,18 @@ for si, st in ipairs(__STASHES) do
 end
 print("== POSTSTOP done ==")
 """
+
+
+# manual trio specs for builds whose shape defeats the auto-finder:
+# stem -> [(head_off, pcvar, opvar, regfile), ...] in source order;
+# tf reported by the probe = loop index (1-based)
+TRIO_OVERRIDES = {
+    'af47cc614d349e10': [
+        (18757, 'C', 'l', 'j'),
+        (35599, 'M', 'qh', 'H'),
+        (63852, 'M', 'U', 'H'),
+    ],
+}
 
 
 def find_trio(src, root):
@@ -223,11 +239,49 @@ def find_trio(src, root):
             span = trio[2][0] - pro
             if best is None or span < best[0]:
                 best = (span, pro, regfile, pcvar, mode, trio)
-    if best is None:
-        sys.exit('interpreter trio not found')
-    _span, pro, regfile, pcvar, mode, trio = best
+    if best is not None:
+        _span, pro, regfile, pcvar, mode, trio = best
+        arrs = [(t[0], t[1], t[2]) for t in trio]
+        return pro, regfile, pcvar, mode, arrs, None
+    # FALLBACK (no prologue shape): group interpreter-style loops by pcvar;
+    # the family-B trio = the largest same-pcvar group (>=3 loops), regfile
+    # = the most frequent upvalue assignment target in those loop bodies.
+    from collections import Counter
+    groups = {}
+    for a, opvar, arr, pcvar, lp in loops:
+        groups.setdefault(pcvar, []).append((a, opvar, arr, pcvar, lp))
+    gpc, glist = max(groups.items(), key=lambda t: len(t[1]))
+    if len(glist) < 3:
+        sys.exit('interpreter trio not found (no prologue, no pcvar group)')
+    trio = glist[:3]
+    locals_set = set(re.findall(r'\blocal\s+[\w,\s]+', src))
+    cnt = Counter()
+    for a, opvar, arr, pcvar, lp in trio:
+        end = trio[trio.index((a, opvar, arr, pcvar, lp)) + 1][0] \
+            if trio.index((a, opvar, arr, pcvar, lp)) + 1 < len(trio) \
+            else a + 200000
+        for mm in re.finditer(r'(\w+)\[[^\]]+\]\s*=', src[a:end]):
+            nm = mm.group(1)
+            if not re.search(r'\blocal\b[^\n]*\b%s\b' % re.escape(nm),
+                             src[a:end]):
+                cnt[nm] += 1
+    regfile = cnt.most_common(1)[0][0] if cnt else '?'
+    pro = trio[0][0]
+    pcvar = gpc
+    mode = 'IDX'
     arrs = [(t[0], t[1], t[2]) for t in trio]
-    return pro, regfile, pcvar, mode, arrs
+    print('trio via pcvar-group fallback: regfile=%s pcvar=%s' % (regfile, pcvar))
+    return pro, regfile, pcvar, mode, arrs, None
+
+
+def _names_for_loop(src, a, pcvar, span=90000):
+    """Operand-array names indexed inside one loop body (upvalue arrays)."""
+    body = src[a:a + span]
+    names = []
+    for mm in re.finditer(r'(\w+)\[' + re.escape(pcvar) + r'\]', body):
+        if mm.group(1) not in names:
+            names.append(mm.group(1))
+    return names
 
 
 def array_names_in_loops(src, trio, pcvar):
@@ -250,26 +304,45 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     src = open(chunk, 'rb').read().decode('latin-1')
     root = VC.load_ast(chunk)
-    pro, regfile, pcvar, mode, trio = find_trio(src, root)
-    names = array_names_in_loops(src, [(t[0], t[1], t[2]) for t in trio],
-                                 pcvar)
-    print('interpreter prologue at', pro, 'regfile', regfile,
-          'pc', pcvar, 'mode', mode)
-    print('trio loops:', [(t[0], t[1], t[2]) for t in trio])
-    print('operand array names:', names)
+    over = TRIO_OVERRIDES.get(stem)
+    if over:
+        # override tuples: (head_off, pcvar, opvar, regfile); tf = loop idx
+        pro = over[0][0]
+        loops_info = []
+        for li, (a, pcv, opv_, rgf) in enumerate(over, start=1):
+            head = re.match(r'local (\w+)(?:,(\w+))?=(\w+)\[(\w+)\];',
+                            src[a:a + 40])
+            nm = array_names_in_loops(
+                src, [(t[0], t[2], t[3] and src[t[0]:t[0] + 0] or '') or
+                      (t[0], t[2], '') for t in over], pcv) \
+                if False else _names_for_loop(src, a, pcv)
+            loops_info.append((a, pcv, opv_, rgf, str(li), nm))
+            print('override loop %d at %d pc=%s op=%s regfile=%s arrays=%s'
+                  % (li, a, pcv, opv_, rgf, nm))
+        pro, regfile, pcvar, mode = pro, over[0][3], over[0][1], 'IDX'
+    else:
+        pro, regfile, pcvar, mode, arrs, _ = find_trio(src, root)
+        loops_info = []
+        for li, (a, opvar, arr) in enumerate(arrs, start=1):
+            nm = _names_for_loop(src, a, pcvar)
+            me = mode if mode != 'IDX' else str(li)
+            rgf = regfile
+            loops_info.append((a, pcvar, opvar, rgf, me, nm))
+        print('interpreter prologue at', pro, 'regfile', regfile,
+              'pc', pcvar, 'mode', mode)
+        print('trio loops:', arrs)
 
     edits = []
-    for i, (a, opvar, arr) in enumerate(trio):
-        head_end = a + len(re.match(r'local (\w+)(?:,(\w+))?=\w\[\w\];',
-                                    src[a:a + 40]).group(0))
+    for li, (a, pcv, opv_, rgf, me, nm) in enumerate(loops_info, start=1):
+        hm = re.search(r'local (\w+)(?:,(\w+))?=\w\[\w\];', src[a:a + 60])
+        head_end = a + hm.end()
         edits.append((head_end,
-                      '__PB(%s,%s,%s,%s);' % (pcvar, opvar, mode, regfile)))
-        if i == 0:
-            stashargs = ','.join(names + [regfile])
-            edits.append((head_end,
-                          '\nif __STASHN==0 then __STASH(%s);__SETNAMES(%s);end\n'
-                          % (stashargs,
-                             json_names(names + ['__REG']))))
+                      '__PB(%s,%s,%s,%s);' % (pcv, opv_, me, rgf)))
+        stashargs = ','.join(nm + [rgf])
+        edits.append((head_end,
+                      '\nif not __STASHED[%d] then __STASHED[%d]=true; '
+                      '__STASH(%s,%s); end\n'
+                      % (li, li, json_names(nm + ['__REG']), stashargs)))
     for at, txt in sorted(edits, reverse=True):
         src = src[:at] + txt + src[at:]
     rev = bool(os.environ.get('REVERSE'))

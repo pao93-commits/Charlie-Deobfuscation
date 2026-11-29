@@ -27,11 +27,32 @@ def main():
     chunk = os.path.join(WORK, 'deob_out', stem + '_deob_chunk.lua')
     src = open(chunk, 'rb').read().decode('latin-1')
     root = VC.load_ast(chunk)
-    pro, regfile, pcvar, mode, trio = OD.find_trio(src, root)
-    print('prologue', pro, 'regfile', regfile, 'pc', pcvar, 'mode', mode)
-    print('trio:', [(t[0], t[1], t[2]) for t in trio])
-    for li, (a, opvar, arr) in enumerate(trio, start=1):
-        lp = [lp for lp in _loops(src, root) if _loc0(lp) == a][0]
+    over = OD.TRIO_OVERRIDES.get(stem)
+    if over:
+        loopnodes = []
+        for a, pcv, opv_, rgf in over:
+            hits = []
+            for lp in _loops(src, root):
+                import re as _re
+                blk = lp.get('body')
+                body = stats_of(blk)
+                from v152_ops_ast import loc_of
+                a0, _b = loc_of(body[0]) if body else (0, 0)
+                if abs(a0 - a) < 40 or abs(a - a0) < 40:
+                    hits.append(lp)
+            loopnodes.append(hits[0] if hits else None)
+        trio = []
+        for (a, pcv, opv_, rgf), lp in zip(over, loopnodes):
+            trio.append((a, opv_, pcv, lp))
+        print('override trio:', [(t[0], t[1], t[2]) for t in trio])
+    else:
+        pro, regfile, pcvar, mode, arrs, _ = OD.find_trio(src, root)
+        print('prologue', pro, 'regfile', regfile, 'pc', pcvar, 'mode', mode)
+        trio = [(a, opvar, pcvar, None) for (a, opvar, arr) in arrs]
+        print('trio:', [(t[0], t[1]) for t in trio])
+    for li, (a, opvar, pcv, lp0) in enumerate(trio, start=1):
+        lp = lp0 if lp0 is not None else \
+            [lp for lp in _loops(src, root) if _loc0(lp) == a][0]
         blk = lp.get('body')
         body = stats_of(blk)
         opmap = {}

@@ -651,5 +651,5 @@
     -- pool consts: h="nil", w="F", z="\n\t\t\t\t .@%?"
 [pc=7505 op=35 L67] r43 = task   -- Roblox task library
     -- pool consts: w="setmetatable", z="nil"
-[pc=7506 op=20 L67] r58 = r43[?]   -- value: nil
+[pc=7506 op=20 L67] r58 = r43.cancel   -- value: nil
     -- pool consts: h="cancel", w="setmetatable", z="FromValue"

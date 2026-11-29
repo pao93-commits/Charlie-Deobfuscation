@@ -131,6 +131,7 @@ class Lift:
     OPKEYS = {
         '5569e537fd1553ef': ['I', 'p', 'j', 'Y', 'h', 'w', 'z', 'U'],
         'aba1f1ef5b0cf302': ['l', 'Y', 's', 'a', 'u', 't', 'E', 'i'],
+        'af47cc614d349e10': ['f', 'V', 'a', 'I', 'Z', 'w', 'v', 'B'],
     }
 
     def __init__(self, steps, dump, stem):
@@ -252,6 +253,32 @@ class Lift:
             (16, 131): ('imm', 'a', 'l'),
             (16, 135): ('batchdec', 'Y', 'l'),
         },
+        'af47cc614d349e10': {
+            (2, 9): ('streamdec',),
+            (2, 16): ('varargs', 'V', 'a'),
+            (2, 25): ('instrdec',),
+            (2, 27): ('streamdec',),
+            (2, 45): ('move', 'a', 'I'),
+            (2, 58): ('load2', 'V', 'a', 'I'),
+            (2, 65): ('switch', 'I', 'V'),
+            (2, 68): ('jump', 'I'),
+            (2, 80): ('imm', 'I', 'V'),
+            (2, 82): ('cjump', 'a'),
+            (3, 11): ('machload', 'a', 'Z'),
+            (3, 19): ('getfield', 'f', 'I', 'w'),
+            (3, 20): ('imm', 'a', 'w'),
+            (3, 26): ('cjump', 'I'),
+            (3, 33): ('imm', 'f', 'a'),
+            (3, 54): ('streamdec',),
+            (3, 66): ('addimm', 'I', 'f', 'a'),
+            (3, 89): ('bxor', 'a', 'Z', 'B'),
+            (3, 91): ('machstore', 'I', 'f'),
+            (3, 103): ('machstore', 'Z', 'w'),
+            (3, 104): ('lejump', 'I', 'a', 'f'),
+            (3, 112): ('jump', 'I'),
+            (3, 122): ('eqbool', 'I', 'f', 'a'),
+            (3, 127): ('truthyjump', 'f', 'I', 'a'),
+        },
     }
 
     def step(self, st, nxt):
@@ -292,7 +319,13 @@ class Lift:
                           % (tag, _r(d), _r(sr), lua_repr(wr(d))))
             elif role == 'imm':
                 d, v = a
-                self.emit('%s %s = %s   -- imm' % (tag, _r(d), lua_repr(v)))
+                if v is not None and not isinstance(v, (int, float, str,
+                                                        bool)):
+                    self.emit('%s %s = <stream key reg %s>'
+                              % (tag, _r(d), lua_repr(v)))
+                else:
+                    self.emit('%s %s = %s   -- imm'
+                              % (tag, _r(d), lua_repr(v)))
             elif role == 'jump':
                 self.emit('%s pc = %s + 1   -- jump -> %s'
                           % (tag, lua_repr(a[0]), npx))
@@ -354,8 +387,7 @@ class Lift:
                 if dest is not None:
                     self.emit('    -- packed: %s' % lua_repr(wr(dest)))
             elif role == 'getfield':
-                d, base, keyk = a
-                key = V.get(keyk)
+                d, base, key = a
                 self.emit('%s %s = %s%s   -- value: %s'
                           % (tag, _r(d), _r(base),
                              ident_safe(key) if key is not None else '[?]',
@@ -376,6 +408,39 @@ class Lift:
             elif role == 'machstore':
                 self.emit('%s machine[%s] = %s'
                           % (tag, lua_repr(a[0]), lua_repr(a[1])))
+            elif role == 'machload':
+                d, k = a
+                self.emit('%s %s = machine[%s]   -- value: %s'
+                          % (tag, _r(d), lua_repr(k),
+                             lua_repr(wr(d))))
+            elif role == 'addimm':
+                d, sr, imm = a
+                self.emit('%s %s = %s + %s   -- value: %s'
+                          % (tag, _r(d), _r(sr), lua_repr(imm),
+                             lua_repr(wr(d))))
+            elif role == 'eqbool':
+                d, sr, imm = a
+                rv = self.val_of(self.regs_pre(st), sr)
+                if isinstance(rv, int) and isinstance(imm, int):
+                    self.emit('%s %s = (%s == %s) = %s'
+                              % (tag, _r(d), _r(sr), lua_repr(imm),
+                                 'true' if rv == imm else 'false'))
+                else:
+                    self.emit('%s %s = (%s == %s)'
+                              % (tag, _r(d), _r(sr), lua_repr(imm)))
+            elif role == 'truthyjump':
+                rk, tk, fk = a
+                rv = self.val_of(self.regs_pre(st), rk)
+                taken = None
+                if rv is not None:
+                    taken = V.get(tk) if rv else V.get(fk)
+                self.emit('%s if %s then pc = %s + 1 else pc = %s + 1%s'
+                          % (tag, _r(rk), lua_repr(V.get(tk)),
+                             lua_repr(V.get(fk)),
+                             '' if taken is None else
+                             '   -- -> %d' % ((taken + 1)
+                                              if isinstance(taken, int)
+                                              else taken)))
             else:
                 self.emit('%s -- role %s unhandled' % (tag, role))
         # decoded string-constant evidence
