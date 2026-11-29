@@ -1,0 +1,660 @@
+TAILSHAPE B
+VMT-OK entry=yv type=function
+VM-FINISHED(noargs) ok=true ret_type=function
+BOOT-OK: entry call completed (vm finished)
+__PB 1 9043 5 217
+R{n=0}
+__PB 2 9043 47 217
+R{n=0}
+__PB 3 9044 17 217
+R{n=0|r5=t1}
+__PB 4 9045 5 217
+R{n=0|r5=t1}
+__PB 5 9045 17 217
+R{n=0|r5=t1}
+__PB 6 9046 43 217
+R{n=0|r5=t1}
+__PB 7 9047 17 217
+R{n=0|r5=t1}
+__PB 8 9048 17 217
+R{n=0|r5=t1}
+__PB 9 9049 43 217
+R{n=0|r5=t1}
+__PB 10 9050 30 217
+R{n=0|r5=t1}
+__PB 11 9051 61 217
+R{n=0|r5=t1}
+__PB 12 9052 64 217
+R{n=0|r5=t1|r56=0}
+__PB 13 9060 51 217
+R{n=0|r5=t1|r56=0}
+__PB 14 1 30 217
+R{n=0|r5=t1|r56=0}
+__PB 15 2 30 217
+R{n=0|r5=t1|r56=0}
+__PB 16 3 70 217
+R{n=0|r5=t1|r56=0}
+__PB 17 4 70 217
+R{n=0|r5=t1|r56=0}
+__PB 18 5 5 217
+R{n=0|r5=t1|r56=0}
+__PB 19 5 70 217
+R{n=0|r5=t1|r56=0}
+__PB 20 6 30 217
+R{n=0|r5=t1|r56=0}
+__PB 21 7 17 217
+R{n=0|r5=t1|r56=0}
+__PB 22 8 17 217
+R{n=0|r5=t1|r56=0}
+__PB 23 9 17 217
+R{n=0|r5=t1|r56=0}
+__PB 24 10 17 217
+R{n=0|r5=t1|r56=0}
+__PB 25 11 70 217
+R{n=0|r5=t1|r56=0}
+__PB 26 12 43 217
+R{n=0|r5=t1|r56=0}
+__PB 27 13 12 217
+R{n=0|r5=t1|r56=0}
+__PB 28 14 61 217
+R{n=0|r5=t1|r56=0}
+__PB 29 15 64 217
+R{n=0|r5=t1|r56=9011}
+__PB 30 9060 51 217
+R{n=0|r5=t1|r56=9011}
+__PB 31 9012 5 217
+R{n=0|r5=t1|r56=9011}
+__PB 32 9012 70 217
+R{n=0|r5=t1|r56=9011}
+__PB 33 9013 43 217
+R{n=0|r5=t1|r56=9011}
+__PB 34 9014 5 217
+R{n=0|r5=t1|r56=9011}
+__PB 35 9014 70 217
+R{n=0|r5=t1|r56=9011}
+__PB 36 9015 70 217
+R{n=0|r5=t1|r56=9011}
+__PB 37 9016 70 217
+R{n=0|r5=t1|r56=9011}
+__PB 38 9017 70 217
+R{n=0|r5=t1|r56=9011}
+__PB 39 9018 70 217
+R{n=0|r5=t1|r56=9011}
+__PB 40 9019 17 217
+R{n=0|r5=t1|r56=9011}
+__PB 41 9020 61 217
+R{n=0|r5=t1|r56=9011}
+__PB 42 9021 64 217
+R{n=0|r5=t1|r56=8997}
+__PB 43 9060 51 217
+R{n=0|r5=t1|r56=8997}
+__PB 44 8998 30 217
+R{n=0|r5=t1|r56=8997}
+__PB 45 8999 70 217
+R{n=0|r5=t1|r56=8997}
+__PB 46 9000 70 217
+R{n=0|r5=t1|r56=8997}
+__PB 47 9001 30 217
+R{n=0|r5=t1|r56=8997}
+__PB 48 9002 70 217
+R{n=0|r5=t1|r56=8997}
+__PB 49 9003 43 217
+R{n=0|r5=t1|r56=8997}
+__PB 50 9004 5 217
+R{n=0|r5=t1|r56=8997}
+__PB 51 9004 17 217
+R{n=0|r5=t1|r56=8997}
+__PB 52 9005 43 217
+R{n=0|r5=t1|r56=8997}
+__PB 53 9006 43 217
+R{n=0|r5=t1|r56=8997}
+__PB 54 9007 5 217
+R{n=0|r5=t1|r56=8997}
+__PB 55 9007 17 217
+R{n=0|r5=t1|r56=8997}
+__PB 56 9008 43 217
+R{n=0|r5=t1|r56=8997}
+__PB 57 9009 30 217
+R{n=0|r5=t1|r56=8997}
+__PB 58 9010 61 217
+R{n=0|r5=t1|r56=8997}
+__PB 59 9011 64 217
+R{n=0|r5=t1|r56=8987}
+__PB 60 9060 51 217
+R{n=0|r5=t1|r56=8987}
+__PB 61 8988 17 217
+R{n=0|r5=t1|r56=8987}
+__PB 62 8989 70 217
+R{n=0|r5=t1|r56=8987}
+__PB 63 8990 5 217
+R{n=0|r5=t1|r56=8987}
+__PB 64 8990 17 217
+R{n=0|r5=t1|r56=8987}
+__PB 65 8991 17 217
+R{n=0|r5=t1|r56=8987}
+__PB 66 8992 5 217
+R{n=0|r5=t1|r56=8987}
+__PB 67 8992 17 217
+R{n=0|r5=t1|r56=8987}
+__PB 68 8993 30 217
+R{n=0|r5=t1|r56=8987}
+__PB 69 8994 17 217
+R{n=0|r5=t1|r56=8987}
+__PB 70 8995 46 217
+R{n=0|r5=t1|r56=8987}
+__PB 71 8996 61 217
+R{n=0|r5=t1|r56=8987|r60=t2}
+__PB 72 8997 64 217
+R{n=0|r5=t1|r56=9021|r60=t2}
+__PB 73 9060 51 217
+R{n=0|r5=t1|r56=9021|r60=t2}
+__PB 74 9022 61 217
+R{n=0|r5=t1|r56=9021|r60=t2}
+__PB 75 9023 30 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 76 9024 70 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 77 9025 30 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 78 9026 5 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 79 9026 17 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 80 9027 30 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 81 9028 17 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 82 9029 17 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 83 9030 17 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 84 9031 17 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 85 9032 43 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 86 9033 43 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 87 9034 2 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 88 9035 43 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 89 9036 33 217
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 90 8953 76 10
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 91 8954 51 10
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 92 8955 29 10
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 93 8955 51 10
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 94 8956 51 10
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 95 8957 5 10
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 96 8958 51 10
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 97 8959 51 10
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 98 8960 51 10
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 99 8961 51 10
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 100 8962 5 10
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 101 8963 23 10
+R{n=0|r5=t1|r56=9021|r60=t2|r64=169}
+__PB 102 8964 12 10
+R{n=0|r5=t1|r56=8976|r60=t2|r64=169}
+__PB 103 9062 62 10
+R{n=0|r5=t1|r56=8976|r60=t2|r64=169}
+__PB 104 8977 29 10
+R{n=0|r5=t1|r56=8976|r60=t2|r64=169}
+__PB 105 8977 48 10
+R{n=0|r5=t1|r56=8976|r60=t2|r64=169}
+__PB 106 8978 51 10
+R{n=0|r5=t1|r56=8976|r60=t2|r64=169}
+__PB 107 8979 48 10
+R{n=0|r5=t1|r56=8976|r60=t2|r64=169}
+__PB 108 8980 29 10
+R{n=0|r5=t1|r56=8976|r60=t2|r64=169}
+__PB 109 8980 48 10
+R{n=0|r5=t1|r56=8976|r60=t2|r64=169}
+__PB 110 8981 48 10
+R{n=0|r5=t1|r56=8976|r60=t2|r64=169}
+__PB 111 8982 48 10
+R{n=0|r5=t1|r56=8976|r60=t2|r64=169}
+__PB 112 8983 76 10
+R{n=0|r5=t1|r56=8976|r60=t2|r64=169}
+__PB 113 8984 48 10
+R{n=0|r5=t1|r56=8976|r60=t2|r64=169}
+__PB 114 8985 51 10
+R{n=0|r5=t1|r56=8976|r60=t2|r64=169}
+__PB 115 8986 23 10
+R{n=0|r5=t1|r56=8976|r60=t2|r64=169}
+__PB 116 8987 12 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 117 9062 62 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 118 8965 5 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 119 8966 29 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 120 8966 48 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 121 8967 76 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 122 8968 48 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 123 8969 5 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 124 8970 48 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 125 8971 48 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 126 8972 48 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 127 8973 48 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 128 8974 29 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 129 8974 48 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 130 8975 23 10
+R{n=0|r5=t1|r56=8964|r60=t2|r64=169}
+__PB 131 8976 12 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 132 9062 62 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 133 16 29 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 134 16 48 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 135 17 48 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 136 18 48 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 137 19 48 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 138 20 51 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 139 21 76 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 140 22 51 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 141 23 29 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 142 23 51 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 143 24 51 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 144 25 51 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 145 26 76 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 146 27 76 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 147 28 0 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 148 29 23 10
+R{n=0|r5=t1|r56=15|r60=t2|r64=169}
+__PB 149 30 12 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 150 9062 62 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 151 666 29 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 152 666 51 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 153 667 5 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 154 668 76 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 155 669 51 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 156 670 29 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 157 670 51 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 158 671 5 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 159 672 51 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 160 673 51 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 161 674 51 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 162 675 76 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 163 676 23 10
+R{n=0|r5=t1|r56=665|r60=t2|r64=169}
+__PB 164 677 12 10
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 165 9062 62 10
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 166 4219 5 10
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 167 4220 51 10
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 168 4221 51 10
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 169 4222 5 10
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 170 4223 29 10
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 171 4223 51 10
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 172 4224 51 10
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 173 4225 51 10
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 174 4226 29 10
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 175 4226 51 10
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 176 4227 76 10
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 177 4228 80 10
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 178 5462 33 206
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 179 5463 33 206
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 180 5464 33 206
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 181 5465 33 206
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 182 5466 63 206
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 183 5467 33 206
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 184 5468 63 206
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 185 5469 33 206
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 186 5470 46 206
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 187 5471 63 206
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 188 5472 166 206
+R{n=0|r5=t1|r56=4218|r60=t2|r64=169}
+__PB 189 5473 153 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 190 9037 135 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 191 3146 63 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 192 3147 102 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 193 3147 46 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 194 3148 63 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 195 3149 33 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 196 3150 33 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 197 3151 63 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 198 3152 63 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 199 3153 33 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 200 3154 42 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 201 3106 77 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 202 3107 63 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 203 3108 77 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 204 3109 42 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 205 3110 153 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 206 4287 166 206
+R{n=0|r5=t1|r56=3145|r60=t2|r64=169}
+__PB 207 4288 153 206
+R{n=0|r5=t1|r56=7783|r60=t2|r64=169}
+__PB 208 9037 135 206
+R{n=0|r5=t1|r56=7783|r60=t2|r64=169}
+__PB 209 7784 42 206
+R{n=0|r5=t1|r56=7783|r60=t2|r64=169}
+__PB 210 7902 42 206
+R{n=0|r5=t1|r56=7783|r60=t2|r64=169}
+__PB 211 7903 153 206
+R{n=0|r5=t1|r56=7783|r60=t2|r64=169}
+__PB 212 6930 166 206
+R{n=0|r5=t1|r56=7783|r60=t2|r64=169}
+__PB 213 6931 153 206
+R{n=0|r5=t1|r56=7848|r60=t2|r64=169}
+__PB 214 9037 135 206
+R{n=0|r5=t1|r56=7848|r60=t2|r64=169}
+__PB 215 7849 77 206
+R{n=0|r5=t1|r56=7848|r60=t2|r64=169}
+__PB 216 7850 77 206
+R{n=0|r5=t1|r56=7848|r60=t2|r64=169}
+__PB 217 7851 42 206
+R{n=0|r5=t1|r56=7848|r60=t2|r64=169}
+__PB 218 8184 77 206
+R{n=0|r5=t1|r56=7848|r60=t2|r64=169}
+__PB 219 8185 77 206
+R{n=0|r5=t1|r56=7848|r60=t2|r64=169}
+__PB 220 8186 42 206
+R{n=0|r5=t1|r56=7848|r60=t2|r64=169}
+__PB 221 8187 153 206
+R{n=0|r5=t1|r56=7848|r60=t2|r64=169}
+__PB 222 8182 166 206
+R{n=0|r5=t1|r56=7848|r60=t2|r64=169}
+__PB 223 8183 153 206
+R{n=0|r5=t1|r56=8089|r60=t2|r64=169}
+__PB 224 9037 135 206
+R{n=0|r5=t1|r56=8089|r60=t2|r64=169}
+__PB 225 8090 42 206
+R{n=0|r5=t1|r56=8089|r60=t2|r64=169}
+__PB 226 8091 153 206
+R{n=0|r5=t1|r56=8089|r60=t2|r64=169}
+__PB 227 8086 166 206
+R{n=0|r5=t1|r56=8089|r60=t2|r64=169}
+__PB 228 8087 153 206
+R{n=0|r5=t1|r56=8153|r60=t2|r64=169}
+__PB 229 9037 135 206
+R{n=0|r5=t1|r56=8153|r60=t2|r64=169}
+__PB 230 8154 42 206
+R{n=0|r5=t1|r56=8153|r60=t2|r64=169}
+__PB 231 8155 153 206
+R{n=0|r5=t1|r56=8153|r60=t2|r64=169}
+__PB 232 8092 166 206
+R{n=0|r5=t1|r56=8153|r60=t2|r64=169}
+__PB 233 8093 153 206
+R{n=0|r5=t1|r56=8168|r60=t2|r64=169}
+__PB 234 9037 135 206
+R{n=0|r5=t1|r56=8168|r60=t2|r64=169}
+__PB 235 8169 136 206
+R{n=0|r5=t1|r56=8168|r60=t2|r64=169}
+__PB 236 8170 57 206
+R{n=1|r1=384878490|r5=t1|r56=8168|r60=t2|r64=169}
+__PB 237 8171 129 206
+R{n=1|r1=384878490|r5=t1|r56=8168|r60=t2|r64=169}
+__PB 238 8172 75 206
+R{n=1|r1=384878490|r5=t1|r56=8168|r60=t2|r64=169}
+PROG-RUN ok=false err=[string "deob_deferred"]:101: attempt to index nil with 'cancel'
+== POSTSTOP opdump ==
+__OP 1 9043 E=47 (number) e=5 (number) n=1 (number) o=0 (number) Z=t3 (table) w=nil (ERR) T=625151171 (number) O=s7:Connect (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9043 E=47 (number) e=5 (number) n=1 (number) o=0 (number) Z=t3 (table) w=nil (ERR) T=625151171 (number) O=s7:Connect (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9044 E=17 (number) e=86 (number) n=82 (number) o=70 (number) Z=2147483647 (number) w=s11:GetChildren (string) T=4294967295 (number) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9045 E=17 (number) e=71 (number) n=84 (number) o=52 (number) Z=s3:Dot (string) w=s6:unpack (string) T=false (boolean) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9045 E=17 (number) e=71 (number) n=84 (number) o=52 (number) Z=s3:Dot (string) w=s6:unpack (string) T=false (boolean) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9046 E=40 (number) e=214 (number) n=249 (number) o=193 (number) Z=1205876885 (number) w=1986223314 (number) T=t4 (table) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9047 E=17 (number) e=89 (number) n=86 (number) o=112 (number) Z=4294967295 (number) w=67818513 (number) T=1 (number) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9048 E=17 (number) e=116 (number) n=88 (number) o=65 (number) Z=4 (number) w=s11:NextInteger (string) T=s5:Clone (string) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9049 E=40 (number) e=214 (number) n=249 (number) o=193 (number) Z=1205876885 (number) w=1986223314 (number) T=t5 (table) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9050 E=40 (number) e=174 (number) n=85 (number) o=140 (number) Z=-1 (number) w=4079073913 (number) T=0.87066676023009681 (number) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9051 E=61 (number) e=0 (number) n=56 (number) o=0 (number) Z=s3:Min (string) w=nil (ERR) T=nil (ERR) O=2160894348 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9052 E=64 (number) e=9059 (number) n=0 (number) o=0 (number) Z=nil (ERR) w=nil (ERR) T=nil (ERR) O=255 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9060 E=51 (number) e=0 (number) n=0 (number) o=56 (number) Z=nil (ERR) w=s3:Min (string) T=nil (ERR) O=s23:The metatable is locked (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 1 E=40 (number) e=174 (number) n=85 (number) o=140 (number) Z=-1 (number) w=4079073913 (number) T=0.87066676023009681 (number) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=384878490 (number)
+__OP 1 2 E=40 (number) e=174 (number) n=85 (number) o=140 (number) Z=-1 (number) w=4079073913 (number) T=0.87066676023009681 (number) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 3 E=70 (number) e=7 (number) n=0 (number) o=73 (number) Z=nil (ERR) w=-1 (number) T=s3:Abs (string) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 4 E=70 (number) e=19 (number) n=0 (number) o=90 (number) Z=nil (ERR) w=s4:Lerp (string) T=2160894363 (number) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 5 E=70 (number) e=123 (number) n=0 (number) o=77 (number) Z=nil (ERR) w=s7:FuzzyEq (string) T=0 (number) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=t1 (table)
+__OP 1 5 E=70 (number) e=123 (number) n=0 (number) o=77 (number) Z=nil (ERR) w=s7:FuzzyEq (string) T=0 (number) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=t1 (table)
+__OP 1 6 E=40 (number) e=174 (number) n=85 (number) o=140 (number) Z=-1 (number) w=4079073913 (number) T=0.87066676023009681 (number) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 7 E=17 (number) e=14 (number) n=91 (number) o=18 (number) Z=s8:IsServer (string) w=s5:Floor (string) T=2 (number) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8 E=17 (number) e=27 (number) n=93 (number) o=31 (number) Z=0 (number) w=s4:Name (string) T=s18:GetPositionOnCurve (string) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9 E=17 (number) e=120 (number) n=95 (number) o=3 (number) Z=943208504 (number) w=2124319658 (number) T=s6:string (string) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 10 E=17 (number) e=126 (number) n=97 (number) o=103 (number) Z=s3:new (string) w=s27:GetPositionOnCurveArcLength (string) T=2622418522 (number) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 11 E=70 (number) e=48 (number) n=0 (number) o=65 (number) Z=nil (ERR) w=s11:NextInteger (string) T=true (boolean) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 12 E=40 (number) e=214 (number) n=249 (number) o=193 (number) Z=1205876885 (number) w=1986223314 (number) T=t6 (table) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 13 E=40 (number) e=66636499 (number) n=15 (number) o=9021 (number) Z=s6:create (string) w=nil (ERR) T=nil (ERR) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 14 E=61 (number) e=0 (number) n=56 (number) o=9011 (number) Z=s3:Min (string) w=nil (ERR) T=nil (ERR) O=2160894348 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 15 E=64 (number) e=9059 (number) n=0 (number) o=0 (number) Z=nil (ERR) w=nil (ERR) T=nil (ERR) O=255 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9060 E=51 (number) e=0 (number) n=0 (number) o=56 (number) Z=nil (ERR) w=s3:Min (string) T=nil (ERR) O=s23:The metatable is locked (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9012 E=70 (number) e=64 (number) n=0 (number) o=100 (number) Z=nil (ERR) w=s10:GetService (string) T=255 (number) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9012 E=70 (number) e=64 (number) n=0 (number) o=100 (number) Z=nil (ERR) w=s10:GetService (string) T=255 (number) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9013 E=40 (number) e=214 (number) n=249 (number) o=193 (number) Z=1205876885 (number) w=1986223314 (number) T=t7 (table) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9014 E=70 (number) e=18 (number) n=0 (number) o=46 (number) Z=nil (ERR) w=s4:char (string) T=s5:Floor (string) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9014 E=70 (number) e=18 (number) n=0 (number) o=46 (number) Z=nil (ERR) w=s4:char (string) T=s5:Floor (string) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9015 E=70 (number) e=9 (number) n=0 (number) o=101 (number) Z=nil (ERR) w=nil (ERR) T=3452816845 (number) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9016 E=70 (number) e=105 (number) n=0 (number) o=47 (number) Z=nil (ERR) w=s7:Connect (string) T=s3:<I4 (string) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9017 E=70 (number) e=115 (number) n=0 (number) o=102 (number) Z=nil (ERR) w=s9:Magnitude (string) T=s26:GetTangentOnCurveArcLength (string) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9018 E=70 (number) e=20 (number) n=0 (number) o=78 (number) Z=nil (ERR) w=s8:FromName (string) T=s8:GetAsync (string) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9019 E=17 (number) e=33 (number) n=103 (number) o=63 (number) Z=s27:GetPositionOnCurveArcLength (string) w=s1:X (string) T=2160894271 (number) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9020 E=61 (number) e=0 (number) n=56 (number) o=8997 (number) Z=s3:Min (string) w=nil (ERR) T=nil (ERR) O=2160894348 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9021 E=64 (number) e=9059 (number) n=0 (number) o=0 (number) Z=nil (ERR) w=nil (ERR) T=nil (ERR) O=255 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9060 E=51 (number) e=0 (number) n=0 (number) o=56 (number) Z=nil (ERR) w=s3:Min (string) T=nil (ERR) O=s23:The metatable is locked (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8998 E=40 (number) e=174 (number) n=85 (number) o=140 (number) Z=-1 (number) w=4079073913 (number) T=0.87066676023009681 (number) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8999 E=70 (number) e=75 (number) n=0 (number) o=61 (number) Z=nil (ERR) w=2160894348 (number) T=s4:byte (string) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9000 E=70 (number) e=32 (number) n=0 (number) o=105 (number) Z=nil (ERR) w=s3:<I4 (string) T=3232134757 (number) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9001 E=40 (number) e=174 (number) n=85 (number) o=140 (number) Z=-1 (number) w=4079073913 (number) T=0.87066676023009681 (number) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9002 E=70 (number) e=76 (number) n=0 (number) o=68 (number) Z=nil (ERR) w=nil (ERR) T=s8:FromAxis (string) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9003 E=40 (number) e=214 (number) n=249 (number) o=193 (number) Z=1205876885 (number) w=1986223314 (number) T=t8 (table) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9004 E=17 (number) e=7 (number) n=106 (number) o=112 (number) Z=0.421937162662122 (number) w=67818513 (number) T=s3:Abs (string) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9004 E=17 (number) e=7 (number) n=106 (number) o=112 (number) Z=0.421937162662122 (number) w=67818513 (number) T=s3:Abs (string) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9005 E=40 (number) e=214 (number) n=249 (number) o=193 (number) Z=1205876885 (number) w=1986223314 (number) T=t9 (table) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9006 E=40 (number) e=214 (number) n=249 (number) o=193 (number) Z=1205876885 (number) w=1986223314 (number) T=t10 (table) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9007 E=17 (number) e=4 (number) n=108 (number) o=18 (number) Z=s3:IsA (string) w=s5:Floor (string) T=s1:o (string) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9007 E=17 (number) e=4 (number) n=108 (number) o=18 (number) Z=s3:IsA (string) w=s5:Floor (string) T=s1:o (string) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9008 E=40 (number) e=214 (number) n=249 (number) o=193 (number) Z=1205876885 (number) w=1986223314 (number) T=t11 (table) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9009 E=40 (number) e=174 (number) n=85 (number) o=140 (number) Z=-1 (number) w=4079073913 (number) T=0.87066676023009681 (number) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9010 E=61 (number) e=0 (number) n=56 (number) o=8987 (number) Z=s3:Min (string) w=nil (ERR) T=nil (ERR) O=2160894348 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9011 E=64 (number) e=9059 (number) n=0 (number) o=0 (number) Z=nil (ERR) w=nil (ERR) T=nil (ERR) O=255 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9060 E=51 (number) e=0 (number) n=0 (number) o=56 (number) Z=nil (ERR) w=s3:Min (string) T=nil (ERR) O=s23:The metatable is locked (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8988 E=17 (number) e=16 (number) n=110 (number) o=27 (number) Z=4075056822 (number) w=s18:GetPositionOnCurve (string) T=s5:Value (string) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8989 E=70 (number) e=2 (number) n=0 (number) o=69 (number) Z=nil (ERR) w=s12:nfdnormalize (string) T=s4:Unit (string) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8990 E=17 (number) e=34 (number) n=112 (number) o=32 (number) Z=67818513 (number) w=3232134757 (number) T=3961133834 (number) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8990 E=17 (number) e=34 (number) n=112 (number) o=32 (number) Z=67818513 (number) w=3232134757 (number) T=3961133834 (number) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8991 E=17 (number) e=20 (number) n=70 (number) o=29 (number) Z=s11:GetChildren (string) w=s7:__index (string) T=s8:GetAsync (string) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8992 E=17 (number) e=35 (number) n=114 (number) o=121 (number) Z=246960459 (number) w=s1:Y (string) T=2151703632 (number) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8992 E=17 (number) e=35 (number) n=114 (number) o=121 (number) Z=246960459 (number) w=s1:Y (string) T=2151703632 (number) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8993 E=40 (number) e=174 (number) n=85 (number) o=140 (number) Z=-1 (number) w=4079073913 (number) T=0.87066676023009681 (number) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8994 E=17 (number) e=74 (number) n=116 (number) o=21 (number) Z=s5:Clone (string) w=s12:nfcnormalize (string) T=1532713819 (number) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8995 E=46 (number) e=60 (number) n=60 (number) o=61 (number) Z=s11:HttpService (string) w=2160894348 (number) T=s11:HttpService (string) O=s4:char (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8996 E=61 (number) e=0 (number) n=56 (number) o=9021 (number) Z=s3:Min (string) w=nil (ERR) T=nil (ERR) O=2160894348 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8997 E=64 (number) e=9059 (number) n=0 (number) o=0 (number) Z=nil (ERR) w=nil (ERR) T=nil (ERR) O=255 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9060 E=51 (number) e=0 (number) n=0 (number) o=56 (number) Z=nil (ERR) w=s3:Min (string) T=nil (ERR) O=s23:The metatable is locked (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9022 E=61 (number) e=0 (number) n=64 (number) o=169 (number) Z=255 (number) w=2681143258 (number) T=nil (ERR) O=2160894348 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9023 E=40 (number) e=174 (number) n=85 (number) o=140 (number) Z=-1 (number) w=4079073913 (number) T=0.87066676023009681 (number) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9024 E=70 (number) e=9 (number) n=0 (number) o=24 (number) Z=nil (ERR) w=s8:userdata (string) T=3452816845 (number) O=s11:GetChildren (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9025 E=40 (number) e=174 (number) n=85 (number) o=140 (number) Z=-1 (number) w=4079073913 (number) T=0.87066676023009681 (number) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9026 E=17 (number) e=22 (number) n=1 (number) o=76 (number) Z=t12 (table) w=s8:FromAxis (string) T=s17:GetTangentOnCurve (string) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9026 E=17 (number) e=22 (number) n=1 (number) o=76 (number) Z=t12 (table) w=s8:FromAxis (string) T=s17:GetTangentOnCurve (string) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9027 E=40 (number) e=174 (number) n=85 (number) o=140 (number) Z=-1 (number) w=4079073913 (number) T=0.87066676023009681 (number) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9028 E=17 (number) e=52 (number) n=3 (number) o=72 (number) Z=2124319658 (number) w=s1:Z (string) T=s6:unpack (string) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9029 E=17 (number) e=62 (number) n=6 (number) o=14 (number) Z=-6 (number) w=2 (number) T=s5:Frame (string) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9030 E=17 (number) e=63 (number) n=8 (number) o=74 (number) Z=s7:Shuffle (string) w=1532713819 (number) T=s1:X (string) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9031 E=17 (number) e=26 (number) n=10 (number) o=62 (number) Z=s5:Angle (string) w=s5:Frame (string) T=nil (ERR) O=2290649224 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9032 E=40 (number) e=214 (number) n=249 (number) o=193 (number) Z=1205876885 (number) w=1986223314 (number) T=t13 (table) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9033 E=40 (number) e=214 (number) n=249 (number) o=193 (number) Z=1205876885 (number) w=1986223314 (number) T=t14 (table) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9034 E=40 (number) e=477935089 (number) n=15 (number) o=8972 (number) Z=s6:create (string) w=nil (ERR) T=nil (ERR) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9035 E=40 (number) e=214 (number) n=249 (number) o=193 (number) Z=1205876885 (number) w=1986223314 (number) T=t15 (table) O=s4:info (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9036 E=33 (number) e=10 (number) n=0 (number) o=8952 (number) Z=nil (ERR) w=nil (ERR) T=s5:Angle (string) O=2160894271 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8953 E=153 (number) e=252 (number) n=33 (number) o=122 (number) Z=2160894271 (number) w=s1:n (string) T=s8:writei32 (string) O=0.92700585390409862 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8954 E=12 (number) e=45 (number) n=51 (number) o=54 (number) Z=s23:The metatable is locked (string) w=s1:c (string) T=t16 (table) O=2147483647 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8955 E=14 (number) e=27 (number) n=51 (number) o=124 (number) Z=s23:The metatable is locked (string) w=s8:Position (string) T=s18:GetPositionOnCurve (string) O=2 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8955 E=14 (number) e=27 (number) n=51 (number) o=124 (number) Z=s23:The metatable is locked (string) w=s8:Position (string) T=s18:GetPositionOnCurve (string) O=2 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8956 E=16 (number) e=121 (number) n=51 (number) o=20 (number) Z=s23:The metatable is locked (string) w=s8:GetAsync (string) T=s1:Y (string) O=s5:Value (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8957 E=87 (number) e=44 (number) n=33 (number) o=210 (number) Z=2160894271 (number) w=2147504146 (number) T=s10:NextNumber (string) O=4294967296 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8958 E=18 (number) e=125 (number) n=51 (number) o=49 (number) Z=s23:The metatable is locked (string) w=s8:EnumType (string) T=s6:number (string) O=s5:Floor (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8959 E=20 (number) e=26 (number) n=51 (number) o=45 (number) Z=s23:The metatable is locked (string) w=t17 (table) T=nil (ERR) O=s8:GetAsync (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8960 E=22 (number) e=25 (number) n=51 (number) o=67 (number) Z=s23:The metatable is locked (string) w=t18 (table) T=s6:Folder (string) O=s17:GetTangentOnCurve (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8961 E=25 (number) e=126 (number) n=51 (number) o=75 (number) Z=s23:The metatable is locked (string) w=s4:byte (string) T=2622418522 (number) O=s6:Folder (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8962 E=87 (number) e=44 (number) n=33 (number) o=210 (number) Z=2160894271 (number) w=2147504146 (number) T=s10:NextNumber (string) O=4294967296 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8963 E=56 (number) e=8976 (number) n=23 (number) o=0 (number) Z=4075057000 (number) w=nil (ERR) T=nil (ERR) O=s3:Min (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8964 E=9061 (number) e=0 (number) n=12 (number) o=0 (number) Z=2147483647 (number) w=nil (ERR) T=nil (ERR) O=nil (ERR) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9062 E=0 (number) e=56 (number) n=62 (number) o=0 (number) Z=s5:Frame (string) w=nil (ERR) T=s3:Min (string) O=nil (ERR) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8977 E=27 (number) e=0 (number) n=48 (number) o=36 (number) Z=true (boolean) w=s6:offset (string) T=nil (ERR) O=s18:GetPositionOnCurve (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8977 E=27 (number) e=0 (number) n=48 (number) o=36 (number) Z=true (boolean) w=s6:offset (string) T=nil (ERR) O=s18:GetPositionOnCurve (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8978 E=52 (number) e=32 (number) n=51 (number) o=58 (number) Z=s23:The metatable is locked (string) w=s8:NormalId (string) T=3232134757 (number) O=s6:unpack (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8979 E=51 (number) e=0 (number) n=48 (number) o=62 (number) Z=true (boolean) w=s5:Frame (string) T=nil (ERR) O=s23:The metatable is locked (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8980 E=58 (number) e=0 (number) n=48 (number) o=79 (number) Z=true (boolean) w=s9:FromValue (string) T=nil (ERR) O=s8:NormalId (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8980 E=58 (number) e=0 (number) n=48 (number) o=79 (number) Z=true (boolean) w=s9:FromValue (string) T=nil (ERR) O=s8:NormalId (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8981 E=48 (number) e=0 (number) n=48 (number) o=122 (number) Z=true (boolean) w=s1:n (string) T=nil (ERR) O=true (boolean) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8982 E=119 (number) e=0 (number) n=48 (number) o=67 (number) Z=true (boolean) w=t19 (table) T=nil (ERR) O=s4:Axis (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8983 E=153 (number) e=252 (number) n=33 (number) o=122 (number) Z=2160894271 (number) w=s1:n (string) T=s8:writei32 (string) O=0.92700585390409862 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8984 E=57 (number) e=0 (number) n=48 (number) o=34 (number) Z=true (boolean) w=3961133834 (number) T=nil (ERR) O=s2:<f (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8985 E=54 (number) e=67 (number) n=51 (number) o=121 (number) Z=s23:The metatable is locked (string) w=s1:Y (string) T=t20 (table) O=s1:c (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8986 E=56 (number) e=8964 (number) n=23 (number) o=0 (number) Z=4075057000 (number) w=nil (ERR) T=nil (ERR) O=s3:Min (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8987 E=9061 (number) e=0 (number) n=12 (number) o=0 (number) Z=2147483647 (number) w=nil (ERR) T=nil (ERR) O=nil (ERR) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9062 E=0 (number) e=56 (number) n=62 (number) o=0 (number) Z=s5:Frame (string) w=nil (ERR) T=s3:Min (string) O=nil (ERR) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8965 E=87 (number) e=44 (number) n=33 (number) o=210 (number) Z=2160894271 (number) w=2147504146 (number) T=s10:NextNumber (string) O=4294967296 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8966 E=74 (number) e=0 (number) n=48 (number) o=59 (number) Z=true (boolean) w=s8:IsClient (string) T=nil (ERR) O=1532713819 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8966 E=74 (number) e=0 (number) n=48 (number) o=59 (number) Z=true (boolean) w=s8:IsClient (string) T=nil (ERR) O=1532713819 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8967 E=153 (number) e=252 (number) n=33 (number) o=122 (number) Z=2160894271 (number) w=s1:n (string) T=s8:writei32 (string) O=0.92700585390409862 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8968 E=67 (number) e=0 (number) n=48 (number) o=122 (number) Z=true (boolean) w=s1:n (string) T=nil (ERR) O=t21 (table) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8969 E=87 (number) e=44 (number) n=33 (number) o=210 (number) Z=2160894271 (number) w=2147504146 (number) T=s10:NextNumber (string) O=4294967296 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8970 E=75 (number) e=0 (number) n=48 (number) o=120 (number) Z=true (boolean) w=s6:string (string) T=nil (ERR) O=s4:byte (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8971 E=72 (number) e=0 (number) n=48 (number) o=124 (number) Z=true (boolean) w=s8:Position (string) T=nil (ERR) O=s1:Z (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8972 E=49 (number) e=0 (number) n=48 (number) o=44 (number) Z=true (boolean) w=s10:NextNumber (string) T=nil (ERR) O=s8:EnumType (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8973 E=59 (number) e=0 (number) n=48 (number) o=31 (number) Z=true (boolean) w=s4:Name (string) T=nil (ERR) O=s8:IsClient (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8974 E=76 (number) e=0 (number) n=48 (number) o=31 (number) Z=true (boolean) w=s4:Name (string) T=nil (ERR) O=s8:FromAxis (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8974 E=76 (number) e=0 (number) n=48 (number) o=31 (number) Z=true (boolean) w=s4:Name (string) T=nil (ERR) O=s8:FromAxis (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8975 E=56 (number) e=15 (number) n=23 (number) o=0 (number) Z=4075057000 (number) w=nil (ERR) T=s6:create (string) O=s3:Min (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 8976 E=9061 (number) e=0 (number) n=12 (number) o=0 (number) Z=2147483647 (number) w=nil (ERR) T=nil (ERR) O=nil (ERR) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9062 E=0 (number) e=56 (number) n=62 (number) o=0 (number) Z=s5:Frame (string) w=nil (ERR) T=s3:Min (string) O=nil (ERR) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 16 E=63 (number) e=0 (number) n=48 (number) o=127 (number) Z=true (boolean) w=219910474 (number) T=nil (ERR) O=s1:X (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 16 E=63 (number) e=0 (number) n=48 (number) o=127 (number) Z=true (boolean) w=219910474 (number) T=nil (ERR) O=s1:X (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 17 E=62 (number) e=0 (number) n=48 (number) o=120 (number) Z=true (boolean) w=s6:string (string) T=nil (ERR) O=s5:Frame (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 18 E=79 (number) e=0 (number) n=48 (number) o=29 (number) Z=true (boolean) w=s7:__index (string) T=nil (ERR) O=s9:FromValue (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 19 E=81 (number) e=0 (number) n=48 (number) o=36 (number) Z=true (boolean) w=s6:offset (string) T=nil (ERR) O=s0: (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 20 E=120 (number) e=33 (number) n=51 (number) o=124 (number) Z=s23:The metatable is locked (string) w=s8:Position (string) T=2160894271 (number) O=s6:string (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 21 E=153 (number) e=252 (number) n=33 (number) o=122 (number) Z=2160894271 (number) w=s1:n (string) T=s8:writei32 (string) O=0.92700585390409862 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 22 E=122 (number) e=126 (number) n=51 (number) o=45 (number) Z=s23:The metatable is locked (string) w=t22 (table) T=2622418522 (number) O=s1:n (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 23 E=124 (number) e=45 (number) n=51 (number) o=45 (number) Z=s23:The metatable is locked (string) w=t23 (table) T=t24 (table) O=s8:Position (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 23 E=124 (number) e=45 (number) n=51 (number) o=45 (number) Z=s23:The metatable is locked (string) w=t23 (table) T=t24 (table) O=s8:Position (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 24 E=126 (number) e=43 (number) n=51 (number) o=34 (number) Z=s23:The metatable is locked (string) w=3961133834 (number) T=s9:PostAsync (string) O=2622418522 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 25 E=128 (number) e=34 (number) n=51 (number) o=40 (number) Z=s23:The metatable is locked (string) w=s4:info (string) T=3961133834 (number) O=s5:spawn (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 26 E=153 (number) e=252 (number) n=33 (number) o=122 (number) Z=2160894271 (number) w=s1:n (string) T=s8:writei32 (string) O=0.92700585390409862 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 27 E=153 (number) e=252 (number) n=33 (number) o=122 (number) Z=2160894271 (number) w=s1:n (string) T=s8:writei32 (string) O=0.92700585390409862 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 28 E=8922 (number) e=146447406 (number) n=33 (number) o=30 (number) Z=2160894271 (number) w=nil (ERR) T=nil (ERR) O=nil (ERR) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 29 E=56 (number) e=665 (number) n=23 (number) o=0 (number) Z=4075057000 (number) w=nil (ERR) T=t25 (table) O=s3:Min (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 30 E=9061 (number) e=0 (number) n=12 (number) o=0 (number) Z=2147483647 (number) w=nil (ERR) T=nil (ERR) O=nil (ERR) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9062 E=0 (number) e=56 (number) n=62 (number) o=0 (number) Z=s5:Frame (string) w=nil (ERR) T=s3:Min (string) O=nil (ERR) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 666 E=130 (number) e=35 (number) n=51 (number) o=33 (number) Z=s23:The metatable is locked (string) w=2160894271 (number) T=2151703632 (number) O=3284142523 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 666 E=130 (number) e=35 (number) n=51 (number) o=33 (number) Z=s23:The metatable is locked (string) w=2160894271 (number) T=2151703632 (number) O=3284142523 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 667 E=87 (number) e=44 (number) n=33 (number) o=210 (number) Z=2160894271 (number) w=2147504146 (number) T=s10:NextNumber (string) O=4294967296 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 668 E=153 (number) e=252 (number) n=33 (number) o=122 (number) Z=2160894271 (number) w=s1:n (string) T=s8:writei32 (string) O=0.92700585390409862 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 669 E=132 (number) e=35 (number) n=51 (number) o=36 (number) Z=s23:The metatable is locked (string) w=s6:offset (string) T=2151703632 (number) O=nil (ERR) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 670 E=134 (number) e=35 (number) n=51 (number) o=30 (number) Z=s23:The metatable is locked (string) w=nil (ERR) T=2151703632 (number) O=4131698491 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 670 E=134 (number) e=35 (number) n=51 (number) o=30 (number) Z=s23:The metatable is locked (string) w=nil (ERR) T=2151703632 (number) O=4131698491 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 671 E=87 (number) e=44 (number) n=33 (number) o=210 (number) Z=2160894271 (number) w=2147504146 (number) T=s10:NextNumber (string) O=4294967296 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 672 E=136 (number) e=28 (number) n=51 (number) o=45 (number) Z=s23:The metatable is locked (string) w=t26 (table) T=s6:Path2D (string) O=4244858415 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 673 E=138 (number) e=44 (number) n=51 (number) o=44 (number) Z=s23:The metatable is locked (string) w=s10:NextNumber (string) T=s10:NextNumber (string) O=t27 (table) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 674 E=140 (number) e=40 (number) n=51 (number) o=37 (number) Z=s23:The metatable is locked (string) w=0.5 (number) T=s4:info (string) O=4079073913 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 675 E=153 (number) e=252 (number) n=33 (number) o=122 (number) Z=2160894271 (number) w=s1:n (string) T=s8:writei32 (string) O=0.92700585390409862 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 676 E=56 (number) e=4218 (number) n=23 (number) o=0 (number) Z=4075057000 (number) w=nil (ERR) T=nil (ERR) O=s3:Min (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 677 E=9061 (number) e=0 (number) n=12 (number) o=0 (number) Z=2147483647 (number) w=nil (ERR) T=nil (ERR) O=nil (ERR) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 9062 E=0 (number) e=56 (number) n=62 (number) o=0 (number) Z=s5:Frame (string) w=nil (ERR) T=s3:Min (string) O=nil (ERR) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 4219 E=87 (number) e=44 (number) n=33 (number) o=210 (number) Z=2160894271 (number) w=2147504146 (number) T=s10:NextNumber (string) O=4294967296 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 4220 E=142 (number) e=30 (number) n=51 (number) o=40 (number) Z=s23:The metatable is locked (string) w=s4:info (string) T=nil (ERR) O=s11:currentline (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 4221 E=144 (number) e=32 (number) n=51 (number) o=39 (number) Z=s23:The metatable is locked (string) w=s12:RequestAsync (string) T=3232134757 (number) O=s9:GetLength (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 4222 E=87 (number) e=44 (number) n=33 (number) o=210 (number) Z=2160894271 (number) w=2147504146 (number) T=s10:NextNumber (string) O=4294967296 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 4223 E=146 (number) e=40 (number) n=51 (number) o=32 (number) Z=s23:The metatable is locked (string) w=3232134757 (number) T=s4:info (string) O=2863311530 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 4223 E=146 (number) e=40 (number) n=51 (number) o=32 (number) Z=s23:The metatable is locked (string) w=3232134757 (number) T=s4:info (string) O=2863311530 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 4224 E=148 (number) e=35 (number) n=51 (number) o=34 (number) Z=s23:The metatable is locked (string) w=3961133834 (number) T=2151703632 (number) O=2253522882 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 4225 E=150 (number) e=37 (number) n=51 (number) o=3 (number) Z=s23:The metatable is locked (string) w=2124319658 (number) T=0.5 (number) O=93 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 4226 E=152 (number) e=4 (number) n=51 (number) o=6 (number) Z=s23:The metatable is locked (string) w=-6 (number) T=s1:o (string) O=2558142465 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 4226 E=152 (number) e=4 (number) n=51 (number) o=6 (number) Z=s23:The metatable is locked (string) w=-6 (number) T=s1:o (string) O=2558142465 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 4227 E=153 (number) e=252 (number) n=33 (number) o=122 (number) Z=2160894271 (number) w=s1:n (string) T=s8:writei32 (string) O=0.92700585390409862 (number) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 4228 E=0 (number) e=206 (number) n=80 (number) o=5461 (number) Z=s3:len (string) w=nil (ERR) T=121 (number) O=nil (ERR) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)
+__OP 1 5462 E=154 (number) e=8 (number) n=7 (number) o=33 (number) Z=s3:Abs (string) w=2160894271 (number) T=s7:Shuffle (string) O=s9:short_src (string) pv=nil (skip) Hv=nil (skip) __REG=nil? (nil)

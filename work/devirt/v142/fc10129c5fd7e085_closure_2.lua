@@ -1,0 +1,1 @@
+function(o)local Z=o[1];local k=o[0];return function(o,...)if k[2][k[1]]then return Z[2][Z[1]](o,...);end;local d={...};local i=getnamecallmethod();if i=="FireS\101r\118er"then if o.Name=='cast'then table.remove(d,1);Settings.Storage.SillyValues=d;k[2][k[1]]=true;end;end;return Z[2][Z[1]](o,...);end;end

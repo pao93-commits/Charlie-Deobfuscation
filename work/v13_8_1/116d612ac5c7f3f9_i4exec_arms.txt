@@ -1,0 +1,116 @@
+--- i4 op 0:
+R4=Xg[0X7];
+--- i4 op 1:
+local Cg=Xg[0x4];(hg)[Cg]=hg[Cg](rQ(Ug,Cg+0X1,hg));Ug=(Cg);
+--- i4 op 3:
+(hg)[Xg[4]]=(-hg[Xg[0X7]]);
+--- i4 op 4:
+(hg)[Xg[4]]=(-hg[Xg[0X7]]);
+--- i4 op 5:
+local Cg=Xg[0X4];hg[Cg]=hg[Cg](hg[Cg+0B1__]);Ug=Cg;
+--- i4 op 6:
+(hg)[Xg[0X04_]]=(hg[Xg[0X7]]<=hg[Xg[6]]);
+--- i4 op 7:
+hg[Xg[0X4]]=(hg[Xg[0b111]]+hg[Xg[0X6]]);
+--- i4 op 8:
+(hg)[Xg[0X4]]=hg[Xg[7]][Xg[2]];
+--- i4 op 9:
+(hg)[Xg[0X4]]=hg[Xg[7]][Xg[2]];
+--- i4 op 12:
+R4=Xg[0B111];
+--- i4 op 16:
+(hg)[Xg[0b100]]=(Xg[0B11]);
+--- i4 op 17:
+(hg)[Xg[0b100]]=(Xg[0B11]);
+--- i4 op 19:
+R4=Xg[0B0100];
+--- i4 op 20:
+hg[Xg[0B100]]=(hg[Xg[0x7]]%hg[Xg[0X6]]);
+--- i4 op 27:
+hg[Xg[0X4]]=(hg[Xg[0X7]]<hg[Xg[6]]);
+--- i4 op 28:
+hg[Xg[0X4]]=(hg[Xg[0X7]]<hg[Xg[6]]);
+--- i4 op 29:
+hg[Xg[4]]=hg[Xg[0X7]]*hg[Xg[6]];
+--- i4 op 30:
+local Cg=(Xg[0X4]);local ng,ug=hg[Cg+0b1],(hg[Cg+2]);local sg=hg[Cg];(hg)[Cg]=G4(function()for Ng=sg,ng,ug do AQ(true,Ng);end;end);R4=(Xg[0X7]);
+--- i4 op 31:
+R4=Xg[4];
+--- i4 op 33:
+if not(cg>=0X22)then hg[Xg[0B100]]=xg[Fg];else if cg==0B100011 then hg[Xg[4]]=hg[Xg[7]]==hg[Xg[0B110]];else if hg[Xg[0X7]]==hg[Xg[6]]then else R4=Xg[0x4];end;end;end;
+--- i4 op 34:
+if not(cg>=0X22)then hg[Xg[0B100]]=xg[Fg];else if cg==0B100011 then hg[Xg[4]]=hg[Xg[7]]==hg[Xg[0B110]];else if hg[Xg[0X7]]==hg[Xg[6]]then else R4=Xg[0x4];end;end;end;
+--- i4 op 35:
+if not(cg>=0X22)then hg[Xg[0B100]]=xg[Fg];else if cg==0B100011 then hg[Xg[4]]=hg[Xg[7]]==hg[Xg[0B110]];else if hg[Xg[0X7]]==hg[Xg[6]]then else R4=Xg[0x4];end;end;end;
+--- i4 op 36:
+if not(cg>=0X22)then hg[Xg[0B100]]=xg[Fg];else if cg==0B100011 then hg[Xg[4]]=hg[Xg[7]]==hg[Xg[0B110]];else if hg[Xg[0X7]]==hg[Xg[6]]then else R4=Xg[0x4];end;end;end;
+--- i4 op 37:
+if not(cg>=0X22)then hg[Xg[0B100]]=xg[Fg];else if cg==0B100011 then hg[Xg[4]]=hg[Xg[7]]==hg[Xg[0B110]];else if hg[Xg[0X7]]==hg[Xg[6]]then else R4=Xg[0x4];end;end;end;
+--- i4 op 38:
+local Cg=(Xg[0B100]);hg[Cg]=hg[Cg](hg[Cg+0B1],hg[Cg+0x002]);Ug=Cg;
+--- i4 op 41:
+repeat local ng,ug,sg=Q4,hg,({});for Ng,Tg in VQ,ng do for Yg,lg in VQ,Tg do if lg[2]==ug and lg[1]>=0X0 then local Hg=(lg[0B1]);if not sg[Hg]then sg[Hg]=({ug[Hg]});end;lg[0x2]=(sg[Hg]);lg[0X01]=0X001;end;end;end;until true;local Cg=(Xg[4]);return false,Cg,Cg;
+--- i4 op 42:
+hg[Xg[0b100]]=(hg[Xg[0B1__11]]>hg[Xg[0B110]]);
+--- i4 op 43:
+local Cg=y4[Xg[0X7]];hg[Xg[0X004]]=Cg[0B10][Cg[0B1]];
+--- i4 op 44:
+local Cg=(Xg[7]);local ng=Xg[0x4_];Ug=(ng+Cg-1);repeat local ug,sg,Ng=Q4,hg,{};for Tg,Yg in VQ,ug do for lg,Hg in VQ,Yg do if not(Hg[0X2]==sg and Hg[0x1]>=0x0_)then else local fg=Hg[1];if not not Ng[fg]then else(Ng)[fg]={sg[fg]};end;(Hg)[0X2]=(Ng[fg]);(Hg)[1]=(1);end;end;end;until true;return true,ng,Cg;
+--- i4 op 46:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 48:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 51:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 53:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 54:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 55:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 57:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 58:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 59:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 60:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 61:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 62:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 63:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 64:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 65:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 67:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 68:
+Ug=(Xg[0B100]);(hg)[Ug]=hg[Ug]();
+--- i4 op 69:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 71:
+local Cg=(Xg[7]);local ng=Xg[0X4];if Cg==0X0 then else Ug=(ng+Cg-0X1);end;local ug=(Xg[0B110]);local sg,Ng=nil,nil;if Cg~=0X1 then sg,Ng=d4(hg[ng](rQ(Ug,ng+0X1__,hg)));else sg,Ng=d4(hg[ng]());end;if ug==0x1 then Ug=(ng-0X1);else if ug==0B0 then sg=sg+ng-0b1__;Ug=sg;else sg=(ng+ug-0B0010);Ug=(sg+0x1);end;local Tg=0;for Yg=ng,sg do Tg=(Tg+1);(hg)[Yg]=(Ng[Tg]);end;end;
+--- i4 op 72:
+(hg)[Xg[0B100]]=(hg[Xg[0x7]]+Xg[0X2]);
+--- i4 op 74:
+(hg)[Xg[0X4]]=hg[Xg[0X7]][hg[Xg[6]]];
+--- i4 op 76:
+(hg)[Xg[0B100]]=(wg[Xg[0B11]]);
+--- i4 op 77:
+local Cg=(Xg[0B111]);hg[Xg[4]]=(hg[Cg]..hg[Cg+0x1]);
+--- i4 op 79:
+(hg)[Xg[0X4]]=(hg[Xg[0X7]]^hg[Xg[6]]);
+--- i4 op 80:
+(hg)[Xg[0X4]]=(hg[Xg[0X7]]/hg[Xg[0X6]]);
+--- i4 op 82:
+local Cg=(y4[Xg[0X7]]);(Cg[0B10])[Cg[0x1]]=hg[Xg[0b100]];
+--- i4 op 86:
+local Cg=Xg[0b100];local ng=(Xg[0B110]-0X01)*0b110010;local ug=hg[Cg];for sg=0x1,Ug-Cg do(ug)[ng+sg]=hg[Cg+sg];end;
+--- i4 op 87:
+R4=(Xg[0X7]);
+--- i4 op 89:
+Ug=(Xg[0X0__4]);(hg[Ug])();Ug=(Ug-0X1);

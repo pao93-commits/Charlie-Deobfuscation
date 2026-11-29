@@ -1,0 +1,9 @@
+v15 boot check: e49a47bdc311e29e
+run_seconds=120 rc=0 timed_out=False
+
+TAILSHAPE D2
+VMSTR len=543243 (chunk vararg)
+VMT-OK entry=B type=function
+VM-FINISHED(noargs) ok=false ret_type=string err=[string "deob_deferred"]:1: attempt to index nil with 'SortOrder'
+VMSTR len=543243
+VM-FINISHED ok=false ret_type=string err=[string "deob_deferred"]:1: attempt to index nil with 'SortOrder'

@@ -1,0 +1,173 @@
+# program string pool extracted from samples/attachments/messages.txt
+# 171 unique natural-text strings
+45	function
+25	number
+11	Square
+7	Humanoid
+5	Circle
+5	Health
+4	Downed
+4	toggle
+3	Folder
+3	toggleClass.new
+3	sliderClass.new
+3	buttonClass.new
+3	labelClass.new
+3	ViewmodelController
+2	large present
+2	MeshPart
+2	timed crate
+2	common goodie bag
+2	rare goodie bag
+2	medium present
+2	Visible
+2	Position
+2	Rounding
+2	keypickerClass.new
+2	colourpickerClass.new
+2	FieldOfView
+2	PrimaryPart
+2	MaxHealth
+2	LeafPart
+2	NameTag
+2	Radius
+2	FRMMinGrassDistance
+2	FRMMaxGrassDistance
+2	Players
+2	FireServer
+2	NetworkIsSleeping
+2	Amount
+2	attack heli
+2	Base Cabinet
+1	ActiveBenches
+1	Salvaged Flycopter
+1	Animations
+1	Animation
+1	minicopter
+1	Medium Gift
+1	TouchCollision
+1	Collision Parts
+1	zombie
+1	entityEsp_hempColour
+1	entityEsp_stoneColour
+1	entityEsp_metalColour
+1	entityEsp_bodyBagColour
+1	entityEsp_airdropColour
+1	UserInputService
+1	RunService
+1	Remove
+1	LBracket
+1	RBracket
+1	MouseButton2
+1	CoreGui
+1	ScreenGui
+1	TextButton
+1	weapon: salvaged ak47
+1	distance: 200 studs
+1	boolean
+1	distance: %* studs
+1	weapon: %*
+1	windowClass.new
+1	amongus.hook
+1	tabClass.new
+1	section%*
+1	Toggle
+1	slider
+1	TextBox
+1	CursorPosition
+1	SelectionStart
+1	keypicker
+1	overlay
+1	colourpicker
+1	Color3
+1	ViewportSize
+1	playerCache
+1	HumanoidRootPart
+1	entityCache
+1	Weapon
+1	Timed Crate
+1	Placed
+1	airdrop
+1	Degree
+1	phosphate
+1	Body Bag
+1	Soldier
+1	LastDamaged
+1	BasePart
+1	DamageType
+1	UpperTorso
+1	PART has not been gced
+1	originalValue key was gced, but not main instance
+1	Cooldown
+1	amongus.hook enviroment error getgenv().%* -> %*
+1	BuildController
+1	DebugEnableVMMovement
+1	ViewmodelController: reload remote keys changed
+1	External Stone Gate
+1	External Stone Wall
+1	External Wooden Gate
+1	External Wooden Wall
+1	Metal Spikes
+1	Wooden Spikes
+1	Bear Trap
+1	Shotgun Turret
+1	Auto Turret
+1	debug.info
+1	debug.getstack
+1	debug.setstack
+1	debug.getupvalues
+1	debug.setupvalue
+1	debug.setconstant
+1	cloneref
+1	compareinstances
+1	Drawing
+1	Drawing.new
+1	getrawmetatable
+1	setrawmetatable
+1	newcclosure
+1	getnamecallmethod
+1	clonefunction
+1	hookfunction
+1	request
+1	base64_decode
+1	setreadonly
+1	getconnections
+1	identifyexecutor
+1	isfolder
+1	isfile
+1	makefolder
+1	readfile
+1	loadfile
+1	writefile
+1	appendfile
+1	delfile
+1	listfiles
+1	Heartbeat
+1	instant_loot: fake RunService indexed with an unexpected key
+1	force_hit: RaycastUtil not found in projectile upvalues
+1	Common Goodie Bag
+1	Large Gift
+1	Toolbar
+1	Ambient
+1	Rare Goodie Bag
+1	Recipes
+1	Wool Plant
+1	Care Package
+1	brutus
+1	Upgrade to Wood
+1	hammer
+1	You must be alive to use freecam
+1	CactusPart
+1	+evo>f
+1	mi4sHonSO
+1	Equipped
+1	npcEsp_brunoColour
+1	npcEsp_borisColour
+1	npcEsp_brutusColour
+1	npcEsp_attackHeliColour
+1	npcEsp_deerColour
+1	npcEsp_boarColour
+1	npcEsp_zombieColour
+1	auto_upgrade: hammer wheel %* not found
+1	DamageParts
+1	Monument

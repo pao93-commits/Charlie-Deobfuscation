@@ -1,0 +1,18 @@
+# v15.1 integrity report (regex rules R1-R8)
+
+| sample | family | size | entry | R1_nonblank | R2_syntax | R3_vm_structure | R4_no_banner | R5_no_header | R6_readable | R7_byte_exact | R8_vm_data | PASS |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0942aaa44553 | B | 147167 | :J | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 2b8eea00a0c5 | B | 325166 | :c | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 2f30b13fbf1b | B | 1253834 | :K | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 39d4c56b436a | A | 68975 | :K | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 432ae3a81cc0 | B | 1118053 | :O | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 7dd30bae1b4e | B | 690173 | :N | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 9140c6bb62c3 | B | 147168 | :J | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| bb669ced64ce | A | 76705 | :x | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| c12b6f718098 | B | 511272 | :J | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| cd666dfb20c0 | A | 69197 | :W | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| d555dc2d9437 | B | 690174 | :N | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| e81607b82647 | B | 438673 | :w | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+
+RESULT: 12/12 samples pass all applicable rules

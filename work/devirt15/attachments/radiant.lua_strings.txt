@@ -1,0 +1,17 @@
+# program string pool extracted from samples/attachments/radiant.lua.txt
+# 15 unique natural-text strings
+1	WY6qJ_ocbf/i]eod
+1	iga])Lt
+1	ane1Jjr$eb
+1	[urapVTwgmCiL`
+1	leqJ=ebn5
+1	a0roi:AuohvPgJJL
+1	=atNimjLAicsQ
+1	geQ&ptHa
+1	b@afhse
+1	wk1+;adogR
+1	gftkN`daqemuq(IoLB6<o
+1	Luraph Decompression Error: 
+1	 (does your environment support load/loadstring?)
+1	function
+1	Luraph

@@ -1,0 +1,6 @@
+# program string pool extracted from samples/attachments/loadstring9.txt
+# 4 unique natural-text strings
+1	Luraph Decompression Error: 
+1	 (does your environment support load/loadstring?)
+1	Luraph
+1	function

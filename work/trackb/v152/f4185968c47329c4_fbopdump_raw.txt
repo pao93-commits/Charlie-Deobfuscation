@@ -1,0 +1,1347 @@
+TAILSHAPE B
+VMT-OK entry=Ow type=function
+VM-FINISHED(noargs) ok=true ret_type=function
+BOOT-OK: entry call completed (vm finished)
+__PB 1 1 72 1
+R{n=0}
+__PB 2 2 12 1
+R{n=1|r1=t1}
+__PB 3 3 5 1
+R{n=1|r1=t1}
+__PB 4 4 52 1
+R{n=1|r1=t1}
+__PB 5 5 66 1
+R{n=1|r1=t1}
+__PB 6 5 52 1
+R{n=1|r1=t1}
+__PB 7 6 66 1
+R{n=1|r1=t1}
+__PB 8 6 12 1
+R{n=1|r1=t1}
+__PB 9 7 67 1
+R{n=1|r1=t1}
+__PB 10 8 5 1
+R{n=1|r1=t1}
+__PB 11 9 0 1
+R{n=1|r1=t1}
+__PB 12 10 68 1
+R{n=1|r1=t1|r66=9783}
+__PB 13 11 37 1
+R{n=1|r1=t1|r66=9783}
+__PB 14 9784 5 1
+R{n=1|r1=t1|r66=9783}
+__PB 15 9785 12 1
+R{n=1|r1=t1|r66=9783}
+__PB 16 9786 5 1
+R{n=1|r1=t1|r66=9783}
+__PB 17 9787 12 1
+R{n=1|r1=t1|r66=9783}
+__PB 18 9788 52 1
+R{n=1|r1=t1|r66=9783}
+__PB 19 9789 52 1
+R{n=1|r1=t1|r66=9783}
+__PB 20 9790 66 1
+R{n=1|r1=t1|r66=9783}
+__PB 21 9790 52 1
+R{n=1|r1=t1|r66=9783}
+__PB 22 9791 12 1
+R{n=1|r1=t1|r66=9783}
+__PB 23 9792 66 1
+R{n=1|r1=t1|r66=9783}
+__PB 24 9792 52 1
+R{n=1|r1=t1|r66=9783}
+__PB 25 9793 0 1
+R{n=1|r1=t1|r66=9783}
+__PB 26 9794 68 1
+R{n=1|r1=t1|r66=22}
+__PB 27 11 37 1
+R{n=1|r1=t1|r66=22}
+__PB 28 23 12 1
+R{n=1|r1=t1|r66=22}
+__PB 29 24 52 1
+R{n=1|r1=t1|r66=22}
+__PB 30 25 52 1
+R{n=1|r1=t1|r66=22}
+__PB 31 26 66 1
+R{n=1|r1=t1|r66=22}
+__PB 32 26 52 1
+R{n=1|r1=t1|r66=22}
+__PB 33 27 5 1
+R{n=1|r1=t1|r66=22}
+__PB 34 28 52 1
+R{n=1|r1=t1|r66=22}
+__PB 35 29 66 1
+R{n=1|r1=t1|r66=22}
+__PB 36 29 12 1
+R{n=1|r1=t1|r66=22}
+__PB 37 30 52 1
+R{n=1|r1=t1|r66=22}
+__PB 38 31 52 1
+R{n=1|r1=t1|r66=22}
+__PB 39 32 52 1
+R{n=1|r1=t1|r66=22}
+__PB 40 33 67 1
+R{n=1|r1=t1|r66=22}
+__PB 41 34 0 1
+R{n=1|r1=t1|r66=22}
+__PB 42 35 68 1
+R{n=1|r1=t1|r66=35}
+__PB 43 11 37 1
+R{n=1|r1=t1|r66=35}
+__PB 44 36 66 1
+R{n=1|r1=t1|r66=35}
+__PB 45 36 52 1
+R{n=1|r1=t1|r66=35}
+__PB 46 37 52 1
+R{n=1|r1=t1|r66=35}
+__PB 47 38 52 1
+R{n=1|r1=t1|r66=35}
+__PB 48 39 66 1
+R{n=1|r1=t1|r66=35}
+__PB 49 39 12 1
+R{n=1|r1=t1|r66=35}
+__PB 50 40 52 1
+R{n=1|r1=t1|r66=35}
+__PB 51 41 52 1
+R{n=1|r1=t1|r66=35}
+__PB 52 42 52 1
+R{n=1|r1=t1|r66=35}
+__PB 53 43 52 1
+R{n=1|r1=t1|r66=35}
+__PB 54 44 21 1
+R{n=1|r1=t1|r66=35}
+__PB 55 45 52 1
+R{n=1|r1=t1|r66=35}
+__PB 56 46 5 1
+R{n=1|r1=t1|r66=35}
+__PB 57 47 0 1
+R{n=1|r1=t1|r66=35}
+__PB 58 48 68 1
+R{n=1|r1=t1|r66=9765}
+__PB 59 11 37 1
+R{n=1|r1=t1|r66=9765}
+__PB 60 9766 66 1
+R{n=1|r1=t1|r66=9765}
+__PB 61 9766 12 1
+R{n=1|r1=t1|r66=9765}
+__PB 62 9767 5 1
+R{n=1|r1=t1|r66=9765}
+__PB 63 9768 12 1
+R{n=1|r1=t1|r66=9765}
+__PB 64 9769 5 1
+R{n=1|r1=t1|r66=9765}
+__PB 65 9770 12 1
+R{n=1|r1=t1|r66=9765}
+__PB 66 9771 21 1
+R{n=1|r1=t1|r66=9765}
+__PB 67 9772 52 1
+R{n=1|r1=t1|r66=9765}
+__PB 68 9773 66 1
+R{n=1|r1=t1|r66=9765}
+__PB 69 9773 52 1
+R{n=1|r1=t1|r66=9765}
+__PB 70 9774 12 1
+R{n=1|r1=t1|r66=9765}
+__PB 71 9775 5 1
+R{n=1|r1=t1|r66=9765}
+__PB 72 9776 5 1
+R{n=1|r1=t1|r66=9765}
+__PB 73 9777 21 1
+R{n=1|r1=t1|r66=9765}
+__PB 74 9778 21 1
+R{n=1|r1=t1|r66=9765}
+__PB 75 9779 52 1
+R{n=1|r1=t1|r66=9765}
+__PB 76 9780 55 1
+R{n=1|r1=t1|r66=9765}
+__PB 77 9781 21 1
+R{n=1|r1=t1|r66=9765}
+__PB 78 9782 0 1
+R{n=1|r1=t1|r66=9765}
+__PB 79 9783 68 1
+R{n=1|r1=t1|r66=48}
+__PB 80 11 37 1
+R{n=1|r1=t1|r66=48}
+__PB 81 49 52 1
+R{n=1|r1=t1|r66=48}
+__PB 82 50 66 1
+R{n=1|r1=t1|r66=48}
+__PB 83 50 12 1
+R{n=1|r1=t1|r66=48}
+__PB 84 51 12 1
+R{n=1|r1=t1|r66=48}
+__PB 85 52 50 1
+R{n=1|r1=t1|r66=48}
+__PB 86 53 66 1
+R{n=1|r1=t1|r57=t2|r66=48}
+__PB 87 53 0 1
+R{n=1|r1=t1|r57=t2|r66=48}
+__PB 88 54 52 1
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 89 55 12 1
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 90 56 12 1
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 91 57 12 1
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 92 58 80 1
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 93 97 80 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 94 98 80 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 95 99 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 96 100 80 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 97 101 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 98 102 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 99 103 33 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 100 103 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 101 104 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 102 105 33 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 103 105 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 104 106 52 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=48}
+__PB 105 107 49 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=85}
+__PB 106 16 35 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=85}
+__PB 107 86 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=85}
+__PB 108 87 80 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=85}
+__PB 109 88 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=85}
+__PB 110 89 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=85}
+__PB 111 90 33 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=85}
+__PB 112 90 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=85}
+__PB 113 91 4 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=85}
+__PB 114 92 33 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=85}
+__PB 115 92 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=85}
+__PB 116 93 4 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=85}
+__PB 117 94 4 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=85}
+__PB 118 95 52 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=85}
+__PB 119 96 49 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 120 16 35 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 121 59 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 122 60 33 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 123 60 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 124 61 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 125 62 4 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 126 63 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 127 64 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 128 65 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 129 66 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 130 67 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 131 68 80 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 132 69 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 133 70 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 134 71 4 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 135 72 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 136 73 52 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=58}
+__PB 137 74 49 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=74}
+__PB 138 16 35 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=74}
+__PB 139 75 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=74}
+__PB 140 76 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=74}
+__PB 141 77 4 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=74}
+__PB 142 78 33 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=74}
+__PB 143 78 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=74}
+__PB 144 79 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=74}
+__PB 145 80 4 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=74}
+__PB 146 81 33 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=74}
+__PB 147 81 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=74}
+__PB 148 82 60 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=74}
+__PB 149 83 80 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=74}
+__PB 150 84 52 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=74}
+__PB 151 85 49 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=3343}
+__PB 152 16 35 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=3343}
+__PB 153 3344 80 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=3343}
+__PB 154 3345 13 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=3343}
+__PB 155 3346 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=3343}
+__PB 156 3347 80 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=3343}
+__PB 157 3348 33 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=3343}
+__PB 158 3348 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=3343}
+__PB 159 3349 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=3343}
+__PB 160 3350 33 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=3343}
+__PB 161 3350 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=3343}
+__PB 162 3351 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=3343}
+__PB 163 3352 52 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=3343}
+__PB 164 3353 49 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 165 16 35 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 166 679 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 167 680 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 168 681 33 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 169 681 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 170 682 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 171 683 80 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 172 684 80 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 173 685 4 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 174 686 9 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 175 687 39 2
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 176 2906 60 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 177 2907 113 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 178 2908 113 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 179 2909 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 180 2910 60 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 181 2911 60 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 182 2912 60 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 183 2913 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 184 2914 60 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 185 2915 50 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 186 2915 60 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 187 2916 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 188 2917 68 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=678}
+__PB 189 2918 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 190 17 57 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 191 538 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 192 539 50 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 193 539 60 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 194 540 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 195 541 60 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 196 542 60 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 197 543 60 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 198 544 60 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 199 545 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 200 546 113 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 201 547 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 202 548 60 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 203 549 68 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=537}
+__PB 204 550 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2385}
+__PB 205 17 57 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2385}
+__PB 206 2386 50 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2385}
+__PB 207 2386 60 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2385}
+__PB 208 2387 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2385}
+__PB 209 2388 60 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2385}
+__PB 210 2389 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2385}
+__PB 211 2390 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2385}
+__PB 212 2391 91 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2385}
+__PB 213 2392 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2385}
+__PB 214 3026 68 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2385}
+__PB 215 3027 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2279}
+__PB 216 17 57 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2279}
+__PB 217 2280 23 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2279}
+__PB 218 2281 50 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2279}
+__PB 219 2281 91 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2279}
+__PB 220 2282 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2279}
+__PB 221 5745 68 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2279}
+__PB 222 5746 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=8858}
+__PB 223 17 57 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=8858}
+__PB 224 8859 68 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=8858}
+__PB 225 8860 50 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=3027}
+__PB 226 8860 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=3027}
+__PB 227 17 57 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=3027}
+__PB 228 3028 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=3027}
+__PB 229 3029 91 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=3027}
+__PB 230 3030 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=3027}
+__PB 231 9764 68 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=3027}
+__PB 232 9765 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=7337}
+__PB 233 17 57 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=7337}
+__PB 234 7338 91 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=7337}
+__PB 235 7339 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=7337}
+__PB 236 2312 68 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=7337}
+__PB 237 2313 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=6994}
+__PB 238 17 57 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=6994}
+__PB 239 6995 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=6994}
+__PB 240 6996 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=6994}
+__PB 241 6997 91 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=6994}
+__PB 242 6998 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=6994}
+__PB 243 2248 68 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=6994}
+__PB 244 2249 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2249}
+__PB 245 17 57 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2249}
+__PB 246 2250 91 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2249}
+__PB 247 2251 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2249}
+__PB 248 3125 68 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=2249}
+__PB 249 3126 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=870}
+__PB 250 17 57 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=870}
+__PB 251 871 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=870}
+__PB 252 872 144 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=870}
+__PB 253 873 91 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=870}
+__PB 254 3007 27 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=870}
+__PB 255 3008 27 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=870}
+__PB 256 3009 91 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=870}
+__PB 257 3010 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=870}
+__PB 258 1781 68 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=870}
+__PB 259 1782 43 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=1093}
+__PB 260 17 57 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=1093}
+__PB 261 1094 72 3
+R{n=1|r1=t1|r57=t2|r61=2|r66=1093}
+__PB 262 1095 145 3
+R{n=2|r1=t1|r2=228174871|r57=t2|r61=2|r66=1093}
+__PB 263 1096 87 3
+R{n=2|r1=t1|r2=228174871|r57=t2|r61=2|r66=1093}
+__PB 264 1097 27 3
+R{n=2|r1=t1|r2=228174871|r57=t2|r61=2|r66=1093}
+__PB 265 1098 68 3
+R{n=2|r1=t1|r2=228174871|r57=t2|r61=2|r66=1093}
+__PB 266 1099 43 3
+R{n=2|r1=t1|r2=228174871|r57=t2|r61=2|r66=1099}
+__PB 267 17 57 3
+R{n=2|r1=t1|r2=228174871|r57=t2|r61=2|r66=1099}
+__PB 268 1100 134 3
+R{n=2|r1=t1|r2=228174871|r57=t2|r61=2|r66=1099}
+PROG-RUN ok=false err=[string "deob_deferred"]:101: attempt to index nil with 'cancel'
+== POSTSTOP opdump ==
+__OP 1 1 U=72 (number) j=1 (number) p=0 (number) s=1 (number) R=s8:userdata (string) K=nil (ERR) u=s8:userdata (string) c=4108126448 (number) __REG=t1 (table)
+__OP 1 2 U=12 (number) j=29 (number) p=101 (number) s=97 (number) R=1 (number) K=s3:new (string) u=3515703041 (number) c=4 (number) __REG=228174871 (number)
+__OP 1 3 U=30 (number) j=203 (number) p=207 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=s3:Min (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 4 U=52 (number) j=0 (number) p=52 (number) s=99 (number) R=s10:Destroying (string) K=s3:[C] (string) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 5 U=52 (number) j=0 (number) p=49 (number) s=92 (number) R=-7 (number) K=0.5 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 5 U=52 (number) j=0 (number) p=49 (number) s=92 (number) R=-7 (number) K=0.5 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 6 U=12 (number) j=32 (number) p=8 (number) s=100 (number) R=s4:char (string) K=s4:byte (string) u=3701704763 (number) c=4 (number) __REG=nil? (nil)
+__OP 1 6 U=12 (number) j=32 (number) p=8 (number) s=100 (number) R=s4:char (string) K=s4:byte (string) u=3701704763 (number) c=4 (number) __REG=nil? (nil)
+__OP 1 7 U=30 (number) j=396196384 (number) p=22 (number) s=9772 (number) R=nil (ERR) K=537727585 (number) u=nil (ERR) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 8 U=30 (number) j=203 (number) p=207 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=s3:Min (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 9 U=0 (number) j=0 (number) p=66 (number) s=9783 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 1 10 U=68 (number) j=0 (number) p=0 (number) s=10 (number) R=3200171710 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 11 U=37 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=false (boolean) __REG=nil? (nil)
+__OP 1 9784 U=30 (number) j=203 (number) p=207 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=s3:Min (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 9785 U=12 (number) j=20 (number) p=49 (number) s=102 (number) R=s17:GetTangentOnCurve (string) K=0.5 (number) u=s0: (string) c=4 (number) __REG=nil? (nil)
+__OP 1 9786 U=30 (number) j=203 (number) p=207 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=s3:Min (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 9787 U=12 (number) j=25 (number) p=27 (number) s=104 (number) R=s7:FuzzyEq (string) K=s7:__index (string) u=s7:Destroy (string) c=4 (number) __REG=nil? (nil)
+__OP 1 9788 U=52 (number) j=0 (number) p=28 (number) s=85 (number) R=s1:X (string) K=0.0625 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 9789 U=52 (number) j=0 (number) p=61 (number) s=106 (number) R=s6:create (string) K=3228644090 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 9790 U=52 (number) j=0 (number) p=65 (number) s=87 (number) R=0 (number) K=2147483647 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 9790 U=52 (number) j=0 (number) p=65 (number) s=87 (number) R=0 (number) K=2147483647 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 9791 U=12 (number) j=15 (number) p=55 (number) s=107 (number) R=s4:Unit (string) K=s6:string (string) u=4059689328 (number) c=4 (number) __REG=nil? (nil)
+__OP 1 9792 U=52 (number) j=0 (number) p=71 (number) s=109 (number) R=s4:wait (string) K=s8:IsClient (string) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 9792 U=52 (number) j=0 (number) p=71 (number) s=109 (number) R=s4:wait (string) K=s8:IsClient (string) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 9793 U=0 (number) j=0 (number) p=66 (number) s=22 (number) R=537727585 (number) K=2588690945 (number) u=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 1 9794 U=68 (number) j=0 (number) p=0 (number) s=10 (number) R=3200171710 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 11 U=37 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=false (boolean) __REG=nil? (nil)
+__OP 1 23 U=12 (number) j=8 (number) p=84 (number) s=111 (number) R=2 (number) K=s12:FromNormalId (string) u=s4:byte (string) c=4 (number) __REG=nil? (nil)
+__OP 1 24 U=52 (number) j=0 (number) p=62 (number) s=65 (number) R=2147483647 (number) K=s10:GetService (string) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 25 U=52 (number) j=0 (number) p=29 (number) s=113 (number) R=s8:NormalId (string) K=3515703041 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 26 U=52 (number) j=0 (number) p=122 (number) s=115 (number) R=s8:IsStudio (string) K=4126537205 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 26 U=52 (number) j=0 (number) p=122 (number) s=115 (number) R=s8:IsStudio (string) K=4126537205 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 27 U=30 (number) j=203 (number) p=207 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=s3:Min (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 28 U=52 (number) j=0 (number) p=16 (number) s=67 (number) R=s10:Disconnect (string) K=s8:EnumType (string) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 29 U=12 (number) j=40 (number) p=14 (number) s=116 (number) R=nil (ERR) K=s8:GetAsync (string) u=4294967296 (number) c=4 (number) __REG=nil? (nil)
+__OP 1 29 U=12 (number) j=40 (number) p=14 (number) s=116 (number) R=nil (ERR) K=s8:GetAsync (string) u=4294967296 (number) c=4 (number) __REG=nil? (nil)
+__OP 1 30 U=52 (number) j=0 (number) p=71 (number) s=84 (number) R=s12:FromNormalId (string) K=s8:IsClient (string) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 31 U=52 (number) j=0 (number) p=10 (number) s=118 (number) R=s3:IsA (string) K=3200171710 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 32 U=52 (number) j=0 (number) p=25 (number) s=58 (number) R=nil (ERR) K=s7:Destroy (string) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 33 U=30 (number) j=80104991 (number) p=35 (number) s=9748 (number) R=nil (ERR) K=s11:NextInteger (string) u=nil (ERR) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 34 U=0 (number) j=0 (number) p=66 (number) s=35 (number) R=s11:NextInteger (string) K=2588690945 (number) u=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 1 35 U=68 (number) j=0 (number) p=0 (number) s=10 (number) R=3200171710 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 11 U=37 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=false (boolean) __REG=nil? (nil)
+__OP 1 36 U=52 (number) j=0 (number) p=11 (number) s=76 (number) R=s9:suspended (string) K=1897349700 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 36 U=52 (number) j=0 (number) p=11 (number) s=76 (number) R=s9:suspended (string) K=1897349700 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 37 U=52 (number) j=0 (number) p=70 (number) s=94 (number) R=s3:<I4 (string) K=s6:cancel (string) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 38 U=52 (number) j=0 (number) p=72 (number) s=93 (number) R=s1:Y (string) K=4108126448 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 39 U=12 (number) j=30 (number) p=39 (number) s=95 (number) R=0 (number) K=s4:utf8 (string) u=2147483648 (number) c=4 (number) __REG=nil? (nil)
+__OP 1 39 U=12 (number) j=30 (number) p=39 (number) s=95 (number) R=0 (number) K=s4:utf8 (string) u=2147483648 (number) c=4 (number) __REG=nil? (nil)
+__OP 1 40 U=52 (number) j=0 (number) p=45 (number) s=53 (number) R=4 (number) K=s9:PostAsync (string) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 41 U=52 (number) j=0 (number) p=32 (number) s=55 (number) R=s6:string (string) K=3701704763 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 42 U=52 (number) j=0 (number) p=13 (number) s=54 (number) R=7403097 (number) K=2492765332 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 43 U=52 (number) j=0 (number) p=121 (number) s=119 (number) R=s5:delay (string) K=-3 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 44 U=30 (number) j=45 (number) p=67 (number) s=162 (number) R=2635309974 (number) K=s10:Disconnect (string) u=s9:PostAsync (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 45 U=52 (number) j=0 (number) p=12 (number) s=52 (number) R=s3:[C] (string) K=4 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 46 U=30 (number) j=203 (number) p=207 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=s3:Min (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 47 U=0 (number) j=0 (number) p=66 (number) s=9765 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 1 48 U=68 (number) j=0 (number) p=0 (number) s=10 (number) R=3200171710 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 11 U=37 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=false (boolean) __REG=nil? (nil)
+__OP 1 9766 U=12 (number) j=68 (number) p=32 (number) s=120 (number) R=s13:StarterPlayer (string) K=3701704763 (number) u=s6:Folder (string) c=4 (number) __REG=nil? (nil)
+__OP 1 9766 U=12 (number) j=68 (number) p=32 (number) s=120 (number) R=s13:StarterPlayer (string) K=3701704763 (number) u=s6:Folder (string) c=4 (number) __REG=nil? (nil)
+__OP 1 9767 U=30 (number) j=203 (number) p=207 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=s3:Min (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 9768 U=12 (number) j=83 (number) p=40 (number) s=122 (number) R=4126537205 (number) K=4294967296 (number) u=s3:>I4 (string) c=4 (number) __REG=nil? (nil)
+__OP 1 9769 U=30 (number) j=203 (number) p=207 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=s3:Min (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 9770 U=12 (number) j=4 (number) p=49 (number) s=124 (number) R=s7:Shuffle (string) K=0.5 (number) u=s6:vector (string) c=4 (number) __REG=nil? (nil)
+__OP 1 9771 U=30 (number) j=45 (number) p=67 (number) s=162 (number) R=2635309974 (number) K=s10:Disconnect (string) u=s9:PostAsync (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 9772 U=52 (number) j=0 (number) p=50 (number) s=126 (number) R=s6:Parent (string) K=-1 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 9773 U=52 (number) j=0 (number) p=13 (number) s=71 (number) R=s8:IsClient (string) K=2492765332 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 9773 U=52 (number) j=0 (number) p=13 (number) s=71 (number) R=s8:IsClient (string) K=2492765332 (number) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 9774 U=12 (number) j=6 (number) p=33 (number) s=127 (number) R=572662306 (number) K=s5:Clone (string) u=true (boolean) c=4 (number) __REG=nil? (nil)
+__OP 1 9775 U=30 (number) j=203 (number) p=207 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=s3:Min (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 9776 U=30 (number) j=203 (number) p=207 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=s3:Min (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 9777 U=30 (number) j=45 (number) p=67 (number) s=162 (number) R=2635309974 (number) K=s10:Disconnect (string) u=s9:PostAsync (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 9778 U=30 (number) j=45 (number) p=67 (number) s=162 (number) R=2635309974 (number) K=s10:Disconnect (string) u=s9:PostAsync (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 9779 U=52 (number) j=0 (number) p=70 (number) s=83 (number) R=s3:>I4 (string) K=s6:cancel (string) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 9780 U=30 (number) j=232217242 (number) p=48 (number) s=9717 (number) R=nil (ERR) K=2147483647 (number) u=nil (ERR) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 9781 U=30 (number) j=45 (number) p=67 (number) s=162 (number) R=2635309974 (number) K=s10:Disconnect (string) u=s9:PostAsync (string) c=2147483648 (number) __REG=nil? (nil)
+__OP 1 9782 U=0 (number) j=0 (number) p=66 (number) s=48 (number) R=2147483647 (number) K=2588690945 (number) u=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 1 9783 U=68 (number) j=0 (number) p=0 (number) s=10 (number) R=3200171710 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 11 U=37 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=false (boolean) __REG=nil? (nil)
+__OP 1 49 U=52 (number) j=0 (number) p=27 (number) s=82 (number) R=619500967 (number) K=s7:__index (string) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 50 U=12 (number) j=23 (number) p=90 (number) s=129 (number) R=s5:close (string) K=s2:>f (string) u=s5:table (string) c=4 (number) __REG=nil? (nil)
+__OP 1 50 U=12 (number) j=23 (number) p=90 (number) s=129 (number) R=s5:close (string) K=s2:>f (string) u=s5:table (string) c=4 (number) __REG=nil? (nil)
+__OP 1 51 U=12 (number) j=62 (number) p=74 (number) s=131 (number) R=nil (ERR) K=-1 (number) u=s10:GetService (string) c=4 (number) __REG=nil? (nil)
+__OP 1 52 U=50 (number) j=57 (number) p=58 (number) s=57 (number) R=4114419472 (number) K=nil (ERR) u=4114419472 (number) c=-1 (number) __REG=nil? (nil)
+__OP 1 53 U=0 (number) j=0 (number) p=61 (number) s=2 (number) R=3917571401 (number) K=3228644090 (number) u=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 1 53 U=0 (number) j=0 (number) p=61 (number) s=2 (number) R=3917571401 (number) K=3228644090 (number) u=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 1 54 U=52 (number) j=0 (number) p=35 (number) s=26 (number) R=-2 (number) K=s11:NextInteger (string) u=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 1 55 U=12 (number) j=4 (number) p=31 (number) s=2 (number) R=3917571401 (number) K=s26:GetTangentOnCurveArcLength (string) u=s6:vector (string) c=4 (number) __REG=nil? (nil)
+__OP 1 56 U=12 (number) j=68 (number) p=89 (number) s=4 (number) R=s6:vector (string) K=s6:Random (string) u=s6:Folder (string) c=4 (number) __REG=nil? (nil)
+__OP 1 57 U=12 (number) j=22 (number) p=18 (number) s=6 (number) R=true (boolean) K=s8:IsServer (string) u=537727585 (number) c=4 (number) __REG=t2 (table)
+__OP 1 58 U=80 (number) j=211 (number) p=96 (number) s=0 (number) R=nil (ERR) K=s23:The metatable is locked (string) u=0.28669052010447371 (number) c=s1:J (string) __REG=nil? (nil)
+__OP 1 97 U=183 (number) j=23 (number) p=54 (number) s=216 (number) R=s7:Vector2 (string) K=7403097 (number) u=s5:table (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 1 98 U=183 (number) j=23 (number) p=54 (number) s=216 (number) R=s7:Vector2 (string) K=7403097 (number) u=s5:table (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 1 99 U=8 (number) j=63 (number) p=9 (number) s=72 (number) R=4108126448 (number) K=s14:NextUnitVector (string) u=s16:SetControlPoints (string) c=s4:byte (string) __REG=nil? (nil)
+__OP 1 100 U=183 (number) j=23 (number) p=54 (number) s=216 (number) R=s7:Vector2 (string) K=7403097 (number) u=s5:table (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 1 101 U=10 (number) j=36 (number) p=9 (number) s=60 (number) R=s1:f (string) K=s14:NextUnitVector (string) u=-4 (number) c=3200171710 (number) __REG=nil? (nil)
+__OP 1 102 U=12 (number) j=51 (number) p=9 (number) s=24 (number) R=2 (number) K=s14:NextUnitVector (string) u=s8:Instance (string) c=4 (number) __REG=nil? (nil)
+__OP 1 103 U=14 (number) j=38 (number) p=9 (number) s=73 (number) R=s11:GetChildren (string) K=s14:NextUnitVector (string) u=255 (number) c=s8:GetAsync (string) __REG=nil? (nil)
+__OP 1 103 U=14 (number) j=38 (number) p=9 (number) s=73 (number) R=s11:GetChildren (string) K=s14:NextUnitVector (string) u=255 (number) c=s8:GetAsync (string) __REG=nil? (nil)
+__OP 1 104 U=17 (number) j=90 (number) p=9 (number) s=91 (number) R=4059689327 (number) K=s14:NextUnitVector (string) u=s2:>f (string) c=s9:FromValue (string) __REG=nil? (nil)
+__OP 1 105 U=19 (number) j=90 (number) p=9 (number) s=64 (number) R=s1:Z (string) K=s14:NextUnitVector (string) u=s2:>f (string) c=32 (number) __REG=nil? (nil)
+__OP 1 105 U=19 (number) j=90 (number) p=9 (number) s=64 (number) R=s1:Z (string) K=s14:NextUnitVector (string) u=s2:>f (string) c=32 (number) __REG=nil? (nil)
+__OP 1 106 U=85 (number) j=66 (number) p=52 (number) s=0 (number) R=nil (ERR) K=s3:[C] (string) u=2588690945 (number) c=s1:X (string) __REG=nil? (nil)
+__OP 1 107 U=15 (number) j=0 (number) p=49 (number) s=0 (number) R=nil (ERR) K=0.5 (number) u=nil (ERR) c=4059689328 (number) __REG=nil? (nil)
+__OP 1 16 U=0 (number) j=0 (number) p=35 (number) s=66 (number) R=2588690945 (number) K=s11:NextInteger (string) u=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 1 86 U=21 (number) j=36 (number) p=9 (number) s=27 (number) R=s7:__index (string) K=s14:NextUnitVector (string) u=-4 (number) c=s2:<f (string) __REG=nil? (nil)
+__OP 1 87 U=183 (number) j=23 (number) p=54 (number) s=216 (number) R=s7:Vector2 (string) K=7403097 (number) u=s5:table (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 1 88 U=23 (number) j=56 (number) p=9 (number) s=49 (number) R=0.5 (number) K=s14:NextUnitVector (string) u=2189591170 (number) c=s5:table (string) __REG=nil? (nil)
+__OP 1 89 U=59 (number) j=0 (number) p=13 (number) s=25 (number) R=s7:Destroy (string) K=2492765332 (number) u=nil (ERR) c=4294967295 (number) __REG=nil? (nil)
+__OP 1 90 U=27 (number) j=32 (number) p=9 (number) s=45 (number) R=s9:PostAsync (string) K=s14:NextUnitVector (string) u=3701704763 (number) c=s7:__index (string) __REG=nil? (nil)
+__OP 1 90 U=27 (number) j=32 (number) p=9 (number) s=45 (number) R=s9:PostAsync (string) K=s14:NextUnitVector (string) u=3701704763 (number) c=s7:__index (string) __REG=nil? (nil)
+__OP 1 91 U=247 (number) j=150 (number) p=54 (number) s=52 (number) R=s3:[C] (string) K=7403097 (number) u=s8:tonumber (string) c=t3 (table) __REG=nil? (nil)
+__OP 1 92 U=90 (number) j=0 (number) p=13 (number) s=29 (number) R=3515703041 (number) K=2492765332 (number) u=nil (ERR) c=s2:>f (string) __REG=nil? (nil)
+__OP 1 92 U=90 (number) j=0 (number) p=13 (number) s=29 (number) R=3515703041 (number) K=2492765332 (number) u=nil (ERR) c=s2:>f (string) __REG=nil? (nil)
+__OP 1 93 U=247 (number) j=150 (number) p=54 (number) s=52 (number) R=s3:[C] (string) K=7403097 (number) u=s8:tonumber (string) c=t4 (table) __REG=nil? (nil)
+__OP 1 94 U=247 (number) j=150 (number) p=54 (number) s=52 (number) R=s3:[C] (string) K=7403097 (number) u=s8:tonumber (string) c=t5 (table) __REG=nil? (nil)
+__OP 1 95 U=58 (number) j=66 (number) p=52 (number) s=0 (number) R=nil (ERR) K=s3:[C] (string) u=2588690945 (number) c=nil (ERR) __REG=nil? (nil)
+__OP 1 96 U=15 (number) j=0 (number) p=49 (number) s=0 (number) R=nil (ERR) K=0.5 (number) u=nil (ERR) c=4059689328 (number) __REG=nil? (nil)
+__OP 1 16 U=0 (number) j=0 (number) p=35 (number) s=66 (number) R=2588690945 (number) K=s11:NextInteger (string) u=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 1 59 U=59 (number) j=78 (number) p=9 (number) s=49 (number) R=0.5 (number) K=s14:NextUnitVector (string) u=s8:function (string) c=4294967295 (number) __REG=nil? (nil)
+__OP 1 60 U=68 (number) j=0 (number) p=13 (number) s=16 (number) R=s8:EnumType (string) K=2492765332 (number) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 60 U=68 (number) j=0 (number) p=13 (number) s=16 (number) R=s8:EnumType (string) K=2492765332 (number) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 61 U=33 (number) j=0 (number) p=13 (number) s=77 (number) R=1397969747 (number) K=2492765332 (number) u=nil (ERR) c=s5:Clone (string) __REG=2 (number)
+__OP 1 62 U=247 (number) j=150 (number) p=54 (number) s=52 (number) R=s3:[C] (string) K=7403097 (number) u=s8:tonumber (string) c=t6 (table) __REG=nil? (nil)
+__OP 1 63 U=56 (number) j=0 (number) p=13 (number) s=63 (number) R=s16:SetControlPoints (string) K=2492765332 (number) u=nil (ERR) c=2189591170 (number) __REG=nil? (nil)
+__OP 1 64 U=34 (number) j=0 (number) p=13 (number) s=133 (number) R=2154967927 (number) K=2492765332 (number) u=nil (ERR) c=s5:Scale (string) __REG=nil? (nil)
+__OP 1 65 U=69 (number) j=0 (number) p=13 (number) s=74 (number) R=-1 (number) K=2492765332 (number) u=nil (ERR) c=s4:Name (string) __REG=nil? (nil)
+__OP 1 66 U=69 (number) j=0 (number) p=13 (number) s=78 (number) R=s8:function (string) K=2492765332 (number) u=nil (ERR) c=s4:Name (string) __REG=1099 (number)
+__OP 1 67 U=33 (number) j=0 (number) p=13 (number) s=86 (number) R=s4:Axis (string) K=2492765332 (number) u=nil (ERR) c=s5:Clone (string) __REG=nil? (nil)
+__OP 1 68 U=183 (number) j=23 (number) p=54 (number) s=216 (number) R=s7:Vector2 (string) K=7403097 (number) u=s5:table (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 1 69 U=72 (number) j=0 (number) p=13 (number) s=62 (number) R=s10:GetService (string) K=2492765332 (number) u=nil (ERR) c=4108126448 (number) __REG=nil? (nil)
+__OP 1 70 U=44 (number) j=0 (number) p=13 (number) s=81 (number) R=s8:FromName (string) K=2492765332 (number) u=nil (ERR) c=t7 (table) __REG=nil? (nil)
+__OP 1 71 U=247 (number) j=150 (number) p=54 (number) s=52 (number) R=s3:[C] (string) K=7403097 (number) u=s8:tonumber (string) c=t8 (table) __REG=nil? (nil)
+__OP 1 72 U=91 (number) j=0 (number) p=13 (number) s=56 (number) R=2189591170 (number) K=2492765332 (number) u=nil (ERR) c=4059689327 (number) __REG=nil? (nil)
+__OP 1 73 U=74 (number) j=66 (number) p=52 (number) s=0 (number) R=nil (ERR) K=s3:[C] (string) u=2588690945 (number) c=-1 (number) __REG=nil? (nil)
+__OP 1 74 U=15 (number) j=0 (number) p=49 (number) s=0 (number) R=nil (ERR) K=0.5 (number) u=nil (ERR) c=4059689328 (number) __REG=nil? (nil)
+__OP 1 16 U=0 (number) j=0 (number) p=35 (number) s=66 (number) R=2588690945 (number) K=s11:NextInteger (string) u=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 1 75 U=36 (number) j=0 (number) p=13 (number) s=80 (number) R=s1:J (string) K=2492765332 (number) u=nil (ERR) c=-4 (number) __REG=nil? (nil)
+__OP 1 76 U=33 (number) j=0 (number) p=13 (number) s=75 (number) R=s8:FromAxis (string) K=2492765332 (number) u=nil (ERR) c=s5:Clone (string) __REG=nil? (nil)
+__OP 1 77 U=247 (number) j=150 (number) p=54 (number) s=52 (number) R=s3:[C] (string) K=7403097 (number) u=s8:tonumber (string) c=t9 (table) __REG=nil? (nil)
+__OP 1 78 U=32 (number) j=0 (number) p=13 (number) s=73 (number) R=s11:GetChildren (string) K=2492765332 (number) u=nil (ERR) c=3701704763 (number) __REG=nil? (nil)
+__OP 1 78 U=32 (number) j=0 (number) p=13 (number) s=73 (number) R=s11:GetChildren (string) K=2492765332 (number) u=nil (ERR) c=3701704763 (number) __REG=nil? (nil)
+__OP 1 79 U=32 (number) j=0 (number) p=13 (number) s=70 (number) R=s6:cancel (string) K=2492765332 (number) u=nil (ERR) c=3701704763 (number) __REG=nil? (nil)
+__OP 1 80 U=247 (number) j=150 (number) p=54 (number) s=52 (number) R=s3:[C] (string) K=7403097 (number) u=s8:tonumber (string) c=t10 (table) __REG=nil? (nil)
+__OP 1 81 U=68 (number) j=36 (number) p=9 (number) s=90 (number) R=s2:>f (string) K=s14:NextUnitVector (string) u=-4 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 81 U=68 (number) j=36 (number) p=9 (number) s=90 (number) R=s2:>f (string) K=s14:NextUnitVector (string) u=-4 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 82 U=9658 (number) j=64855442 (number) p=54 (number) s=107 (number) R=s4:Unit (string) K=7403097 (number) u=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 1 83 U=183 (number) j=23 (number) p=54 (number) s=216 (number) R=s7:Vector2 (string) K=7403097 (number) u=s5:table (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 1 84 U=3343 (number) j=66 (number) p=52 (number) s=0 (number) R=nil (ERR) K=s3:[C] (string) u=2588690945 (number) c=nil (ERR) __REG=nil? (nil)
+__OP 1 85 U=15 (number) j=0 (number) p=49 (number) s=0 (number) R=nil (ERR) K=0.5 (number) u=nil (ERR) c=4059689328 (number) __REG=nil? (nil)
+__OP 1 16 U=0 (number) j=0 (number) p=35 (number) s=66 (number) R=2588690945 (number) K=s11:NextInteger (string) u=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 1 3344 U=183 (number) j=23 (number) p=54 (number) s=216 (number) R=s7:Vector2 (string) K=7403097 (number) u=s5:table (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 1 3345 U=37 (number) j=0 (number) p=13 (number) s=91 (number) R=4059689327 (number) K=2492765332 (number) u=nil (ERR) c=false (boolean) __REG=nil? (nil)
+__OP 1 3346 U=89 (number) j=50 (number) p=9 (number) s=39 (number) R=s4:utf8 (string) K=s14:NextUnitVector (string) u=-1 (number) c=s6:Random (string) __REG=nil? (nil)
+__OP 1 3347 U=183 (number) j=23 (number) p=54 (number) s=216 (number) R=s7:Vector2 (string) K=7403097 (number) u=s5:table (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 1 3348 U=134 (number) j=46 (number) p=9 (number) s=32 (number) R=3701704763 (number) K=s14:NextUnitVector (string) u=s5:defer (string) c=s5:slnaf (string) __REG=nil? (nil)
+__OP 1 3348 U=134 (number) j=46 (number) p=9 (number) s=32 (number) R=3701704763 (number) K=s14:NextUnitVector (string) u=s5:defer (string) c=s5:slnaf (string) __REG=nil? (nil)
+__OP 1 3349 U=137 (number) j=48 (number) p=9 (number) s=42 (number) R=297964905 (number) K=s14:NextUnitVector (string) u=2147483647 (number) c=0.3333333432674408 (number) __REG=nil? (nil)
+__OP 1 3350 U=139 (number) j=39 (number) p=9 (number) s=44 (number) R=t11 (table) K=s14:NextUnitVector (string) u=s4:utf8 (string) c=1717975808 (number) __REG=nil? (nil)
+__OP 1 3350 U=139 (number) j=39 (number) p=9 (number) s=44 (number) R=t11 (table) K=s14:NextUnitVector (string) u=s4:utf8 (string) c=1717975808 (number) __REG=nil? (nil)
+__OP 1 3351 U=141 (number) j=30 (number) p=9 (number) s=45 (number) R=s9:PostAsync (string) K=s14:NextUnitVector (string) u=2147483648 (number) c=nil (ERR) __REG=nil? (nil)
+__OP 1 3352 U=678 (number) j=66 (number) p=52 (number) s=0 (number) R=nil (ERR) K=s3:[C] (string) u=2588690945 (number) c=s5:match (string) __REG=nil? (nil)
+__OP 1 3353 U=15 (number) j=0 (number) p=49 (number) s=0 (number) R=nil (ERR) K=0.5 (number) u=nil (ERR) c=4059689328 (number) __REG=nil? (nil)
+__OP 1 16 U=0 (number) j=0 (number) p=35 (number) s=66 (number) R=2588690945 (number) K=s11:NextInteger (string) u=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 1 679 U=143 (number) j=37 (number) p=9 (number) s=51 (number) R=s8:Instance (string) K=s14:NextUnitVector (string) u=false (boolean) c=nil (ERR) __REG=nil? (nil)
+__OP 1 680 U=145 (number) j=46 (number) p=9 (number) s=37 (number) R=false (boolean) K=s14:NextUnitVector (string) u=s5:defer (string) c=s5:pcall (string) __REG=nil? (nil)
+__OP 1 681 U=147 (number) j=42 (number) p=9 (number) s=35 (number) R=s11:NextInteger (string) K=s14:NextUnitVector (string) u=297964905 (number) c=s54:input.lua:161: attempt to get length of a thread value (string) __REG=nil? (nil)
+__OP 1 681 U=147 (number) j=42 (number) p=9 (number) s=35 (number) R=s11:NextInteger (string) K=s14:NextUnitVector (string) u=297964905 (number) c=s54:input.lua:161: attempt to get length of a thread value (string) __REG=nil? (nil)
+__OP 1 682 U=149 (number) j=64 (number) p=9 (number) s=37 (number) R=false (boolean) K=s14:NextUnitVector (string) u=s1:Z (string) c=s4:find (string) __REG=nil? (nil)
+__OP 1 683 U=183 (number) j=23 (number) p=54 (number) s=216 (number) R=s7:Vector2 (string) K=7403097 (number) u=s5:table (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 1 684 U=183 (number) j=23 (number) p=54 (number) s=216 (number) R=s7:Vector2 (string) K=7403097 (number) u=s5:table (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 1 685 U=247 (number) j=150 (number) p=54 (number) s=52 (number) R=s3:[C] (string) K=7403097 (number) u=s8:tonumber (string) c=t12 (table) __REG=nil? (nil)
+__OP 1 686 U=151 (number) j=34 (number) p=9 (number) s=45 (number) R=s9:PostAsync (string) K=s14:NextUnitVector (string) u=s5:Scale (string) c=nil (ERR) __REG=nil? (nil)
+__OP 1 687 U=67 (number) j=2905 (number) p=39 (number) s=0 (number) R=nil (ERR) K=s4:utf8 (string) u=nil (ERR) c=s10:Disconnect (string) __REG=nil? (nil)
+__OP 1 2906 U=60 (number) j=32 (number) p=153 (number) s=45 (number) R=s9:PostAsync (string) K=3260800024 (number) u=3701704763 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 1 2907 U=113 (number) j=48 (number) p=0 (number) s=72 (number) R=4108126448 (number) K=nil (ERR) u=2147483647 (number) c=s8:NormalId (string) __REG=nil? (nil)
+__OP 1 2908 U=113 (number) j=35 (number) p=0 (number) s=64 (number) R=s1:Z (string) K=nil (ERR) u=s11:NextInteger (string) c=s8:NormalId (string) __REG=nil? (nil)
+__OP 1 2909 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 2910 U=60 (number) j=43 (number) p=155 (number) s=48 (number) R=2147483647 (number) K=s4:bnot (string) u=s5:spawn (string) c=s1:f (string) __REG=nil? (nil)
+__OP 1 2911 U=60 (number) j=49 (number) p=157 (number) s=4 (number) R=s6:vector (string) K=nil (ERR) u=0.5 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 1 2912 U=60 (number) j=5 (number) p=159 (number) s=6 (number) R=true (boolean) K=s18:fromEulerAnglesXYZ (string) u=s4:Enum (string) c=s1:f (string) __REG=nil? (nil)
+__OP 1 2913 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 2914 U=60 (number) j=7 (number) p=161 (number) s=8 (number) R=s4:byte (string) K=t13 (table) u=0.125 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 1 2915 U=60 (number) j=9 (number) p=163 (number) s=10 (number) R=3200171710 (number) K=2087552847 (number) u=s14:NextUnitVector (string) c=s1:f (string) __REG=nil? (nil)
+__OP 1 2915 U=60 (number) j=9 (number) p=163 (number) s=10 (number) R=3200171710 (number) K=2087552847 (number) u=s14:NextUnitVector (string) c=s1:f (string) __REG=nil? (nil)
+__OP 1 2916 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 2917 U=68 (number) j=537 (number) p=0 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 2918 U=43 (number) j=16 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=s8:EnumType (string) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 17 U=57 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 1 538 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 539 U=60 (number) j=11 (number) p=165 (number) s=12 (number) R=4 (number) K=1301143064 (number) u=1897349700 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 1 539 U=60 (number) j=11 (number) p=165 (number) s=12 (number) R=4 (number) K=1301143064 (number) u=1897349700 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 1 540 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 541 U=60 (number) j=13 (number) p=167 (number) s=14 (number) R=s8:GetAsync (string) K=nil (ERR) u=2492765332 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 1 542 U=60 (number) j=15 (number) p=169 (number) s=17 (number) R=s9:FromValue (string) K=2435380402 (number) u=4059689328 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 1 543 U=60 (number) j=18 (number) p=171 (number) s=19 (number) R=32 (number) K=t14 (table) u=s8:IsServer (string) c=s1:f (string) __REG=nil? (nil)
+__OP 1 544 U=60 (number) j=20 (number) p=173 (number) s=21 (number) R=s2:<f (string) K=2023403774 (number) u=s0: (string) c=s1:f (string) __REG=nil? (nil)
+__OP 1 545 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 546 U=113 (number) j=22 (number) p=0 (number) s=88 (number) R=s9:Connected (string) K=nil (ERR) u=537727585 (number) c=s8:NormalId (string) __REG=nil? (nil)
+__OP 1 547 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 548 U=60 (number) j=23 (number) p=175 (number) s=24 (number) R=2 (number) K=t15 (table) u=s5:table (string) c=s1:f (string) __REG=nil? (nil)
+__OP 1 549 U=68 (number) j=2385 (number) p=0 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 550 U=43 (number) j=16 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=s8:EnumType (string) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 17 U=57 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 1 2386 U=60 (number) j=25 (number) p=177 (number) s=27 (number) R=s7:__index (string) K=s1:a (string) u=s7:Destroy (string) c=s1:f (string) __REG=nil? (nil)
+__OP 1 2386 U=60 (number) j=25 (number) p=177 (number) s=27 (number) R=s7:__index (string) K=s1:a (string) u=s7:Destroy (string) c=s1:f (string) __REG=nil? (nil)
+__OP 1 2387 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 2388 U=60 (number) j=28 (number) p=179 (number) s=29 (number) R=3515703041 (number) K=0.8888888955116272 (number) u=0.0625 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 1 2389 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 2390 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 2391 U=91 (number) j=4017 (number) p=137 (number) s=61 (number) R=3228644090 (number) K=0.3333333432674408 (number) u=nil (ERR) c=4059689327 (number) __REG=nil? (nil)
+__OP 1 2392 U=43 (number) j=3025 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 3026 U=68 (number) j=2279 (number) p=0 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 3027 U=43 (number) j=16 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=s8:EnumType (string) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 17 U=57 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 1 2280 U=54 (number) j=252524727 (number) p=8858 (number) s=2 (number) R=3917571401 (number) K=nil (ERR) u=nil (ERR) c=7403097 (number) __REG=nil? (nil)
+__OP 1 2281 U=91 (number) j=1598 (number) p=68 (number) s=61 (number) R=3228644090 (number) K=s6:Folder (string) u=nil (ERR) c=4059689327 (number) __REG=nil? (nil)
+__OP 1 2281 U=91 (number) j=1598 (number) p=68 (number) s=61 (number) R=3228644090 (number) K=s6:Folder (string) u=nil (ERR) c=4059689327 (number) __REG=nil? (nil)
+__OP 1 2282 U=43 (number) j=5744 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 5745 U=68 (number) j=8858 (number) p=0 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 5746 U=43 (number) j=16 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=s8:EnumType (string) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 17 U=57 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 1 8859 U=68 (number) j=3027 (number) p=0 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 8860 U=43 (number) j=16 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=s8:EnumType (string) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 8860 U=43 (number) j=16 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=s8:EnumType (string) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 17 U=57 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 1 3028 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 3029 U=91 (number) j=1065 (number) p=33 (number) s=61 (number) R=3228644090 (number) K=s5:Clone (string) u=nil (ERR) c=4059689327 (number) __REG=nil? (nil)
+__OP 1 3030 U=43 (number) j=9763 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 9764 U=68 (number) j=7337 (number) p=0 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 9765 U=43 (number) j=16 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=s8:EnumType (string) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 17 U=57 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 1 7338 U=91 (number) j=5533 (number) p=16 (number) s=61 (number) R=3228644090 (number) K=s8:EnumType (string) u=nil (ERR) c=4059689327 (number) __REG=nil? (nil)
+__OP 1 7339 U=43 (number) j=2311 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 2312 U=68 (number) j=6994 (number) p=0 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 2313 U=43 (number) j=16 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=s8:EnumType (string) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 17 U=57 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 1 6995 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 6996 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 6997 U=91 (number) j=4005 (number) p=7 (number) s=61 (number) R=3228644090 (number) K=0.125 (number) u=nil (ERR) c=4059689327 (number) __REG=nil? (nil)
+__OP 1 6998 U=43 (number) j=2247 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 2248 U=68 (number) j=2249 (number) p=0 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 2249 U=43 (number) j=16 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=s8:EnumType (string) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 17 U=57 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 1 2250 U=91 (number) j=2282 (number) p=3 (number) s=61 (number) R=3228644090 (number) K=s12:nfcnormalize (string) u=nil (ERR) c=4059689327 (number) __REG=nil? (nil)
+__OP 1 2251 U=43 (number) j=3124 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 3125 U=68 (number) j=870 (number) p=0 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 3126 U=43 (number) j=16 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=s8:EnumType (string) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 17 U=57 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 1 871 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 872 U=54 (number) j=29 (number) p=212 (number) s=230 (number) R=2271946237 (number) K=nil (ERR) u=3515703041 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 1 873 U=91 (number) j=3006 (number) p=1 (number) s=61 (number) R=3228644090 (number) K=s8:userdata (string) u=nil (ERR) c=4059689327 (number) __REG=nil? (nil)
+__OP 1 3007 U=54 (number) j=319261126 (number) p=9027 (number) s=16 (number) R=s8:EnumType (string) K=nil (ERR) u=nil (ERR) c=7403097 (number) __REG=nil? (nil)
+__OP 1 3008 U=54 (number) j=147124881 (number) p=1093 (number) s=41 (number) R=s3:len (string) K=nil (ERR) u=nil (ERR) c=7403097 (number) __REG=nil? (nil)
+__OP 1 3009 U=91 (number) j=9036 (number) p=2 (number) s=61 (number) R=3228644090 (number) K=3917571401 (number) u=nil (ERR) c=4059689327 (number) __REG=nil? (nil)
+__OP 1 3010 U=43 (number) j=1780 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 1781 U=68 (number) j=1093 (number) p=0 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 1782 U=43 (number) j=16 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=s8:EnumType (string) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 17 U=57 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 1 1094 U=72 (number) j=2 (number) p=662 (number) s=87 (number) R=0 (number) K=228174871 (number) u=3917571401 (number) c=4108126448 (number) __REG=nil? (nil)
+__OP 1 1095 U=145 (number) j=457 (number) p=322 (number) s=0 (number) R=nil (ERR) K=s2311:\x0A\x09\x09\x09\x09 .@%(/*,.......      ...,,*/(#%&@@.\x0A\x09\x09\x09 (*   ,/(#%%&&@@@@&%((////(((##%###((/**,,.     ,//(&.\x0A\x09\x09   /* .%@@@@@@@@%,  .(&@@@&&&&&&@@@@@@&#(*,........*%@@@(.  ,#.\x0A\x09\x09 */ .&@@@@@@@*  (%,   *(&&@@@@@&%(*,.             .,*(#%(*@@&*  *,\x0A\x09\x09#, /@@@@@@* *&( ,&&/.,/#%&&@@@&(&@@@@@@@@@@@@#*,.....,/&@@@@@@@@( .%\x0A\x09   #  #@@@@@*/@% .#%./(,.,/*,//*,.,/(*@@@@@@@@@@@@%@@@@@@@@@#.#@@@@@@&. %\x0A\x09  /  &@@@@@@@@(%@# ..TRUNC (string) u=s1:G (string) c=s5:pcall (string) __REG=nil? (nil)
+__OP 1 1096 U=87 (number) j=59 (number) p=337 (number) s=0 (number) R=nil (ERR) K=s4:task (string) u=4294967295 (number) c=0 (number) __REG=nil? (nil)
+__OP 1 1097 U=54 (number) j=513684333 (number) p=1099 (number) s=35 (number) R=s11:NextInteger (string) K=nil (ERR) u=nil (ERR) c=7403097 (number) __REG=nil? (nil)
+__OP 1 1098 U=68 (number) j=1099 (number) p=0 (number) s=66 (number) R=2588690945 (number) K=nil (ERR) u=nil (ERR) c=s6:Folder (string) __REG=nil? (nil)
+__OP 1 1099 U=43 (number) j=16 (number) p=0 (number) s=0 (number) R=nil (ERR) K=nil (ERR) u=s8:EnumType (string) c=s5:spawn (string) __REG=nil? (nil)
+__OP 1 17 U=57 (number) j=0 (number) p=66 (number) s=0 (number) R=nil (ERR) K=2588690945 (number) u=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 1 1100 U=134 (number) j=59 (number) p=70 (number) s=60 (number) R=s1:f (string) K=s6:cancel (string) u=4294967295 (number) c=s5:slnaf (string) __REG=nil? (nil)
+__OP 2 1 p=0 (number) U=72 (number) u=s8:userdata (string) j=1 (number) s=1 (number) c=4108126448 (number) R=s8:userdata (string) K=nil (ERR) __REG=t1 (table)
+__OP 2 2 p=101 (number) U=12 (number) u=3515703041 (number) j=29 (number) s=97 (number) c=4 (number) R=1 (number) K=s3:new (string) __REG=228174871 (number)
+__OP 2 3 p=207 (number) U=30 (number) u=s3:Min (string) j=203 (number) s=66 (number) c=2147483648 (number) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 4 p=52 (number) U=52 (number) u=nil (ERR) j=0 (number) s=99 (number) c=s3:[C] (string) R=s10:Destroying (string) K=s3:[C] (string) __REG=nil? (nil)
+__OP 2 5 p=49 (number) U=52 (number) u=nil (ERR) j=0 (number) s=92 (number) c=s3:[C] (string) R=-7 (number) K=0.5 (number) __REG=nil? (nil)
+__OP 2 5 p=49 (number) U=52 (number) u=nil (ERR) j=0 (number) s=92 (number) c=s3:[C] (string) R=-7 (number) K=0.5 (number) __REG=nil? (nil)
+__OP 2 6 p=8 (number) U=12 (number) u=3701704763 (number) j=32 (number) s=100 (number) c=4 (number) R=s4:char (string) K=s4:byte (string) __REG=nil? (nil)
+__OP 2 6 p=8 (number) U=12 (number) u=3701704763 (number) j=32 (number) s=100 (number) c=4 (number) R=s4:char (string) K=s4:byte (string) __REG=nil? (nil)
+__OP 2 7 p=22 (number) U=30 (number) u=nil (ERR) j=396196384 (number) s=9772 (number) c=2147483648 (number) R=nil (ERR) K=537727585 (number) __REG=nil? (nil)
+__OP 2 8 p=207 (number) U=30 (number) u=s3:Min (string) j=203 (number) s=66 (number) c=2147483648 (number) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 9 p=66 (number) U=0 (number) u=nil (ERR) j=0 (number) s=9783 (number) c=nil (ERR) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 10 p=0 (number) U=68 (number) u=nil (ERR) j=0 (number) s=10 (number) c=s6:Folder (string) R=3200171710 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 11 p=66 (number) U=37 (number) u=nil (ERR) j=0 (number) s=0 (number) c=false (boolean) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 9784 p=207 (number) U=30 (number) u=s3:Min (string) j=203 (number) s=66 (number) c=2147483648 (number) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 9785 p=49 (number) U=12 (number) u=s0: (string) j=20 (number) s=102 (number) c=4 (number) R=s17:GetTangentOnCurve (string) K=0.5 (number) __REG=nil? (nil)
+__OP 2 9786 p=207 (number) U=30 (number) u=s3:Min (string) j=203 (number) s=66 (number) c=2147483648 (number) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 9787 p=27 (number) U=12 (number) u=s7:Destroy (string) j=25 (number) s=104 (number) c=4 (number) R=s7:FuzzyEq (string) K=s7:__index (string) __REG=nil? (nil)
+__OP 2 9788 p=28 (number) U=52 (number) u=nil (ERR) j=0 (number) s=85 (number) c=s3:[C] (string) R=s1:X (string) K=0.0625 (number) __REG=nil? (nil)
+__OP 2 9789 p=61 (number) U=52 (number) u=nil (ERR) j=0 (number) s=106 (number) c=s3:[C] (string) R=s6:create (string) K=3228644090 (number) __REG=nil? (nil)
+__OP 2 9790 p=65 (number) U=52 (number) u=nil (ERR) j=0 (number) s=87 (number) c=s3:[C] (string) R=0 (number) K=2147483647 (number) __REG=nil? (nil)
+__OP 2 9790 p=65 (number) U=52 (number) u=nil (ERR) j=0 (number) s=87 (number) c=s3:[C] (string) R=0 (number) K=2147483647 (number) __REG=nil? (nil)
+__OP 2 9791 p=55 (number) U=12 (number) u=4059689328 (number) j=15 (number) s=107 (number) c=4 (number) R=s4:Unit (string) K=s6:string (string) __REG=nil? (nil)
+__OP 2 9792 p=71 (number) U=52 (number) u=nil (ERR) j=0 (number) s=109 (number) c=s3:[C] (string) R=s4:wait (string) K=s8:IsClient (string) __REG=nil? (nil)
+__OP 2 9792 p=71 (number) U=52 (number) u=nil (ERR) j=0 (number) s=109 (number) c=s3:[C] (string) R=s4:wait (string) K=s8:IsClient (string) __REG=nil? (nil)
+__OP 2 9793 p=66 (number) U=0 (number) u=nil (ERR) j=0 (number) s=22 (number) c=nil (ERR) R=537727585 (number) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 9794 p=0 (number) U=68 (number) u=nil (ERR) j=0 (number) s=10 (number) c=s6:Folder (string) R=3200171710 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 11 p=66 (number) U=37 (number) u=nil (ERR) j=0 (number) s=0 (number) c=false (boolean) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 23 p=84 (number) U=12 (number) u=s4:byte (string) j=8 (number) s=111 (number) c=4 (number) R=2 (number) K=s12:FromNormalId (string) __REG=nil? (nil)
+__OP 2 24 p=62 (number) U=52 (number) u=nil (ERR) j=0 (number) s=65 (number) c=s3:[C] (string) R=2147483647 (number) K=s10:GetService (string) __REG=nil? (nil)
+__OP 2 25 p=29 (number) U=52 (number) u=nil (ERR) j=0 (number) s=113 (number) c=s3:[C] (string) R=s8:NormalId (string) K=3515703041 (number) __REG=nil? (nil)
+__OP 2 26 p=122 (number) U=52 (number) u=nil (ERR) j=0 (number) s=115 (number) c=s3:[C] (string) R=s8:IsStudio (string) K=4126537205 (number) __REG=nil? (nil)
+__OP 2 26 p=122 (number) U=52 (number) u=nil (ERR) j=0 (number) s=115 (number) c=s3:[C] (string) R=s8:IsStudio (string) K=4126537205 (number) __REG=nil? (nil)
+__OP 2 27 p=207 (number) U=30 (number) u=s3:Min (string) j=203 (number) s=66 (number) c=2147483648 (number) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 28 p=16 (number) U=52 (number) u=nil (ERR) j=0 (number) s=67 (number) c=s3:[C] (string) R=s10:Disconnect (string) K=s8:EnumType (string) __REG=nil? (nil)
+__OP 2 29 p=14 (number) U=12 (number) u=4294967296 (number) j=40 (number) s=116 (number) c=4 (number) R=nil (ERR) K=s8:GetAsync (string) __REG=nil? (nil)
+__OP 2 29 p=14 (number) U=12 (number) u=4294967296 (number) j=40 (number) s=116 (number) c=4 (number) R=nil (ERR) K=s8:GetAsync (string) __REG=nil? (nil)
+__OP 2 30 p=71 (number) U=52 (number) u=nil (ERR) j=0 (number) s=84 (number) c=s3:[C] (string) R=s12:FromNormalId (string) K=s8:IsClient (string) __REG=nil? (nil)
+__OP 2 31 p=10 (number) U=52 (number) u=nil (ERR) j=0 (number) s=118 (number) c=s3:[C] (string) R=s3:IsA (string) K=3200171710 (number) __REG=nil? (nil)
+__OP 2 32 p=25 (number) U=52 (number) u=nil (ERR) j=0 (number) s=58 (number) c=s3:[C] (string) R=nil (ERR) K=s7:Destroy (string) __REG=nil? (nil)
+__OP 2 33 p=35 (number) U=30 (number) u=nil (ERR) j=80104991 (number) s=9748 (number) c=2147483648 (number) R=nil (ERR) K=s11:NextInteger (string) __REG=nil? (nil)
+__OP 2 34 p=66 (number) U=0 (number) u=nil (ERR) j=0 (number) s=35 (number) c=nil (ERR) R=s11:NextInteger (string) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 35 p=0 (number) U=68 (number) u=nil (ERR) j=0 (number) s=10 (number) c=s6:Folder (string) R=3200171710 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 11 p=66 (number) U=37 (number) u=nil (ERR) j=0 (number) s=0 (number) c=false (boolean) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 36 p=11 (number) U=52 (number) u=nil (ERR) j=0 (number) s=76 (number) c=s3:[C] (string) R=s9:suspended (string) K=1897349700 (number) __REG=nil? (nil)
+__OP 2 36 p=11 (number) U=52 (number) u=nil (ERR) j=0 (number) s=76 (number) c=s3:[C] (string) R=s9:suspended (string) K=1897349700 (number) __REG=nil? (nil)
+__OP 2 37 p=70 (number) U=52 (number) u=nil (ERR) j=0 (number) s=94 (number) c=s3:[C] (string) R=s3:<I4 (string) K=s6:cancel (string) __REG=nil? (nil)
+__OP 2 38 p=72 (number) U=52 (number) u=nil (ERR) j=0 (number) s=93 (number) c=s3:[C] (string) R=s1:Y (string) K=4108126448 (number) __REG=nil? (nil)
+__OP 2 39 p=39 (number) U=12 (number) u=2147483648 (number) j=30 (number) s=95 (number) c=4 (number) R=0 (number) K=s4:utf8 (string) __REG=nil? (nil)
+__OP 2 39 p=39 (number) U=12 (number) u=2147483648 (number) j=30 (number) s=95 (number) c=4 (number) R=0 (number) K=s4:utf8 (string) __REG=nil? (nil)
+__OP 2 40 p=45 (number) U=52 (number) u=nil (ERR) j=0 (number) s=53 (number) c=s3:[C] (string) R=4 (number) K=s9:PostAsync (string) __REG=nil? (nil)
+__OP 2 41 p=32 (number) U=52 (number) u=nil (ERR) j=0 (number) s=55 (number) c=s3:[C] (string) R=s6:string (string) K=3701704763 (number) __REG=nil? (nil)
+__OP 2 42 p=13 (number) U=52 (number) u=nil (ERR) j=0 (number) s=54 (number) c=s3:[C] (string) R=7403097 (number) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 43 p=121 (number) U=52 (number) u=nil (ERR) j=0 (number) s=119 (number) c=s3:[C] (string) R=s5:delay (string) K=-3 (number) __REG=nil? (nil)
+__OP 2 44 p=67 (number) U=30 (number) u=s9:PostAsync (string) j=45 (number) s=162 (number) c=2147483648 (number) R=2635309974 (number) K=s10:Disconnect (string) __REG=nil? (nil)
+__OP 2 45 p=12 (number) U=52 (number) u=nil (ERR) j=0 (number) s=52 (number) c=s3:[C] (string) R=s3:[C] (string) K=4 (number) __REG=nil? (nil)
+__OP 2 46 p=207 (number) U=30 (number) u=s3:Min (string) j=203 (number) s=66 (number) c=2147483648 (number) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 47 p=66 (number) U=0 (number) u=nil (ERR) j=0 (number) s=9765 (number) c=nil (ERR) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 48 p=0 (number) U=68 (number) u=nil (ERR) j=0 (number) s=10 (number) c=s6:Folder (string) R=3200171710 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 11 p=66 (number) U=37 (number) u=nil (ERR) j=0 (number) s=0 (number) c=false (boolean) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 9766 p=32 (number) U=12 (number) u=s6:Folder (string) j=68 (number) s=120 (number) c=4 (number) R=s13:StarterPlayer (string) K=3701704763 (number) __REG=nil? (nil)
+__OP 2 9766 p=32 (number) U=12 (number) u=s6:Folder (string) j=68 (number) s=120 (number) c=4 (number) R=s13:StarterPlayer (string) K=3701704763 (number) __REG=nil? (nil)
+__OP 2 9767 p=207 (number) U=30 (number) u=s3:Min (string) j=203 (number) s=66 (number) c=2147483648 (number) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 9768 p=40 (number) U=12 (number) u=s3:>I4 (string) j=83 (number) s=122 (number) c=4 (number) R=4126537205 (number) K=4294967296 (number) __REG=nil? (nil)
+__OP 2 9769 p=207 (number) U=30 (number) u=s3:Min (string) j=203 (number) s=66 (number) c=2147483648 (number) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 9770 p=49 (number) U=12 (number) u=s6:vector (string) j=4 (number) s=124 (number) c=4 (number) R=s7:Shuffle (string) K=0.5 (number) __REG=nil? (nil)
+__OP 2 9771 p=67 (number) U=30 (number) u=s9:PostAsync (string) j=45 (number) s=162 (number) c=2147483648 (number) R=2635309974 (number) K=s10:Disconnect (string) __REG=nil? (nil)
+__OP 2 9772 p=50 (number) U=52 (number) u=nil (ERR) j=0 (number) s=126 (number) c=s3:[C] (string) R=s6:Parent (string) K=-1 (number) __REG=nil? (nil)
+__OP 2 9773 p=13 (number) U=52 (number) u=nil (ERR) j=0 (number) s=71 (number) c=s3:[C] (string) R=s8:IsClient (string) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 9773 p=13 (number) U=52 (number) u=nil (ERR) j=0 (number) s=71 (number) c=s3:[C] (string) R=s8:IsClient (string) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 9774 p=33 (number) U=12 (number) u=true (boolean) j=6 (number) s=127 (number) c=4 (number) R=572662306 (number) K=s5:Clone (string) __REG=nil? (nil)
+__OP 2 9775 p=207 (number) U=30 (number) u=s3:Min (string) j=203 (number) s=66 (number) c=2147483648 (number) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 9776 p=207 (number) U=30 (number) u=s3:Min (string) j=203 (number) s=66 (number) c=2147483648 (number) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 9777 p=67 (number) U=30 (number) u=s9:PostAsync (string) j=45 (number) s=162 (number) c=2147483648 (number) R=2635309974 (number) K=s10:Disconnect (string) __REG=nil? (nil)
+__OP 2 9778 p=67 (number) U=30 (number) u=s9:PostAsync (string) j=45 (number) s=162 (number) c=2147483648 (number) R=2635309974 (number) K=s10:Disconnect (string) __REG=nil? (nil)
+__OP 2 9779 p=70 (number) U=52 (number) u=nil (ERR) j=0 (number) s=83 (number) c=s3:[C] (string) R=s3:>I4 (string) K=s6:cancel (string) __REG=nil? (nil)
+__OP 2 9780 p=48 (number) U=30 (number) u=nil (ERR) j=232217242 (number) s=9717 (number) c=2147483648 (number) R=nil (ERR) K=2147483647 (number) __REG=nil? (nil)
+__OP 2 9781 p=67 (number) U=30 (number) u=s9:PostAsync (string) j=45 (number) s=162 (number) c=2147483648 (number) R=2635309974 (number) K=s10:Disconnect (string) __REG=nil? (nil)
+__OP 2 9782 p=66 (number) U=0 (number) u=nil (ERR) j=0 (number) s=48 (number) c=nil (ERR) R=2147483647 (number) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 9783 p=0 (number) U=68 (number) u=nil (ERR) j=0 (number) s=10 (number) c=s6:Folder (string) R=3200171710 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 11 p=66 (number) U=37 (number) u=nil (ERR) j=0 (number) s=0 (number) c=false (boolean) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 49 p=27 (number) U=52 (number) u=nil (ERR) j=0 (number) s=82 (number) c=s3:[C] (string) R=619500967 (number) K=s7:__index (string) __REG=nil? (nil)
+__OP 2 50 p=90 (number) U=12 (number) u=s5:table (string) j=23 (number) s=129 (number) c=4 (number) R=s5:close (string) K=s2:>f (string) __REG=nil? (nil)
+__OP 2 50 p=90 (number) U=12 (number) u=s5:table (string) j=23 (number) s=129 (number) c=4 (number) R=s5:close (string) K=s2:>f (string) __REG=nil? (nil)
+__OP 2 51 p=74 (number) U=12 (number) u=s10:GetService (string) j=62 (number) s=131 (number) c=4 (number) R=nil (ERR) K=-1 (number) __REG=nil? (nil)
+__OP 2 52 p=58 (number) U=50 (number) u=4114419472 (number) j=57 (number) s=57 (number) c=-1 (number) R=4114419472 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 53 p=61 (number) U=0 (number) u=nil (ERR) j=0 (number) s=2 (number) c=nil (ERR) R=3917571401 (number) K=3228644090 (number) __REG=nil? (nil)
+__OP 2 53 p=61 (number) U=0 (number) u=nil (ERR) j=0 (number) s=2 (number) c=nil (ERR) R=3917571401 (number) K=3228644090 (number) __REG=nil? (nil)
+__OP 2 54 p=35 (number) U=52 (number) u=nil (ERR) j=0 (number) s=26 (number) c=s3:[C] (string) R=-2 (number) K=s11:NextInteger (string) __REG=nil? (nil)
+__OP 2 55 p=31 (number) U=12 (number) u=s6:vector (string) j=4 (number) s=2 (number) c=4 (number) R=3917571401 (number) K=s26:GetTangentOnCurveArcLength (string) __REG=nil? (nil)
+__OP 2 56 p=89 (number) U=12 (number) u=s6:Folder (string) j=68 (number) s=4 (number) c=4 (number) R=s6:vector (string) K=s6:Random (string) __REG=nil? (nil)
+__OP 2 57 p=18 (number) U=12 (number) u=537727585 (number) j=22 (number) s=6 (number) c=4 (number) R=true (boolean) K=s8:IsServer (string) __REG=t2 (table)
+__OP 2 58 p=96 (number) U=80 (number) u=0.28669052010447371 (number) j=211 (number) s=0 (number) c=s1:J (string) R=nil (ERR) K=s23:The metatable is locked (string) __REG=nil? (nil)
+__OP 2 97 p=54 (number) U=183 (number) u=s5:table (string) j=23 (number) s=216 (number) c=s4:wrap (string) R=s7:Vector2 (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 98 p=54 (number) U=183 (number) u=s5:table (string) j=23 (number) s=216 (number) c=s4:wrap (string) R=s7:Vector2 (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 99 p=9 (number) U=8 (number) u=s16:SetControlPoints (string) j=63 (number) s=72 (number) c=s4:byte (string) R=4108126448 (number) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 100 p=54 (number) U=183 (number) u=s5:table (string) j=23 (number) s=216 (number) c=s4:wrap (string) R=s7:Vector2 (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 101 p=9 (number) U=10 (number) u=-4 (number) j=36 (number) s=60 (number) c=3200171710 (number) R=s1:f (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 102 p=9 (number) U=12 (number) u=s8:Instance (string) j=51 (number) s=24 (number) c=4 (number) R=2 (number) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 103 p=9 (number) U=14 (number) u=255 (number) j=38 (number) s=73 (number) c=s8:GetAsync (string) R=s11:GetChildren (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 103 p=9 (number) U=14 (number) u=255 (number) j=38 (number) s=73 (number) c=s8:GetAsync (string) R=s11:GetChildren (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 104 p=9 (number) U=17 (number) u=s2:>f (string) j=90 (number) s=91 (number) c=s9:FromValue (string) R=4059689327 (number) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 105 p=9 (number) U=19 (number) u=s2:>f (string) j=90 (number) s=64 (number) c=32 (number) R=s1:Z (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 105 p=9 (number) U=19 (number) u=s2:>f (string) j=90 (number) s=64 (number) c=32 (number) R=s1:Z (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 106 p=52 (number) U=85 (number) u=2588690945 (number) j=66 (number) s=0 (number) c=s1:X (string) R=nil (ERR) K=s3:[C] (string) __REG=nil? (nil)
+__OP 2 107 p=49 (number) U=15 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4059689328 (number) R=nil (ERR) K=0.5 (number) __REG=nil? (nil)
+__OP 2 16 p=35 (number) U=0 (number) u=nil (ERR) j=0 (number) s=66 (number) c=nil (ERR) R=2588690945 (number) K=s11:NextInteger (string) __REG=nil? (nil)
+__OP 2 86 p=9 (number) U=21 (number) u=-4 (number) j=36 (number) s=27 (number) c=s2:<f (string) R=s7:__index (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 87 p=54 (number) U=183 (number) u=s5:table (string) j=23 (number) s=216 (number) c=s4:wrap (string) R=s7:Vector2 (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 88 p=9 (number) U=23 (number) u=2189591170 (number) j=56 (number) s=49 (number) c=s5:table (string) R=0.5 (number) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 89 p=13 (number) U=59 (number) u=nil (ERR) j=0 (number) s=25 (number) c=4294967295 (number) R=s7:Destroy (string) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 90 p=9 (number) U=27 (number) u=3701704763 (number) j=32 (number) s=45 (number) c=s7:__index (string) R=s9:PostAsync (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 90 p=9 (number) U=27 (number) u=3701704763 (number) j=32 (number) s=45 (number) c=s7:__index (string) R=s9:PostAsync (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 91 p=54 (number) U=247 (number) u=s8:tonumber (string) j=150 (number) s=52 (number) c=t3 (table) R=s3:[C] (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 92 p=13 (number) U=90 (number) u=nil (ERR) j=0 (number) s=29 (number) c=s2:>f (string) R=3515703041 (number) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 92 p=13 (number) U=90 (number) u=nil (ERR) j=0 (number) s=29 (number) c=s2:>f (string) R=3515703041 (number) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 93 p=54 (number) U=247 (number) u=s8:tonumber (string) j=150 (number) s=52 (number) c=t4 (table) R=s3:[C] (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 94 p=54 (number) U=247 (number) u=s8:tonumber (string) j=150 (number) s=52 (number) c=t5 (table) R=s3:[C] (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 95 p=52 (number) U=58 (number) u=2588690945 (number) j=66 (number) s=0 (number) c=nil (ERR) R=nil (ERR) K=s3:[C] (string) __REG=nil? (nil)
+__OP 2 96 p=49 (number) U=15 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4059689328 (number) R=nil (ERR) K=0.5 (number) __REG=nil? (nil)
+__OP 2 16 p=35 (number) U=0 (number) u=nil (ERR) j=0 (number) s=66 (number) c=nil (ERR) R=2588690945 (number) K=s11:NextInteger (string) __REG=nil? (nil)
+__OP 2 59 p=9 (number) U=59 (number) u=s8:function (string) j=78 (number) s=49 (number) c=4294967295 (number) R=0.5 (number) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 60 p=13 (number) U=68 (number) u=nil (ERR) j=0 (number) s=16 (number) c=s6:Folder (string) R=s8:EnumType (string) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 60 p=13 (number) U=68 (number) u=nil (ERR) j=0 (number) s=16 (number) c=s6:Folder (string) R=s8:EnumType (string) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 61 p=13 (number) U=33 (number) u=nil (ERR) j=0 (number) s=77 (number) c=s5:Clone (string) R=1397969747 (number) K=2492765332 (number) __REG=2 (number)
+__OP 2 62 p=54 (number) U=247 (number) u=s8:tonumber (string) j=150 (number) s=52 (number) c=t6 (table) R=s3:[C] (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 63 p=13 (number) U=56 (number) u=nil (ERR) j=0 (number) s=63 (number) c=2189591170 (number) R=s16:SetControlPoints (string) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 64 p=13 (number) U=34 (number) u=nil (ERR) j=0 (number) s=133 (number) c=s5:Scale (string) R=2154967927 (number) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 65 p=13 (number) U=69 (number) u=nil (ERR) j=0 (number) s=74 (number) c=s4:Name (string) R=-1 (number) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 66 p=13 (number) U=69 (number) u=nil (ERR) j=0 (number) s=78 (number) c=s4:Name (string) R=s8:function (string) K=2492765332 (number) __REG=1099 (number)
+__OP 2 67 p=13 (number) U=33 (number) u=nil (ERR) j=0 (number) s=86 (number) c=s5:Clone (string) R=s4:Axis (string) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 68 p=54 (number) U=183 (number) u=s5:table (string) j=23 (number) s=216 (number) c=s4:wrap (string) R=s7:Vector2 (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 69 p=13 (number) U=72 (number) u=nil (ERR) j=0 (number) s=62 (number) c=4108126448 (number) R=s10:GetService (string) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 70 p=13 (number) U=44 (number) u=nil (ERR) j=0 (number) s=81 (number) c=t7 (table) R=s8:FromName (string) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 71 p=54 (number) U=247 (number) u=s8:tonumber (string) j=150 (number) s=52 (number) c=t8 (table) R=s3:[C] (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 72 p=13 (number) U=91 (number) u=nil (ERR) j=0 (number) s=56 (number) c=4059689327 (number) R=2189591170 (number) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 73 p=52 (number) U=74 (number) u=2588690945 (number) j=66 (number) s=0 (number) c=-1 (number) R=nil (ERR) K=s3:[C] (string) __REG=nil? (nil)
+__OP 2 74 p=49 (number) U=15 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4059689328 (number) R=nil (ERR) K=0.5 (number) __REG=nil? (nil)
+__OP 2 16 p=35 (number) U=0 (number) u=nil (ERR) j=0 (number) s=66 (number) c=nil (ERR) R=2588690945 (number) K=s11:NextInteger (string) __REG=nil? (nil)
+__OP 2 75 p=13 (number) U=36 (number) u=nil (ERR) j=0 (number) s=80 (number) c=-4 (number) R=s1:J (string) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 76 p=13 (number) U=33 (number) u=nil (ERR) j=0 (number) s=75 (number) c=s5:Clone (string) R=s8:FromAxis (string) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 77 p=54 (number) U=247 (number) u=s8:tonumber (string) j=150 (number) s=52 (number) c=t9 (table) R=s3:[C] (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 78 p=13 (number) U=32 (number) u=nil (ERR) j=0 (number) s=73 (number) c=3701704763 (number) R=s11:GetChildren (string) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 78 p=13 (number) U=32 (number) u=nil (ERR) j=0 (number) s=73 (number) c=3701704763 (number) R=s11:GetChildren (string) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 79 p=13 (number) U=32 (number) u=nil (ERR) j=0 (number) s=70 (number) c=3701704763 (number) R=s6:cancel (string) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 80 p=54 (number) U=247 (number) u=s8:tonumber (string) j=150 (number) s=52 (number) c=t10 (table) R=s3:[C] (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 81 p=9 (number) U=68 (number) u=-4 (number) j=36 (number) s=90 (number) c=s6:Folder (string) R=s2:>f (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 81 p=9 (number) U=68 (number) u=-4 (number) j=36 (number) s=90 (number) c=s6:Folder (string) R=s2:>f (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 82 p=54 (number) U=9658 (number) u=nil (ERR) j=64855442 (number) s=107 (number) c=nil (ERR) R=s4:Unit (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 83 p=54 (number) U=183 (number) u=s5:table (string) j=23 (number) s=216 (number) c=s4:wrap (string) R=s7:Vector2 (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 84 p=52 (number) U=3343 (number) u=2588690945 (number) j=66 (number) s=0 (number) c=nil (ERR) R=nil (ERR) K=s3:[C] (string) __REG=nil? (nil)
+__OP 2 85 p=49 (number) U=15 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4059689328 (number) R=nil (ERR) K=0.5 (number) __REG=nil? (nil)
+__OP 2 16 p=35 (number) U=0 (number) u=nil (ERR) j=0 (number) s=66 (number) c=nil (ERR) R=2588690945 (number) K=s11:NextInteger (string) __REG=nil? (nil)
+__OP 2 3344 p=54 (number) U=183 (number) u=s5:table (string) j=23 (number) s=216 (number) c=s4:wrap (string) R=s7:Vector2 (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 3345 p=13 (number) U=37 (number) u=nil (ERR) j=0 (number) s=91 (number) c=false (boolean) R=4059689327 (number) K=2492765332 (number) __REG=nil? (nil)
+__OP 2 3346 p=9 (number) U=89 (number) u=-1 (number) j=50 (number) s=39 (number) c=s6:Random (string) R=s4:utf8 (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 3347 p=54 (number) U=183 (number) u=s5:table (string) j=23 (number) s=216 (number) c=s4:wrap (string) R=s7:Vector2 (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 3348 p=9 (number) U=134 (number) u=s5:defer (string) j=46 (number) s=32 (number) c=s5:slnaf (string) R=3701704763 (number) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 3348 p=9 (number) U=134 (number) u=s5:defer (string) j=46 (number) s=32 (number) c=s5:slnaf (string) R=3701704763 (number) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 3349 p=9 (number) U=137 (number) u=2147483647 (number) j=48 (number) s=42 (number) c=0.3333333432674408 (number) R=297964905 (number) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 3350 p=9 (number) U=139 (number) u=s4:utf8 (string) j=39 (number) s=44 (number) c=1717975808 (number) R=t11 (table) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 3350 p=9 (number) U=139 (number) u=s4:utf8 (string) j=39 (number) s=44 (number) c=1717975808 (number) R=t11 (table) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 3351 p=9 (number) U=141 (number) u=2147483648 (number) j=30 (number) s=45 (number) c=nil (ERR) R=s9:PostAsync (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 3352 p=52 (number) U=678 (number) u=2588690945 (number) j=66 (number) s=0 (number) c=s5:match (string) R=nil (ERR) K=s3:[C] (string) __REG=nil? (nil)
+__OP 2 3353 p=49 (number) U=15 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4059689328 (number) R=nil (ERR) K=0.5 (number) __REG=nil? (nil)
+__OP 2 16 p=35 (number) U=0 (number) u=nil (ERR) j=0 (number) s=66 (number) c=nil (ERR) R=2588690945 (number) K=s11:NextInteger (string) __REG=nil? (nil)
+__OP 2 679 p=9 (number) U=143 (number) u=false (boolean) j=37 (number) s=51 (number) c=nil (ERR) R=s8:Instance (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 680 p=9 (number) U=145 (number) u=s5:defer (string) j=46 (number) s=37 (number) c=s5:pcall (string) R=false (boolean) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 681 p=9 (number) U=147 (number) u=297964905 (number) j=42 (number) s=35 (number) c=s54:input.lua:161: attempt to get length of a thread value (string) R=s11:NextInteger (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 681 p=9 (number) U=147 (number) u=297964905 (number) j=42 (number) s=35 (number) c=s54:input.lua:161: attempt to get length of a thread value (string) R=s11:NextInteger (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 682 p=9 (number) U=149 (number) u=s1:Z (string) j=64 (number) s=37 (number) c=s4:find (string) R=false (boolean) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 683 p=54 (number) U=183 (number) u=s5:table (string) j=23 (number) s=216 (number) c=s4:wrap (string) R=s7:Vector2 (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 684 p=54 (number) U=183 (number) u=s5:table (string) j=23 (number) s=216 (number) c=s4:wrap (string) R=s7:Vector2 (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 685 p=54 (number) U=247 (number) u=s8:tonumber (string) j=150 (number) s=52 (number) c=t12 (table) R=s3:[C] (string) K=7403097 (number) __REG=nil? (nil)
+__OP 2 686 p=9 (number) U=151 (number) u=s5:Scale (string) j=34 (number) s=45 (number) c=nil (ERR) R=s9:PostAsync (string) K=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 2 687 p=39 (number) U=67 (number) u=nil (ERR) j=2905 (number) s=0 (number) c=s10:Disconnect (string) R=nil (ERR) K=s4:utf8 (string) __REG=nil? (nil)
+__OP 2 2906 p=153 (number) U=60 (number) u=3701704763 (number) j=32 (number) s=45 (number) c=s1:f (string) R=s9:PostAsync (string) K=3260800024 (number) __REG=nil? (nil)
+__OP 2 2907 p=0 (number) U=113 (number) u=2147483647 (number) j=48 (number) s=72 (number) c=s8:NormalId (string) R=4108126448 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2908 p=0 (number) U=113 (number) u=s11:NextInteger (string) j=35 (number) s=64 (number) c=s8:NormalId (string) R=s1:Z (string) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2909 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2910 p=155 (number) U=60 (number) u=s5:spawn (string) j=43 (number) s=48 (number) c=s1:f (string) R=2147483647 (number) K=s4:bnot (string) __REG=nil? (nil)
+__OP 2 2911 p=157 (number) U=60 (number) u=0.5 (number) j=49 (number) s=4 (number) c=s1:f (string) R=s6:vector (string) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2912 p=159 (number) U=60 (number) u=s4:Enum (string) j=5 (number) s=6 (number) c=s1:f (string) R=true (boolean) K=s18:fromEulerAnglesXYZ (string) __REG=nil? (nil)
+__OP 2 2913 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2914 p=161 (number) U=60 (number) u=0.125 (number) j=7 (number) s=8 (number) c=s1:f (string) R=s4:byte (string) K=t13 (table) __REG=nil? (nil)
+__OP 2 2915 p=163 (number) U=60 (number) u=s14:NextUnitVector (string) j=9 (number) s=10 (number) c=s1:f (string) R=3200171710 (number) K=2087552847 (number) __REG=nil? (nil)
+__OP 2 2915 p=163 (number) U=60 (number) u=s14:NextUnitVector (string) j=9 (number) s=10 (number) c=s1:f (string) R=3200171710 (number) K=2087552847 (number) __REG=nil? (nil)
+__OP 2 2916 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2917 p=0 (number) U=68 (number) u=nil (ERR) j=537 (number) s=66 (number) c=s6:Folder (string) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2918 p=0 (number) U=43 (number) u=s8:EnumType (string) j=16 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 17 p=66 (number) U=57 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4114419472 (number) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 538 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 539 p=165 (number) U=60 (number) u=1897349700 (number) j=11 (number) s=12 (number) c=s1:f (string) R=4 (number) K=1301143064 (number) __REG=nil? (nil)
+__OP 2 539 p=165 (number) U=60 (number) u=1897349700 (number) j=11 (number) s=12 (number) c=s1:f (string) R=4 (number) K=1301143064 (number) __REG=nil? (nil)
+__OP 2 540 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 541 p=167 (number) U=60 (number) u=2492765332 (number) j=13 (number) s=14 (number) c=s1:f (string) R=s8:GetAsync (string) K=nil (ERR) __REG=nil? (nil)
+__OP 2 542 p=169 (number) U=60 (number) u=4059689328 (number) j=15 (number) s=17 (number) c=s1:f (string) R=s9:FromValue (string) K=2435380402 (number) __REG=nil? (nil)
+__OP 2 543 p=171 (number) U=60 (number) u=s8:IsServer (string) j=18 (number) s=19 (number) c=s1:f (string) R=32 (number) K=t14 (table) __REG=nil? (nil)
+__OP 2 544 p=173 (number) U=60 (number) u=s0: (string) j=20 (number) s=21 (number) c=s1:f (string) R=s2:<f (string) K=2023403774 (number) __REG=nil? (nil)
+__OP 2 545 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 546 p=0 (number) U=113 (number) u=537727585 (number) j=22 (number) s=88 (number) c=s8:NormalId (string) R=s9:Connected (string) K=nil (ERR) __REG=nil? (nil)
+__OP 2 547 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 548 p=175 (number) U=60 (number) u=s5:table (string) j=23 (number) s=24 (number) c=s1:f (string) R=2 (number) K=t15 (table) __REG=nil? (nil)
+__OP 2 549 p=0 (number) U=68 (number) u=nil (ERR) j=2385 (number) s=66 (number) c=s6:Folder (string) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 550 p=0 (number) U=43 (number) u=s8:EnumType (string) j=16 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 17 p=66 (number) U=57 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4114419472 (number) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 2386 p=177 (number) U=60 (number) u=s7:Destroy (string) j=25 (number) s=27 (number) c=s1:f (string) R=s7:__index (string) K=s1:a (string) __REG=nil? (nil)
+__OP 2 2386 p=177 (number) U=60 (number) u=s7:Destroy (string) j=25 (number) s=27 (number) c=s1:f (string) R=s7:__index (string) K=s1:a (string) __REG=nil? (nil)
+__OP 2 2387 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2388 p=179 (number) U=60 (number) u=0.0625 (number) j=28 (number) s=29 (number) c=s1:f (string) R=3515703041 (number) K=0.8888888955116272 (number) __REG=nil? (nil)
+__OP 2 2389 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2390 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2391 p=137 (number) U=91 (number) u=nil (ERR) j=4017 (number) s=61 (number) c=4059689327 (number) R=3228644090 (number) K=0.3333333432674408 (number) __REG=nil? (nil)
+__OP 2 2392 p=0 (number) U=43 (number) u=nil (ERR) j=3025 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 3026 p=0 (number) U=68 (number) u=nil (ERR) j=2279 (number) s=66 (number) c=s6:Folder (string) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 3027 p=0 (number) U=43 (number) u=s8:EnumType (string) j=16 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 17 p=66 (number) U=57 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4114419472 (number) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 2280 p=8858 (number) U=54 (number) u=nil (ERR) j=252524727 (number) s=2 (number) c=7403097 (number) R=3917571401 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2281 p=68 (number) U=91 (number) u=nil (ERR) j=1598 (number) s=61 (number) c=4059689327 (number) R=3228644090 (number) K=s6:Folder (string) __REG=nil? (nil)
+__OP 2 2281 p=68 (number) U=91 (number) u=nil (ERR) j=1598 (number) s=61 (number) c=4059689327 (number) R=3228644090 (number) K=s6:Folder (string) __REG=nil? (nil)
+__OP 2 2282 p=0 (number) U=43 (number) u=nil (ERR) j=5744 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 5745 p=0 (number) U=68 (number) u=nil (ERR) j=8858 (number) s=66 (number) c=s6:Folder (string) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 5746 p=0 (number) U=43 (number) u=s8:EnumType (string) j=16 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 17 p=66 (number) U=57 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4114419472 (number) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 8859 p=0 (number) U=68 (number) u=nil (ERR) j=3027 (number) s=66 (number) c=s6:Folder (string) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 8860 p=0 (number) U=43 (number) u=s8:EnumType (string) j=16 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 8860 p=0 (number) U=43 (number) u=s8:EnumType (string) j=16 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 17 p=66 (number) U=57 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4114419472 (number) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 3028 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 3029 p=33 (number) U=91 (number) u=nil (ERR) j=1065 (number) s=61 (number) c=4059689327 (number) R=3228644090 (number) K=s5:Clone (string) __REG=nil? (nil)
+__OP 2 3030 p=0 (number) U=43 (number) u=nil (ERR) j=9763 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 9764 p=0 (number) U=68 (number) u=nil (ERR) j=7337 (number) s=66 (number) c=s6:Folder (string) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 9765 p=0 (number) U=43 (number) u=s8:EnumType (string) j=16 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 17 p=66 (number) U=57 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4114419472 (number) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 7338 p=16 (number) U=91 (number) u=nil (ERR) j=5533 (number) s=61 (number) c=4059689327 (number) R=3228644090 (number) K=s8:EnumType (string) __REG=nil? (nil)
+__OP 2 7339 p=0 (number) U=43 (number) u=nil (ERR) j=2311 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2312 p=0 (number) U=68 (number) u=nil (ERR) j=6994 (number) s=66 (number) c=s6:Folder (string) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2313 p=0 (number) U=43 (number) u=s8:EnumType (string) j=16 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 17 p=66 (number) U=57 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4114419472 (number) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 6995 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 6996 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 6997 p=7 (number) U=91 (number) u=nil (ERR) j=4005 (number) s=61 (number) c=4059689327 (number) R=3228644090 (number) K=0.125 (number) __REG=nil? (nil)
+__OP 2 6998 p=0 (number) U=43 (number) u=nil (ERR) j=2247 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2248 p=0 (number) U=68 (number) u=nil (ERR) j=2249 (number) s=66 (number) c=s6:Folder (string) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 2249 p=0 (number) U=43 (number) u=s8:EnumType (string) j=16 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 17 p=66 (number) U=57 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4114419472 (number) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 2250 p=3 (number) U=91 (number) u=nil (ERR) j=2282 (number) s=61 (number) c=4059689327 (number) R=3228644090 (number) K=s12:nfcnormalize (string) __REG=nil? (nil)
+__OP 2 2251 p=0 (number) U=43 (number) u=nil (ERR) j=3124 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 3125 p=0 (number) U=68 (number) u=nil (ERR) j=870 (number) s=66 (number) c=s6:Folder (string) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 3126 p=0 (number) U=43 (number) u=s8:EnumType (string) j=16 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 17 p=66 (number) U=57 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4114419472 (number) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 871 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 872 p=212 (number) U=54 (number) u=3515703041 (number) j=29 (number) s=230 (number) c=7403097 (number) R=2271946237 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 873 p=1 (number) U=91 (number) u=nil (ERR) j=3006 (number) s=61 (number) c=4059689327 (number) R=3228644090 (number) K=s8:userdata (string) __REG=nil? (nil)
+__OP 2 3007 p=9027 (number) U=54 (number) u=nil (ERR) j=319261126 (number) s=16 (number) c=7403097 (number) R=s8:EnumType (string) K=nil (ERR) __REG=nil? (nil)
+__OP 2 3008 p=1093 (number) U=54 (number) u=nil (ERR) j=147124881 (number) s=41 (number) c=7403097 (number) R=s3:len (string) K=nil (ERR) __REG=nil? (nil)
+__OP 2 3009 p=2 (number) U=91 (number) u=nil (ERR) j=9036 (number) s=61 (number) c=4059689327 (number) R=3228644090 (number) K=3917571401 (number) __REG=nil? (nil)
+__OP 2 3010 p=0 (number) U=43 (number) u=nil (ERR) j=1780 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 1781 p=0 (number) U=68 (number) u=nil (ERR) j=1093 (number) s=66 (number) c=s6:Folder (string) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 1782 p=0 (number) U=43 (number) u=s8:EnumType (string) j=16 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 17 p=66 (number) U=57 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4114419472 (number) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 1094 p=662 (number) U=72 (number) u=3917571401 (number) j=2 (number) s=87 (number) c=4108126448 (number) R=0 (number) K=228174871 (number) __REG=nil? (nil)
+__OP 2 1095 p=322 (number) U=145 (number) u=s1:G (string) j=457 (number) s=0 (number) c=s5:pcall (string) R=nil (ERR) K=s2311:\x0A\x09\x09\x09\x09 .@%(/*,.......      ...,,*/(#%&@@.\x0A\x09\x09\x09 (*   ,/(#%%&&@@@@&%((////(((##%###((/**,,.     ,//(&.\x0A\x09\x09   /* .%@@@@@@@@%,  .(&@@@&&&&&&@@@@@@&#(*,........*%@@@(.  ,#.\x0A\x09\x09 */ .&@@@@@@@*  (%,   *(&&@@@@@&%(*,.             .,*(#%(*@@&*  *,\x0A\x09\x09#, /@@@@@@* *&( ,&&/.,/#%&&@@@&(&@@@@@@@@@@@@#*,.....,/&@@@@@@@@( .%\x0A\x09   #  #@@@@@*/@% .#%./(,.,/*,//*,.,/(*@@@@@@@@@@@@%@@@@@@@@@#.#@@@@@@&. %\x0A\x09  /  &@@@@@@@@(%@# ..TRUNC (string) __REG=nil? (nil)
+__OP 2 1096 p=337 (number) U=87 (number) u=4294967295 (number) j=59 (number) s=0 (number) c=0 (number) R=nil (ERR) K=s4:task (string) __REG=nil? (nil)
+__OP 2 1097 p=1099 (number) U=54 (number) u=nil (ERR) j=513684333 (number) s=35 (number) c=7403097 (number) R=s11:NextInteger (string) K=nil (ERR) __REG=nil? (nil)
+__OP 2 1098 p=0 (number) U=68 (number) u=nil (ERR) j=1099 (number) s=66 (number) c=s6:Folder (string) R=2588690945 (number) K=nil (ERR) __REG=nil? (nil)
+__OP 2 1099 p=0 (number) U=43 (number) u=s8:EnumType (string) j=16 (number) s=0 (number) c=s5:spawn (string) R=nil (ERR) K=nil (ERR) __REG=nil? (nil)
+__OP 2 17 p=66 (number) U=57 (number) u=nil (ERR) j=0 (number) s=0 (number) c=4114419472 (number) R=nil (ERR) K=2588690945 (number) __REG=nil? (nil)
+__OP 2 1100 p=70 (number) U=134 (number) u=4294967295 (number) j=59 (number) s=60 (number) c=s5:slnaf (string) R=s1:f (string) K=s6:cancel (string) __REG=nil? (nil)
+__OP 3 1 U=72 (number) s=1 (number) K=nil (ERR) j=1 (number) u=s8:userdata (string) p=0 (number) R=s8:userdata (string) c=4108126448 (number) __REG=t1 (table)
+__OP 3 2 U=12 (number) s=97 (number) K=s3:new (string) j=29 (number) u=3515703041 (number) p=101 (number) R=1 (number) c=4 (number) __REG=228174871 (number)
+__OP 3 3 U=30 (number) s=66 (number) K=nil (ERR) j=203 (number) u=s3:Min (string) p=207 (number) R=2588690945 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 4 U=52 (number) s=99 (number) K=s3:[C] (string) j=0 (number) u=nil (ERR) p=52 (number) R=s10:Destroying (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 5 U=52 (number) s=92 (number) K=0.5 (number) j=0 (number) u=nil (ERR) p=49 (number) R=-7 (number) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 5 U=52 (number) s=92 (number) K=0.5 (number) j=0 (number) u=nil (ERR) p=49 (number) R=-7 (number) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 6 U=12 (number) s=100 (number) K=s4:byte (string) j=32 (number) u=3701704763 (number) p=8 (number) R=s4:char (string) c=4 (number) __REG=nil? (nil)
+__OP 3 6 U=12 (number) s=100 (number) K=s4:byte (string) j=32 (number) u=3701704763 (number) p=8 (number) R=s4:char (string) c=4 (number) __REG=nil? (nil)
+__OP 3 7 U=30 (number) s=9772 (number) K=537727585 (number) j=396196384 (number) u=nil (ERR) p=22 (number) R=nil (ERR) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 8 U=30 (number) s=66 (number) K=nil (ERR) j=203 (number) u=s3:Min (string) p=207 (number) R=2588690945 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 9 U=0 (number) s=9783 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 3 10 U=68 (number) s=10 (number) K=nil (ERR) j=0 (number) u=nil (ERR) p=0 (number) R=3200171710 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 11 U=37 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=false (boolean) __REG=nil? (nil)
+__OP 3 9784 U=30 (number) s=66 (number) K=nil (ERR) j=203 (number) u=s3:Min (string) p=207 (number) R=2588690945 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 9785 U=12 (number) s=102 (number) K=0.5 (number) j=20 (number) u=s0: (string) p=49 (number) R=s17:GetTangentOnCurve (string) c=4 (number) __REG=nil? (nil)
+__OP 3 9786 U=30 (number) s=66 (number) K=nil (ERR) j=203 (number) u=s3:Min (string) p=207 (number) R=2588690945 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 9787 U=12 (number) s=104 (number) K=s7:__index (string) j=25 (number) u=s7:Destroy (string) p=27 (number) R=s7:FuzzyEq (string) c=4 (number) __REG=nil? (nil)
+__OP 3 9788 U=52 (number) s=85 (number) K=0.0625 (number) j=0 (number) u=nil (ERR) p=28 (number) R=s1:X (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 9789 U=52 (number) s=106 (number) K=3228644090 (number) j=0 (number) u=nil (ERR) p=61 (number) R=s6:create (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 9790 U=52 (number) s=87 (number) K=2147483647 (number) j=0 (number) u=nil (ERR) p=65 (number) R=0 (number) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 9790 U=52 (number) s=87 (number) K=2147483647 (number) j=0 (number) u=nil (ERR) p=65 (number) R=0 (number) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 9791 U=12 (number) s=107 (number) K=s6:string (string) j=15 (number) u=4059689328 (number) p=55 (number) R=s4:Unit (string) c=4 (number) __REG=nil? (nil)
+__OP 3 9792 U=52 (number) s=109 (number) K=s8:IsClient (string) j=0 (number) u=nil (ERR) p=71 (number) R=s4:wait (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 9792 U=52 (number) s=109 (number) K=s8:IsClient (string) j=0 (number) u=nil (ERR) p=71 (number) R=s4:wait (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 9793 U=0 (number) s=22 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=537727585 (number) c=nil (ERR) __REG=nil? (nil)
+__OP 3 9794 U=68 (number) s=10 (number) K=nil (ERR) j=0 (number) u=nil (ERR) p=0 (number) R=3200171710 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 11 U=37 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=false (boolean) __REG=nil? (nil)
+__OP 3 23 U=12 (number) s=111 (number) K=s12:FromNormalId (string) j=8 (number) u=s4:byte (string) p=84 (number) R=2 (number) c=4 (number) __REG=nil? (nil)
+__OP 3 24 U=52 (number) s=65 (number) K=s10:GetService (string) j=0 (number) u=nil (ERR) p=62 (number) R=2147483647 (number) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 25 U=52 (number) s=113 (number) K=3515703041 (number) j=0 (number) u=nil (ERR) p=29 (number) R=s8:NormalId (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 26 U=52 (number) s=115 (number) K=4126537205 (number) j=0 (number) u=nil (ERR) p=122 (number) R=s8:IsStudio (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 26 U=52 (number) s=115 (number) K=4126537205 (number) j=0 (number) u=nil (ERR) p=122 (number) R=s8:IsStudio (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 27 U=30 (number) s=66 (number) K=nil (ERR) j=203 (number) u=s3:Min (string) p=207 (number) R=2588690945 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 28 U=52 (number) s=67 (number) K=s8:EnumType (string) j=0 (number) u=nil (ERR) p=16 (number) R=s10:Disconnect (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 29 U=12 (number) s=116 (number) K=s8:GetAsync (string) j=40 (number) u=4294967296 (number) p=14 (number) R=nil (ERR) c=4 (number) __REG=nil? (nil)
+__OP 3 29 U=12 (number) s=116 (number) K=s8:GetAsync (string) j=40 (number) u=4294967296 (number) p=14 (number) R=nil (ERR) c=4 (number) __REG=nil? (nil)
+__OP 3 30 U=52 (number) s=84 (number) K=s8:IsClient (string) j=0 (number) u=nil (ERR) p=71 (number) R=s12:FromNormalId (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 31 U=52 (number) s=118 (number) K=3200171710 (number) j=0 (number) u=nil (ERR) p=10 (number) R=s3:IsA (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 32 U=52 (number) s=58 (number) K=s7:Destroy (string) j=0 (number) u=nil (ERR) p=25 (number) R=nil (ERR) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 33 U=30 (number) s=9748 (number) K=s11:NextInteger (string) j=80104991 (number) u=nil (ERR) p=35 (number) R=nil (ERR) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 34 U=0 (number) s=35 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=s11:NextInteger (string) c=nil (ERR) __REG=nil? (nil)
+__OP 3 35 U=68 (number) s=10 (number) K=nil (ERR) j=0 (number) u=nil (ERR) p=0 (number) R=3200171710 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 11 U=37 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=false (boolean) __REG=nil? (nil)
+__OP 3 36 U=52 (number) s=76 (number) K=1897349700 (number) j=0 (number) u=nil (ERR) p=11 (number) R=s9:suspended (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 36 U=52 (number) s=76 (number) K=1897349700 (number) j=0 (number) u=nil (ERR) p=11 (number) R=s9:suspended (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 37 U=52 (number) s=94 (number) K=s6:cancel (string) j=0 (number) u=nil (ERR) p=70 (number) R=s3:<I4 (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 38 U=52 (number) s=93 (number) K=4108126448 (number) j=0 (number) u=nil (ERR) p=72 (number) R=s1:Y (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 39 U=12 (number) s=95 (number) K=s4:utf8 (string) j=30 (number) u=2147483648 (number) p=39 (number) R=0 (number) c=4 (number) __REG=nil? (nil)
+__OP 3 39 U=12 (number) s=95 (number) K=s4:utf8 (string) j=30 (number) u=2147483648 (number) p=39 (number) R=0 (number) c=4 (number) __REG=nil? (nil)
+__OP 3 40 U=52 (number) s=53 (number) K=s9:PostAsync (string) j=0 (number) u=nil (ERR) p=45 (number) R=4 (number) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 41 U=52 (number) s=55 (number) K=3701704763 (number) j=0 (number) u=nil (ERR) p=32 (number) R=s6:string (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 42 U=52 (number) s=54 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=7403097 (number) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 43 U=52 (number) s=119 (number) K=-3 (number) j=0 (number) u=nil (ERR) p=121 (number) R=s5:delay (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 44 U=30 (number) s=162 (number) K=s10:Disconnect (string) j=45 (number) u=s9:PostAsync (string) p=67 (number) R=2635309974 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 45 U=52 (number) s=52 (number) K=4 (number) j=0 (number) u=nil (ERR) p=12 (number) R=s3:[C] (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 46 U=30 (number) s=66 (number) K=nil (ERR) j=203 (number) u=s3:Min (string) p=207 (number) R=2588690945 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 47 U=0 (number) s=9765 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 3 48 U=68 (number) s=10 (number) K=nil (ERR) j=0 (number) u=nil (ERR) p=0 (number) R=3200171710 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 11 U=37 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=false (boolean) __REG=nil? (nil)
+__OP 3 9766 U=12 (number) s=120 (number) K=3701704763 (number) j=68 (number) u=s6:Folder (string) p=32 (number) R=s13:StarterPlayer (string) c=4 (number) __REG=nil? (nil)
+__OP 3 9766 U=12 (number) s=120 (number) K=3701704763 (number) j=68 (number) u=s6:Folder (string) p=32 (number) R=s13:StarterPlayer (string) c=4 (number) __REG=nil? (nil)
+__OP 3 9767 U=30 (number) s=66 (number) K=nil (ERR) j=203 (number) u=s3:Min (string) p=207 (number) R=2588690945 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 9768 U=12 (number) s=122 (number) K=4294967296 (number) j=83 (number) u=s3:>I4 (string) p=40 (number) R=4126537205 (number) c=4 (number) __REG=nil? (nil)
+__OP 3 9769 U=30 (number) s=66 (number) K=nil (ERR) j=203 (number) u=s3:Min (string) p=207 (number) R=2588690945 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 9770 U=12 (number) s=124 (number) K=0.5 (number) j=4 (number) u=s6:vector (string) p=49 (number) R=s7:Shuffle (string) c=4 (number) __REG=nil? (nil)
+__OP 3 9771 U=30 (number) s=162 (number) K=s10:Disconnect (string) j=45 (number) u=s9:PostAsync (string) p=67 (number) R=2635309974 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 9772 U=52 (number) s=126 (number) K=-1 (number) j=0 (number) u=nil (ERR) p=50 (number) R=s6:Parent (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 9773 U=52 (number) s=71 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s8:IsClient (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 9773 U=52 (number) s=71 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s8:IsClient (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 9774 U=12 (number) s=127 (number) K=s5:Clone (string) j=6 (number) u=true (boolean) p=33 (number) R=572662306 (number) c=4 (number) __REG=nil? (nil)
+__OP 3 9775 U=30 (number) s=66 (number) K=nil (ERR) j=203 (number) u=s3:Min (string) p=207 (number) R=2588690945 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 9776 U=30 (number) s=66 (number) K=nil (ERR) j=203 (number) u=s3:Min (string) p=207 (number) R=2588690945 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 9777 U=30 (number) s=162 (number) K=s10:Disconnect (string) j=45 (number) u=s9:PostAsync (string) p=67 (number) R=2635309974 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 9778 U=30 (number) s=162 (number) K=s10:Disconnect (string) j=45 (number) u=s9:PostAsync (string) p=67 (number) R=2635309974 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 9779 U=52 (number) s=83 (number) K=s6:cancel (string) j=0 (number) u=nil (ERR) p=70 (number) R=s3:>I4 (string) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 9780 U=30 (number) s=9717 (number) K=2147483647 (number) j=232217242 (number) u=nil (ERR) p=48 (number) R=nil (ERR) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 9781 U=30 (number) s=162 (number) K=s10:Disconnect (string) j=45 (number) u=s9:PostAsync (string) p=67 (number) R=2635309974 (number) c=2147483648 (number) __REG=nil? (nil)
+__OP 3 9782 U=0 (number) s=48 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=2147483647 (number) c=nil (ERR) __REG=nil? (nil)
+__OP 3 9783 U=68 (number) s=10 (number) K=nil (ERR) j=0 (number) u=nil (ERR) p=0 (number) R=3200171710 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 11 U=37 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=false (boolean) __REG=nil? (nil)
+__OP 3 49 U=52 (number) s=82 (number) K=s7:__index (string) j=0 (number) u=nil (ERR) p=27 (number) R=619500967 (number) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 50 U=12 (number) s=129 (number) K=s2:>f (string) j=23 (number) u=s5:table (string) p=90 (number) R=s5:close (string) c=4 (number) __REG=nil? (nil)
+__OP 3 50 U=12 (number) s=129 (number) K=s2:>f (string) j=23 (number) u=s5:table (string) p=90 (number) R=s5:close (string) c=4 (number) __REG=nil? (nil)
+__OP 3 51 U=12 (number) s=131 (number) K=-1 (number) j=62 (number) u=s10:GetService (string) p=74 (number) R=nil (ERR) c=4 (number) __REG=nil? (nil)
+__OP 3 52 U=50 (number) s=57 (number) K=nil (ERR) j=57 (number) u=4114419472 (number) p=58 (number) R=4114419472 (number) c=-1 (number) __REG=nil? (nil)
+__OP 3 53 U=0 (number) s=2 (number) K=3228644090 (number) j=0 (number) u=nil (ERR) p=61 (number) R=3917571401 (number) c=nil (ERR) __REG=nil? (nil)
+__OP 3 53 U=0 (number) s=2 (number) K=3228644090 (number) j=0 (number) u=nil (ERR) p=61 (number) R=3917571401 (number) c=nil (ERR) __REG=nil? (nil)
+__OP 3 54 U=52 (number) s=26 (number) K=s11:NextInteger (string) j=0 (number) u=nil (ERR) p=35 (number) R=-2 (number) c=s3:[C] (string) __REG=nil? (nil)
+__OP 3 55 U=12 (number) s=2 (number) K=s26:GetTangentOnCurveArcLength (string) j=4 (number) u=s6:vector (string) p=31 (number) R=3917571401 (number) c=4 (number) __REG=nil? (nil)
+__OP 3 56 U=12 (number) s=4 (number) K=s6:Random (string) j=68 (number) u=s6:Folder (string) p=89 (number) R=s6:vector (string) c=4 (number) __REG=nil? (nil)
+__OP 3 57 U=12 (number) s=6 (number) K=s8:IsServer (string) j=22 (number) u=537727585 (number) p=18 (number) R=true (boolean) c=4 (number) __REG=t2 (table)
+__OP 3 58 U=80 (number) s=0 (number) K=s23:The metatable is locked (string) j=211 (number) u=0.28669052010447371 (number) p=96 (number) R=nil (ERR) c=s1:J (string) __REG=nil? (nil)
+__OP 3 97 U=183 (number) s=216 (number) K=7403097 (number) j=23 (number) u=s5:table (string) p=54 (number) R=s7:Vector2 (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 3 98 U=183 (number) s=216 (number) K=7403097 (number) j=23 (number) u=s5:table (string) p=54 (number) R=s7:Vector2 (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 3 99 U=8 (number) s=72 (number) K=s14:NextUnitVector (string) j=63 (number) u=s16:SetControlPoints (string) p=9 (number) R=4108126448 (number) c=s4:byte (string) __REG=nil? (nil)
+__OP 3 100 U=183 (number) s=216 (number) K=7403097 (number) j=23 (number) u=s5:table (string) p=54 (number) R=s7:Vector2 (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 3 101 U=10 (number) s=60 (number) K=s14:NextUnitVector (string) j=36 (number) u=-4 (number) p=9 (number) R=s1:f (string) c=3200171710 (number) __REG=nil? (nil)
+__OP 3 102 U=12 (number) s=24 (number) K=s14:NextUnitVector (string) j=51 (number) u=s8:Instance (string) p=9 (number) R=2 (number) c=4 (number) __REG=nil? (nil)
+__OP 3 103 U=14 (number) s=73 (number) K=s14:NextUnitVector (string) j=38 (number) u=255 (number) p=9 (number) R=s11:GetChildren (string) c=s8:GetAsync (string) __REG=nil? (nil)
+__OP 3 103 U=14 (number) s=73 (number) K=s14:NextUnitVector (string) j=38 (number) u=255 (number) p=9 (number) R=s11:GetChildren (string) c=s8:GetAsync (string) __REG=nil? (nil)
+__OP 3 104 U=17 (number) s=91 (number) K=s14:NextUnitVector (string) j=90 (number) u=s2:>f (string) p=9 (number) R=4059689327 (number) c=s9:FromValue (string) __REG=nil? (nil)
+__OP 3 105 U=19 (number) s=64 (number) K=s14:NextUnitVector (string) j=90 (number) u=s2:>f (string) p=9 (number) R=s1:Z (string) c=32 (number) __REG=nil? (nil)
+__OP 3 105 U=19 (number) s=64 (number) K=s14:NextUnitVector (string) j=90 (number) u=s2:>f (string) p=9 (number) R=s1:Z (string) c=32 (number) __REG=nil? (nil)
+__OP 3 106 U=85 (number) s=0 (number) K=s3:[C] (string) j=66 (number) u=2588690945 (number) p=52 (number) R=nil (ERR) c=s1:X (string) __REG=nil? (nil)
+__OP 3 107 U=15 (number) s=0 (number) K=0.5 (number) j=0 (number) u=nil (ERR) p=49 (number) R=nil (ERR) c=4059689328 (number) __REG=nil? (nil)
+__OP 3 16 U=0 (number) s=66 (number) K=s11:NextInteger (string) j=0 (number) u=nil (ERR) p=35 (number) R=2588690945 (number) c=nil (ERR) __REG=nil? (nil)
+__OP 3 86 U=21 (number) s=27 (number) K=s14:NextUnitVector (string) j=36 (number) u=-4 (number) p=9 (number) R=s7:__index (string) c=s2:<f (string) __REG=nil? (nil)
+__OP 3 87 U=183 (number) s=216 (number) K=7403097 (number) j=23 (number) u=s5:table (string) p=54 (number) R=s7:Vector2 (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 3 88 U=23 (number) s=49 (number) K=s14:NextUnitVector (string) j=56 (number) u=2189591170 (number) p=9 (number) R=0.5 (number) c=s5:table (string) __REG=nil? (nil)
+__OP 3 89 U=59 (number) s=25 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s7:Destroy (string) c=4294967295 (number) __REG=nil? (nil)
+__OP 3 90 U=27 (number) s=45 (number) K=s14:NextUnitVector (string) j=32 (number) u=3701704763 (number) p=9 (number) R=s9:PostAsync (string) c=s7:__index (string) __REG=nil? (nil)
+__OP 3 90 U=27 (number) s=45 (number) K=s14:NextUnitVector (string) j=32 (number) u=3701704763 (number) p=9 (number) R=s9:PostAsync (string) c=s7:__index (string) __REG=nil? (nil)
+__OP 3 91 U=247 (number) s=52 (number) K=7403097 (number) j=150 (number) u=s8:tonumber (string) p=54 (number) R=s3:[C] (string) c=t3 (table) __REG=nil? (nil)
+__OP 3 92 U=90 (number) s=29 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=3515703041 (number) c=s2:>f (string) __REG=nil? (nil)
+__OP 3 92 U=90 (number) s=29 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=3515703041 (number) c=s2:>f (string) __REG=nil? (nil)
+__OP 3 93 U=247 (number) s=52 (number) K=7403097 (number) j=150 (number) u=s8:tonumber (string) p=54 (number) R=s3:[C] (string) c=t4 (table) __REG=nil? (nil)
+__OP 3 94 U=247 (number) s=52 (number) K=7403097 (number) j=150 (number) u=s8:tonumber (string) p=54 (number) R=s3:[C] (string) c=t5 (table) __REG=nil? (nil)
+__OP 3 95 U=58 (number) s=0 (number) K=s3:[C] (string) j=66 (number) u=2588690945 (number) p=52 (number) R=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 3 96 U=15 (number) s=0 (number) K=0.5 (number) j=0 (number) u=nil (ERR) p=49 (number) R=nil (ERR) c=4059689328 (number) __REG=nil? (nil)
+__OP 3 16 U=0 (number) s=66 (number) K=s11:NextInteger (string) j=0 (number) u=nil (ERR) p=35 (number) R=2588690945 (number) c=nil (ERR) __REG=nil? (nil)
+__OP 3 59 U=59 (number) s=49 (number) K=s14:NextUnitVector (string) j=78 (number) u=s8:function (string) p=9 (number) R=0.5 (number) c=4294967295 (number) __REG=nil? (nil)
+__OP 3 60 U=68 (number) s=16 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s8:EnumType (string) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 60 U=68 (number) s=16 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s8:EnumType (string) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 61 U=33 (number) s=77 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=1397969747 (number) c=s5:Clone (string) __REG=2 (number)
+__OP 3 62 U=247 (number) s=52 (number) K=7403097 (number) j=150 (number) u=s8:tonumber (string) p=54 (number) R=s3:[C] (string) c=t6 (table) __REG=nil? (nil)
+__OP 3 63 U=56 (number) s=63 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s16:SetControlPoints (string) c=2189591170 (number) __REG=nil? (nil)
+__OP 3 64 U=34 (number) s=133 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=2154967927 (number) c=s5:Scale (string) __REG=nil? (nil)
+__OP 3 65 U=69 (number) s=74 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=-1 (number) c=s4:Name (string) __REG=nil? (nil)
+__OP 3 66 U=69 (number) s=78 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s8:function (string) c=s4:Name (string) __REG=1099 (number)
+__OP 3 67 U=33 (number) s=86 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s4:Axis (string) c=s5:Clone (string) __REG=nil? (nil)
+__OP 3 68 U=183 (number) s=216 (number) K=7403097 (number) j=23 (number) u=s5:table (string) p=54 (number) R=s7:Vector2 (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 3 69 U=72 (number) s=62 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s10:GetService (string) c=4108126448 (number) __REG=nil? (nil)
+__OP 3 70 U=44 (number) s=81 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s8:FromName (string) c=t7 (table) __REG=nil? (nil)
+__OP 3 71 U=247 (number) s=52 (number) K=7403097 (number) j=150 (number) u=s8:tonumber (string) p=54 (number) R=s3:[C] (string) c=t8 (table) __REG=nil? (nil)
+__OP 3 72 U=91 (number) s=56 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=2189591170 (number) c=4059689327 (number) __REG=nil? (nil)
+__OP 3 73 U=74 (number) s=0 (number) K=s3:[C] (string) j=66 (number) u=2588690945 (number) p=52 (number) R=nil (ERR) c=-1 (number) __REG=nil? (nil)
+__OP 3 74 U=15 (number) s=0 (number) K=0.5 (number) j=0 (number) u=nil (ERR) p=49 (number) R=nil (ERR) c=4059689328 (number) __REG=nil? (nil)
+__OP 3 16 U=0 (number) s=66 (number) K=s11:NextInteger (string) j=0 (number) u=nil (ERR) p=35 (number) R=2588690945 (number) c=nil (ERR) __REG=nil? (nil)
+__OP 3 75 U=36 (number) s=80 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s1:J (string) c=-4 (number) __REG=nil? (nil)
+__OP 3 76 U=33 (number) s=75 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s8:FromAxis (string) c=s5:Clone (string) __REG=nil? (nil)
+__OP 3 77 U=247 (number) s=52 (number) K=7403097 (number) j=150 (number) u=s8:tonumber (string) p=54 (number) R=s3:[C] (string) c=t9 (table) __REG=nil? (nil)
+__OP 3 78 U=32 (number) s=73 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s11:GetChildren (string) c=3701704763 (number) __REG=nil? (nil)
+__OP 3 78 U=32 (number) s=73 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s11:GetChildren (string) c=3701704763 (number) __REG=nil? (nil)
+__OP 3 79 U=32 (number) s=70 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=s6:cancel (string) c=3701704763 (number) __REG=nil? (nil)
+__OP 3 80 U=247 (number) s=52 (number) K=7403097 (number) j=150 (number) u=s8:tonumber (string) p=54 (number) R=s3:[C] (string) c=t10 (table) __REG=nil? (nil)
+__OP 3 81 U=68 (number) s=90 (number) K=s14:NextUnitVector (string) j=36 (number) u=-4 (number) p=9 (number) R=s2:>f (string) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 81 U=68 (number) s=90 (number) K=s14:NextUnitVector (string) j=36 (number) u=-4 (number) p=9 (number) R=s2:>f (string) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 82 U=9658 (number) s=107 (number) K=7403097 (number) j=64855442 (number) u=nil (ERR) p=54 (number) R=s4:Unit (string) c=nil (ERR) __REG=nil? (nil)
+__OP 3 83 U=183 (number) s=216 (number) K=7403097 (number) j=23 (number) u=s5:table (string) p=54 (number) R=s7:Vector2 (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 3 84 U=3343 (number) s=0 (number) K=s3:[C] (string) j=66 (number) u=2588690945 (number) p=52 (number) R=nil (ERR) c=nil (ERR) __REG=nil? (nil)
+__OP 3 85 U=15 (number) s=0 (number) K=0.5 (number) j=0 (number) u=nil (ERR) p=49 (number) R=nil (ERR) c=4059689328 (number) __REG=nil? (nil)
+__OP 3 16 U=0 (number) s=66 (number) K=s11:NextInteger (string) j=0 (number) u=nil (ERR) p=35 (number) R=2588690945 (number) c=nil (ERR) __REG=nil? (nil)
+__OP 3 3344 U=183 (number) s=216 (number) K=7403097 (number) j=23 (number) u=s5:table (string) p=54 (number) R=s7:Vector2 (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 3 3345 U=37 (number) s=91 (number) K=2492765332 (number) j=0 (number) u=nil (ERR) p=13 (number) R=4059689327 (number) c=false (boolean) __REG=nil? (nil)
+__OP 3 3346 U=89 (number) s=39 (number) K=s14:NextUnitVector (string) j=50 (number) u=-1 (number) p=9 (number) R=s4:utf8 (string) c=s6:Random (string) __REG=nil? (nil)
+__OP 3 3347 U=183 (number) s=216 (number) K=7403097 (number) j=23 (number) u=s5:table (string) p=54 (number) R=s7:Vector2 (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 3 3348 U=134 (number) s=32 (number) K=s14:NextUnitVector (string) j=46 (number) u=s5:defer (string) p=9 (number) R=3701704763 (number) c=s5:slnaf (string) __REG=nil? (nil)
+__OP 3 3348 U=134 (number) s=32 (number) K=s14:NextUnitVector (string) j=46 (number) u=s5:defer (string) p=9 (number) R=3701704763 (number) c=s5:slnaf (string) __REG=nil? (nil)
+__OP 3 3349 U=137 (number) s=42 (number) K=s14:NextUnitVector (string) j=48 (number) u=2147483647 (number) p=9 (number) R=297964905 (number) c=0.3333333432674408 (number) __REG=nil? (nil)
+__OP 3 3350 U=139 (number) s=44 (number) K=s14:NextUnitVector (string) j=39 (number) u=s4:utf8 (string) p=9 (number) R=t11 (table) c=1717975808 (number) __REG=nil? (nil)
+__OP 3 3350 U=139 (number) s=44 (number) K=s14:NextUnitVector (string) j=39 (number) u=s4:utf8 (string) p=9 (number) R=t11 (table) c=1717975808 (number) __REG=nil? (nil)
+__OP 3 3351 U=141 (number) s=45 (number) K=s14:NextUnitVector (string) j=30 (number) u=2147483648 (number) p=9 (number) R=s9:PostAsync (string) c=nil (ERR) __REG=nil? (nil)
+__OP 3 3352 U=678 (number) s=0 (number) K=s3:[C] (string) j=66 (number) u=2588690945 (number) p=52 (number) R=nil (ERR) c=s5:match (string) __REG=nil? (nil)
+__OP 3 3353 U=15 (number) s=0 (number) K=0.5 (number) j=0 (number) u=nil (ERR) p=49 (number) R=nil (ERR) c=4059689328 (number) __REG=nil? (nil)
+__OP 3 16 U=0 (number) s=66 (number) K=s11:NextInteger (string) j=0 (number) u=nil (ERR) p=35 (number) R=2588690945 (number) c=nil (ERR) __REG=nil? (nil)
+__OP 3 679 U=143 (number) s=51 (number) K=s14:NextUnitVector (string) j=37 (number) u=false (boolean) p=9 (number) R=s8:Instance (string) c=nil (ERR) __REG=nil? (nil)
+__OP 3 680 U=145 (number) s=37 (number) K=s14:NextUnitVector (string) j=46 (number) u=s5:defer (string) p=9 (number) R=false (boolean) c=s5:pcall (string) __REG=nil? (nil)
+__OP 3 681 U=147 (number) s=35 (number) K=s14:NextUnitVector (string) j=42 (number) u=297964905 (number) p=9 (number) R=s11:NextInteger (string) c=s54:input.lua:161: attempt to get length of a thread value (string) __REG=nil? (nil)
+__OP 3 681 U=147 (number) s=35 (number) K=s14:NextUnitVector (string) j=42 (number) u=297964905 (number) p=9 (number) R=s11:NextInteger (string) c=s54:input.lua:161: attempt to get length of a thread value (string) __REG=nil? (nil)
+__OP 3 682 U=149 (number) s=37 (number) K=s14:NextUnitVector (string) j=64 (number) u=s1:Z (string) p=9 (number) R=false (boolean) c=s4:find (string) __REG=nil? (nil)
+__OP 3 683 U=183 (number) s=216 (number) K=7403097 (number) j=23 (number) u=s5:table (string) p=54 (number) R=s7:Vector2 (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 3 684 U=183 (number) s=216 (number) K=7403097 (number) j=23 (number) u=s5:table (string) p=54 (number) R=s7:Vector2 (string) c=s4:wrap (string) __REG=nil? (nil)
+__OP 3 685 U=247 (number) s=52 (number) K=7403097 (number) j=150 (number) u=s8:tonumber (string) p=54 (number) R=s3:[C] (string) c=t12 (table) __REG=nil? (nil)
+__OP 3 686 U=151 (number) s=45 (number) K=s14:NextUnitVector (string) j=34 (number) u=s5:Scale (string) p=9 (number) R=s9:PostAsync (string) c=nil (ERR) __REG=nil? (nil)
+__OP 3 687 U=67 (number) s=0 (number) K=s4:utf8 (string) j=2905 (number) u=nil (ERR) p=39 (number) R=nil (ERR) c=s10:Disconnect (string) __REG=nil? (nil)
+__OP 3 2906 U=60 (number) s=45 (number) K=3260800024 (number) j=32 (number) u=3701704763 (number) p=153 (number) R=s9:PostAsync (string) c=s1:f (string) __REG=nil? (nil)
+__OP 3 2907 U=113 (number) s=72 (number) K=nil (ERR) j=48 (number) u=2147483647 (number) p=0 (number) R=4108126448 (number) c=s8:NormalId (string) __REG=nil? (nil)
+__OP 3 2908 U=113 (number) s=64 (number) K=nil (ERR) j=35 (number) u=s11:NextInteger (string) p=0 (number) R=s1:Z (string) c=s8:NormalId (string) __REG=nil? (nil)
+__OP 3 2909 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 2910 U=60 (number) s=48 (number) K=s4:bnot (string) j=43 (number) u=s5:spawn (string) p=155 (number) R=2147483647 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 3 2911 U=60 (number) s=4 (number) K=nil (ERR) j=49 (number) u=0.5 (number) p=157 (number) R=s6:vector (string) c=s1:f (string) __REG=nil? (nil)
+__OP 3 2912 U=60 (number) s=6 (number) K=s18:fromEulerAnglesXYZ (string) j=5 (number) u=s4:Enum (string) p=159 (number) R=true (boolean) c=s1:f (string) __REG=nil? (nil)
+__OP 3 2913 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 2914 U=60 (number) s=8 (number) K=t13 (table) j=7 (number) u=0.125 (number) p=161 (number) R=s4:byte (string) c=s1:f (string) __REG=nil? (nil)
+__OP 3 2915 U=60 (number) s=10 (number) K=2087552847 (number) j=9 (number) u=s14:NextUnitVector (string) p=163 (number) R=3200171710 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 3 2915 U=60 (number) s=10 (number) K=2087552847 (number) j=9 (number) u=s14:NextUnitVector (string) p=163 (number) R=3200171710 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 3 2916 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 2917 U=68 (number) s=66 (number) K=nil (ERR) j=537 (number) u=nil (ERR) p=0 (number) R=2588690945 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 2918 U=43 (number) s=0 (number) K=nil (ERR) j=16 (number) u=s8:EnumType (string) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 17 U=57 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 3 538 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 539 U=60 (number) s=12 (number) K=1301143064 (number) j=11 (number) u=1897349700 (number) p=165 (number) R=4 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 3 539 U=60 (number) s=12 (number) K=1301143064 (number) j=11 (number) u=1897349700 (number) p=165 (number) R=4 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 3 540 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 541 U=60 (number) s=14 (number) K=nil (ERR) j=13 (number) u=2492765332 (number) p=167 (number) R=s8:GetAsync (string) c=s1:f (string) __REG=nil? (nil)
+__OP 3 542 U=60 (number) s=17 (number) K=2435380402 (number) j=15 (number) u=4059689328 (number) p=169 (number) R=s9:FromValue (string) c=s1:f (string) __REG=nil? (nil)
+__OP 3 543 U=60 (number) s=19 (number) K=t14 (table) j=18 (number) u=s8:IsServer (string) p=171 (number) R=32 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 3 544 U=60 (number) s=21 (number) K=2023403774 (number) j=20 (number) u=s0: (string) p=173 (number) R=s2:<f (string) c=s1:f (string) __REG=nil? (nil)
+__OP 3 545 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 546 U=113 (number) s=88 (number) K=nil (ERR) j=22 (number) u=537727585 (number) p=0 (number) R=s9:Connected (string) c=s8:NormalId (string) __REG=nil? (nil)
+__OP 3 547 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 548 U=60 (number) s=24 (number) K=t15 (table) j=23 (number) u=s5:table (string) p=175 (number) R=2 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 3 549 U=68 (number) s=66 (number) K=nil (ERR) j=2385 (number) u=nil (ERR) p=0 (number) R=2588690945 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 550 U=43 (number) s=0 (number) K=nil (ERR) j=16 (number) u=s8:EnumType (string) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 17 U=57 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 3 2386 U=60 (number) s=27 (number) K=s1:a (string) j=25 (number) u=s7:Destroy (string) p=177 (number) R=s7:__index (string) c=s1:f (string) __REG=nil? (nil)
+__OP 3 2386 U=60 (number) s=27 (number) K=s1:a (string) j=25 (number) u=s7:Destroy (string) p=177 (number) R=s7:__index (string) c=s1:f (string) __REG=nil? (nil)
+__OP 3 2387 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 2388 U=60 (number) s=29 (number) K=0.8888888955116272 (number) j=28 (number) u=0.0625 (number) p=179 (number) R=3515703041 (number) c=s1:f (string) __REG=nil? (nil)
+__OP 3 2389 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 2390 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 2391 U=91 (number) s=61 (number) K=0.3333333432674408 (number) j=4017 (number) u=nil (ERR) p=137 (number) R=3228644090 (number) c=4059689327 (number) __REG=nil? (nil)
+__OP 3 2392 U=43 (number) s=0 (number) K=nil (ERR) j=3025 (number) u=nil (ERR) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 3026 U=68 (number) s=66 (number) K=nil (ERR) j=2279 (number) u=nil (ERR) p=0 (number) R=2588690945 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 3027 U=43 (number) s=0 (number) K=nil (ERR) j=16 (number) u=s8:EnumType (string) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 17 U=57 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 3 2280 U=54 (number) s=2 (number) K=nil (ERR) j=252524727 (number) u=nil (ERR) p=8858 (number) R=3917571401 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 2281 U=91 (number) s=61 (number) K=s6:Folder (string) j=1598 (number) u=nil (ERR) p=68 (number) R=3228644090 (number) c=4059689327 (number) __REG=nil? (nil)
+__OP 3 2281 U=91 (number) s=61 (number) K=s6:Folder (string) j=1598 (number) u=nil (ERR) p=68 (number) R=3228644090 (number) c=4059689327 (number) __REG=nil? (nil)
+__OP 3 2282 U=43 (number) s=0 (number) K=nil (ERR) j=5744 (number) u=nil (ERR) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 5745 U=68 (number) s=66 (number) K=nil (ERR) j=8858 (number) u=nil (ERR) p=0 (number) R=2588690945 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 5746 U=43 (number) s=0 (number) K=nil (ERR) j=16 (number) u=s8:EnumType (string) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 17 U=57 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 3 8859 U=68 (number) s=66 (number) K=nil (ERR) j=3027 (number) u=nil (ERR) p=0 (number) R=2588690945 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 8860 U=43 (number) s=0 (number) K=nil (ERR) j=16 (number) u=s8:EnumType (string) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 8860 U=43 (number) s=0 (number) K=nil (ERR) j=16 (number) u=s8:EnumType (string) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 17 U=57 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 3 3028 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 3029 U=91 (number) s=61 (number) K=s5:Clone (string) j=1065 (number) u=nil (ERR) p=33 (number) R=3228644090 (number) c=4059689327 (number) __REG=nil? (nil)
+__OP 3 3030 U=43 (number) s=0 (number) K=nil (ERR) j=9763 (number) u=nil (ERR) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 9764 U=68 (number) s=66 (number) K=nil (ERR) j=7337 (number) u=nil (ERR) p=0 (number) R=2588690945 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 9765 U=43 (number) s=0 (number) K=nil (ERR) j=16 (number) u=s8:EnumType (string) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 17 U=57 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 3 7338 U=91 (number) s=61 (number) K=s8:EnumType (string) j=5533 (number) u=nil (ERR) p=16 (number) R=3228644090 (number) c=4059689327 (number) __REG=nil? (nil)
+__OP 3 7339 U=43 (number) s=0 (number) K=nil (ERR) j=2311 (number) u=nil (ERR) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 2312 U=68 (number) s=66 (number) K=nil (ERR) j=6994 (number) u=nil (ERR) p=0 (number) R=2588690945 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 2313 U=43 (number) s=0 (number) K=nil (ERR) j=16 (number) u=s8:EnumType (string) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 17 U=57 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 3 6995 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 6996 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 6997 U=91 (number) s=61 (number) K=0.125 (number) j=4005 (number) u=nil (ERR) p=7 (number) R=3228644090 (number) c=4059689327 (number) __REG=nil? (nil)
+__OP 3 6998 U=43 (number) s=0 (number) K=nil (ERR) j=2247 (number) u=nil (ERR) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 2248 U=68 (number) s=66 (number) K=nil (ERR) j=2249 (number) u=nil (ERR) p=0 (number) R=2588690945 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 2249 U=43 (number) s=0 (number) K=nil (ERR) j=16 (number) u=s8:EnumType (string) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 17 U=57 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 3 2250 U=91 (number) s=61 (number) K=s12:nfcnormalize (string) j=2282 (number) u=nil (ERR) p=3 (number) R=3228644090 (number) c=4059689327 (number) __REG=nil? (nil)
+__OP 3 2251 U=43 (number) s=0 (number) K=nil (ERR) j=3124 (number) u=nil (ERR) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 3125 U=68 (number) s=66 (number) K=nil (ERR) j=870 (number) u=nil (ERR) p=0 (number) R=2588690945 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 3126 U=43 (number) s=0 (number) K=nil (ERR) j=16 (number) u=s8:EnumType (string) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 17 U=57 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 3 871 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 872 U=54 (number) s=230 (number) K=nil (ERR) j=29 (number) u=3515703041 (number) p=212 (number) R=2271946237 (number) c=7403097 (number) __REG=nil? (nil)
+__OP 3 873 U=91 (number) s=61 (number) K=s8:userdata (string) j=3006 (number) u=nil (ERR) p=1 (number) R=3228644090 (number) c=4059689327 (number) __REG=nil? (nil)
+__OP 3 3007 U=54 (number) s=16 (number) K=nil (ERR) j=319261126 (number) u=nil (ERR) p=9027 (number) R=s8:EnumType (string) c=7403097 (number) __REG=nil? (nil)
+__OP 3 3008 U=54 (number) s=41 (number) K=nil (ERR) j=147124881 (number) u=nil (ERR) p=1093 (number) R=s3:len (string) c=7403097 (number) __REG=nil? (nil)
+__OP 3 3009 U=91 (number) s=61 (number) K=3917571401 (number) j=9036 (number) u=nil (ERR) p=2 (number) R=3228644090 (number) c=4059689327 (number) __REG=nil? (nil)
+__OP 3 3010 U=43 (number) s=0 (number) K=nil (ERR) j=1780 (number) u=nil (ERR) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 1781 U=68 (number) s=66 (number) K=nil (ERR) j=1093 (number) u=nil (ERR) p=0 (number) R=2588690945 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 1782 U=43 (number) s=0 (number) K=nil (ERR) j=16 (number) u=s8:EnumType (string) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 17 U=57 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 3 1094 U=72 (number) s=87 (number) K=228174871 (number) j=2 (number) u=3917571401 (number) p=662 (number) R=0 (number) c=4108126448 (number) __REG=nil? (nil)
+__OP 3 1095 U=145 (number) s=0 (number) K=s2311:\x0A\x09\x09\x09\x09 .@%(/*,.......      ...,,*/(#%&@@.\x0A\x09\x09\x09 (*   ,/(#%%&&@@@@&%((////(((##%###((/**,,.     ,//(&.\x0A\x09\x09   /* .%@@@@@@@@%,  .(&@@@&&&&&&@@@@@@&#(*,........*%@@@(.  ,#.\x0A\x09\x09 */ .&@@@@@@@*  (%,   *(&&@@@@@&%(*,.             .,*(#%(*@@&*  *,\x0A\x09\x09#, /@@@@@@* *&( ,&&/.,/#%&&@@@&(&@@@@@@@@@@@@#*,.....,/&@@@@@@@@( .%\x0A\x09   #  #@@@@@*/@% .#%./(,.,/*,//*,.,/(*@@@@@@@@@@@@%@@@@@@@@@#.#@@@@@@&. %\x0A\x09  /  &@@@@@@@@(%@# ..TRUNC (string) j=457 (number) u=s1:G (string) p=322 (number) R=nil (ERR) c=s5:pcall (string) __REG=nil? (nil)
+__OP 3 1096 U=87 (number) s=0 (number) K=s4:task (string) j=59 (number) u=4294967295 (number) p=337 (number) R=nil (ERR) c=0 (number) __REG=nil? (nil)
+__OP 3 1097 U=54 (number) s=35 (number) K=nil (ERR) j=513684333 (number) u=nil (ERR) p=1099 (number) R=s11:NextInteger (string) c=7403097 (number) __REG=nil? (nil)
+__OP 3 1098 U=68 (number) s=66 (number) K=nil (ERR) j=1099 (number) u=nil (ERR) p=0 (number) R=2588690945 (number) c=s6:Folder (string) __REG=nil? (nil)
+__OP 3 1099 U=43 (number) s=0 (number) K=nil (ERR) j=16 (number) u=s8:EnumType (string) p=0 (number) R=nil (ERR) c=s5:spawn (string) __REG=nil? (nil)
+__OP 3 17 U=57 (number) s=0 (number) K=2588690945 (number) j=0 (number) u=nil (ERR) p=66 (number) R=nil (ERR) c=4114419472 (number) __REG=nil? (nil)
+__OP 3 1100 U=134 (number) s=60 (number) K=s6:cancel (string) j=59 (number) u=4294967295 (number) p=70 (number) R=s1:f (string) c=s5:slnaf (string) __REG=nil? (nil)
+== POSTSTOP done ==

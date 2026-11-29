@@ -1,0 +1,2 @@
+# program string pool extracted from /home/z/my-project/Charlie-Deobfuscation/work/zain20m/deob_out/Lura_Obfuscator_v15_1_deob_chunk.lua
+# 0 unique natural-text strings

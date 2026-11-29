@@ -1,0 +1,14 @@
+{
+ "total": 2,
+ "pass": 0,
+ "results": [
+  {
+   "stem": "6b8f051bc76c3b06",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "e45f80fbe0bad64c",
+   "verdict": "SKIP:no-closures-table"
+  }
+ ]
+}

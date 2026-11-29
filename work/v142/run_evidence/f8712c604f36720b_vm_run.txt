@@ -1,0 +1,4 @@
+v15 boot check: f8712c604f36720b
+run_seconds=120 rc=0 timed_out=False
+
+BOOT-DEFER-FAIL: tail pattern not matched

@@ -1,0 +1,114 @@
+{
+ "sample": "392628e9da400b8a",
+ "verdict": "BROKEN (counterfeit interpreter; encrypted data present but the code that decrypts/interprets it does not exist in the published bytes)",
+ "machine_table": {
+  "members": 279,
+  "named_functions": 189,
+  "slots": 57,
+  "slots_pointing_to_undefined_globals": 41,
+  "fake_global_slot_sample": [
+   "35=DTGCGO.IFKI",
+   "54=YWGCGT.UFYFG13",
+   "93=TROinI.HUSZ",
+   "7=wFDWor3.MDY",
+   "40=VRUinF.forJYW",
+   "29=WXDOC.ENKZCR"
+  ]
+ },
+ "slot_integrity": {
+  "in_body_slot_refs": 1194,
+  "refs_to_nonexistent_slots": 755,
+  "pct_invalid": 63.2,
+  "functions_with_at_least_one_bad_ref": 183
+ },
+ "undefined_global_reads": {
+  "total": 7118,
+  "distinct_names": 52,
+  "top": [
+   [
+    "D",
+    250
+   ],
+   [
+    "n",
+    237
+   ],
+   [
+    "p",
+    237
+   ],
+   [
+    "B",
+    233
+   ],
+   [
+    "C",
+    217
+   ],
+   [
+    "T",
+    198
+   ],
+   [
+    "r",
+    197
+   ],
+   [
+    "L",
+    195
+   ]
+  ]
+ },
+ "working_build_f44daa11_comparison": {
+  "f44_global_reads_in_machine_functions": 0,
+  "f44_slots": 87,
+  "note": "a working v15.0 machine reads ZERO globals in its function members -- fully closed over slots/params/locals"
+ },
+ "dispatch_loops": {
+  "total_while_true": 14,
+  "fetch_opcode_var": 8,
+  "note": "every loop that fetches an opcode variable then tests OTHER variables in its if-tree (e.g. fetch N, test I/O/K/M) with contradictory branches (I<50 then I>=97) -- decoys; vmmap.py resolves 0 real handlers",
+  "heads": [
+   "while true do if V<=8 then return b;elseif V<=2 then J=y[B];X=z[z[b]];H=z[d[x]];j=b[b[m]];M=b[x[z]];s=x[x[Y]];m=x[c[J]];",
+   "while true do local N=g[g];if I<50 then if I>=97 then if O>=49 then if K>=16 then if N<97 then if I==32 then E,C={...},P",
+   "while true do local J=j[g];if M<56 then if M<42 then if I>=8 then if M>=5 then if J<8 then jP={[0]=kO,[5]=e,[2]=Y,[9]=q}"
+  ]
+ },
+ "big_embedded_strings": {
+  "count": 14,
+  "total_bytes": 286577,
+  "largest": [
+   {
+    "kind": "long-bracket",
+    "at": 49571,
+    "len": 109511
+   },
+   {
+    "kind": "quoted",
+    "at": 103472,
+    "len": 58841
+   },
+   {
+    "kind": "quoted",
+    "at": 162321,
+    "len": 49980
+   },
+   {
+    "kind": "quoted",
+    "at": 219600,
+    "len": 20212
+   }
+  ],
+  "note": "high-entropy encrypted VM data; the decryption code lived in the missing prelude/entry and cannot be recovered from this file"
+ },
+ "entry": {
+  "tail_call": ":pW()(...)",
+  "member_defined": false
+ },
+ "upstream": {
+  "url": "github.com/terrorlua/obfuscator-samples Luraph/v15.0",
+  "upstream_size": 253339,
+  "local_size": 253339,
+  "byte_identical": true
+ }
+}

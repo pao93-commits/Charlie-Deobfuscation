@@ -1,9 +1,6 @@
-sample: d555dc2d9437b03a (690251 bytes)
-run: bin/luau --codegen probe, 545s window, exit=-1
-loadstrings observed: [('1', '690251', '=sample', 'true')]
-vm boot: ['[runner] vm-entry deferred for tracing (entry=N)', '[runner] vm-table wrapped', '[runner] vm running under trace']
-wrapped method count: 157
-vm TOTAL heartbeats: 154
-last heartbeat: TOTAL #154000000 t=3629.5
-hot methods: BJ=58554029 d=16480868 DJ=433621 m=350232 lf=122910 gJ=121912 
-finished: []
+v15 boot check: d555dc2d9437b03a
+run_seconds=120 rc=0 timed_out=False
+
+TAILSHAPE D
+VMT-OK entry=N type=function
+VM-FINISHED(noargs) ok=false ret_type=string err=[string "deob_deferred"]:1: attempt to index nil with 'new'

@@ -1,0 +1,32 @@
+{
+  "stem": "05428ed688449c08",
+  "phase1": {
+    "exit": 0,
+    "timed_out": false,
+    "seconds": 1.9,
+    "loadstrings": [
+      [
+        "1",
+        "233884",
+        "Luraph"
+      ]
+    ],
+    "payload_bufs": [
+      [
+        "1",
+        "1037355"
+      ]
+    ],
+    "envprobes": [],
+    "end": [
+      "false",
+      "[string \"Luraph\"]:1: attempt to index nil with 'new'"
+    ]
+  },
+  "phase1_artifacts": {
+    "payload_src_hex_len": 233884,
+    "bytecode_hex_len": 1037355
+  },
+  "decode_pass": true,
+  "verdict": "DECODE-PASS"
+}

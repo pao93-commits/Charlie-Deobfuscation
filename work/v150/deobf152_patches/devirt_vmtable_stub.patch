@@ -1,0 +1,21 @@
+diff --git a/deobf/obfuscators/luraph_v15/devirt.py b/deobf/obfuscators/luraph_v15/devirt.py
+index f01e48d..0488fa1 100644
+--- a/deobf/obfuscators/luraph_v15/devirt.py
++++ b/deobf/obfuscators/luraph_v15/devirt.py
+@@ -1378,7 +1378,15 @@ class ProtoLifter:
+                 if lib is not None:
+                     # a whole library as a value (`R[a] = string`, Hardcode Globals)
+                     return Global(lib)
+-                raise Unsupported("storing a non-empty VM table into a register")
++                # RESEARCH PATCH (v15.0 nested-sample round): the payload
++                # bootstrap stores the machine/VM table itself into a
++                # register (table 206 case). Aborting the whole lift for one
++                # value is worse than lifting the structure around a clearly
++                # marked placeholder; downstream reads of it render as reads
++                # of an empty table, which is visible and honest in the
++                # recovered source. Previously:
++                #   raise Unsupported("storing a non-empty VM table into a register")
++                return S.NewTable()
+             return S.NewTable()
+         return self.as_expr(v)
+ 

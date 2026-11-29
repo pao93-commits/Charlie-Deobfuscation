@@ -1,0 +1,10 @@
+# program string pool extracted from samples/attachments/loadstring22.txt
+# 8 unique natural-text strings
+1	nkuoa[
+1	aieJomn@r
+1	3hol:m/ew@
+1	tmpl(o7+e6
+1	function
+1	Luraph
+1	Luraph Decompression Error: 
+1	 (does your environment support load/loadstring?)

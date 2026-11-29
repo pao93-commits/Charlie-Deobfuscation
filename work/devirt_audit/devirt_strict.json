@@ -1,0 +1,2048 @@
+{
+ "v140_2": {
+  "f46662c77bbbb5cf_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 9,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 0
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 2,
+     "sample_strings": [
+      "Position",
+      "HumanoidRootPart"
+     ],
+     "named_locals_5plus": 4,
+     "roblox_api_refs": 10
+    }
+   },
+   "verdict": "STRICT-PASS (clean)"
+  }
+ },
+ "v140_3": {
+  "43bce581c7d5b909_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 11,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 0
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 1,
+    "detail": {
+     "namecall-hook": 1
+    }
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 1,
+     "sample_strings": [
+      "InvokeServer"
+     ],
+     "named_locals_5plus": 5,
+     "roblox_api_refs": 7
+    }
+   },
+   "verdict": "STRICT-PASS:S6_vm_dispatch"
+  }
+ },
+ "v141": {
+  "06a31cf5894deaea_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 28,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 0
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 1,
+    "detail": {
+     "namecall-hook": 1
+    }
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 6,
+     "sample_strings": [
+      "ReplicatedStorage",
+      "Select Speed Attack",
+      "Select Speed Attack",
+      "weaponChange",
+      "function",
+      "Select Speed Attack"
+     ],
+     "named_locals_5plus": 3,
+     "roblox_api_refs": 32
+    }
+   },
+   "verdict": "STRICT-PASS:S6_vm_dispatch"
+  },
+  "0ad20a7701f08ffc_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 3,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 144,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 1,
+    "detail": {
+     "namecall-hook": 4
+    }
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 19,
+     "sample_strings": [
+      "Instance",
+      "Humanoid",
+      "WalkSpeed",
+      "HumanoidRootPart",
+      "Highlight",
+      "Highlight",
+      "Attachment",
+      "Attachment"
+     ],
+     "named_locals_5plus": 34,
+     "roblox_api_refs": 96
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const+S6_vm_dispatch"
+  },
+  "198ac21beca516ac_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 2,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 0
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 2,
+     "roblox_api_refs": 0,
+     "manual_read_verified": true
+    }
+   },
+   "verdict": "STRICT-PASS (clean)"
+  },
+  "31ba8202e1882c00_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 1,
+     "total_identifiers": 25,
+     "ratio": 0.04
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 0
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 8,
+     "sample_strings": [
+      "DriveSeat",
+      "Humanoid",
+      "Workspace",
+      "Humanoid",
+      "StringValue",
+      "ObjectValue",
+      "StringValue",
+      "ObjectValue"
+     ],
+     "named_locals_5plus": 10,
+     "roblox_api_refs": 55
+    }
+   },
+   "verdict": "STRICT-PASS (clean)"
+  },
+  "60a369ce7f332492_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 1,
+     "total_identifiers": 25,
+     "ratio": 0.04
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 0
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 8,
+     "sample_strings": [
+      "DriveSeat",
+      "Humanoid",
+      "Workspace",
+      "Humanoid",
+      "StringValue",
+      "ObjectValue",
+      "StringValue",
+      "ObjectValue"
+     ],
+     "named_locals_5plus": 10,
+     "roblox_api_refs": 55
+    }
+   },
+   "verdict": "STRICT-PASS (clean)"
+  },
+  "ade2ae077057da93_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 1
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 8,
+     "total_identifiers": 350,
+     "ratio": 0.023
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 0
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 65,
+     "sample_strings": [
+      "UICorner",
+      "ImageButton",
+      "UICorner",
+      "UIGradient",
+      "UICorner",
+      "UICorner",
+      "TextLabel",
+      "UICorner"
+     ],
+     "named_locals_5plus": 32,
+     "roblox_api_refs": 288
+    }
+   },
+   "verdict": "STRICT-PASS (clean)"
+  },
+  "c42f98d6f5336e88_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 1
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 8,
+     "total_identifiers": 350,
+     "ratio": 0.023
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 0
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 65,
+     "sample_strings": [
+      "UICorner",
+      "ImageButton",
+      "UICorner",
+      "UIGradient",
+      "UICorner",
+      "UICorner",
+      "TextLabel",
+      "UICorner"
+     ],
+     "named_locals_5plus": 32,
+     "roblox_api_refs": 288
+    }
+   },
+   "verdict": "STRICT-PASS (clean)"
+  }
+ },
+ "v142": {
+  "0cf49b3ab6ad0641_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 2,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 25,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 11,
+     "roblox_api_refs": 0
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const"
+  },
+  "0f423fe550af31f8_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 2,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 25,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 11,
+     "roblox_api_refs": 0
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const"
+  },
+  "180e038755da88b1_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 3,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 33,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 12,
+     "roblox_api_refs": 2
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const"
+  },
+  "26a45d68c836d134_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 31,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 0
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 9,
+     "roblox_api_refs": 0
+    }
+   },
+   "verdict": "STRICT-PASS (clean)"
+  },
+  "2a7cf28f22134810_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 2,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 25,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 11,
+     "roblox_api_refs": 0
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const"
+  },
+  "2c3b0567b41a96f8_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 17,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 0
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 3,
+     "sample_strings": [
+      "RunService",
+      "Workspace",
+      "Humanoid"
+     ],
+     "named_locals_5plus": 6,
+     "roblox_api_refs": 44
+    }
+   },
+   "verdict": "STRICT-PASS (clean)"
+  },
+  "3ca3d2c503d10f02_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 2,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 25,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 11,
+     "roblox_api_refs": 0
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const"
+  },
+  "4c7383b88f2f6edc_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 60,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 1
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 32,
+     "sample_strings": [
+      "Join-Slot",
+      "Teleporting in 5 seconds",
+      "Teleporting: Phase 1",
+      "Functions",
+      "Join-Map",
+      "Teleporting in 5 seconds",
+      "Teleporting: Phase 2",
+      "Join-Difficulty"
+     ],
+     "named_locals_5plus": 18,
+     "roblox_api_refs": 32
+    }
+   },
+   "verdict": "STRICT-PASS (clean)"
+  },
+  "5881851c8d808a02_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 20,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 0
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 5,
+     "sample_strings": [
+      "x0A > Elapsed : ",
+      "\n > FPS : ",
+      "\n > Rolls : ",
+      "\n > Earned Rolls : ",
+      "x0A > Earned Best Roll : "
+     ],
+     "named_locals_5plus": 13,
+     "roblox_api_refs": 0
+    }
+   },
+   "verdict": "STRICT-PASS (clean)"
+  },
+  "671d668162ff9a10_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 2,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 25,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 11,
+     "roblox_api_refs": 0
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const"
+  },
+  "73f630db58cabd2c_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 2,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 25,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 11,
+     "roblox_api_refs": 0
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const"
+  },
+  "841b4b82b2276b2f_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 2,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 25,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 11,
+     "roblox_api_refs": 0
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const"
+  },
+  "849c3601d6c105ba_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 2,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 25,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 11,
+     "roblox_api_refs": 0
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const"
+  },
+  "881f1dad31afe01a_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 7,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 0
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 1,
+    "detail": {
+     "namecall-hook": 1
+    }
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 2,
+     "roblox_api_refs": 3,
+     "manual_read_verified": true
+    }
+   },
+   "verdict": "STRICT-PASS:S6_vm_dispatch"
+  },
+  "8c5d7ad82514c79c_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 3,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 175,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 1,
+    "detail": {
+     "namecall-hook": 4
+    }
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 22,
+     "sample_strings": [
+      "Humanoid",
+      "WalkSpeed",
+      "Humanoid",
+      "WalkSpeed",
+      "HumanoidRootPart",
+      "Humanoid",
+      "Highlight",
+      "Highlight"
+     ],
+     "named_locals_5plus": 36,
+     "roblox_api_refs": 163
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const+S6_vm_dispatch"
+  },
+  "9de7324aaaa5a3aa_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 2,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 25,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 11,
+     "roblox_api_refs": 0
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const"
+  },
+  "a2399a3dc04c948e_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 2,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 25,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 11,
+     "roblox_api_refs": 0
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const"
+  },
+  "aef0e120046922d9_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 2,
+     "float_state_tests": 0,
+     "numeric_state_tests": 2
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 13,
+     "total_identifiers": 357,
+     "ratio": 0.036
+    }
+   },
+   "S5_opaque_const": {
+    "score": 3,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 60
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 115,
+     "sample_strings": [
+      "InputClient",
+      "MarketplaceService",
+      "UserInputService",
+      "rbxassetid://6415331110",
+      "rbxassetid://6415331617",
+      "LightingBlur",
+      "NoRotate",
+      "RootedGesture"
+     ],
+     "named_locals_5plus": 35,
+     "roblox_api_refs": 406
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const"
+  },
+  "bdbd8cdacaa0469d_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 4,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 0
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 2,
+     "roblox_api_refs": 1,
+     "manual_read_verified": true
+    }
+   },
+   "verdict": "STRICT-PASS (clean)"
+  },
+  "c00241e71cb43c08_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 9,
+     "float_state_tests": 0,
+     "numeric_state_tests": 3
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 9,
+     "total_identifiers": 680,
+     "ratio": 0.013
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 368,
+     "sample_strings": [
+      "TextBounds",
+      "Thickness",
+      "ImageLabel",
+      "Triangle",
+      "Triangle",
+      "RightShift",
+      "rbxassetid://18403604225",
+      "rbxassetid://18403600629"
+     ],
+     "named_locals_5plus": 69,
+     "roblox_api_refs": 270
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const"
+  },
+  "c152860fe4893d97_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 10,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 2
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 2,
+     "roblox_api_refs": 3,
+     "manual_read_verified": true
+    }
+   },
+   "verdict": "STRICT-PASS (clean)"
+  },
+  "f84140d80810ad0f_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 2,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 25,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 11,
+     "roblox_api_refs": 0
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const"
+  },
+  "fc10129c5fd7e085_devirt.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 2,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 45,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 1,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 5
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 1,
+    "detail": {
+     "namecall-hook": 1
+    }
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 0,
+    "detail": {
+     "readable_strings_8plus": 1,
+     "sample_strings": [
+      "FireServer"
+     ],
+     "named_locals_5plus": 15,
+     "roblox_api_refs": 8
+    }
+   },
+   "verdict": "STRICT-PASS:S5_opaque_const+S6_vm_dispatch"
+  }
+ },
+ "v152": {
+  "bde0c0e312f47bbc_lifted.lua": {
+   "S1_state_machine": {
+    "score": 0,
+    "detail": {
+     "until_false": 0,
+     "while_true": 0,
+     "float_state_tests": 0,
+     "numeric_state_tests": 0
+    }
+   },
+   "S2_memo_cache": {
+    "score": 0,
+    "detail": {
+     "memo_idiom": 0
+    }
+   },
+   "S3_escaped_ascii": {
+    "score": 0,
+    "detail": {
+     "hidden_ascii_strings": 0
+    }
+   },
+   "S4_single_letter": {
+    "score": 0,
+    "detail": {
+     "single_letter": 0,
+     "total_identifiers": 1,
+     "ratio": 0.0
+    }
+   },
+   "S5_opaque_const": {
+    "score": 0,
+    "detail": {
+     "hex_consts_5plus": 0,
+     "dec_consts_7plus": 0
+    }
+   },
+   "S6_vm_dispatch": {
+    "score": 0,
+    "detail": {}
+   },
+   "S7_key_table": {
+    "score": 0,
+    "detail": {
+     "big_numeric_tables": 0
+    }
+   },
+   "S8_vm_only_real_code": {
+    "score": 3,
+    "detail": {
+     "readable_strings_8plus": 0,
+     "sample_strings": [],
+     "named_locals_5plus": 0,
+     "roblox_api_refs": 0
+    }
+   },
+   "verdict": "FAIL:NO_REAL_CODE",
+   "bytes": 2767
+  }
+ }
+}

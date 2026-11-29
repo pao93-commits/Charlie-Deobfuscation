@@ -17,7 +17,7 @@ import json
 import os
 import sys
 
-PRELUDE = "/home/z/my-project/Charlie-Deobfuscation/work/v150/js_prelude.luau"
+PRELUDE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'work', 'v150', 'js_prelude.luau')
 
 
 def item_frags(lines, tbl):
@@ -62,6 +62,11 @@ def main():
         return "\n".join(parts)
     table_src = verbatim(t0)
     meta_src = verbatim(meta) if meta is not None and meta.get("type") == "AstExprTable" else None
+    # per-sample VM entry: the tail calls setmetatable(T,{}):ENTRY(...)
+    import re as _re
+    tail_txt = "\n".join(lines[-3:])
+    _m = _re.search(r'\}\s*,\s*\{\s*\}\s*\):\s*(\w+)\s*\(\s*\)\s*\(\s*\.\.\.\s*\)', tail_txt)
+    entry_name = _m.group(1) if _m else "cO"
 
     S = []
     sa = S.append
@@ -126,44 +131,33 @@ def main():
     # numeric slot wrappers -- identity-critical for the payload's anti-tamper
     # (Luau closure vs raw C closure); logging kept lean (counters only)
     sa("""
-local real125, real92, real100, real74, real33 = M[125], M[92], M[100], M[74], M[33]
-local real63, real30, real18, real88, real87 = M[63], M[30], M[18], M[88], M[87]
-local real54, real113, real29, real89, real123, real22 = M[54], M[113], M[29], M[89], M[123], M[22]
+-- GENERIC SLOT WRAPS: slot maps differ per build (polymorphism) -- e.g. 5ae
+-- [88]=buffer.read? (2-arg) vs 917b1ddbe [88]=table.move (5-arg). Any wrapper
+-- with a fixed arity breaks other builds; forward EVERYTHING instead.
+local __WRAPPED = {}
 local __READN = 0
-M[125] = function(n) __ck(); local b = real125(n); return b end
-M[92] = function(s) __ck(); return real92(s) end
-M[74] = function(a, b2, c, d, e) __ck(); return real74(a, b2, c, d, e) end
-M[33] = function(a, b2, c, d) __ck(); __READN = __READN + 1; return real33(a, b2, c, d) end
-local function __R(slot)
-  return function(b, pos)
-    __ck(); __READN = __READN + 1
-    return slot(b, pos)
+local function __wrap(slot, count_reads)
+  if type(slot) ~= 'function' then return slot end
+  if __WRAPPED[slot] then return slot end
+  __WRAPPED[slot] = true
+  return function(...)
+    __ck()
+    if count_reads then __READN = __READN + 1 end
+    return slot(...)
   end
 end
-M[18] = __R(real18)
-M[88] = __R(real88)
-M[87] = __R(real87)
-M[54] = __R(real54)
-M[113] = __R(real113)
-M[29] = function(b, pos, n) __ck(); __READN = __READN + 1; return real29(b, pos, n) end
-local function __W(slot)
-  return function(b, pos, val)
-    __ck(); __READN = __READN + 1
-    return slot(b, pos, val)
-  end
+-- wrap ONLY the slots the 5ae-era code wrapped; 100/89/123/22 must stay RAW
+-- (payload anti-tamper checks closure identity: Luau closure vs raw C
+-- closure -- wrapping a raw slot flips identity and trips the decoy loop)
+for _, nk in ipairs({125, 92, 74, 33, 63, 30, 18, 88, 87, 54, 113, 29}) do
+  M[nk] = __wrap(M[nk], true)
 end
-M[63] = __W(real63)
-M[30] = __W(real30)
-M[100] = real100
-M[89] = real89
-M[123] = real123
-M[22] = real22
 """)
     # named handler wrappers (lean: count only)
     sa("""
 local __NAMES = {}
 for k, val in pairs(M) do
-  if type(k) == 'string' and type(val) == 'function' and k ~= 'X' and k ~= 'cO' and k ~= 'F0' and k ~= 'w0' and k ~= 'j0' then
+  if type(k) == 'string' and type(val) == 'function' and k ~= __ENTRY then
     __NAMES[k] = true
   end
 end
@@ -269,7 +263,16 @@ end
 print('\\0BOOT-START\\0')
 __CAP.SCRIPT_KEY = 'DEOB-KEY'
 __CAP.EXECUTING = nil
-local ok, payload = pcall(function() return M:cO() end)
+local __ENTRY = nil
+for k, val in pairs(M) do
+  if type(k) == 'string' and type(val) == 'function' then
+    -- the entry is the string-keyed function the sample tail calls
+    __ENTRY = __ENTRY or k
+  end
+end
+-- prefer the real entry detected from the sample tail at gen time
+__ENTRY = %ENTRYNAME%
+local ok, payload = pcall(function() return M[__ENTRY](M) end)
 print('\\0C done\\0 ok=' .. tostring(ok) .. ' payload=' .. __ser(payload) .. ' calls=' .. __CAPN)
 if ok and type(payload) == 'function' then
   local pok, perr = pcall(payload)
@@ -291,6 +294,7 @@ print('\\0BOOT-DONE\\0')
         src = src.replace("__INJECT_JSON__", inj_lua)
     else:
         src = src.replace("__INJECT_JSON__", "nil")
+    src = src.replace("%ENTRYNAME%", '"' + entry_name + '"')
 
     prelude = open(PRELUDE, encoding="latin1").read()
     prelude = prelude.replace(

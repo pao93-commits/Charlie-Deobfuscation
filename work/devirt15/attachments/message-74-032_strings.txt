@@ -1,0 +1,2 @@
+# program string pool extracted from samples/attachments/message-74-032.txt
+# 0 unique natural-text strings

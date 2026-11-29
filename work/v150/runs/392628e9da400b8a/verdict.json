@@ -1,0 +1,40 @@
+{
+  "stem": "392628e9da400b8a",
+  "phase1": {
+    "exit": 0,
+    "timed_out": false,
+    "seconds": 0.0,
+    "loadstrings": [],
+    "payload_bufs": [],
+    "envprobes": [
+      "DTGCGO"
+    ],
+    "end": [
+      "false",
+      "sample:3: attempt to index nil with 'IFKI'"
+    ]
+  },
+  "phase1_artifacts": {},
+  "decode_pass": false,
+  "phase1_engine_fallback": {
+    "exit": 0,
+    "timed_out": false,
+    "seconds": 0.1,
+    "cdone": [
+      "false",
+      "s#59",
+      "0"
+    ],
+    "return": [
+      "1",
+      "nil"
+    ],
+    "payload_src": null,
+    "payload_buf": null,
+    "yn215_repeats": 0,
+    "call_log_lines": 0
+  },
+  "decode_vehicle": "engine-capture-wall",
+  "verdict": "BROKEN-SAMPLE",
+  "broken_reason": "s:plugin_rt:284: attempt to call missing method 'pW' of table"
+}

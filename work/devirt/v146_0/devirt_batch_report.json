@@ -1,0 +1,10 @@
+{
+ "total": 1,
+ "pass": 0,
+ "results": [
+  {
+   "stem": "38efd642c16bd672",
+   "verdict": "SKIP:no-closures-table"
+  }
+ ]
+}

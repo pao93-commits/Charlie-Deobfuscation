@@ -1,0 +1,1 @@
+OUTER-DONE ok=false err=Luraph Script:1: [string "-- This file was generated using Luraph Obfuscator v14.1 [https://lura.ph/]..."]:5: attempt to call a nil value

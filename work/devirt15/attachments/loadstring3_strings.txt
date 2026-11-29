@@ -1,0 +1,97 @@
+# program string pool extracted from samples/attachments/loadstring3.txt
+# 95 unique natural-text strings
+66	Border
+44	UIStroke
+40	Outline
+35	TextLabel
+26	TextButton
+21	BackgroundTransparency
+21	OutlineTransparency
+19	UIPadding
+18	UIListLayout
+18	UIGradient
+17	ImageLabel
+17	Background
+17	BorderTransparency
+16	Element
+15	MouseButton1Down
+13	Toggle
+12	Active
+10	Inactive
+8	HoveredElement
+7	InputBegan
+7	Inline
+6	InlineTransparency
+6	Neutral
+5	ScrollingFrame
+5	TextBox
+4	PageBackground
+4	FocusLost
+3	Escape
+3	Delete
+3	Rainbow
+3	Fade alpha
+3	Linear
+3	KeyCode.
+3	UserInputType.
+3	PlaceholderText
+3	Focused
+3	Priority
+2	KeypadP
+2	KeypadM
+2	KeypadE
+2	ImageTransparency
+2	ImageButton
+2	Text Stroke
+2	ScreenGui
+2	Saturation
+2	Animations
+2	Backspace
+2	MouseButton1
+2	Description
+1	Return
+1	LeftBracket
+1	RightBracked
+1	Keypad0
+1	Keypad1
+1	Keypad2
+1	Keypad3
+1	Keypad4
+1	Keypad5
+1	Keypad6
+1	Keypad7
+1	Keypad8
+1	Keypad9
+1	KeypadD
+1	PageUp
+1	PageDown
+1	RightControl
+1	LeftControl
+1	rbxassetid://0
+1	WindowBackground
+1	TextBounds
+1	Animation
+1	Keyframe 1
+1	Keyframe 2
+1	AnimationKeyframe1
+1	AnimationKeyframe2
+1	AnimationSpeed
+1	MouseButton1Click
+1	MouseButton2Down
+1	search..
+1	rbxassetid://
+1	UICorner
+1	SubPage
+1	Search players...
+1	Select a player first.
+1	Changed
+1	Status
+1	PlayerlistStatus
+1	LocalPlayer
+1	Account Age: 
+1	DataFolder
+1	Wanted: 
+1	Section
+1	Slider
+1	Textbox
+1	Searchbox

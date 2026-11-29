@@ -1,0 +1,65 @@
+-- head: local u=S[k];
+
+== op 19-255 ==
+i=w[k];local Q,G,K=d();if Q then M[i]=G;M[i+1]=K;k=h[k];else k=x[k];end;a,e,Y=Q,G,K;
+
+== op 18-18 ==
+i,a=w[k]+1,W(h[k],(U(W(B,(U(s(B,29),7))),536870911)));local Q=k;for G=1,x[Q],1 do a=U(W(a,(O(a,13))),536870911);a=W(a,(s(a,13)));a=U(W(a,(O(a,14))),536870911);w[i]=W(w[i],(U(s(a,0),127)));h[i]=W(h[i],(U(s(a,7),127)));x[i]=W(x[i],(U(s(a,14),127)));S[i]=W(S[i],(U(s(a,21),127)));i=i+1;end;S[k]=20;
+
+== op 16-17 ==
+M[x[k]]=w[k];
+
+== op 16-17 ==
+M[h[k]]=E[k];
+
+== op 15-15 ==
+M[w[k]]=c(M[x[k]](M[h[k]]));
+
+== op 10-11 ==
+N={[5]=N,[7]=d,[8]=r,[6]=V,[9]=t};i,a=w[k],JI(uI);a(T,M[i],M[i+1],M[i+2]);d=a;r=x[k];k=h[k];
+
+== op 10-11 ==
+i,a,e,Y=W(B,U(s(B,14),262143),(U(s(B,28),15))),x[k],h[k],w[k];Z=e<16384 and 7 or(e<2097152 and 14 or 21);F,g=s(e,Z),U(e,O(1,Z)-1);local Q=k;h[Q]=W(g,35,(U(s(i,7),127)));Q=k;S[Q]=W(F,93,(U(s(i,21),127)));Q=k;w[Q]=W(Y,20,(U(i,127)));Q=k;x[Q]=W(a,77,(U(s(i,14),127)));k-=1;
+
+== op 12-12 ==
+M[h[k]]=M[w[k]];
+
+== op 13-14 ==
+M[w[k]][D[k]]=h[k];
+
+== op 13-14 ==
+local D,Q=H,y;if D then for E in R,D,nil do local B=D[E];if B then B[4]=B;B[5]=M[E];B[6]=5;D[E]=nil;end;end;end;if Q then for E,B in R,Q,nil do D=B[5];if Q then B=Q[E];if B then local G,K=E+D-1,_(D);n(M,E,G,1,K);B[4]=K;B[6]=1;Q[E]=nil;end;end;end;end;return false,false;
+
+== op 8-9 ==
+k=M[x[k]];
+
+== op 8-9 ==
+M[h[k]]=M[w[k]];i,a,e=w[k+1],h[k+1],x[k+1];Y,Z,F=i+e-1,i+a,c(M[i](J(M,i+1,i+a)));n(F,1,e,i,M);k+=1;
+
+== op 7-7 ==
+i=x[k];M[i],M[i+1]=M[w[k]],M[h[k]];
+
+== op 6-6 ==
+M[w[k]]=M[x[k]][b[k]];
+
+== op 5-6 ==
+i,a,e=h[k],x[k],w[k];Y,Z=i+e-1,i+a;F=M[Z];g=F.n;P=a+g-1;F.n=P;n(F,1,g,a,F);n(M,i+1,Z-1,1,F);A=c(M[i](J(F,1,F.n)));n(A,1,e,i,M);
+
+== op 4-4 ==
+M[x[k]](b[k]);
+
+== op 3-4 ==
+i,a=w[k],M[x[k]];M[i+1]=a;M[i]=a[b[k]];
+
+== op 2-2 ==
+i,a=w[k]+1,h[k];local D=k;for Q=1,x[D],1 do a=U(W(a,(O(a,13))),536870911);a=W(a,(s(a,13)));a=U(W(a,(O(a,14))),536870911);w[i]=W(w[i],(U(s(a,0),127)));h[i]=W(h[i],(U(s(a,7),127)));x[i]=W(x[i],(U(s(a,14),127)));S[i]=W(S[i],(U(s(a,21),127)));i=i+1;end;S[k]=20;
+
+== op 1-1 ==
+k=h[k];
+
+== op 0-1 ==
+M[h[k]]=print;
+
+== op 0-255 ==
+k+=1;
+

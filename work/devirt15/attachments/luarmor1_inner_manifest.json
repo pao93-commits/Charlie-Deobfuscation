@@ -1,0 +1,120 @@
+{
+ "sample": "luarmor1_inner",
+ "chunk": "samples/attachments/luarmor1_inner_bootstrapper.lua",
+ "chunk_bytes": 731001,
+ "census": {
+  "total": 31,
+  "numfun": 5,
+  "namefun": 16,
+  "vals": 10
+ },
+ "classes": {
+  "VALUE_global": 6,
+  "VM_HANDLER": 7,
+  "SMALL": 12,
+  "VALUE_other": 2,
+  "AMBIG": 1,
+  "VALUE_table": 2,
+  "NESTED_VM": 1
+ },
+ "entries": [
+  {
+   "kind": "num",
+   "key": "50",
+   "class": "AMBIG",
+   "features": {
+    "len": 498,
+    "dispatch": 0,
+    "cmps": 0,
+    "slots": 33,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     "rep("
+    ],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "80",
+   "class": "NESTED_VM",
+   "features": {
+    "len": 711086,
+    "dispatch": 396,
+    "cmps": 1058,
+    "slots": 2965,
+    "lcg": 16,
+    "instr": 1976,
+    "apis": [
+     "Color3",
+     "UDim",
+     "Vector3",
+     "Vector2",
+     "string.format",
+     "table.insert",
+     "pcall",
+     "rawget",
+     "setmetatable"
+    ],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  }
+ ],
+ "value_entries": [
+  {
+   "kind": "num",
+   "key": "122",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "29",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "77",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "30",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "113",
+   "value_kind": "other"
+  },
+  {
+   "kind": "name",
+   "key": "vE",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "16",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "15",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "aE",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "71",
+   "value_kind": "global"
+  }
+ ],
+ "string_pool": "work/devirt15/attachments/luarmor1_inner_strings.txt",
+ "string_pool_unique": 0
+}

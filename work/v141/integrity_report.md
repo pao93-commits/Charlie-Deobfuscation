@@ -1,0 +1,41 @@
+# v15.1 integrity report (regex rules R1-R8)
+
+| sample | family | size | entry | R1_nonblank | R2_syntax | R3_vm_structure | R4_no_banner | R5_no_header | R6_readable | R7_byte_exact | R8_vm_data | PASS |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 06a31cf5894d | B | 571195 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 071b015730d3 | B | 260691 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 0ad20a7701f0 | B | 549981 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 0d0fd5e68d8a | B | 198250 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 198ac21beca5 | B | 149984 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 1d8a7866c02d | B | 95169 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 2cf72cc00f8f | B | 148912 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 31ba8202e188 | B | 518074 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 348efa891d66 | B | 259641 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 35fe8deeb6b9 | B | 222287 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 5758dfffdf89 | B | 151335 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 5ed728bd19bc | B | 436735 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 60a369ce7f33 | B | 518073 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 715faf71fb7d | B | 175654 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 76e9819ce80b | B | 53854 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 813b3012b56a | A | 188773 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 875b3d9be095 | B | 53134 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 8c0e1803d106 | B | 204041 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 94ae512bb717 | B | 303725 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 9a4c66c7ee3c | B | 100819 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 9be8d4da107f | B | 428651 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 9cd5f4f0dc51 | B | 70387 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 9e5ec28e78ad | A | 197759 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| ade2ae077057 | B | 468611 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| c18b03a9e471 | B | 279161 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| c212d22c3817 | B | 422334 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| c2ac475cde65 | B | 151334 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| c42f98d6f533 | B | 468612 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| cc8ad83efc36 | A | 149217 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| d3020c215866 | B | 100045 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| ea0cbcd1c5ae | B | 168710 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| ee05ffed3a41 | B | 311823 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| f2e831690ad4 | B | 107251 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| f6836f56143e | B | 169275 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| f7ae9b716f66 | B | 158252 | :bootcall | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+
+RESULT: 35/35 samples pass all applicable rules

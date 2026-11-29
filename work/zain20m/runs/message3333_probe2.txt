@@ -1,0 +1,4 @@
+./work/zain20m/runs/quiet_message3333_probe.luau:168: attempt to call a nil value
+stacktrace:
+./work/zain20m/runs/quiet_message3333_probe.luau:168
+ENVMISSpcall

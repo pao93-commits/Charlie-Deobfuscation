@@ -1,0 +1,7 @@
+v15 boot check: 5e58dfa5c6d83bab
+run_seconds=120 rc=0 timed_out=False
+
+TAILSHAPE D
+VMT-OK entry=jg type=function
+VM-FINISHED(noargs) ok=true ret_type=function
+BOOT-OK: entry call completed (vm finished)

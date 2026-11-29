@@ -1,0 +1,8 @@
+__LBNEW 110 @step1
+__LBNEW 111 @step92
+__LBNEW 112 @step166
+OUTER-DONE ok=false err=[string "return setmetatable({[15874]=function(M,M,M,M,M)return function(M,M,M,G)local G=M[1];local p=M[2];return function()local M=0;while true do if M<=0 then G[5][G[4]]=G[5][G[4]]-G[5][G[4]]%2+1;p[5][p[4]]=(694499*p[5][p[4]]+56234975)%268435456;p[..."]:1: attempt to index nil with 'cancel'
+__LBSTEPS 241
+__LBCOUNT 110 91
+__LBCOUNT 111 74
+__LBCOUNT 112 76

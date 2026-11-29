@@ -13,11 +13,12 @@ import re
 import subprocess
 import sys
 
-AST = '/home/z/my-project/Charlie-Deobfuscation/bin/luau-ast'
+import os as _os
+AST = _os.environ.get('LUAU_AST') or '/home/z/my-project/Charlie-Deobfuscation/bin/luau-ast'
 
 
 def ast_json(path):
-    p = subprocess.run([AST, path], capture_output=True, timeout=120)
+    p = subprocess.run([AST, path], capture_output=True, timeout=600)
     if p.returncode != 0:
         raise RuntimeError('luau-ast failed: ' + p.stderr.decode('utf8', 'replace')[:300])
     # the AST JSON may echo raw payload bytes (invalid UTF-8); decode losslessly
@@ -169,16 +170,17 @@ def neutralize_goto(src):
 
 def main():
     inp, outp = sys.argv[1], sys.argv[2]
-    # surrogateescape: Luraph payloads may contain raw non-UTF-8 bytes inside
-    # string literals; the luau-ast subprocess path uses latin-1-safe writes
+    # binary-safe + raw-byte tolerant: deob chunks may carry non-UTF8 bytes
+    # (surrogateescape); goto/::label:: neutralized for the AST location pass
     src = open(inp, "rb").read().decode("utf8", "surrogateescape")
     if "::" in src or "goto" in src:
-        open('/tmp/_beautify_input.luau', 'w',
+        open('/tmp/_beautify_input.luau', 'w', encoding='utf8',
              errors="surrogateescape").write(neutralize_goto(src))
     else:
-        open('/tmp/_beautify_input.luau', 'w', errors="surrogateescape").write(src)
+        open('/tmp/_beautify_input.luau', 'w', encoding='utf8',
+             errors="surrogateescape").write(src)
     res = beautify(src)
-    open(outp, 'w', errors="surrogateescape").write(res)
+    open(outp, 'w', encoding='utf8', errors="surrogateescape").write(res)
     print('beautified %s -> %s (%d -> %d bytes)' % (inp, outp, len(src), len(res)))
 
 

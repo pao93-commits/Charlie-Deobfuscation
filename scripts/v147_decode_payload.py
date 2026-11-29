@@ -45,8 +45,10 @@ end
 def build_script(sample_path):
     src = open(sample_path, "r", encoding="latin1").read()
     patched = src.replace("loadstring", "LOADSTR")
-    runs = re.findall(r"\](=*)\]", patched)
-    lvl = "=" * (max((len(r) for r in runs), default=0) + 1)
+    import sys as _sys, os as _os
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    from longbracket import bracket_level as _bl
+    lvl = "=" * _bl(patched.encode("utf8", "surrogateescape"))
     script = (
         PRELUDE
         + "local CHUNK = ["

@@ -1,0 +1,58 @@
+{
+ "total": 13,
+ "pass": 0,
+ "results": [
+  {
+   "stem": "16cb79897a7184f3",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "632a5450705555f2",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "68077c25e72a6928",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "8ba58b5f26fef5df",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "b3a5a9ff5d62b2e1",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "b5ae2738b1f7d672",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "beb5233a335fd537",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "c975ca3fe5e45e18",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "dd0fc3e82a78b88d",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "e414cc5860a0f731",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "ea735d155f10a2eb",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "f751477e2b499301",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "f9a3400dd7a05240",
+   "verdict": "SKIP:no-closures-table"
+  }
+ ]
+}

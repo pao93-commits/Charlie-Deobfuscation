@@ -1,0 +1,8 @@
+CORRUPT-UPSTREAM evidence f8712c604f36720b (v14.2, 116354B):
+  1. published file has 0 newlines: banner comment and VM body share ONE line
+     => the entire 116KB VM body is inside a single-line comment; the published artifact parses as an EMPTY chunk and cannot run at all
+  2. banner-stripped body (runs/f8712c604f36720b_bannerstripped_body_BROKEN.lua, 116278B) fails luau-ast:
+     (0, 3247) - (0, 3248) - Expected ')' (to close '(' at column 3216), got '='; did you mean to use '{' when defining a table? | (0, 3278) - (0, 3279) - Expected identifier when parsing expression, got ')' | (0, 3279) - (0, 3280) - Expected identifier when parsing expression, got '-' | (0, 3280) - (0, 3288) - Incomplete statement: expected assignment or a function call (multiple sites => several bytes lost mid-body)
+  3. repair attempt 1 (= insert at col 3247, runs/f8712c604f36720b_repaired_attempt1.lua) still fails at 3295/3888/... => losses are multiple and not evidence-repairable; per LESSONS 48 v14.4.2 precedent the sample is published-broken
+  4. corpus context: 82/83 v14.2 siblings intact (banner+newline correct, parse clean, boot ok=true)
+  5. siblings share the `ttps://lura.ph/]` banner spelling (that part is corpus-standard, NOT the corruption)

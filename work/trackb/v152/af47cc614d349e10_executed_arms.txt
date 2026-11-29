@@ -1,0 +1,50 @@
+===== LOOP 2 =====
+--- L2 op 9:
+local G,qh,Bh=a[M],_(I[M],(r(_(wh,(r(t(wh,29),7))),536870911))),j[6];local vh=_(Bh[G],391583679);Bh[G]=vh;Bh,G=j[5],vh+1;vh=W(Bh,G);local xh,Ih;if vh<128 then xh,Ih=vh,G+1;else local Vh=W(Bh,G+1);if Vh<128 then xh,Ih=vh-128+Vh*128,G+2;else local Zh=W(Bh,G+2);if Zh<128 then xh,Ih=(vh-128)*128+(Vh-128)*16384+Zh,G+3;else local ah=W(Bh,G+3);xh,Ih=(vh-128)*16384+(Vh-128)+(Zh-128)*2097152+ah%128*128+(ah-ah%128)*2097152,G+4;end;end;end;vh,G=qh*16843009,Ih+xh;local Vh=G-xh%4;for xh=Ih,Vh-1,4 do O(Bh,xh,(_(T(Bh,xh),vh)));end;for vh=Vh,G-1,1 do o(Bh,vh,(_(W(Bh,vh),qh)));end;a[M]=135;I[M]=228;V[M]=98;f[M]=39;
+--- L2 op 16:
+u,s,J=V[M],{...},a[M];N(s,1,u-1,J,H);H[J+u-1]=P(G(u,...));
+--- L2 op 25:
+u,s,J,h=a[M],V[M],_(X,r(t(X,14),262143),(r(t(X,28),15))),I[M];y=u<16384 and 7 or(u<2097152 and 14 or 21);q,d=r(u,z(1,y)-1),t(u,y);I[M]=_(h,121,(r(t(J,7),127)));f[M]=_(d,10,(r(t(J,21),127)));a[M]=_(q,1,(r(J,127)));V[M]=_(s,84,(r(t(J,14),127)));M-=1;
+--- L2 op 27:
+local Bh,vh,xh=a[M],_(I[M],(r(_(X,(r(t(X,29),7))),536870911))),j[6];local Ih=_(xh[Bh],391583679);xh[Bh]=Ih;xh,Bh=j[5],Ih+1;Ih=W(xh,Bh);local Vh,Zh;if Ih<128 then Vh,Zh=Ih,Bh+1;else local ah=W(xh,Bh+1);if ah<128 then Vh,Zh=Ih-128+ah*128,Bh+2;else local fh=W(xh,Bh+2);if fh<128 then Vh,Zh=(Ih-128)*128+(ah-128)*16384+fh,Bh+3;else local jh=W(xh,Bh+3);Vh,Zh=(Ih-128)*16384+(ah-128)+(fh-128)*2097152+jh%128*128+(jh-jh%128)*2097152,Bh+4;end;end;end;Bh,Ih=vh*16843009,Zh+Vh;local ah=Ih-Vh%4;for Vh=Zh,ah-1,4 do O(xh,Vh,(_(T(xh,Vh),Bh)));end;for Bh=ah,Ih-1,1 do o(xh,Bh,(_(W(xh,Bh),vh)));end;a[M]=34;I[M]=23;V[M]=187;f[M]=39;
+--- L2 op 45:
+H[a[M]]=H[I[M]];
+--- L2 op 58:
+u=V[M];H[u],H[u+1]=H[a[M]],H[I[M]];
+--- L2 op 65:
+Uh=I[M];M=V[M]+1;break;
+--- L2 op 68:
+M=I[M];
+--- L2 op 80:
+H[I[M]]=V[M];
+--- L2 op 82:
+M=H[a[M]];
+===== LOOP 3 =====
+--- L3 op 11:
+H[a[M]]=R[Z[M]];
+--- L3 op 19:
+H[f[M]]=H[I[M]][w[M]];
+--- L3 op 20:
+H[a[M]]=wh;
+--- L3 op 26:
+M=H[I[M]];
+--- L3 op 33:
+H[f[M]]=a[M];
+--- L3 op 54:
+local x,Q,K=f[M],I[M],j[6];local k=_(K[x],391583679);K[x]=k;K,x=j[5],k+1;k=W(K,x);local j,G;if k<128 then j,G=k,x+1;else local E=W(K,x+1);if E<128 then j,G=k-128+E*128,x+2;else local D=W(K,x+2);if D<128 then j,G=(k-128)*128+(E-128)*16384+D,x+3;else local mh=W(K,x+3);j,G=(k-128)*16384+(E-128)+(D-128)*2097152+mh%128*128+(mh-mh%128)*2097152,x+4;end;end;end;k,x=Q*16843009,G+j;local E=x-j%4;for j=G,E-1,4 do O(K,j,(_(T(K,j),k)));end;for j=E,x-1,1 do o(K,j,(_(W(K,j),Q)));end;f[M]=31;I[M]=132;a[M]=22;V[M]=91;
+--- L3 op 66:
+H[I[M]]=H[f[M]]+a[M];
+--- L3 op 89:
+H[a[M]]=_(Z[M],B[M]);
+--- L3 op 91:
+m[I[M]]=H[f[M]];
+--- L3 op 103:
+m[Z[M]]=w[M];
+--- L3 op 104:
+M=if H[I[M]]<=a[M]then M else f[M];
+--- L3 op 112:
+M=I[M];
+--- L3 op 122:
+H[I[M]]=H[f[M]]==a[M];
+--- L3 op 127:
+M=if H[f[M]]then I[M]else a[M];

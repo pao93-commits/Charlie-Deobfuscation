@@ -1,0 +1,31 @@
+{
+ "sample": "engine_tests/batch/v15_0_3110d1105078620f/3110d1105078620f.lua",
+ "stem": "3110d1105078620f",
+ "engine_seconds": 6.4,
+ "run_status": "finished",
+ "result_kind": "devirt",
+ "artifacts": {
+  "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v15_0_3110d1105078620f/output/3110d1105078620f.deobf.luau": {
+   "class": "trace",
+   "bytes": 103180
+  },
+  "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v15_0_3110d1105078620f/output/3110d1105078620f.devirt.luau": {
+   "class": "devirt",
+   "bytes": 188
+  },
+  "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v15_0_3110d1105078620f/output/3110d1105078620f.protos.json": {
+   "class": "protos",
+   "bytes": 4629502
+  }
+ },
+ "intermediates": {},
+ "rules": {
+  "files": [
+   "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v15_0_3110d1105078620f/output/3110d1105078620f.devirt.luau"
+  ],
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "ok": true
+}

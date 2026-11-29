@@ -1,0 +1,23 @@
+./work/zain20m/runs/quiet_message3333_probe.luau:147: C stack overflow
+stacktrace:
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+... (+179 frames)
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:147 function __index
+./work/zain20m/runs/quiet_message3333_probe.luau:165

@@ -1,0 +1,56 @@
+776fcb7df2cee0f9: rc=1 timed_out=False
+  VMT-OK fields=199
+  TRY 1 ok=false ret=string err=missing argument #2 to 'lshift' (number expected)
+  TRY 2 ok=true ret=table
+  TRY 3 ok=true ret=function
+  TRY 6 ok=true ret=function
+  TRY 7 ok=false ret=string err=invalid argument #1 to 'pack' (string expected, got table)
+  TRY 8 ok=false ret=string err=invalid argument #1 to 'create' (number expected, got table)
+  TRY 9 ok=false ret=string err=invalid argument #1 to 'writeu8' (buffer expected, got table)
+  TRY 10 ok=true ret=function
+  TRY 11 ok=true ret=function
+  TRY 12 ok=false ret=string err=invalid argument #1 to 'readu16' (buffer expected, got table)
+  TRY 13 ok=false ret=string err=invalid argument #1 to 'gmatch' (string expected, got table)
+  TRY 15 ok=false ret=string err=missing argument #2
+  TRY 16 ok=false ret=string err=missing argument #2 to 'setmetatable' (nil or table expected)
+  TRY 17 ok=false ret=string err=invalid argument #1 to 'bxor' (number expected, got table)
+  TRY 18 ok=false ret=string err=missing argument #2 to 'setfenv' (table expected)
+  TRY 20 ok=true ret=string
+  TRY 21 ok=false ret=string err=invalid argument #1 to 'bnot' (number expected, got table)
+  TRY 22 ok=false ret=string err=invalid argument #1 to 'copy' (buffer expected, got table)
+  TRY 23 ok=false ret=string err=invalid argument #1 to 'status' (thread expected, got table)
+  TRY 24 ok=false ret=string err=invalid argument #1 to 'resume' (thread expected, got table)
+  TRY 25 ok=true ret=table
+  TRY 26 ok=true ret=function
+  TRY 28 ok=false ret=string err=invalid argument #1 to 'create' (number expected, got table)
+  TRY 29 ok=true ret=table
+  TRY 30 ok=false ret=string err=invalid argument #1 to 'readf64' (buffer expected, got table)
+  TRY 31 ok=false ret=string err=invalid argument #1 to 'char' (number expected, got table)
+  TRY 34 ok=true ret=string
+  TRY 35 ok=false ret=string err=invalid argument #1 to 'readu32' (buffer expected, got table)
+  TRY 36 ok=false ret=table err=table: 0x0000563f87b3fa80
+  TRY 37 ok=false ret=string err=invalid argument #1 to 'create' (number expected, got table)
+  TRY 38 ok=false ret=string err=invalid argument #1 to 'readi32' (buffer expected, got table)
+  TRY 39 ok=false ret=string err=invalid argument #1 to 'find' (string expected, got table)
+  TRY 40 ok=true ret=function
+  TRY 41 ok=false ret=string err=invalid argument #1 to 'writei16' (buffer expected, got table)
+  TRY 42 ok=false ret=string err=missing argument #2 to 'xpcall' (function expected)
+  TRY 45 ok=true ret=function
+  TRY 46 ok=false ret=string err=invalid argument #1 to 'writeu32' (buffer expected, got table)
+  TRY 47 ok=false ret=string err=invalid argument #1 to 'readi8' (buffer expected, got table)
+  TRY 48 ok=false ret=string err=invalid argument #1 to 'wrap' (function expected, got table)
+  TRY 49 ok=true ret=function
+  TRY 50 ok=true ret=function
+  TRY 51 ok=true ret=boolean
+  TRY 52 ok=true ret=function
+  TRY 53 ok=false ret=string err=invalid argument #1 to 'writef32' (buffer expected, got table)
+  TRY 54 ok=true ret=table
+  TRY 55 ok=false ret=string err=invalid argument #1 to 'writestring' (buffer expected, got table)
+  TRY 56 ok=false ret=string err=invalid argument #1 to 'readstring' (buffer expected, got table)
+  TRY 57 ok=false ret=string err=invalid argument #1 to 'readi16' (buffer expected, got table)
+  TRY 59 ok=false ret=string err=wrong number of arguments to 'insert'
+  TRY 60 ok=false ret=string err=invalid argument #1 to 'band' (number expected, got table)
+  TRY 63 ok=false ret=string err=invalid argument #1 to 'getfenv' (number expected, got table)
+  TRY 64 ok=false ret=string err=invalid argument #1 to 'rep' (string expected, got table)
+  TRY 66 ok=false ret=string err=invalid argument #1 to 'readu8' (buffer expected, got table)
+  TRY 67 ok=false ret=string err=invalid argument #1 to 'writei32' (buffer expected, got table)

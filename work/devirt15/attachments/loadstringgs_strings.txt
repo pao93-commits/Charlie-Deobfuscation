@@ -1,0 +1,10 @@
+# program string pool extracted from samples/attachments/loadstringgs.txt
+# 8 unique natural-text strings
+1	function
+1	Luraph
+1	Luraph Decompression Error: 
+1	 (does your environment support load/loadstring?)
+1	YSje_bvx/o
+1	.oiAsn.
+1	iGKvXqat:
+1	yf1o-Du

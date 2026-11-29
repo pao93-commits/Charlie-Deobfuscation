@@ -1,0 +1,7 @@
+v14.9 UNATTENDED VALIDATION: 1d15a018dc5c5b9f
+stage1 deob: 102346B loadstring#4
+stage2 rc=-1
+vm finished: [runner] vm finished ok=true err=function: 0x000056152e5f8f90
+TOTAL heartbeats: 2
+  [vm] TOTAL #1000000 t=1442.8 HOT: nW=192363 vW=80635 dW=64121 xW=47435 EW=46079 IW=11520 
+  [vm] TOTAL #2000000 t=1443.0 HOT: nW=384240 vW=162183 dW=128080 xW=95138 EW=92676 kW=23169 

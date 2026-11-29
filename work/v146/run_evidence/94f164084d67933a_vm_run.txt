@@ -1,0 +1,9 @@
+v15 boot check: 94f164084d67933a
+run_seconds=120 rc=0 timed_out=False
+
+TAILSHAPE D2
+VMSTR len=522038 (chunk vararg)
+VMT-OK entry=_ type=function
+VM-FINISHED(noargs) ok=false ret_type=string err=[string "deob_deferred"]:1: attempt to index nil with 'cancel'
+VMSTR len=522038
+VM-FINISHED ok=false ret_type=string err=[string "deob_deferred"]:1: attempt to index nil with 'cancel'
