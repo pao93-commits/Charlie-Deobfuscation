@@ -186,3 +186,27 @@ v15.2 polymorphism round 1 (family-B methodology generalized):
    FromValue/NextNumber/IsClient/GetService/userdata/"The metatable is
    locked" class). Two-group (2+3) loop layout = another NEW v15.2
    taxonomy entry.
+
+## Sample 7: v15.2 3708a45d8b57c469 (BloxFruits.lua.txt, 3778237B, entry :OB) -- DONE
+
+The 3.7MB giant: 456 interpreter-style loop heads in the file (a multi-VM
+structure) -- the trio finder is useless at this scale. NEW STAGE-1 TOOL:
+scripts/v152_multiloop_marker.py marks EVERY loop head with a tiny __LB(id)
+marker (table-insert counter, no per-step prints), bounded run, first-hit
+order + per-loop counts. Result: exactly THREE loops execute (ids 110/111/
+112 @655957/@663609/@672508, pcvar p, opvars pn/v/v, opcode arrays G/P/T,
+regfile i; 241 steps = classic family-B trio buried in the noise).
+1. load_ast fix: luau-ast on the 3.7MB chunk echoes RAW string bytes ->
+   the 86MB JSON has invalid UTF-8; json.loads on strict utf-8 crashed.
+   Fixed: decode with surrogateescape (LESSONS 32 extension), per-chunk
+   cache path kept.
+2. 241 executed steps (tf1 91 / tf2 74 / tf3 76; 34 distinct ops).
+   SEM over dump keys ['G','V','P','T','Z','S','F','u']; 0 UNTRANSCRIBED.
+   STRICT-PASS (clean); 232 strings 8+, 21 Roblox refs; 89 pool constants.
+3. MANUAL READ: L1 = VM init (register fill via load2/move + pooldec
+   passes); L2/L3 = program VM: machine["T"] = the Luraph ASCII-art
+   banner; r15 = <task> (cross-group xload), r71 = r15.cancel = the honest
+   stop. Vocabulary = the standard executor-env facade (WaitForChild/
+   NextUnitVector/GetTangentOnCurveArcLength/Enum/Frame/nfdnormalize/Min/
+   Ceil/Dot/gmatch). The 456 loops = decoy/unused VM variants -- only the
+   trio executes; documented via the marker round.

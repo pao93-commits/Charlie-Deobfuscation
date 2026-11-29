@@ -152,14 +152,16 @@ def load_ast(chunk):
     cache = '/tmp/_v152_ast_%s.json' % re.sub(r'[^A-Za-z0-9_.]', '_',
                                               os.path.basename(str(chunk)))
     if os.path.exists(cache):
-        with open(cache) as f:
-            return json.load(f)
+        with open(cache, 'rb') as f:
+            return json.loads(f.read().decode('utf-8', 'surrogateescape'))
     r = subprocess.run([ASTBIN, chunk], capture_output=True)
     if r.returncode != 0:
         sys.exit('luau-ast failed: ' + r.stderr.decode()[:400])
     with open(cache, 'wb') as f:
         f.write(r.stdout)
-    return json.load(open(cache))
+    # the AST echoes raw string-constant bytes (LESSONS 32): decode with
+    # surrogateescape instead of the default strict UTF-8
+    return json.loads(r.stdout.decode('utf-8', 'surrogateescape'))
 
 
 def find_hook_fns(root):

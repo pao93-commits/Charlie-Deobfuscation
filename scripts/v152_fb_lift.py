@@ -129,6 +129,8 @@ class Lift:
     # operand-array dump key names per build (the generic stash dumps the
     # interpreter's own array variables, names differ per build)
     OPKEYS = {
+        # att4: 3708a45d8b57c469 (BloxFruits): dump columns G V P T Z S F u
+        '3708a45d8b57c469': ['G', 'V', 'P', 'T', 'Z', 'S', 'F', 'u'],
         # att4: 281533c6e10aa575 = 5 loops in 2 pcvar groups (Q loader / c
         # program); dump columns F G L y m C q n (+ __REG)
         '281533c6e10aa575': ['F', 'G', 'L', 'y', 'm', 'C', 'q', 'n'],
@@ -189,6 +191,45 @@ class Lift:
 
     # per-sample semantic tables: (tf, op) -> (role, operand keys...)
     SEM = {
+        '3708a45d8b57c469': {
+            # tf=1 (head local pn=G[p]): opcode G, operands V/P/T/S/F
+            (1, 9): ('pooldec',),
+            (1, 21): ('pooldec',),
+            (1, 22): ('varargs', 'V', 'T'),
+            (1, 31): ('imm', 'P', 'V'),
+            (1, 32): ('move', 'V', 'P'),
+            (1, 44): ('cjump', 'P'),
+            (1, 49): ('switch', 'P', 'V'),
+            (1, 53): ('streamdec',),
+            (1, 54): ('instrdec',),
+            (1, 55): ('load2', 'P', 'V', 'T'),
+            (1, 71): ('jump', 'V'),
+            (1, 73): ('pack', 'P', 'V', 'T'),
+            # tf=2 (head local v=P[p]): opcode P, operands T/G/V
+            (2, 11): ('pooldec',),
+            (2, 16): ('pooldec',),
+            (2, 27): ('pooldec',),
+            (2, 34): ('jump', 'G'),
+            (2, 45): ('cjump', 'V'),
+            (2, 75): ('move', 'G', 'T'),
+            (2, 78): ('instrdec',),
+            (2, 84): ('load2', 'V', 'G', 'T'),
+            (2, 90): ('pooldec',),
+            # tf=3 (head local v=T[p]): opcode T, operands P/G/V/S/F/u
+            (3, 9): ('instrdec',),
+            (3, 12): ('streamdec',),
+            (3, 37): ('move', 'G', 'V'),
+            (3, 53): ('machstore', 'u', 'S'),
+            (3, 56): ('jump', 'P'),
+            (3, 71): ('pooldec',),
+            (3, 104): ('cjump', 'P'),
+            (3, 123): ('load2', 'P', 'G', 'V'),
+            (3, 131): ('xload', 'G', 's', 'F'),
+            (3, 135): ('getfield', 'V', 'G', 'S'),
+            (3, 142): ('imm', 'G', 'P'),
+            (3, 146): ('lejump', 'V', 'P', 'G'),
+            (3, 150): ('bxor', 'V', 'S', 'u'),
+        },
         '281533c6e10aa575': {
             # tf=3 (head local qB=F[c]): opcode F, operands y/L/G/j
             (3, 16): ('load2', 'y', 'G', 'L'),

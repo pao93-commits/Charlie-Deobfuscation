@@ -188,6 +188,14 @@ TRIO_OVERRIDES = {
     # 3-loop model); regfile i in all loops; overrides give all 4 loops
     # att4: 281533c6e10aa575 = FIVE loops in TWO pcvar groups
     # (Q: loader VM loops 1-2, regfile r; c: program VM loops 3-5, regfile o)
+    # att4: 3708a45d8b57c469 (BloxFruits, 3.7MB) = multi-VM file; the
+    # marker round (v152_multiloop_marker.py, 456 loops marked) showed only
+    # the classic trio executes (ids 110/111/112 = 241 steps)
+    '3708a45d8b57c469': [
+        (655957, 'p', 'pn', 'i'),
+        (663609, 'p', 'v', 'i'),
+        (672508, 'p', 'v', 'i'),
+    ],
     '281533c6e10aa575': [
         (16996, 'Q', 'hB', 'r'),
         (25582, 'Q', 'hB', 'r'),
