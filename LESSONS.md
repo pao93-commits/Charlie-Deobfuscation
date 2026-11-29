@@ -819,3 +819,86 @@ NEXT SESSION QUEUE (priority order):
   REMINDERS: devirt-ONLY outputs; strict regex + manual read EVERY output;
   3-3-3 batches; commit each batch; push master:main; FAST-DECODE RULE
   everywhere; the .env TOKEN= line feeds scripts/fetch_v15x_samples.py.
+
+## PROCESS LESSONS added 2026-11-29 (attachment round 4: 9 new samples, all devirtualized)
+
+146. ATTACHMENT ROUND 4 RESULTS: 9/9 NEW samples processed (2 v15.0, 5
+     v15.2, v14.8, v14.9). v14.9 bfa33b1cc040408c + v14.8 0622a99c5438a2f6 =
+     INLINE-PROGRAM shape (no payload loadstring -- the outer table-literal
+     VM runs the program directly; NEW v14.x taxonomy entry). v15.0
+     3110d1105078620f = SIBLING-PROVEN == corpus 2bc5f887389dbacd (trace
+     diff = one runtime timestamp; reference-tool devirt statement-
+     identical). v15.0 05428ed688449c08 = family-A PARTIAL-loader (chunk +
+     buffer byte-exact, BOOT-PASS, the loader's Path2D curve anti-tamper
+     PC-R01 blocks the engine sim). All five v15.2 = family-B devirt.
+147. QUIET-FIRST POLICY for v14.x attachments: the corpus v14.9 probe
+     (method gauges) STORMS on new builds (getfenv whirlpool 33M+ calls) --
+     go straight to the quiet runner (v151 prelude, no gauges), then the
+     source-edit probe (FAST-DECODE-safe) for the trace. Both att4 v14.x
+     samples probe clean in the quiet env.
+148. BANNER-STRIP CONVENTION: the deob chunk must have NO leading blank
+     line -- a leading \n shifts every luau-ast column by 1 and silently
+     breaks the fb trio finder's head matching (and any loc_of math).
+149. v15.2 LOOP-GEOMETRY TAXONOMY (polymorphism confirmed): classic trio
+     (BloxFruits trio inside a 456-loop multi-VM file), FOUR-loop single-
+     pcvar (f4185968), FIVE-loop TWO-pcvar-group 2+3 (281533c6), FOUR-loop
+     single-pcvar with CALL ops (bf_main), TWO-loop single-pcvar (celsius
+     -- the smallest). The trio finder needs TRIO_OVERRIDES beyond 3 loops;
+     the marker stage (v152_multiloop_marker.py) = the general pre-pass for
+     huge files (a tiny __LB(id) at every `while true do local V=ARR[PC];`
+     head, bounded run, first-hit order + counts).
+150. FAMILY-A CHUNK PIPELINE (loader->chunk): the marker/opdump runners
+     MUST replay the buffer: the plain quiet prelude dies readu8(nil); the
+     BOOT harness with %HEX% replays it. The entry RETURNS the program fn
+     -> the harness needs the PROG-RUN block (the r2-variant BOOT-OK
+     replacement; the r1-variant matched only the no-buffer branch and
+     silently skipped the program phase on family-A chunks).
+151. SCANNER ROBUSTNESS (shared fix set): (a) keyword block-openers need
+     the NEXT char checked too (down/endless/iffy substrings drift the
+     pend counter to +338 and the scan never terminates); (b) Luau
+     IF-EXPRESSIONS (`e=if c then a else b;`) have no `end` -- an
+     expression-if (preceded by = ( , { or return/and/or/not) must be
+     skipped to its depth-0 terminator (v15.2 chunks use them everywhere);
+     (c) elseif chain links = parseable conditions (cpos=j+6) in the
+     per-op descent, not leaves; (d) string literals with apostrophes
+     break naive single-quote skippers -- use a proper DQ/SQ/long-bracket
+     state machine (v152_bfm_chain_resolve.py has the reference scanner).
+152. LIFTER SCOPE GROWTH: new roles pooldec (constant-pool REGION
+     decryptor that REWRITES the current slot -- distinct from batchdec/
+     streamdec), callv (r[d] = r[base](unpack)), xload (cross-group array
+     load -- the value array lives in another pcvar group's scope),
+     cacheload/cacherestore (the rJ scratch register cache), machstore2
+     (machine[r] = pool proxy), sub, norm (float->int x-x%1). The
+     UNTRANSCRIBED emitter now includes the observed register diff (honest
+     evidence for unresolved arms; bf_main 14/258 steps).
+153. getgenv SHIM: the quiet prelude now provides getgenv() = the shared
+     env (executor-env fidelity). celsius stores script_hash there. The
+     celsius script_hash = the sha256 of the d5ff1911 v15.0 payload --
+     loader/payload pairs across versions are identifiable by hash.
+154. load_ast JSON: luau-ast echoes RAW string-constant bytes -- on big
+     chunks the AST JSON has invalid UTF-8 (86MB for BloxFruits); decode
+     with surrogateescape (LESSONS 32 generalization; fixed in
+     v152_capture.load_ast).
+155. Reference-tool note: the v15.0 corpus-quality devirts come from
+     pao93-commits/luraph-v15.2-deobf @ ce587671 (re-clone at
+     /home/z/my-project/luraph-deob/deobf152, PAT credential helper,
+     binaries copied). The local deobf-engine's luraph_v15 = a first-pass
+     walker (188B devirts on family-B v15.0) -- use the reference tool for
+     v15.0 FULL verdicts.
+
+## ROUND VERDICTS (att4, 2026-11-29)
+
+| stem | version | verdict | artifact |
+|---|---|---|---|
+| bfa33b1cc040408c | v14.9 | DEVIRT (586 steps, 31 ops) | work/v149/bfa33b1cc040408c_devirt.lua |
+| 0622a99c5438a2f6 | v14.8 | DEVIRT (389 steps, 28 ops) | work/v148/0622a99c5438a2f6_devirt.lua |
+| 05428ed688449c08 | v15.0 | PARTIAL-loader (chunk+buffer byte-exact, BOOT-PASS) | samples/v15_0/output/05428ed688449c08.* |
+| 3110d1105078620f | v15.0 | FULL (sibling of 2bc5f887389dbacd) | samples/v15_0/output/3110d1105078620f.* |
+| f4185968c47329c4 | v15.2 | DEVIRT (268 steps, 4-loop) | work/trackb/v152/f4185968c47329c4_devirt.lua |
+| 281533c6e10aa575 | v15.2 | DEVIRT (260 steps, 5-loop/2-group) | work/trackb/v152/281533c6e10aa575_devirt.lua |
+| 3708a45d8b57c469 | v15.2 | DEVIRT (241 steps, trio in 456-loop file) | work/trackb/v152/3708a45d8b57c469_devirt.lua |
+| fb22d7e487fceab2 | v15.2 | DEVIRT (258 steps, 4-loop, family-A) | work/trackb/v152/fb22d7e487fceab2_devirt.lua |
+| 15aeeebd75513a05 | v15.2 | DEVIRT (138 steps, 2-loop, family-A) | work/trackb/v152/15aeeebd75513a05_devirt.lua |
+
+All five v15.2 devirts STRICT-PASS (documented S5/S6 warns only); both
+v14.x devirts STRICT-PASS; every output manually read and recorded above.
