@@ -713,3 +713,40 @@
      spawn/cancel/close/<I4 format specs). Tag 146 dispatch resolves to
      the banner-store + task.cancel prefix. STRICT-PASS (S5 warn = real
      program keys), manual read recorded.
+
+## PROCESS LESSONS added 2026-11-29 (family B COMPLETE: all 4 runnable builds)
+
+138. GENERIC FAMILY-B PIPELINE (final form): find_trio by prologue shape
+     (`local REG=FN(PC);local A,B,C,MODE;` + 3 same-pcvar loops) with a
+     pcvar-group fallback and TRIO_OVERRIDES for nested-closure builds
+     (af47cc61: per-loop pcvar/opvar/regfile, tf = loop index). Probe =
+     __PB(pcvar, opvar, mode-expr, regfile) at each loop head + a guarded
+     per-loop first-hit stash (names ride IN the stash; __STASHED flags).
+     Post-stop dump = fwd + REVERSE passes merged (a wedged on-demand
+     decode can hang ONE pc; reverse order recovers the rest).
+139. LIFT = TABLE-DRIVEN: per-stem SEM maps (tf,op) -> (role, operand
+     KEYS) + OPKEYS (the build's own array names; parse_opdump is now
+     fully generic `NAME=value (type)` scanning). Roles: load2/move/imm/
+     jump/cjump/lejump/switch/instrdec/streamdec/batchdec/pack/varargs/
+     getfield/taskload/bxor/machstore/machload/addimm/eqbool/truthyjump.
+     THE VALUE-VS-KEY BUG CLASS: role branches receive operand VALUES --
+     never V.get(value); fixed in lejump/switch/getfield/machload.
+     regs regex must NOT expect a leading space before R{.
+140. FAMILY B DEVIRT RESULTS (work/trackb/v152/*_devirt.lua, all
+     STRICT-PASS + manual-read):
+     - 5569e537 (tf 221/37/67): 248 steps, tag 146, banner machine[F],
+       r43=task -> r43.cancel; UI+curve-math vocabulary.
+     - aba1f1ef (tf 234/140/16): 201 steps, tag 176, HttpService GetAsync,
+       Enum machinery, binary formats (>I4/<f/pack), final switch to
+       loop 191; 73 strings.
+     - af47cc61 (tf 2/3, nested closures, j/H regfiles): 132 steps,
+       tag 34, self-decrypting constant (bxor+add = 412795296),
+       machine[E]=banner + machine["task"].cancel; Vector3 math strings.
+     - ec572d80 (tf 217/10/206): 238 steps, tag 169, machine[z]=banner,
+       r52=task -> r52.cancel; PostAsync/RequestAsync/debug-info strings.
+     - 776fcb7d = entry-data VM chunk WITHOUT its data stage (documented
+       impossible; work/v152/STATUS.md section).
+141. ALL FOUR builds end at task.cancel after a machine-banner store --
+     the honest anti-tamper stop is a FAMILY-B-WIDE constant, and every
+     build stages the Luraph ASCII-art banner into a machine slot
+     (F/E/z) right before it.
