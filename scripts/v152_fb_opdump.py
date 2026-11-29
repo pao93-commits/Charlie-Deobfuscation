@@ -186,6 +186,15 @@ print("== POSTSTOP done ==")
 TRIO_OVERRIDES = {
     # att4: f4185968c47329c4 = a FOUR-loop h-pcvar VM (extends the family-B
     # 3-loop model); regfile i in all loops; overrides give all 4 loops
+    # att4: 281533c6e10aa575 = FIVE loops in TWO pcvar groups
+    # (Q: loader VM loops 1-2, regfile r; c: program VM loops 3-5, regfile o)
+    '281533c6e10aa575': [
+        (16996, 'Q', 'hB', 'r'),
+        (25582, 'Q', 'hB', 'r'),
+        (336282, 'c', 'qB', 'o'),
+        (344479, 'c', 'q', 'o'),
+        (353470, 'c', 'q', 'o'),
+    ],
     'f4185968c47329c4': [
         (235554, 'h', 'oQ', 'i'),
         (243772, 'h', 'S', 'i'),

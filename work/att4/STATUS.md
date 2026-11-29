@@ -162,3 +162,27 @@ v15.2 polymorphism round 1 (family-B methodology generalized):
    IsStudio/IsClient/IsServer/ScreenGui/Folder/"The metatable is locked"/
    "<I4"/">I4"/"<f"/input.lua:161 error string/nfcnormalize). The 4-loop
    generation is a NEW v15.2 taxonomy entry (corpus builds = 3 loops).
+
+## Sample 6: v15.2 281533c6e10aa575 (Loader.lua.txt, 391036B, entry :KF) -- DONE
+
+1. Quiet run = clean boot to the honest task.cancel stop. deob chunk
+   banner-stripped (no leading newline), 390959B.
+2. NEW SHAPE: FIVE loops in TWO pcvar groups -- Q-group (loader VM): heads
+   @16996/@25582 (opvar hB, regfile r); c-group (program VM): heads @336282
+   (opvar qB)/@344479/@353470 (opvar q, regfile o). Overrides cover all 5
+   loops; only tf=3/4/5 executed (260 steps; tf1/2 not entered).
+3. Executed ops: tf3 12 / tf4 10 / tf5 13 distinct. New role 'xload'
+   (cross-group array load: op 2 = o[y[c]] = hB[m[c]] -- the value array
+   lives in the Q-group scope). op 19 = machstore with a KEY-array operand
+   (h[C[c]]=m[c] -- machine[KEY[c]] = value).
+4. Lift: SEM over dump keys ['F','G','L','y','m','C','q','n']; 0
+   UNTRANSCRIBED. STRICT-PASS (clean); 252 readable strings 8+, 35 Roblox
+   refs; 91 pool constants.
+5. MANUAL READ: L3 = the loader VM (register fill, computed jumps via r113,
+   pool-decryptor passes with the 0xD5EBE30B-pattern repeated pool blob);
+   L4/L5 = the program VM: machine["n"] = the Luraph ASCII-art banner,
+   r52 = <task> (cross-group load), r37 = r52.cancel = the honest stop.
+   Vocabulary = the executor-env facade (GetPositionOnCurve/fromAxisAngle/
+   FromValue/NextNumber/IsClient/GetService/userdata/"The metatable is
+   locked" class). Two-group (2+3) loop layout = another NEW v15.2
+   taxonomy entry.
