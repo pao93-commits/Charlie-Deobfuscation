@@ -148,7 +148,7 @@ def syntax_check(path):
             if b"::" in txt or b"goto" in txt:
                 import re as _re
                 s = txt.decode("utf8", "surrogateescape")
-                s = _re.sub(r'::\s*\w+\s*::|\bgoto\b\s+\w+',
+                s = _re.sub(r'::\s*\w+\s*::\s*;?|\bgoto\b\s+\w+\s*;?',
                             lambda m: " " * (m.end() - m.start()), s)
                 fd, tmp = tempfile.mkstemp(suffix=".luau")
                 os.write(fd, s.encode("utf8", "surrogateescape"))

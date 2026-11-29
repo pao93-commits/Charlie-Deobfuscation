@@ -161,7 +161,7 @@ def neutralize_goto(src):
     text because beautify() inserts whitespace into the original source."""
     out = list(src)
     import re as _re
-    for m in _re.finditer(r'::\s*\w+\s*::|\bgoto\b\s+\w+', src):
+    for m in _re.finditer(r'::\s*\w+\s*::\s*;?|\bgoto\b\s+\w+\s*;?', src):
         for k in range(m.start(), m.end()):
             out[k] = ' '
     return ''.join(out)

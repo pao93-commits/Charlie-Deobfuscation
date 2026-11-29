@@ -330,15 +330,16 @@
   "size": 245920,
   "family": "INLINE/UNKNOWN",
   "deob": null,
-  "syntax": null,
-  "rules": null,
+  "syntax": "OK",
+  "rules": "PASS",
   "boot": false,
   "secs": 70,
   "probe_rc": 0,
   "final_rc": 0,
   "error": "no deob chunk captured",
   "pretty": "FAIL:  got ';'\n  (2, 2121) - (2, 2122) - Expected identifier when parsing expression, got ';'\n  (2, 2142) - (2, 2143) - Expected identifier when parsing expression, got ';'\n  (2, 2162) - (2, 2163) - Expect\n",
-  "wall": 0.2
+  "wall": 0.2,
+  "artifact": "dfd32e022849228b_source_pretty.lua"
  },
  {
   "sample": "e0d6c0b6dff216a8",
