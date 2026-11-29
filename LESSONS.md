@@ -750,3 +750,27 @@
      the honest anti-tamper stop is a FAMILY-B-WIDE constant, and every
      build stages the Luraph ASCII-art banner into a machine slot
      (F/E/z) right before it.
+
+## PROCESS LESSONS added 2026-11-29 (session pick: v13.8.1 round opened)
+
+142. v13.8.1 GENERATION CLASSIFICATION (samples/v13_8_1/, 11 samples
+     fetched sha-verified): NO "protected using Luraph" banner -- instead
+     "-- This file was generated using Luraph Obfuscator v13.8.1"; the
+     whole file = `return(function(<30+ params>) ... end)(...)` with a
+     trailing key table `,{},{48541,3991390243,...})(...)`. NO loadstring
+     stage: the probe caught only the runner's own load (#1 == the sample
+     itself). The program logic is INLINE with (a) ENCODED STRINGS
+     (IQ("LPH]...") payloads + EQ gsub decoders + a memoized __index
+     decoder table keyed by 5-char groups -> base-85-ish 32-bit ints ->
+     string.unpack(">I4")), (b) NUMERIC-STATE control-flow flattening
+     (`while 43 do if OQ<12520 ...` state machines), (c) underscore-digit
+     hex constants (0x342Cc__46). The VM dispatcher candidate = the 57KB
+     while at col 13420-70797 = actually the STRING DECODER (memo table
+     consumer), not a bytecode VM.
+143. v13.8.1 ANTI-TAMPER: the raw run (`bin/luau file.lua`) completes the
+     DECODE in <1s and dies at the program's first `wait` call (task lib
+     nil) -- HONEST FAST STOP. But the loadstring-wrapped quiet runner
+     WHIRLPOOLS (560s, zero output) -- THE WRAP ITSELF trips this
+     generation's fingerprinting. => For v13.x: NEVER wrap loadstring;
+     run RAW; the devirt = STATIC (decode the string table + un-flatten
+     control flow), not runtime capture.
