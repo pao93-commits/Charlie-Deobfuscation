@@ -1,0 +1,77 @@
+{
+ "round": "attachment round 4 (2026-11-29)",
+ "samples": [
+  {
+   "stem": "bfa33b1cc040408c",
+   "version": "v14.9",
+   "file": "v14.9.txt",
+   "bytes": 705664,
+   "entry": ":b",
+   "family": "table-literal VM outer + loadstring payload (v14.9 pipeline)"
+  },
+  {
+   "stem": "0622a99c5438a2f6",
+   "version": "v14.8",
+   "file": "v14.8.txt",
+   "bytes": 183087,
+   "entry": ":A",
+   "family": "table-literal VM outer + loadstring payload (banner-less)"
+  },
+  {
+   "stem": "05428ed688449c08",
+   "version": "v15.0",
+   "file": "05428ed688449c08....txt",
+   "bytes": 1380724,
+   "entry": ":k",
+   "family": "loader (decompressor + loadstring x2)"
+  },
+  {
+   "stem": "3110d1105078620f",
+   "version": "v15.0",
+   "file": "d5ff19110097666f...txt",
+   "bytes": 804323,
+   "entry": ":hR",
+   "family": "inline VM (no decompressor/loadstring); NOTE: celsius_loader script_hash == this file's sha256"
+  },
+  {
+   "stem": "f4185968c47329c4",
+   "version": "v15.2",
+   "file": "loader.txt",
+   "bytes": 283581,
+   "entry": ":Ow",
+   "family": "family-B candidate inline VM (state-machine numeric-return arms)"
+  },
+  {
+   "stem": "15aeeebd75513a05",
+   "version": "v15.2",
+   "file": "celsius_loader...",
+   "bytes": 440162,
+   "entry": ":A",
+   "family": "family-A candidate loader (decompressor + loadstring x2, getgenv, outer wrap arg 'm4rK-4pAP-HsVI-aD9Q-aGWSR')"
+  },
+  {
+   "stem": "fb22d7e487fceab2",
+   "version": "v15.2",
+   "file": "bf_main.lua.txt",
+   "bytes": 1562634,
+   "entry": ":r",
+   "family": "family-A candidate loader (decompressor + loadstring x2)"
+  },
+  {
+   "stem": "3708a45d8b57c469",
+   "version": "v15.2",
+   "file": "BloxFruits.lua.txt",
+   "bytes": 3778237,
+   "entry": ":OB",
+   "family": "family-B candidate inline VM, 3.7MB, 39 roblox-api refs"
+  },
+  {
+   "stem": "281533c6e10aa575",
+   "version": "v15.2",
+   "file": "Loader.lua.txt",
+   "bytes": 391036,
+   "entry": ":KF",
+   "family": "family-B candidate inline VM"
+  }
+ ]
+}
