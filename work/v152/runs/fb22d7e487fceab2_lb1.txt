@@ -1,0 +1,2 @@
+OUTER-DONE ok=false err=[string "return setmetatable({c_=function(f,V,t,r,I,x,j,a,p)if j<=169 then if j<=168 then local K,G=I[3],f[35](V,p);return 128<=G and 15 or 117,K,G,r;else local V,K=(r-128)*16384,x-128;local x,G=V+128*t+K,a+3;return 63,I,p,x;end;elseif j<=170 then re..."]:1: invalid argument #1 to 'readu8' (buffer expected, got nil)
+__LBSTEPS 0

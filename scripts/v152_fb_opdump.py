@@ -191,6 +191,14 @@ TRIO_OVERRIDES = {
     # att4: 3708a45d8b57c469 (BloxFruits, 3.7MB) = multi-VM file; the
     # marker round (v152_multiloop_marker.py, 456 loops marked) showed only
     # the classic trio executes (ids 110/111/112 = 241 steps)
+    # att4: fb22d7e487fceab2 (bf_main chunk, 489546B + 1145537B buffer):
+    # 4-loop Z-pcvar VM; marker round (17 loops marked) -> ids 6-9 execute
+    'fb22d7e487fceab2': [
+        (87152, 'Z', 'Is', 'F'),
+        (106165, 'Z', 'V', 'F'),
+        (124702, 'Z', 'V', 'F'),
+        (144872, 'Z', 'V', 'F'),
+    ],
     '3708a45d8b57c469': [
         (655957, 'p', 'pn', 'i'),
         (663609, 'p', 'v', 'i'),
@@ -396,6 +404,19 @@ def main():
     harness = harness.replace('%ENTRYOVERRIDE%', "''")
     if '%STRHEXS_EARLY%' in harness:
         harness = harness.replace('%STRHEXS_EARLY%', "''")
+    harness = harness.replace('''    if r2[1] then
+        print("BOOT-OK: entry call completed (vm finished)")
+    end
+''', '''    if r2[1] then
+        print("BOOT-OK: entry call completed (vm finished)")
+        if type(r2[2]) == "function" then
+            local r4 = table.pack(pcall(r2[2]))
+            print("PROG-RUN ok=" .. tostring(r4[1])
+                  .. (r4[1] and (" n=" .. tostring(r4.n)) or (" err=" .. tostring(r4[2]))))
+            %POSTSTOP%
+        end
+    end
+'''.replace('%POSTSTOP%', POSTSTOP), 1)
     harness = harness.replace('''else
     if r1[1] then
         print("BOOT-OK: entry call completed (vm finished)")

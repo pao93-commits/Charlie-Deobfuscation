@@ -210,3 +210,39 @@ regfile i; 241 steps = classic family-B trio buried in the noise).
    NextUnitVector/GetTangentOnCurveArcLength/Enum/Frame/nfdnormalize/Min/
    Ceil/Dot/gmatch). The 456 loops = decoy/unused VM variants -- only the
    trio executes; documented via the marker round.
+
+## Sample 8: v15.2 fb22d7e487fceab2 (bf_main.lua.txt, 1562634B, entry :r) -- DONE
+
+Family-A loader: quiet run captured the VM chunk (489546B, name 'Luraph',
+byte-exact = declared len) + the bytecode buffer (QBUF 1145537B byte-exact)
++ the VM ran to the honest task.cancel stop inside the chain.
+1. Chunk pipeline: marker stage on the chunk (17 loops; buffer replay
+   required -- the plain quiet prelude dies readu8(nil)) -> FOUR loops
+   execute (ids 6-9 @87152/106165/124702/144872, pcvar Z, opvars
+   Is/V/V/V, opcode arrays I/a/I/I, regfile F; 258 steps).
+2. TOOL FIXES (general): (a) v152_multiloop_marker switched to the BOOT
+   harness with %HEX% replay + the PROG-RUN block (the r2-variant
+   replacement -- the opdump had the same r1-only bug which silently
+   skipped the program phase on family-A chunks); (b) the keyword-boundary
+   check needs the NEXT char too (down/endless substrings were false
+   block-openers -- pend drifted 338 and the chain scan never terminated);
+   (c) Luau IF-EXPRESSIONS (`e=if c then a else b;`) have no `end` -- an
+   expression-if must be skipped to its depth-0 terminator (v15.2 chunks
+   use them; LESSONS 101 applies beyond the devirt engine);
+   (d) elseif chain links in the resolver = parseable conditions
+   (cpos=j+6), not leaves.
+3. Chain-arm resolution: shared if-trees (tf2 7 ops on one root, tf3 6 ops)
+   resolved per-op via numeric descent. New role 'callv'
+   (r[I] = r[j](unpack)). 4 tf3 ops (161/168/192/193) = UNTRANSCRIBED with
+   observed register diffs emitted (14/258 steps; the dispatch subtree's
+   else-arm contains a non-loop array -- documented honest gap).
+4. Lift: SEM over dump keys ['I','p','a','j','x','t','E','u']; merged
+   fwd+REVERSE opdump passes (154/258 pcs with operand values).
+   STRICT-PASS:S5+S6 (facade constants); 164 strings 8+, 29 Roblox refs;
+   83 pool constants.
+5. MANUAL READ: L1 = the loader VM (switch ops route via c=a[T]);
+   L2 = CALL territory (r[I] = r[j](unpack) -- the VM invoking program
+   closures) + instrdec passes; L4 = the program VM: machine["M"] = the
+   Luraph ASCII-art banner, r64 = <task>, r76 = r64.cancel = the honest
+   stop. Vocabulary = the standard executor-env facade (Angle/Range/
+   codepoint/lastlinedefined/"The metatable is locked" debug-lexer names).

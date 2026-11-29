@@ -1,0 +1,16 @@
+TAILSHAPE A
+VMT-OK entry=Zn type=function
+VM-FINISHED(noargs) ok=false ret_type=string err=[string "deob_deferred"]:26: invalid argument #1 to 'readu8' (buffer expected, got nil)
+VMBUF len=1145537
+VM-FINISHED ok=true ret_type=function
+BOOT-OK: entry call completed (vm finished)
+__LBNEW 6 @step1
+__LBNEW 7 @step96
+__LBNEW 8 @step190
+__LBNEW 9 @step237
+PROG-RUN ok=false err=[string "deob_deferred"]:26: attempt to index nil with 'cancel'
+__LBSTEPS 258
+__LBCOUNT 6 95
+__LBCOUNT 7 94
+__LBCOUNT 8 47
+__LBCOUNT 9 22

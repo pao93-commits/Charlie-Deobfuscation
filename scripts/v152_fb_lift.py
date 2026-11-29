@@ -129,6 +129,8 @@ class Lift:
     # operand-array dump key names per build (the generic stash dumps the
     # interpreter's own array variables, names differ per build)
     OPKEYS = {
+        # att4: fb22d7e487fceab2 (bf_main chunk): dump columns I p a j x t E u
+        'fb22d7e487fceab2': ['I', 'p', 'a', 'j', 'x', 't', 'E', 'u'],
         # att4: 3708a45d8b57c469 (BloxFruits): dump columns G V P T Z S F u
         '3708a45d8b57c469': ['G', 'V', 'P', 'T', 'Z', 'S', 'F', 'u'],
         # att4: 281533c6e10aa575 = 5 loops in 2 pcvar groups (Q loader / c
@@ -191,6 +193,52 @@ class Lift:
 
     # per-sample semantic tables: (tf, op) -> (role, operand keys...)
     SEM = {
+        'fb22d7e487fceab2': {
+            # tf=1 (head local Is=I[Z]): opcode I, operands p/a/j/x/t/E
+            (1, 2): ('load2', 'a', 'p', 'j'),
+            (1, 7): ('varargs', 'j', 'p'),
+            (1, 29): ('switch', 'a', 'p'),
+            (1, 36): ('switch', 'a', 'p'),
+            (1, 60): ('cjump', 'j'),
+            (1, 80): ('imm', 'j', 'a'),
+            (1, 104): ('pooldec',),
+            (1, 121): ('load2', 'j', 't', 'x'),
+            (1, 150): ('instrdec',),
+            (1, 152): ('jump', 'a'),
+            (1, 166): ('streamdec',),
+            (1, 169): ('pooldec',),
+            # tf=2 (head local V=a[Z]): opcode a, operands j/p/I/u/x/t
+            (2, 13): ('imm', 'p', 'I'),
+            (2, 15): ('instrdec',),
+            (2, 21): ('jump', 'j'),
+            (2, 38): ('pooldec',),
+            (2, 46): ('pooldec',),
+            (2, 59): ('callv', 'I', 'j'),
+            (2, 92): ('callv', 'I', 'j'),
+            (2, 116): ('cjump', 'I'),
+            (2, 122): ('instrdec',),
+            (2, 167): ('streamdec',),
+            (2, 187): ('switch', 'p', 'I'),
+            (2, 196): ('load2', 'j', 'I', 'p'),
+            # tf=3 (head local V=I[Z]): opcode I, operands p/a/j/x/t/E
+            (3, 20): ('lejump', 'a', 'p', 'j'),
+            (3, 63): ('move', 'p', 'a'),
+            (3, 79): ('instrdec',),
+            (3, 94): ('switch', 'j', 'p'),
+            (3, 104): ('jump', 'j'),
+            (3, 113): ('load2', 'j', 'a', 'p'),
+            (3, 129): ('streamdec',),
+            # tf=4 (head local V=I[Z]): opcode I, operands a/j/p/x/t/E
+            (4, 9): ('pooldec',),
+            (4, 12): ('machstore', 'x', 'E'),
+            (4, 22): ('lejump', 'j', 'a', 'p'),
+            (4, 30): ('jump', 'a'),
+            (4, 42): ('getfield', 'j', 'a', 'x'),
+            (4, 127): ('imm', 'j', 'a'),
+            (4, 159): ('xload', 'a', 'y', 'x'),
+            (4, 160): ('cjump', 'p'),
+            (4, 184): ('bxor', 'j', 'x', 't'),
+        },
         '3708a45d8b57c469': {
             # tf=1 (head local pn=G[p]): opcode G, operands V/P/T/S/F
             (1, 9): ('pooldec',),
@@ -469,6 +517,12 @@ class Lift:
                       % (tag, ' '.join('%s=%s' % (k, lua_repr(v))
                                        for k, v in sorted(V.items())
                                        if v is not None)))
+            diffs = self.diff_regs(st)
+            if diffs:
+                self.emit('    -- observed register changes: %s'
+                          % '; '.join('%s: %s -> %s'
+                                      % (_r(k), lua_repr(a2), lua_repr(b2))
+                                      for k, a2, b2 in diffs))
         else:
             role, keys = sem[0], sem[1:]
             a = [V.get(k) for k in keys]
@@ -531,6 +585,11 @@ class Lift:
                 self.emit('%s -- stream self-decryptor: rewrites the '
                           'instruction window; this slot becomes a no-op'
                           % tag)
+            elif role == 'callv':
+                d, base = a
+                self.emit('%s %s = %s(table.unpack(%s, 1, %s.n))   -- call '
+                          '(varargs unpack)' % (tag, _r(d), _r(base),
+                                                _r(base), _r(base)))
             elif role == 'xload':
                 d, base, idx = a
                 self.emit('%s %s = %s[%s]   -- cross-group array load'

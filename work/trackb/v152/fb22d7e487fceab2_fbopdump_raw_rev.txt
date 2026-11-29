@@ -1,0 +1,693 @@
+TAILSHAPE A
+VMT-OK entry=Zn type=function
+VM-FINISHED(noargs) ok=false ret_type=string err=[string "deob_deferred"]:103: invalid argument #1 to 'readu8' (buffer expected, got nil)
+VMBUF len=1145537
+VM-FINISHED ok=true ret_type=function
+BOOT-OK: entry call completed (vm finished)
+__PB 1 9953 7 1
+R{n=0}
+__PB 2 9954 169 1
+R{n=0|r22=t1}
+__PB 3 9955 2 1
+R{n=0|r22=t1}
+__PB 4 9956 169 1
+R{n=0|r22=t1}
+__PB 5 9957 150 1
+R{n=0|r22=t1}
+__PB 6 9957 2 1
+R{n=0|r22=t1}
+__PB 7 9958 121 1
+R{n=0|r22=t1}
+__PB 8 9959 2 1
+R{n=0|r22=t1}
+__PB 9 9960 150 1
+R{n=0|r22=t1}
+__PB 10 9960 2 1
+R{n=0|r22=t1}
+__PB 11 9961 104 1
+R{n=0|r22=t1}
+__PB 12 9962 2 1
+R{n=0|r22=t1}
+__PB 13 9963 121 1
+R{n=0|r22=t1}
+__PB 14 9964 104 1
+R{n=0|r22=t1}
+__PB 15 9965 104 1
+R{n=0|r22=t1}
+__PB 16 9966 80 1
+R{n=0|r22=t1}
+__PB 17 9967 152 1
+R{n=0|r22=t1|r67=1}
+__PB 18 9941 60 1
+R{n=0|r22=t1|r67=1}
+__PB 19 2 121 1
+R{n=0|r22=t1|r67=1}
+__PB 20 3 104 1
+R{n=0|r22=t1|r67=1}
+__PB 21 4 150 1
+R{n=0|r22=t1|r67=1}
+__PB 22 4 2 1
+R{n=0|r22=t1|r67=1}
+__PB 23 5 169 1
+R{n=0|r22=t1|r67=1}
+__PB 24 6 2 1
+R{n=0|r22=t1|r67=1}
+__PB 25 7 150 1
+R{n=0|r22=t1|r67=1}
+__PB 26 7 121 1
+R{n=0|r22=t1|r67=1}
+__PB 27 8 169 1
+R{n=0|r22=t1|r67=1}
+__PB 28 9 121 1
+R{n=0|r22=t1|r67=1}
+__PB 29 10 80 1
+R{n=0|r22=t1|r67=1}
+__PB 30 11 152 1
+R{n=0|r22=t1|r67=9941}
+__PB 31 9941 60 1
+R{n=0|r22=t1|r67=9941}
+__PB 32 9942 2 1
+R{n=0|r22=t1|r67=9941}
+__PB 33 9943 169 1
+R{n=0|r22=t1|r67=9941}
+__PB 34 9944 150 1
+R{n=0|r22=t1|r67=9941}
+__PB 35 9944 121 1
+R{n=0|r22=t1|r67=9941}
+__PB 36 9945 121 1
+R{n=0|r22=t1|r67=9941}
+__PB 37 9946 150 1
+R{n=0|r22=t1|r67=9941}
+__PB 38 9946 121 1
+R{n=0|r22=t1|r67=9941}
+__PB 39 9947 104 1
+R{n=0|r22=t1|r67=9941}
+__PB 40 9948 121 1
+R{n=0|r22=t1|r67=9941}
+__PB 41 9949 121 1
+R{n=0|r22=t1|r67=9941}
+__PB 42 9950 104 1
+R{n=0|r22=t1|r67=9941}
+__PB 43 9951 80 1
+R{n=0|r22=t1|r67=9941}
+__PB 44 9952 152 1
+R{n=0|r22=t1|r67=14}
+__PB 45 9941 60 1
+R{n=0|r22=t1|r67=14}
+__PB 46 15 121 1
+R{n=0|r22=t1|r67=14}
+__PB 47 16 169 1
+R{n=0|r22=t1|r67=14}
+__PB 48 17 150 1
+R{n=0|r22=t1|r67=14}
+__PB 49 17 121 1
+R{n=0|r22=t1|r67=14}
+__PB 50 18 169 1
+R{n=0|r22=t1|r67=14}
+__PB 51 19 121 1
+R{n=0|r22=t1|r67=14}
+__PB 52 20 150 1
+R{n=0|r22=t1|r67=14}
+__PB 53 20 2 1
+R{n=0|r22=t1|r67=14}
+__PB 54 21 2 1
+R{n=0|r22=t1|r67=14}
+__PB 55 22 169 1
+R{n=0|r22=t1|r67=14}
+__PB 56 23 121 1
+R{n=0|r22=t1|r67=14}
+__PB 57 24 104 1
+R{n=0|r22=t1|r67=14}
+__PB 58 25 166 1
+R{n=0|r22=t1|r67=14}
+__PB 59 26 104 1
+R{n=0|r22=t1|r67=14}
+__PB 60 27 80 1
+R{n=0|r22=t1|r67=14}
+__PB 61 28 152 1
+R{n=0|r22=t1|r67=9908}
+__PB 62 9941 60 1
+R{n=0|r22=t1|r67=9908}
+__PB 63 9909 169 1
+R{n=0|r22=t1|r67=9908}
+__PB 64 9910 121 1
+R{n=0|r22=t1|r67=9908}
+__PB 65 9911 121 1
+R{n=0|r22=t1|r67=9908}
+__PB 66 9912 2 1
+R{n=0|r22=t1|r67=9908}
+__PB 67 9913 150 1
+R{n=0|r22=t1|r67=9908}
+__PB 68 9913 2 1
+R{n=0|r22=t1|r67=9908}
+__PB 69 9914 121 1
+R{n=0|r22=t1|r67=9908}
+__PB 70 9915 121 1
+R{n=0|r22=t1|r67=9908}
+__PB 71 9916 169 1
+R{n=0|r22=t1|r67=9908}
+__PB 72 9917 104 1
+R{n=0|r22=t1|r67=9908}
+__PB 73 9918 2 1
+R{n=0|r22=t1|r67=9908}
+__PB 74 9919 104 1
+R{n=0|r22=t1|r67=9908}
+__PB 75 9920 2 1
+R{n=0|r22=t1|r67=9908}
+__PB 76 9921 169 1
+R{n=0|r22=t1|r67=9908}
+__PB 77 9922 2 1
+R{n=0|r22=t1|r67=9908}
+__PB 78 9923 104 1
+R{n=0|r22=t1|r67=9908}
+__PB 79 9924 2 1
+R{n=0|r22=t1|r67=9908}
+__PB 80 9925 104 1
+R{n=0|r22=t1|r67=9908}
+__PB 81 9926 80 1
+R{n=0|r22=t1|r67=9908}
+__PB 82 9927 152 1
+R{n=0|r22=t1|r67=9898}
+__PB 83 9941 60 1
+R{n=0|r22=t1|r67=9898}
+__PB 84 9899 150 1
+R{n=0|r22=t1|r67=9898}
+__PB 85 9899 36 1
+R{n=0|r22=t1|r67=9898}
+__PB 86 9900 104 1
+R{n=0|r22=t1|r53=t2|r67=9898}
+__PB 87 9901 80 1
+R{n=0|r22=t1|r53=t2|r67=9898}
+__PB 88 9902 121 1
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 89 9903 104 1
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 90 9904 2 1
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 91 9905 150 1
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 92 9905 2 1
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 93 9906 2 1
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 94 9907 2 1
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 95 9908 29 1
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 96 9887 196 2
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 97 9888 38 2
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 98 9889 59 2
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 99 9890 38 2
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 100 9891 196 2
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 101 9892 15 2
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 102 9892 196 2
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 103 9893 15 2
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 104 9893 196 2
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 105 9894 46 2
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 106 9895 196 2
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 107 9896 38 2
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 108 9897 13 2
+R{n=0|r22=t1|r53=t2|r67=9898|r72=273}
+__PB 109 9898 21 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 110 1 116 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 111 9928 15 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 112 9928 196 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 113 9929 196 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 114 9930 196 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 115 9931 38 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 116 9932 15 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 117 9932 196 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 118 9933 46 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 119 9934 46 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 120 9935 46 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 121 9936 59 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 122 9937 38 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 123 9938 92 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 124 9939 13 2
+R{n=0|r22=t1|r53=t2|r67=9927|r72=273}
+__PB 125 9940 21 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 126 1 116 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 127 9845 38 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 128 9846 59 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 129 9847 59 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 130 9848 122 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 131 9848 59 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 132 9849 59 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 133 9850 59 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 134 9851 59 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 135 9852 59 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 136 9853 59 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 137 9854 59 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 138 9855 59 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 139 9856 38 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 140 9857 59 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 141 9858 59 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 142 9859 13 2
+R{n=0|r22=t1|r53=t2|r67=9844|r72=273}
+__PB 143 9860 21 2
+R{n=0|r22=t1|r53=t2|r67=9833|r72=273}
+__PB 144 1 116 2
+R{n=0|r22=t1|r53=t2|r67=9833|r72=273}
+__PB 145 9834 59 2
+R{n=0|r22=t1|r53=t2|r67=9833|r72=273}
+__PB 146 9835 46 2
+R{n=0|r22=t1|r53=t2|r67=9833|r72=273}
+__PB 147 9836 122 2
+R{n=0|r22=t1|r53=t2|r67=9833|r72=273}
+__PB 148 9836 59 2
+R{n=0|r22=t1|r53=t2|r67=9833|r72=273}
+__PB 149 9837 59 2
+R{n=0|r22=t1|r53=t2|r67=9833|r72=273}
+__PB 150 9838 59 2
+R{n=0|r22=t1|r53=t2|r67=9833|r72=273}
+__PB 151 9839 122 2
+R{n=0|r22=t1|r53=t2|r67=9833|r72=273}
+__PB 152 9839 59 2
+R{n=0|r22=t1|r53=t2|r67=9833|r72=273}
+__PB 153 9840 59 2
+R{n=0|r22=t1|r53=t2|r67=9833|r72=273}
+__PB 154 9841 46 2
+R{n=0|r22=t1|r53=t2|r67=9833|r72=273}
+__PB 155 9842 38 2
+R{n=0|r22=t1|r53=t2|r67=9833|r72=273}
+__PB 156 9843 13 2
+R{n=0|r22=t1|r53=t2|r67=9833|r72=273}
+__PB 157 9844 21 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 158 1 116 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 159 9870 38 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 160 9871 38 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 161 9872 46 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 162 9873 196 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 163 9874 196 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 164 9875 38 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 165 9876 38 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 166 9877 196 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 167 9878 196 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 168 9879 196 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 169 9880 196 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 170 9881 15 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 171 9881 196 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 172 9882 15 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 173 9882 196 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 174 9883 196 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 175 9884 46 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 176 9885 13 2
+R{n=0|r22=t1|r53=t2|r67=9869|r72=273}
+__PB 177 9886 21 2
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 178 1 116 2
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 179 9861 196 2
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 180 9862 38 2
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 181 9863 196 2
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 182 9864 15 2
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 183 9864 196 2
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 184 9865 196 2
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 185 9866 46 2
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 186 9867 15 2
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 187 9867 196 2
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 188 9868 167 2
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 189 9869 187 2
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 190 9825 63 3
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 191 9826 63 3
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 192 9827 79 3
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 193 9827 63 3
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 194 9828 63 3
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 195 9829 63 3
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 196 9830 192 3
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 197 9831 63 3
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 198 9832 161 3
+R{n=0|r22=t1|r53=t2|r67=9860|r72=273}
+__PB 199 9833 104 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 200 37 193 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 201 44 192 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 202 45 113 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 203 46 79 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 204 46 113 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 205 47 113 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 206 48 192 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 207 49 113 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 208 50 168 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 209 51 113 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 210 52 192 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 211 53 129 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 212 54 192 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 213 55 161 3
+R{n=0|r22=t1|r53=t2|r67=43|r72=273}
+__PB 214 56 104 3
+R{n=0|r22=t1|r53=t2|r67=4833|r72=273}
+__PB 215 37 193 3
+R{n=0|r22=t1|r53=t2|r67=4833|r72=273}
+__PB 216 4834 113 3
+R{n=0|r22=t1|r53=t2|r67=4833|r72=273}
+__PB 217 4835 113 3
+R{n=0|r22=t1|r53=t2|r67=4833|r72=273}
+__PB 218 4836 113 3
+R{n=0|r22=t1|r53=t2|r67=4833|r72=273}
+__PB 219 4837 79 3
+R{n=0|r22=t1|r53=t2|r67=4833|r72=273}
+__PB 220 4837 113 3
+R{n=0|r22=t1|r53=t2|r67=4833|r72=273}
+__PB 221 4838 113 3
+R{n=0|r22=t1|r53=t2|r67=4833|r72=273}
+__PB 222 4839 113 3
+R{n=0|r22=t1|r53=t2|r67=4833|r72=273}
+__PB 223 4840 113 3
+R{n=0|r22=t1|r53=t2|r67=4833|r72=273}
+__PB 224 4841 192 3
+R{n=0|r22=t1|r53=t2|r67=4833|r72=273}
+__PB 225 4842 63 3
+R{n=0|r22=t1|r53=t2|r67=4833|r72=273}
+__PB 226 4843 161 3
+R{n=0|r22=t1|r53=t2|r67=4833|r72=273}
+__PB 227 4844 104 3
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 228 37 193 3
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 229 91 63 3
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 230 92 192 3
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 231 93 113 3
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 232 94 113 3
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 233 95 113 3
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 234 96 20 3
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 235 5111 79 3
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 236 5111 94 3
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 237 6543 22 4
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 238 192 9 4
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 239 193 9 4
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 240 194 22 4
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 241 4048 22 4
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 242 8755 22 4
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 243 3641 9 4
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 244 3642 22 4
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 245 3643 30 4
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 246 4363 127 4
+R{n=0|r22=t1|r53=t2|r67=90|r72=273}
+__PB 247 4364 30 4
+R{n=0|r22=t1|r53=t2|r67=4882|r72=273}
+__PB 248 43 160 4
+R{n=0|r22=t1|r53=t2|r67=4882|r72=273}
+__PB 249 4883 22 4
+R{n=0|r22=t1|r53=t2|r67=4882|r72=273}
+__PB 250 4884 30 4
+R{n=0|r22=t1|r53=t2|r67=4882|r72=273}
+__PB 251 4877 127 4
+R{n=0|r22=t1|r53=t2|r67=4882|r72=273}
+__PB 252 4878 30 4
+R{n=0|r22=t1|r53=t2|r67=1827|r72=273}
+__PB 253 43 160 4
+R{n=0|r22=t1|r53=t2|r67=1827|r72=273}
+__PB 254 1828 22 4
+R{n=0|r22=t1|r53=t2|r67=1827|r72=273}
+__PB 255 4573 184 4
+R{n=0|r22=t1|r53=t2|r67=1827|r72=273}
+__PB 256 4574 12 4
+R{n=1|r1=517717534|r22=t1|r53=t2|r67=1827|r72=273}
+__PB 257 4575 159 4
+R{n=1|r1=517717534|r22=t1|r53=t2|r67=1827|r72=273}
+__PB 258 4576 42 4
+R{n=1|r1=517717534|r22=t1|r53=t2|r67=1827|r72=273}
+PROG-RUN ok=false err=[string "deob_deferred"]:103: attempt to index nil with 'cancel'
+== POSTSTOP opdump ==
+__OP 1 4576 I=42 (number) p=352 (number) a=64 (number) j=76 (number) x=s6:cancel (string) t=67231743 (number) E=s1:g (string) u=s5:Angle (string) __REG=nil? (nil)
+__OP 1 4575 I=159 (number) p=678 (number) a=64 (number) j=0 (number) x=s4:task (string) t=67231743 (number) E=nil (ERR) u=5908028370 (number) __REG=nil? (nil)
+__OP 1 4574 I=12 (number) p=486 (number) a=0 (number) j=364 (number) x=s1:M (string) t=nil (ERR) E=s2311:\x0A\x09\x09\x09\x09 .@%(/*,.......      ...,,*/(#%&@@.\x0A\x09\x09\x09 (*   ,/(#%%&&@@@@&%((////(((##%###((/**,,.     ,//(&.\x0A\x09\x09   /* .%@@@@@@@@%,  .(&@@@&&&&&&@@@@@@&#(*,........*%@@@(.  ,#.\x0A\x09\x09 */ .&@@@@@@@*  (%,   *(&&@@@@@&%(*,.             .,*(#%(*@@&*  *,\x0A\x09\x09#, /@@@@@@* *&( ,&&/.,/#%&&@@@&(&@@@@@@@@@@@@#*,.....,/&@@@@@@@@( .%\x0A\x09   #  #@@@@@*/@% .#%./(,.,/*,//*,.,/(*@@@@@@@@@@@@%@@@@@@@@@#.#@@@@@@&. %\x0A\x09  /  &@@@@@@@@(%@# ..TRUNC (string) u=s2:>f (string) __REG=nil? (nil)
+__OP 1 4573 I=184 (number) p=247 (number) a=111 (number) j=1 (number) x=517717534 (number) t=0 (number) E=s12:nfcnormalize (string) u=2146809600 (number) __REG=nil? (nil)
+__OP 1 1828 I=22 (number) p=4572 (number) a=272 (number) j=72 (number) x=nil (ERR) t=1500080819 (number) E=nil (ERR) u=s5:Scale (string) __REG=nil? (nil)
+__OP 1 43 I=160 (number) p=67 (number) a=0 (number) j=0 (number) x=s23:The metatable is locked (string) t=nil (ERR) E=nil (ERR) u=1634725969 (number) __REG=nil? (nil)
+__OP 1 4878 I=30 (number) p=0 (number) a=42 (number) j=0 (number) x=nil (ERR) t=s5:Angle (string) E=nil (ERR) u=s3:Top (string) __REG=nil? (nil)
+__OP 1 4877 I=127 (number) p=0 (number) a=1827 (number) j=67 (number) x=nil (ERR) t=nil (ERR) E=s23:The metatable is locked (string) u=-1 (number) __REG=nil? (nil)
+__OP 1 4884 I=30 (number) p=0 (number) a=4876 (number) j=0 (number) x=nil (ERR) t=nil (ERR) E=nil (ERR) u=s3:Top (string) __REG=nil? (nil)
+__OP 1 4883 I=22 (number) p=6615 (number) a=273 (number) j=72 (number) x=nil (ERR) t=t3 (table) E=nil (ERR) u=s5:Scale (string) __REG=nil? (nil)
+__OP 1 43 I=160 (number) p=67 (number) a=0 (number) j=0 (number) x=s23:The metatable is locked (string) t=nil (ERR) E=nil (ERR) u=1634725969 (number) __REG=nil? (nil)
+__OP 1 4364 I=30 (number) p=0 (number) a=42 (number) j=0 (number) x=nil (ERR) t=s5:Angle (string) E=nil (ERR) u=s3:Top (string) __REG=nil? (nil)
+__OP 1 4363 I=127 (number) p=0 (number) a=4882 (number) j=67 (number) x=nil (ERR) t=nil (ERR) E=s23:The metatable is locked (string) u=-1 (number) __REG=nil? (nil)
+__OP 1 3643 I=30 (number) p=0 (number) a=4362 (number) j=0 (number) x=nil (ERR) t=nil (ERR) E=nil (ERR) u=s3:Top (string) __REG=nil? (nil)
+__OP 1 3642 I=22 (number) p=6536 (number) a=275 (number) j=72 (number) x=nil (ERR) t=nil (ERR) E=nil (ERR) u=s5:Scale (string) __REG=nil? (nil)
+__OP 1 3641 I=133 (number) p=155 (number) a=184 (number) j=51 (number) x=s7:rrotate (string) t=2146809600 (number) E=s8:IsServer (string) u=878257064 (number) __REG=nil? (nil)
+__OP 1 8755 I=22 (number) p=3640 (number) a=271 (number) j=72 (number) x=nil (ERR) t=fn (function) E=nil (ERR) u=s5:Scale (string) __REG=nil? (nil)
+__OP 1 4048 I=22 (number) p=8754 (number) a=262 (number) j=72 (number) x=nil (ERR) t=s4:band (string) E=nil (ERR) u=s5:Scale (string) __REG=nil? (nil)
+__OP 1 194 I=22 (number) p=4047 (number) a=244 (number) j=72 (number) x=nil (ERR) t=nil (ERR) E=nil (ERR) u=s5:Scale (string) __REG=nil? (nil)
+__OP 1 193 I=133 (number) p=155 (number) a=184 (number) j=51 (number) x=s7:rrotate (string) t=2146809600 (number) E=s8:IsServer (string) u=878257064 (number) __REG=nil? (nil)
+__OP 1 192 I=133 (number) p=155 (number) a=184 (number) j=51 (number) x=s7:rrotate (string) t=2146809600 (number) E=s8:IsServer (string) u=878257064 (number) __REG=nil? (nil)
+__OP 1 6543 I=22 (number) p=191 (number) a=209 (number) j=72 (number) x=s19:GetMaxControlPoints (string) t=fn (function) E=nil (ERR) u=s5:Scale (string) __REG=nil? (nil)
+__OP 1 5111 I=94 (number) p=6542 (number) a=0 (number) j=112 (number) x=nil (ERR) t=nil (ERR) E=s1:X (string) u=t4 (table) __REG=nil? (nil)
+__OP 1 5111 I=94 (number) p=6542 (number) a=0 (number) j=112 (number) x=nil (ERR) t=nil (ERR) E=s1:X (string) u=t4 (table) __REG=nil? (nil)
+__OP 1 96 I=20 (number) p=139 (number) a=72 (number) j=5110 (number) x=1354268429 (number) t=nil (ERR) E=nil (ERR) u=s6:Random (string) __REG=nil? (nil)
+__OP 1 95 I=113 (number) p=40 (number) a=39 (number) j=184 (number) x=s5:slnaf (string) t=s5:Frame (string) E=2146809600 (number) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 94 I=113 (number) p=38 (number) a=37 (number) j=182 (number) x=3878685928 (number) t=s2:<f (string) E=2446643688 (number) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 93 I=113 (number) p=36 (number) a=35 (number) j=180 (number) x=t5 (table) t=416281372 (number) E=s21:\xEB\xA2\x99\xEC\xB6\x8C\xEB\xA7\xA6\xEB\xBD\xA7\xEB\x9B\xBC\xEA\xB0\xA6\xEB\xB2\xAB (string) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 92 I=85 (number) p=175 (number) a=125 (number) j=135 (number) x=s9:codepoint (string) t=3402287818 (number) E=3792457017 (number) u=-0.125 (number) __REG=nil? (nil)
+__OP 1 91 I=63 (number) p=80 (number) a=34 (number) j=0 (number) x=s8:GetAsync (string) t=s4:Unit (string) E=nil (ERR) u=3853568695 (number) __REG=nil? (nil)
+__OP 1 37 I=193 (number) p=0 (number) a=0 (number) j=67 (number) x=nil (ERR) t=nil (ERR) E=s23:The metatable is locked (string) u=0.875 (number) __REG=nil? (nil)
+__OP 1 4844 I=104 (number) p=0 (number) a=0 (number) j=36 (number) x=nil (ERR) t=nil (ERR) E=t6 (table) u=1338924837 (number) __REG=nil? (nil)
+__OP 1 4843 I=161 (number) p=67 (number) a=0 (number) j=90 (number) x=s23:The metatable is locked (string) t=nil (ERR) E=2 (number) u=s15:lastlinedefined (string) __REG=nil? (nil)
+__OP 1 4842 I=63 (number) p=179 (number) a=33 (number) j=0 (number) x=-7 (number) t=s3:new (string) E=nil (ERR) u=3853568695 (number) __REG=nil? (nil)
+__OP 1 4841 I=85 (number) p=175 (number) a=125 (number) j=135 (number) x=s9:codepoint (string) t=3402287818 (number) E=3792457017 (number) u=-0.125 (number) __REG=nil? (nil)
+__OP 1 4840 I=113 (number) p=32 (number) a=30 (number) j=177 (number) x=s11:NextInteger (string) t=s3:Top (string) E=s8:rawequal (string) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 4839 I=113 (number) p=29 (number) a=28 (number) j=175 (number) x=s4:Sign (string) t=0 (number) E=s9:codepoint (string) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 4838 I=113 (number) p=27 (number) a=26 (number) j=173 (number) x=s8:IsClient (string) t=s27:GetPositionOnCurveArcLength (string) E=1042778089 (number) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 4837 I=113 (number) p=25 (number) a=24 (number) j=171 (number) x=4294967295 (number) t=s6:offset (string) E=s4:Wait (string) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 4837 I=113 (number) p=25 (number) a=24 (number) j=171 (number) x=4294967295 (number) t=s6:offset (string) E=s4:Wait (string) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 4836 I=113 (number) p=23 (number) a=13 (number) j=169 (number) x=true (boolean) t=2956042459 (number) E=3910096972 (number) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 4835 I=113 (number) p=12 (number) a=11 (number) j=167 (number) x=s2:>f (string) t=s8:FromName (string) E=s6:number (string) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 4834 I=113 (number) p=8 (number) a=7 (number) j=165 (number) x=s26:GetTangentOnCurveArcLength (string) t=2088533116 (number) E=1991016209 (number) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 37 I=193 (number) p=0 (number) a=0 (number) j=67 (number) x=nil (ERR) t=nil (ERR) E=s23:The metatable is locked (string) u=0.875 (number) __REG=nil? (nil)
+__OP 1 56 I=104 (number) p=0 (number) a=0 (number) j=36 (number) x=nil (ERR) t=nil (ERR) E=t7 (table) u=1338924837 (number) __REG=nil? (nil)
+__OP 1 55 I=161 (number) p=67 (number) a=0 (number) j=4833 (number) x=s23:The metatable is locked (string) t=nil (ERR) E=nil (ERR) u=s15:lastlinedefined (string) __REG=nil? (nil)
+__OP 1 54 I=85 (number) p=175 (number) a=125 (number) j=135 (number) x=s9:codepoint (string) t=3402287818 (number) E=3792457017 (number) u=-0.125 (number) __REG=nil? (nil)
+__OP 1 53 I=85 (number) p=490029415 (number) a=56 (number) j=9768 (number) x=nil (ERR) t=2147483647 (number) E=nil (ERR) u=-0.125 (number) __REG=t2 (table)
+__OP 1 52 I=85 (number) p=175 (number) a=125 (number) j=135 (number) x=s9:codepoint (string) t=3402287818 (number) E=3792457017 (number) u=-0.125 (number) __REG=nil? (nil)
+__OP 1 51 I=113 (number) p=6 (number) a=5 (number) j=163 (number) x=2578965114 (number) t=4 (number) E=0.1666666716337204 (number) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 50 I=85 (number) p=33 (number) a=50 (number) j=132 (number) x=s3:new (string) t=4183442237 (number) E=2564276767 (number) u=-0.125 (number) __REG=nil? (nil)
+__OP 1 49 I=113 (number) p=4 (number) a=3 (number) j=161 (number) x=s9:Magnitude (string) t=s4:utf8 (string) E=s15:lastlinedefined (string) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 48 I=85 (number) p=175 (number) a=125 (number) j=135 (number) x=s9:codepoint (string) t=3402287818 (number) E=3792457017 (number) u=-0.125 (number) __REG=nil? (nil)
+__OP 1 47 I=113 (number) p=52 (number) a=50 (number) j=159 (number) x=s6:Parent (string) t=4183442237 (number) E=5908028370 (number) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 46 I=113 (number) p=51 (number) a=42 (number) j=157 (number) x=s8:IsServer (string) t=s5:Angle (string) E=1416818838 (number) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 46 I=113 (number) p=51 (number) a=42 (number) j=157 (number) x=s8:IsServer (string) t=s5:Angle (string) E=1416818838 (number) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 45 I=113 (number) p=52 (number) a=43 (number) j=155 (number) x=s6:Parent (string) t=0.93353786660459226 (number) E=s7:rrotate (string) u=s7:Destroy (string) __REG=nil? (nil)
+__OP 1 44 I=85 (number) p=175 (number) a=125 (number) j=135 (number) x=s9:codepoint (string) t=3402287818 (number) E=3792457017 (number) u=-0.125 (number) __REG=nil? (nil)
+__OP 1 37 I=193 (number) p=0 (number) a=0 (number) j=67 (number) x=nil (ERR) t=nil (ERR) E=s23:The metatable is locked (string) u=0.875 (number) __REG=nil? (nil)
+__OP 1 9833 I=104 (number) p=0 (number) a=0 (number) j=36 (number) x=nil (ERR) t=nil (ERR) E=t8 (table) u=1338924837 (number) __REG=nil? (nil)
+__OP 1 9832 I=161 (number) p=67 (number) a=0 (number) j=43 (number) x=s23:The metatable is locked (string) t=nil (ERR) E=0.93353786660459226 (number) u=s15:lastlinedefined (string) __REG=nil? (nil)
+__OP 1 9831 I=63 (number) p=60 (number) a=45 (number) j=0 (number) x=s3:IsA (string) t=s3:len (string) E=nil (ERR) u=3853568695 (number) __REG=nil? (nil)
+__OP 1 9830 I=85 (number) p=175 (number) a=125 (number) j=135 (number) x=s9:codepoint (string) t=3402287818 (number) E=3792457017 (number) u=-0.125 (number) __REG=nil? (nil)
+__OP 1 9829 I=63 (number) p=71 (number) a=45 (number) j=0 (number) x=s1:Z (string) t=s3:len (string) E=nil (ERR) u=3853568695 (number) __REG=nil? (nil)
+__OP 1 9828 I=63 (number) p=154 (number) a=45 (number) j=0 (number) x=2139682329 (number) t=s3:len (string) E=nil (ERR) u=3853568695 (number) __REG=nil? (nil)
+__OP 1 9827 I=63 (number) p=75 (number) a=47 (number) j=0 (number) x=s4:Size (string) t=-1 (number) E=nil (ERR) u=3853568695 (number) __REG=nil? (nil)
+__OP 1 9827 I=63 (number) p=75 (number) a=47 (number) j=0 (number) x=s4:Size (string) t=-1 (number) E=nil (ERR) u=3853568695 (number) __REG=nil? (nil)
+__OP 1 9826 I=63 (number) p=14 (number) a=41 (number) j=0 (number) x=2054847098 (number) t=s4:Enum (string) E=nil (ERR) u=3853568695 (number) __REG=nil? (nil)
+__OP 1 9825 I=63 (number) p=153 (number) a=41 (number) j=0 (number) x=s1:o (string) t=s4:Enum (string) E=nil (ERR) u=3853568695 (number) __REG=nil? (nil)
+__OP 1 9869 I=9824 (number) p=214 (number) a=187 (number) j=0 (number) x=s536870910:\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m\x11\xBF\x12\xBB\xC6m..TRUNC (string) t=917276379 (number) E=nil (ERR) u=nil (ERR) __REG=nil? (nil)
+__OP 1 9868 I=43 (number) p=115589468 (number) a=12 (number) j=9790 (number) x=nil (ERR) t=s2:>f (string) E=nil (ERR) u=0.93353786660459226 (number) __REG=nil? (nil)
+__OP 1 9867 I=60 (number) p=47 (number) a=196 (number) j=151 (number) x=-1 (number) t=s6:readu8 (string) E=3045266385 (number) u=s3:IsA (string) __REG=nil? (nil)
+__OP 1 9867 I=60 (number) p=47 (number) a=196 (number) j=151 (number) x=-1 (number) t=s6:readu8 (string) E=3045266385 (number) u=s3:IsA (string) __REG=nil? (nil)
+__OP 1 9866 I=126 (number) p=129 (number) a=12 (number) j=37 (number) x=t9 (table) t=s2:>f (string) E=s2:<f (string) u=98687528 (number) __REG=nil? (nil)
+__OP 1 9865 I=45 (number) p=81 (number) a=196 (number) j=149 (number) x=s7:__index (string) t=s6:readu8 (string) E=3005484739 (number) u=s3:len (string) __REG=nil? (nil)
+__OP 1 9864 I=50 (number) p=81 (number) a=196 (number) j=147 (number) x=s7:__index (string) t=s6:readu8 (string) E=132.00000000001904 (number) u=4183442237 (number) __REG=nil? (nil)
+__OP 1 9864 I=50 (number) p=81 (number) a=196 (number) j=147 (number) x=s7:__index (string) t=s6:readu8 (string) E=132.00000000001904 (number) u=4183442237 (number) __REG=nil? (nil)
+__OP 1 9863 I=50 (number) p=44 (number) a=196 (number) j=145 (number) x=s3:>I4 (string) t=s6:readu8 (string) E=2512551385 (number) u=4183442237 (number) __REG=nil? (nil)
+__OP 1 9862 I=224 (number) p=147 (number) a=12 (number) j=73 (number) x=132.00000000001904 (number) t=s2:>f (string) E=s6:Path2D (string) u=s7:writeu8 (string) __REG=nil? (nil)
+__OP 1 9861 I=41 (number) p=41 (number) a=196 (number) j=143 (number) x=s4:Enum (string) t=s6:readu8 (string) E=2549029822 (number) u=s4:Enum (string) __REG=nil? (nil)
+__OP 1 1 I=67 (number) p=0 (number) a=116 (number) j=0 (number) x=nil (ERR) t=s9:GetLength (string) E=nil (ERR) u=s23:The metatable is locked (string) __REG=517717534 (number)
+__OP 1 9886 I=0 (number) p=0 (number) a=21 (number) j=0 (number) x=nil (ERR) t=s8:userdata (string) E=nil (ERR) u=nil (ERR) __REG=nil? (nil)
+__OP 1 9885 I=9860 (number) p=67 (number) a=13 (number) j=0 (number) x=s23:The metatable is locked (string) t=2956042459 (number) E=nil (ERR) u=nil (ERR) __REG=nil? (nil)
+__OP 1 9884 I=126 (number) p=129 (number) a=12 (number) j=37 (number) x=t10 (table) t=s2:>f (string) E=s2:<f (string) u=98687528 (number) __REG=nil? (nil)
+__OP 1 9883 I=47 (number) p=50 (number) a=196 (number) j=141 (number) x=4183442237 (number) t=s6:readu8 (string) E=s7:running (string) u=-1 (number) __REG=nil? (nil)
+__OP 1 9882 I=44 (number) p=51 (number) a=196 (number) j=139 (number) x=s8:IsServer (string) t=s6:readu8 (string) E=1354268429 (number) u=s3:>I4 (string) __REG=nil? (nil)
+__OP 1 9882 I=44 (number) p=51 (number) a=196 (number) j=139 (number) x=s8:IsServer (string) t=s6:readu8 (string) E=1354268429 (number) u=s3:>I4 (string) __REG=nil? (nil)
+__OP 1 9881 I=45 (number) p=42 (number) a=196 (number) j=137 (number) x=s5:Angle (string) t=s6:readu8 (string) E=t11 (table) u=s3:len (string) __REG=nil? (nil)
+__OP 1 9881 I=45 (number) p=42 (number) a=196 (number) j=137 (number) x=s5:Angle (string) t=s6:readu8 (string) E=t11 (table) u=s3:len (string) __REG=nil? (nil)
+__OP 1 9880 I=43 (number) p=75 (number) a=196 (number) j=135 (number) x=s4:Size (string) t=s6:readu8 (string) E=3792457017 (number) u=0.93353786660459226 (number) __REG=nil? (nil)
+__OP 1 9879 I=51 (number) p=47 (number) a=196 (number) j=133 (number) x=-1 (number) t=s6:readu8 (string) E=878257064 (number) u=s8:IsServer (string) __REG=nil? (nil)
+__OP 1 9878 I=44 (number) p=71 (number) a=196 (number) j=131 (number) x=s1:Z (string) t=s6:readu8 (string) E=3844530445 (number) u=s3:>I4 (string) __REG=nil? (nil)
+__OP 1 9877 I=41 (number) p=60 (number) a=196 (number) j=129 (number) x=s3:IsA (string) t=s6:readu8 (string) E=t12 (table) u=s4:Enum (string) __REG=nil? (nil)
+__OP 1 9876 I=224 (number) p=147 (number) a=12 (number) j=73 (number) x=132.00000000001904 (number) t=s2:>f (string) E=s6:Path2D (string) u=s7:writeu8 (string) __REG=nil? (nil)
+__OP 1 9875 I=224 (number) p=147 (number) a=12 (number) j=73 (number) x=132.00000000001904 (number) t=s2:>f (string) E=s6:Path2D (string) u=s7:writeu8 (string) __REG=nil? (nil)
+__OP 1 9874 I=47 (number) p=14 (number) a=196 (number) j=127 (number) x=2054847098 (number) t=s6:readu8 (string) E=-1 (number) u=-1 (number) __REG=nil? (nil)
+__OP 1 9873 I=51 (number) p=50 (number) a=196 (number) j=125 (number) x=4183442237 (number) t=s6:readu8 (string) E=3402287818 (number) u=s8:IsServer (string) __REG=nil? (nil)
+__OP 1 9872 I=126 (number) p=129 (number) a=12 (number) j=37 (number) x=t13 (table) t=s2:>f (string) E=s2:<f (string) u=98687528 (number) __REG=nil? (nil)
+__OP 1 9871 I=224 (number) p=147 (number) a=12 (number) j=73 (number) x=132.00000000001904 (number) t=s2:>f (string) E=s6:Path2D (string) u=s7:writeu8 (string) __REG=nil? (nil)
+__OP 1 9870 I=224 (number) p=147 (number) a=12 (number) j=73 (number) x=132.00000000001904 (number) t=s2:>f (string) E=s6:Path2D (string) u=s7:writeu8 (string) __REG=nil? (nil)
+__OP 1 1 I=67 (number) p=0 (number) a=116 (number) j=0 (number) x=nil (ERR) t=s9:GetLength (string) E=nil (ERR) u=s23:The metatable is locked (string) __REG=517717534 (number)
+__OP 1 9844 I=0 (number) p=0 (number) a=21 (number) j=0 (number) x=nil (ERR) t=s8:userdata (string) E=nil (ERR) u=nil (ERR) __REG=nil? (nil)
+__OP 1 9843 I=9869 (number) p=67 (number) a=13 (number) j=0 (number) x=s23:The metatable is locked (string) t=2956042459 (number) E=nil (ERR) u=nil (ERR) __REG=nil? (nil)
+__OP 1 9842 I=224 (number) p=147 (number) a=12 (number) j=73 (number) x=132.00000000001904 (number) t=s2:>f (string) E=s6:Path2D (string) u=s7:writeu8 (string) __REG=nil? (nil)
+__OP 1 9841 I=126 (number) p=129 (number) a=12 (number) j=37 (number) x=t14 (table) t=s2:>f (string) E=s2:<f (string) u=98687528 (number) __REG=nil? (nil)
+__OP 1 9840 I=49 (number) p=0 (number) a=59 (number) j=10 (number) x=nil (ERR) t=s4:char (string) E=s7:Shuffle (string) u=1 (number) __REG=nil? (nil)
+__OP 1 9839 I=42 (number) p=0 (number) a=59 (number) j=16 (number) x=nil (ERR) t=s4:char (string) E=s9:ScreenGui (string) u=s5:Angle (string) __REG=nil? (nil)
+__OP 1 9839 I=42 (number) p=0 (number) a=59 (number) j=16 (number) x=nil (ERR) t=s4:char (string) E=s9:ScreenGui (string) u=s5:Angle (string) __REG=nil? (nil)
+__OP 1 9838 I=42 (number) p=0 (number) a=59 (number) j=123 (number) x=nil (ERR) t=s4:char (string) E=s5:Clone (string) u=s5:Angle (string) __REG=nil? (nil)
+__OP 1 9837 I=43 (number) p=0 (number) a=59 (number) j=15 (number) x=nil (ERR) t=s4:char (string) E=3014344495 (number) u=0.93353786660459226 (number) __REG=nil? (nil)
+__OP 1 9836 I=75 (number) p=0 (number) a=59 (number) j=59 (number) x=nil (ERR) t=s4:char (string) E=s4:char (string) u=s4:Size (string) __REG=nil? (nil)
+__OP 1 9836 I=75 (number) p=0 (number) a=59 (number) j=59 (number) x=nil (ERR) t=s4:char (string) E=s4:char (string) u=s4:Size (string) __REG=nil? (nil)
+__OP 1 9835 I=126 (number) p=129 (number) a=12 (number) j=37 (number) x=t15 (table) t=s2:>f (string) E=s2:<f (string) u=98687528 (number) __REG=nil? (nil)
+__OP 1 9834 I=42 (number) p=0 (number) a=59 (number) j=21 (number) x=nil (ERR) t=s4:char (string) E=s8:userdata (string) u=s5:Angle (string) __REG=nil? (nil)
+__OP 1 1 I=67 (number) p=0 (number) a=116 (number) j=0 (number) x=nil (ERR) t=s9:GetLength (string) E=nil (ERR) u=s23:The metatable is locked (string) __REG=517717534 (number)
+__OP 1 9860 I=0 (number) p=0 (number) a=21 (number) j=0 (number) x=nil (ERR) t=s8:userdata (string) E=nil (ERR) u=nil (ERR) __REG=nil? (nil)
+__OP 1 9859 I=9833 (number) p=67 (number) a=13 (number) j=0 (number) x=s23:The metatable is locked (string) t=2956042459 (number) E=nil (ERR) u=nil (ERR) __REG=nil? (nil)
+__OP 1 9858 I=41 (number) p=0 (number) a=59 (number) j=82 (number) x=nil (ERR) t=s4:char (string) E=1 (number) u=s4:Enum (string) __REG=nil? (nil)
+__OP 1 9857 I=123 (number) p=0 (number) a=59 (number) j=54 (number) x=nil (ERR) t=s4:char (string) E=false (boolean) u=s5:Clone (string) __REG=nil? (nil)
+__OP 1 9856 I=224 (number) p=147 (number) a=12 (number) j=73 (number) x=132.00000000001904 (number) t=s2:>f (string) E=s6:Path2D (string) u=s7:writeu8 (string) __REG=nil? (nil)
+__OP 1 9855 I=125 (number) p=0 (number) a=59 (number) j=69 (number) x=nil (ERR) t=s4:char (string) E=s6:create (string) u=3402287818 (number) __REG=nil? (nil)
+__OP 1 9854 I=126 (number) p=0 (number) a=59 (number) j=77 (number) x=nil (ERR) t=s4:char (string) E=s7:Connect (string) u=98687528 (number) __REG=nil? (nil)
+__OP 1 9853 I=123 (number) p=0 (number) a=59 (number) j=74 (number) x=nil (ERR) t=s4:char (string) E=s14:NextUnitVector (string) u=s5:Clone (string) __REG=nil? (nil)
+__OP 1 9852 I=15 (number) p=0 (number) a=59 (number) j=58 (number) x=nil (ERR) t=s4:char (string) E=s8:EnumType (string) u=3014344495 (number) __REG=nil? (nil)
+__OP 1 9851 I=125 (number) p=0 (number) a=59 (number) j=9 (number) x=nil (ERR) t=s4:char (string) E=4 (number) u=3402287818 (number) __REG=nil? (nil)
+__OP 1 9850 I=127 (number) p=0 (number) a=59 (number) j=66 (number) x=nil (ERR) t=s4:char (string) E=nil (ERR) u=-1 (number) __REG=nil? (nil)
+__OP 1 9849 I=47 (number) p=0 (number) a=59 (number) j=73 (number) x=nil (ERR) t=s4:char (string) E=s6:Path2D (string) u=-1 (number) __REG=nil? (nil)
+__OP 1 9848 I=48 (number) p=0 (number) a=59 (number) j=65 (number) x=nil (ERR) t=s4:char (string) E=227 (number) u=s6:string (string) __REG=nil? (nil)
+__OP 1 9848 I=48 (number) p=0 (number) a=59 (number) j=65 (number) x=nil (ERR) t=s4:char (string) E=227 (number) u=s6:string (string) __REG=nil? (nil)
+__OP 1 9847 I=41 (number) p=0 (number) a=59 (number) j=76 (number) x=nil (ERR) t=s4:char (string) E=s1:g (string) u=s4:Enum (string) __REG=nil? (nil)
+__OP 1 9846 I=45 (number) p=0 (number) a=59 (number) j=64 (number) x=nil (ERR) t=s4:char (string) E=67231743 (number) u=s3:len (string) __REG=nil? (nil)
+__OP 1 9845 I=224 (number) p=147 (number) a=12 (number) j=73 (number) x=132.00000000001904 (number) t=s2:>f (string) E=s6:Path2D (string) u=s7:writeu8 (string) __REG=nil? (nil)
+__OP 1 1 I=67 (number) p=0 (number) a=116 (number) j=0 (number) x=nil (ERR) t=s9:GetLength (string) E=nil (ERR) u=s23:The metatable is locked (string) __REG=517717534 (number)
+__OP 1 9940 I=0 (number) p=0 (number) a=21 (number) j=0 (number) x=nil (ERR) t=s8:userdata (string) E=nil (ERR) u=nil (ERR) __REG=nil? (nil)
+__OP 1 9939 I=9844 (number) p=67 (number) a=13 (number) j=0 (number) x=s23:The metatable is locked (string) t=2956042459 (number) E=nil (ERR) u=nil (ERR) __REG=nil? (nil)
+__OP 1 9938 I=43 (number) p=170274544 (number) a=12 (number) j=9843 (number) x=nil (ERR) t=s2:>f (string) E=nil (ERR) u=0.93353786660459226 (number) __REG=nil? (nil)
+__OP 1 9937 I=224 (number) p=147 (number) a=12 (number) j=73 (number) x=132.00000000001904 (number) t=s2:>f (string) E=s6:Path2D (string) u=s7:writeu8 (string) __REG=nil? (nil)
+__OP 1 9936 I=74 (number) p=0 (number) a=59 (number) j=40 (number) x=nil (ERR) t=s4:char (string) E=s5:slnaf (string) u=s14:NextUnitVector (string) __REG=nil? (nil)
+__OP 1 9935 I=126 (number) p=129 (number) a=12 (number) j=37 (number) x=t16 (table) t=s2:>f (string) E=s2:<f (string) u=98687528 (number) __REG=nil? (nil)
+__OP 1 9934 I=126 (number) p=129 (number) a=12 (number) j=37 (number) x=t17 (table) t=s2:>f (string) E=s2:<f (string) u=98687528 (number) __REG=nil? (nil)
+__OP 1 9933 I=126 (number) p=129 (number) a=12 (number) j=37 (number) x=t18 (table) t=s2:>f (string) E=s2:<f (string) u=98687528 (number) __REG=nil? (nil)
+__OP 1 9932 I=59 (number) p=71 (number) a=196 (number) j=38 (number) x=s1:Z (string) t=s6:readu8 (string) E=3878685928 (number) u=s4:char (string) __REG=nil? (nil)
+__OP 1 9932 I=59 (number) p=71 (number) a=196 (number) j=38 (number) x=s1:Z (string) t=s6:readu8 (string) E=3878685928 (number) u=s4:char (string) __REG=nil? (nil)
+__OP 1 9931 I=224 (number) p=147 (number) a=12 (number) j=73 (number) x=132.00000000001904 (number) t=s2:>f (string) E=s6:Path2D (string) u=s7:writeu8 (string) __REG=nil? (nil)
+__OP 1 9930 I=41 (number) p=125 (number) a=196 (number) j=36 (number) x=3402287818 (number) t=s6:readu8 (string) E=t19 (table) u=s4:Enum (string) __REG=nil? (nil)
+__OP 1 9929 I=77 (number) p=59 (number) a=196 (number) j=34 (number) x=s4:char (string) t=s6:readu8 (string) E=s4:Unit (string) u=s7:Connect (string) __REG=nil? (nil)
+__OP 1 9928 I=126 (number) p=46 (number) a=196 (number) j=32 (number) x=s1:f (string) t=s6:readu8 (string) E=s11:NextInteger (string) u=98687528 (number) __REG=nil? (nil)
+__OP 1 9928 I=126 (number) p=46 (number) a=196 (number) j=32 (number) x=s1:f (string) t=s6:readu8 (string) E=s11:NextInteger (string) u=98687528 (number) __REG=nil? (nil)
+__OP 1 1 I=67 (number) p=0 (number) a=116 (number) j=0 (number) x=nil (ERR) t=s9:GetLength (string) E=nil (ERR) u=s23:The metatable is locked (string) __REG=517717534 (number)
+__OP 1 9898 I=0 (number) p=0 (number) a=21 (number) j=0 (number) x=nil (ERR) t=s8:userdata (string) E=nil (ERR) u=nil (ERR) __REG=nil? (nil)
+__OP 1 9897 I=9927 (number) p=67 (number) a=13 (number) j=0 (number) x=s23:The metatable is locked (string) t=2956042459 (number) E=nil (ERR) u=nil (ERR) __REG=nil? (nil)
+__OP 1 9896 I=224 (number) p=147 (number) a=12 (number) j=73 (number) x=132.00000000001904 (number) t=s2:>f (string) E=s6:Path2D (string) u=s7:writeu8 (string) __REG=nil? (nil)
+__OP 1 9895 I=37 (number) p=46 (number) a=196 (number) j=29 (number) x=s1:f (string) t=s6:readu8 (string) E=s4:Sign (string) u=s2:<f (string) __REG=nil? (nil)
+__OP 1 9894 I=126 (number) p=129 (number) a=12 (number) j=37 (number) x=t20 (table) t=s2:>f (string) E=s2:<f (string) u=98687528 (number) __REG=nil? (nil)
+__OP 1 9893 I=40 (number) p=69 (number) a=196 (number) j=27 (number) x=s6:create (string) t=s6:readu8 (string) E=s8:IsClient (string) u=s5:slnaf (string) __REG=nil? (nil)
+__OP 1 9893 I=40 (number) p=69 (number) a=196 (number) j=27 (number) x=s6:create (string) t=s6:readu8 (string) E=s8:IsClient (string) u=s5:slnaf (string) __REG=nil? (nil)
+__OP 1 9892 I=51 (number) p=76 (number) a=196 (number) j=25 (number) x=s1:g (string) t=s6:readu8 (string) E=4294967295 (number) u=s8:IsServer (string) __REG=nil? (nil)
+__OP 1 9892 I=51 (number) p=76 (number) a=196 (number) j=25 (number) x=s1:g (string) t=s6:readu8 (string) E=4294967295 (number) u=s8:IsServer (string) __REG=nil? (nil)
+__OP 1 9891 I=82 (number) p=45 (number) a=196 (number) j=23 (number) x=s3:len (string) t=s6:readu8 (string) E=true (boolean) u=1 (number) __REG=nil? (nil)
+__OP 1 9890 I=224 (number) p=147 (number) a=12 (number) j=73 (number) x=132.00000000001904 (number) t=s2:>f (string) E=s6:Path2D (string) u=s7:writeu8 (string) __REG=nil? (nil)
+__OP 1 9889 I=25 (number) p=0 (number) a=59 (number) j=13 (number) x=nil (ERR) t=s4:char (string) E=2956042459 (number) u=4294967295 (number) __REG=nil? (nil)
+__OP 1 9888 I=224 (number) p=147 (number) a=12 (number) j=73 (number) x=132.00000000001904 (number) t=s2:>f (string) E=s6:Path2D (string) u=s7:writeu8 (string) __REG=nil? (nil)
+__OP 1 9887 I=41 (number) p=32 (number) a=196 (number) j=11 (number) x=s11:NextInteger (string) t=s6:readu8 (string) E=s8:FromName (string) u=s4:Enum (string) __REG=nil? (nil)
+__OP 1 9908 I=29 (number) p=9886 (number) a=204 (number) j=0 (number) x=nil (ERR) t=1034235766 (number) E=nil (ERR) u=s4:Sign (string) __REG=nil? (nil)
+__OP 1 9907 I=2 (number) p=36 (number) a=7 (number) j=16 (number) x=t21 (table) t=2088533116 (number) E=s9:ScreenGui (string) u=s0: (string) __REG=nil? (nil)
+__OP 1 9906 I=2 (number) p=46 (number) a=5 (number) j=10 (number) x=s1:f (string) t=4 (number) E=s7:Shuffle (string) u=s0: (string) __REG=nil? (nil)
+__OP 1 9905 I=2 (number) p=69 (number) a=3 (number) j=9 (number) x=s6:create (string) t=s4:utf8 (string) E=4 (number) u=s0: (string) __REG=nil? (nil)
+__OP 1 9905 I=2 (number) p=69 (number) a=3 (number) j=9 (number) x=s6:create (string) t=s4:utf8 (string) E=4 (number) u=s0: (string) __REG=nil? (nil)
+__OP 1 9904 I=2 (number) p=3 (number) a=1 (number) j=74 (number) x=s4:utf8 (string) t=s12:nfcnormalize (string) E=s14:NextUnitVector (string) u=s0: (string) __REG=nil? (nil)

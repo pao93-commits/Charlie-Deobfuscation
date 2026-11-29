@@ -70,7 +70,9 @@ class Tree:
                 continue
             for kw, delta in (("function", 8), ("do", 2), ("if", 2)):
                 if self.t[j:j + len(kw)] == kw and \
-                        (j == 0 or self.t[j - 1] not in WORDCH):
+                        (j == 0 or self.t[j - 1] not in WORDCH) and \
+                        (j + len(kw) >= len(self.t) or
+                         self.t[j + len(kw)] not in WORDCH):
                     pend += 1
                     j += len(kw)
                     break
@@ -137,7 +139,9 @@ class Tree:
                 continue
             for kw, delta in (("function", 8), ("do", 2), ("if", 2)):
                 if self.t[j:j + len(kw)] == kw and \
-                        (j == 0 or self.t[j - 1] not in WORDCH):
+                        (j == 0 or self.t[j - 1] not in WORDCH) and \
+                        (j + len(kw) >= len(self.t) or
+                         self.t[j + len(kw)] not in WORDCH):
                     pend += 1
                     j += len(kw)
                     break
