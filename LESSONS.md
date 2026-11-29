@@ -774,3 +774,14 @@
      generation's fingerprinting. => For v13.x: NEVER wrap loadstring;
      run RAW; the devirt = STATIC (decode the string table + un-flatten
      control flow), not runtime capture.
+
+144. v13.8.1 CORRECTION: it IS VM-based. The "string decoder" (U4/EQ/memo
+     __index, 5-char groups -> base-85 32-bit ints -> m4(">I4",n) = PACK
+     4-byte words) decodes the VM BYTECODE. A __LOGSTR probe injected into
+     the decoder arm (raw run, no loadstring wrap -> no whirlpool; probe =
+     source edit, FAST-DECODE-safe) logged 5000 4-byte words before the
+     honest wait-stop: the decoded stream = binary bytecode, not text.
+     Structure: IQ("...") = encrypted bytecode payloads; U4 = bytecode
+     decoder (memoized per 5-char group); the numeric-state machines =
+     BOTH the loader AND the dispatcher. Track-B treatment applies but
+     with a WORD-format VM (new ground truth needed).
