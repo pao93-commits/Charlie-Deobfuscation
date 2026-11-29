@@ -51,3 +51,37 @@ Artifacts:
 ## Remaining in round: v14.8 0622a99c5438a2f6, v15.0 05428ed688449c08 +
 3110d1105078620f, v15.2 f4185968c47329c4/15aeeebd75513a05/fb22d7e487fceab2/
 3708a45d8b57c469/281533c6e10aa575.
+
+## Sample 2: v14.8 0622a99c5438a2f6 (v14.8.txt, 183087B, entry :A) -- DONE
+
+Same pipeline as sample 1 (generalized):
+1. Quiet run = clean boot to the honest task.cancel stop (<115s rc=0), NO
+   payload loadstring (inline program, same new shape class as the v14.9
+   attachment).
+2. Probe: loop head `while true do local k=r[E];` @ byte 6765 (unique);
+   arrays r=opcodes/n[9], B=n[2], K=n[8], C=n[1], w=n[3], X=n[6], d=n[11]
+   (lazy const pool). NOTE probe arg order gotcha: the dump columns are
+   positional (P,T,K,R,d,t,W) -- passing (E,k,l,r,B,K,C,w,X,d) maps
+   W-col=d; first attempt dropped the d array (jump targets nil) ->
+   probe2 rerun with the full list.
+3. Arms: v14x_att_opsem.py --opvar k (OPVAR global wiring fix). 28/28
+   executed ops resolved byte-exact. New resolver cases: non-k conditional
+   arms (e.g. op 29's arm IS an `elseif l[B]==X then else E=d end` chain) ->
+   leaf_span now handles elseif-start leaves + empty-taken-branch chain
+   fallback (chain_end). op 128 = NOP (empty arm, confirmed by routing).
+4. Lift: v148_att4_lift.py -- columns remapped, jump targets recovered from
+   the trace itself (lazy-pool slots read nil post-stop; LESSONS 127
+   pattern). 389 steps / 28 ops.
+5. STRICT: STRICT-PASS:S6_vm_dispatch (decoded stdlib names). Real-code:
+   69 readable strings 8+, 15 Roblox-api refs.
+6. MANUAL READ: executor-environment facade construction (r14 = facade:
+   slot->name/function; imports Enum/utf8/next/game/rawset/UDim2.new/UDim/
+   identifyexecutor/HttpService/loadstring/rawget/pcall/error/bit32/
+   setfenv/getupvalues/getconstant vocabulary; "OuterBox"/"InnerBox"/
+   ScreenGui/IsClient names; 13-arg vararg entry; 7-byte NUL string const).
+   Tail loop = name-table iteration to the task.cancel stop.
+
+Artifacts: work/v148/runs/0622a99c5438a2f6_quiet1.* / _probe2.*,
+work/v148/0622a99c5438a2f6_arms.txt, work/v148/0622a99c5438a2f6_devirt.lua.
+
+Round progress: 2/9. Next: v15.0 pair (05428ed688449c08, 3110d1105078620f).
