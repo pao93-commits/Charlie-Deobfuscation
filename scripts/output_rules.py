@@ -177,7 +177,7 @@ FOREIGN_RULES = [
     ('C_NULLPTR', r'\bnullptr\b|\bNULL\b', 'C NULL/nullptr'),
     ('C_SEMI_BLOCK', r'\)\s*;\s*$', 'trailing semicolon after call (stylistic; legal Luau)'),
     ('PY_DEF', r'\bdef\s+\w+\s*\(', 'Python def'),
-    ('PY_BOOLS', r'\b(?:True|False|None)\b', 'Python literals'),
+    ('PY_BOOLS', r'(?<![.\w])(?:True|False|None)(?![.\w])', 'Python literals (bare, not enum members)'),
     ('PY_SELF', r'\bself\s*\.\s*\w+\s*=', 'Python self assignment style'),
     ('PY_ELIF', r'\belif\b', 'Python elif'),
     ('PY_PRINT', r'\bprint[ \t]+[A-Za-z_]\w*[ \t]*$', 'Python 2 print statement'),
