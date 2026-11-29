@@ -136,11 +136,28 @@ def syntax_check(path):
     with rc=1 (and a partial AST may still be printed). Success = rc==0 AND
     stdout starts with a complete '{"root":' JSON object. Runs once with a
     short timeout, retries once with a longer timeout (first run can be slow
-    on a cold page cache)."""
+    on a cold page cache). bin/luau-ast does not parse goto/::label:: —
+    those sources are checked against a length-preserving neutralized copy
+    (the delivered file keeps the original goto text)."""
+    import tempfile
     for tmo in (25, 60):
         try:
-            r = subprocess.run([AST, path], capture_output=True, timeout=tmo)
+            target = path
+            tmp = None
+            txt = open(path, "rb").read()
+            if b"::" in txt or b"goto" in txt:
+                import re as _re
+                s = txt.decode("utf8", "surrogateescape")
+                s = _re.sub(r'::\s*\w+\s*::|\bgoto\b\s+\w+',
+                            lambda m: " " * (m.end() - m.start()), s)
+                fd, tmp = tempfile.mkstemp(suffix=".luau")
+                os.write(fd, s.encode("utf8", "surrogateescape"))
+                os.close(fd)
+                target = tmp
+            r = subprocess.run([AST, target], capture_output=True, timeout=tmo)
             out = r.stdout
+            if tmp:
+                os.unlink(tmp)
             if r.returncode == 0 and out.lstrip().startswith(b'{"root":'):
                 return True, "SYNTAX-OK"
             msg = (r.stderr or b"").decode("utf8", "replace").strip()

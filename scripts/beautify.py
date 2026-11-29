@@ -154,12 +154,29 @@ def beautify(src, tab='    '):
     return out
 
 
+def neutralize_goto(src):
+    """bin/luau-ast's build does not parse goto/::label:: statements. For the
+    LOCATION pass only, blank them to spaces (length-preserving) so the AST
+    parse succeeds; the beautified OUTPUT still contains the original goto
+    text because beautify() inserts whitespace into the original source."""
+    out = list(src)
+    import re as _re
+    for m in _re.finditer(r'::\s*\w+\s*::|\bgoto\b\s+\w+', src):
+        for k in range(m.start(), m.end()):
+            out[k] = ' '
+    return ''.join(out)
+
+
 def main():
     inp, outp = sys.argv[1], sys.argv[2]
     # surrogateescape: Luraph payloads may contain raw non-UTF-8 bytes inside
     # string literals; the luau-ast subprocess path uses latin-1-safe writes
     src = open(inp, "rb").read().decode("utf8", "surrogateescape")
-    open('/tmp/_beautify_input.luau', 'w', errors="surrogateescape").write(src)
+    if "::" in src or "goto" in src:
+        open('/tmp/_beautify_input.luau', 'w',
+             errors="surrogateescape").write(neutralize_goto(src))
+    else:
+        open('/tmp/_beautify_input.luau', 'w', errors="surrogateescape").write(src)
     res = beautify(src)
     open(outp, 'w', errors="surrogateescape").write(res)
     print('beautified %s -> %s (%d -> %d bytes)' % (inp, outp, len(src), len(res)))
