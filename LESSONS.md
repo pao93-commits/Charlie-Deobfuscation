@@ -798,3 +798,24 @@
      -> SEM map -> v152_fb_lift with v13.8.1 SEM/OPKEYS -> strict rules
      -> manual read -> 3-3-3 batches over the 11 samples. Full plan in
      work/v13_8_1/STATUS.md.
+
+## SESSION STATE (end of 2026-11-29 turn -- read before continuing)
+
+NEXT SESSION QUEUE (priority order):
+  1. v13.8.1 LIFT: transcribe the 58 executed-op SEM map from
+     work/v13_8_1/116d612ac5c7f3f9_i4exec_arms.txt into
+     scripts/v152_fb_lift.py (SEM + OPKEYS for stem 116d612ac5c7f3f9;
+     the trace = work/v13_8_1/runs/116d612ac5c7f3f9_vmtrace.txt, 5730
+     steps, instruction fields I{4,5,6,7} = operands, 5 = opcode); lift
+     -> vtx_strict_rules -> manual read -> commit. Then batch the other
+     10 v13.8.1 samples (v13x_i4arms.py is reusable per stem).
+  2. Then v13.8 (2 samples) / v13.7 (2 samples) if the VM format matches
+     (verify the i4 head pattern first; re-classify per build).
+  3. Zain20m family-B capture (264213B banner-stripped) -> the family-B
+     pipeline (v152_fb_opdump.py works on any v15.2 build).
+  4. Session picks beyond v13.x: v12.2/v11.8.1/v10.2 exist upstream;
+     each needs its own generation classification first (raw run +
+     AST survey, NEVER loadstring-wrap on pre-v14 builds).
+  REMINDERS: devirt-ONLY outputs; strict regex + manual read EVERY output;
+  3-3-3 batches; commit each batch; push master:main; FAST-DECODE RULE
+  everywhere; the .env TOKEN= line feeds scripts/fetch_v15x_samples.py.
