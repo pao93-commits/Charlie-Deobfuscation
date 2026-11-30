@@ -72,3 +72,19 @@ VM-shell artifact (S8vm_only_real_code), NOT a pipeline failure.
   ViewmodelController/present+crate item names).
 * 6 deob chunks: tail shape verified (`},{}):ENTRY(...);`), byte-exact vs
   declared length; QBUF hex lengths verified = declared*2.
+
+## Nested-VM engine round (2026-11-30, continued)
+
+* v152_1da2 pilot: capture pipeline COMPLETE (boot ok, 91 executed fetch
+  quads, 17463 decode events, 127-opcode dispatch map, helper identity
+  table).  All artifacts in work/zain20m/runs/.
+* Execution extension: permissive global/instance shims let the program run
+  deep into the UI interpreter (~43000 VM steps) before the VM state machine
+  gets corrupted by shim values (k=shim) -- the hang is inside the
+  deserialize stepper Q:iI (unpack(a,1,a.n)) reached with shim state.
+* NEXT ROUND: replace permissive shims with PRECISE Roblox stubs (iterate:
+  run -> first nil-field error -> add the exact stub), keep the step caps
+  (FETCHCAP/OUTERCAP/STRCAP/TMOVECAP -- all committed), then lift the
+  executed traces via the dispatch map to structured Luau.
+* Same engine applies to v150_b88d (3 nested VMs) and the other zain20m
+  chunks (Lura_v15_1 x2, 3a12 x2, 0b47 x1, a57b x3 = 12 nested VMs total).
