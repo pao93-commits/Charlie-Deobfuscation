@@ -142,3 +142,39 @@ extracted chunk length equals the declared loadstring length.
 15. Every output still passes `bin/luau-ast` (rc==0) before commit.
 16. **Autonomous fixing**: when a scan fails, fix the artifact (or the engine)
     immediately and keep going; do not stop to ask the user.
+
+## Nested-VM devirtualization engine (2026-11-30 round)
+
+17. **luau-ast rc==0 is NOT a syntax proof.** Luau's parser RECOVERS from
+    errors and luau-ast still emits JSON with rc==0 and empty stderr (a
+    shipped artifact once contained mid-token corruption that every AST
+    check passed).  The strict check is `scripts/syncheck.py` (loadstring
+    compile, no execution).  Run it on every shipped output.
+18. **Nested-VM capture recipe (familyA chunks with NESTED_VM entries):**
+    the program lives inside a 39+-opcode instruction-array interpreter.
+    Engine = scripts/build_nested_capture.py (string-patches the nested VM's
+    decode sites with recorders, quiet stub env, VM data buffer replayed from
+    the captured hex) + scripts/parse_dispatch_tree.py (if-expression-aware
+    dispatch-tree parser; Luau if-EXPRESSIONS have no `end` and break naive
+    keyword balancing).  Capture: decode quads (DQ), executed fetch quads
+    (DF), permissive globals (unknown globals -> callable/indexable shim so
+    the program keeps running; Instance stubs return the shim too).
+    20s rule holds: boot+capture completes in seconds.
+19. **Helper identity table (v152 nested VM, from the outer table slots):**
+    r=bit32.bxor, X=bit32.band, D=bit32.rshift, S=bit32.lshift, U=buffer.readu8,
+    B=buffer.readu32, w=buffer.writeu8, l=buffer.writeu32, K=table.pack,
+    n=unpack, Y=table.move, I=select, V=next, m=coroutine.wrap,
+    v=table.create, c=bit32.bnot.  The instruction decode is therefore FULLY
+    STATIC: u/o/x/_ fields = 7-bit bxor fields of the evolving stream word
+    (op 28/68 single/bulk decode; `u[f]=bxor(u[f], band(rshift(M,21),127))`
+    shape).  Dispatch map: work/zain20m/runs/v152_1da2_dispatch_map.json.
+20. **Self-modifying stream:** the same slot decodes to DIFFERENT
+    instructions over time (stream state evolves); the executed fetch quad
+    (J, u, o, x, _) at fetch time is the only ground truth.  Lift the
+    EXECUTED trace, not a static slot map.
+21. **Luau CLI pitfalls (capture runner):** global env metatable hooks
+    recurse unless every stdlib used inside the hook is an UPVALUE captured
+    BEFORE setmetatable (type, tostring, rawset, getmetatable); `;;` is
+    ILLEGAL in Luau (empty statements); buffers are 0-indexed; io library is
+    absent (embed file contents in the script, long-bracket with a computed
+    level).

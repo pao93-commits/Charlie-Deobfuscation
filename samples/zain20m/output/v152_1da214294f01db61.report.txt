@@ -1,4 +1,29 @@
-== toolchain banner lines moved out of v152_1da214294f01db61.deobf.luau ==
--- run status: aborted: endless loop in the script's own code (no environment access)
--- 7 statements recorded in 4.78s
--- loadstring() of 96417 bytes: "return setmetatable({UI=function(Q,a,x,z)local E,F,N,u,Z,o,_,h,O,R,j,M=Q:J();local k,L,P,W,C,y,q,d,f,t,g,i,G,J=F,N,a,x,z,u,Z,o,_,h,O,R,j,M;while E do if k<=14 then if k<=6 then if k<=2 then k,C,f,t=Q:"
+v152_1da214294f01db61 -- devirtualization report (2026-11-30 update)
+====================================================================
+
+STATUS: the captured chunk (96417B, byte-exact, loadstring len verified)
+holds 240 entries with ZERO direct program closures; the program lives in
+NESTED_VM entry [12] (36274B, 585 instruction-pattern hits, Vector3/
+Vector2/CFrame APIs).  The previously shipped .devirt.luau was empty.
+
+ENGINE PROGRESS (this round -- this sample is the engine's pilot):
+* quiet runner boots the chunk with the captured VM data buffer
+  (buffer 136000B replayed byte-exact from the QBUF capture): boot-ok=true
+* the returned VM entry function was chained and the nested VM EXECUTED:
+  91 fetch quads captured in execution order (opcodes 0/6/25/28/36/45/53/
+  66/67/68/69 with full o/x/_ operands) + 17463 decode events (the op-68
+  bulk decode fills the whole instruction array)
+* the complete dispatch tree was parsed into a 127-opcode handler map
+  (if-expression-aware parser; Luau if-exprs have no `end`)
+  -> work/zain20m/runs/v152_1da2_dispatch_map.json
+* helper identities resolved from the outer table: r=bit32.bxor,
+  X=bit32.band, D=bit32.rshift, S=bit32.lshift, U=buffer.readu8,
+  B=buffer.readu32, w=buffer.writeu8, l=buffer.writeu32, K=table.pack,
+  n=unpack, Y=table.move, I=select, V=next, m=coroutine.wrap,
+  v=table.create, c=bit32.bnot -- the decode is FULLY STATIC bit math
+* execution trace draft: work/zain20m/runs/v152_1da2_exec_lift_draft.txt
+  (string decodes at J=1/2/4, vararg setup J=3, register moves, stream
+  decode at J=12 -- the program prologue, visible as real code)
+NEXT: extend stub coverage (the outer program stops at pairs(nil) in the
+Roblox GUI code), capture the remaining protos, lift the executed traces
+to structured Luau, ship the real .devirt.luau.
