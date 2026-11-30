@@ -178,3 +178,45 @@ extracted chunk length equals the declared loadstring length.
     ILLEGAL in Luau (empty statements); buffers are 0-indexed; io library is
     absent (embed file contents in the script, long-bracket with a computed
     level).
+
+## Nested-VM decode model CRACKED (2026-12-01 round, all trace-verified)
+
+22. **The nested payload VM's full decode model** (v152_1da2 pilot; engine =
+    scripts/nestedvm_{dump,sim,emit,ship}.py):
+    - bulk (op 68/18/72): seed M = bxor(x[J], band(bxor(T, band(rshift(T,29),
+      7)), 0x1FFFFFFF)); per slot M = band(bxor(M, lshift(M,13)), 0x1FFFFFFF);
+      M = bxor(M, rshift(M,13)); M = band(bxor(M, lshift(M,14)), 0x1FFFFFFF);
+      then u ^= (M>>21)&127, o ^= M&127, x ^= (M>>7)&127, _ ^= (M>>14)&127.
+      REPLAYED 8799/8799 EXACT against recorded events.
+    - lazy (op 28/65): per-slot decode with the T-derived key; body 28 =
+      f = bxor(T, band(rshift(T,14),262143), band(rshift(T,28),15)).
+    - string decoders (op 6/9/25) mutate N[6] (string descriptor table),
+      NOT the instruction arrays -- proved by a 0/91-mismatch full-trace
+      replay. Do not "fix" phantom toggles.
+23. **ops >= 76 = ONE Q-load class (range dispatch).** The dispatch tree is
+    a binary RANGE search: every u >= 76 executes `t[_[J]]=Q[x[J]]`. The
+    "garbage" high op values (999618, 8819, ...) in a decoded array are
+    LEGITIMATE instructions -- never filter them as noise.
+24. **ops 53/67 = +1 trampoline jumps** (J = o[J]+1; J = t[_[J]]+1),
+    trace-verified 5/5; op-27 (`break`) = the CALL-RETURN mechanism, not a
+    jump. The dispatch-map parser lost the +1s and merged 19/67.
+25. **Cumulative dumps: dedupe keeps the FIRST occurrence** of a record
+    (proto entry state), not the last -- later dumps re-print accumulated
+    buffers; the last occurrence of a proto record can carry post-execution
+    array state.
+26. **Ad-hoc analysis scripts are the #1 source of false failures**: three
+    "replay mismatches" were self-inflicted (post-values passed as pre,
+    wrong event indexing, mental-XOR errors). When a verified model
+    "fails", rewrite the check clean before touching the model.
+27. **Two-layer architecture (familyA v15.x)**: the OUTER k-state machine
+    (while E do if k<=14) = the program VM: it decodes the VM data buffer
+    varint-style via the nf handler (k 7..10) and executes via af (the
+    wide op classes like 198/585 sub-dispatch on E). The NESTED VM
+    (entry [12]) = a decryption subroutine the outer VM calls mid-boot
+    (91 fetches, returns via op-27); most of its instruction array =
+    decoy padding. The outer program stream = ~16267 instructions in one
+    bounded run; capture = the 8 handler call sites instrumented.
+28. **Capture runner**: CAPTURE-DONE abort right after the fetch cap gives
+    second-scale runs (the post-decode junk storm is unrunnable and
+    useless for static lifts); __LASTN global + chain-end dump gets the
+    final VM buffer; record call args + handler returns for the outer VM.
