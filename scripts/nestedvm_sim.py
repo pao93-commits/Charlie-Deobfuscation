@@ -479,6 +479,8 @@ def load(capdir, stem):
     seen = {}
     order = []
     for p in protos:
+        if "u" not in p or len(p["u"]) < 20:
+            continue
         k = (p["idx"], p["Z"], len(p.get("u", [])))
         if k not in seen:
             seen[k] = p

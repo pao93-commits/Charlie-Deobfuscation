@@ -14,7 +14,8 @@ import sys
 
 def parse(log, outdir, stem):
     mode = None
-    dq, df, pd_entries, cv, sd = [], [], [], [], []
+    dq, df, pd_entries, cv, sd, miss, osrows, dt = [], [], [], [], [], [], [], []
+    dm, du, do_, dx, dz = [], [], [], [], []
     n_pd = 0
     with open(log, "rb") as f:
         for raw in f:
@@ -30,7 +31,7 @@ def parse(log, outdir, stem):
                     mode = "DQ"; continue
                 elif marker == "DF":
                     mode = "DF"; continue
-                elif marker == "CV" or marker == "SD":
+                elif marker in ("CV", "SD", "MISS", "OS", "DT", "DM", "DU", "DO", "DX", "DZ"):
                     mode = marker; continue
                 elif marker.endswith("END") and marker not in ("PDEND",):
                     mode = None; continue
@@ -50,6 +51,14 @@ def parse(log, outdir, stem):
                 cv.extend(line.split(","))
             elif mode == "SD":
                 sd.extend(line.split(","))
+            elif mode == "MISS":
+                miss.extend(line.split(","))
+            elif mode == "OS":
+                osrows.extend(line.split(","))
+            elif mode == "DT":
+                dt.extend(line.split(","))
+            elif mode in ("DM", "DU", "DO", "DX", "DZ"):
+                {"DM": dm, "DU": du, "DO": do_, "DX": dx, "DZ": dz}[mode].extend(line.split(","))
 
     # ---- PD flat list -> per-proto records ----
     protos = []
@@ -63,6 +72,22 @@ def parse(log, outdir, stem):
             cur = {"idx": int(pd_entries[i+1]), "Z": pd_entries[i+2],
                    "A_type": pd_entries[i+3]}
             i += 4
+            continue
+        if e == "ARGS":
+            n = int(pd_entries[i+1])
+            if cur is None:
+                cur = {"idx": -1, "Z": "?"}
+                protos.append(cur)
+            cur["args"] = pd_entries[i+2:i+2+n]
+            i += 2 + n
+            continue
+        if e == "ARGS":
+            n = int(pd_entries[i+1])
+            if cur is None:
+                cur = {"idx": -1, "Z": "?"}
+                protos.append(cur)
+            cur["args"] = pd_entries[i+2:i+2+n]
+            i += 2 + n
             continue
         if e.startswith("ARR."):
             name = e[4:]
@@ -108,6 +133,24 @@ def parse(log, outdir, stem):
     os.makedirs(outdir, exist_ok=True)
     json.dump(protos, open(os.path.join(outdir, stem + "_pd_protos.json"), "w"))
     json.dump(dq, open(os.path.join(outdir, stem + "_pd_dq.json"), "w"))
+    dtv = []
+    for v in dt:
+        try:
+            dtv.append(int(v))
+        except ValueError:
+            dtv.append(v)
+    json.dump(dtv, open(os.path.join(outdir, stem + "_pd_dt.json"), "w"))
+    def _ints(lst):
+        out = []
+        for v in lst:
+            try: out.append(int(v))
+            except ValueError: out.append(v)
+        return out
+    json.dump(_ints(dm), open(os.path.join(outdir, stem + "_pd_dm.json"), "w"))
+    json.dump(_ints(du), open(os.path.join(outdir, stem + "_pd_du.json"), "w"))
+    json.dump(_ints(do_), open(os.path.join(outdir, stem + "_pd_do.json"), "w"))
+    json.dump(_ints(dx), open(os.path.join(outdir, stem + "_pd_dx.json"), "w"))
+    json.dump(_ints(dz), open(os.path.join(outdir, stem + "_pd_dz.json"), "w"))
     sdpairs = []
     for i in range(0, len(sd) - 1, 2):
         try:
@@ -115,8 +158,16 @@ def parse(log, outdir, stem):
         except Exception:
             pass
     json.dump(sdpairs, open(os.path.join(outdir, stem + "_pd_sd.json"), "w"))
+    json.dump(miss, open(os.path.join(outdir, stem + "_pd_miss.json"), "w"))
+    osv = []
+    for v in osrows:
+        try:
+            osv.append(int(v))
+        except ValueError:
+            osv.append(v)
+    json.dump(osv, open(os.path.join(outdir, stem + "_pd_os.json"), "w"))
     json.dump(df, open(os.path.join(outdir, stem + "_pd_df.json"), "w"))
-    print(f"protos: {len(protos)}  DQ events: {len(dq)//5}  DF fetches: {len(df)//5}  strings: {len(sdpairs)}")
+    print(f"protos: {len(protos)}  DQ events: {len(dq)//5}  DF fetches: {len(df)//5}  strings: {len(sdpairs)}  miss: {len(miss)}  outersteps: {len(osv)//15}  T-recs: {len(dtv)}  bulk-pre: {len(dm)}")
     for p in protos:
         lens = {k: len(p.get(k, [])) for k in ("u", "o", "x", "_", "a", "F", "O")}
         print(f"  proto#{p['idx']} Z={p.get('Z')} lens={lens} "

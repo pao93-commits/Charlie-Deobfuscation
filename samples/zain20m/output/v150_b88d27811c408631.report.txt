@@ -1,4 +1,4 @@
-v150_b88d27811c408631 -- devirtualization report (2026-11-30 update)
+v150_b88d27811c408631 -- devirtualization report (2026-12-01 update)
 ====================================================================
 
 STATUS: the familyB chunk (284 entries) holds NO direct program closures;
@@ -6,17 +6,22 @@ the program lives inside 3 NESTED_VM entries (15519B/134 instr,
 10859B/111 instr, 35003B/30 instr).  The previously shipped .devirt.luau
 was an empty verdict stub -- the user rejected that.
 
-ENGINE PROGRESS (this round): the nested-VM devirtualization engine now
-exists (scripts/build_nested_capture.py + parse_dispatch_tree.py):
-* permissive quiet runner boots the chunk (boot-ok=true, <25s, 20s rule OK)
-* the v152 familyA sibling (v152_1da214294f01db61) nested VM was CAPTURED
-  end-to-end: 91 executed instruction fetches with full operand quads +
-  17463 decode events + the complete 127-opcode dispatch map
-  (work/zain20m/runs/v152_1da2_dispatch_map.json) + helper identities
-  (r=bit32.bxor, X=band, D=rshift, S=lshift, U=buffer.readu8, ...)
-* the decode is fully static 7-bit bxor field math; the stream is
-  self-modifying (same slot -> different instructions over time), so the
-  lift consumes the EXECUTED fetch trace
-NEXT: apply the same capture to this chunk's 3 nested VMs, extend stub
-coverage until the protos run to completion, then lift the executed traces
-into structured Luau and ship the real .devirt.luau (replacing the stub).
+ENGINE STATE (this round): the nested-VM devirtualization engine now
+exists and is TRACE-VERIFIED end-to-end on the v152_1da214294f01db61
+pilot (same family, same architecture):
+* complete decode model cracked: bulk rolling-key decryption replayed
+  8799/8799 slots EXACTLY against recorded events; lazy op-28 decodes
+  verified; string-decoder effects isolated to the string descriptor
+  table (proved by a 0/91-mismatch full-trace replay of the executed
+  call); ops 53/67 = +1 trampoline jumps; op-27 = the call-return.
+* the pilot's nested VM reproduced in Python with ZERO mismatches and
+  ZERO boundaries (scripts/nestedvm_sim.py).
+* full-state capture tooling: proto-entry dumps (operand arrays u/o/x/_
+  + Q pool + call args), decode events with T keys, executed fetches,
+  string-decode results, outer-step trace, bulk pre-state.
+
+THIS SAMPLE: 3 nested VMs (134/111/30 instructions each -- much smaller
+than the pilot's 8886).  The same capture + decode + lift pipeline applies
+directly; the boot reaches them (boot-ok=true, fast decode, 20s rule OK).
+NEXT: run the capture on this chunk's 3 nested VMs, apply the verified
+decode model, lift each executed path, ship the real .devirt.luau.

@@ -34,7 +34,7 @@ mid_at = raw.rindex(mid_pat, 0, fetch_at)
 
 # ---- decode recorders (same as v1) -----------------------------------------
 REC = ("__DQ[#__DQ+1]=J;__DQ[#__DQ+1]=u[J];__DQ[#__DQ+1]=o[J];"
-       "__DQ[#__DQ+1]=x[J];__DQ[#__DQ+1]=_[J];")
+       "__DQ[#__DQ+1]=x[J];__DQ[#__DQ+1]=_[J];__DT[#__DT+1]=T;")
 s1 = "_[J]=r(R,117,(X(D(f,14),127)));J-=1;"
 s2 = "u[f]=r(u[f],(X(D(M,21),127)));f=f+1;"
 assert raw.count(s1) >= 1 and raw.count(s2) >= 1, "decode sites missing"
@@ -55,6 +55,9 @@ PROTO_DUMP = (
     "local function __DNUM(nm,arr)"
     "__PD[#__PD+1]='ARR.'..nm;__PD[#__PD+1]=#arr;"
     "for i=1,#arr do __PD[#__PD+1]=tostring(arr[i])end;end;"
+    "__LASTN=N;local __na_=select('#',...);"
+    "__PD[#__PD+1]='ARGS';__PD[#__PD+1]=__na_;"
+    "for __ai=1,__na_ do __PD[#__PD+1]=tostring((select(__ai,...)))end;"
     "__PD[#__PD+1]='PROTO';__PD[#__PD+1]=__PDN;__PD[#__PD+1]=Z;"
     "__PD[#__PD+1]=typeof(A);"
     "__DNUM('u',u);__DNUM('o',o);__DNUM('x',x);__DNUM('_',_);"
@@ -86,9 +89,17 @@ region_new = region.replace(
 
 # decode recorders within the region
 region_new = region_new.replace(s1, s1[:-len("J-=1;")] + REC + "J-=1;")
+# bulk pre-state recorder: M + pre-values before the four writes
+PRE_REC = ("__DM[#__DM+1]=M;__DU[#__DU+1]=u[f];__DO[#__DO+1]=o[f];"
+           "__DX[#__DX+1]=x[f];__DZ[#__DZ+1]=_[f];")
+region_new = region_new.replace(
+    "M=X(r(M,(S(M,14))),536870911);o[f]=r(o[f],(X(D(M,0),127)));",
+    "M=X(r(M,(S(M,14))),536870911);" + PRE_REC
+    + "o[f]=r(o[f],(X(D(M,0),127)));")
 region_new = region_new.replace(
     s2, "u[f]=r(u[f],(X(D(M,21),127)));__DQ[#__DQ+1]=f;__DQ[#__DQ+1]=u[f];"
-        "__DQ[#__DQ+1]=o[f];__DQ[#__DQ+1]=x[f];__DQ[#__DQ+1]=_[f];f=f+1;")
+        "__DQ[#__DQ+1]=o[f];__DQ[#__DQ+1]=x[f];__DQ[#__DQ+1]=_[f];"
+        "__DT[#__DT+1]=T;f=f+1;")
 # string decoders (bodies 6/9/25): record the decoded string (hex) per slot;
 # var roles differ: b6/b25 END=E_, b9 END=F_; x_=buffer, u_=start
 region_new = region_new.replace(
@@ -123,9 +134,18 @@ region_new = region_new.replace(
 # op36 constant-load recorder: A[x[J]] loads are covered by the PD 'AE' dump;
 # a runtime CV recorder here would need a type() guard and adds noise -- skipped
 
-OUTERCAP = ("__OC=(__OC or 0)+1;if __OC%5000==0 then "
-            "print('\\x01OC\\x01'..__OC..' k='..tostring(k)) end;if __OC>500000 then "
-            "error('OUTERCAP') end;")
+outercap = int(os.environ.get("V15_OUTERCAP", "500000"))
+OUTERCAP = ("__OC=(__OC or 0)+1;"
+            "__OS[#__OS+1]=__OC;__OS[#__OS+1]=k;__OS[#__OS+1]=tostring(C);"
+            "__OS[#__OS+1]=tostring(f);__OS[#__OS+1]=tostring(t);"
+            "__OS[#__OS+1]=tostring(y);__OS[#__OS+1]=tostring(q);"
+            "__OS[#__OS+1]=tostring(g);__OS[#__OS+1]=tostring(i);"
+            "__OS[#__OS+1]=tostring(d);__OS[#__OS+1]=tostring(L);"
+            "__OS[#__OS+1]=tostring(P);__OS[#__OS+1]=tostring(W);"
+            "__OS[#__OS+1]=tostring(G);__OS[#__OS+1]=tostring(J);"
+            "if __OC%5000==0 then "
+            "print('\\x01OC\\x01'..__OC..' k='..tostring(k)) end;if __OC>"
+            + str(outercap) + " then error('OUTERCAP') end;")
 region_new = region_new.replace("while E do if k<=14 then",
                                 "while E do " + OUTERCAP + "if k<=14 then")
 
