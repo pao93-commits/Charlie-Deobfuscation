@@ -135,6 +135,30 @@ region_new = region_new.replace(
 # a runtime CV recorder here would need a type() guard and adds noise -- skipped
 
 outercap = int(os.environ.get("V15_OUTERCAP", "500000"))
+OUTER_CALLS = (
+    "k,C,f,t=Q:m(i,t,f,k,q,g,y,C);__OH[#__OH+1]=1;__OH[#__OH+1]=k;"
+    "__OH[#__OH+1]=tostring(C);__OH[#__OH+1]=tostring(f);__OH[#__OH+1]=tostring(t);",
+    "k,L,P,W,C,d,f=Q:Q(d,y,P,W,G,f,k,g,t,q,L,C);__OH[#__OH+1]=2;"
+    "__OH[#__OH+1]=k;__OH[#__OH+1]=tostring(L);__OH[#__OH+1]=tostring(P);"
+    "__OH[#__OH+1]=tostring(W);__OH[#__OH+1]=tostring(C);__OH[#__OH+1]=tostring(d);"
+    "__OH[#__OH+1]=tostring(f);",
+    "k,L,W,f,t,g,i,G=Q:nf(g,L,W,y,d,C,J,G,f,i,q,t,k);__OH[#__OH+1]=3;"
+    "__OH[#__OH+1]=k;for __oi=1,7 do __OH[#__OH+1]=tostring((select(__oi,L,W,f,t,g,i,G)))end;",
+    "k,C,d,f=Q:Zf(C,k,g,q,d,y,f);__OH[#__OH+1]=4;__OH[#__OH+1]=k;"
+    "__OH[#__OH+1]=tostring(C);__OH[#__OH+1]=tostring(d);__OH[#__OH+1]=tostring(f);",
+    "_,O,Z,o,R=Q:Gf(g,C,k,L,i);__OH[#__OH+1]=5;__OH[#__OH+1]=tostring(_);"
+    "__OH[#__OH+1]=tostring(O);__OH[#__OH+1]=tostring(Z);__OH[#__OH+1]=tostring(o);"
+    "__OH[#__OH+1]=tostring(R);",
+    "k,C,q,d,f=Q:Hf(t,i,y,q,C,k,d,f);__OH[#__OH+1]=6;__OH[#__OH+1]=k;"
+    "__OH[#__OH+1]=tostring(C);__OH[#__OH+1]=tostring(q);__OH[#__OH+1]=tostring(d);"
+    "__OH[#__OH+1]=tostring(f);",
+    "k,C,y,q,d=Q:Wf(t,d,P,g,q,W,y,f,k,C);__OH[#__OH+1]=7;__OH[#__OH+1]=k;"
+    "__OH[#__OH+1]=tostring(C);__OH[#__OH+1]=tostring(y);__OH[#__OH+1]=tostring(q);"
+    "__OH[#__OH+1]=tostring(d);",
+    "k,q,d,f,J=Q:af(q,J,C,k,L,f,d,g);__OH[#__OH+1]=8;__OH[#__OH+1]=k;"
+    "__OH[#__OH+1]=tostring(q);__OH[#__OH+1]=tostring(d);__OH[#__OH+1]=tostring(f);"
+    "__OH[#__OH+1]=tostring(J);",
+)
 OUTERCAP = ("__OC=(__OC or 0)+1;"
             "__OS[#__OS+1]=__OC;__OS[#__OS+1]=k;__OS[#__OS+1]=tostring(C);"
             "__OS[#__OS+1]=tostring(f);__OS[#__OS+1]=tostring(t);"
@@ -148,15 +172,27 @@ OUTERCAP = ("__OC=(__OC or 0)+1;"
             + str(outercap) + " then error('OUTERCAP') end;")
 region_new = region_new.replace("while E do if k<=14 then",
                                 "while E do " + OUTERCAP + "if k<=14 then")
-
 new = raw[:mid_at] + region_new + raw[end_region:]
 new = new.replace("while E do if k<=14 then",
                   "while E do " + OUTERCAP + "if k<=14 then")
 new = new.replace("while a do if R<=17 then",
                   "while a do " + OUTERCAP + "if R<=17 then")
 
+sites = [
+    ("k,C,f,t=Q:m(i,t,f,k,q,g,y,C);", OUTER_CALLS[0]),
+    ("k,L,P,W,C,d,f=Q:Q(d,y,P,W,G,f,k,g,t,q,L,C);", OUTER_CALLS[1]),
+    ("k,L,W,f,t,g,i,G=Q:nf(g,L,W,y,d,C,J,G,f,i,q,t,k);", OUTER_CALLS[2]),
+    ("k,C,d,f=Q:Zf(C,k,g,q,d,y,f);", OUTER_CALLS[3]),
+    ("_,O,Z,o,R=Q:Gf(g,C,k,L,i);", OUTER_CALLS[4]),
+    ("k,C,q,d,f=Q:Hf(t,i,y,q,C,k,d,f);", OUTER_CALLS[5]),
+    ("k,C,y,q,d=Q:Wf(t,d,P,g,q,W,y,f,k,C);", OUTER_CALLS[6]),
+    ("k,q,d,f,J=Q:af(q,J,C,k,L,f,d,g);", OUTER_CALLS[7]),
+]
 for probe in ("__DQ[#__DQ+1]=J;", "__DF[#__DF+1]=J;", "__PD[#__PD+1]='PROTO';"):
     assert probe in new, f"probe missing: {probe}"
+for orig, patched in sites:
+    assert orig in new, f"handler site missing: {orig[:40]}"
+    new = new.replace(orig, patched)
 
 new = new.replace("[48]=pairs,", "[48]=__PW,")
 new = new.replace("for F_=Z_,E_-1,1 do",

@@ -1,8 +1,16 @@
 -- nested-VM full-state capture runner (20s-rule bounded; quiet stub env)
 __DQ = {}
+__DT = {}
+__OH = {}
+__DM = {}
+__DU = {}
+__DO = {}
+__DX = {}
+__DZ = {}
 __DF = {}
 __PD = {}
 __SD = {}
+__OS = {}
 __CV = {}
 local SHIMMT = {
     __name = "rbxshim",
@@ -99,6 +107,15 @@ S0.tick = os.clock
 S0.wait = function() return 0 end
 S0.getgenv = function() return S0 end
 S0.print = print
+__MISS = {}
+local __missSet = {}
+local function __missRec(kind, name)
+    local key = kind .. ":" .. tostring(name)
+    if not __missSet[key] then
+        __missSet[key] = true
+        __MISS[#__MISS + 1] = key
+    end
+end
 
 local CHUNK = [======[
 @@CHUNK@@
@@ -132,8 +149,10 @@ print("\x01NESTED\x01buf=" .. buffer.len(buf))
 local _type = type
 local __PERMISSIVE
 __PERMISSIVE = setmetatable({}, {
-    __call = function(self, ...) return __PERMISSIVE end,
-    __index = function(self, k) return __PERMISSIVE end,
+    __call = function(self, ...) __missRec("call", tostring(self.__pn or "?")) return __PERMISSIVE end,
+    __index = function(self, k) __missRec("idx", tostring(self.__pn or "?") .. "." .. tostring(k))
+        local child = setmetatable({ __pn = tostring(self.__pn or "?") .. "." .. tostring(k) }, getmetatable(__PERMISSIVE))
+        return child end,
     __newindex = function(self, k, v) return nil end,
     __tostring = function() return "shim" end,
     __concat = function(a, b) return "shim" end,
@@ -165,6 +184,7 @@ setmetatable(S0, {
         elseif _type(OLDIX) == "table" then v = OLDIX[k] end
         __hooked = false
         if v ~= nil then return v end
+        __missRec("global", tostring(k))
         return __PERMISSIVE
     end,
 })
@@ -227,6 +247,25 @@ local function ser(name, t)
     print("\x01" .. name .. "END\x01")
 end
 
+if type(__LASTN) == "table" and type(__LASTN[5]) == "userdata" then
+    local nb = __LASTN[5]
+    local n = buffer.len(nb)
+    print("\x01NBUF\x01" .. n)
+    local acc = {}
+    local na = 0
+    local cap = n > 4000000 and 4000000 or n
+    for i = 0, cap - 1 do
+        acc[na + 1] = string.format("%02x", buffer.readu8(nb, i))
+        na = na + 1
+        if na >= 1000 then
+            print(table.concat(acc))
+            acc = {}
+            na = 0
+        end
+    end
+    if na > 0 then print(table.concat(acc)) end
+    print("\x01NBUFEND\x01")
+end
 local function serbufhex()
     print("\x01BUFHX\x01" .. buffer.len(buf))
     local n = buffer.len(buf)
@@ -246,8 +285,17 @@ local function serbufhex()
     print("\x01BUFHXEND\x01")
 end
 serbufhex()
+ser("MISS", __MISS)
 ser("DQ", __DQ)
+ser("DT", __DT)
+ser("OH", __OH)
+ser("DM", __DM)
+ser("DU", __DU)
+ser("DO", __DO)
+ser("DX", __DX)
+ser("DZ", __DZ)
 ser("DF", __DF)
 ser("PD", __PD)
 ser("SD", __SD)
+ser("OS", __OS)
 ser("CV", __CV)

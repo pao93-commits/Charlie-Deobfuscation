@@ -15,7 +15,7 @@ import sys
 def parse(log, outdir, stem):
     mode = None
     dq, df, pd_entries, cv, sd, miss, osrows, dt = [], [], [], [], [], [], [], []
-    dm, du, do_, dx, dz = [], [], [], [], []
+    dm, du, do_, dx, dz, oh = [], [], [], [], [], []
     n_pd = 0
     with open(log, "rb") as f:
         for raw in f:
@@ -31,7 +31,8 @@ def parse(log, outdir, stem):
                     mode = "DQ"; continue
                 elif marker == "DF":
                     mode = "DF"; continue
-                elif marker in ("CV", "SD", "MISS", "OS", "DT", "DM", "DU", "DO", "DX", "DZ"):
+                elif marker in ("CV", "SD", "MISS", "OS", "DT", "DM", "DU",
+                                "DO", "DX", "DZ", "OH"):
                     mode = marker; continue
                 elif marker.endswith("END") and marker not in ("PDEND",):
                     mode = None; continue
@@ -59,6 +60,8 @@ def parse(log, outdir, stem):
                 dt.extend(line.split(","))
             elif mode in ("DM", "DU", "DO", "DX", "DZ"):
                 {"DM": dm, "DU": du, "DO": do_, "DX": dx, "DZ": dz}[mode].extend(line.split(","))
+            elif mode == "OH":
+                oh.extend(line.split(","))
 
     # ---- PD flat list -> per-proto records ----
     protos = []
@@ -151,6 +154,13 @@ def parse(log, outdir, stem):
     json.dump(_ints(do_), open(os.path.join(outdir, stem + "_pd_do.json"), "w"))
     json.dump(_ints(dx), open(os.path.join(outdir, stem + "_pd_dx.json"), "w"))
     json.dump(_ints(dz), open(os.path.join(outdir, stem + "_pd_dz.json"), "w"))
+    ohv = []
+    for v in oh:
+        try:
+            ohv.append(int(v))
+        except ValueError:
+            ohv.append(v)
+    json.dump(ohv, open(os.path.join(outdir, stem + "_pd_oh.json"), "w"))
     sdpairs = []
     for i in range(0, len(sd) - 1, 2):
         try:
@@ -167,7 +177,7 @@ def parse(log, outdir, stem):
             osv.append(v)
     json.dump(osv, open(os.path.join(outdir, stem + "_pd_os.json"), "w"))
     json.dump(df, open(os.path.join(outdir, stem + "_pd_df.json"), "w"))
-    print(f"protos: {len(protos)}  DQ events: {len(dq)//5}  DF fetches: {len(df)//5}  strings: {len(sdpairs)}  miss: {len(miss)}  outersteps: {len(osv)//15}  T-recs: {len(dtv)}  bulk-pre: {len(dm)}")
+    print(f"protos: {len(protos)}  DQ events: {len(dq)//5}  DF fetches: {len(df)//5}  strings: {len(sdpairs)}  miss: {len(miss)}  outersteps: {len(osv)//15}  T-recs: {len(dtv)}  bulk-pre: {len(dm)}  handler-calls: {len(oh)}")
     for p in protos:
         lens = {k: len(p.get(k, [])) for k in ("u", "o", "x", "_", "a", "F", "O")}
         print(f"  proto#{p['idx']} Z={p.get('Z')} lens={lens} "
