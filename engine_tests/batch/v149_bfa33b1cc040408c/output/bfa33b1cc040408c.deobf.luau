@@ -1,15 +1,1 @@
--- run status: script error: attempt to call a nil value
---   /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.deobf.luau.harness.luau:5499
---   /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.deobf.luau.harness.luau:2953 function noteAllocTrigger
---   /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.deobf.luau.harness.luau:2982
---   Script:3 function Is
---   Script:3 function RL
---   Script:3
---   Script:3
---   Script:3
---   Script:3
---   /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.deobf.luau.harness.luau:5504
---   
--- 48 statements recorded in 1.44s
--- non-standard globals touched: F, j, Y, Q, E, I, G, _, H, v, b, B, h, y, V, l, n, u, D, J, C
 

@@ -35,6 +35,22 @@ def is_toolchain_comment(line):
     return True
 
 
+def strip_trailing_comments(lines):
+    """Remove trailing toolchain comments (string-aware, e.g. the
+    `--> buffer.create(...) [stub: ...]` annotations)."""
+    out = []
+    for ln in lines:
+        masked = fold_pass.strip_strings(ln)
+        idx = masked.find("--")
+        if idx > 0 and "--" not in ln[:idx]:
+            head = ln[:idx].rstrip()
+            if head:
+                out.append(head)
+        else:
+            out.append(ln)
+    return out
+
+
 def polish(path, dry=False):
     # evidence policy: files that did not parse BEFORE polishing stay
     # untouched (they are committed round evidence, not deliverables)
@@ -46,6 +62,7 @@ def polish(path, dry=False):
     if not banners and "--" not in "".join(lines[:3]):
         pass
     body = [l for l in lines if not is_toolchain_comment(l)]
+    body = strip_trailing_comments(body)
     body = [l for l in body if l.strip()]
     if body == [l for l in lines if l.strip()]:
         changed = False
