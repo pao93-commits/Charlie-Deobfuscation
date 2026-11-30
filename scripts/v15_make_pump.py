@@ -236,6 +236,32 @@ local function __dumpvm(tag)
       print('\\0VMT\\0key=' .. key .. ' ' .. tv .. '=' .. __ser(val))
     end
   end
+  print('\\0AUX\\0begin')
+  for _, dk in ipairs({1, 7, 9, 13, 15, 16}) do
+    local dv = __ORIG[dk] or a3[dk]
+    if type(dv) == 'table' then
+      for k2, v2 in pairs(dv) do
+        if type(v2) == 'table' then
+          local cnt2 = 0
+          for _ in pairs(v2) do cnt2 = cnt2 + 1 end
+          print('\\0AUX\\0g' .. dk .. '[' .. tostring(k2) .. '] n=' .. cnt2)
+          local fl2 = {}
+          for k3, v3 in pairs(v2) do fl2[#fl2 + 1] = k3 end
+          table.sort(fl2, function(x, y) if type(x) == 'number' and type(y) == 'number' then return x < y end return tostring(x) < tostring(y) end)
+          local buf2 = {}
+          for _, k3 in ipairs(fl2) do
+            local v3 = v2[k3]
+            buf2[#buf2 + 1] = tostring(k3) .. ':' .. __ser(v3)
+            if #buf2 >= 20000 then print('\\0AUXROW\\0' .. table.concat(buf2, ';')); buf2 = {} end
+          end
+          if #buf2 > 0 then print('\\0AUXROW\\0' .. table.concat(buf2, ';')) end
+        else
+          print('\\0AUX\\0g' .. dk .. '[' .. tostring(k2) .. '] ' .. __ser(v2))
+        end
+      end
+    end
+  end
+  print('\\0AUX\\0end')
   print('\\0VMSTATE\\0end-' .. tag)
 end
 for _, nk in ipairs({0, 50, 95, 101}) do
