@@ -1,0 +1,73 @@
+{
+ "sample": "d_1793999488.8057005-033",
+ "chunk": "samples/attachments/d_1793999488.8057005-033.txt",
+ "chunk_bytes": 2191598,
+ "census": {
+  "total": 12,
+  "numfun": 0,
+  "namefun": 2,
+  "vals": 10
+ },
+ "classes": {
+  "VALUE_table": 2,
+  "VALUE_global": 5,
+  "VALUE_string": 1,
+  "VALUE_other": 2,
+  "VM_DECOMP": 2
+ },
+ "entries": [],
+ "value_entries": [
+  {
+   "kind": "name",
+   "key": "h",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "101",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "d",
+   "value_kind": "string"
+  },
+  {
+   "kind": "num",
+   "key": "123",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "115",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "y",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "33",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "79",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "98",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "29",
+   "value_kind": "global"
+  }
+ ],
+ "string_pool": "work/devirt15/attachments/d_1793999488.8057005-033_strings.txt",
+ "string_pool_unique": 8
+}

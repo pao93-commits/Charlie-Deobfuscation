@@ -1,0 +1,5 @@
+v15 boot check: dfd32e022849228b
+run_seconds=90 rc=0 timed_out=False
+
+TAILSHAPE D
+BOOT-LOADFAIL: nil

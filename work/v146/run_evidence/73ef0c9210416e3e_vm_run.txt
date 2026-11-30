@@ -1,0 +1,10 @@
+v15 boot check: 73ef0c9210416e3e
+run_seconds=120 rc=0 timed_out=False
+
+TAILSHAPE D2
+VMSTR len=105008 (chunk vararg)
+VMT-OK entry=w type=function
+VM-FINISHED(noargs) ok=true ret_type=function
+VMSTR len=105008
+VM-FINISHED ok=true ret_type=function
+BOOT-OK: entry call completed (vm finished)

@@ -1,0 +1,227 @@
+-- head: s=h[w];
+
+== op 12-12 ==
+local x,b,O=Q[w],S[w],U[D[w]];M,d=I(b,4294967295),I(O,4294967295);local O,z,Z,F=I(M,65535),p(M,16),I(d,65535),p(d,16);b=I(O*Z+o(I(O*F+z*Z,65535),16),4294967295);F=nil;repeat z=b%4294967296;if z~=z then F=0;break;end;F=z-z%1;until true;U[x]=F;
+
+== op 11-12 ==
+K=W[D[w]];U[m[w]]=K[4][K[6]][U[Q[w]]];
+
+== op 10-10 ==
+T[m[w]]=U[D[w]];
+
+== op 9-10 ==
+U[m[w]]=l(U[D[w]],J[w]);
+
+== op 13-14 ==
+U[D[w]]=I(U[m[w]],Q[w]);
+
+== op 13-14 ==
+T[J[w]]=U[m[w]];
+
+== op 15-15 ==
+w=if U[D[w]]then m[w]else Q[w];
+
+== op 17-17 ==
+U[m[w]]=U[D[w]](U[Q[w]]);
+
+== op 16-17 ==
+U[D[w]]=U[Q[w]][U[m[w]]];
+
+== op 0-1 ==
+local x,b,M=D[w],m[w],u[5];local d=l(M[x],221202151);M[x]=d;M,x=u[4],d+1;d=q(M,x);local u,O;if d<128 then u,O=d,x+1;else local z=q(M,x+1);if z<128 then u,O=(d-128)*128+z,x+2;else local Z=q(M,x+2);if Z<128 then u,O=(d-128)*128+(z-128)*16384+Z,x+3;else local F=q(M,x+3);u,O=(d-128)*16384+(z-128)*2097152+(Z-128)+F%128*128+(F-F%128)*2097152,x+4;end;end;end;x,d=b*16843009,O+u;local z=d-u%4;for u=O,z-1,4 do j(M,u,(l(Y(M,u),x)));end;for x=z,d-1,1 do L(M,x,(l(q(M,x),b)));end;D[w]=176;m[w]=202;Q[w]=26;h[w]=70;
+
+== op 0-1 ==
+U[m[w]]=U[D[w]]%Q[w];
+
+== op 3-3 ==
+U[Q[w]]=U[m[w]]<D[w];
+
+== op 2-3 ==
+K,N,R=m[w],D[w],Q[w];V,r,n=K+R-1,K+N,a(U[K](e(U,K+1,K+N)));g(n,1,R,K,U);
+
+== op 5-5 ==
+K=W[D[w]];K[4][K[6]]=J[w];
+
+== op 4-5 ==
+K=m[w];U[K],U[K+1]=U[D[w]],U[Q[w]];
+
+== op 6-6 ==
+K=W[D[w]];K[4][K[6]]=U[m[w]];
+
+== op 8-8 ==
+U[m[w]][E[w]]=U[Q[w]];
+
+== op 7-8 ==
+U[m[w]]=Q[w]*U[D[w]];
+
+== op 19-19 ==
+w=if U[m[w]]then Q[w]else D[w];
+
+== op 18-19 ==
+U[Q[w]]=U[m[w]]==D[w];
+
+== op 21-21 ==
+U[Q[w]]=U[m[w]]-E[w];
+
+== op 20-21 ==
+U[D[w]]=U[Q[w]]-m[w];
+
+== op 26-26 ==
+U[m[w]]=T[E[w]];
+
+== op 25-26 ==
+K=D[w];N,R,V,r=U[K],U[K+1],U[K+2],U[K+3];U[K]=N(R,V,r);
+
+== op 24-24 ==
+U[Q[w]]=U[m[w]]*D[w];
+
+== op 23-23 ==
+U[D[w]]=o(U[Q[w]],m[w]);
+
+== op 22-23 ==
+U[m[w]]=TI;
+
+== op 27-28 ==
+N,K=(l(D[w],(I(l(X,(I(p(X,29),7))),536870911)))),Q[w]+1;for x=1,m[w],1 do N=I(l(N,(o(N,13))),536870911);N=l(N,(p(N,13)));N=I(l(N,(o(N,14))),536870911);Q[K]=l(Q[K],(I(p(N,0),127)));D[K]=l(D[K],(I(p(N,7),127)));m[K]=l(m[K],(I(p(N,14),127)));h[K]=l(h[K],(I(p(N,21),127)));K=K+1;end;h[w]=70;
+
+== op 27-28 ==
+U[Q[w]]=I(U[m[w]],E[w]);
+
+== op 29-29 ==
+if H then for x in i,H,nil do local u=H[x];if u then u[4]=u;u[5]=U[x];u[6]=5;H[x]=nil;end;end;end;if v then for x,u in i,v,nil do local b=u[5];if v then u=v[x];if u then local M=c(b);g(U,x,x+b-1,1,M);u[4]=M;u[6]=1;v[x]=nil;end;end;end;end;return E[w];
+
+== op 31-31 ==
+X=U[Q[w]];
+
+== op 30-31 ==
+U[Q[w]]=U[m[w]]*U[D[w]];
+
+== op 32-33 ==
+U[m[w]]=I(U[Q[w]],U[D[w]]);
+
+== op 32-33 ==
+U[Q[w]]=U[D[w]];
+
+== op 34-34 ==
+w=if U[m[w]]~=Q[w]then D[w]else w;
+
+== op 36-36 ==
+if H then for x in i,H,nil do local u=H[x];if u then u[4]=u;u[5]=U[x];u[6]=5;H[x]=nil;end;end;end;if v then for x,u in i,v,nil do local b=u[5];if v then u=v[x];if u then local M=c(b);g(U,x,x+b-1,1,M);u[4]=M;u[6]=1;v[x]=nil;end;end;end;end;return U[Q[w]];
+
+== op 35-36 ==
+w=if U[D[w]]<Q[w]then w else m[w];
+
+== op 43-43 ==
+U[Q[w]]=U[D[w]]+m[w];
+
+== op 45-45 ==
+U[D[w]]=X;
+
+== op 44-45 ==
+U[D[w]]=Q[w]+U[m[w]];
+
+== op 42-42 ==
+U[Q[w]]=T;
+
+== op 41-42 ==
+U[Q[w]][m[w]]=U[D[w]];
+
+== op 39-40 ==
+if H then for x in i,H,nil do local u=H[x];if u then u[4]=u;u[5]=U[x];u[6]=5;H[x]=nil;end;end;end;if v then for x,u in i,v,nil do local b=u[5];if v then u=v[x];if u then local M=c(b);g(U,x,x+b-1,1,M);u[4]=M;u[6]=1;v[x]=nil;end;end;end;end;return U[D[w]](e(U[Q[w]],1,U[Q[w]].n));
+
+== op 39-40 ==
+y,K={[5]=y,[6]=_,[9]=G,[8]=t,[7]=B},m[w];G,_=U[K+2]+0,U[K+1]+0;B,w=U[K]-G,Q[w];
+
+== op 37-38 ==
+w=D[w];
+
+== op 37-38 ==
+K=D[w];N,R,V=U[K],U[K+1],U[K+2];U[K]=N(R,V);
+
+== op 47-47 ==
+U[m[w]]=T[D[w]];
+
+== op 46-47 ==
+TI=U[D[w]];
+
+== op 48-48 ==
+B+=G;K=if G<=0 then B>=_ else B<=_;if K then U[D[w]]=B;w=m[w];else w=Q[w];end;
+
+== op 49-50 ==
+local T,x,u=D[w],U[Q[w]],U[m[w]];local b,M=I(x,4294967295),I(u,4294967295);local d,O,z,q=I(b,65535),p(b,16),I(M,65535),p(M,16);x=I(d*z+o(I(d*q+O*z,65535),16),4294967295);u=nil;repeat M=x%4294967296;if M~=M then u=0;break;end;u=M-M%1;until true;U[T]=u;
+
+== op 49-50 ==
+U[D[w]]=l(U[Q[w]],U[m[w]]);
+
+== op 51-52 ==
+N,K=Q[w],D[w]+1;for T=1,m[w],1 do N=I(l(N,(o(N,13))),536870911);N=l(N,(p(N,13)));N=I(l(N,(o(N,14))),536870911);Q[K]=l(Q[K],(I(p(N,0),127)));D[K]=l(D[K],(I(p(N,7),127)));m[K]=l(m[K],(I(p(N,14),127)));h[K]=l(h[K],(I(p(N,21),127)));K=K+1;end;h[w]=70;
+
+== op 51-52 ==
+U[m[w]]=U[D[w]]~=Q[w];
+
+== op 53-53 ==
+local T,x,u=m[w],U[Q[w]];repeat local b=x%4294967296;if b~=b then u=0;break;end;u=b-b%1;until true;U[T]=u;
+
+== op 55-55 ==
+K,N,R,V=m[w],l(X,I(p(X,14),262143),(I(p(X,28),15))),D[w],Q[w];r=R<2097152 and 7 or 14;n,k=p(R,r),I(R,o(1,r)-1);h[w]=l(n,122,(I(p(N,21),127)));m[w]=l(K,92,(I(p(N,14),127)));D[w]=l(k,38,(I(p(N,7),127)));Q[w]=l(V,0,(I(N,127)));w=w-1;
+
+== op 54-55 ==
+U[Q[w]]=U[D[w]]//U[m[w]];
+
+== op 67-67 ==
+U[m[w]][U[Q[w]]]=U[D[w]];
+
+== op 68-69 ==
+K,N,R,V=Q[w],m[w],l(X,I(p(X,14),262143),(I(p(X,28),15))),D[w];r=K<16384 and 7 or(K<2097152 and 14 or 21);n,k=p(K,r),I(K,o(1,r)-1);Q[w]=l(k,24,(I(R,127)));m[w]=l(N,122,(I(p(R,14),127)));h[w]=l(n,83,(I(p(R,21),127)));D[w]=l(V,98,(I(p(R,7),127)));w=w-1;
+
+== op 68-69 ==
+w=U[D[w]];
+
+== op 65-66 ==
+U[m[w]]=C(U[D[w]],U[Q[w]]);
+
+== op 65-66 ==
+U[m[w]]=U[Q[w]]+E[w];
+
+== op 72-72 ==
+K=W[D[w]];U[Q[w]]=K[4][K[6]];
+
+== op 74-74 ==
+U[m[w]]=U[D[w]]+U[Q[w]];
+
+== op 73-255 ==
+U[D[w]]=Q[w];
+
+== op 71-71 ==
+U[m[w]]=U[Q[w]]-U[D[w]];
+
+== op 57-57 ==
+if H then for T in i,H,nil do local x=H[T];if x then x[4]=x;x[5]=U[T];x[6]=5;H[T]=nil;end;end;end;if v then for T,x in i,v,nil do local u=x[5];if v then x=v[T];if x then local E=c(u);g(U,T,T+u-1,1,E);x[4]=E;x[6]=1;v[T]=nil;end;end;end;end;return U[m[w]],U[D[w]];
+
+== op 56-57 ==
+U[D[w]]();
+
+== op 59-59 ==
+U[Q[w]]=p(U[m[w]],D[w]);
+
+== op 58-59 ==
+if H then for T in i,H,nil do local x=H[T];if x then x[4]=x;x[5]=U[T];x[6]=5;H[T]=nil;end;end;end;if v then for T,x in i,v,nil do local u=x[5];if v then x=v[T];if x then local E,b=T+u-1,c(u);g(U,T,E,1,b);x[4]=b;x[6]=1;v[T]=nil;end;end;end;end;return;
+
+== op 63-64 ==
+w=if m[w]<U[Q[w]]then w else D[w];
+
+== op 63-64 ==
+N,K=(l(D[w],(I(l(TI,(I(p(TI,29),7))),536870911)))),Q[w]+1;for T=1,m[w],1 do N=I(l(N,(o(N,13))),536870911);N=l(N,(p(N,13)));N=I(l(N,(o(N,14))),536870911);Q[K]=l(Q[K],(I(p(N,0),127)));D[K]=l(D[K],(I(p(N,7),127)));m[K]=l(m[K],(I(p(N,14),127)));h[K]=l(h[K],(I(p(N,21),127)));K=K+1;end;h[w]=70;
+
+== op 62-62 ==
+U[D[w]](J[w],S[w]);
+
+== op 61-61 ==
+B,_,G,t=y[7],y[6],y[9],y[8];y=y[5];
+
+== op 60-61 ==
+U[D[w]]=l(U[m[w]],Q[w]);
+
+== op 0-255 ==
+w=w+1;
+

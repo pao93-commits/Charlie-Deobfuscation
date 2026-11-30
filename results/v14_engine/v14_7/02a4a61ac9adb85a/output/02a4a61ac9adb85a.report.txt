@@ -1,0 +1,10 @@
+== toolchain banner lines moved out of 02a4a61ac9adb85a.deobf.luau ==
+-- run status: script error: Script:3: attempt to index nil with number
+--   /home/z/my-project/engine_tests/batch/v147_02a4a61a/output/02a4a61ac9adb85a.deobf.luau.harness.luau:5480
+--   Script:3
+--   Script:3 function RZ
+--   Script:3 function G
+--   Script:3
+--   /home/z/my-project/engine_tests/batch/v147_02a4a61a/output/02a4a61ac9adb85a.deobf.luau.harness.luau:5485
+--   
+-- 2 statements recorded in 0.05s

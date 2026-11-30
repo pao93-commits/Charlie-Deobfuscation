@@ -1,0 +1,127 @@
+== toolchain banner lines moved out of 38f31a6f5b6bc6a5.deobf.luau ==
+-- source: 38f31a6f5b6bc6a5.lua
+-- NOTE: reconstructed from observed behaviour; branches that were not taken
+--       during the trace are missing and conditions are only noted in comments.
+-- run status: finished
+-- 618 statements recorded in 1.46s
+-- URLs requested:
+--   https://raw.githubusercontent.com/AhmadV99/Main/refs/heads/main/Library/Key%20System/Encrypted
+--   https://raw.githubusercontent.com/AhmadV99/Main/refs/heads/main/Library/Lib_5.5.0.lua
+--   https://raw.githubusercontent.com/AhmadV99/Main/main/Library/Example/FuncsV3
+-- remotes fired/invoked:
+--   RERegisterHit
+--   Remotes2.CommF_
+--   ReplicatedStorage.__ServerBrowser
+-- non-standard globals touched: _ENV, Discord
+-- [deobf] folded 10 repeated calls into 2 helper functions and 1 unrolled runs into loops
+-- [deobf] removed 56 lines of the obfuscator's environment/anti-tamper probes
+-- loadstring() of 794 bytes: " \n  function LPH_NO_VIRTUALIZE(f) return f end;\n  function LPH_JIT_MAX(f) return f end;\n  function LPH_JIT(f) return f end;\n\n  function LPH_ENCNUM(n, ...) return n end;\n  function LPH_ENCSTR(s, ...) r"
+	-- isfile("SpeedHubX/BloxFruit_V5.json") -> false
+		-- isfolder("SpeedHubX") -> false
+		-- [envlog] the statements above repeat forever (loop)
+			-- condition: v5.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v6.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v7.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v8.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v9.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v10.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v11.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v12.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v13.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v14.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v15.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v16.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v17.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v18.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v19.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v20.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v21.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v22.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v23.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v24.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v25.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v26.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v27.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v28.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v29.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v30.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v31.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v32.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v33.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v34.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v35.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v36.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v37.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v38.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v39.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v40.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v41.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v42.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v43.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v44.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v45.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v46.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v47.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v48.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v49.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v50.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v51.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v52.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v53.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v54.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v55.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v56.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v57.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v58.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v59.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v60.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v61.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v62.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v63.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v64.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v65.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v66.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v67.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v68.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v69.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v70.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v71.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v72.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v73.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v74.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v75.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v76.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v77.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v78.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v79.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v80.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v81.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v82.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v83.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v84.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v85.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v86.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v87.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v88.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v89.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v90.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v91.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v92.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v93.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v94.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v95.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v96.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v97.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v98.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v99.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v100.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v101.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v102.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v103.Count <= tonumber(arg37)  (assumed false)
+			-- condition: v104.Count <= tonumber(arg37)  (assumed false)
+	-- [envlog] error: LPH:3352: LPH:3335: Script:3: attempt to compare number <= userdata
+
+
+== toolchain banner lines moved out of 38f31a6f5b6bc6a5.devirt.luau ==
+-- Detected obfuscation: Luraph v15
+-- Local names are inferred from use (the original names are not in the bytecode)

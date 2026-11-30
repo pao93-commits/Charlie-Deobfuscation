@@ -1,0 +1,67 @@
+===== LOOP 1 =====
+--- L1 op 1:
+o,j,v=s[T],{...},a[T];F(j,1,o-1,v,r);r[v+o-1]=Z(d(o,...));
+--- L1 op 5:
+local d=T;if BI>=6 then if not(BI<7)then if BI~=8 then iI=s[d];T=Y[d]+1;break;else r[a[d]]=r[Y[d]]+s[d];end;end;elseif BI==5 then local cI,EI,YI=a[d],N(s[d],(I(N(X,(I(C(X,29),7))),536870911))),B[6];local aI=N(YI[cI],114921048);YI[cI]=aI;YI,cI=B[5],aI+1;aI=S(YI,cI);local tI,uI;if aI<128 then tI,uI=aI,cI+1;else local MI=S(YI,cI+1);if MI<128 then tI,uI=(aI-128)*128+MI,cI+2;else local TI=S(YI,cI+2);if TI<128 then tI,uI=aI-128+(MI-128)*128+TI*16384,cI+3;else local sI=S(YI,cI+3);tI,uI=(aI-128)*128+(MI-128)*16384+(TI-128)*2097152+sI%128+(sI-sI%128)*2097152,cI+4;end;end;end;aI,cI=EI*16843009,uI+tI;local MI=cI-tI%4;for tI=uI,MI-1,4 do x(YI,tI,(N(w(YI,tI),aI)));end;for aI=MI,cI-1,1 do U(YI,aI,(N(S(YI,aI),EI)));end;a[d]=120;s[d]=238;Y[d]=136;l[d]=6;else r[s[d]]=r[Y[d]]-t[d];end;T=d;
+--- L1 op 7:
+local d=T;if BI>=6 then if not(BI<7)then if BI~=8 then iI=s[d];T=Y[d]+1;break;else r[a[d]]=r[Y[d]]+s[d];end;end;elseif BI==5 then local cI,EI,YI=a[d],N(s[d],(I(N(X,(I(C(X,29),7))),536870911))),B[6];local aI=N(YI[cI],114921048);YI[cI]=aI;YI,cI=B[5],aI+1;aI=S(YI,cI);local tI,uI;if aI<128 then tI,uI=aI,cI+1;else local MI=S(YI,cI+1);if MI<128 then tI,uI=(aI-128)*128+MI,cI+2;else local TI=S(YI,cI+2);if TI<128 then tI,uI=aI-128+(MI-128)*128+TI*16384,cI+3;else local sI=S(YI,cI+3);tI,uI=(aI-128)*128+(MI-128)*16384+(TI-128)*2097152+sI%128+(sI-sI%128)*2097152,cI+4;end;end;end;aI,cI=EI*16843009,uI+tI;local MI=cI-tI%4;for tI=uI,MI-1,4 do x(YI,tI,(N(w(YI,tI),aI)));end;for aI=MI,cI-1,1 do U(YI,aI,(N(S(YI,aI),EI)));end;a[d]=120;s[d]=238;Y[d]=136;l[d]=6;else r[s[d]]=r[Y[d]]-t[d];end;T=d;
+--- L1 op 9:
+r[a[T]]=r[Y[T]];
+--- L1 op 28:
+j,o=(N(s[T],(I(N(X,(I(C(X,29),7))),536870911)))),a[T]+1;for d=1,Y[T],1 do j=I(N(j,(m(j,13))),536870911);j=N(j,(C(j,13)));j=I(N(j,(m(j,14))),536870911);a[o]=N(a[o],(I(C(j,0),127)));s[o]=N(s[o],(I(C(j,7),127)));Y[o]=N(Y[o],(I(C(j,14),127)));l[o]=N(l[o],(I(C(j,21),127)));o=o+1;end;l[T]=6;
+--- L1 op 36:
+o=s[T];r[o],r[o+1]=r[Y[T]],r[a[T]];
+--- L1 op 54:
+r[Y[T]]=a[T];
+--- L1 op 61:
+T=a[T];
+--- L1 op 67:
+local cI,EI,YI=a[T],N(s[T],(I(N(G,(I(C(G,29),7))),536870911))),B[6];local aI=N(YI[cI],114921048);YI[cI]=aI;cI,YI=B[5],aI+1;aI=S(cI,YI);local tI,uI;if aI<128 then tI,uI=aI,YI+1;else local MI=S(cI,YI+1);if MI<128 then tI,uI=(aI-128)*128+MI,YI+2;else local TI=S(cI,YI+2);if TI<128 then tI,uI=aI-128+(MI-128)*128+TI*16384,YI+3;else local sI=S(cI,YI+3);tI,uI=(aI-128)*128+(MI-128)*16384+(TI-128)*2097152+sI%128+(sI-sI%128)*2097152,YI+4;end;end;end;aI,YI=EI*16843009,uI+tI;local MI=YI-tI%4;for tI=uI,MI-1,4 do x(cI,tI,(N(w(cI,tI),aI)));end;for aI=MI,YI-1,1 do U(cI,aI,(N(S(cI,aI),EI)));end;a[T]=18;s[T]=48;Y[T]=103;l[T]=6;
+--- L1 op 69:
+T=r[a[T]];
+--- L1 op 76:
+o,j,v,L=Y[T],s[T],a[T],N(X,I(C(X,14),262143),(I(C(X,28),15)));V=v<16384 and 7 or(v<2097152 and 14 or 21);h,H=I(v,m(1,V)-1),C(v,V);a[T]=N(h,80,(I(L,127)));Y[T]=N(o,6,(I(C(L,14),127)));l[T]=N(H,55,(I(C(L,21),127)));s[T]=N(j,32,(I(C(L,7),127)));T=T-1;
+===== LOOP 2 =====
+--- L2 op 10:
+local M,A,q=a[T],N(Y[T],(I(N(G,(I(C(G,29),7))),536870911))),B[6];local d=N(q[M],114921048);q[M]=d;q,M=B[5],d+1;d=S(q,M);local BI,cI;if d<128 then BI,cI=d,M+1;else local EI=S(q,M+1);if EI<128 then BI,cI=(d-128)*128+EI,M+2;else local YI=S(q,M+2);if YI<128 then BI,cI=d-128+(EI-128)*128+YI*16384,M+3;else local aI=S(q,M+3);BI,cI=(d-128)*128+(EI-128)*16384+(YI-128)*2097152+aI%128+(aI-aI%128)*2097152,M+4;end;end;end;M,d=A*16843009,cI+BI;local EI=d-BI%4;for BI=cI,EI-1,4 do x(q,BI,(N(w(q,BI),M)));end;for M=EI,d-1,1 do U(q,M,(N(S(q,M),A)));end;a[T]=160;Y[T]=162;l[T]=70;s[T]=46;
+--- L2 op 20:
+T=l[T];
+--- L2 op 25:
+r[Y[T]]=a[T];
+--- L2 op 26:
+local M,A,q=a[T],N(Y[T],(I(N(X,(I(C(X,29),7))),536870911))),B[6];local d=N(q[M],114921048);q[M]=d;q,M=B[5],d+1;d=S(q,M);local BI,cI;if d<128 then BI,cI=d,M+1;else local EI=S(q,M+1);if EI<128 then BI,cI=(d-128)*128+EI,M+2;else local YI=S(q,M+2);if YI<128 then BI,cI=d-128+(EI-128)*128+YI*16384,M+3;else local aI=S(q,M+3);BI,cI=(d-128)*128+(EI-128)*16384+(YI-128)*2097152+aI%128+(aI-aI%128)*2097152,M+4;end;end;end;d,M=A*16843009,cI+BI;local EI=M-BI%4;for BI=cI,EI-1,4 do x(q,BI,(N(w(q,BI),d)));end;for d=EI,M-1,1 do U(q,d,(N(S(q,d),A)));end;a[T]=29;Y[T]=212;l[T]=120;s[T]=46;
+--- L2 op 43:
+j,o=(N(Y[T],(I(N(X,(I(C(X,29),7))),536870911)))),a[T]+1;for M=1,l[T],1 do j=I(N(j,(m(j,13))),536870911);j=N(j,(C(j,13)));j=I(N(j,(m(j,14))),536870911);a[o]=N(a[o],(I(C(j,0),127)));Y[o]=N(Y[o],(I(C(j,7),127)));l[o]=N(l[o],(I(C(j,14),127)));s[o]=N(s[o],(I(C(j,21),127)));o=o+1;end;s[T]=46;
+--- L2 op 45:
+r[a[T]]=r[Y[T]];
+--- L2 op 56:
+o=Y[T];r[o],r[o+1]=r[l[T]],r[a[T]];
+--- L2 op 61:
+T=r[Y[T]];
+--- L2 op 65:
+o,j,v,L=l[T],N(G,I(C(G,14),262143),(I(C(G,28),15))),a[T],Y[T];V=o<16384 and 7 or(o<2097152 and 14 or 21);h,H=C(o,V),I(o,m(1,V)-1);s[T]=N(h,111,(I(C(j,21),127)));l[T]=N(H,17,(I(C(j,14),127)));a[T]=N(v,13,(I(j,127)));Y[T]=N(L,87,(I(C(j,7),127)));T=T-1;
+--- L2 op 71:
+local M=T;if c>=73 then if c>=74 then if c~=75 then o=D[l[M]];r[a[M]]=o[5][o[4]][r[Y[M]]];else r[a[M]]=n(r[l[M]],u[M]);end;else r[Y[M]]=l;end;else if c==72 then r[Y[M]][r[a[M]]]=r[l[M]];else iI=Y[M];T=a[M]+1;break;end;end;T=M;
+===== LOOP 3 =====
+--- L3 op 9:
+r[l[T]]=r[a[T]];
+--- L3 op 19:
+local A,q,d=l[T],N(a[T],(I(N(G,(I(C(G,29),7))),536870911))),B[6];local BI=N(d[A],114921048);d[A]=BI;A,d=B[5],BI+1;BI=S(A,d);local cI,EI;if BI<128 then cI,EI=BI,d+1;else local YI=S(A,d+1);if YI<128 then cI,EI=(BI-128)*128+YI,d+2;else local aI=S(A,d+2);if aI<128 then cI,EI=BI-128+(YI-128)*128+aI*16384,d+3;else local tI=S(A,d+3);cI,EI=(BI-128)*128+(YI-128)*16384+(aI-128)*2097152+tI%128+(tI-tI%128)*2097152,d+4;end;end;end;d,BI=q*16843009,EI+cI;local YI=BI-cI%4;for cI=EI,YI-1,4 do x(A,cI,(N(w(A,cI),d)));end;for d=YI,BI-1,1 do U(A,d,(N(S(A,d),q)));end;l[T]=198;a[T]=1;Y[T]=38;s[T]=33;
+--- L3 op 20:
+T=if r[l[T]]<=a[T]then T else Y[T];
+--- L3 op 47:
+o,j,v,L=N(X,I(C(X,14),262143),(I(C(X,28),15))),l[T],Y[T],a[T];V=L<16384 and 7 or(L<2097152 and 14 or 21);h,H=C(L,V),I(L,m(1,V)-1);s[T]=N(h,10,(I(C(o,21),127)));a[T]=N(H,94,(I(C(o,7),127)));l[T]=N(j,17,(I(o,127)));Y[T]=N(v,14,(I(C(o,14),127)));T=T-1;
+--- L3 op 56:
+if c~=56 then M=b;b,o,j={[5]=M,[9]=P,[8]=y,[6]=k,[7]=J},a[T],f(_);j(W,r[o],r[o+1],r[o+2]);y,T=l[T],Y[T];else iI=a[T];T=l[T]+1;break;end;J=j;
+--- L3 op 73:
+T=r[Y[T]];
+--- L3 op 81:
+T=a[T];
+--- L3 op 120:
+o=l[T];r[o],r[o+1]=r[a[T]],r[Y[T]];
+--- L3 op 125:
+local M,A,q=l[T],N(a[T],(I(N(X,(I(C(X,29),7))),536870911))),B[6];local d=N(q[M],114921048);q[M]=d;M,q=B[5],d+1;d=S(M,q);local BI,cI;if d<128 then BI,cI=d,q+1;else local EI=S(M,q+1);if EI<128 then BI,cI=(d-128)*128+EI,q+2;else local YI=S(M,q+2);if YI<128 then BI,cI=d-128+(EI-128)*128+YI*16384,q+3;else local aI=S(M,q+3);BI,cI=(d-128)*128+(EI-128)*16384+(YI-128)*2097152+aI%128+(aI-aI%128)*2097152,q+4;end;end;end;q,d=A*16843009,cI+BI;local EI=d-BI%4;for BI=cI,EI-1,4 do x(M,BI,(N(w(M,BI),q)));end;for q=EI,d-1,1 do U(M,q,(N(S(M,q),A)));end;l[T]=69;a[T]=120;Y[T]=66;s[T]=33;
+--- L3 op 131:
+r[a[T]]=l[T];
+--- L3 op 135:
+j,o=(N(a[T],(I(N(G,(I(C(G,29),7))),536870911)))),l[T]+1;for M=1,Y[T],1 do j=I(N(j,(m(j,13))),536870911);j=N(j,(C(j,13)));j=I(N(j,(m(j,14))),536870911);l[o]=N(l[o],(I(C(j,0),127)));a[o]=N(a[o],(I(C(j,7),127)));Y[o]=N(Y[o],(I(C(j,14),127)));s[o]=N(s[o],(I(C(j,21),127)));o=o+1;end;s[T]=33;

@@ -1,0 +1,42 @@
+# v15.1 integrity report (regex rules R1-R8)
+
+| sample | family | size | entry | R1_nonblank | R2_syntax | R3_vm_structure | R4_no_banner | R5_no_header | R6_readable | R7_byte_exact | R8_vm_data | PASS |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 05db8e18a059 | B | 976364 | :Y7 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 0713517ceea0 | A | 422996 | :T_ | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 096b0f995b3b | A | 377412 | :lG | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 0999fbc75b1c | A | 452267 | :ec | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 18749b1de831 | B | 136665 | :Cv | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 1964c013e8b8 | A | 391887 | :ln | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 1d0d48c80737 | B | 82531 | :A_ | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 27265606a2a9 | A | 413064 | :W4 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 2b6993f90c51 | A | 407813 | :CO | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 2ecc918cd22e | B | 475071 | :t8 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 37f7e23e817c | A | 455844 | :xD | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 3c57657ec985 | A | 569450 | :it | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 3fd063ac1980 | A | 474198 | :yH | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 401bb41dfedc | A | 490985 | :PU | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 43101dbbd9a4 | A | 426041 | :CX | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 462e8267c47e | A | 470624 | :Eu | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 48ece34e87ec | A | 595496 | :v8 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 5b4cb6e5ae01 | A | 388194 | :y7 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 636e9eb9f83c | A | 575552 | :fc | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 7f29143776c0 | B | 65064 | :_Z | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 80fd044294d9 | A | 495392 | :ZN | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 875437da738c | A | 465373 | :mT | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 8db93a7a3493 | A | 376701 | :vT | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| 8f45a198f6cf | A | 427404 | :Cz | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| a99a4c060256 | A | 513552 | :G4 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| ab2f2217356d | B | 129277 | :TS | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| b8cd2028e7ac | A | 483490 | :kz | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| bb7014851d64 | A | 203005 | :ei | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| bd3cbff0c26c | B | 169426 | :to | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| bffcf8b3e446 | A | 415021 | :yb | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| ce01c82aa099 | A | 393015 | :xh | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| d032e5f27043 | B | 417229 | :EQ | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| d7aaca75785d | B | 466682 | :l4 | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| eb1b5fff08f1 | A | 374978 | :VU | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| f016d28cd1d3 | A | 430267 | :sV | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+| f45a938a61dc | A | 480002 | :Jb | OK | OK | OK | OK | OK | OK | OK | n/a | PASS |
+
+RESULT: 36/36 samples pass all applicable rules

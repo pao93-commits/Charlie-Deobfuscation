@@ -1,0 +1,79 @@
+05428ed688449c08 -- devirtualization status report
+===================================================
+
+DELIVERABLES
+------------
+* 05428ed688449c08.chunk_233884_617826606.luau -- the byte-exact
+  LPH-deobfuscated VM payload chunk (233,884 B, loadstring len verified).
+* 05428ed688449c08.deobf.luau -- the behaviour-reconstructed payload
+  program (Roblox loader with the Path2D curve anti-tamper PC-R01),
+  comment-free per the quality bar; run records below.
+* The previous .devirt placeholder (a 604-byte stub whose body was a single
+  `error("devirt: storing a non-empty VM table into a register (at 2:5639)")`
+  plus comment banners) is REMOVED -- toolchain error() placeholders are
+  forbidden in deliverables.
+
+DEVIRT STATUS (this round's engine progress)
+--------------------------------------------
+1. Engine patch shipped: symbolic-key stores into dump tables now EMIT the
+   store and mark the table polluted instead of aborting the whole lift
+   (deobf-engine/obfuscators/luraph_v15/devirt.py, the LTable store/read
+   paths).  The lift now proceeds past the state that produced the old
+   placeholder.
+2. The full live-fetch pipeline was driven end-to-end on the inner
+   standalone (work/v150/0542_standalone/, the chunk rebuilt with the
+   bytecode vararg literalized): deob.py --obfuscator luraph_v15 ran three
+   devirt rounds, decoded 356 constants LIVE through the harness serve
+   protocol, and converged (0 new requests in round 3).
+3. The walk's fallback lowering (DEVIRT_LIFT_LIMIT=9000) yields 6 functions,
+   17 unlifted blocks -- the VM's bootstrap machine (pcs 0-51: the stdlib
+   binding handlers v8(table.create,...), the executor-compatibility
+   checks with warn("JNKIE: Executor compatibility check failed (PC-E01)"),
+   the env-init bindings attachment=task/flag=attachment.cancel/v18=
+   Instance/v19=loadstring) plus the payload's own closures (fn, fn2 with
+   the ESP logic: Instance.new("Part")/Attachment/CFrame tracer setup).
+4. Remaining blockers to a full clean lift, all inside the walk's bounded
+   fallback rendering:
+   a. the fallback machine `local n = 68; while n <= 103 do ...` holds only
+      12 visited VM states (the walk's budget frontier): the outer
+      bootstrap chain (entry 68 = the env-init bindings, then n=195 past
+      the guard = boundary) plus a disconnected component (pcs 0-51, the
+      stdlib-binding handlers) with no incoming edge -- the nested-VM
+      handoff (the machine-table store, state 135:1163) is the missing
+      edge and is one of the lifter's Unsupported classes;
+   b. the payload's own closures (fn, fn2) carry their own state machines
+      whose merges use cross-leaf `n20 = n20 or 11` completions (the
+      within-leaf split-andor pairing IS handled by
+      scripts/deflatten_v15.py; the cross-leaf pairing is not);
+   c. 17 `error("devirt: unexplored successor ...")` boundary markers mark
+      the walk budget's frontier (135:403 = the payload dispatch head).
+
+   scripts/deflatten_v15.py now supports: guard machines
+   (`while VAR <= K do` with transitions past K routing to the exit),
+   boundary-marker lowering (documented returns), within-leaf split-andor
+   pairing, no-incoming-edge entry selection, disconnected-component
+   emission (each recovered region structured as its own do-block), spin
+   states, machine exits with post-machine tails, and per-machine
+   luau-ast verification with revert.
+
+NEXT STEPS (engine campaign)
+----------------------------
+* raise DEVIRT_LIFT_LIMIT for this sample's walk (the unbounded walk
+  produced a >400k-block CFG -- needs the budget raised moderately plus
+  the region-merge completion), and
+* teach the fallback's region stitching: the walk's entry state must be
+  the VM's true first pc, and the reachable regions must be joined before
+  the structurer runs.
+The deflattener (scripts/deflatten_v15.py) is ready for the output the
+moment the fallback regions stitch: it inverts guard machines
+(`while VAR <= K do`), lowers boundary markers to documented returns, and
+pairs split-andor writes.
+
+DEOBF RUN RECORD (moved out of the artifact per the quality bar)
+----------------------------------------------------------------
+run status: script error: [string "Luraph"]:1: attempt to get length of a
+number value (harness.lua:5337) -- 50 statements recorded in 2.28s.  The
+error is the harness's own post-run bookkeeping, not payload logic.
+Known limitation: branches the trace did not take are absent; the
+task.spawn bodies are empty stubs (their execution was not recorded
+before the run ended).  The Path2D probes are reproduced verbatim.

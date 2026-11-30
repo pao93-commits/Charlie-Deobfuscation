@@ -1,0 +1,20 @@
+
+[*] obfuscator: Luraph v14.9 (detected, 1.00)
+[!] v14.x mapper found dispatch code but no closure makers; devirtualization capture may be incomplete
+[*] tracing /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_e462eaaccbac09b0/e462eaaccbac09b0.lua (run 1)...
+[*] the script never finished; re-running with a spin watchdog
+[*] script loadstring'd 1 new VM chunk(s); instrumenting and re-running
+[*] tracing /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_e462eaaccbac09b0/e462eaaccbac09b0.lua (run 2)...
+[*] constants decoded on request: calls=0 decoded=0 in 0.0s, 0 buffer patches
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_e462eaaccbac09b0/output/e462eaaccbac09b0.deobf.luau
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_e462eaaccbac09b0/output/e462eaaccbac09b0.protos.json
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_e462eaaccbac09b0/output/e462eaaccbac09b0.chunk_73772_229333021.luau
+/home/z/my-project/Charlie-Deobfuscation/deobf-engine/ir.py:182: SyntaxWarning: invalid escape sequence '\%'
+  return '"%s"' % "".join(chr(c) if 32 <= c < 127 and c not in (34, 92) else "\%d" % c for c in v)
+[*] devirt round 1: 0 functions (0 walked), 0 unlifted blocks, 0 new constant requests (0.6s)
+[*] devirtualizing (round 1)...
+[*]   0 functions, 0 unlifted blocks, 0 unstructured jumps, 0 new constant requests (0.0s)
+[!] v14.x lifter captured no liftable VM functions; falling back to the behavior trace
+[*] run status: script error: Script:3: Luraph decompression error: nil (does your environment support load/loadstring?)
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_e462eaaccbac09b0/output/e462eaaccbac09b0.loadstring_recovered.lua
+[*] using intercepted loadstring payload as recovery output (73772 bytes, chunk 73772_229333021)

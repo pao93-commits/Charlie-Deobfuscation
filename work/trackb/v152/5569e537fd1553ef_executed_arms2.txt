@@ -1,0 +1,73 @@
+===== LOOP 1 (tf) =====
+--- L1 op 1:
+Q=j[W];r[Q],r[Q+1]=r[p[W]],r[Y[W]];
+--- L1 op 7:
+W=r[Y[W]];
+--- L1 op 24:
+Q,k,J,L=Y[W],g(X,s(F(X,14),262143),(s(F(X,28),15))),j[W],p[W];V=J<16384 and 7 or(J<2097152 and 14 or 21);x,d=F(J,V),s(J,H(1,V)-1);Y[W]=g(Q,79,(s(F(k,14),127)));j[W]=g(d,39,(s(k,127)));p[W]=g(L,58,(s(F(k,7),127)));I[W]=g(x,24,(s(F(k,21),127)));W=W-1;
+--- L1 op 26:
+local UF,lF,zF=j[W],g(p[W],(s(g(X,(s(F(X,29),7))),536870911))),E[7];local wF=g(zF[UF],372537178);zF[UF]=wF;UF,zF=E[6],wF+1;wF=D(UF,zF);local _F,hF;if wF<128 then _F,hF=wF,zF+1;else local jF=D(UF,zF+1);if jF<128 then _F,hF=(wF-128)*128+jF,zF+2;else local pF=D(UF,zF+2);if pF<128 then _F,hF=(wF-128)*128+(jF-128)*16384+pF,zF+3;else local EF=D(UF,zF+3);_F,hF=(wF-128)*128+(jF-128)*2097152+(pF-128)+EF%128*16384+(EF-EF%128)*2097152,zF+4;end;end;end;zF,wF=lF*16843009,hF+_F;local jF=wF-_F%4;for _F=hF,jF-1,4 do R(UF,_F,(g(o(UF,_F),zF)));end;for zF=jF,wF-1,1 do N(UF,zF,(g(D(UF,zF),lF)));end;j[W]=60;p[W]=15;Y[W]=184;I[W]=23;
+--- L1 op 27:
+Q,k=j[W],p[W];J={n=k-Q+1};n(r,Q,k,1,J);r[Y[W]]=J;
+--- L1 op 30:
+local UF=W;if IF~=31 then TF=p[UF];W=Y[UF]+1;break;else r[p[UF]][r[j[UF]]]=r[Y[UF]];end;W=UF;
+--- L1 op 56:
+r[p[W]]=r[j[W]];
+--- L1 op 59:
+W=j[W];
+--- L1 op 65:
+local UF,lF,zF=j[W],g(p[W],(s(g(S,(s(F(S,29),7))),536870911))),E[7];local wF=g(zF[UF],372537178);zF[UF]=wF;UF,zF=E[6],wF+1;wF=D(UF,zF);local _F,hF;if wF<128 then _F,hF=wF,zF+1;else local jF=D(UF,zF+1);if jF<128 then _F,hF=(wF-128)*128+jF,zF+2;else local pF=D(UF,zF+2);if pF<128 then _F,hF=(wF-128)*128+(jF-128)*16384+pF,zF+3;else local EF=D(UF,zF+3);_F,hF=(wF-128)*128+(jF-128)*2097152+(pF-128)+EF%128*16384+(EF-EF%128)*2097152,zF+4;end;end;end;wF,zF=lF*16843009,hF+_F;local jF=zF-_F%4;for _F=hF,jF-1,4 do R(UF,_F,(g(o(UF,_F),wF)));end;for wF=jF,zF-1,1 do N(UF,wF,(g(D(UF,wF),lF)));end;j[W]=85;p[W]=111;Y[W]=137;I[W]=23;
+--- L1 op 73:
+Q,k,J=j[W],{...},Y[W];n(k,1,Q-1,J,r);r[J+Q-1]=m(B(Q,...));
+--- L1 op 77:
+r[Y[W]]=p[W];
+===== LOOP 2 (tf) =====
+--- L2 op 0:
+Q=j[W];r[Q],r[Q+1]=r[p[W]],r[Y[W]];
+--- L2 op 3:
+r[p[W]]=Y[W];
+--- L2 op 4:
+W=r[p[W]];
+--- L2 op 15:
+k,Q=(g(Y[W],(s(g(X,(s(F(X,29),7))),536870911)))),j[W]+1;for l=1,p[W],1 do k=s(g(k,(H(k,13))),536870911);k=g(k,(F(k,13)));k=s(g(k,(H(k,14))),536870911);j[Q]=g(j[Q],(s(F(k,0),127)));Y[Q]=g(Y[Q],(s(F(k,7),127)));p[Q]=g(p[Q],(s(F(k,14),127)));I[Q]=g(I[Q],(s(F(k,21),127)));Q=Q+1;end;I[W]=49;
+--- L2 op 29:
+Q,k,J,L=j[W],p[W],Y[W],g(X,s(F(X,14),262143),(s(F(X,28),15)));V=J<16384 and 7 or(J<2097152 and 14 or 21);x,d=s(J,H(1,V)-1),F(J,V);j[W]=g(Q,17,(s(L,127)));p[W]=g(k,44,(s(F(L,14),127)));Y[W]=g(x,25,(s(F(L,7),127)));I[W]=g(d,37,(s(F(L,21),127)));W=W-1;
+--- L2 op 36:
+local _=W;if l<37 then if l>=34 then if l<35 then r[p[_]]=j[_]+r[Y[_]];elseif l~=36 then r[p[_]]=I;else local A,e,B=j[_],g(Y[_],(s(g(S,(s(F(S,29),7))),536870911))),E[7];local IF=g(B[A],372537178);B[A]=IF;A,B=E[6],IF+1;IF=D(A,B);local UF,lF;if IF<128 then UF,lF=IF,B+1;else local zF=D(A,B+1);if zF<128 then UF,lF=(IF-128)*128+zF,B+2;else local wF=D(A,B+2);if wF<128 then UF,lF=(IF-128)*128+(zF-128)*16384+wF,B+3;else local _F=D(A,B+3);UF,lF=(IF-128)*128+(zF-128)*2097152+(wF-128)+_F%128*16384+(_F-_F%128)*2097152,B+4;end;end;end;IF,B=e*16843009,lF+UF;local zF=B-UF%4;for UF=lF,zF-1,4 do R(A,UF,(g(o(A,UF),IF)));end;for IF=zF,B-1,1 do N(A,IF,(g(D(A,IF),e)));end;j[_]=98;Y[_]=174;p[_]=24;I[_]=49;end;elseif l==33 then r[Y[_]]=r[p[_]]>j[_];else r[Y[_]]();end;elseif l>=40 then if l>=41 then if l==42 then r[Y[_]]=M(r[p[_]],r[j[_]]);else r[Y[_]]=r[p[_]][j[_]];end;else r[j[_]]=r[p[_]]-w[_];end;elseif l>=38 then if l~=39 then r[j[_]]=r[Y[_]]*p[_];else TF=p[_];W=j[_]+1;break;end;else r[j[_]]=r[Y[_]]~=p[_];end;W=_;
+--- L2 op 39:
+local _=W;if l<37 then if l>=34 then if l<35 then r[p[_]]=j[_]+r[Y[_]];elseif l~=36 then r[p[_]]=I;else local A,e,B=j[_],g(Y[_],(s(g(S,(s(F(S,29),7))),536870911))),E[7];local IF=g(B[A],372537178);B[A]=IF;A,B=E[6],IF+1;IF=D(A,B);local UF,lF;if IF<128 then UF,lF=IF,B+1;else local zF=D(A,B+1);if zF<128 then UF,lF=(IF-128)*128+zF,B+2;else local wF=D(A,B+2);if wF<128 then UF,lF=(IF-128)*128+(zF-128)*16384+wF,B+3;else local _F=D(A,B+3);UF,lF=(IF-128)*128+(zF-128)*2097152+(wF-128)+_F%128*16384+(_F-_F%128)*2097152,B+4;end;end;end;IF,B=e*16843009,lF+UF;local zF=B-UF%4;for UF=lF,zF-1,4 do R(A,UF,(g(o(A,UF),IF)));end;for IF=zF,B-1,1 do N(A,IF,(g(D(A,IF),e)));end;j[_]=98;Y[_]=174;p[_]=24;I[_]=49;end;elseif l==33 then r[Y[_]]=r[p[_]]>j[_];else r[Y[_]]();end;elseif l>=40 then if l>=41 then if l==42 then r[Y[_]]=M(r[p[_]],r[j[_]]);else r[Y[_]]=r[p[_]][j[_]];end;else r[j[_]]=r[p[_]]-w[_];end;elseif l>=38 then if l~=39 then r[j[_]]=r[Y[_]]*p[_];else TF=p[_];W=j[_]+1;break;end;else r[j[_]]=r[Y[_]]~=p[_];end;W=_;
+--- L2 op 45:
+r[Y[W]]=r[p[W]];
+--- L2 op 59:
+W=p[W];
+--- L2 op 65:
+local _,A,e=j[W],g(Y[W],(s(g(X,(s(F(X,29),7))),536870911))),E[7];local B=g(e[_],372537178);e[_]=B;_,e=E[6],B+1;B=D(_,e);local IF,UF;if B<128 then IF,UF=B,e+1;else local lF=D(_,e+1);if lF<128 then IF,UF=(B-128)*128+lF,e+2;else local zF=D(_,e+2);if zF<128 then IF,UF=(B-128)*128+(lF-128)*16384+zF,e+3;else local wF=D(_,e+3);IF,UF=(B-128)*128+(lF-128)*2097152+(zF-128)+wF%128*16384+(wF-wF%128)*2097152,e+4;end;end;end;e,B=A*16843009,UF+IF;local lF=B-IF%4;for IF=UF,lF-1,4 do R(_,IF,(g(o(_,IF),e)));end;for e=lF,B-1,1 do N(_,e,(g(D(_,e),A)));end;j[W]=26;Y[W]=32;p[W]=73;I[W]=49;
+===== LOOP 3 (tf) =====
+--- L3 op 3:
+r[j[W]]=Y[W];
+--- L3 op 20:
+r[j[W]]=r[Y[W]][h[W]];
+--- L3 op 31:
+Q,k,J,L=j[W],Y[W],p[W],g(S,s(F(S,14),262143),(s(F(S,28),15)));V=k<16384 and 7 or(k<2097152 and 14 or 21);x,d=s(k,H(1,V)-1),F(k,V);j[W]=g(Q,105,(s(L,127)));Y[W]=g(x,23,(s(F(L,14),127)));I[W]=g(d,11,(s(F(L,21),127)));p[W]=g(J,6,(s(F(L,7),127)));W=W-1;
+--- L3 op 35:
+r[Y[W]]=task;
+--- L3 op 40:
+r[p[W]]=g(w[W],z[W]);
+--- L3 op 47:
+W=if r[Y[W]]<=j[W]then W else p[W];
+--- L3 op 66:
+local A,e,B=j[W],Y[W],E[7];local u=g(B[A],372537178);B[A]=u;B,A=E[6],u+1;u=D(B,A);local K,IF;if u<128 then K,IF=u,A+1;else local UF=D(B,A+1);if UF<128 then K,IF=(u-128)*128+UF,A+2;else local lF=D(B,A+2);if lF<128 then K,IF=(u-128)*128+(UF-128)*16384+lF,A+3;else local zF=D(B,A+3);K,IF=(u-128)*128+(UF-128)*2097152+(lF-128)+zF%128*16384+(zF-zF%128)*2097152,A+4;end;end;end;A,u=e*16843009,IF+K;local UF=u-K%4;for K=IF,UF-1,4 do R(B,K,(g(o(B,K),A)));end;for A=UF,u-1,1 do N(B,A,(g(D(B,A),e)));end;j[W]=123;Y[W]=33;p[W]=207;I[W]=90;
+--- L3 op 77:
+Q=j[W];r[Q],r[Q+1]=r[p[W]],r[Y[W]];
+--- L3 op 100:
+Q,k,J,L=p[W],j[W],g(S,s(F(S,14),262143),(s(F(S,28),15))),Y[W];V=L<2097152 and 7 or 14;x,d=F(L,V),s(L,H(1,V)-1);p[W]=g(Q,86,(s(F(J,7),127)));Y[W]=g(d,82,(s(F(J,14),127)));j[W]=g(k,90,(s(J,127)));I[W]=g(x,71,(s(F(J,21),127)));W=W-1;
+--- L3 op 128:
+T[w[W]]=z[W];
+--- L3 op 131:
+W=if l==132 then if r[Y[W]]~=p[W]then j[W]else W else j[W];
+--- L3 op 133:
+W=r[p[W]];
+--- L3 op 140:
+k,Q=Y[W],j[W]+1;for E=1,p[W],1 do k=s(g(k,(H(k,13))),536870911);k=g(k,(F(k,13)));k=s(g(k,(H(k,14))),536870911);j[Q]=g(j[Q],(s(F(k,0),127)));p[Q]=g(p[Q],(s(F(k,7),127)));Y[Q]=g(Y[Q],(s(F(k,14),127)));I[Q]=g(I[Q],(s(F(k,21),127)));Q=Q+1;end;I[W]=90;
+--- L3 op 155:
+r[Y[W]]=r[p[W]];

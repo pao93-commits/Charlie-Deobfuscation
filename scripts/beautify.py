@@ -13,14 +13,17 @@ import re
 import subprocess
 import sys
 
-AST = '/home/z/my-project/Charlie-Deobfuscation/bin/luau-ast'
+import os as _os
+AST = _os.environ.get('LUAU_AST') or '/home/z/my-project/Charlie-Deobfuscation/bin/luau-ast'
 
 
 def ast_json(path):
-    p = subprocess.run([AST, path], capture_output=True, text=True, timeout=60)
+    p = subprocess.run([AST, path], capture_output=True, timeout=600)
     if p.returncode != 0:
-        raise RuntimeError('luau-ast failed: ' + p.stderr[:300])
-    return json.loads(p.stdout)['root']
+        raise RuntimeError('luau-ast failed: ' + p.stderr.decode('utf8', 'replace')[:300])
+    # the AST JSON may echo raw payload bytes (invalid UTF-8); decode losslessly
+    out = p.stdout.decode('utf8', 'surrogateescape')
+    return json.loads(out)['root']
 
 
 def loc_span(loc):
@@ -152,12 +155,32 @@ def beautify(src, tab='    '):
     return out
 
 
+def neutralize_goto(src):
+    """bin/luau-ast's build does not parse goto/::label:: statements. For the
+    LOCATION pass only, blank them to spaces (length-preserving) so the AST
+    parse succeeds; the beautified OUTPUT still contains the original goto
+    text because beautify() inserts whitespace into the original source."""
+    out = list(src)
+    import re as _re
+    for m in _re.finditer(r'::\s*\w+\s*::\s*;?|\bgoto\b\s+\w+\s*;?', src):
+        for k in range(m.start(), m.end()):
+            out[k] = ' '
+    return ''.join(out)
+
+
 def main():
     inp, outp = sys.argv[1], sys.argv[2]
-    src = open(inp).read()
-    open('/tmp/_beautify_input.luau', 'w').write(src)
+    # binary-safe + raw-byte tolerant: deob chunks may carry non-UTF8 bytes
+    # (surrogateescape); goto/::label:: neutralized for the AST location pass
+    src = open(inp, "rb").read().decode("utf8", "surrogateescape")
+    if "::" in src or "goto" in src:
+        open('/tmp/_beautify_input.luau', 'w', encoding='utf8',
+             errors="surrogateescape").write(neutralize_goto(src))
+    else:
+        open('/tmp/_beautify_input.luau', 'w', encoding='utf8',
+             errors="surrogateescape").write(src)
     res = beautify(src)
-    open(outp, 'w').write(res)
+    open(outp, 'w', encoding='utf8', errors="surrogateescape").write(res)
     print('beautified %s -> %s (%d -> %d bytes)' % (inp, outp, len(src), len(res)))
 
 

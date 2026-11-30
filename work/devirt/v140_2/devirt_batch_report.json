@@ -1,0 +1,71 @@
+{
+ "total": 11,
+ "pass": 1,
+ "results": [
+  {
+   "stem": "27bcbdabad710bca",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "36243ccee994307c",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "3a4a0bdf21fe12a0",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "5db38ab0b45524a3",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "6e2efd1af81e205e",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "9ecabc12f9737771",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "ac32944701213c0b",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "c9b317c1f9531fa4",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "d871ce7efa584d31",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "e3b153c2c0450fa4",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "f46662c77bbbb5cf",
+   "vm_bytes": 50944,
+   "chunk_bytes": 449207,
+   "n_closures": 1,
+   "keys_idx": 36,
+   "closures_shape_ok": true,
+   "closure_bytes": 965,
+   "devirt": "work/devirt/v140_2/f46662c77bbbb5cf_devirt.lua",
+   "devirt_bytes": 1825,
+   "syntax": "OK",
+   "strict": "STRICT-PASS (clean)",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 0,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 1,
+   "verdict": "DEVIRT-PASS"
+  }
+ ]
+}

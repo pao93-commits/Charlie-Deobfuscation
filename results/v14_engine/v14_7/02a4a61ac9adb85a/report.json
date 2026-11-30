@@ -1,0 +1,23 @@
+{
+ "sample": "samples/v14_7/02a4a61ac9adb85a.lua",
+ "stem": "02a4a61ac9adb85a",
+ "engine_seconds": 0.9,
+ "run_status": "script error: Script:3: attempt to index nil with number",
+ "result_kind": "trace",
+ "artifacts": {
+  "/home/z/my-project/engine_tests/batch/v147_02a4a61a/output/02a4a61ac9adb85a.deobf.luau": {
+   "class": "trace",
+   "bytes": 617
+  }
+ },
+ "intermediates": {},
+ "rules": {
+  "files": [
+   "/home/z/my-project/engine_tests/batch/v147_02a4a61a/output/02a4a61ac9adb85a.deobf.luau"
+  ],
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "ok": true
+}

@@ -1,0 +1,817 @@
+{
+ "total": 82,
+ "pass": 23,
+ "results": [
+  {
+   "stem": "0cf49b3ab6ad0641",
+   "vm_bytes": 851730,
+   "chunk_bytes": 853566,
+   "n_closures": 2,
+   "keys_idx": 31,
+   "closures_shape_ok": true,
+   "closure_bytes": 1280,
+   "devirt": "work/devirt/v142/0cf49b3ab6ad0641_devirt.lua",
+   "devirt_bytes": 3106,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 2,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "0f0748cfd049890c",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "0f423fe550af31f8",
+   "vm_bytes": 334519,
+   "chunk_bytes": 336344,
+   "n_closures": 2,
+   "keys_idx": 28,
+   "closures_shape_ok": true,
+   "closure_bytes": 1281,
+   "devirt": "work/devirt/v142/0f423fe550af31f8_devirt.lua",
+   "devirt_bytes": 3106,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 2,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "0f4558c872d0504a",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "0f811e93a3a2f92f",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "137ad9892532b9f2",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "16fb667644e9d803",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "180e038755da88b1",
+   "vm_bytes": 677710,
+   "chunk_bytes": 679978,
+   "n_closures": 3,
+   "keys_idx": 28,
+   "closures_shape_ok": true,
+   "closure_bytes": 1738,
+   "devirt": "work/devirt/v142/180e038755da88b1_devirt.lua",
+   "devirt_bytes": 4092,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 3,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "1be38ff426d06883",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "232829286997a5e3",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "24e32818f7ade863",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "24f9a73ad32883c6",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "26a45d68c836d134",
+   "vm_bytes": 34547,
+   "chunk_bytes": 382803,
+   "n_closures": 4,
+   "keys_idx": null,
+   "closures_shape_ok": true,
+   "closure_bytes": 571,
+   "devirt": "work/devirt/v142/26a45d68c836d134_devirt.lua",
+   "devirt_bytes": 1680,
+   "syntax": "OK",
+   "strict": "STRICT-PASS (clean)",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 0,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 4,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "28430d0c0338b71f",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "2963f6a3d41521cc",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "2a1bf6ab892ea9e5",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "2a7cf28f22134810",
+   "vm_bytes": 334519,
+   "chunk_bytes": 336344,
+   "n_closures": 2,
+   "keys_idx": 28,
+   "closures_shape_ok": true,
+   "closure_bytes": 1281,
+   "devirt": "work/devirt/v142/2a7cf28f22134810_devirt.lua",
+   "devirt_bytes": 3106,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 2,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "2c3b0567b41a96f8",
+   "vm_bytes": 65075,
+   "chunk_bytes": 516411,
+   "n_closures": 5,
+   "keys_idx": null,
+   "closures_shape_ok": true,
+   "closure_bytes": 7840,
+   "devirt": "work/devirt/v142/2c3b0567b41a96f8_devirt.lua",
+   "devirt_bytes": 9396,
+   "syntax": "OK",
+   "strict": "STRICT-PASS (clean)",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 0,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 5,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "32e79985c55d0300",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "39c9150511b4e573",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "3c059e325611617f",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "3ca3d2c503d10f02",
+   "vm_bytes": 1406400,
+   "chunk_bytes": 1408155,
+   "n_closures": 2,
+   "keys_idx": 24,
+   "closures_shape_ok": true,
+   "closure_bytes": 1279,
+   "devirt": "work/devirt/v142/3ca3d2c503d10f02_devirt.lua",
+   "devirt_bytes": 3106,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 2,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "40c7ba049b75c658",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "428e23c97dd59f90",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "441f50c5a538da09",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "464f8f08caf5ac80",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "466f0217f4296d89",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "48e8d3d2e1e56820",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "4bbe25eca5425cd1",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "4c7383b88f2f6edc",
+   "vm_bytes": 393545,
+   "chunk_bytes": 402502,
+   "n_closures": 1,
+   "keys_idx": 32,
+   "closures_shape_ok": true,
+   "closure_bytes": 8390,
+   "devirt": "work/devirt/v142/4c7383b88f2f6edc_devirt.lua",
+   "devirt_bytes": 16393,
+   "syntax": "OK",
+   "strict": "STRICT-PASS (clean)",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 0,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 1,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "4fcf8284d9bbb84e",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "4ffa4f8ec64f3fc9",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "518a82bb885f8d24",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "553d89f095320115",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "5881851c8d808a02",
+   "vm_bytes": 233638,
+   "chunk_bytes": 235460,
+   "n_closures": 1,
+   "keys_idx": null,
+   "closures_shape_ok": true,
+   "closure_bytes": 1212,
+   "devirt": "work/devirt/v142/5881851c8d808a02_devirt.lua",
+   "devirt_bytes": 1749,
+   "syntax": "OK",
+   "strict": "STRICT-PASS (clean)",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 0,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 1,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "5ba12e0a787206df",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "5d73786bf53f1c03",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "634bbccfba681144",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "63ee4a11558557a9",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "671d668162ff9a10",
+   "vm_bytes": 48419,
+   "chunk_bytes": 306191,
+   "n_closures": 2,
+   "keys_idx": 33,
+   "closures_shape_ok": true,
+   "closure_bytes": 1282,
+   "devirt": "work/devirt/v142/671d668162ff9a10_devirt.lua",
+   "devirt_bytes": 3105,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 2,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "69dbd7b691cfe911",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "69dca1c447ad54b0",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "700668423073ddd4",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "71d3f23bd4b61705",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "73f630db58cabd2c",
+   "vm_bytes": 244052,
+   "chunk_bytes": 245862,
+   "n_closures": 2,
+   "keys_idx": 30,
+   "closures_shape_ok": true,
+   "closure_bytes": 1281,
+   "devirt": "work/devirt/v142/73f630db58cabd2c_devirt.lua",
+   "devirt_bytes": 3106,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 2,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "7deab2e7e078b253",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "7f0b2af1368463b3",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "81bb96be68f9d507",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "841b4b82b2276b2f",
+   "vm_bytes": 271695,
+   "chunk_bytes": 273552,
+   "n_closures": 2,
+   "keys_idx": 32,
+   "closures_shape_ok": true,
+   "closure_bytes": 1283,
+   "devirt": "work/devirt/v142/841b4b82b2276b2f_devirt.lua",
+   "devirt_bytes": 3105,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 2,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "849c3601d6c105ba",
+   "vm_bytes": 743418,
+   "chunk_bytes": 745211,
+   "n_closures": 2,
+   "keys_idx": 27,
+   "closures_shape_ok": true,
+   "closure_bytes": 1280,
+   "devirt": "work/devirt/v142/849c3601d6c105ba_devirt.lua",
+   "devirt_bytes": 3106,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 2,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "881f1dad31afe01a",
+   "vm_bytes": 666365,
+   "chunk_bytes": 667497,
+   "n_closures": 1,
+   "keys_idx": null,
+   "closures_shape_ok": true,
+   "closure_bytes": 498,
+   "devirt": "work/devirt/v142/881f1dad31afe01a_devirt.lua",
+   "devirt_bytes": 1272,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S6_vm_dispatch",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 0,
+    "S6_vm_dispatch": 1,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 1,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "8c5d7ad82514c79c",
+   "vm_bytes": 577046,
+   "chunk_bytes": 592903,
+   "n_closures": 19,
+   "keys_idx": 33,
+   "closures_shape_ok": true,
+   "closure_bytes": 15274,
+   "devirt": "work/devirt/v142/8c5d7ad82514c79c_devirt.lua",
+   "devirt_bytes": 27135,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const+S6_vm_dispatch",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 1,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 19,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "9434ade763e86312",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "9a009a69d9fd3471",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "9a014b0f5f13c4b3",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "9b059c120e5b84b4",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "9de7324aaaa5a3aa",
+   "vm_bytes": 1646365,
+   "chunk_bytes": 1648217,
+   "n_closures": 2,
+   "keys_idx": 33,
+   "closures_shape_ok": true,
+   "closure_bytes": 1281,
+   "devirt": "work/devirt/v142/9de7324aaaa5a3aa_devirt.lua",
+   "devirt_bytes": 3106,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 2,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "a0fbf7254ceec946",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "a19f68c693abf801",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "a2399a3dc04c948e",
+   "vm_bytes": 46282,
+   "chunk_bytes": 327747,
+   "n_closures": 2,
+   "keys_idx": 34,
+   "closures_shape_ok": true,
+   "closure_bytes": 1283,
+   "devirt": "work/devirt/v142/a2399a3dc04c948e_devirt.lua",
+   "devirt_bytes": 3105,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 2,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "a5bad91e99d99cb6",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "a73afe314f44b9a4",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "a7da01abfb34838e",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "ab74f4bd4e1f5671",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "aef0e120046922d9",
+   "vm_bytes": 46510,
+   "chunk_bytes": 1062030,
+   "n_closures": 14,
+   "keys_idx": 35,
+   "closures_shape_ok": true,
+   "closure_bytes": 45195,
+   "devirt": "work/devirt/v142/aef0e120046922d9_devirt.lua",
+   "devirt_bytes": 74897,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 3,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 14,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "b0ec400de37b57c1",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "ba716d0e30284f1a",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "bc916ee009f01f83",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "bdbd8cdacaa0469d",
+   "vm_bytes": 602295,
+   "chunk_bytes": 603058,
+   "n_closures": 1,
+   "keys_idx": 35,
+   "closures_shape_ok": true,
+   "closure_bytes": 165,
+   "devirt": "work/devirt/v142/bdbd8cdacaa0469d_devirt.lua",
+   "devirt_bytes": 707,
+   "syntax": "OK",
+   "strict": "STRICT-PASS (clean)",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 0,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 1,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "c00241e71cb43c08",
+   "vm_bytes": 574825,
+   "chunk_bytes": 681630,
+   "n_closures": 9,
+   "keys_idx": 31,
+   "closures_shape_ok": true,
+   "closure_bytes": 106259,
+   "devirt": "work/devirt/v142/c00241e71cb43c08_devirt.lua",
+   "devirt_bytes": 180675,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 9,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "c152860fe4893d97",
+   "vm_bytes": 301054,
+   "chunk_bytes": 302149,
+   "n_closures": 1,
+   "keys_idx": 38,
+   "closures_shape_ok": true,
+   "closure_bytes": 525,
+   "devirt": "work/devirt/v142/c152860fe4893d97_devirt.lua",
+   "devirt_bytes": 1248,
+   "syntax": "OK",
+   "strict": "STRICT-PASS (clean)",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 0,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 1,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "c234ea9eb68e7ae9",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "c4e3750023c61036",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "d13faef641cb2ccb",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "dc73ef586c0f227a",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "eae960d5aba9b0f2",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "ed644d9c2c351d45",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "f408e686e31565df",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "f575d284fdc46854",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "f84140d80810ad0f",
+   "vm_bytes": 567909,
+   "chunk_bytes": 569732,
+   "n_closures": 2,
+   "keys_idx": 34,
+   "closures_shape_ok": true,
+   "closure_bytes": 1280,
+   "devirt": "work/devirt/v142/f84140d80810ad0f_devirt.lua",
+   "devirt_bytes": 3106,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 0,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 2,
+   "verdict": "DEVIRT-PASS"
+  },
+  {
+   "stem": "fb54fd7b9a2e6557",
+   "verdict": "SKIP:no-closures-table"
+  },
+  {
+   "stem": "fc10129c5fd7e085",
+   "vm_bytes": 382544,
+   "chunk_bytes": 385530,
+   "n_closures": 6,
+   "keys_idx": 27,
+   "closures_shape_ok": true,
+   "closure_bytes": 2450,
+   "devirt": "work/devirt/v142/fc10129c5fd7e085_devirt.lua",
+   "devirt_bytes": 5266,
+   "syntax": "OK",
+   "strict": "STRICT-PASS:S5_opaque_const+S6_vm_dispatch",
+   "strict_detail": {
+    "S1_state_machine": 0,
+    "S2_memo_cache": 0,
+    "S3_escaped_ascii": 0,
+    "S4_single_letter": 0,
+    "S5_opaque_const": 1,
+    "S6_vm_dispatch": 1,
+    "S7_key_table": 0,
+    "S8_vm_only_real_code": 0
+   },
+   "progs_in_output": 6,
+   "verdict": "DEVIRT-PASS"
+  }
+ ]
+}

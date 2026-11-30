@@ -1,0 +1,583 @@
+{
+ "sample": "v150_b88d27811c408631",
+ "chunk": "/home/z/my-project/Charlie-Deobfuscation/work/zain20m/deob_out/v150_b88d27811c408631_deob_chunk.lua",
+ "chunk_bytes": 264213,
+ "census": {
+  "total": 284,
+  "numfun": 6,
+  "namefun": 183,
+  "vals": 95
+ },
+ "classes": {
+  "VALUE_global": 63,
+  "SMALL": 99,
+  "VALUE_string": 7,
+  "VM_HANDLER": 85,
+  "VALUE_other": 21,
+  "VALUE_table": 3,
+  "DECOY": 2,
+  "NESTED_VM": 3,
+  "VALUE_longstring": 1
+ },
+ "entries": [
+  {
+   "kind": "num",
+   "key": "65",
+   "class": "DECOY",
+   "features": {
+    "len": 224,
+    "dispatch": 0,
+    "cmps": 1,
+    "slots": 8,
+    "lcg": 2,
+    "instr": 0,
+    "apis": [],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "62",
+   "class": "NESTED_VM",
+   "features": {
+    "len": 15519,
+    "dispatch": 0,
+    "cmps": 46,
+    "slots": 46,
+    "lcg": 0,
+    "instr": 134,
+    "apis": [],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "5",
+   "class": "NESTED_VM",
+   "features": {
+    "len": 10859,
+    "dispatch": 0,
+    "cmps": 31,
+    "slots": 57,
+    "lcg": 0,
+    "instr": 111,
+    "apis": [],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "27",
+   "class": "NESTED_VM",
+   "features": {
+    "len": 35003,
+    "dispatch": 0,
+    "cmps": 116,
+    "slots": 119,
+    "lcg": 0,
+    "instr": 30,
+    "apis": [],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "106",
+   "class": "DECOY",
+   "features": {
+    "len": 2241,
+    "dispatch": 0,
+    "cmps": 8,
+    "slots": 124,
+    "lcg": 30,
+    "instr": 0,
+    "apis": [],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  }
+ ],
+ "value_entries": [
+  {
+   "kind": "num",
+   "key": "105",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "yQ",
+   "value_kind": "string"
+  },
+  {
+   "kind": "num",
+   "key": "54",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "53",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "42",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "66",
+   "value_kind": "other"
+  },
+  {
+   "kind": "name",
+   "key": "OQ",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "11",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "1",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "88",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "96",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "8",
+   "value_kind": "other"
+  },
+  {
+   "kind": "name",
+   "key": "rb",
+   "value_kind": "string"
+  },
+  {
+   "kind": "num",
+   "key": "56",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "89",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "19",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "102",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "30",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "39",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "45",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "117",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "71",
+   "value_kind": "other"
+  },
+  {
+   "kind": "name",
+   "key": "mb",
+   "value_kind": "string"
+  },
+  {
+   "kind": "num",
+   "key": "80",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "79",
+   "value_kind": "other"
+  },
+  {
+   "kind": "name",
+   "key": "Hb",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "28",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "22",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "125",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "55",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "75",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "32",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "T",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "99",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "108",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "Yb",
+   "value_kind": "string"
+  },
+  {
+   "kind": "num",
+   "key": "6",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "w",
+   "value_kind": "table"
+  },
+  {
+   "kind": "name",
+   "key": "Sv",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "91",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "101",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "57",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "85",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "48",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "83",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "2",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "50",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "46",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "26",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "120",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "0",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "49",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "121",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "68",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "119",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "87",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "3",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "40",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "78",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "63",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "60",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "107",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "90",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "103",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "17",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "16",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "69",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "111",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "20",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "126",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "Ub",
+   "value_kind": "string"
+  },
+  {
+   "kind": "num",
+   "key": "61",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "18",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "92",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "52",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "115",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "110",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "127",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "74",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "122",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "33",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "13",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "73",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "47",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "12",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "123",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "29",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "95",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "Nv",
+   "value_kind": "string"
+  },
+  {
+   "kind": "num",
+   "key": "98",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "4",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "86",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "jQ",
+   "value_kind": "longstring"
+  },
+  {
+   "kind": "name",
+   "key": "uv",
+   "value_kind": "string"
+  },
+  {
+   "kind": "num",
+   "key": "100",
+   "value_kind": "other"
+  }
+ ],
+ "string_pool": "/home/z/my-project/Charlie-Deobfuscation/work/zain20m/devirt/v150_b88d27811c408631_strings.txt",
+ "string_pool_unique": 170
+}

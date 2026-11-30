@@ -1,0 +1,19 @@
+v15.1 boot (653ab10 template = the run-1 config that reached 1.22M calls): 2153b779fa7a87f2
+rc=-1 elapsed=585s
+loadstrings: ['[runner] loadstring#1 type=string len=280360 name==sample ok=true', '[runner] loadstring#2 type=string len=97174 name=Luraph ok=true']
+vm finished: NOT REACHED
+TOTAL heartbeats=1
+  [vm] TOTAL #1000000 t=5120.3 HOT: 60=231988 85=148574 79=54798 74=54798 48=9693 78=56 
+last 12 lines:
+  [vmr] 71 #4 -> table,nil
+  [vmr] T #4 -> nil,nil
+  [vm] TOTAL #1000000 t=5120.3 HOT: 60=231988 85=148574 79=54798 74=54798 48=9693 78=56 
+  [vmr] h #2 -> buffer,nil
+  [vm] 89 #1 t=5120.4 args=nil,nil total=1224405
+  [vmr] 89 #1 -> string,nil
+  [vm] 100 #1 t=5120.4 args=string,string total=1224407
+  [vm] 115 #1 t=5120.4 args=string,nil total=1224409
+  [runner] loadstring#2 type=string len=97174 name=Luraph ok=true
+  [runner] src#2 head: return setmetatable({p=function(r,i,g,T,u,z,X,P)if u<=66 then if u<=65 then local S=r[72](P,2+z);return not(128>S)and 115 or 36,X,g,z,T,S;else return
+  [runner] src#2 tail:  S,I=128*(i-128),z-128;local z=16384*P+(I+S);return 15,3+X,z,P,u,l;elseif a<=58 then local z=r[72](o,X);return not(z<128)and 53 or 88,X,i,P,u,z;else 
+  @LOADSTRING_SRC@2@97174@return setmetatable({p=function(r,i,g,T,u,z,X,P)if u<=66 then if u<=65 then local S=r[72](P,2+z);return not(128>S)and 115 or 36,X,g,z,T,S;else 

@@ -1,0 +1,58 @@
+v152_1da214294f01db61 -- devirtualization report (2026-12-01 update)
+====================================================================
+
+STATUS: the captured chunk (96417B, byte-exact, loadstring len verified)
+holds 240 entries with ZERO direct program closures; the program executes
+in a TWO-LAYER VM and BOTH layers are now decoded end-to-end.
+
+LAYER MAP (fully reverse-engineered this round, all trace-verified):
+* OUTER VM = the familyA k-state machine (while E do if k<=14 then ...):
+  reads the VM data buffer (136000B) varint-style, k = the opcode state.
+  Captured 37314 outer steps: boot states (nil/206/132), the af-handler
+  phase (k=198: 25323 steps = the program's constant-init ops; k=585:
+  4137 steps), then the anti-tamper junk storm (the 277M-call class,
+  unrunnable under any sandbox -- 20-second rule applies to the DECODE,
+  which completes fast; boot-ok=true <1s).
+* NESTED VM = entry [12] (36274B, Z=171, 8886 instruction slots) = a
+  decryption subroutine the outer VM calls mid-boot.  Its COMPLETE
+  execution = 91 fetches (one call, returns normally via the op-27
+  call-return): string-decode toggles, register shuffling, ONE bulk
+  rolling-key decryption of instruction slots 18..8816 (8799 slots),
+  then return.  The remaining 8795 slots = decoy padding, never fetched.
+
+NESTED-VM DECODE MODEL (cracked + verified 1:1 against recorded events):
+* bulk (op 68/18/72): seed M = bxor(x[J], band(bxor(T, band(rshift(T,29),
+  7)), 0x1FFFFFFF)); per slot M' = band(bxor(M, lshift(M,13)), 0x1FFFFFFF);
+  M = bxor(M, rshift(M,13)); M = band(bxor(M, lshift(M,14)), 0x1FFFFFFF);
+  u ^= (M>>21)&127, o ^= M&127, x ^= (M>>7)&127, _ ^= (M>>14)&127.
+  REPLAYED 8799/8799 EXACT.
+* lazy (op 28/65): per-slot decode with the T-derived key, verified.
+* string decoders (op 6/9/25) mutate N[6] (the string descriptor table),
+  NOT the instruction arrays (proved by 0/91-mismatch full-trace replay).
+* ops >= 76 = ONE Q-load class (range dispatch -- the 'garbage' high op
+  values in the array are legitimate LOADK instructions).
+* ops 53/67 = +1 trampoline jumps (trace-verified 5/5); op-27 break =
+  the call-return mechanism.
+
+ARTIFACTS (all committed):
+* work/zain20m/runs/cap1da2_args/  full-state captures (PD arrays + Q pool
+  + DQ decode events + DT keys + DF executed fetches + SD string records
+  + OS outer-step trace + bulk pre-state M/pre-values)
+* work/zain20m/devirt/v152_1da214294f01db61_devirt.lua = the nested-VM
+  layer's complete lifted execution (45 lines, bin/luau-ast SYNTAX-OK,
+  zero comments, renameable locals, real helper identities)
+* scripts/nestedvm_{dump,sim,emit,lift,ship}.py = the engine
+
+OUTER-VM OPCODE SET = COMPLETE (8 handlers = the whole opcode set):
+m/Q/nf/Zf/Gf/Hf/Wf/af.  The nf handler = the instruction decoder
+(16267 calls captured); the af handler = the executor whose sub-opcode
+IS the state value (E == k): k=198's body = a numeric FOR-loop STEP
+(F[2] += z; compare F[5]/F[3]; continue k=10 / exit k=18) -- the 25323
+k=198 steps = the program's REAL init loop running to completion, NOT a
+decoy.  The "277M-call junk storm" = this loop's body work (shim-slowed).
+All handler calls + returned state tuples captured (32657 records,
+work/zain20m/runs/cap1da2_oh/).
+
+NEXT (final stage): transcribe the 8 handler bodies to structured Luau
+over the captured state trace -- the program = ~16267 instructions of 8
+op types, fully traced.  The nested-VM layer = DONE (this deliverable).

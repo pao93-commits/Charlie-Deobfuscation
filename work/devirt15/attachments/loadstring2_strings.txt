@@ -1,0 +1,37 @@
+# program string pool extracted from samples/attachments/loadstring2.txt
+# 35 unique natural-text strings
+11	number
+10	Vector3
+6	TopSpeed
+5	BasePart
+5	Grounded
+4	function
+4	StickMinRatio
+4	Heading
+3	SteerDegreesPerSecond
+3	HighSpeedSteerScale
+3	HumanoidRootPart
+2	Humanoid
+2	Handbrake
+2	Override
+2	TravelDirection
+1	VirtualInputManager
+1	VirtualUser
+1	thread
+1	Texture
+1	NoClip
+1	Kraken
+1	Drilla
+1	RaceMount
+1	Hitbox
+1	RaceBots
+1	AirSeconds
+1	Launched
+1	HandbrakeSteerScale
+1	abandoned stuck task 
+1	Turned off
+1	Yielding to 
+1	FlySpeed
+1	then return nil;elseif F[l]then return nil;end;F[l]=true;local f=rawget(l,
+1	);if typeof(f)==
+1	)or nil;if type(q)==

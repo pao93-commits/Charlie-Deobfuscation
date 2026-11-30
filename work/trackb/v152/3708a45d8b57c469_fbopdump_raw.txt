@@ -1,0 +1,1212 @@
+TAILSHAPE B
+VMT-OK entry=OB type=function
+VM-FINISHED(noargs) ok=true ret_type=function
+BOOT-OK: entry call completed (vm finished)
+__PB 1 2 22 1
+R{n=0}
+__PB 2 3 55 1
+R{n=0|r16=t1}
+__PB 3 4 55 1
+R{n=0|r16=t1}
+__PB 4 5 32 1
+R{n=0|r16=t1}
+__PB 5 6 54 1
+R{n=0|r16=t1}
+__PB 6 6 32 1
+R{n=0|r16=t1}
+__PB 7 7 21 1
+R{n=0|r16=t1}
+__PB 8 8 54 1
+R{n=0|r16=t1}
+__PB 9 8 55 1
+R{n=0|r16=t1}
+__PB 10 9 9 1
+R{n=0|r16=t1}
+__PB 11 10 55 1
+R{n=0|r16=t1}
+__PB 12 11 32 1
+R{n=0|r16=t1}
+__PB 13 12 21 1
+R{n=0|r16=t1}
+__PB 14 13 32 1
+R{n=0|r16=t1}
+__PB 15 14 21 1
+R{n=0|r16=t1}
+__PB 16 15 31 1
+R{n=0|r16=t1}
+__PB 17 16 71 1
+R{n=0|r16=t1|r107=10344}
+__PB 18 10369 44 1
+R{n=0|r16=t1|r107=10344}
+__PB 19 10345 32 1
+R{n=0|r16=t1|r107=10344}
+__PB 20 10346 32 1
+R{n=0|r16=t1|r107=10344}
+__PB 21 10347 32 1
+R{n=0|r16=t1|r107=10344}
+__PB 22 10348 55 1
+R{n=0|r16=t1|r107=10344}
+__PB 23 10349 55 1
+R{n=0|r16=t1|r107=10344}
+__PB 24 10350 55 1
+R{n=0|r16=t1|r107=10344}
+__PB 25 10351 55 1
+R{n=0|r16=t1|r107=10344}
+__PB 26 10352 32 1
+R{n=0|r16=t1|r107=10344}
+__PB 27 10353 54 1
+R{n=0|r16=t1|r107=10344}
+__PB 28 10353 32 1
+R{n=0|r16=t1|r107=10344}
+__PB 29 10354 9 1
+R{n=0|r16=t1|r107=10344}
+__PB 30 10355 32 1
+R{n=0|r16=t1|r107=10344}
+__PB 31 10356 54 1
+R{n=0|r16=t1|r107=10344}
+__PB 32 10356 32 1
+R{n=0|r16=t1|r107=10344}
+__PB 33 10357 31 1
+R{n=0|r16=t1|r107=10344}
+__PB 34 10358 71 1
+R{n=0|r16=t1|r107=10387}
+__PB 35 10369 44 1
+R{n=0|r16=t1|r107=10387}
+__PB 36 10388 32 1
+R{n=0|r16=t1|r107=10387}
+__PB 37 10389 54 1
+R{n=0|r16=t1|r107=10387}
+__PB 38 10389 32 1
+R{n=0|r16=t1|r107=10387}
+__PB 39 10390 54 1
+R{n=0|r16=t1|r107=10387}
+__PB 40 10390 55 1
+R{n=0|r16=t1|r107=10387}
+__PB 41 10391 32 1
+R{n=0|r16=t1|r107=10387}
+__PB 42 10392 21 1
+R{n=0|r16=t1|r107=10387}
+__PB 43 10393 21 1
+R{n=0|r16=t1|r107=10387}
+__PB 44 10394 32 1
+R{n=0|r16=t1|r107=10387}
+__PB 45 10395 21 1
+R{n=0|r16=t1|r107=10387}
+__PB 46 10396 31 1
+R{n=0|r16=t1|r107=10387}
+__PB 47 10397 71 1
+R{n=0|r16=t1|r107=10369}
+__PB 48 10369 44 1
+R{n=0|r16=t1|r107=10369}
+__PB 49 10370 55 1
+R{n=0|r16=t1|r107=10369}
+__PB 50 10371 32 1
+R{n=0|r16=t1|r107=10369}
+__PB 51 10372 21 1
+R{n=0|r16=t1|r107=10369}
+__PB 52 10373 9 1
+R{n=0|r16=t1|r107=10369}
+__PB 53 10374 54 1
+R{n=0|r16=t1|r107=10369}
+__PB 54 10374 32 1
+R{n=0|r16=t1|r107=10369}
+__PB 55 10375 32 1
+R{n=0|r16=t1|r107=10369}
+__PB 56 10376 9 1
+R{n=0|r16=t1|r107=10369}
+__PB 57 10377 55 1
+R{n=0|r16=t1|r107=10369}
+__PB 58 10378 54 1
+R{n=0|r16=t1|r107=10369}
+__PB 59 10378 55 1
+R{n=0|r16=t1|r107=10369}
+__PB 60 10379 21 1
+R{n=0|r16=t1|r107=10369}
+__PB 61 10380 32 1
+R{n=0|r16=t1|r107=10369}
+__PB 62 10381 32 1
+R{n=0|r16=t1|r107=10369}
+__PB 63 10382 31 1
+R{n=0|r16=t1|r107=10369}
+__PB 64 10383 71 1
+R{n=0|r16=t1|r107=10397}
+__PB 65 10369 44 1
+R{n=0|r16=t1|r107=10397}
+__PB 66 10398 9 1
+R{n=0|r16=t1|r107=10397}
+__PB 67 10399 55 1
+R{n=0|r16=t1|r107=10397}
+__PB 68 10400 54 1
+R{n=0|r16=t1|r107=10397}
+__PB 69 10400 55 1
+R{n=0|r16=t1|r107=10397}
+__PB 70 10401 55 1
+R{n=0|r16=t1|r107=10397}
+__PB 71 10402 55 1
+R{n=0|r16=t1|r107=10397}
+__PB 72 10403 54 1
+R{n=0|r16=t1|r107=10397}
+__PB 73 10403 73 1
+R{n=0|r16=t1|r107=10397}
+__PB 74 10404 31 1
+R{n=0|r16=t1|r87=t2|r107=10397}
+__PB 75 10405 53 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=10397}
+__PB 76 10406 31 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=10397}
+__PB 77 10407 71 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 78 10369 44 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 79 6926 32 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 80 6927 54 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 81 6927 55 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 82 6928 55 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 83 6929 21 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 84 6930 55 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 85 6931 9 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 86 6932 21 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 87 6933 21 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 88 6934 32 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 89 6935 9 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 90 6936 54 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 91 6936 49 1
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 92 9938 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 93 9939 27 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 94 9940 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 95 9941 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 96 9942 90 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 97 9943 78 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 98 9943 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 99 9944 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 100 9945 78 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 101 9945 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 102 9946 27 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 103 9947 16 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=6925}
+__PB 104 9948 34 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 105 1 45 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 106 10001 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 107 10002 78 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 108 10002 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 109 10003 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 110 10004 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 111 10005 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 112 10006 78 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 113 10006 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 114 10007 27 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 115 10008 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 116 10009 27 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 117 10010 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 118 10011 16 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=10000}
+__PB 119 10012 34 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 120 1 45 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 121 1028 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 122 1029 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 123 1030 27 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 124 1031 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 125 1032 27 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 126 1033 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 127 1034 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 128 1035 78 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 129 1035 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 130 1036 27 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 131 1037 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 132 1038 78 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 133 1038 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 134 1039 16 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=1027}
+__PB 135 1040 34 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 136 1 45 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 137 83 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 138 84 90 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 139 85 90 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 140 86 27 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 141 87 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 142 88 90 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 143 89 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 144 90 90 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 145 91 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 146 92 27 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 147 93 75 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 148 94 78 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 149 94 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 150 95 90 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 151 96 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 152 97 16 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=82}
+__PB 153 98 34 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 154 1 45 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 155 9124 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 156 9125 90 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 157 9126 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 158 9127 78 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 159 9127 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 160 9128 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 161 9129 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 162 9130 27 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 163 9131 84 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 164 9132 78 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 165 9132 11 2
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 166 9469 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 167 9470 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 168 9471 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 169 9472 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 170 9473 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 171 9474 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 172 9475 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 173 9476 37 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 174 9477 37 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 175 9478 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 176 9479 37 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 177 9480 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 178 9481 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 179 9482 37 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 180 9483 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 181 9484 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 182 9485 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 183 9486 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 184 9487 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 185 9488 142 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=9123}
+__PB 186 9489 56 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1017}
+__PB 187 10408 104 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1017}
+__PB 188 1018 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1017}
+__PB 189 1019 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1017}
+__PB 190 1020 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1017}
+__PB 191 1021 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1017}
+__PB 192 1022 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1017}
+__PB 193 1023 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1017}
+__PB 194 1024 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1017}
+__PB 195 1025 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1017}
+__PB 196 1026 142 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1017}
+__PB 197 1027 56 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 198 10408 104 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 199 1158 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 200 1159 9 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 201 1159 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 202 1160 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 203 1161 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 204 1162 37 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 205 1163 37 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 206 1164 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 207 1165 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 208 1166 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 209 1167 123 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 210 1168 146 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 211 9040 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 212 9041 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 213 9042 12 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 214 9043 146 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 215 9044 56 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 216 7636 142 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=1157}
+__PB 217 7637 56 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=2620}
+__PB 218 10408 104 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=2620}
+__PB 219 2621 146 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=2620}
+__PB 220 2622 56 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=2620}
+__PB 221 3722 142 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=2620}
+__PB 222 3723 56 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=4028}
+__PB 223 10408 104 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=4028}
+__PB 224 4029 71 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=4028}
+__PB 225 4030 146 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=4028}
+__PB 226 2093 146 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=4028}
+__PB 227 3707 146 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=4028}
+__PB 228 3708 56 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=4028}
+__PB 229 1628 142 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=4028}
+__PB 230 1629 56 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=3169}
+__PB 231 10408 104 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=3169}
+__PB 232 3170 146 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=3169}
+__PB 233 2143 146 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=3169}
+__PB 234 2144 56 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=3169}
+__PB 235 2172 142 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=3169}
+__PB 236 2173 56 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=2131}
+__PB 237 10408 104 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=2131}
+__PB 238 2132 150 3
+R{n=0|r16=t1|r70=179|r87=t2|r107=2131}
+__PB 239 2133 53 3
+R{n=1|r1=243065913|r16=t1|r70=179|r87=t2|r107=2131}
+__PB 240 2134 131 3
+R{n=1|r1=243065913|r16=t1|r70=179|r87=t2|r107=2131}
+__PB 241 2135 135 3
+R{n=1|r1=243065913|r16=t1|r70=179|r87=t2|r107=2131}
+PROG-RUN ok=false err=[string "deob_deferred"]:101: attempt to index nil with 'cancel'
+== POSTSTOP opdump ==
+__OP 1 2 G=22 (number) V=1 (number) P=0 (number) T=16 (number) Z=s4:char (string) S=nil (ERR) F=s3:>I4 (string) u=s11:NextInteger (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 3 G=55 (number) V=123 (number) P=97 (number) T=29 (number) Z=s14:NextUnitVector (string) S=s12:nfdnormalize (string) F=s6:offset (string) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 4 G=55 (number) V=58 (number) P=99 (number) T=29 (number) Z=s14:NextUnitVector (string) S=875836468 (number) F=982429961 (number) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 5 G=32 (number) V=101 (number) P=96 (number) T=0 (number) Z=nil (ERR) S=255 (number) F=2282255546 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6 G=32 (number) V=96 (number) P=66 (number) T=0 (number) Z=nil (ERR) S=s6:create (string) F=255 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6 G=32 (number) V=96 (number) P=66 (number) T=0 (number) Z=nil (ERR) S=s6:create (string) F=255 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 7 G=0 (number) V=10 (number) P=246 (number) T=29 (number) Z=s14:NextUnitVector (string) S=s6:gmatch (string) F=s3:Dot (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 8 G=55 (number) V=15 (number) P=102 (number) T=65 (number) Z=s26:GetTangentOnCurveArcLength (string) S=s4:Ceil (string) F=182988734 (number) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 8 G=55 (number) V=15 (number) P=102 (number) T=65 (number) Z=s26:GetTangentOnCurveArcLength (string) S=s4:Ceil (string) F=182988734 (number) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9 G=0 (number) V=191 (number) P=59 (number) T=186 (number) Z=nil (ERR) S=true (boolean) F=2080645416 (number) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10 G=55 (number) V=108 (number) P=104 (number) T=63 (number) Z=s5:Frame (string) S=s3:[C] (string) F=s4:Name (string) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 11 G=32 (number) V=106 (number) P=69 (number) T=0 (number) Z=nil (ERR) S=0 (number) F=s4:Enum (string) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 12 G=0 (number) V=10 (number) P=246 (number) T=29 (number) Z=s14:NextUnitVector (string) S=s6:gmatch (string) F=s3:Dot (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 13 G=32 (number) V=108 (number) P=33 (number) T=0 (number) Z=nil (ERR) S=s3:Min (string) F=s4:Name (string) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 14 G=0 (number) V=10 (number) P=246 (number) T=29 (number) Z=s14:NextUnitVector (string) S=s6:gmatch (string) F=s3:Dot (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 15 G=31 (number) V=10344 (number) P=107 (number) T=0 (number) Z=nil (ERR) S=false (boolean) F=nil (ERR) u=0.3057246900556575 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 16 G=71 (number) V=10368 (number) P=0 (number) T=0 (number) Z=nil (ERR) S=nil (ERR) F=nil (ERR) u=s1:f (string) Y=nil (skip) J=nil (skip) __REG=t1 (table)
+__OP 1 10369 G=44 (number) V=0 (number) P=107 (number) T=0 (number) Z=nil (ERR) S=false (boolean) F=nil (ERR) u=2012711750 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10345 G=32 (number) V=82 (number) P=38 (number) T=0 (number) Z=nil (ERR) S=s3:len (string) F=s8:EnumType (string) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10346 G=32 (number) V=109 (number) P=120 (number) T=0 (number) Z=nil (ERR) S=4 (number) F=58585670 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10347 G=32 (number) V=85 (number) P=54 (number) T=0 (number) Z=nil (ERR) S=s6:string (string) F=1448498774 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10348 G=55 (number) V=47 (number) P=111 (number) T=50 (number) Z=s5:Scale (string) S=s4:Unit (string) F=s10:GetService (string) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10349 G=55 (number) V=63 (number) P=113 (number) T=88 (number) Z=2012711986 (number) S=487094721 (number) F=s5:Frame (string) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10350 G=55 (number) V=27 (number) P=115 (number) T=117 (number) Z=s11:GetChildren (string) S=s3:IsA (string) F=s2:<f (string) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10351 G=55 (number) V=87 (number) P=117 (number) T=39 (number) Z=s10:RunService (string) S=s11:GetChildren (string) F=s7:Destroy (string) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10352 G=32 (number) V=76 (number) P=31 (number) T=0 (number) Z=nil (ERR) S=0.3057246900556575 (number) F=nil (ERR) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10353 G=32 (number) V=119 (number) P=28 (number) T=0 (number) Z=nil (ERR) S=s5:slnaf (string) F=4 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10353 G=32 (number) V=119 (number) P=28 (number) T=0 (number) Z=nil (ERR) S=s5:slnaf (string) F=4 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10354 G=0 (number) V=191 (number) P=59 (number) T=186 (number) Z=nil (ERR) S=true (boolean) F=2080645416 (number) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10355 G=32 (number) V=88 (number) P=11 (number) T=0 (number) Z=nil (ERR) S=nil (ERR) F=2012711986 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10356 G=32 (number) V=120 (number) P=4 (number) T=0 (number) Z=nil (ERR) S=2731440238 (number) F=4 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10356 G=32 (number) V=120 (number) P=4 (number) T=0 (number) Z=nil (ERR) S=2731440238 (number) F=4 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10357 G=31 (number) V=10387 (number) P=107 (number) T=0 (number) Z=nil (ERR) S=false (boolean) F=nil (ERR) u=0.3057246900556575 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10358 G=71 (number) V=10368 (number) P=0 (number) T=0 (number) Z=nil (ERR) S=nil (ERR) F=nil (ERR) u=s1:f (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10369 G=44 (number) V=0 (number) P=107 (number) T=0 (number) Z=nil (ERR) S=false (boolean) F=nil (ERR) u=2012711750 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10388 G=32 (number) V=9 (number) P=34 (number) T=0 (number) Z=nil (ERR) S=s3:new (string) F=403207354 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10389 G=32 (number) V=89 (number) P=30 (number) T=0 (number) Z=nil (ERR) S=-1 (number) F=742044560 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10389 G=32 (number) V=89 (number) P=30 (number) T=0 (number) Z=nil (ERR) S=-1 (number) F=742044560 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10390 G=55 (number) V=11 (number) P=92 (number) T=91 (number) Z=4294967296 (number) S=s23:The metatable is locked (string) F=nil (ERR) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10390 G=55 (number) V=11 (number) P=92 (number) T=91 (number) Z=4294967296 (number) S=s23:The metatable is locked (string) F=nil (ERR) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10391 G=32 (number) V=94 (number) P=78 (number) T=0 (number) Z=nil (ERR) S=2139062143 (number) F=2022542150 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10392 G=0 (number) V=10 (number) P=246 (number) T=29 (number) Z=s14:NextUnitVector (string) S=s6:gmatch (string) F=s3:Dot (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10393 G=0 (number) V=10 (number) P=246 (number) T=29 (number) Z=s14:NextUnitVector (string) S=s6:gmatch (string) F=s3:Dot (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10394 G=32 (number) V=73 (number) P=61 (number) T=0 (number) Z=nil (ERR) S=3713870199 (number) F=s7:__index (string) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10395 G=0 (number) V=10 (number) P=246 (number) T=29 (number) Z=s14:NextUnitVector (string) S=s6:gmatch (string) F=s3:Dot (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10396 G=31 (number) V=10369 (number) P=107 (number) T=0 (number) Z=nil (ERR) S=false (boolean) F=nil (ERR) u=0.3057246900556575 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10397 G=71 (number) V=10368 (number) P=0 (number) T=0 (number) Z=nil (ERR) S=nil (ERR) F=nil (ERR) u=s1:f (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10369 G=44 (number) V=0 (number) P=107 (number) T=0 (number) Z=nil (ERR) S=false (boolean) F=nil (ERR) u=2012711750 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10370 G=55 (number) V=46 (number) P=77 (number) T=33 (number) Z=s3:Min (string) S=s1:X (string) F=s4:byte (string) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10371 G=32 (number) V=66 (number) P=44 (number) T=0 (number) Z=nil (ERR) S=2012711750 (number) F=s6:create (string) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10372 G=0 (number) V=10 (number) P=246 (number) T=29 (number) Z=s14:NextUnitVector (string) S=s6:gmatch (string) F=s3:Dot (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10373 G=0 (number) V=191 (number) P=59 (number) T=186 (number) Z=nil (ERR) S=true (boolean) F=2080645416 (number) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10374 G=32 (number) V=121 (number) P=11 (number) T=0 (number) Z=nil (ERR) S=nil (ERR) F=s9:FromValue (string) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10374 G=32 (number) V=121 (number) P=11 (number) T=0 (number) Z=nil (ERR) S=nil (ERR) F=s9:FromValue (string) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10375 G=32 (number) V=65 (number) P=40 (number) T=0 (number) Z=nil (ERR) S=s6:vector (string) F=s26:GetTangentOnCurveArcLength (string) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10376 G=0 (number) V=191 (number) P=59 (number) T=186 (number) Z=nil (ERR) S=true (boolean) F=2080645416 (number) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10377 G=55 (number) V=22 (number) P=122 (number) T=18 (number) Z=s3:Abs (string) S=nil (ERR) F=s11:NextInteger (string) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10378 G=55 (number) V=58 (number) P=124 (number) T=14 (number) Z=s8:IsServer (string) S=2 (number) F=982429961 (number) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10378 G=55 (number) V=58 (number) P=124 (number) T=14 (number) Z=s8:IsServer (string) S=2 (number) F=982429961 (number) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10379 G=0 (number) V=10 (number) P=246 (number) T=29 (number) Z=s14:NextUnitVector (string) S=s6:gmatch (string) F=s3:Dot (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10380 G=32 (number) V=126 (number) P=95 (number) T=0 (number) Z=nil (ERR) S=s1:v (string) F=3991793133 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10381 G=32 (number) V=67 (number) P=36 (number) T=0 (number) Z=nil (ERR) S=s4:game (string) F=-1 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10382 G=31 (number) V=10397 (number) P=107 (number) T=0 (number) Z=nil (ERR) S=false (boolean) F=nil (ERR) u=0.3057246900556575 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10383 G=71 (number) V=10368 (number) P=0 (number) T=0 (number) Z=nil (ERR) S=nil (ERR) F=nil (ERR) u=s1:f (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10369 G=44 (number) V=0 (number) P=107 (number) T=0 (number) Z=nil (ERR) S=false (boolean) F=nil (ERR) u=2012711750 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10398 G=0 (number) V=191 (number) P=59 (number) T=186 (number) Z=nil (ERR) S=true (boolean) F=2080645416 (number) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10399 G=55 (number) V=81 (number) P=127 (number) T=39 (number) Z=s10:RunService (string) S=s6:Path2D (string) F=s2:>f (string) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10400 G=55 (number) V=91 (number) P=80 (number) T=45 (number) Z=nil (ERR) S=8 (number) F=4294967296 (number) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10400 G=55 (number) V=91 (number) P=80 (number) T=45 (number) Z=nil (ERR) S=8 (number) F=4294967296 (number) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10401 G=55 (number) V=1 (number) P=129 (number) T=83 (number) Z=s9:ScreenGui (string) S=nil (ERR) F=s3:>I4 (string) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10402 G=55 (number) V=61 (number) P=131 (number) T=46 (number) Z=s4:byte (string) S=s12:WaitForChild (string) F=3713870199 (number) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10403 G=73 (number) V=87 (number) P=88 (number) T=87 (number) Z=s7:Destroy (string) S=2012711986 (number) F=s7:Destroy (string) u=s7:__index (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10403 G=73 (number) V=87 (number) P=88 (number) T=87 (number) Z=s7:Destroy (string) S=2012711986 (number) F=s7:Destroy (string) u=s7:__index (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10404 G=31 (number) V=179 (number) P=70 (number) T=0 (number) Z=nil (ERR) S=s8:userdata (string) F=s11:linedefined (string) u=0.3057246900556575 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10405 G=0 (number) V=16 (number) P=107527224 (number) T=10328 (number) Z=nil (ERR) S=nil (ERR) F=s4:char (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10406 G=31 (number) V=6925 (number) P=107 (number) T=0 (number) Z=nil (ERR) S=false (boolean) F=nil (ERR) u=0.3057246900556575 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10407 G=71 (number) V=10368 (number) P=0 (number) T=0 (number) Z=nil (ERR) S=nil (ERR) F=nil (ERR) u=s1:f (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10369 G=44 (number) V=0 (number) P=107 (number) T=0 (number) Z=nil (ERR) S=false (boolean) F=nil (ERR) u=2012711750 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6926 G=32 (number) V=30 (number) P=43 (number) T=0 (number) Z=nil (ERR) S=s4:Axis (string) F=-1 (number) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6927 G=55 (number) V=23 (number) P=1 (number) T=71 (number) Z=s1:f (string) S=s3:>I4 (string) F=3772834016 (number) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6927 G=55 (number) V=23 (number) P=1 (number) T=71 (number) Z=s1:f (string) S=s3:>I4 (string) F=3772834016 (number) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6928 G=55 (number) V=39 (number) P=3 (number) T=22 (number) Z=s11:NextInteger (string) S=s18:GetPositionOnCurve (string) F=s10:RunService (string) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6929 G=0 (number) V=10 (number) P=246 (number) T=29 (number) Z=s14:NextUnitVector (string) S=s6:gmatch (string) F=s3:Dot (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6930 G=55 (number) V=8 (number) P=5 (number) T=47 (number) Z=s10:GetService (string) S=2231879207 (number) F=0 (number) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6931 G=0 (number) V=191 (number) P=59 (number) T=186 (number) Z=nil (ERR) S=true (boolean) F=2080645416 (number) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6932 G=0 (number) V=10 (number) P=246 (number) T=29 (number) Z=s14:NextUnitVector (string) S=s6:gmatch (string) F=s3:Dot (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6933 G=0 (number) V=10 (number) P=246 (number) T=29 (number) Z=s14:NextUnitVector (string) S=s6:gmatch (string) F=s3:Dot (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6934 G=32 (number) V=7 (number) P=53 (number) T=0 (number) Z=nil (ERR) S=s8:IsClient (string) F=s4:Lerp (string) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6935 G=0 (number) V=191 (number) P=59 (number) T=186 (number) Z=nil (ERR) S=true (boolean) F=2080645416 (number) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6936 G=49 (number) V=9937 (number) P=205 (number) T=0 (number) Z=nil (ERR) S=4161290832 (number) F=nil (ERR) u=s4:type (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 6936 G=49 (number) V=9937 (number) P=205 (number) T=0 (number) Z=nil (ERR) S=4161290832 (number) F=nil (ERR) u=s4:type (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9938 G=57 (number) V=10 (number) P=84 (number) T=50 (number) Z=s5:Scale (string) S=0.20004195422958815 (number) F=s3:Dot (string) u=s5:Clone (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9939 G=153 (number) V=43 (number) P=51 (number) T=253 (number) Z=713170944 (number) S=s27:GetPositionOnCurveArcLength (string) F=s4:Axis (string) u=3036999733 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9940 G=12 (number) V=0 (number) P=75 (number) T=17 (number) Z=2147483647 (number) S=3157963664 (number) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9941 G=54 (number) V=17 (number) P=84 (number) T=27 (number) Z=s2:<f (string) S=0.20004195422958815 (number) F=2147483647 (number) u=s6:string (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9942 G=186 (number) V=224 (number) P=51 (number) T=202 (number) Z=0.48710841425005869 (number) S=s27:GetPositionOnCurveArcLength (string) F=4168202978 (number) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9943 G=55 (number) V=19 (number) P=84 (number) T=41 (number) Z=s4:Size (string) S=0.20004195422958815 (number) F=s7:Players (string) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9943 G=55 (number) V=19 (number) P=84 (number) T=41 (number) Z=s4:Size (string) S=0.20004195422958815 (number) F=s7:Players (string) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9944 G=46 (number) V=21 (number) P=84 (number) T=60 (number) Z=s6:Random (string) S=0.20004195422958815 (number) F=s1:Z (string) u=s4:byte (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9945 G=90 (number) V=23 (number) P=84 (number) T=57 (number) Z=s5:Clone (string) S=0.20004195422958815 (number) F=3772834016 (number) u=1 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9945 G=90 (number) V=23 (number) P=84 (number) T=57 (number) Z=s5:Clone (string) S=0.20004195422958815 (number) F=3772834016 (number) u=1 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9946 G=153 (number) V=43 (number) P=51 (number) T=253 (number) Z=713170944 (number) S=s27:GetPositionOnCurveArcLength (string) F=s4:Axis (string) u=3036999733 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9947 G=107 (number) V=10000 (number) P=16 (number) T=0 (number) Z=nil (ERR) S=s4:char (string) F=nil (ERR) u=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9948 G=0 (number) V=0 (number) P=34 (number) T=0 (number) Z=nil (ERR) S=s3:new (string) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1 G=0 (number) V=107 (number) P=45 (number) T=0 (number) Z=nil (ERR) S=nil (ERR) F=false (boolean) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=243065913 (number)
+__OP 1 10001 G=68 (number) V=25 (number) P=84 (number) T=31 (number) Z=0.3057246900556575 (number) S=0.20004195422958815 (number) F=s8:IsStudio (string) u=s8:Position (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10002 G=32 (number) V=27 (number) P=84 (number) T=71 (number) Z=s1:f (string) S=0.20004195422958815 (number) F=s2:<f (string) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10002 G=32 (number) V=27 (number) P=84 (number) T=71 (number) Z=s1:f (string) S=0.20004195422958815 (number) F=s2:<f (string) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10003 G=29 (number) V=0 (number) P=75 (number) T=53 (number) Z=s8:IsClient (string) S=3157963664 (number) F=nil (ERR) u=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10004 G=54 (number) V=31 (number) P=84 (number) T=34 (number) Z=s3:new (string) S=0.20004195422958815 (number) F=0.3057246900556575 (number) u=s6:string (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10005 G=33 (number) V=0 (number) P=75 (number) T=61 (number) Z=3713870199 (number) S=3157963664 (number) F=nil (ERR) u=s3:Min (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10006 G=15 (number) V=0 (number) P=75 (number) T=42 (number) Z=s6:Parent (string) S=3157963664 (number) F=nil (ERR) u=182988734 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10006 G=15 (number) V=0 (number) P=75 (number) T=42 (number) Z=s6:Parent (string) S=3157963664 (number) F=nil (ERR) u=182988734 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10007 G=153 (number) V=43 (number) P=51 (number) T=253 (number) Z=713170944 (number) S=s27:GetPositionOnCurveArcLength (string) F=s4:Axis (string) u=3036999733 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10008 G=71 (number) V=0 (number) P=75 (number) T=40 (number) Z=s6:vector (string) S=3157963664 (number) F=nil (ERR) u=s1:f (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10009 G=153 (number) V=43 (number) P=51 (number) T=253 (number) Z=713170944 (number) S=s27:GetPositionOnCurveArcLength (string) F=s4:Axis (string) u=3036999733 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10010 G=8 (number) V=0 (number) P=75 (number) T=50 (number) Z=s5:Scale (string) S=3157963664 (number) F=nil (ERR) u=0 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10011 G=107 (number) V=1027 (number) P=16 (number) T=0 (number) Z=nil (ERR) S=s4:char (string) F=nil (ERR) u=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10012 G=0 (number) V=0 (number) P=34 (number) T=0 (number) Z=nil (ERR) S=s3:new (string) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1 G=0 (number) V=107 (number) P=45 (number) T=0 (number) Z=nil (ERR) S=nil (ERR) F=false (boolean) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=243065913 (number)
+__OP 1 1028 G=86 (number) V=0 (number) P=75 (number) T=47 (number) Z=s10:GetService (string) S=3157963664 (number) F=nil (ERR) u=s4:Sign (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1029 G=75 (number) V=0 (number) P=75 (number) T=39 (number) Z=s10:RunService (string) S=3157963664 (number) F=nil (ERR) u=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1030 G=153 (number) V=43 (number) P=51 (number) T=253 (number) Z=713170944 (number) S=s27:GetPositionOnCurveArcLength (string) F=s4:Axis (string) u=3036999733 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1031 G=84 (number) V=13 (number) P=84 (number) T=43 (number) Z=s4:Axis (string) S=0.20004195422958815 (number) F=3433170667 (number) u=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1032 G=153 (number) V=43 (number) P=51 (number) T=253 (number) Z=713170944 (number) S=s27:GetPositionOnCurveArcLength (string) F=s4:Axis (string) u=3036999733 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1033 G=133 (number) V=0 (number) P=75 (number) T=59 (number) Z=true (boolean) S=3157963664 (number) F=nil (ERR) u=1842336291 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1034 G=83 (number) V=0 (number) P=75 (number) T=68 (number) Z=s8:Position (string) S=3157963664 (number) F=nil (ERR) u=s9:ScreenGui (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1035 G=60 (number) V=0 (number) P=75 (number) T=39 (number) Z=s10:RunService (string) S=3157963664 (number) F=nil (ERR) u=s6:Random (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1035 G=60 (number) V=0 (number) P=75 (number) T=39 (number) Z=s10:RunService (string) S=3157963664 (number) F=nil (ERR) u=s6:Random (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1036 G=153 (number) V=43 (number) P=51 (number) T=253 (number) Z=713170944 (number) S=s27:GetPositionOnCurveArcLength (string) F=s4:Axis (string) u=3036999733 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1037 G=68 (number) V=0 (number) P=75 (number) T=41 (number) Z=s4:Size (string) S=3157963664 (number) F=nil (ERR) u=s8:Position (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1038 G=84 (number) V=0 (number) P=75 (number) T=59 (number) Z=true (boolean) S=3157963664 (number) F=nil (ERR) u=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1038 G=84 (number) V=0 (number) P=75 (number) T=59 (number) Z=true (boolean) S=3157963664 (number) F=nil (ERR) u=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1039 G=107 (number) V=82 (number) P=16 (number) T=0 (number) Z=nil (ERR) S=s4:char (string) F=s8:EnumType (string) u=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1040 G=0 (number) V=0 (number) P=34 (number) T=0 (number) Z=nil (ERR) S=s3:new (string) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1 G=0 (number) V=107 (number) P=45 (number) T=0 (number) Z=nil (ERR) S=nil (ERR) F=false (boolean) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=243065913 (number)
+__OP 1 83 G=79 (number) V=0 (number) P=75 (number) T=57 (number) Z=s5:Clone (string) S=3157963664 (number) F=nil (ERR) u=1195853639 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 84 G=186 (number) V=224 (number) P=51 (number) T=202 (number) Z=0.48710841425005869 (number) S=s27:GetPositionOnCurveArcLength (string) F=4168202978 (number) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 85 G=186 (number) V=224 (number) P=51 (number) T=202 (number) Z=0.48710841425005869 (number) S=s27:GetPositionOnCurveArcLength (string) F=4168202978 (number) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 86 G=153 (number) V=43 (number) P=51 (number) T=253 (number) Z=713170944 (number) S=s27:GetPositionOnCurveArcLength (string) F=s4:Axis (string) u=3036999733 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 87 G=69 (number) V=0 (number) P=75 (number) T=40 (number) Z=s6:vector (string) S=3157963664 (number) F=nil (ERR) u=0 (number) Y=nil (skip) J=nil (skip) __REG=t2 (table)
+__OP 1 88 G=186 (number) V=224 (number) P=51 (number) T=202 (number) Z=0.48710841425005869 (number) S=s27:GetPositionOnCurveArcLength (string) F=4168202978 (number) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 89 G=134 (number) V=0 (number) P=75 (number) T=61 (number) Z=3713870199 (number) S=3157963664 (number) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 90 G=186 (number) V=224 (number) P=51 (number) T=202 (number) Z=0.48710841425005869 (number) S=s27:GetPositionOnCurveArcLength (string) F=4168202978 (number) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 91 G=45 (number) V=63 (number) P=84 (number) T=35 (number) Z=t3 (table) S=0.20004195422958815 (number) F=s5:Frame (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 92 G=153 (number) V=43 (number) P=51 (number) T=253 (number) Z=713170944 (number) S=s27:GetPositionOnCurveArcLength (string) F=s4:Axis (string) u=3036999733 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 93 G=61 (number) V=0 (number) P=75 (number) T=39 (number) Z=s10:RunService (string) S=3157963664 (number) F=nil (ERR) u=3713870199 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 94 G=90 (number) V=135 (number) P=84 (number) T=34 (number) Z=s3:new (string) S=0.20004195422958815 (number) F=fn (function) u=1 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 94 G=90 (number) V=135 (number) P=84 (number) T=34 (number) Z=s3:new (string) S=0.20004195422958815 (number) F=fn (function) u=1 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 95 G=186 (number) V=224 (number) P=51 (number) T=202 (number) Z=0.48710841425005869 (number) S=s27:GetPositionOnCurveArcLength (string) F=4168202978 (number) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 96 G=90 (number) V=137 (number) P=84 (number) T=50 (number) Z=s5:Scale (string) S=0.20004195422958815 (number) F=3248082673 (number) u=1 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 97 G=107 (number) V=9123 (number) P=16 (number) T=0 (number) Z=nil (ERR) S=s4:char (string) F=nil (ERR) u=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 98 G=0 (number) V=0 (number) P=34 (number) T=0 (number) Z=nil (ERR) S=s3:new (string) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1 G=0 (number) V=107 (number) P=45 (number) T=0 (number) Z=nil (ERR) S=nil (ERR) F=false (boolean) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=243065913 (number)
+__OP 1 9124 G=49 (number) V=139 (number) P=84 (number) T=39 (number) Z=s10:RunService (string) S=0.20004195422958815 (number) F=nil (ERR) u=s4:type (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9125 G=186 (number) V=224 (number) P=51 (number) T=202 (number) Z=0.48710841425005869 (number) S=s27:GetPositionOnCurveArcLength (string) F=4168202978 (number) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9126 G=56 (number) V=141 (number) P=84 (number) T=46 (number) Z=s4:byte (string) S=0.20004195422958815 (number) F=s9:codepoint (string) u=s16:SetControlPoints (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9127 G=58 (number) V=143 (number) P=84 (number) T=45 (number) Z=nil (ERR) S=0.20004195422958815 (number) F=s7:running (string) u=982429961 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9127 G=58 (number) V=143 (number) P=84 (number) T=45 (number) Z=nil (ERR) S=0.20004195422958815 (number) F=s7:running (string) u=982429961 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9128 G=48 (number) V=145 (number) P=84 (number) T=58 (number) Z=982429961 (number) S=0.20004195422958815 (number) F=38 (number) u=s8:FromName (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9129 G=38 (number) V=147 (number) P=84 (number) T=35 (number) Z=t4 (table) S=0.20004195422958815 (number) F=-0.48536290724830655 (number) u=s3:len (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9130 G=153 (number) V=43 (number) P=51 (number) T=253 (number) Z=713170944 (number) S=s27:GetPositionOnCurveArcLength (string) F=s4:Axis (string) u=3036999733 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9131 G=39 (number) V=149 (number) P=84 (number) T=34 (number) Z=s3:new (string) S=0.20004195422958815 (number) F=882976155 (number) u=s10:RunService (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9132 G=9468 (number) V=204 (number) P=11 (number) T=0 (number) Z=nil (ERR) S=nil (ERR) F=t5 (table) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9132 G=9468 (number) V=204 (number) P=11 (number) T=0 (number) Z=nil (ERR) S=nil (ERR) F=t5 (table) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9469 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9470 G=47 (number) V=53 (number) P=151 (number) T=123 (number) Z=s6:offset (string) S=nil (ERR) F=s8:IsClient (string) u=s10:GetService (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9471 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9472 G=40 (number) V=55 (number) P=153 (number) T=123 (number) Z=s6:offset (string) S=3036999733 (number) F=2147483647 (number) u=s6:vector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9473 G=90 (number) V=45 (number) P=155 (number) T=123 (number) Z=s6:offset (string) S=s4:Back (string) F=nil (ERR) u=1 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9474 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9475 G=42 (number) V=62 (number) P=157 (number) T=123 (number) Z=s6:offset (string) S=nil (ERR) F=s3:Max (string) u=s6:Parent (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9476 G=160 (number) V=74 (number) P=0 (number) T=37 (number) Z=s8:function (string) S=nil (ERR) F=68 (number) u=s17:PointToWorldSpace (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9477 G=162 (number) V=35 (number) P=0 (number) T=37 (number) Z=s8:function (string) S=nil (ERR) F=t6 (table) u=s6:concat (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9478 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9479 G=62 (number) V=59 (number) P=0 (number) T=37 (number) Z=s8:function (string) S=nil (ERR) F=true (boolean) u=s3:Max (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9480 G=48 (number) V=48 (number) P=90 (number) T=123 (number) Z=s6:offset (string) S=1 (number) F=s8:FromName (string) u=s8:FromName (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9481 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9482 G=74 (number) V=34 (number) P=0 (number) T=37 (number) Z=s8:function (string) S=nil (ERR) F=s3:new (string) u=68 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9483 G=57 (number) V=56 (number) P=163 (number) T=123 (number) Z=s6:offset (string) S=fn (function) F=s16:SetControlPoints (string) u=s5:Clone (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9484 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9485 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9486 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9487 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9488 G=107 (number) V=0 (number) P=1017 (number) T=142 (number) Z=3506100948 (number) S=nil (ERR) F=nil (ERR) u=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9489 G=0 (number) V=0 (number) P=10407 (number) T=56 (number) Z=s16:SetControlPoints (string) S=nil (ERR) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10408 G=0 (number) V=0 (number) P=107 (number) T=104 (number) Z=s3:[C] (string) S=false (boolean) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1018 G=40 (number) V=2 (number) P=165 (number) T=123 (number) Z=s6:offset (string) S=nil (ERR) F=s9:GetLength (string) u=s6:vector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1019 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1020 G=3 (number) V=4 (number) P=167 (number) T=123 (number) Z=s6:offset (string) S=609522423 (number) F=2731440238 (number) u=s18:GetPositionOnCurve (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1021 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1022 G=5 (number) V=6 (number) P=169 (number) T=123 (number) Z=s6:offset (string) S=s5:Width (string) F=s5:table (string) u=2231879207 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1023 G=7 (number) V=10 (number) P=171 (number) T=123 (number) Z=s6:offset (string) S=t7 (table) F=s3:Dot (string) u=s4:Lerp (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1024 G=11 (number) V=12 (number) P=173 (number) T=123 (number) Z=s6:offset (string) S=s5:pcall (string) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1025 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1026 G=107 (number) V=0 (number) P=1157 (number) T=142 (number) Z=3506100948 (number) S=nil (ERR) F=nil (ERR) u=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1027 G=0 (number) V=0 (number) P=10407 (number) T=56 (number) Z=s16:SetControlPoints (string) S=nil (ERR) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10408 G=0 (number) V=0 (number) P=107 (number) T=104 (number) Z=s3:[C] (string) S=false (boolean) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1158 G=17 (number) V=18 (number) P=175 (number) T=123 (number) Z=s6:offset (string) S=s4:wait (string) F=s3:Abs (string) u=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1159 G=19 (number) V=20 (number) P=177 (number) T=123 (number) Z=s6:offset (string) S=3890117231 (number) F=-2 (number) u=s7:Players (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1159 G=19 (number) V=20 (number) P=177 (number) T=123 (number) Z=s6:offset (string) S=3890117231 (number) F=-2 (number) u=s7:Players (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1160 G=21 (number) V=22 (number) P=179 (number) T=123 (number) Z=s6:offset (string) S=s11:linedefined (string) F=s11:NextInteger (string) u=s1:Z (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1161 G=23 (number) V=24 (number) P=181 (number) T=123 (number) Z=s6:offset (string) S=711113835 (number) F=nil (ERR) u=3772834016 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1162 G=183 (number) V=25 (number) P=0 (number) T=37 (number) Z=s8:function (string) S=nil (ERR) F=s8:IsStudio (string) u=4000264935 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1163 G=95 (number) V=26 (number) P=0 (number) T=37 (number) Z=s8:function (string) S=nil (ERR) F=s7:Shuffle (string) u=s1:v (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1164 G=27 (number) V=28 (number) P=184 (number) T=123 (number) Z=s6:offset (string) S=s4:find (string) F=s5:slnaf (string) u=s2:<f (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1165 G=29 (number) V=31 (number) P=186 (number) T=123 (number) Z=s6:offset (string) S=nil (ERR) F=0.3057246900556575 (number) u=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1166 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1167 G=32 (number) V=33 (number) P=188 (number) T=123 (number) Z=s6:offset (string) S=s11:isyieldable (string) F=s3:Min (string) u=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1168 G=9039 (number) V=70 (number) P=149 (number) T=146 (number) Z=s16:identifyexecutor (string) S=882976155 (number) F=s8:userdata (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9040 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9041 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9042 G=4951 (number) V=373285012 (number) P=1437 (number) T=91 (number) Z=4294967296 (number) S=nil (ERR) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9043 G=3102 (number) V=70 (number) P=224 (number) T=146 (number) Z=s16:identifyexecutor (string) S=4168202978 (number) F=s8:userdata (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 9044 G=0 (number) V=0 (number) P=7635 (number) T=56 (number) Z=s16:SetControlPoints (string) S=nil (ERR) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 7636 G=107 (number) V=0 (number) P=2620 (number) T=142 (number) Z=3506100948 (number) S=nil (ERR) F=nil (ERR) u=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 7637 G=0 (number) V=0 (number) P=10407 (number) T=56 (number) Z=s16:SetControlPoints (string) S=nil (ERR) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10408 G=0 (number) V=0 (number) P=107 (number) T=104 (number) Z=s3:[C] (string) S=false (boolean) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 2621 G=2146 (number) V=70 (number) P=186 (number) T=146 (number) Z=s16:identifyexecutor (string) S=nil (ERR) F=s8:userdata (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 2622 G=0 (number) V=0 (number) P=3721 (number) T=56 (number) Z=s16:SetControlPoints (string) S=nil (ERR) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 3722 G=107 (number) V=0 (number) P=4028 (number) T=142 (number) Z=3506100948 (number) S=nil (ERR) F=nil (ERR) u=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 3723 G=0 (number) V=0 (number) P=10407 (number) T=56 (number) Z=s16:SetControlPoints (string) S=nil (ERR) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10408 G=0 (number) V=0 (number) P=107 (number) T=104 (number) Z=s3:[C] (string) S=false (boolean) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 4029 G=59 (number) V=194 (number) P=32 (number) T=91 (number) Z=4294967296 (number) S=s10:NextNumber (string) F=s18:UpdateControlPoint (string) u=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 4030 G=2092 (number) V=70 (number) P=167 (number) T=146 (number) Z=s16:identifyexecutor (string) S=609522423 (number) F=s8:userdata (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 2093 G=3706 (number) V=70 (number) P=176 (number) T=146 (number) Z=s16:identifyexecutor (string) S=t8 (table) F=s8:userdata (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 3707 G=3717 (number) V=70 (number) P=181 (number) T=146 (number) Z=s16:identifyexecutor (string) S=711113835 (number) F=s8:userdata (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 3708 G=0 (number) V=0 (number) P=1627 (number) T=56 (number) Z=s16:SetControlPoints (string) S=nil (ERR) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1628 G=107 (number) V=0 (number) P=3169 (number) T=142 (number) Z=3506100948 (number) S=nil (ERR) F=nil (ERR) u=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 1629 G=0 (number) V=0 (number) P=10407 (number) T=56 (number) Z=s16:SetControlPoints (string) S=nil (ERR) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10408 G=0 (number) V=0 (number) P=107 (number) T=104 (number) Z=s3:[C] (string) S=false (boolean) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 3170 G=2142 (number) V=70 (number) P=178 (number) T=146 (number) Z=s16:identifyexecutor (string) S=t9 (table) F=s8:userdata (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 2143 G=3731 (number) V=70 (number) P=179 (number) T=146 (number) Z=s16:identifyexecutor (string) S=s11:linedefined (string) F=s8:userdata (string) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 2144 G=0 (number) V=0 (number) P=2171 (number) T=56 (number) Z=s16:SetControlPoints (string) S=nil (ERR) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 2172 G=107 (number) V=0 (number) P=2131 (number) T=142 (number) Z=3506100948 (number) S=nil (ERR) F=nil (ERR) u=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 2173 G=0 (number) V=0 (number) P=10407 (number) T=56 (number) Z=s16:SetControlPoints (string) S=nil (ERR) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 10408 G=0 (number) V=0 (number) P=107 (number) T=104 (number) Z=s3:[C] (string) S=false (boolean) F=nil (ERR) u=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 2132 G=69 (number) V=1 (number) P=130 (number) T=150 (number) Z=19 (number) S=243065913 (number) F=s3:>I4 (string) u=0 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 2133 G=467 (number) V=0 (number) P=316 (number) T=53 (number) Z=s8:IsClient (string) S=s2311:\x0A\x09\x09\x09\x09 .@%(/*,.......      ...,,*/(#%&@@.\x0A\x09\x09\x09 (*   ,/(#%%&&@@@@&%((////(((##%###((/**,,.     ,//(&.\x0A\x09\x09   /* .%@@@@@@@@%,  .(&@@@&&&&&&@@@@@@&#(*,........*%@@@(.  ,#.\x0A\x09\x09 */ .&@@@@@@@*  (%,   *(&&@@@@@&%(*,.             .,*(#%(*@@&*  *,\x0A\x09\x09#, /@@@@@@* *&( ,&&/.,/#%&&@@@&(&@@@@@@@@@@@@#*,.....,/&@@@@@@@@( .%\x0A\x09   #  #@@@@@*/@% .#%./(,.,/*,//*,.,/(*@@@@@@@@@@@@%@@@@@@@@@#.#@@@@@@&. %\x0A\x09  /  &@@@@@@@@(%@# ..TRUNC (string) F=nil (ERR) u=s1:T (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 2134 G=15 (number) V=594 (number) P=0 (number) T=131 (number) Z=s12:WaitForChild (string) S=nil (ERR) F=s4:task (string) u=182988734 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 1 2135 G=15 (number) V=71 (number) P=542 (number) T=135 (number) Z=nil (ERR) S=s6:cancel (string) F=s1:f (string) u=182988734 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 2 P=0 (number) V=1 (number) G=22 (number) T=16 (number) Z=s4:char (string) F=s3:>I4 (string) u=s11:NextInteger (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 3 P=97 (number) V=123 (number) G=55 (number) T=29 (number) Z=s14:NextUnitVector (string) F=s6:offset (string) u=2147483647 (number) S=s12:nfdnormalize (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 4 P=99 (number) V=58 (number) G=55 (number) T=29 (number) Z=s14:NextUnitVector (string) F=982429961 (number) u=2147483647 (number) S=875836468 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 5 P=96 (number) V=101 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=2282255546 (number) u=s10:NextNumber (string) S=255 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6 P=66 (number) V=96 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=255 (number) u=s10:NextNumber (string) S=s6:create (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6 P=66 (number) V=96 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=255 (number) u=s10:NextNumber (string) S=s6:create (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 7 P=246 (number) V=10 (number) G=0 (number) T=29 (number) Z=s14:NextUnitVector (string) F=s3:Dot (string) u=nil (ERR) S=s6:gmatch (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 8 P=102 (number) V=15 (number) G=55 (number) T=65 (number) Z=s26:GetTangentOnCurveArcLength (string) F=182988734 (number) u=2147483647 (number) S=s4:Ceil (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 8 P=102 (number) V=15 (number) G=55 (number) T=65 (number) Z=s26:GetTangentOnCurveArcLength (string) F=182988734 (number) u=2147483647 (number) S=s4:Ceil (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9 P=59 (number) V=191 (number) G=0 (number) T=186 (number) Z=nil (ERR) F=2080645416 (number) u=nil (ERR) S=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10 P=104 (number) V=108 (number) G=55 (number) T=63 (number) Z=s5:Frame (string) F=s4:Name (string) u=2147483647 (number) S=s3:[C] (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 11 P=69 (number) V=106 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=s4:Enum (string) u=s10:NextNumber (string) S=0 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 12 P=246 (number) V=10 (number) G=0 (number) T=29 (number) Z=s14:NextUnitVector (string) F=s3:Dot (string) u=nil (ERR) S=s6:gmatch (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 13 P=33 (number) V=108 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=s4:Name (string) u=s10:NextNumber (string) S=s3:Min (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 14 P=246 (number) V=10 (number) G=0 (number) T=29 (number) Z=s14:NextUnitVector (string) F=s3:Dot (string) u=nil (ERR) S=s6:gmatch (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 15 P=107 (number) V=10344 (number) G=31 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=0.3057246900556575 (number) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 16 P=0 (number) V=10368 (number) G=71 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=s1:f (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=t1 (table)
+__OP 2 10369 P=107 (number) V=0 (number) G=44 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=2012711750 (number) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10345 P=38 (number) V=82 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=s8:EnumType (string) u=s10:NextNumber (string) S=s3:len (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10346 P=120 (number) V=109 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=58585670 (number) u=s10:NextNumber (string) S=4 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10347 P=54 (number) V=85 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=1448498774 (number) u=s10:NextNumber (string) S=s6:string (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10348 P=111 (number) V=47 (number) G=55 (number) T=50 (number) Z=s5:Scale (string) F=s10:GetService (string) u=2147483647 (number) S=s4:Unit (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10349 P=113 (number) V=63 (number) G=55 (number) T=88 (number) Z=2012711986 (number) F=s5:Frame (string) u=2147483647 (number) S=487094721 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10350 P=115 (number) V=27 (number) G=55 (number) T=117 (number) Z=s11:GetChildren (string) F=s2:<f (string) u=2147483647 (number) S=s3:IsA (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10351 P=117 (number) V=87 (number) G=55 (number) T=39 (number) Z=s10:RunService (string) F=s7:Destroy (string) u=2147483647 (number) S=s11:GetChildren (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10352 P=31 (number) V=76 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=s10:NextNumber (string) S=0.3057246900556575 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10353 P=28 (number) V=119 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=4 (number) u=s10:NextNumber (string) S=s5:slnaf (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10353 P=28 (number) V=119 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=4 (number) u=s10:NextNumber (string) S=s5:slnaf (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10354 P=59 (number) V=191 (number) G=0 (number) T=186 (number) Z=nil (ERR) F=2080645416 (number) u=nil (ERR) S=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10355 P=11 (number) V=88 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=2012711986 (number) u=s10:NextNumber (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10356 P=4 (number) V=120 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=4 (number) u=s10:NextNumber (string) S=2731440238 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10356 P=4 (number) V=120 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=4 (number) u=s10:NextNumber (string) S=2731440238 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10357 P=107 (number) V=10387 (number) G=31 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=0.3057246900556575 (number) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10358 P=0 (number) V=10368 (number) G=71 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=s1:f (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10369 P=107 (number) V=0 (number) G=44 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=2012711750 (number) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10388 P=34 (number) V=9 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=403207354 (number) u=s10:NextNumber (string) S=s3:new (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10389 P=30 (number) V=89 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=742044560 (number) u=s10:NextNumber (string) S=-1 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10389 P=30 (number) V=89 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=742044560 (number) u=s10:NextNumber (string) S=-1 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10390 P=92 (number) V=11 (number) G=55 (number) T=91 (number) Z=4294967296 (number) F=nil (ERR) u=2147483647 (number) S=s23:The metatable is locked (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10390 P=92 (number) V=11 (number) G=55 (number) T=91 (number) Z=4294967296 (number) F=nil (ERR) u=2147483647 (number) S=s23:The metatable is locked (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10391 P=78 (number) V=94 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=2022542150 (number) u=s10:NextNumber (string) S=2139062143 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10392 P=246 (number) V=10 (number) G=0 (number) T=29 (number) Z=s14:NextUnitVector (string) F=s3:Dot (string) u=nil (ERR) S=s6:gmatch (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10393 P=246 (number) V=10 (number) G=0 (number) T=29 (number) Z=s14:NextUnitVector (string) F=s3:Dot (string) u=nil (ERR) S=s6:gmatch (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10394 P=61 (number) V=73 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=s7:__index (string) u=s10:NextNumber (string) S=3713870199 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10395 P=246 (number) V=10 (number) G=0 (number) T=29 (number) Z=s14:NextUnitVector (string) F=s3:Dot (string) u=nil (ERR) S=s6:gmatch (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10396 P=107 (number) V=10369 (number) G=31 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=0.3057246900556575 (number) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10397 P=0 (number) V=10368 (number) G=71 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=s1:f (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10369 P=107 (number) V=0 (number) G=44 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=2012711750 (number) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10370 P=77 (number) V=46 (number) G=55 (number) T=33 (number) Z=s3:Min (string) F=s4:byte (string) u=2147483647 (number) S=s1:X (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10371 P=44 (number) V=66 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=s6:create (string) u=s10:NextNumber (string) S=2012711750 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10372 P=246 (number) V=10 (number) G=0 (number) T=29 (number) Z=s14:NextUnitVector (string) F=s3:Dot (string) u=nil (ERR) S=s6:gmatch (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10373 P=59 (number) V=191 (number) G=0 (number) T=186 (number) Z=nil (ERR) F=2080645416 (number) u=nil (ERR) S=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10374 P=11 (number) V=121 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=s9:FromValue (string) u=s10:NextNumber (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10374 P=11 (number) V=121 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=s9:FromValue (string) u=s10:NextNumber (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10375 P=40 (number) V=65 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=s26:GetTangentOnCurveArcLength (string) u=s10:NextNumber (string) S=s6:vector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10376 P=59 (number) V=191 (number) G=0 (number) T=186 (number) Z=nil (ERR) F=2080645416 (number) u=nil (ERR) S=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10377 P=122 (number) V=22 (number) G=55 (number) T=18 (number) Z=s3:Abs (string) F=s11:NextInteger (string) u=2147483647 (number) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10378 P=124 (number) V=58 (number) G=55 (number) T=14 (number) Z=s8:IsServer (string) F=982429961 (number) u=2147483647 (number) S=2 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10378 P=124 (number) V=58 (number) G=55 (number) T=14 (number) Z=s8:IsServer (string) F=982429961 (number) u=2147483647 (number) S=2 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10379 P=246 (number) V=10 (number) G=0 (number) T=29 (number) Z=s14:NextUnitVector (string) F=s3:Dot (string) u=nil (ERR) S=s6:gmatch (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10380 P=95 (number) V=126 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=3991793133 (number) u=s10:NextNumber (string) S=s1:v (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10381 P=36 (number) V=67 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=-1 (number) u=s10:NextNumber (string) S=s4:game (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10382 P=107 (number) V=10397 (number) G=31 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=0.3057246900556575 (number) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10383 P=0 (number) V=10368 (number) G=71 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=s1:f (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10369 P=107 (number) V=0 (number) G=44 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=2012711750 (number) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10398 P=59 (number) V=191 (number) G=0 (number) T=186 (number) Z=nil (ERR) F=2080645416 (number) u=nil (ERR) S=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10399 P=127 (number) V=81 (number) G=55 (number) T=39 (number) Z=s10:RunService (string) F=s2:>f (string) u=2147483647 (number) S=s6:Path2D (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10400 P=80 (number) V=91 (number) G=55 (number) T=45 (number) Z=nil (ERR) F=4294967296 (number) u=2147483647 (number) S=8 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10400 P=80 (number) V=91 (number) G=55 (number) T=45 (number) Z=nil (ERR) F=4294967296 (number) u=2147483647 (number) S=8 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10401 P=129 (number) V=1 (number) G=55 (number) T=83 (number) Z=s9:ScreenGui (string) F=s3:>I4 (string) u=2147483647 (number) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10402 P=131 (number) V=61 (number) G=55 (number) T=46 (number) Z=s4:byte (string) F=3713870199 (number) u=2147483647 (number) S=s12:WaitForChild (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10403 P=88 (number) V=87 (number) G=73 (number) T=87 (number) Z=s7:Destroy (string) F=s7:Destroy (string) u=s7:__index (string) S=2012711986 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10403 P=88 (number) V=87 (number) G=73 (number) T=87 (number) Z=s7:Destroy (string) F=s7:Destroy (string) u=s7:__index (string) S=2012711986 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10404 P=70 (number) V=179 (number) G=31 (number) T=0 (number) Z=nil (ERR) F=s11:linedefined (string) u=0.3057246900556575 (number) S=s8:userdata (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10405 P=107527224 (number) V=16 (number) G=0 (number) T=10328 (number) Z=nil (ERR) F=s4:char (string) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10406 P=107 (number) V=6925 (number) G=31 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=0.3057246900556575 (number) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10407 P=0 (number) V=10368 (number) G=71 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=s1:f (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10369 P=107 (number) V=0 (number) G=44 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=2012711750 (number) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6926 P=43 (number) V=30 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=-1 (number) u=s10:NextNumber (string) S=s4:Axis (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6927 P=1 (number) V=23 (number) G=55 (number) T=71 (number) Z=s1:f (string) F=3772834016 (number) u=2147483647 (number) S=s3:>I4 (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6927 P=1 (number) V=23 (number) G=55 (number) T=71 (number) Z=s1:f (string) F=3772834016 (number) u=2147483647 (number) S=s3:>I4 (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6928 P=3 (number) V=39 (number) G=55 (number) T=22 (number) Z=s11:NextInteger (string) F=s10:RunService (string) u=2147483647 (number) S=s18:GetPositionOnCurve (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6929 P=246 (number) V=10 (number) G=0 (number) T=29 (number) Z=s14:NextUnitVector (string) F=s3:Dot (string) u=nil (ERR) S=s6:gmatch (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6930 P=5 (number) V=8 (number) G=55 (number) T=47 (number) Z=s10:GetService (string) F=0 (number) u=2147483647 (number) S=2231879207 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6931 P=59 (number) V=191 (number) G=0 (number) T=186 (number) Z=nil (ERR) F=2080645416 (number) u=nil (ERR) S=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6932 P=246 (number) V=10 (number) G=0 (number) T=29 (number) Z=s14:NextUnitVector (string) F=s3:Dot (string) u=nil (ERR) S=s6:gmatch (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6933 P=246 (number) V=10 (number) G=0 (number) T=29 (number) Z=s14:NextUnitVector (string) F=s3:Dot (string) u=nil (ERR) S=s6:gmatch (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6934 P=53 (number) V=7 (number) G=32 (number) T=0 (number) Z=nil (ERR) F=s4:Lerp (string) u=s10:NextNumber (string) S=s8:IsClient (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6935 P=59 (number) V=191 (number) G=0 (number) T=186 (number) Z=nil (ERR) F=2080645416 (number) u=nil (ERR) S=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6936 P=205 (number) V=9937 (number) G=49 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=s4:type (string) S=4161290832 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 6936 P=205 (number) V=9937 (number) G=49 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=s4:type (string) S=4161290832 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9938 P=84 (number) V=10 (number) G=57 (number) T=50 (number) Z=s5:Scale (string) F=s3:Dot (string) u=s5:Clone (string) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9939 P=51 (number) V=43 (number) G=153 (number) T=253 (number) Z=713170944 (number) F=s4:Axis (string) u=3036999733 (number) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9940 P=75 (number) V=0 (number) G=12 (number) T=17 (number) Z=2147483647 (number) F=nil (ERR) u=nil (ERR) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9941 P=84 (number) V=17 (number) G=54 (number) T=27 (number) Z=s2:<f (string) F=2147483647 (number) u=s6:string (string) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9942 P=51 (number) V=224 (number) G=186 (number) T=202 (number) Z=0.48710841425005869 (number) F=4168202978 (number) u=nil (ERR) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9943 P=84 (number) V=19 (number) G=55 (number) T=41 (number) Z=s4:Size (string) F=s7:Players (string) u=2147483647 (number) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9943 P=84 (number) V=19 (number) G=55 (number) T=41 (number) Z=s4:Size (string) F=s7:Players (string) u=2147483647 (number) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9944 P=84 (number) V=21 (number) G=46 (number) T=60 (number) Z=s6:Random (string) F=s1:Z (string) u=s4:byte (string) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9945 P=84 (number) V=23 (number) G=90 (number) T=57 (number) Z=s5:Clone (string) F=3772834016 (number) u=1 (number) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9945 P=84 (number) V=23 (number) G=90 (number) T=57 (number) Z=s5:Clone (string) F=3772834016 (number) u=1 (number) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9946 P=51 (number) V=43 (number) G=153 (number) T=253 (number) Z=713170944 (number) F=s4:Axis (string) u=3036999733 (number) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9947 P=16 (number) V=10000 (number) G=107 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=false (boolean) S=s4:char (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9948 P=34 (number) V=0 (number) G=0 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=nil (ERR) S=s3:new (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1 P=45 (number) V=107 (number) G=0 (number) T=0 (number) Z=nil (ERR) F=false (boolean) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=243065913 (number)
+__OP 2 10001 P=84 (number) V=25 (number) G=68 (number) T=31 (number) Z=0.3057246900556575 (number) F=s8:IsStudio (string) u=s8:Position (string) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10002 P=84 (number) V=27 (number) G=32 (number) T=71 (number) Z=s1:f (string) F=s2:<f (string) u=s10:NextNumber (string) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10002 P=84 (number) V=27 (number) G=32 (number) T=71 (number) Z=s1:f (string) F=s2:<f (string) u=s10:NextNumber (string) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10003 P=75 (number) V=0 (number) G=29 (number) T=53 (number) Z=s8:IsClient (string) F=nil (ERR) u=s14:NextUnitVector (string) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10004 P=84 (number) V=31 (number) G=54 (number) T=34 (number) Z=s3:new (string) F=0.3057246900556575 (number) u=s6:string (string) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10005 P=75 (number) V=0 (number) G=33 (number) T=61 (number) Z=3713870199 (number) F=nil (ERR) u=s3:Min (string) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10006 P=75 (number) V=0 (number) G=15 (number) T=42 (number) Z=s6:Parent (string) F=nil (ERR) u=182988734 (number) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10006 P=75 (number) V=0 (number) G=15 (number) T=42 (number) Z=s6:Parent (string) F=nil (ERR) u=182988734 (number) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10007 P=51 (number) V=43 (number) G=153 (number) T=253 (number) Z=713170944 (number) F=s4:Axis (string) u=3036999733 (number) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10008 P=75 (number) V=0 (number) G=71 (number) T=40 (number) Z=s6:vector (string) F=nil (ERR) u=s1:f (string) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10009 P=51 (number) V=43 (number) G=153 (number) T=253 (number) Z=713170944 (number) F=s4:Axis (string) u=3036999733 (number) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10010 P=75 (number) V=0 (number) G=8 (number) T=50 (number) Z=s5:Scale (string) F=nil (ERR) u=0 (number) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10011 P=16 (number) V=1027 (number) G=107 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=false (boolean) S=s4:char (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10012 P=34 (number) V=0 (number) G=0 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=nil (ERR) S=s3:new (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1 P=45 (number) V=107 (number) G=0 (number) T=0 (number) Z=nil (ERR) F=false (boolean) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=243065913 (number)
+__OP 2 1028 P=75 (number) V=0 (number) G=86 (number) T=47 (number) Z=s10:GetService (string) F=nil (ERR) u=s4:Sign (string) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1029 P=75 (number) V=0 (number) G=75 (number) T=39 (number) Z=s10:RunService (string) F=nil (ERR) u=3157963664 (number) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1030 P=51 (number) V=43 (number) G=153 (number) T=253 (number) Z=713170944 (number) F=s4:Axis (string) u=3036999733 (number) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1031 P=84 (number) V=13 (number) G=84 (number) T=43 (number) Z=s4:Axis (string) F=3433170667 (number) u=0.20004195422958815 (number) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1032 P=51 (number) V=43 (number) G=153 (number) T=253 (number) Z=713170944 (number) F=s4:Axis (string) u=3036999733 (number) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1033 P=75 (number) V=0 (number) G=133 (number) T=59 (number) Z=true (boolean) F=nil (ERR) u=1842336291 (number) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1034 P=75 (number) V=0 (number) G=83 (number) T=68 (number) Z=s8:Position (string) F=nil (ERR) u=s9:ScreenGui (string) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1035 P=75 (number) V=0 (number) G=60 (number) T=39 (number) Z=s10:RunService (string) F=nil (ERR) u=s6:Random (string) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1035 P=75 (number) V=0 (number) G=60 (number) T=39 (number) Z=s10:RunService (string) F=nil (ERR) u=s6:Random (string) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1036 P=51 (number) V=43 (number) G=153 (number) T=253 (number) Z=713170944 (number) F=s4:Axis (string) u=3036999733 (number) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1037 P=75 (number) V=0 (number) G=68 (number) T=41 (number) Z=s4:Size (string) F=nil (ERR) u=s8:Position (string) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1038 P=75 (number) V=0 (number) G=84 (number) T=59 (number) Z=true (boolean) F=nil (ERR) u=0.20004195422958815 (number) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1038 P=75 (number) V=0 (number) G=84 (number) T=59 (number) Z=true (boolean) F=nil (ERR) u=0.20004195422958815 (number) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1039 P=16 (number) V=82 (number) G=107 (number) T=0 (number) Z=nil (ERR) F=s8:EnumType (string) u=false (boolean) S=s4:char (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1040 P=34 (number) V=0 (number) G=0 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=nil (ERR) S=s3:new (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1 P=45 (number) V=107 (number) G=0 (number) T=0 (number) Z=nil (ERR) F=false (boolean) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=243065913 (number)
+__OP 2 83 P=75 (number) V=0 (number) G=79 (number) T=57 (number) Z=s5:Clone (string) F=nil (ERR) u=1195853639 (number) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 84 P=51 (number) V=224 (number) G=186 (number) T=202 (number) Z=0.48710841425005869 (number) F=4168202978 (number) u=nil (ERR) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 85 P=51 (number) V=224 (number) G=186 (number) T=202 (number) Z=0.48710841425005869 (number) F=4168202978 (number) u=nil (ERR) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 86 P=51 (number) V=43 (number) G=153 (number) T=253 (number) Z=713170944 (number) F=s4:Axis (string) u=3036999733 (number) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 87 P=75 (number) V=0 (number) G=69 (number) T=40 (number) Z=s6:vector (string) F=nil (ERR) u=0 (number) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=t2 (table)
+__OP 2 88 P=51 (number) V=224 (number) G=186 (number) T=202 (number) Z=0.48710841425005869 (number) F=4168202978 (number) u=nil (ERR) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 89 P=75 (number) V=0 (number) G=134 (number) T=61 (number) Z=3713870199 (number) F=nil (ERR) u=nil (ERR) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 90 P=51 (number) V=224 (number) G=186 (number) T=202 (number) Z=0.48710841425005869 (number) F=4168202978 (number) u=nil (ERR) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 91 P=84 (number) V=63 (number) G=45 (number) T=35 (number) Z=t3 (table) F=s5:Frame (string) u=nil (ERR) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 92 P=51 (number) V=43 (number) G=153 (number) T=253 (number) Z=713170944 (number) F=s4:Axis (string) u=3036999733 (number) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 93 P=75 (number) V=0 (number) G=61 (number) T=39 (number) Z=s10:RunService (string) F=nil (ERR) u=3713870199 (number) S=3157963664 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 94 P=84 (number) V=135 (number) G=90 (number) T=34 (number) Z=s3:new (string) F=fn (function) u=1 (number) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 94 P=84 (number) V=135 (number) G=90 (number) T=34 (number) Z=s3:new (string) F=fn (function) u=1 (number) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 95 P=51 (number) V=224 (number) G=186 (number) T=202 (number) Z=0.48710841425005869 (number) F=4168202978 (number) u=nil (ERR) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 96 P=84 (number) V=137 (number) G=90 (number) T=50 (number) Z=s5:Scale (string) F=3248082673 (number) u=1 (number) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 97 P=16 (number) V=9123 (number) G=107 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=false (boolean) S=s4:char (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 98 P=34 (number) V=0 (number) G=0 (number) T=0 (number) Z=nil (ERR) F=nil (ERR) u=nil (ERR) S=s3:new (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1 P=45 (number) V=107 (number) G=0 (number) T=0 (number) Z=nil (ERR) F=false (boolean) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=243065913 (number)
+__OP 2 9124 P=84 (number) V=139 (number) G=49 (number) T=39 (number) Z=s10:RunService (string) F=nil (ERR) u=s4:type (string) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9125 P=51 (number) V=224 (number) G=186 (number) T=202 (number) Z=0.48710841425005869 (number) F=4168202978 (number) u=nil (ERR) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9126 P=84 (number) V=141 (number) G=56 (number) T=46 (number) Z=s4:byte (string) F=s9:codepoint (string) u=s16:SetControlPoints (string) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9127 P=84 (number) V=143 (number) G=58 (number) T=45 (number) Z=nil (ERR) F=s7:running (string) u=982429961 (number) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9127 P=84 (number) V=143 (number) G=58 (number) T=45 (number) Z=nil (ERR) F=s7:running (string) u=982429961 (number) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9128 P=84 (number) V=145 (number) G=48 (number) T=58 (number) Z=982429961 (number) F=38 (number) u=s8:FromName (string) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9129 P=84 (number) V=147 (number) G=38 (number) T=35 (number) Z=t4 (table) F=-0.48536290724830655 (number) u=s3:len (string) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9130 P=51 (number) V=43 (number) G=153 (number) T=253 (number) Z=713170944 (number) F=s4:Axis (string) u=3036999733 (number) S=s27:GetPositionOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9131 P=84 (number) V=149 (number) G=39 (number) T=34 (number) Z=s3:new (string) F=882976155 (number) u=s10:RunService (string) S=0.20004195422958815 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9132 P=11 (number) V=204 (number) G=9468 (number) T=0 (number) Z=nil (ERR) F=t5 (table) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9132 P=11 (number) V=204 (number) G=9468 (number) T=0 (number) Z=nil (ERR) F=t5 (table) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9469 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9470 P=151 (number) V=53 (number) G=47 (number) T=123 (number) Z=s6:offset (string) F=s8:IsClient (string) u=s10:GetService (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9471 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9472 P=153 (number) V=55 (number) G=40 (number) T=123 (number) Z=s6:offset (string) F=2147483647 (number) u=s6:vector (string) S=3036999733 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9473 P=155 (number) V=45 (number) G=90 (number) T=123 (number) Z=s6:offset (string) F=nil (ERR) u=1 (number) S=s4:Back (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9474 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9475 P=157 (number) V=62 (number) G=42 (number) T=123 (number) Z=s6:offset (string) F=s3:Max (string) u=s6:Parent (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9476 P=0 (number) V=74 (number) G=160 (number) T=37 (number) Z=s8:function (string) F=68 (number) u=s17:PointToWorldSpace (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9477 P=0 (number) V=35 (number) G=162 (number) T=37 (number) Z=s8:function (string) F=t6 (table) u=s6:concat (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9478 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9479 P=0 (number) V=59 (number) G=62 (number) T=37 (number) Z=s8:function (string) F=true (boolean) u=s3:Max (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9480 P=90 (number) V=48 (number) G=48 (number) T=123 (number) Z=s6:offset (string) F=s8:FromName (string) u=s8:FromName (string) S=1 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9481 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9482 P=0 (number) V=34 (number) G=74 (number) T=37 (number) Z=s8:function (string) F=s3:new (string) u=68 (number) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9483 P=163 (number) V=56 (number) G=57 (number) T=123 (number) Z=s6:offset (string) F=s16:SetControlPoints (string) u=s5:Clone (string) S=fn (function) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9484 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9485 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9486 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9487 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9488 P=1017 (number) V=0 (number) G=107 (number) T=142 (number) Z=3506100948 (number) F=nil (ERR) u=false (boolean) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9489 P=10407 (number) V=0 (number) G=0 (number) T=56 (number) Z=s16:SetControlPoints (string) F=nil (ERR) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10408 P=107 (number) V=0 (number) G=0 (number) T=104 (number) Z=s3:[C] (string) F=nil (ERR) u=nil (ERR) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1018 P=165 (number) V=2 (number) G=40 (number) T=123 (number) Z=s6:offset (string) F=s9:GetLength (string) u=s6:vector (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1019 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1020 P=167 (number) V=4 (number) G=3 (number) T=123 (number) Z=s6:offset (string) F=2731440238 (number) u=s18:GetPositionOnCurve (string) S=609522423 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1021 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1022 P=169 (number) V=6 (number) G=5 (number) T=123 (number) Z=s6:offset (string) F=s5:table (string) u=2231879207 (number) S=s5:Width (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1023 P=171 (number) V=10 (number) G=7 (number) T=123 (number) Z=s6:offset (string) F=s3:Dot (string) u=s4:Lerp (string) S=t7 (table) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1024 P=173 (number) V=12 (number) G=11 (number) T=123 (number) Z=s6:offset (string) F=nil (ERR) u=nil (ERR) S=s5:pcall (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1025 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1026 P=1157 (number) V=0 (number) G=107 (number) T=142 (number) Z=3506100948 (number) F=nil (ERR) u=false (boolean) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1027 P=10407 (number) V=0 (number) G=0 (number) T=56 (number) Z=s16:SetControlPoints (string) F=nil (ERR) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10408 P=107 (number) V=0 (number) G=0 (number) T=104 (number) Z=s3:[C] (string) F=nil (ERR) u=nil (ERR) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1158 P=175 (number) V=18 (number) G=17 (number) T=123 (number) Z=s6:offset (string) F=s3:Abs (string) u=2147483647 (number) S=s4:wait (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1159 P=177 (number) V=20 (number) G=19 (number) T=123 (number) Z=s6:offset (string) F=-2 (number) u=s7:Players (string) S=3890117231 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1159 P=177 (number) V=20 (number) G=19 (number) T=123 (number) Z=s6:offset (string) F=-2 (number) u=s7:Players (string) S=3890117231 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1160 P=179 (number) V=22 (number) G=21 (number) T=123 (number) Z=s6:offset (string) F=s11:NextInteger (string) u=s1:Z (string) S=s11:linedefined (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1161 P=181 (number) V=24 (number) G=23 (number) T=123 (number) Z=s6:offset (string) F=nil (ERR) u=3772834016 (number) S=711113835 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1162 P=0 (number) V=25 (number) G=183 (number) T=37 (number) Z=s8:function (string) F=s8:IsStudio (string) u=4000264935 (number) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1163 P=0 (number) V=26 (number) G=95 (number) T=37 (number) Z=s8:function (string) F=s7:Shuffle (string) u=s1:v (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1164 P=184 (number) V=28 (number) G=27 (number) T=123 (number) Z=s6:offset (string) F=s5:slnaf (string) u=s2:<f (string) S=s4:find (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1165 P=186 (number) V=31 (number) G=29 (number) T=123 (number) Z=s6:offset (string) F=0.3057246900556575 (number) u=s14:NextUnitVector (string) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1166 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1167 P=188 (number) V=33 (number) G=32 (number) T=123 (number) Z=s6:offset (string) F=s3:Min (string) u=s10:NextNumber (string) S=s11:isyieldable (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1168 P=149 (number) V=70 (number) G=9039 (number) T=146 (number) Z=s16:identifyexecutor (string) F=s8:userdata (string) u=nil (ERR) S=882976155 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9040 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9041 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9042 P=1437 (number) V=373285012 (number) G=4951 (number) T=91 (number) Z=4294967296 (number) F=nil (ERR) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9043 P=224 (number) V=70 (number) G=3102 (number) T=146 (number) Z=s16:identifyexecutor (string) F=s8:userdata (string) u=nil (ERR) S=4168202978 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 9044 P=7635 (number) V=0 (number) G=0 (number) T=56 (number) Z=s16:SetControlPoints (string) F=nil (ERR) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 7636 P=2620 (number) V=0 (number) G=107 (number) T=142 (number) Z=3506100948 (number) F=nil (ERR) u=false (boolean) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 7637 P=10407 (number) V=0 (number) G=0 (number) T=56 (number) Z=s16:SetControlPoints (string) F=nil (ERR) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10408 P=107 (number) V=0 (number) G=0 (number) T=104 (number) Z=s3:[C] (string) F=nil (ERR) u=nil (ERR) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 2621 P=186 (number) V=70 (number) G=2146 (number) T=146 (number) Z=s16:identifyexecutor (string) F=s8:userdata (string) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 2622 P=3721 (number) V=0 (number) G=0 (number) T=56 (number) Z=s16:SetControlPoints (string) F=nil (ERR) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 3722 P=4028 (number) V=0 (number) G=107 (number) T=142 (number) Z=3506100948 (number) F=nil (ERR) u=false (boolean) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 3723 P=10407 (number) V=0 (number) G=0 (number) T=56 (number) Z=s16:SetControlPoints (string) F=nil (ERR) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10408 P=107 (number) V=0 (number) G=0 (number) T=104 (number) Z=s3:[C] (string) F=nil (ERR) u=nil (ERR) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 4029 P=32 (number) V=194 (number) G=59 (number) T=91 (number) Z=4294967296 (number) F=s18:UpdateControlPoint (string) u=true (boolean) S=s10:NextNumber (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 4030 P=167 (number) V=70 (number) G=2092 (number) T=146 (number) Z=s16:identifyexecutor (string) F=s8:userdata (string) u=nil (ERR) S=609522423 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 2093 P=176 (number) V=70 (number) G=3706 (number) T=146 (number) Z=s16:identifyexecutor (string) F=s8:userdata (string) u=nil (ERR) S=t8 (table) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 3707 P=181 (number) V=70 (number) G=3717 (number) T=146 (number) Z=s16:identifyexecutor (string) F=s8:userdata (string) u=nil (ERR) S=711113835 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 3708 P=1627 (number) V=0 (number) G=0 (number) T=56 (number) Z=s16:SetControlPoints (string) F=nil (ERR) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1628 P=3169 (number) V=0 (number) G=107 (number) T=142 (number) Z=3506100948 (number) F=nil (ERR) u=false (boolean) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 1629 P=10407 (number) V=0 (number) G=0 (number) T=56 (number) Z=s16:SetControlPoints (string) F=nil (ERR) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10408 P=107 (number) V=0 (number) G=0 (number) T=104 (number) Z=s3:[C] (string) F=nil (ERR) u=nil (ERR) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 3170 P=178 (number) V=70 (number) G=2142 (number) T=146 (number) Z=s16:identifyexecutor (string) F=s8:userdata (string) u=nil (ERR) S=t9 (table) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 2143 P=179 (number) V=70 (number) G=3731 (number) T=146 (number) Z=s16:identifyexecutor (string) F=s8:userdata (string) u=nil (ERR) S=s11:linedefined (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 2144 P=2171 (number) V=0 (number) G=0 (number) T=56 (number) Z=s16:SetControlPoints (string) F=nil (ERR) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 2172 P=2131 (number) V=0 (number) G=107 (number) T=142 (number) Z=3506100948 (number) F=nil (ERR) u=false (boolean) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 2173 P=10407 (number) V=0 (number) G=0 (number) T=56 (number) Z=s16:SetControlPoints (string) F=nil (ERR) u=nil (ERR) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 10408 P=107 (number) V=0 (number) G=0 (number) T=104 (number) Z=s3:[C] (string) F=nil (ERR) u=nil (ERR) S=false (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 2132 P=130 (number) V=1 (number) G=69 (number) T=150 (number) Z=19 (number) F=s3:>I4 (string) u=0 (number) S=243065913 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 2133 P=316 (number) V=0 (number) G=467 (number) T=53 (number) Z=s8:IsClient (string) F=nil (ERR) u=s1:T (string) S=s2311:\x0A\x09\x09\x09\x09 .@%(/*,.......      ...,,*/(#%&@@.\x0A\x09\x09\x09 (*   ,/(#%%&&@@@@&%((////(((##%###((/**,,.     ,//(&.\x0A\x09\x09   /* .%@@@@@@@@%,  .(&@@@&&&&&&@@@@@@&#(*,........*%@@@(.  ,#.\x0A\x09\x09 */ .&@@@@@@@*  (%,   *(&&@@@@@&%(*,.             .,*(#%(*@@&*  *,\x0A\x09\x09#, /@@@@@@* *&( ,&&/.,/#%&&@@@&(&@@@@@@@@@@@@#*,.....,/&@@@@@@@@( .%\x0A\x09   #  #@@@@@*/@% .#%./(,.,/*,//*,.,/(*@@@@@@@@@@@@%@@@@@@@@@#.#@@@@@@&. %\x0A\x09  /  &@@@@@@@@(%@# ..TRUNC (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 2134 P=0 (number) V=594 (number) G=15 (number) T=131 (number) Z=s12:WaitForChild (string) F=s4:task (string) u=182988734 (number) S=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 2 2135 P=542 (number) V=71 (number) G=15 (number) T=135 (number) Z=nil (ERR) F=s1:f (string) u=182988734 (number) S=s6:cancel (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 2 T=16 (number) P=0 (number) G=22 (number) V=1 (number) F=s3:>I4 (string) S=nil (ERR) u=s11:NextInteger (string) Z=s4:char (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 3 T=29 (number) P=97 (number) G=55 (number) V=123 (number) F=s6:offset (string) S=s12:nfdnormalize (string) u=2147483647 (number) Z=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 4 T=29 (number) P=99 (number) G=55 (number) V=58 (number) F=982429961 (number) S=875836468 (number) u=2147483647 (number) Z=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 5 T=0 (number) P=96 (number) G=32 (number) V=101 (number) F=2282255546 (number) S=255 (number) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6 T=0 (number) P=66 (number) G=32 (number) V=96 (number) F=255 (number) S=s6:create (string) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6 T=0 (number) P=66 (number) G=32 (number) V=96 (number) F=255 (number) S=s6:create (string) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 7 T=29 (number) P=246 (number) G=0 (number) V=10 (number) F=s3:Dot (string) S=s6:gmatch (string) u=nil (ERR) Z=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 8 T=65 (number) P=102 (number) G=55 (number) V=15 (number) F=182988734 (number) S=s4:Ceil (string) u=2147483647 (number) Z=s26:GetTangentOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 8 T=65 (number) P=102 (number) G=55 (number) V=15 (number) F=182988734 (number) S=s4:Ceil (string) u=2147483647 (number) Z=s26:GetTangentOnCurveArcLength (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9 T=186 (number) P=59 (number) G=0 (number) V=191 (number) F=2080645416 (number) S=true (boolean) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10 T=63 (number) P=104 (number) G=55 (number) V=108 (number) F=s4:Name (string) S=s3:[C] (string) u=2147483647 (number) Z=s5:Frame (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 11 T=0 (number) P=69 (number) G=32 (number) V=106 (number) F=s4:Enum (string) S=0 (number) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 12 T=29 (number) P=246 (number) G=0 (number) V=10 (number) F=s3:Dot (string) S=s6:gmatch (string) u=nil (ERR) Z=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 13 T=0 (number) P=33 (number) G=32 (number) V=108 (number) F=s4:Name (string) S=s3:Min (string) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 14 T=29 (number) P=246 (number) G=0 (number) V=10 (number) F=s3:Dot (string) S=s6:gmatch (string) u=nil (ERR) Z=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 15 T=0 (number) P=107 (number) G=31 (number) V=10344 (number) F=nil (ERR) S=false (boolean) u=0.3057246900556575 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 16 T=0 (number) P=0 (number) G=71 (number) V=10368 (number) F=nil (ERR) S=nil (ERR) u=s1:f (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=t1 (table)
+__OP 3 10369 T=0 (number) P=107 (number) G=44 (number) V=0 (number) F=nil (ERR) S=false (boolean) u=2012711750 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10345 T=0 (number) P=38 (number) G=32 (number) V=82 (number) F=s8:EnumType (string) S=s3:len (string) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10346 T=0 (number) P=120 (number) G=32 (number) V=109 (number) F=58585670 (number) S=4 (number) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10347 T=0 (number) P=54 (number) G=32 (number) V=85 (number) F=1448498774 (number) S=s6:string (string) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10348 T=50 (number) P=111 (number) G=55 (number) V=47 (number) F=s10:GetService (string) S=s4:Unit (string) u=2147483647 (number) Z=s5:Scale (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10349 T=88 (number) P=113 (number) G=55 (number) V=63 (number) F=s5:Frame (string) S=487094721 (number) u=2147483647 (number) Z=2012711986 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10350 T=117 (number) P=115 (number) G=55 (number) V=27 (number) F=s2:<f (string) S=s3:IsA (string) u=2147483647 (number) Z=s11:GetChildren (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10351 T=39 (number) P=117 (number) G=55 (number) V=87 (number) F=s7:Destroy (string) S=s11:GetChildren (string) u=2147483647 (number) Z=s10:RunService (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10352 T=0 (number) P=31 (number) G=32 (number) V=76 (number) F=nil (ERR) S=0.3057246900556575 (number) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10353 T=0 (number) P=28 (number) G=32 (number) V=119 (number) F=4 (number) S=s5:slnaf (string) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10353 T=0 (number) P=28 (number) G=32 (number) V=119 (number) F=4 (number) S=s5:slnaf (string) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10354 T=186 (number) P=59 (number) G=0 (number) V=191 (number) F=2080645416 (number) S=true (boolean) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10355 T=0 (number) P=11 (number) G=32 (number) V=88 (number) F=2012711986 (number) S=nil (ERR) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10356 T=0 (number) P=4 (number) G=32 (number) V=120 (number) F=4 (number) S=2731440238 (number) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10356 T=0 (number) P=4 (number) G=32 (number) V=120 (number) F=4 (number) S=2731440238 (number) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10357 T=0 (number) P=107 (number) G=31 (number) V=10387 (number) F=nil (ERR) S=false (boolean) u=0.3057246900556575 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10358 T=0 (number) P=0 (number) G=71 (number) V=10368 (number) F=nil (ERR) S=nil (ERR) u=s1:f (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10369 T=0 (number) P=107 (number) G=44 (number) V=0 (number) F=nil (ERR) S=false (boolean) u=2012711750 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10388 T=0 (number) P=34 (number) G=32 (number) V=9 (number) F=403207354 (number) S=s3:new (string) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10389 T=0 (number) P=30 (number) G=32 (number) V=89 (number) F=742044560 (number) S=-1 (number) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10389 T=0 (number) P=30 (number) G=32 (number) V=89 (number) F=742044560 (number) S=-1 (number) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10390 T=91 (number) P=92 (number) G=55 (number) V=11 (number) F=nil (ERR) S=s23:The metatable is locked (string) u=2147483647 (number) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10390 T=91 (number) P=92 (number) G=55 (number) V=11 (number) F=nil (ERR) S=s23:The metatable is locked (string) u=2147483647 (number) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10391 T=0 (number) P=78 (number) G=32 (number) V=94 (number) F=2022542150 (number) S=2139062143 (number) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10392 T=29 (number) P=246 (number) G=0 (number) V=10 (number) F=s3:Dot (string) S=s6:gmatch (string) u=nil (ERR) Z=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10393 T=29 (number) P=246 (number) G=0 (number) V=10 (number) F=s3:Dot (string) S=s6:gmatch (string) u=nil (ERR) Z=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10394 T=0 (number) P=61 (number) G=32 (number) V=73 (number) F=s7:__index (string) S=3713870199 (number) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10395 T=29 (number) P=246 (number) G=0 (number) V=10 (number) F=s3:Dot (string) S=s6:gmatch (string) u=nil (ERR) Z=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10396 T=0 (number) P=107 (number) G=31 (number) V=10369 (number) F=nil (ERR) S=false (boolean) u=0.3057246900556575 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10397 T=0 (number) P=0 (number) G=71 (number) V=10368 (number) F=nil (ERR) S=nil (ERR) u=s1:f (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10369 T=0 (number) P=107 (number) G=44 (number) V=0 (number) F=nil (ERR) S=false (boolean) u=2012711750 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10370 T=33 (number) P=77 (number) G=55 (number) V=46 (number) F=s4:byte (string) S=s1:X (string) u=2147483647 (number) Z=s3:Min (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10371 T=0 (number) P=44 (number) G=32 (number) V=66 (number) F=s6:create (string) S=2012711750 (number) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10372 T=29 (number) P=246 (number) G=0 (number) V=10 (number) F=s3:Dot (string) S=s6:gmatch (string) u=nil (ERR) Z=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10373 T=186 (number) P=59 (number) G=0 (number) V=191 (number) F=2080645416 (number) S=true (boolean) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10374 T=0 (number) P=11 (number) G=32 (number) V=121 (number) F=s9:FromValue (string) S=nil (ERR) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10374 T=0 (number) P=11 (number) G=32 (number) V=121 (number) F=s9:FromValue (string) S=nil (ERR) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10375 T=0 (number) P=40 (number) G=32 (number) V=65 (number) F=s26:GetTangentOnCurveArcLength (string) S=s6:vector (string) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10376 T=186 (number) P=59 (number) G=0 (number) V=191 (number) F=2080645416 (number) S=true (boolean) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10377 T=18 (number) P=122 (number) G=55 (number) V=22 (number) F=s11:NextInteger (string) S=nil (ERR) u=2147483647 (number) Z=s3:Abs (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10378 T=14 (number) P=124 (number) G=55 (number) V=58 (number) F=982429961 (number) S=2 (number) u=2147483647 (number) Z=s8:IsServer (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10378 T=14 (number) P=124 (number) G=55 (number) V=58 (number) F=982429961 (number) S=2 (number) u=2147483647 (number) Z=s8:IsServer (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10379 T=29 (number) P=246 (number) G=0 (number) V=10 (number) F=s3:Dot (string) S=s6:gmatch (string) u=nil (ERR) Z=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10380 T=0 (number) P=95 (number) G=32 (number) V=126 (number) F=3991793133 (number) S=s1:v (string) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10381 T=0 (number) P=36 (number) G=32 (number) V=67 (number) F=-1 (number) S=s4:game (string) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10382 T=0 (number) P=107 (number) G=31 (number) V=10397 (number) F=nil (ERR) S=false (boolean) u=0.3057246900556575 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10383 T=0 (number) P=0 (number) G=71 (number) V=10368 (number) F=nil (ERR) S=nil (ERR) u=s1:f (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10369 T=0 (number) P=107 (number) G=44 (number) V=0 (number) F=nil (ERR) S=false (boolean) u=2012711750 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10398 T=186 (number) P=59 (number) G=0 (number) V=191 (number) F=2080645416 (number) S=true (boolean) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10399 T=39 (number) P=127 (number) G=55 (number) V=81 (number) F=s2:>f (string) S=s6:Path2D (string) u=2147483647 (number) Z=s10:RunService (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10400 T=45 (number) P=80 (number) G=55 (number) V=91 (number) F=4294967296 (number) S=8 (number) u=2147483647 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10400 T=45 (number) P=80 (number) G=55 (number) V=91 (number) F=4294967296 (number) S=8 (number) u=2147483647 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10401 T=83 (number) P=129 (number) G=55 (number) V=1 (number) F=s3:>I4 (string) S=nil (ERR) u=2147483647 (number) Z=s9:ScreenGui (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10402 T=46 (number) P=131 (number) G=55 (number) V=61 (number) F=3713870199 (number) S=s12:WaitForChild (string) u=2147483647 (number) Z=s4:byte (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10403 T=87 (number) P=88 (number) G=73 (number) V=87 (number) F=s7:Destroy (string) S=2012711986 (number) u=s7:__index (string) Z=s7:Destroy (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10403 T=87 (number) P=88 (number) G=73 (number) V=87 (number) F=s7:Destroy (string) S=2012711986 (number) u=s7:__index (string) Z=s7:Destroy (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10404 T=0 (number) P=70 (number) G=31 (number) V=179 (number) F=s11:linedefined (string) S=s8:userdata (string) u=0.3057246900556575 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10405 T=10328 (number) P=107527224 (number) G=0 (number) V=16 (number) F=s4:char (string) S=nil (ERR) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10406 T=0 (number) P=107 (number) G=31 (number) V=6925 (number) F=nil (ERR) S=false (boolean) u=0.3057246900556575 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10407 T=0 (number) P=0 (number) G=71 (number) V=10368 (number) F=nil (ERR) S=nil (ERR) u=s1:f (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10369 T=0 (number) P=107 (number) G=44 (number) V=0 (number) F=nil (ERR) S=false (boolean) u=2012711750 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6926 T=0 (number) P=43 (number) G=32 (number) V=30 (number) F=-1 (number) S=s4:Axis (string) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6927 T=71 (number) P=1 (number) G=55 (number) V=23 (number) F=3772834016 (number) S=s3:>I4 (string) u=2147483647 (number) Z=s1:f (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6927 T=71 (number) P=1 (number) G=55 (number) V=23 (number) F=3772834016 (number) S=s3:>I4 (string) u=2147483647 (number) Z=s1:f (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6928 T=22 (number) P=3 (number) G=55 (number) V=39 (number) F=s10:RunService (string) S=s18:GetPositionOnCurve (string) u=2147483647 (number) Z=s11:NextInteger (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6929 T=29 (number) P=246 (number) G=0 (number) V=10 (number) F=s3:Dot (string) S=s6:gmatch (string) u=nil (ERR) Z=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6930 T=47 (number) P=5 (number) G=55 (number) V=8 (number) F=0 (number) S=2231879207 (number) u=2147483647 (number) Z=s10:GetService (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6931 T=186 (number) P=59 (number) G=0 (number) V=191 (number) F=2080645416 (number) S=true (boolean) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6932 T=29 (number) P=246 (number) G=0 (number) V=10 (number) F=s3:Dot (string) S=s6:gmatch (string) u=nil (ERR) Z=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6933 T=29 (number) P=246 (number) G=0 (number) V=10 (number) F=s3:Dot (string) S=s6:gmatch (string) u=nil (ERR) Z=s14:NextUnitVector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6934 T=0 (number) P=53 (number) G=32 (number) V=7 (number) F=s4:Lerp (string) S=s8:IsClient (string) u=s10:NextNumber (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6935 T=186 (number) P=59 (number) G=0 (number) V=191 (number) F=2080645416 (number) S=true (boolean) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6936 T=0 (number) P=205 (number) G=49 (number) V=9937 (number) F=nil (ERR) S=4161290832 (number) u=s4:type (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 6936 T=0 (number) P=205 (number) G=49 (number) V=9937 (number) F=nil (ERR) S=4161290832 (number) u=s4:type (string) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9938 T=50 (number) P=84 (number) G=57 (number) V=10 (number) F=s3:Dot (string) S=0.20004195422958815 (number) u=s5:Clone (string) Z=s5:Scale (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9939 T=253 (number) P=51 (number) G=153 (number) V=43 (number) F=s4:Axis (string) S=s27:GetPositionOnCurveArcLength (string) u=3036999733 (number) Z=713170944 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9940 T=17 (number) P=75 (number) G=12 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=nil (ERR) Z=2147483647 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9941 T=27 (number) P=84 (number) G=54 (number) V=17 (number) F=2147483647 (number) S=0.20004195422958815 (number) u=s6:string (string) Z=s2:<f (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9942 T=202 (number) P=51 (number) G=186 (number) V=224 (number) F=4168202978 (number) S=s27:GetPositionOnCurveArcLength (string) u=nil (ERR) Z=0.48710841425005869 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9943 T=41 (number) P=84 (number) G=55 (number) V=19 (number) F=s7:Players (string) S=0.20004195422958815 (number) u=2147483647 (number) Z=s4:Size (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9943 T=41 (number) P=84 (number) G=55 (number) V=19 (number) F=s7:Players (string) S=0.20004195422958815 (number) u=2147483647 (number) Z=s4:Size (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9944 T=60 (number) P=84 (number) G=46 (number) V=21 (number) F=s1:Z (string) S=0.20004195422958815 (number) u=s4:byte (string) Z=s6:Random (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9945 T=57 (number) P=84 (number) G=90 (number) V=23 (number) F=3772834016 (number) S=0.20004195422958815 (number) u=1 (number) Z=s5:Clone (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9945 T=57 (number) P=84 (number) G=90 (number) V=23 (number) F=3772834016 (number) S=0.20004195422958815 (number) u=1 (number) Z=s5:Clone (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9946 T=253 (number) P=51 (number) G=153 (number) V=43 (number) F=s4:Axis (string) S=s27:GetPositionOnCurveArcLength (string) u=3036999733 (number) Z=713170944 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9947 T=0 (number) P=16 (number) G=107 (number) V=10000 (number) F=nil (ERR) S=s4:char (string) u=false (boolean) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9948 T=0 (number) P=34 (number) G=0 (number) V=0 (number) F=nil (ERR) S=s3:new (string) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1 T=0 (number) P=45 (number) G=0 (number) V=107 (number) F=false (boolean) S=nil (ERR) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=243065913 (number)
+__OP 3 10001 T=31 (number) P=84 (number) G=68 (number) V=25 (number) F=s8:IsStudio (string) S=0.20004195422958815 (number) u=s8:Position (string) Z=0.3057246900556575 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10002 T=71 (number) P=84 (number) G=32 (number) V=27 (number) F=s2:<f (string) S=0.20004195422958815 (number) u=s10:NextNumber (string) Z=s1:f (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10002 T=71 (number) P=84 (number) G=32 (number) V=27 (number) F=s2:<f (string) S=0.20004195422958815 (number) u=s10:NextNumber (string) Z=s1:f (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10003 T=53 (number) P=75 (number) G=29 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=s14:NextUnitVector (string) Z=s8:IsClient (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10004 T=34 (number) P=84 (number) G=54 (number) V=31 (number) F=0.3057246900556575 (number) S=0.20004195422958815 (number) u=s6:string (string) Z=s3:new (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10005 T=61 (number) P=75 (number) G=33 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=s3:Min (string) Z=3713870199 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10006 T=42 (number) P=75 (number) G=15 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=182988734 (number) Z=s6:Parent (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10006 T=42 (number) P=75 (number) G=15 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=182988734 (number) Z=s6:Parent (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10007 T=253 (number) P=51 (number) G=153 (number) V=43 (number) F=s4:Axis (string) S=s27:GetPositionOnCurveArcLength (string) u=3036999733 (number) Z=713170944 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10008 T=40 (number) P=75 (number) G=71 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=s1:f (string) Z=s6:vector (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10009 T=253 (number) P=51 (number) G=153 (number) V=43 (number) F=s4:Axis (string) S=s27:GetPositionOnCurveArcLength (string) u=3036999733 (number) Z=713170944 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10010 T=50 (number) P=75 (number) G=8 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=0 (number) Z=s5:Scale (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10011 T=0 (number) P=16 (number) G=107 (number) V=1027 (number) F=nil (ERR) S=s4:char (string) u=false (boolean) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10012 T=0 (number) P=34 (number) G=0 (number) V=0 (number) F=nil (ERR) S=s3:new (string) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1 T=0 (number) P=45 (number) G=0 (number) V=107 (number) F=false (boolean) S=nil (ERR) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=243065913 (number)
+__OP 3 1028 T=47 (number) P=75 (number) G=86 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=s4:Sign (string) Z=s10:GetService (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1029 T=39 (number) P=75 (number) G=75 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=3157963664 (number) Z=s10:RunService (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1030 T=253 (number) P=51 (number) G=153 (number) V=43 (number) F=s4:Axis (string) S=s27:GetPositionOnCurveArcLength (string) u=3036999733 (number) Z=713170944 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1031 T=43 (number) P=84 (number) G=84 (number) V=13 (number) F=3433170667 (number) S=0.20004195422958815 (number) u=0.20004195422958815 (number) Z=s4:Axis (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1032 T=253 (number) P=51 (number) G=153 (number) V=43 (number) F=s4:Axis (string) S=s27:GetPositionOnCurveArcLength (string) u=3036999733 (number) Z=713170944 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1033 T=59 (number) P=75 (number) G=133 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=1842336291 (number) Z=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1034 T=68 (number) P=75 (number) G=83 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=s9:ScreenGui (string) Z=s8:Position (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1035 T=39 (number) P=75 (number) G=60 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=s6:Random (string) Z=s10:RunService (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1035 T=39 (number) P=75 (number) G=60 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=s6:Random (string) Z=s10:RunService (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1036 T=253 (number) P=51 (number) G=153 (number) V=43 (number) F=s4:Axis (string) S=s27:GetPositionOnCurveArcLength (string) u=3036999733 (number) Z=713170944 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1037 T=41 (number) P=75 (number) G=68 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=s8:Position (string) Z=s4:Size (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1038 T=59 (number) P=75 (number) G=84 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=0.20004195422958815 (number) Z=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1038 T=59 (number) P=75 (number) G=84 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=0.20004195422958815 (number) Z=true (boolean) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1039 T=0 (number) P=16 (number) G=107 (number) V=82 (number) F=s8:EnumType (string) S=s4:char (string) u=false (boolean) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1040 T=0 (number) P=34 (number) G=0 (number) V=0 (number) F=nil (ERR) S=s3:new (string) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1 T=0 (number) P=45 (number) G=0 (number) V=107 (number) F=false (boolean) S=nil (ERR) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=243065913 (number)
+__OP 3 83 T=57 (number) P=75 (number) G=79 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=1195853639 (number) Z=s5:Clone (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 84 T=202 (number) P=51 (number) G=186 (number) V=224 (number) F=4168202978 (number) S=s27:GetPositionOnCurveArcLength (string) u=nil (ERR) Z=0.48710841425005869 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 85 T=202 (number) P=51 (number) G=186 (number) V=224 (number) F=4168202978 (number) S=s27:GetPositionOnCurveArcLength (string) u=nil (ERR) Z=0.48710841425005869 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 86 T=253 (number) P=51 (number) G=153 (number) V=43 (number) F=s4:Axis (string) S=s27:GetPositionOnCurveArcLength (string) u=3036999733 (number) Z=713170944 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 87 T=40 (number) P=75 (number) G=69 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=0 (number) Z=s6:vector (string) Y=nil (skip) J=nil (skip) __REG=t2 (table)
+__OP 3 88 T=202 (number) P=51 (number) G=186 (number) V=224 (number) F=4168202978 (number) S=s27:GetPositionOnCurveArcLength (string) u=nil (ERR) Z=0.48710841425005869 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 89 T=61 (number) P=75 (number) G=134 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=nil (ERR) Z=3713870199 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 90 T=202 (number) P=51 (number) G=186 (number) V=224 (number) F=4168202978 (number) S=s27:GetPositionOnCurveArcLength (string) u=nil (ERR) Z=0.48710841425005869 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 91 T=35 (number) P=84 (number) G=45 (number) V=63 (number) F=s5:Frame (string) S=0.20004195422958815 (number) u=nil (ERR) Z=t3 (table) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 92 T=253 (number) P=51 (number) G=153 (number) V=43 (number) F=s4:Axis (string) S=s27:GetPositionOnCurveArcLength (string) u=3036999733 (number) Z=713170944 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 93 T=39 (number) P=75 (number) G=61 (number) V=0 (number) F=nil (ERR) S=3157963664 (number) u=3713870199 (number) Z=s10:RunService (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 94 T=34 (number) P=84 (number) G=90 (number) V=135 (number) F=fn (function) S=0.20004195422958815 (number) u=1 (number) Z=s3:new (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 94 T=34 (number) P=84 (number) G=90 (number) V=135 (number) F=fn (function) S=0.20004195422958815 (number) u=1 (number) Z=s3:new (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 95 T=202 (number) P=51 (number) G=186 (number) V=224 (number) F=4168202978 (number) S=s27:GetPositionOnCurveArcLength (string) u=nil (ERR) Z=0.48710841425005869 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 96 T=50 (number) P=84 (number) G=90 (number) V=137 (number) F=3248082673 (number) S=0.20004195422958815 (number) u=1 (number) Z=s5:Scale (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 97 T=0 (number) P=16 (number) G=107 (number) V=9123 (number) F=nil (ERR) S=s4:char (string) u=false (boolean) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 98 T=0 (number) P=34 (number) G=0 (number) V=0 (number) F=nil (ERR) S=s3:new (string) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1 T=0 (number) P=45 (number) G=0 (number) V=107 (number) F=false (boolean) S=nil (ERR) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=243065913 (number)
+__OP 3 9124 T=39 (number) P=84 (number) G=49 (number) V=139 (number) F=nil (ERR) S=0.20004195422958815 (number) u=s4:type (string) Z=s10:RunService (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9125 T=202 (number) P=51 (number) G=186 (number) V=224 (number) F=4168202978 (number) S=s27:GetPositionOnCurveArcLength (string) u=nil (ERR) Z=0.48710841425005869 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9126 T=46 (number) P=84 (number) G=56 (number) V=141 (number) F=s9:codepoint (string) S=0.20004195422958815 (number) u=s16:SetControlPoints (string) Z=s4:byte (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9127 T=45 (number) P=84 (number) G=58 (number) V=143 (number) F=s7:running (string) S=0.20004195422958815 (number) u=982429961 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9127 T=45 (number) P=84 (number) G=58 (number) V=143 (number) F=s7:running (string) S=0.20004195422958815 (number) u=982429961 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9128 T=58 (number) P=84 (number) G=48 (number) V=145 (number) F=38 (number) S=0.20004195422958815 (number) u=s8:FromName (string) Z=982429961 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9129 T=35 (number) P=84 (number) G=38 (number) V=147 (number) F=-0.48536290724830655 (number) S=0.20004195422958815 (number) u=s3:len (string) Z=t4 (table) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9130 T=253 (number) P=51 (number) G=153 (number) V=43 (number) F=s4:Axis (string) S=s27:GetPositionOnCurveArcLength (string) u=3036999733 (number) Z=713170944 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9131 T=34 (number) P=84 (number) G=39 (number) V=149 (number) F=882976155 (number) S=0.20004195422958815 (number) u=s10:RunService (string) Z=s3:new (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9132 T=0 (number) P=11 (number) G=9468 (number) V=204 (number) F=t5 (table) S=nil (ERR) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9132 T=0 (number) P=11 (number) G=9468 (number) V=204 (number) F=t5 (table) S=nil (ERR) u=nil (ERR) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9469 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9470 T=123 (number) P=151 (number) G=47 (number) V=53 (number) F=s8:IsClient (string) S=nil (ERR) u=s10:GetService (string) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9471 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9472 T=123 (number) P=153 (number) G=40 (number) V=55 (number) F=2147483647 (number) S=3036999733 (number) u=s6:vector (string) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9473 T=123 (number) P=155 (number) G=90 (number) V=45 (number) F=nil (ERR) S=s4:Back (string) u=1 (number) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9474 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9475 T=123 (number) P=157 (number) G=42 (number) V=62 (number) F=s3:Max (string) S=nil (ERR) u=s6:Parent (string) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9476 T=37 (number) P=0 (number) G=160 (number) V=74 (number) F=68 (number) S=nil (ERR) u=s17:PointToWorldSpace (string) Z=s8:function (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9477 T=37 (number) P=0 (number) G=162 (number) V=35 (number) F=t6 (table) S=nil (ERR) u=s6:concat (string) Z=s8:function (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9478 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9479 T=37 (number) P=0 (number) G=62 (number) V=59 (number) F=true (boolean) S=nil (ERR) u=s3:Max (string) Z=s8:function (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9480 T=123 (number) P=90 (number) G=48 (number) V=48 (number) F=s8:FromName (string) S=1 (number) u=s8:FromName (string) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9481 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9482 T=37 (number) P=0 (number) G=74 (number) V=34 (number) F=s3:new (string) S=nil (ERR) u=68 (number) Z=s8:function (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9483 T=123 (number) P=163 (number) G=57 (number) V=56 (number) F=s16:SetControlPoints (string) S=fn (function) u=s5:Clone (string) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9484 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9485 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9486 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9487 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9488 T=142 (number) P=1017 (number) G=107 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=false (boolean) Z=3506100948 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9489 T=56 (number) P=10407 (number) G=0 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=nil (ERR) Z=s16:SetControlPoints (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10408 T=104 (number) P=107 (number) G=0 (number) V=0 (number) F=nil (ERR) S=false (boolean) u=nil (ERR) Z=s3:[C] (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1018 T=123 (number) P=165 (number) G=40 (number) V=2 (number) F=s9:GetLength (string) S=nil (ERR) u=s6:vector (string) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1019 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1020 T=123 (number) P=167 (number) G=3 (number) V=4 (number) F=2731440238 (number) S=609522423 (number) u=s18:GetPositionOnCurve (string) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1021 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1022 T=123 (number) P=169 (number) G=5 (number) V=6 (number) F=s5:table (string) S=s5:Width (string) u=2231879207 (number) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1023 T=123 (number) P=171 (number) G=7 (number) V=10 (number) F=s3:Dot (string) S=t7 (table) u=s4:Lerp (string) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1024 T=123 (number) P=173 (number) G=11 (number) V=12 (number) F=nil (ERR) S=s5:pcall (string) u=nil (ERR) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1025 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1026 T=142 (number) P=1157 (number) G=107 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=false (boolean) Z=3506100948 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1027 T=56 (number) P=10407 (number) G=0 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=nil (ERR) Z=s16:SetControlPoints (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10408 T=104 (number) P=107 (number) G=0 (number) V=0 (number) F=nil (ERR) S=false (boolean) u=nil (ERR) Z=s3:[C] (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1158 T=123 (number) P=175 (number) G=17 (number) V=18 (number) F=s3:Abs (string) S=s4:wait (string) u=2147483647 (number) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1159 T=123 (number) P=177 (number) G=19 (number) V=20 (number) F=-2 (number) S=3890117231 (number) u=s7:Players (string) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1159 T=123 (number) P=177 (number) G=19 (number) V=20 (number) F=-2 (number) S=3890117231 (number) u=s7:Players (string) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1160 T=123 (number) P=179 (number) G=21 (number) V=22 (number) F=s11:NextInteger (string) S=s11:linedefined (string) u=s1:Z (string) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1161 T=123 (number) P=181 (number) G=23 (number) V=24 (number) F=nil (ERR) S=711113835 (number) u=3772834016 (number) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1162 T=37 (number) P=0 (number) G=183 (number) V=25 (number) F=s8:IsStudio (string) S=nil (ERR) u=4000264935 (number) Z=s8:function (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1163 T=37 (number) P=0 (number) G=95 (number) V=26 (number) F=s7:Shuffle (string) S=nil (ERR) u=s1:v (string) Z=s8:function (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1164 T=123 (number) P=184 (number) G=27 (number) V=28 (number) F=s5:slnaf (string) S=s4:find (string) u=s2:<f (string) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1165 T=123 (number) P=186 (number) G=29 (number) V=31 (number) F=0.3057246900556575 (number) S=nil (ERR) u=s14:NextUnitVector (string) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1166 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1167 T=123 (number) P=188 (number) G=32 (number) V=33 (number) F=s3:Min (string) S=s11:isyieldable (string) u=s10:NextNumber (string) Z=s6:offset (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1168 T=146 (number) P=149 (number) G=9039 (number) V=70 (number) F=s8:userdata (string) S=882976155 (number) u=nil (ERR) Z=s16:identifyexecutor (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9040 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9041 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9042 T=91 (number) P=1437 (number) G=4951 (number) V=373285012 (number) F=nil (ERR) S=nil (ERR) u=nil (ERR) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9043 T=146 (number) P=224 (number) G=3102 (number) V=70 (number) F=s8:userdata (string) S=4168202978 (number) u=nil (ERR) Z=s16:identifyexecutor (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 9044 T=56 (number) P=7635 (number) G=0 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=nil (ERR) Z=s16:SetControlPoints (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 7636 T=142 (number) P=2620 (number) G=107 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=false (boolean) Z=3506100948 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 7637 T=56 (number) P=10407 (number) G=0 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=nil (ERR) Z=s16:SetControlPoints (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10408 T=104 (number) P=107 (number) G=0 (number) V=0 (number) F=nil (ERR) S=false (boolean) u=nil (ERR) Z=s3:[C] (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 2621 T=146 (number) P=186 (number) G=2146 (number) V=70 (number) F=s8:userdata (string) S=nil (ERR) u=nil (ERR) Z=s16:identifyexecutor (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 2622 T=56 (number) P=3721 (number) G=0 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=nil (ERR) Z=s16:SetControlPoints (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 3722 T=142 (number) P=4028 (number) G=107 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=false (boolean) Z=3506100948 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 3723 T=56 (number) P=10407 (number) G=0 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=nil (ERR) Z=s16:SetControlPoints (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10408 T=104 (number) P=107 (number) G=0 (number) V=0 (number) F=nil (ERR) S=false (boolean) u=nil (ERR) Z=s3:[C] (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 4029 T=91 (number) P=32 (number) G=59 (number) V=194 (number) F=s18:UpdateControlPoint (string) S=s10:NextNumber (string) u=true (boolean) Z=4294967296 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 4030 T=146 (number) P=167 (number) G=2092 (number) V=70 (number) F=s8:userdata (string) S=609522423 (number) u=nil (ERR) Z=s16:identifyexecutor (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 2093 T=146 (number) P=176 (number) G=3706 (number) V=70 (number) F=s8:userdata (string) S=t8 (table) u=nil (ERR) Z=s16:identifyexecutor (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 3707 T=146 (number) P=181 (number) G=3717 (number) V=70 (number) F=s8:userdata (string) S=711113835 (number) u=nil (ERR) Z=s16:identifyexecutor (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 3708 T=56 (number) P=1627 (number) G=0 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=nil (ERR) Z=s16:SetControlPoints (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1628 T=142 (number) P=3169 (number) G=107 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=false (boolean) Z=3506100948 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 1629 T=56 (number) P=10407 (number) G=0 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=nil (ERR) Z=s16:SetControlPoints (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10408 T=104 (number) P=107 (number) G=0 (number) V=0 (number) F=nil (ERR) S=false (boolean) u=nil (ERR) Z=s3:[C] (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 3170 T=146 (number) P=178 (number) G=2142 (number) V=70 (number) F=s8:userdata (string) S=t9 (table) u=nil (ERR) Z=s16:identifyexecutor (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 2143 T=146 (number) P=179 (number) G=3731 (number) V=70 (number) F=s8:userdata (string) S=s11:linedefined (string) u=nil (ERR) Z=s16:identifyexecutor (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 2144 T=56 (number) P=2171 (number) G=0 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=nil (ERR) Z=s16:SetControlPoints (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 2172 T=142 (number) P=2131 (number) G=107 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=false (boolean) Z=3506100948 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 2173 T=56 (number) P=10407 (number) G=0 (number) V=0 (number) F=nil (ERR) S=nil (ERR) u=nil (ERR) Z=s16:SetControlPoints (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 10408 T=104 (number) P=107 (number) G=0 (number) V=0 (number) F=nil (ERR) S=false (boolean) u=nil (ERR) Z=s3:[C] (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 2132 T=150 (number) P=130 (number) G=69 (number) V=1 (number) F=s3:>I4 (string) S=243065913 (number) u=0 (number) Z=19 (number) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 2133 T=53 (number) P=316 (number) G=467 (number) V=0 (number) F=nil (ERR) S=s2311:\x0A\x09\x09\x09\x09 .@%(/*,.......      ...,,*/(#%&@@.\x0A\x09\x09\x09 (*   ,/(#%%&&@@@@&%((////(((##%###((/**,,.     ,//(&.\x0A\x09\x09   /* .%@@@@@@@@%,  .(&@@@&&&&&&@@@@@@&#(*,........*%@@@(.  ,#.\x0A\x09\x09 */ .&@@@@@@@*  (%,   *(&&@@@@@&%(*,.             .,*(#%(*@@&*  *,\x0A\x09\x09#, /@@@@@@* *&( ,&&/.,/#%&&@@@&(&@@@@@@@@@@@@#*,.....,/&@@@@@@@@( .%\x0A\x09   #  #@@@@@*/@% .#%./(,.,/*,//*,.,/(*@@@@@@@@@@@@%@@@@@@@@@#.#@@@@@@&. %\x0A\x09  /  &@@@@@@@@(%@# ..TRUNC (string) u=s1:T (string) Z=s8:IsClient (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 2134 T=131 (number) P=0 (number) G=15 (number) V=594 (number) F=s4:task (string) S=nil (ERR) u=182988734 (number) Z=s12:WaitForChild (string) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+__OP 3 2135 T=135 (number) P=542 (number) G=15 (number) V=71 (number) F=s1:f (string) S=s6:cancel (string) u=182988734 (number) Z=nil (ERR) Y=nil (skip) J=nil (skip) __REG=nil? (nil)
+== POSTSTOP done ==

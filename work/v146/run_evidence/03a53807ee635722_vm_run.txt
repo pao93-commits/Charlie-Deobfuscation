@@ -1,0 +1,5 @@
+v15 boot check: 03a53807ee635722
+run_seconds=120 rc=0 timed_out=False
+
+TAILSHAPE F
+VMT-FAIL err=[string "Luraph    "]:1: attempt to index nil with 'cancel'

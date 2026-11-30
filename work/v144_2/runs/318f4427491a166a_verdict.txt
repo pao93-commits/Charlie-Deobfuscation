@@ -1,0 +1,6 @@
+TRUNCATED-UPSTREAM evidence 318f4427491a166a (v14.4.2, 46654B):
+  1. published file ends mid-payload: tail = 'WW3K!WW3O!WW3O!WW3V!!!!E!!!!A!<<+!!WW4"!WW3r!!!!O!!!!A!<<*$!'
+  2. body contains an ASCII85 second-stage blob opened as [==[LPH}... at body col 9345 that is NEVER closed (no ]==], no VM tail }):X();)
+  3. bin/luau-ast: Malformed string (0,9345)-(0,46575) = the open long bracket runs to EOF
+  4. bin/lua5.4 also fails (Luau-only numeric separators) => no engine can load the published copy
+  5. quiet run: OUTER-LOADFAIL (sample never loads) -- same honest class as the v14.4.2 truncated-upstream precedent (LESSONS 48)

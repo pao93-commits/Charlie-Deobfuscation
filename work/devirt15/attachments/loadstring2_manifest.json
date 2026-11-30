@@ -1,0 +1,558 @@
+{
+ "sample": "loadstring2",
+ "chunk": "samples/attachments/loadstring2.txt",
+ "chunk_bytes": 2271173,
+ "census": {
+  "total": 105,
+  "numfun": 19,
+  "namefun": 54,
+  "vals": 32
+ },
+ "classes": {
+  "PROG": 10,
+  "VALUE_global": 23,
+  "DECOY": 3,
+  "SMALL": 26,
+  "VM_HANDLER": 31,
+  "VALUE_number": 2,
+  "VALUE_table": 1,
+  "VALUE_other": 6,
+  "AMBIG": 1,
+  "NESTED_VM": 2
+ },
+ "entries": [
+  {
+   "kind": "num",
+   "key": "3",
+   "class": "PROG",
+   "features": {
+    "len": 245,
+    "dispatch": 0,
+    "cmps": 0,
+    "slots": 4,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     "VirtualInput",
+     "VirtualUser"
+    ],
+    "rstrs": 2,
+    "sample_strings": [
+     "VirtualInputManager",
+     "VirtualUser"
+    ]
+   }
+  },
+  {
+   "kind": "num",
+   "key": "1709",
+   "class": "DECOY",
+   "features": {
+    "len": 269,
+    "dispatch": 0,
+    "cmps": 1,
+    "slots": 15,
+    "lcg": 1,
+    "instr": 0,
+    "apis": [],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "12171",
+   "class": "DECOY",
+   "features": {
+    "len": 330,
+    "dispatch": 0,
+    "cmps": 1,
+    "slots": 19,
+    "lcg": 2,
+    "instr": 0,
+    "apis": [],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "121",
+   "class": "PROG",
+   "features": {
+    "len": 346,
+    "dispatch": 0,
+    "cmps": 0,
+    "slots": 1,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     "math.rad",
+     "math.max",
+     "flag("
+    ],
+    "rstrs": 3,
+    "sample_strings": [
+     "TopSpeed",
+     "SteerDegreesPerSecond",
+     "HighSpeedSteerScale"
+    ]
+   }
+  },
+  {
+   "kind": "num",
+   "key": "8906",
+   "class": "PROG",
+   "features": {
+    "len": 652,
+    "dispatch": 0,
+    "cmps": 0,
+    "slots": 3,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     "Vector3",
+     "CFrame",
+     "os.clock",
+     "AssemblyLinear",
+     "pcall",
+     "isOn(",
+     "moveWindow"
+    ],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "110",
+   "class": "PROG",
+   "features": {
+    "len": 300,
+    "dispatch": 0,
+    "cmps": 0,
+    "slots": 4,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     "task.wait",
+     ":GetDescendants",
+     "pcall"
+    ],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "3036",
+   "class": "DECOY",
+   "features": {
+    "len": 651,
+    "dispatch": 0,
+    "cmps": 3,
+    "slots": 38,
+    "lcg": 9,
+    "instr": 0,
+    "apis": [],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "6",
+   "class": "PROG",
+   "features": {
+    "len": 570,
+    "dispatch": 0,
+    "cmps": 0,
+    "slots": 1,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     "pcall"
+    ],
+    "rstrs": 4,
+    "sample_strings": [
+     "function",
+     "function",
+     "function",
+     "thread"
+    ]
+   }
+  },
+  {
+   "kind": "num",
+   "key": "1438",
+   "class": "PROG",
+   "features": {
+    "len": 162,
+    "dispatch": 0,
+    "cmps": 0,
+    "slots": 1,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     ":FindFirstChild",
+     "Humanoid"
+    ],
+    "rstrs": 1,
+    "sample_strings": [
+     "Humanoid"
+    ]
+   }
+  },
+  {
+   "kind": "num",
+   "key": "11",
+   "class": "AMBIG",
+   "features": {
+    "len": 520,
+    "dispatch": 0,
+    "cmps": 0,
+    "slots": 1,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     "Enum."
+    ],
+    "rstrs": 2,
+    "sample_strings": [
+     "BasePart",
+     "Texture"
+    ]
+   }
+  },
+  {
+   "kind": "num",
+   "key": "9711",
+   "class": "NESTED_VM",
+   "features": {
+    "len": 27154,
+    "dispatch": 0,
+    "cmps": 107,
+    "slots": 132,
+    "lcg": 0,
+    "instr": 282,
+    "apis": [],
+    "rstrs": 0,
+    "sample_strings": []
+   }
+  },
+  {
+   "kind": "num",
+   "key": "26",
+   "class": "PROG",
+   "features": {
+    "len": 479,
+    "dispatch": 0,
+    "cmps": 0,
+    "slots": 6,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     ":GetDescendants",
+     "Character",
+     "isOn("
+    ],
+    "rstrs": 2,
+    "sample_strings": [
+     "NoClip",
+     "BasePart"
+    ]
+   }
+  },
+  {
+   "kind": "num",
+   "key": "119",
+   "class": "PROG",
+   "features": {
+    "len": 1424,
+    "dispatch": 0,
+    "cmps": 0,
+    "slots": 6,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     "os.clock",
+     "math.max",
+     ":GetChildren",
+     ":FindFirstChild",
+     "AssemblyLinear",
+     "Humanoid",
+     "Character",
+     "table.insert"
+    ],
+    "rstrs": 8,
+    "sample_strings": [
+     "Kraken",
+     "Drilla",
+     "BasePart",
+     "RaceMount",
+     "BasePart",
+     "Hitbox"
+    ]
+   }
+  },
+  {
+   "kind": "num",
+   "key": "44",
+   "class": "PROG",
+   "features": {
+    "len": 723,
+    "dispatch": 0,
+    "cmps": 1,
+    "slots": 2,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     "Vector3",
+     "math.min",
+     "AssemblyLinear",
+     "rawget"
+    ],
+    "rstrs": 6,
+    "sample_strings": [
+     "AirSeconds",
+     "number",
+     "Grounded",
+     "Launched",
+     "StickMinRatio",
+     "function"
+    ]
+   }
+  },
+  {
+   "kind": "num",
+   "key": "62",
+   "class": "PROG",
+   "features": {
+    "len": 236,
+    "dispatch": 0,
+    "cmps": 0,
+    "slots": 2,
+    "lcg": 0,
+    "instr": 0,
+    "apis": [
+     "math.min",
+     "flag("
+    ],
+    "rstrs": 1,
+    "sample_strings": [
+     "TopSpeed"
+    ]
+   }
+  },
+  {
+   "kind": "num",
+   "key": "2",
+   "class": "NESTED_VM",
+   "features": {
+    "len": 2218585,
+    "dispatch": 214,
+    "cmps": 711,
+    "slots": 1587,
+    "lcg": 1,
+    "instr": 1443,
+    "apis": [
+     "Enum.",
+     "Color3",
+     "Vector3",
+     "Vector2",
+     "CFrame",
+     "os.clock",
+     "math.rad",
+     "math.max",
+     "math.min",
+     "string.format",
+     ":GetDescendants",
+     ":FindFirstChild",
+     "AssemblyLinear",
+     "Humanoid",
+     "Character",
+     "table.insert",
+     "table.remove",
+     "pcall",
+     "flag(",
+     "isOn(",
+     "rawget",
+     "setmetatable"
+    ],
+    "rstrs": 57,
+    "sample_strings": [
+     "TopSpeed",
+     "Heading",
+     "Vector3",
+     "number",
+     "Vector3",
+     "Vector3"
+    ]
+   }
+  }
+ ],
+ "value_entries": [
+  {
+   "kind": "num",
+   "key": "10",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "35",
+   "value_kind": "number"
+  },
+  {
+   "kind": "num",
+   "key": "18",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "15",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "nZ",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "34",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "91",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "46",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "125",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "97",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "EZ",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "55",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "118",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "31",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "87",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "8",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "112",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "77",
+   "value_kind": "number"
+  },
+  {
+   "kind": "num",
+   "key": "107",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "41",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "9",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "16",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "104",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "74",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "69",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "32",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "33",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "13",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "84",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "20",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "24",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "58",
+   "value_kind": "global"
+  }
+ ],
+ "string_pool": "work/devirt15/attachments/loadstring2_strings.txt",
+ "string_pool_unique": 35
+}

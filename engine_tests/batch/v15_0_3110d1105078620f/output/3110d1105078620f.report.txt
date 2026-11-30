@@ -1,0 +1,33 @@
+== toolchain banner lines moved out of 3110d1105078620f.deobf.luau ==
+-- run status: finished
+-- 1239 statements recorded in 1.76s
+-- URLs requested:
+--   https://raw.githubusercontent.com/AhmadV99/Main/refs/heads/main/Library/Key%20System/Encrypted
+--   https://raw.githubusercontent.com/AhmadV99/Main/refs/heads/main/Library/Lib_5.5.0.lua
+--   https://raw.githubusercontent.com/AhmadV99/Main/refs/heads/main/Data%20Game/Grow%20A%20Garden/Crafting%20Table.json
+--   https://raw.githubusercontent.com/AhmadV99/Main/refs/heads/main/Data%20Game/Grow%20A%20Garden/Data.json
+--   https://games.roblox.com/v1/games/0/servers/Public?sortOrder=Asc&limit=100
+-- non-standard globals touched: Username, load, settings, State
+-- loadstring() of 794 bytes: " \n  function LPH_NO_VIRTUALIZE(f) return f end;\n  function LPH_JIT_MAX(f) return f end;\n  function LPH_JIT(f) return f end;\n\n  function LPH_ENCNUM(n, ...) return n end;\n  function LPH_ENCSTR(s, ...) r"
+	-- identifyexecutor() -> "Wave"
+	-- loadstring() of 966 bytes: "local a={}do function a:Toggle(b,c,d,e,f,g,h)c=c or\"\"d=d or\"\"e=e or false;f=f or false;g=g or function()end;h=h or\"\"return b:AddToggle({Title=c,Content=d,Default=e,Callback=g,Saver=f,Warnings=h})end;f"
+		-- isfolder(result2.FolderPath .. "/PetTeams") -> false
+					-- [envlog] error: LPH:3084: Script:3: attempt to index nil with 'QueryDescendants'
+					-- [envlog] error: LPH:3098: Script:3: attempt to index nil with 'QueryDescendants'
+		-- [envlog] the statements above repeat forever (loop)
+			-- [envlog] error: LPH:5491: LPH:609: Script:3: attempt to concatenate boolean with string
+			-- [envlog] error: LPH:5543: LPH:618: Script:3: attempt to concatenate boolean with string
+			-- [envlog] error: LPH:5657: LPH:1116: LPH:1093: Script:3: attempt to index number with number
+			-- [envlog] error: LPH:5670: LPH:904: Script:3: attempt to index nil with 'GetChildren'
+					-- [envlog] error: LPH:6031: Script:3: attempt to perform arithmetic (mul) on nil and number
+			-- isfolder("Speed Hub X Server System") -> false
+				-- isfile("Speed Hub X Server System/Cached_Server_0.json") -> false
+				-- isfile("Speed Hub X Server System/Cursor_0.txt") -> false
+					-- condition: v115.playing < v115.maxPlayers  (assumed true)
+					-- condition: v116.playing < v116.maxPlayers  (assumed true)
+					-- [envlog] error: LPH:6130: LPH:904: Script:3: attempt to index nil with 'GetChildren'
+			-- isfolder("Speed_Hub") -> false
+			-- isfolder("SpeedHubX") -> false
+			-- isfolder("Speed Hub X") -> false
+			-- isfolder("Speed Hub") -> false
+			-- isfolder("Speed_Hub_X") -> false

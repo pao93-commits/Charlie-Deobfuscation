@@ -1,0 +1,515 @@
+{
+ "sample": "message-74-032",
+ "chunk": "samples/attachments/message-74-032.txt",
+ "chunk_bytes": 676487,
+ "census": {
+  "total": 186,
+  "numfun": 11,
+  "namefun": 77,
+  "vals": 98
+ },
+ "classes": {
+  "VM_HANDLER": 38,
+  "VALUE_other": 22,
+  "SMALL": 50,
+  "VALUE_global": 67,
+  "VALUE_number": 1,
+  "VALUE_table": 6,
+  "VALUE_string": 2
+ },
+ "entries": [],
+ "value_entries": [
+  {
+   "kind": "num",
+   "key": "110",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "126",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "83",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "5",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "56",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "57",
+   "value_kind": "number"
+  },
+  {
+   "kind": "num",
+   "key": "42",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "61",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "51",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "68",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "29",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "66",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "92",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "111",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "100",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "91",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "11",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "44",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "35",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "103",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "30",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "69",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "VP",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "4",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "6",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "52",
+   "value_kind": "other"
+  },
+  {
+   "kind": "name",
+   "key": "eP",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "72",
+   "value_kind": "other"
+  },
+  {
+   "kind": "name",
+   "key": "E",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "84",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "87",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "20",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "119",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "J",
+   "value_kind": "other"
+  },
+  {
+   "kind": "name",
+   "key": "p",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "0",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "48",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "80",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "74",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "99",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "2",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "49",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "106",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "Q",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "125",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "102",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "88",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "79",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "3",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "19",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "63",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "120",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "27",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "9",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "98",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "86",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "82",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "38",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "117",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "26",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "40",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "12",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "55",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "47",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "18",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "17",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "65",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "73",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "60",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "115",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "122",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "108",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "13",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "AP",
+   "value_kind": "string"
+  },
+  {
+   "kind": "num",
+   "key": "32",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "85",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "33",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "121",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "127",
+   "value_kind": "other"
+  },
+  {
+   "kind": "name",
+   "key": "_P",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "36",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "22",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "62",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "v",
+   "value_kind": "table"
+  },
+  {
+   "kind": "num",
+   "key": "107",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "54",
+   "value_kind": "global"
+  },
+  {
+   "kind": "name",
+   "key": "FP",
+   "value_kind": "string"
+  },
+  {
+   "kind": "num",
+   "key": "101",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "71",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "105",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "123",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "77",
+   "value_kind": "other"
+  },
+  {
+   "kind": "num",
+   "key": "95",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "45",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "78",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "50",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "1",
+   "value_kind": "global"
+  },
+  {
+   "kind": "num",
+   "key": "8",
+   "value_kind": "other"
+  }
+ ],
+ "string_pool": "work/devirt15/attachments/message-74-032_strings.txt",
+ "string_pool_unique": 0
+}

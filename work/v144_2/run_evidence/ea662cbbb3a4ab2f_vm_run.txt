@@ -1,0 +1,7 @@
+v15 boot check: ea662cbbb3a4ab2f
+run_seconds=120 rc=0 timed_out=False
+
+TAILSHAPE D
+VMT-OK entry=wx type=function
+VM-FINISHED(noargs) ok=true ret_type=function
+BOOT-OK: entry call completed (vm finished)

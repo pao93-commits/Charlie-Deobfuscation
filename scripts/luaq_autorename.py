@@ -241,16 +241,41 @@ def _depth_delta(line):
     return 0
 
 
+FUNCDEF = re.compile(r'^(local )?function ([A-Za-z_]\w*)\(')
+ASSIGNFUNC = re.compile(r'^(local )?([A-Za-z_]\w*)\s*=\s*function\s*\(')
+METHODDEF = re.compile(r'^(local )?function ([A-Za-z_][\w.]*):?([A-Za-z_]\w*)\(')
+
+
+def _fn_header_name(ln):
+    """Extract (match_obj, name) for any function-definition header form."""
+    m = FUNCDEF.match(ln)
+    if m:
+        return m, m.group(2), 'plain'
+    m = ASSIGNFUNC.match(ln)
+    if m:
+        return m, m.group(2), 'assign'
+    m = METHODDEF.match(ln)
+    if m and '.' in m.group(2):
+        return m, m.group(2).split('.')[-1], 'method'
+    return None, None, None
+
+
 def rename_all(src_lines):
-    """Split the file into functions (depth-aware), rename each."""
+    """Split the file into functions (depth-aware), rename each.
+
+    Broadened (user directive): recognizes ALL function header forms --
+    `function P_x(`, `local function any_name(`, `any_name=function(`,
+    `function T.method(` -- not just the P_ prefix.
+    """
     functions = []
-    cur_name, cur_body = None, []
+    cur_name, cur_body, cur_form = None, [], None
     prelude = []
     depth = 0
     for ln in src_lines:
-        m = re.match(r'^(?:local )?function (P_\w+)\(', ln)
+        m, nm, form = _fn_header_name(ln)
         if m and cur_name is None:
-            cur_name = m.group(1)
+            cur_name = nm
+            cur_form = form
             cur_body = [ln]
             depth = 1
             continue
@@ -278,16 +303,29 @@ def rename_all(src_lines):
         fn_taken.add(final)
         fn_names[name] = final
     out = list(prelude)
+    # generalized reference regex: any DEFINED function name (word-bounded),
+    # so call sites of `local function foo(` style functions rename too
+    allfn = sorted((re.escape(n) for n in fn_names), key=len, reverse=True)
+    fnref_re = re.compile(r'\b(' + '|'.join(allfn) + r')\b') if allfn else FUNCREF
     for name, body in functions:
         newname = fn_names[name]
         renamed_lines = []
         for ln in body:
             def fsub(m):
                 return fn_names.get(m.group(0), m.group(0))
-            renamed_lines.append(FUNCREF.sub(fsub, ln))
+            renamed_lines.append(fnref_re.sub(fsub, ln))
         head = renamed_lines[0]
-        renamed_lines[0] = re.sub(r'function P_\w+\(', 
-                                  f'function {newname}(', head)
+        # rebind the header line for every recognized form
+        _m, _nm, form = _fn_header_name(head)
+        if form == 'plain':
+            renamed_lines[0] = re.sub(r'function [A-Za-z_]\w*\(',
+                                      f'function {newname}(', head)
+        elif form == 'assign':
+            renamed_lines[0] = re.sub(r'^((?:local )?)[A-Za-z_]\w*(\s*=\s*function\s*\()',
+                                      rf'\g<1>{newname}\2', head)
+        elif form == 'method':
+            renamed_lines[0] = re.sub(r'(function [A-Za-z_][\w.]*)[.:][A-Za-z_]\w*\(',
+                                      rf'\g<1>.{newname}(', head)
         taken = set(fn_names.values())
         body2, renames = rename_function(renamed_lines[1:-1], newname, taken)
         out.extend([renamed_lines[0]])

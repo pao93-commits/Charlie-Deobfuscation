@@ -1,0 +1,13 @@
+[*] obfuscator: Luraph v15 (detected, 1.00)
+[*] tracing samples/v15_1/390ea6acb88b8f9f.lua (run 1)...
+[*] the script never finished; re-running with a spin watchdog
+[*] constants decoded on request: calls=0 decoded=0 in 0.0s, 0 buffer patches
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/samples/v15_1/output/390ea6acb88b8f9f.deobf.luau
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/samples/v15_1/output/390ea6acb88b8f9f.protos.json
+/home/z/my-project/Charlie-Deobfuscation/deobf-engine/ir.py:182: SyntaxWarning: invalid escape sequence '\%'
+  return '"%s"' % "".join(chr(c) if 32 <= c < 127 and c not in (34, 92) else "\%d" % c for c in v)
+[*] devirt round 1: 0 functions (0 walked), 0 unlifted blocks, 0 new constant requests (0.4s)
+[*] devirtualizing (round 1)...
+[*]   0 functions, 0 unlifted blocks, 0 unstructured jumps, 0 new constant requests (0.1s)
+[+] wrote /home/z/my-project/Charlie-Deobfuscation/samples/v15_1/output/390ea6acb88b8f9f.devirt.luau
+[*] run status: aborted: endless loop in the script's own code (no environment access)

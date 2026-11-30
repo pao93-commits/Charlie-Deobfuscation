@@ -1,0 +1,5 @@
+TAILSHAPE E (5.4-dialect: C99 hexfloat literals 0X1.6cP6 + native << & ~ operators, Luau unparseable)
+VMT-BOOTED type=function
+VM-FINISHED ok=true ret_type=function
+BOOT-OK: boot call completed (program entry returned)
+run_seconds=<5.4 boot via scripts/v14x_quiet_runner54.py boot mode, bin/lua5.4>

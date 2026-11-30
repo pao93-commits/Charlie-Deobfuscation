@@ -1,0 +1,80 @@
+{
+ "sample": "engine_tests/batch/v149_bfa33b1cc040408c/bfa33b1cc040408c.lua",
+ "stem": "bfa33b1cc040408c",
+ "engine_seconds": 3.2,
+ "run_status": "script error: attempt to call a nil value",
+ "result_kind": "semantic",
+ "artifacts": {
+  "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.deobf.luau": {
+   "class": "trace",
+   "bytes": 888
+  },
+  "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.protos.json": {
+   "class": "protos",
+   "bytes": 3404900
+  },
+  "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.semantic.luau": {
+   "class": "semantic",
+   "bytes": 666
+  }
+ },
+ "intermediates": {},
+ "rules": {
+  "files": [
+   "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.semantic.luau"
+  ],
+  "errors": [],
+  "warnings": [
+   {
+    "file": "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.semantic.luau",
+    "rule": "STUB_EMPTY_BODY",
+    "severity": "warn",
+    "desc": "empty function body (stub)",
+    "line": 1,
+    "snippet": ".ChildAdded:Connect(function(child)\\nend)\\nconnection:Disconnect()\\nlocal connec"
+   },
+   {
+    "file": "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.semantic.luau",
+    "rule": "STUB_EMPTY_BODY",
+    "severity": "warn",
+    "desc": "empty function body (stub)",
+    "line": 4,
+    "snippet": ".ChildAdded:Connect(function(child2)\\nend)\\nconnection2:Disconnect()\\nlocal conn"
+   },
+   {
+    "file": "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.semantic.luau",
+    "rule": "STUB_EMPTY_BODY",
+    "severity": "warn",
+    "desc": "empty function body (stub)",
+    "line": 7,
+    "snippet": ".ChildAdded:Connect(function(child3)\\nend)\\nconnection3:Disconnect()\\nlocal conn"
+   },
+   {
+    "file": "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.semantic.luau",
+    "rule": "STUB_EMPTY_BODY",
+    "severity": "warn",
+    "desc": "empty function body (stub)",
+    "line": 10,
+    "snippet": ".ChildAdded:Connect(function(child4)\\nend)\\nconnection4:Disconnect()\\nlocal Http"
+   },
+   {
+    "file": "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.semantic.luau",
+    "rule": "STUB_EMPTY_BODY",
+    "severity": "warn",
+    "desc": "empty function body (stub)",
+    "line": 14,
+    "snippet": ".ChildAdded:Connect(function(child5)\\nend)\\nconnection5:Disconnect()\\nlocal RunS"
+   },
+   {
+    "file": "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v149_bfa33b1cc040408c/output/bfa33b1cc040408c.semantic.luau",
+    "rule": "STUB_EMPTY_BODY",
+    "severity": "warn",
+    "desc": "empty function body (stub)",
+    "line": 18,
+    "snippet": ".ChildAdded:Connect(function(child6)\\nend)\\nconnection6:Disconnect()\\n"
+   }
+  ],
+  "ok": true
+ },
+ "ok": true
+}

@@ -384,8 +384,7 @@ def main():
     R = Render(seq, mode_arms, zvals)
     R.arm_for = arm_for
     out = []
-    out.append("-- deobfuscated from Luraph v15.0 payload VM trace (5ae reference)")
-    out.append("-- executed path only; registers rendered as r<n>")
+    # no tool banner in outputs (user directive): outputs must be clean code
     out.append("")
     cur_pc = None
     for rec in recs:

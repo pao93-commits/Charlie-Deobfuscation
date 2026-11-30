@@ -1,0 +1,85 @@
+# v14.9 att4 op arms v2 (per-op tree descent); treehead@6792; executed_ops=28
+
+===== OP 21 steps=1 span=[15336,15384) len=48 =====
+if not(not(l[B[E]]<X[E]))then else E=(d[E]);end;
+
+===== OP 26 steps=1 span=[19522,19651) len=129 =====
+if G then for x,n in G do if x>=0X1 then(n)[0B1]=n;n[2]=l[x];n[0B11]=(2);(G)[x]=nil;end;end;end;i=(d[E]);Y=i+1;return true,i,0X2;
+
+===== OP 29 steps=10 span=[19383,19459) len=76 =====
+if k==0B11110_ then D=(C[E]);U=U[D];elseif l[B[E]]==X[E]then else E=d[E];end
+
+===== OP 33 steps=48 span=[19966,19986) len=20 =====
+(l)[K[E]]=(N[w[E]]);
+
+===== OP 38 steps=1 span=[16189,16220) len=31 =====
+for x=B[E],K[E]do l[x]=nil;end;
+
+===== OP 39 steps=46 span=[16282,16306) len=24 =====
+(l[d[E]])[X[E]]=l[B[E]];
+
+===== OP 51 steps=1 span=[20123,20137) len=14 =====
+l[K[E]]=(nil);
+
+===== OP 70 steps=5 span=[23774,23795) len=21 =====
+i=i[c];c=C[E];U=X[E];
+
+===== OP 73 steps=1 span=[23393,23708) len=315 =====
+i=(X[E]);c=(i[0B101]);U=(#c);D=(U>0X0 and{});L=A[0X3e](i,D);A[16](L,N);l[d[E]]=L;if not(D)then else for x=0B001,U do L=c[x];i=(L[1]);q=L[0B11];if i==0B0 then if not G then G={};end;R=G[q];if not R then R={[0x1]=l,[0X3]=q};G[q]=(R);end;D[x-1]=R;else if i==1 then(D)[x-0X1]=(l[q]);else(D)[x-0X1]=b[q];end;end;end;end;
+
+===== OP 77 steps=1 span=[27836,27877) len=41 =====
+i=K[E];c=l[d[E]];l[i+1]=c;l[i]=(c[w[E]]);
+
+===== OP 78 steps=74 span=[27882,27889) len=7 =====
+E=d[E];
+
+===== OP 90 steps=1 span=[27634,27700) len=66 =====
+i=(B[E]);c=(0B0);for x=i,i+(K[E]-0X1)do(l)[x]=W[j+c];c+=0B1__;end;
+
+===== OP 93 steps=131 span=[27358,27381) len=23 =====
+(l[B[E]])[C[E]]=(X[E]);
+
+===== OP 96 steps=9 span=[26899,26916) len=17 =====
+(l)[B[E]]=(X[E]);
+
+===== OP 110 steps=2 span=[13140,13186) len=46 =====
+if not(not(w[E]<l[d[E]]))then else E=K[E];end;
+
+===== OP 118 steps=27 span=[10189,10215) len=26 =====
+(l)[K[E]]=(l[B[E]][C[E]]);
+
+===== OP 119 steps=1 span=[10220,10229) len=9 =====
+c=(K[E]);
+
+===== OP 127 steps=1 span=[14298,14318) len=20 =====
+U=(U[D]);(i)[c]=(U);
+
+===== OP 128 steps=1 span=[14110,14325) len=215 =====
+if not(k<0B10000010)then if k<131 then U=(l);D=(K[E]);U=U[D];else if k~=0X84__ then U=(d[E]);c=c[U];U=(l);else i=(B[E]);end;end;else if k>=0X80 then if k~=0X81 then else D=(D[L]);end;else U=(U[D]);(i)[c]=(U);end;end
+
+===== OP 134 steps=5 span=[14548,14561) len=13 =====
+i=l;c=(B[E]);
+
+===== OP 137 steps=3 span=[14394,14419) len=25 =====
+c=d[E];i=(i[c]);c=(X[E]);
+
+===== OP 147 steps=1 span=[13334,13349) len=15 =====
+(l)[d[E]]=({});
+
+===== OP 151 steps=8 span=[13462,13473) len=11 =====
+(i)[c]=(U);
+
+===== OP 167 steps=3 span=[7528,7548) len=20 =====
+U=l;D=(B[E]);U=U[D];
+
+===== OP 168 steps=1 span=[7461,7863) len=402 =====
+if not(k>=0XA8)then if not(k<0b10100110)then if k==0B10100111 then U=l;D=(B[E]);U=U[D];else c=(d[E]);U=({});end;else l[B[E]]=A[0X27](d[E]);end;elseif not(k>=0Xa9)then for z=0X01,K[E]do l[z]=W[z];end;else if k~=0B10101010 then if l[d[E]]==l[B[E]]then E=(K[E]);end;else if not(G)then else for z,T in G do if z>=0X1_ then(T)[0x1]=(T);T[0b10]=l[z];T[0X3]=2;G[z]=nil;end;end;end;return true,K[E],0x0;end;end
+
+===== OP 174 steps=1 span=[7962,7987) len=25 =====
+l[d[E]]=l[B[E]][l[K[E]]];
+
+===== OP 186 steps=4 span=[9536,9540) len=4 =====
+i=l;
+
+===== OP 192 steps=1 span=[8626,8639) len=13 =====
+U=N;D=(w[E]);

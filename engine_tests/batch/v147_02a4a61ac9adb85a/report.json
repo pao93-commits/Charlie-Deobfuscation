@@ -1,0 +1,31 @@
+{
+ "sample": "engine_tests/batch/v147_02a4a61ac9adb85a/02a4a61ac9adb85a.lua",
+ "stem": "02a4a61ac9adb85a",
+ "engine_seconds": 0.9,
+ "run_status": "script error: Script:3: attempt to index nil with number",
+ "result_kind": "semantic_trace",
+ "artifacts": {
+  "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_02a4a61ac9adb85a/output/02a4a61ac9adb85a.deobf.luau": {
+   "class": "trace",
+   "bytes": 677
+  },
+  "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_02a4a61ac9adb85a/output/02a4a61ac9adb85a.protos.json": {
+   "class": "protos",
+   "bytes": 77
+  },
+  "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_02a4a61ac9adb85a/output/02a4a61ac9adb85a.semantic_trace.luau": {
+   "class": "semantic_trace",
+   "bytes": 617
+  }
+ },
+ "intermediates": {},
+ "rules": {
+  "files": [
+   "/home/z/my-project/Charlie-Deobfuscation/engine_tests/batch/v147_02a4a61ac9adb85a/output/02a4a61ac9adb85a.semantic_trace.luau"
+  ],
+  "errors": [],
+  "warnings": [],
+  "ok": true
+ },
+ "ok": true
+}
