@@ -43,7 +43,16 @@ ARTIFACTS (all committed):
   zero comments, renameable locals, real helper identities)
 * scripts/nestedvm_{dump,sim,emit,lift,ship}.py = the engine
 
-NEXT (the remaining work for the REAL program): lift the OUTER VM's
-instruction stream -- the varint decode lives in the m/nf/Q/Zf/Gf/Hf/Wf/af
-handler bodies; the k-trace + the decoded stream give the program CFG.
-The af phase (k=198/585) = the program's constant-init, already traced.
+OUTER-VM OPCODE SET = COMPLETE (8 handlers = the whole opcode set):
+m/Q/nf/Zf/Gf/Hf/Wf/af.  The nf handler = the instruction decoder
+(16267 calls captured); the af handler = the executor whose sub-opcode
+IS the state value (E == k): k=198's body = a numeric FOR-loop STEP
+(F[2] += z; compare F[5]/F[3]; continue k=10 / exit k=18) -- the 25323
+k=198 steps = the program's REAL init loop running to completion, NOT a
+decoy.  The "277M-call junk storm" = this loop's body work (shim-slowed).
+All handler calls + returned state tuples captured (32657 records,
+work/zain20m/runs/cap1da2_oh/).
+
+NEXT (final stage): transcribe the 8 handler bodies to structured Luau
+over the captured state trace -- the program = ~16267 instructions of 8
+op types, fully traced.  The nested-VM layer = DONE (this deliverable).
