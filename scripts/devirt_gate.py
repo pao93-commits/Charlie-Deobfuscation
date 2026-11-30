@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""devirt_gate.py -- the all-scans gate for every committed output file.
+
+Scans (per file):
+  1. syntax       bin/luau-ast must parse the file (rc==0)
+  2. comments     .devirt.luau files must contain ZERO comment lines
+  3. placeholders no TODO/XXX/【】/待补充/undefined/NaN tokens
+  4. overspread   no over-spread temp chains (single-use copies, split
+                  arithmetic, chained temps) -- `local a=6; local b=7;
+                  local c=a+b; print(c)` must be folded to `print(a+b)`
+  5. cff          no dispatcher-loop control-flow-flattening residue in
+                  .devirt.luau (while-true + pc dispatch patterns)
+  6. renameable   flag single-char locals + obfuscator-reserved names in
+                  .devirt.luau (all identifiers must be renameable)
+
+File classes:
+  *.devirt.luau  -> all scans
+  *.deobf.luau   -> syntax + placeholders (deob chunks may keep vendor comments)
+
+Exit code 0 iff zero ERROR findings. WARN findings are reported only.
+
+Usage: devirt_gate.py <path>...   (files or dirs, .luau/.lua inside)
+"""
+import os
+import re
+import subprocess
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LUAU_AST = os.path.join(REPO, "bin", "luau-ast")
+
+PLACEHOLDER_RE = re.compile(
+    r"\b(TODO|FIXME|XXX|HACK)\b|【|】|待补充|待完成|\bundefined\b|\bNaN\b|__PLACEHOLDER__")
+CFF_PATTERNS = [
+    re.compile(r"while\s+true\s+do[\s\S]{0,4000}?\bpc\s*==", re.I),
+    re.compile(r"while\s+true\s+do[\s\S]{0,4000}?state\s*==\s*\d", re.I),
+    re.compile(r"\bop\b\s*=\s*\w+\[\s*\w*pc", re.I),
+    re.compile(r"dispatch\s*\(\s*\w*\s*\)\s*;", re.I),
+    re.compile(r"--\s*\[\s*\[\s*pc\b"),
+]
+SINGLE_CHAR_LOCAL = re.compile(r"^\s*local\s+([a-zA-Z])\b(?!\s*=)")
+RESERVED_NAMES = {"V", "M", "C", "j", "z", "L", "e", "u", "q", "s", "T", "B",
+                  "P", "E", "O", "J", "S", "H", "X", "R", "g", "n", "a",
+                  "LPH", "LPHDEOB1", "LPHNOENV"}
+
+# ---------- scan 4: over-spreading ----------
+
+TOK = r"[A-Za-z_][A-Za-z0-9_]*"
+
+
+def _strip_strings_and_comments(src):
+    out = []
+    i, n = 0, len(src)
+    depth_long = 0
+    while i < n:
+        c = src[i]
+        if depth_long:
+            m = re.match(r"\]=\]", src[i:])
+            if m:
+                depth_long -= 1
+                i += 3
+            else:
+                i += 1
+            continue
+        if src.startswith("[[", i) or re.match(r"\[=\[", src[i:]):
+            m = re.match(r"\[=*\[", src[i:])
+            eq = m.group(0)
+            depth_long += 1
+            i += len(eq)
+            out.append(" ")
+            continue
+        if c == '"' or c == "'":
+            q = c
+            i += 1
+            while i < n:
+                if src[i] == "\\":
+                    i += 2
+                    continue
+                if src[i] == q:
+                    i += 1
+                    break
+                i += 1
+            out.append(" STR ")
+            continue
+        if src.startswith("--", i):
+            m = re.match(r"--\[=*\[", src[i:])
+            if m:
+                eq = m.group(0)[2:]
+                close = eq.replace("[", "]")
+                j = src.find(close, i)
+                i = (j + len(close)) if j != -1 else n
+            else:
+                j = src.find("\n", i)
+                i = j if j != -1 else n
+            out.append(" ")
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def scan_overspread(src):
+    """Find temp chains that the compaction pass must fold. ERROR = the
+    classic banned shape: a local initialized from another local (or from
+    arithmetic over two locals) and used exactly once later."""
+    findings = []
+    text = _strip_strings_and_comments(src)
+    lines = text.split("\n")
+
+    # assignments: name -> expr
+    local_defs = {}          # name -> list of (lineno, expr)
+    use_count = {}           # name -> uses outside its own def line
+    for ln, line in enumerate(lines, 1):
+        s = line.strip()
+        m = re.match(rf"local\s+({TOK})\s*=\s*(.+?)(\s*;)?$", s)
+        if m:
+            name, expr = m.group(1), m.group(2).strip()
+            local_defs.setdefault(name, []).append((ln, expr))
+        for name in re.findall(TOK, s):
+            if name in ("and", "or", "not", "local", "function", "end",
+                        "then", "do", "else", "elseif", "if", "while",
+                            "for", "in", "return", "nil", "true", "false"):
+                continue
+            use_count[name] = use_count.get(name, 0) + 1
+
+    # subtract def-line occurrences of the name itself
+    uses = {k: max(0, v - len(local_defs.get(k, []))) for k, v in use_count.items()}
+
+    for name, defs in local_defs.items():
+        if len(defs) != 1:
+            continue          # reassigned names are not foldable temps
+        ln, expr = defs[0]
+        if uses.get(name, 0) != 1:
+            continue          # only single-use temps must fold
+        if re.fullmatch(rf"{TOK}", expr):
+            findings.append((ln, f"single-use copy temp: local {name} = {expr}"))
+        elif re.fullmatch(rf"{TOK}\s*[+\-*/%]\s*{TOK}", expr):
+            findings.append((ln, f"single-use split arithmetic: local {name} = {expr}"))
+    return findings
+
+
+# ---------- scan 6: renameability ----------
+
+def scan_renameable(src):
+    findings = []
+    text = _strip_strings_and_comments(src)
+    for ln, line in enumerate(text.split("\n"), 1):
+        m = SINGLE_CHAR_LOCAL.match(line)
+        if m and m.group(1) in RESERVED_NAMES:
+            findings.append((ln, f"obfuscator-reserved local name '{m.group(1)}'"))
+    return findings
+
+
+# ---------- main ----------
+
+def scan_file(path):
+    cls = "devirt" if path.endswith(".devirt.luau") else (
+        "deobf" if path.endswith(".deobf.luau") else None)
+    if cls is None:
+        return None
+    src = open(path, "r", encoding="latin1").read()
+    errors, warns = [], []
+
+    # 1. syntax
+    r = subprocess.run([LUAU_AST, path], capture_output=True, text=True, timeout=120)
+    if r.returncode != 0:
+        first = (r.stderr or r.stdout).strip().split("\n")[0][:160]
+        errors.append(("syntax", 0, first))
+
+    if cls == "devirt":
+        # 2. comments
+        for ln, line in enumerate(src.split("\n"), 1):
+            if line.lstrip().startswith("--"):
+                errors.append(("comment", ln, line.strip()[:120]))
+                if len([e for e in errors if e[0] == "comment"]) > 5:
+                    break
+        # 3. placeholders
+        for ln, line in enumerate(src.split("\n"), 1):
+            m = PLACEHOLDER_RE.search(line)
+            if m:
+                errors.append(("placeholder", ln, m.group(0)))
+        # 4. overspread
+        for ln, msg in scan_overspread(src)[:40]:
+            errors.append(("overspread", ln, msg))
+        # 5. cff
+        for ln, line in enumerate(src.split("\n"), 1):
+            for pat in CFF_PATTERNS:
+                if pat.search(line):
+                    errors.append(("cff", ln, line.strip()[:120]))
+        # 6. renameable
+        for ln, msg in scan_renameable(src):
+            warns.append(("renameable", ln, msg))
+    else:
+        for ln, line in enumerate(src.split("\n"), 1):
+            m = PLACEHOLDER_RE.search(line)
+            if m:
+                errors.append(("placeholder", ln, m.group(0)))
+    return {"path": path, "class": cls, "errors": errors, "warns": warns}
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    files = []
+    for p in args:
+        if os.path.isdir(p):
+            for root, _dirs, names in os.walk(p):
+                for n in sorted(names):
+                    if n.endswith((".luau", ".lua")):
+                        files.append(os.path.join(root, n))
+        else:
+            files.append(p)
+    total_err = 0
+    total_warn = 0
+    for f in sorted(files):
+        res = scan_file(os.path.abspath(f))
+        if res is None:
+            continue
+        status = "PASS" if not res["errors"] else "FAIL"
+        print(f"{status}  [{res['class']:>6}]  {res['path']}")
+        for kind, ln, msg in res["errors"]:
+            print(f"     ERROR {kind} line {ln}: {msg}")
+        for kind, ln, msg in res["warns"]:
+            print(f"     warn  {kind} line {ln}: {msg}")
+        total_err += len(res["errors"])
+        total_warn += len(res["warns"])
+    n_files = sum(1 for f in files if scan_file(os.path.abspath(f)) is not None)
+    print(f"\n{total_err} errors, {total_warn} warns across {n_files} output files")
+    sys.exit(1 if total_err else 0)
+
+
+if __name__ == "__main__":
+    main()
