@@ -72,3 +72,25 @@ capture (20-second rule applies), then the VM's own opcode layer.
 - devirt != behaviour trace; structured source only.
 - every commit carries its .devirt/.deobf files.
 - every tested+approved change commits immediately.
+
+## Audit snapshot (this session's final gate run)
+
+`devirt_gate.py samples/v15_0/output samples/v14_8/output samples/v14_9/output`:
+23 PASS / 7 overspread ERRORs / 1 renameability warn across 37 output files.
+
+The 7 overspread findings are in the parallel track's semantic-lift devirt
+outputs (289c2cb8, 4945198c, 917b1ddb, f44daa11): single-use split
+arithmetic temps (widthUnits/heightUnits = x / nN) and nil/string copy
+temps (exitTo = nil, str2 = STR). They are flagged for that lift's
+compaction stage -- a line-oriented fold on those files is UNSAFE (see the
+new LESSONS entry): forward-declared locals (`local fn21 = nil` later
+`fn21 = function`) get destroyed by naive single-use inlining.
+
+## Folding tool
+
+`scripts/devirt_fold.py`: conservative iterative folding to fixed point
+(`local a=6;b=7;c=a+b;print(c)` -> `print(13)`), per-def segment analysis
+for same-name sibling-scope temps, dependency-ordered value resolution,
+const binary folding. SAFE on self-generated (struct-rendered) outputs;
+unsafe on foreign lifts (reverted after it broke 917b syntax) -- the AST
+renderer must own folding for those.

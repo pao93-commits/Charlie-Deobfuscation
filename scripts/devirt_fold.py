@@ -55,44 +55,111 @@ def analyze(lines):
 def fold_lines(lines):
     """returns (new_lines, folded_count)"""
     info = analyze(lines)
-    # candidate: name with exactly 1 def, exactly 1 pure use, def value =
-    # a literal or another foldable name, and no def of the target name
-    # between them
+    # candidates: per-DEF segments. A name may be redeclared in sibling
+    # scopes (same literal init); each def owns the uses until the next def.
     safe_names = {}
     for name, ent in info.items():
-        if ent["n_defs"] != 1 or len(ent["pure_uses"]) != 1:
-            continue
-        def_ln, val = ent["defs"][0]
-        use_ln = ent["pure_uses"][0]
-        if use_ln <= def_ln:
-            continue
-        # value must be a literal number / string / plain name
-        if not re.fullmatch(rf"-?\d+(\.\d+)?|\"[^\"]*\"|{TOK}", val):
-            continue
-        # no intervening def of the value's source name
-        if re.fullmatch(TOK, val):
-            src = info.get(val)
-            if not src:
+        defs = ent.get("defs", [])
+        uses = sorted(ent.get("uses", []))
+        deflines = {ln for ln, _v in defs}
+        pure = [ln for ln in uses if ln not in deflines]
+        if len(defs) <= 1:
+            if ent["n_defs"] != 1 or len(pure) != 1:
                 continue
-            if src["n_defs"] != 1:
+            segments = [(defs[0], pure)]
+        else:
+            segments = []
+            for i, (dln, dval) in enumerate(defs):
+                nxt = defs[i + 1][0] if i + 1 < len(defs) else 10 ** 9
+                seg_uses = [ln for ln in pure if dln < ln < nxt]
+                segments.append(((dln, dval), seg_uses))
+            if not all(len(su) <= 1 for _d, su in segments):
                 continue
-            sdl = src["defs"][0][0]
-            if sdl >= def_ln:
+        for (def_ln, val), seg_uses in segments:
+            if len(seg_uses) != 1:
                 continue
-            if any(sdl < d[0] < use_ln for d in src["defs"][1:]):
+            use_ln = seg_uses[0]
+            if use_ln <= def_ln:
                 continue
-        safe_names[name] = (def_ln, use_ln, val)
-    if not safe_names:
+            # value must be a literal, a plain name, or arithmetic over
+            # names/literals whose parts are not reassigned in between
+            is_literal = bool(re.fullmatch(r"-?\d+(\.\d+)?|\"[^\"]*\"|nil|true|false", val))
+            is_token = bool(re.fullmatch(TOK, val))
+            has_arith = bool(re.search(r"[-+*/%]", val))
+            if not is_literal and not is_token:
+                if not has_arith:
+                    continue
+                parts = [t for t in re.findall(TOK, val)]
+                ok = True
+                for tname in parts:
+                    src = info.get(tname)
+                    if not src or src["n_defs"] != 1:
+                        ok = False
+                        break
+                    sdl = src["defs"][0][0]
+                    if sdl >= def_ln:
+                        ok = False
+                        break
+                    if any(sdl < d[0] < use_ln for d in src["defs"][1:]):
+                        ok = False
+                        break
+                if not ok:
+                    continue
+            if is_token and val not in ("nil", "true", "false"):
+                src = info.get(val)
+                if not src:
+                    continue
+                if src["n_defs"] != 1:
+                    continue
+                sdl = src["defs"][0][0]
+                if sdl >= def_ln:
+                    continue
+                if any(sdl < d[0] < use_ln for d in src["defs"][1:]):
+                    continue
+            safe_names.setdefault(name, []).append((def_ln, use_ln, val))
+    # resolve values through other candidates (deepest first), then order
+    # def lines so base temps fold before their consumers
+    def resolve(val, seen):
+        if val in seen:
+            return None
+        m = re.fullmatch(TOK, val)
+        if m and val in flat:
+            d2, u2, v2 = flat[val][0]
+            r = resolve(v2, seen | {val})
+            return r if r is not None else v2
+        # arithmetic / mixed values: substitute foldable parts
+        if re.search(r"[-+*/%]", val):
+            def sub_part(mo):
+                t = mo.group(0)
+                if t in flat:
+                    d2, u2, v2 = flat[t][0]
+                    r = resolve(v2, seen | {t})
+                    return r if r is not None else v2
+                return t
+            return re.sub(TOK, sub_part, val)
+        return val
+    flat = {}
+    for name, entries in safe_names.items():
+        flat[name] = entries
+    for name, entries in flat.items():
+        resolved = []
+        for (dln, uln, val) in entries:
+            rv = resolve(val, set())
+            resolved.append((dln, uln, rv if rv else val))
+        flat[name] = resolved
+    safe_names = flat
+    all_folds = []
+    for name, entries in flat.items():
+        for (def_ln, use_ln, val) in entries:
+            all_folds.append((def_ln, use_ln, name, val))
+    if not all_folds:
         return lines, 0
     out = []
     skip_lines = set()
     replaced = {}
-    for name, (def_ln, use_ln, val) in safe_names.items():
+    for (def_ln, use_ln, name, val) in all_folds:
         skip_lines.add(def_ln)
-        replaced[use_ln] = replaced.get(use_ln, {})
-        # replace the whole-line use when it is exactly the name; otherwise
-        # in-place token replace
-        replaced[use_ln][name] = val
+        replaced.setdefault(use_ln, {})[name] = val
     for ln, line in enumerate(lines, 1):
         if ln in skip_lines:
             continue
@@ -101,7 +168,7 @@ def fold_lines(lines):
                 line = re.sub(rf"\b{re.escape(name)}\b", val.replace("\\", "\\\\"),
                               line)
         out.append(line)
-    return out, len(safe_names)
+    return out, len(all_folds)
 
 
 def const_fold(lines):

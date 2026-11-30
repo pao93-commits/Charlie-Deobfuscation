@@ -522,3 +522,14 @@ extracted chunk length equals the declared loadstring length.
     second-scale runs (the post-decode junk storm is unrunnable and
     useless for static lifts); __LASTN global + chain-end dump gets the
     final VM buffer; record call args + handler returns for the outer VM.
+
+## 7. Line-oriented folding is unsafe on foreign lifts (added this session)
+
+Naive single-use inlining destroys forward-declared locals
+(`local fn21 = nil` ... `fn21 = function() ... end` ... `fn21()`) and any
+temp whose def/use lines sit inside multi-line statements. It broke
+917b1ddbe4c97928.devirt.luau syntax on the first try (caught by the gate's
+luau-ast scan; reverted). Folding must run either (a) on self-generated
+struct-rendered outputs whose statement shapes are known, or (b) AST-based,
+inside the lift itself. The devirt_gate findings on the parallel track's
+lift outputs stay flagged until their compaction stage does it properly.
