@@ -98,6 +98,8 @@ def walk_chain(cond, body, out, ops, implicit=False):
             else:
                 walk_chain(bcond, bbody, out, set(remaining), implicit)
             remaining -= (taken if taken is not None else set())
+        for op in sorted(remaining):
+            out.setdefault(op, {"pre": [], "body": []})
         if not implicit or len(nb) <= 2:
             for op in sorted(nb):
                 if op not in out and pre:
@@ -148,16 +150,23 @@ def main():
     p = ls.Parser(toks)
     top = p.parse_block()
     # descend into function literals: the vm body is `local __vmf = function(...) ... end`
-    def find_fn_bodies(stmts, acc):
+    def find_fn_bodies(stmts, acc, depth=0):
+        if depth > 12:
+            return acc
         for st in stmts:
-            if st.get("t") == "Local":
-                for v in st.get("values", []):
-                    if v.get("t") == "Function":
-                        acc.append(v["body"])
-            if st.get("t") == "Assign":
-                for v in st.get("values", []):
-                    if v.get("t") == "Function":
-                        acc.append(v["body"])
+            vals = []
+            if st.get("t") in ("Local", "Assign", "Return"):
+                vals = st.get("values", []) or []
+            elif st.get("t") == "ExprStat":
+                vals = [st.get("expr", {})]
+            for v in vals:
+                if isinstance(v, dict) and v.get("t") == "Function":
+                    acc.append(v["body"])
+                    find_fn_bodies(v["body"], acc, depth + 1)
+                elif isinstance(v, dict) and v.get("t") == "Call":
+                    find_fn_bodies([v.get("fn", {})] + list(v.get("args", [])), acc, depth + 1)
+            for b in st.get("body", []) if isinstance(st.get("body"), list) else []:
+                find_fn_bodies([b], acc, depth + 1)
         return acc
     scopes = find_fn_bodies(top, [])
     if not scopes:
@@ -171,8 +180,7 @@ def main():
             if cond is None:
                 continue
             c = render_cond_text(cond)
-            m = re.match(r"h == (43|15|40|86)", c.replace("==", "== "))
-            m2 = re.search(r"\bh\s*==\s*(43|15|40|86)\b", c)
+            m2 = re.search(r"\bh\s*==\s*(\d+)\b", c)
             if m2:
                 modes[int(m2.group(1))] = body
     out = {}
