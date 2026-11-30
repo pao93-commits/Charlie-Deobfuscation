@@ -36,6 +36,10 @@ def is_toolchain_comment(line):
 
 
 def polish(path, dry=False):
+    # evidence policy: files that did not parse BEFORE polishing stay
+    # untouched (they are committed round evidence, not deliverables)
+    if not ast_ok(path):
+        return "skip (pre-existing ast fail, evidence kept as-is)"
     text = open(path, encoding="utf-8", errors="replace").read()
     lines = text.split("\n")
     banners = [l for l in lines if is_toolchain_comment(l)]
@@ -47,10 +51,16 @@ def polish(path, dry=False):
         changed = False
     else:
         changed = True
-    # fold
-    before = len(body)
+    # fold (ast-guarded: on parse failure keep the banner-stripped body)
+    stripped = list(body)
     body, n_inline, rounds = fold_pass.fold_file(body)
     folded = n_inline > 0
+    with open("/tmp/_polish_trial.luau", "w", encoding="utf-8") as f:
+        f.write("\n".join(body))
+    if not ast_ok("/tmp/_polish_trial.luau"):
+        body = stripped
+        n_inline = 0
+        folded = False
     changed = changed or folded
     if not changed:
         return None
