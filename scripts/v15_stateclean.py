@@ -76,12 +76,12 @@ def strip_literals(line):
                     j += 1
                 j += 1
             i = j + 1
-            out.append(" STR ")
+            out.append(" \x00 ")
         elif c == "[" and i + 1 < n and line[i + 1] in "[=":
             m = re.match(r"\[(=*)\[", line[i:])
             j = line.find("]" + m.group(1) + "]", i)
             i = (j + len(m.group(0)) if j >= 0 else n)
-            out.append(" STR ")
+            out.append(" \x00 ")
         elif line[i:i + 2] == "--":
             break
         else:
@@ -94,8 +94,10 @@ def line_delta(line):
     s = strip_literals(line)
     opens = len(re.findall(r"\bthen\b", s)) + len(re.findall(r"\bdo\b", s)) \
         + len(re.findall(r"\bfunction\b", s)) + len(re.findall(r"\brepeat\b", s))
+    # `elseif X then` continues the if-chain: its `then` is net-zero
+    elseifs = len(re.findall(r"\belseif\b", s))
     closes = len(re.findall(r"\bend\b", s)) + len(re.findall(r"\buntil\b", s))
-    return opens - closes
+    return opens - elseifs - closes
 
 
 class Node:
@@ -220,7 +222,8 @@ RE_JUMP = re.compile(r"^(break|continue)$")
 
 def _trim_end(items):
     if items and items[-1][0] == "line" \
-            and re.match(r"^\s*end\s*$", strip_literals(items[-1][1]).strip()):
+            and re.match(r"^\s*end[\s,)}\]]*$",
+                         strip_literals(items[-1][1]).strip()):
         return items[:-1]
     return items
 
@@ -263,7 +266,7 @@ def split_if_arms(items):
             if st.startswith("elseif"):
                 arms.append(cur)
                 seps.append(val)
-                cur = [(kind, val)]
+                cur = []
                 continue
             if re.match(r"^end$", st):
                 arms.append(cur)
@@ -287,12 +290,14 @@ def transfer_child(node, live_out):
                 break
             live = new
         return live
-    if hs.startswith("if"):
+    if re.match(r"^if\b", hs):
         arms, seps, has_else = split_if_arms(node.items)
         merged = set()
         for arm in arms:
             merged |= transfer_seq(arm, set(live_out))
         merged |= names_in(node.items[0][1])
+        for sep in seps:
+            merged |= names_in(sep)
         if not has_else:
             merged |= set(live_out)
         return merged
@@ -330,6 +335,27 @@ def seq_positional(seq, live_out):
 
 # ---- transform 1: empty blocks ------------------------------------------
 
+def compound_body(val):
+    """Meaningful body items of a compound node (header + closer excluded).
+    Child items COUNT as body (a body that is entirely a for/if child is
+    NOT empty)."""
+    its = list(val.items)
+    if its and its[-1][0] == "line" \
+            and re.match(r"^\s*end[\s,)}\]]*$",
+                         strip_literals(its[-1][1]).strip()):
+        its = its[:-1]
+    body = its[1:]
+    meaning = []
+    for k, v in body:
+        if k == "child":
+            meaning.append(v)
+        else:
+            st = strip_literals(v).strip()
+            if st and not re.match(r"^end[\s,)}\]]*$", st):
+                meaning.append(v)
+    return meaning
+
+
 def remove_empty_blocks(node):
     dropped = 0
     for i, (kind, val) in enumerate(node.items):
@@ -339,8 +365,7 @@ def remove_empty_blocks(node):
         lines = [v for k, v in val.items if k == "line"]
         header = lines[0] if lines else ""
         hs = strip_literals(header).strip()
-        body = [l for l in lines[1:]
-                if l.strip() and not re.match(r"^\s*end\s*$", l)]
+        body = compound_body(val)
         if re.match(r"^do$", hs) and not body:
             node.items[i] = ("line", "")
             dropped += 1
@@ -351,13 +376,18 @@ def remove_empty_blocks(node):
             dropped += 1
             continue
         # empty else arm: `if X then A else end` -> `if X then A end`
-        seq = [strip_literals(l).strip() for l in lines]
-        for k in range(len(seq) - 1):
-            if seq[k] == "else" and re.match(r"^end$", seq[k + 1]):
-                val.items = [it for it in val.items
-                             if not (it[0] == "line"
-                                     and strip_literals(it[1]).strip() == "else")]
-                dropped += 1
+        # (the else-arm must hold nothing but the closer -- child items count)
+        for j, (k2, v2) in enumerate(val.items):
+            if k2 == "line" and strip_literals(v2).strip() == "else":
+                rest = val.items[j + 1:]
+                meaningful = [it for it in rest
+                              if not (it[0] == "line"
+                                      and (not it[1].strip()
+                                           or re.match(r"^\s*end[\s,)}\]]*$",
+                                                       strip_literals(it[1]).strip())))]
+                if not meaningful:
+                    del val.items[j]
+                    dropped += 1
                 break
     k = 0
     while k < len(node.items) - 1:
@@ -538,7 +568,7 @@ def remove_lcg_chains(node, live_out=None):
     if live_out is None:
         live_out = set()
     hs = node_header(node)
-    if hs.startswith("while") or hs.startswith("for"):
+    if re.match(r"^(while|for)\b", hs):
         # body: loop-carried end live (fixpoint), then clean inside
         end_live = _loop_end_live(node, live_out)
         body = list(_trim_end(node.items[1:]))
@@ -550,7 +580,7 @@ def remove_lcg_chains(node, live_out=None):
                 removed += remove_lcg_chains(val, bpos[idx])
         node.items = node.items[:1] + body + node.items[-1:]
         return removed
-    if hs.startswith("if"):
+    if re.match(r"^if\b", hs):
         arms, seps, has_else = split_if_arms(node.items)
         after = set(live_out)
         arm_seq_list = []
@@ -564,6 +594,7 @@ def remove_lcg_chains(node, live_out=None):
                     removed += remove_lcg_chains(val, apos[idx])
             arm_seq_list.append(arm_seq)
         # write arms back: header + arm0 + verbatim separators + ... + end
+        # (elseif AND else separators live ONLY in seps now)
         rebuilt = [node.items[0]]
         for ai, arm in enumerate(arm_seq_list):
             if ai > 0:
@@ -637,10 +668,6 @@ def clean_text(text, max_rounds=6, verbose=True):
     lines = text.split("\n")
     if lines and lines[-1] == "":
         lines.pop()
-    if re.search(r"\belseif\b", text):
-        if verbose:
-            print("elseif present -- transforms abstain (parser unsupported)")
-        return (text, True, [])
     report = []
     for rnd in range(max_rounds):
         root = parse_block(lines)

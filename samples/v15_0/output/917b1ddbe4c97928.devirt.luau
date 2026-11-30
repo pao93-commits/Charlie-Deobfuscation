@@ -109,9 +109,7 @@ do
 				return
 			end
 			if arg2.Text == "None" then
-				flag = true
 				arg2.Text = text
-				flag = false
 			end
 		end
 		local function fn10(descendant)
@@ -241,7 +239,6 @@ do
 				return v5
 			end
 		end
-		v5 = nil
 		local plots = workspace:FindFirstChild("Plots")
 		if not plots then
 			return nil
@@ -250,7 +247,6 @@ do
 			local data = child:FindFirstChild("Data")
 			data = data and data:FindFirstChild("Owner")
 			if data and data.Value == localPlayer then
-				v5 = child
 				return child
 			end
 		end
@@ -289,7 +285,6 @@ do
 			if arg2 then
 				for _, v9 in ipairs(arg2) do
 					if Vector3.new(v9.X - vector2.X, 0, v9.Z - vector2.Z).Magnitude < arg3 then
-						flag = false
 						break
 					end
 				end
@@ -520,7 +515,6 @@ do
 		local n3 = 1
 		local flag, v6
 		while true do
-			flag = false
 			if not (os.clock() < n2) then
 				break
 			else
@@ -533,10 +527,8 @@ do
 						local magnitude = n4.Magnitude
 						if magnitude <= (flag2 and n or 2) then
 							if flag2 then
-								flag = true
 								break
 							else
-								n3 += 1
 								continue
 							end
 						else
@@ -872,7 +864,6 @@ do
 							if flag2 then
 								for _, v19 in ipairs(fn8(v14.Position)) do
 									if not table.find(tbl4.Manual, v19.Config.Name) then
-										v15 = v19
 										break
 									end
 								end
@@ -931,7 +922,6 @@ do
 										tbl4.Target = nil
 										if v17 < tbl3.BasketCount() then
 											tbl4.Carried[name] = v15.Config
-											flag = true
 										else
 											tbl9[name] = os.clock() + 20
 										end
@@ -949,7 +939,6 @@ do
 						if flag2 then
 							for _, v18 in ipairs(fn8(v14.Position)) do
 								if not table.find(tbl4.Manual, v18.Config.Name) then
-									v15 = v18
 									break
 								end
 							end
@@ -1008,7 +997,6 @@ do
 									tbl4.Target = nil
 									if v17 < tbl3.BasketCount() then
 										tbl4.Carried[name] = v15.Config
-										flag = true
 									else
 										tbl9[name] = os.clock() + 20
 									end
@@ -1133,7 +1121,6 @@ do
 								RunService.Heartbeat:Wait()
 							end
 							if n8 < #fn12() then
-								n7 += 1
 								continue
 							else
 								n5 = os.clock() + 15
@@ -1179,9 +1166,7 @@ do
 						while os.clock() < n8 and v11.Egg.Parent do
 							RunService.Heartbeat:Wait()
 						end
-						if not v11.Egg.Parent then
-							n7 += 1
-						end
+
 					end
 				end
 				continue
@@ -1198,7 +1183,6 @@ do
 		Name = "Auto Plant Eggs",
 		Default = false,
 		Callback = function()
-			n5 = 0
 			tbl4.Wake()
 		end,
 	})
@@ -1330,7 +1314,6 @@ do
 					if not (fn8() <= n2) then
 						tbl3.Status = string.format("Placing %s", tbl3.PetNameOf(v7))
 						if fn13(v7, arg) then
-							n += 1
 							continue
 						end
 					else
@@ -1350,7 +1333,6 @@ do
 							if not v8.Parent then
 								tbl3.Status = string.format("Placing %s", tbl3.PetNameOf(v7))
 								if fn13(v7, arg) then
-									n += 1
 									continue
 								end
 							end
@@ -1426,7 +1408,6 @@ do
 									RunService.Heartbeat:Wait()
 								end
 								tbl6[attribute] = os.clock() + 2
-								n += 1
 							end
 						end
 					end
@@ -1558,7 +1539,6 @@ do
 		end
 	end)
 	fn3(function()
-		flag2 = false
 	end)
 end
 do
@@ -1724,7 +1704,6 @@ do
 				else
 					fn18(arg)
 				end
-				flag2 = true
 			end)
 		end
 		local attribute = arg2:GetAttribute("Egg")
@@ -1955,7 +1934,6 @@ do
 				local children = holder2 and holder2:GetChildren() or {}
 				for _, child in v9(children) do
 					if child:IsA("Frame") and child:FindFirstChild("Holder") then
-						handler = child
 						break
 					end
 				end
@@ -2020,11 +1998,9 @@ do
 			textLabel2 = clone4:FindFirstChild("TextLabel")
 			growAll.Activated:Connect(function()
 				n3 = n3 % #tbl5 + 1
-				flag2 = true
 			end)
 			clone4.Activated:Connect(function()
 				fn17()
-				flag2 = true
 			end)
 		end
 		local toggle = clone:FindFirstChild("Toggle")
@@ -2133,7 +2109,6 @@ do
 		for _, v10 in ipairs({ "BasketTracker", "PlotEggsTracker", "PetsTracker" }) do
 			v9 = v8:FindFirstChild(v10)
 			if v9 and v9:GetAttribute("Open") == true and v9.AbsolutePosition.X - absolutePosition.X < absoluteSize.X then
-				exitTo = 1
 				break
 			end
 		end
@@ -2183,11 +2158,8 @@ do
 			pcall(fn26, deltaTime)
 			n5 += deltaTime
 			if flag and (flag2 or n5 >= 0.3) then
-				n5 = 0
-				flag2 = false
 				pcall(fn7)
 			elseif not flag and n5 >= 0.5 then
-				n5 = 0
 				if notification then
 					local n6 = #tbl4.Manual + (tbl4.Target and 1 or 0)
 					notification.Visible = n6 > 0
@@ -2202,7 +2174,6 @@ do
 			v8:Disconnect()
 		end
 		table.clear(tbl8)
-		flag = false
 		table.clear(tbl7)
 		if screenGui then
 			pcall(function()
@@ -2226,7 +2197,6 @@ do
 		end
 	end)
 	fn3(function()
-		flag3 = false
 		fn28()
 	end)
 end
@@ -2357,7 +2327,6 @@ do
 		end
 	end)
 	fn3(function()
-		flag = false
 		for _, v7 in ipairs(tbl9) do
 			v7:Disconnect()
 		end
@@ -2457,7 +2426,6 @@ do
 		end
 	end)
 	fn3(function()
-		flag = false
 	end)
 end
 do
@@ -2528,10 +2496,8 @@ do
 	local flag = false
 	local connection3 = RunService.Stepped:Connect(function()
 		if tbl2.Toggle(v12, false) then
-			flag = true
 			tbl3.SetNoclip(true)
 		elseif flag then
-			flag = false
 			if not tbl4.Busy then
 				tbl3.SetNoclip(false)
 			end
@@ -2701,7 +2667,6 @@ do
 			pcall(function()
 				folder:Destroy()
 			end)
-			folder = nil
 		end
 	end
 	local function fn14()
@@ -2731,7 +2696,6 @@ do
 			if n3 < 0.5 then
 				return
 			end
-			n3 = 0
 			local v13 = tbl3.Root()
 			if not v13 or not visible then
 				return
@@ -2868,7 +2832,6 @@ end
 				return
 			end
 			fn10(v9)
-			flag2 = true
 			if not flag then
 				fn5("Server Hop Failed", tostring(arg3 ~= "" and arg3 or arg2))
 			end
@@ -2922,8 +2885,6 @@ end
 			if not v12 then
 				return "fetch"
 			end
-			v10 = v11
-			str2 = arg
 			n4 = os.clock()
 		end
 		local function fn12(arg2)
@@ -2945,7 +2906,6 @@ end
 		end
 		if #v12 == 0 then
 			fn10(nil)
-			v10 = nil
 			return "empty"
 		end
 		local id
@@ -2995,14 +2955,12 @@ end
 			n3 += 1
 			local v11 = n3
 			task.spawn(function()
-				flag = true
 				local n6 = 0
 				while v11 == n3 do
 					n6 += 1
 					local v12 = serverHop(str)
 					if not (v12 == "waiting" or v11 ~= n3) then
 						if v12 == "empty" then
-							v10 = nil
 							table.clear(tbl5)
 						end
 						if n6 % 10 == 0 then
@@ -3013,9 +2971,7 @@ end
 					end
 					break
 				end
-				if v11 == n3 then
-					flag = false
-				end
+
 			end)
 		end,
 	})
@@ -3052,7 +3008,6 @@ end
 						local ok3
 						ok3, result = pcall(result2, v11)
 						if ok3 and type(result) == "string" and result ~= "" then
-							exitTo = 1
 							break
 						end
 					end
@@ -3185,11 +3140,9 @@ v9:CreateSlider({
 	Callback = function(arg)
 		local n = math.clamp(math.floor(tonumber(arg) or 240), 30, 1000)
 		if type(setfpscap) == "function" and pcall(setfpscap, n) then
-			flag = false
 			return
 		end
 		if not flag then
-			flag = true
 			fn5("FPS Cap Unavailable", "This environment does not support setfpscap.")
 		end
 	end,
@@ -3613,9 +3566,6 @@ do
 				return
 			end
 			if v15 and input == v15 or not v15 and input.UserInputType == Enum.UserInputType.MouseButton1 then
-				flag3 = false
-				v15 = nil
-				position = nil
 				if frame then
 					fn8(frame.Position)
 				end
@@ -3640,7 +3590,6 @@ do
 			local n10 = math.floor(n6 + 0.5)
 			local text = tostring(n10)
 			if text ~= v13 then
-				v13 = text
 				v11.Text = text
 				v11.TextColor3 = fn9(n10)
 			end
@@ -3651,7 +3600,6 @@ do
 			local n12 = math.floor(n11 + 0.5)
 			local text2 = tostring(n12)
 			if text2 ~= v14 then
-				v14 = text2
 				v12.Text = text2
 				v12.TextColor3 = fn10(n12)
 			end
@@ -4087,9 +4035,6 @@ do
 				screenGui:Destroy()
 			end)
 		end
-		screenGui = nil
-		uiScale = nil
-		uiScale2 = nil
 	end
 	local function fn10()
 		fn9()
@@ -4187,14 +4132,11 @@ do
 		end)
 		tbl5[#tbl5 + 1] = UserInputService.InputEnded:Connect(function(input)
 			if str and fn13(input, false) then
-				str = nil
-				flag2 = false
 				fn11(1, tweenInfo2)
 			end
 		end)
 		tbl5[#tbl5 + 1] = imageButton.Activated:Connect(function()
 			if flag3 then
-				flag3 = false
 				return
 			end
 			fn7()

@@ -426,30 +426,13 @@ local function fn()
 				fn9 = function(arg, arg2, arg3, arg4)
 					local faceNextProgress, speed, animation
 					if typeof(arg2) == "string" then
-						faceNextProgress = nil
-						speed = nil
 						if typeof(arg3) == "boolean" then
-							animation = arg2
 						else
 							local flag = typeof(arg3) == "number" and arg3 <= 1
-							if flag then
-								animation = arg2
-								faceNextProgress = arg3
-								speed = arg4
-								arg3 = true
-							else
-								animation = arg2
-								faceNextProgress = arg4
-								speed = arg3
-								arg3 = true
-							end
+
 						end
 					else
-						animation = nil
-						faceNextProgress = nil
-						arg3 = true
 						if typeof(arg2) ~= "table" then
-							speed = arg2
 						else
 							animation = arg2.Animation
 							speed = arg2.Speed
@@ -474,14 +457,8 @@ local function fn()
 					if typeof(arg5) ~= "boolean" then
 						local num2 = typeof(arg5) == "number" or tonumber(arg5)
 						local flag = false
-						num = nil
 						if num2 then
 							num = tonumber(arg5)
-							arg5 = false
-						else
-							arg7 = arg6
-							arg6 = arg5
-							arg5 = flag
 						end
 					end
 					return {
@@ -694,17 +671,14 @@ local function fn()
 											if humanoidRootPart3 then
 												if (humanoidRootPart3.Position - spawnLocation.Position).Magnitude <= 10 then
 													print("Player Near Spawn !")
-													flag = true
 													break
 												else
-													flag = false
 													if not (tick() - now >= 3) then
 														continue
 													end
 												end
 												break
 											else
-												flag = false
 												if not (tick() - now >= 3) then
 													continue
 												end
@@ -1129,7 +1103,6 @@ local function fn()
 							local timeout = arg.Timeout
 							flag = os.clock() - now < timeout
 						end
-						result = nil
 						if flag then
 							local ok
 							ok, result = pcall(arg.GetTarget)

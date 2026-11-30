@@ -151,6 +151,14 @@ def fold_file(lines):
     n_inline = n_dead = 0
     changed = True
     rounds = 0
+    # cached occurrence counts (name -> count) invalidated on edit
+    cache = {}
+
+    def occ(name):
+        if name not in cache:
+            cache[name] = occurrences(lines, name)
+        return cache[name]
+
     while changed and rounds < 24:
         changed = False
         rounds += 1
@@ -158,9 +166,21 @@ def fold_file(lines):
             m = RE_LOCAL_DECL.match(ln)
             if not m:
                 continue
+            name = m.group(2)
+            if name in KEYWORDS:
+                continue
+            expr = m.group(3).strip()
+            if not PURE_RE.match(expr) and not re.match(
+                    r"^[-+]?(0[xX][0-9a-fA-F_]+|\d[\d_]*(\.[\d_]*)?([eE][-+]?\d+)?)"
+                    r"\s*[-+*/%^]\s*[-+]?(0[xX][0-9a-fA-F_]+|\d[\d_]*(\.[\d_]*)?([eE][-+]?\d+)?)$",
+                    expr):
+                continue
+            if occ(name) != 2:
+                continue
             new = inline_once(lines, i, m)
             if new is not None:
                 lines = new
+                cache.clear()
                 n_inline += 1
                 changed = True
                 break

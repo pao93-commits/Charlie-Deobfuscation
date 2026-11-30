@@ -733,11 +733,9 @@ local function fn2()
 			end
 			if tween then
 				tween:Cancel()
-				tween = nil
 			end
 			if bodyVelocity then
 				bodyVelocity:Destroy()
-				bodyVelocity = nil
 			end
 			for _, descendant in pairs(v19.Parent:GetDescendants()) do
 				if descendant:IsA("BasePart") then
@@ -776,7 +774,6 @@ local function fn2()
 			bodyVelocity.Velocity = Vector3.zero
 			bodyVelocity.Parent = v19
 			local n3 = math.max(0.05, (v19.CFrame.Position - arg4.Position).Magnitude / math.max(arg5 or 100, 0.01))
-			flag = true
 			tween = tbl5.TweenService:Create(v19, TweenInfo.new(n3, Enum.EasingStyle.Linear), { CFrame = arg4 })
 			connection = tween.Completed:Connect(function()
 				fn9()
@@ -1421,7 +1418,6 @@ local function fn2()
 				for _, v19 in ipairs(tagged) do
 					v19 = v19 and not v19:GetAttribute("IsDisabled")
 					if v19 then
-						flag = true
 						break
 					end
 				end
@@ -1589,7 +1585,6 @@ local function fn2()
 		local v22 = nil
 		for _, v23 in v19, v20, v21 do
 			if v23.name == arg2 then
-				v22 = v23
 				break
 			else
 				v22 = nil
@@ -1831,29 +1826,24 @@ local function fn2()
 		end
 		if value >= 1 and value <= 9 then
 			if str3 == "Marines" then
-				n3 = 1
 				str5 = "MarineQuest"
 				str4 = "Trainee"
 				str6 = "Trainee"
 				cframe = CFrame.new
 				cframe = cframe(-2709.67944, 24.5206585, 2104.24585)
 			else
-				n3 = 1
 				str5 = "BanditQuest1"
 				str4 = "Bandit"
 				str6 = "Bandit"
 				cframe = CFrame.new
 				cframe = cframe(1059.99731, 16.9222069, 1549.28162)
 			end
-			n4 = 1
 			return (fn14())
 		end
 		if value >= 210 and value <= 249 then
-			n3 = 2
 			str5 = "PrisonerQuest"
 			str4 = "Dangerous Prisoner"
 			str6 = "Dangerous Prisoner"
-			n4 = 210
 			cframe = CFrame.new
 			cframe = cframe(5308.93115, 1.65517521, 475.120514)
 			return (fn14())
@@ -1888,7 +1878,6 @@ local function fn2()
 						str5 = k
 						n3 = k2
 						for k3 in pairs(v19.Task) do
-							str4 = k3
 							str6 = string.split(k3, " [Lv. " .. v19.LevelReq .. "]")[1]
 						end
 					end
@@ -1897,17 +1886,13 @@ local function fn2()
 		end
 		if str5 == "ImpelQuest" then
 			str5 = "PrisonerQuest"
-			n3 = 2
 			str4 = "Dangerous Prisoner"
 			str6 = "Dangerous Prisoner"
-			n4 = 210
 			cframe = CFrame.new
 			cframe = cframe(5310.60547, 0.350014925, 474.946594)
 		elseif str5 == "Area2Quest" and n3 == 2 then
-			n3 = 1
 			str4 = "Swan Pirate"
 			str6 = "Swan Pirate"
-			n4 = 775
 		end
 		if value >= 2500 and value <= 2524 then
 			str4 = "Sun-kissed Warrior"
@@ -2109,8 +2094,6 @@ local function fn2()
 				if v19 then
 					local name = localPlayer.Name
 					flag = tostring(owner.Value) == name
-				else
-					flag = v19
 				end
 				flag = flag and humanoid.Value > 0
 				if flag then
@@ -2444,7 +2427,6 @@ local function fn2()
 				local v22 = tbl30[v21.Name]
 				if v22 and v22 < huge then
 					name = v21.Name
-					huge = v22
 				end
 				continue
 			end
@@ -2614,7 +2596,6 @@ local function fn2()
 		local now2 = tick()
 		if n5 < now2 - n4 then
 			vector = tbl31[1] and tbl31[1].Position or tbl31[2] or Vector3.zero
-			n4 = now2
 		end
 		return vector
 	end
@@ -2623,7 +2604,6 @@ local function fn2()
 	end
 	SetAim = function(target)
 		if not target then
-			tbl31 = nil
 			vector = Vector3.zero
 			return
 		end
@@ -2707,7 +2687,6 @@ local function fn2()
 					local flag = false
 					for i = 1, #tbl32 do
 						if tbl32[i] == arg2 then
-							flag = true
 							break
 						end
 					end
@@ -2734,7 +2713,6 @@ local function fn2()
 		end
 		v21.__newindex = function(arg, arg2, arg3)
 			if arg2 == "Part_Aim" and arg3 == nil then
-				tbl31 = nil
 				vector = Vector3.zero
 				return
 			end
@@ -2980,7 +2958,6 @@ local function fn2()
 		local chooseBoss1 = tbl14["Choose World"] == "First" and tbl14["Choose Boss 1"]
 		local chooseBoss2
 		if chooseBoss1 then
-			chooseBoss2 = chooseBoss1
 		else
 			chooseBoss2 = tbl14["Choose World"] == "Second" and tbl14["Choose Boss 2"]
 		end
@@ -3288,7 +3265,6 @@ local function fn2()
 							local humanoid = child:FindFirstChild("Humanoid")
 							if humanoid and humanoid.Health > 0 and child.PrimaryPart then
 								if (child.PrimaryPart.Position - Vector3.new(-5556, 314, -2988)).Magnitude < 700 then
-									v33 = child
 									break
 								else
 									v33 = nil
@@ -3676,7 +3652,6 @@ local function fn2()
 			for _, v43 in v40, v41, v42 do
 				if tbl18:FindEnemy({ v43.name }) then
 					tbl18:EngageEnemy({ v43.name })
-					flag = true
 					break
 				end
 			end
@@ -3755,14 +3730,11 @@ local function fn2()
 							break
 						end
 					end
-					n6 += 1
 					continue
 				end
 				break
 			end
-			if n6 < arg then
-				flag = true
-			end
+
 			return n6
 		end
 		tbl18:CreateLoop("Auto Dragon Hunter Quests", function()
@@ -3983,10 +3955,7 @@ local function fn2()
 					playerBoat.VehicleSeat.CFrame = cFrame + Vector3.new(math.random(75, 100), math.random(75, 100), random(75, 100))
 				elseif cFrame then
 					playerBoat.VehicleSeat.CFrame = cFrame
-					cFrame = nil
 				end
-			else
-				cFrame = nil
 			end
 		end)
 	end)
@@ -4842,7 +4811,6 @@ local function fn2()
 									local v54 = tbl5.Workspace:FindFirstChild(v53)
 									if v54 then
 										tbl18:ExecuteTween(v54.CFrame)
-										flag = true
 										break
 									end
 								end

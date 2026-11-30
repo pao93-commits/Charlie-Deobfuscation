@@ -921,7 +921,6 @@ local function fn2()
 					local n = nil
 					for i, phase in ipairs(weather.Phases) do
 						if phase.Name == attribute then
-							n = i
 							break
 						else
 							n = nil
@@ -1139,9 +1138,7 @@ local function fn2()
 					if v8.ResponseReads then
 						n += n2
 						if n >= 20 then
-							n2 = -1
 						elseif n <= 1 then
-							n2 = 1
 						end
 						v6.Writes.NumberU8(n)
 					end
@@ -1408,7 +1405,6 @@ local function fn2()
 								if flag then
 									n = v6:GetAttribute("FruitValue")
 									if not (n and type(n) == "number" and n > 0) then
-										n = 0
 										continue
 									end
 								else
@@ -1573,7 +1569,6 @@ local function fn2()
 				end
 				stored.Fling = nil
 			end
-			flag = false
 			stored.Fling = nil
 			local now2 = tick()
 			while true do
@@ -3072,7 +3067,6 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 				local n = flag and tbl5[math.random(1, #tbl5)]
 				if not n then
 					local flag2 = str == "Mega"
-					n = 255
 					n = flag2 and n
 					n = n or 13938487
 				end
@@ -3314,7 +3308,6 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 							else
 								for k, v35 in pairs(v34) do
 									if typeof(k) == "Instance" and k:IsA("ScreenGui") and k.Parent == playerGui2 and type(v35) == "boolean" then
-										v33 = v34
 										break
 									end
 								end
@@ -3667,7 +3660,6 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 							else
 								local attribute2 = v10:GetAttribute("SprinklerName")
 								if attribute2 and table.find(selectSprinklerForPlants, attribute2) then
-									v9 = v10
 									break
 								else
 									v9 = nil
@@ -3750,7 +3742,6 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 							else
 								local attribute2 = v10:GetAttribute("SprinklerName")
 								if attribute2 and table.find(selectSprinklerForPlants, attribute2) then
-									v9 = v10
 									break
 								else
 									v9 = nil
@@ -4240,12 +4231,7 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 														local attribute2 = v10:GetAttribute("CorePartName") or v10:GetAttribute("SeedName")
 														local attribute3 = v10:GetAttribute("Mutation")
 														local ok, result = pcall(v6, attribute2, v10:GetAttribute("SizeMulti"), attribute3, localPlayer, nil)
-														if not (not ok or result == 0) then
-															if n < result then
-																v7 = v10
-																n = result
-															end
-														end
+
 													end
 													continue
 												end
@@ -4355,7 +4341,6 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 							end)
 							modules.Networker.Fire("SwingShovel")
 							modules.Networker.Fire("HitPlayer", v6.UserId)
-							flag = true
 						end
 					end
 					continue
@@ -5559,7 +5544,6 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 			for _, v6 in selectWeather, nil, nil do
 				if v6 ~= "" and v6 ~= "None" then
 					if workspace:GetAttribute("ActiveWeather") == v6 or weatherValues:GetAttribute(v6 .. "_Playing") == true then
-						flag = true
 						break
 					end
 				end

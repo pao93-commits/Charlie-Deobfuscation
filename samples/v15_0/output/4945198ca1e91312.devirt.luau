@@ -104,9 +104,7 @@ do
 				return
 			end
 			if arg2.Text == "None" then
-				flag = true
 				arg2.Text = text
-				flag = false
 			end
 		end
 		local function fn7(descendant)
@@ -522,7 +520,6 @@ do
 		local n3 = 1
 		local flag, v7
 		while true do
-			flag = false
 			if os.clock() < n2 then
 				if not (arg2 and arg2()) then
 					local result = RunService.Heartbeat:Wait()
@@ -533,10 +530,8 @@ do
 						local magnitude = n4.Magnitude
 						if magnitude <= (flag2 and n or 2) then
 							if flag2 then
-								flag = true
 								break
 							else
-								n3 += 1
 								continue
 							end
 						else
@@ -665,8 +660,6 @@ do
 				local flag
 				if isModel then
 					flag = not (v12 and v12 > now)
-				else
-					flag = isModel
 				end
 				flag = flag and tbl3.EggPrompt(child)
 				if flag then
@@ -675,8 +668,6 @@ do
 					local flag3
 					if flag2 then
 						flag3 = next(tbl8) == nil or tbl8[child.Name]
-					else
-						flag3 = flag2
 					end
 					flag3 = flag3 and tbl3.CanSteal(child)
 					if flag3 then
@@ -786,7 +777,6 @@ do
 					if not v14 and tbl2.Toggle(tbl4.Steal, false) then
 						for _, v15 in ipairs(fn8(v13.Position)) do
 							if not table.find(tbl4.Manual, v15.Model) then
-								v14 = v15
 								break
 							end
 						end
@@ -846,7 +836,6 @@ do
 							tbl4.Target = nil
 							if tbl3.Carried() > v16 then
 								tbl4.Carried[model] = tbl10
-								flag = true
 							else
 								tbl9[model] = os.clock() + 30
 							end
@@ -948,7 +937,6 @@ do
 		if n4 and n5 >= n4 then
 			return false
 		end
-		n4 = nil
 		return n5 < math.min(fn14(), fn15()) and fn16() < fn15()
 	end
 	local function fn18()
@@ -974,7 +962,6 @@ do
 			local flag = true
 			for _, v14 in ipairs(tbl11) do
 				if Vector3.new(v14.X - vector.X, 0, v14.Z - vector.Z).Magnitude < n2 then
-					flag = false
 					break
 				end
 			end
@@ -1002,7 +989,6 @@ do
 							RunService.Heartbeat:Wait()
 						end
 						if v11.Parent == nil then
-							flag = true
 							task.wait(0.45)
 							continue
 						else
@@ -1062,7 +1048,6 @@ do
 		Name = "Auto Place Eggs",
 		Default = false,
 		Callback = function()
-			n3 = 0
 			tbl4.Wake()
 		end,
 	})
@@ -1092,7 +1077,6 @@ do
 		end
 	end)
 	fn4(function()
-		flag = false
 	end)
 end
 do
@@ -1194,7 +1178,6 @@ do
 		Name = "Auto Squat Training",
 		Default = false,
 		Callback = function()
-			n = 0
 			tbl4.Wake()
 		end,
 	})
@@ -1211,7 +1194,6 @@ do
 		if attribute == nil or attribute == v8 then
 			return
 		end
-		v8 = attribute
 		task.delay(0.3, function()
 			tbl3.Fire("SquatBonusRequest", attribute)
 		end)
@@ -1227,7 +1209,6 @@ do
 		Default = true,
 		Callback = function(arg)
 			if arg then
-				v8 = nil
 				fn11()
 			end
 		end,
@@ -1236,7 +1217,6 @@ do
 		Name = "Auto Upgrade Barbell",
 		Default = false,
 		Callback = function()
-			n2 = 0
 			tbl4.Wake()
 		end,
 	})
@@ -1336,7 +1316,6 @@ do
 		end
 	end)
 	fn4(function()
-		flag2 = false
 	end)
 end
 do
@@ -1384,7 +1363,6 @@ do
 		end
 	end)
 	fn4(function()
-		flag = false
 	end)
 	createToggle = v6.CreateToggle
 	createToggle = createToggle(v6, {
@@ -1605,7 +1583,6 @@ do
 				elseif tbl10.Action == "Cancel" then
 					fn16(arg)
 				end
-				flag2 = true
 			end)
 		end
 		clone3.Parent = scrollingFrame
@@ -1914,7 +1891,6 @@ do
 		flag = false
 		if tween then
 			tween:Cancel()
-			tween = nil
 		end
 		clone3.Visible = false
 		clone3.Position = udim2
@@ -2035,18 +2011,15 @@ do
 		local buy = clone:FindFirstChild("Buy")
 		if buy then
 			local v11, v12 = fn29(buy, 0.58)
-			v7 = v12
 			local v13, v14 = fn29(buy, 0.77)
 			v9 = v13
 			v8 = v14
 			fn13(v11, "Go")
 			v11.Activated:Connect(function()
 				n5 = n5 % #tbl5 + 1
-				flag2 = true
 			end)
 			v9.Activated:Connect(function()
 				fn14()
-				flag2 = true
 			end)
 		end
 		clone3.Parent = screenGui
@@ -2174,12 +2147,9 @@ do
 				end)
 			end
 			if flag and (flag2 or n6 >= 0.4) then
-				n6 = 0
-				flag2 = false
 				pcall(fn23)
 			end
 			if n7 >= 1 then
-				n7 = 0
 				if textLabel then
 					fn9(textLabel, tostring(fn22()))
 				end
@@ -2193,7 +2163,6 @@ do
 		table.clear(tbl9)
 		table.clear(tbl8)
 		table.clear(tbl7)
-		flag = false
 		if screenGui then
 			pcall(function()
 				screenGui:Destroy()
@@ -2218,7 +2187,6 @@ do
 		end
 	end)
 	fn4(function()
-		flag3 = false
 		fn34()
 	end)
 end
@@ -2357,7 +2325,6 @@ do
 		end
 	end)
 	fn4(function()
-		flag = false
 	end)
 	createToggle = v10.CreateToggle
 	createToggle = createToggle(v10, {
@@ -2437,7 +2404,6 @@ do
 				flag4 = flag4 and tbl12[v18.Name] ~= v18
 				if flag4 and type(v18.Id) == "string" then
 					tbl3.Fire("PetInventory", "Sell", v18.Id)
-					n += 1
 					task.wait(0.35)
 				end
 				continue
@@ -2460,7 +2426,6 @@ do
 		end
 	end)
 	fn4(function()
-		flag2 = false
 	end)
 	v13 = v11:CreateToggle({
 		Name = "Auto Sell Pets",
@@ -2572,7 +2537,6 @@ do
 		if v9 and v9 ~= arg then
 			fn9(v9, false)
 		end
-		v9 = arg
 		if arg then
 			fn9(arg, true)
 		end
@@ -2631,7 +2595,6 @@ do
 							RunService.Heartbeat:Wait()
 						end
 						if not ((tonumber(localPlayer:GetAttribute("MutationStoredCount")) or 0) == n3 and localPlayer:GetAttribute("MutationCraftActive") ~= true) then
-							flag = true
 							continue
 						end
 					else
@@ -2663,7 +2626,6 @@ do
 		Name = "Auto Mutation",
 		Default = false,
 		Callback = function(arg)
-			n = 0
 			if not arg then
 				fn14(nil)
 			end
@@ -2676,7 +2638,6 @@ do
 		Default = {},
 		Callback = function(arg)
 			tbl8 = fn7(arg)
-			n = 0
 		end,
 	}))
 	v7:CreateDropdown({
@@ -2685,7 +2646,6 @@ do
 		Default = tbl7[1],
 		Callback = function(arg)
 			str2 = tostring(arg)
-			n = 0
 		end,
 	})
 end
@@ -2762,7 +2722,6 @@ do
 				local v13 = nil
 				for _, descendant in ipairs(child2:GetDescendants()) do
 					if descendant:IsA("ProximityPrompt") and descendant.Name == "DigPrompt" then
-						v13 = descendant
 						break
 					else
 						v13 = nil
@@ -2955,7 +2914,6 @@ do
 				if v12 then
 					tbl3.Fire("Incubator", v12, v13)
 					task.wait(0.8)
-					flag = true
 					continue
 				end
 				break
@@ -2984,7 +2942,6 @@ do
 		Name = "Auto Dig Fossils",
 		Default = false,
 		Callback = function()
-			n = 0
 			tbl4.Wake()
 		end,
 	})
@@ -2992,7 +2949,6 @@ do
 		Name = "Auto Buy Fossiled Egg",
 		Default = false,
 		Callback = function()
-			n2 = 0
 			tbl4.Wake()
 		end,
 	})
@@ -3000,7 +2956,6 @@ do
 		Name = "Auto Incubator",
 		Default = false,
 		Callback = function(arg)
-			n3 = 0
 			if not arg then
 				for i = 1, 6 do
 					local attribute = localPlayer:GetAttribute("IncubatorRequirement" .. i)
@@ -3574,8 +3529,6 @@ do
 			if arg3 == n6 and arg4 == n7 then
 				return
 			end
-			n6 = arg3
-			n7 = arg4
 			n3 = arg3 / math.max(arg4, 1)
 			n4 = arg4
 			n11 = 2
@@ -3718,7 +3671,6 @@ do
 	local function fn30(arg)
 		local flag4 = tbl10.Spotlight and arg ~= nil
 		if v11 ~= flag4 then
-			v11 = flag4
 			v10:SetDock(flag4 and 5 or 0, { Gap = n23 })
 		end
 		tbl11.Icon.Set({ Visible = flag4 })
@@ -3863,7 +3815,6 @@ do
 		end
 		local n29 = math.max(1, n28)
 		if math.abs(n29 - n8) > 0.01 then
-			n8 = n29
 			v10:SetContentLines(n29)
 		end
 	end
@@ -3871,7 +3822,6 @@ do
 		if not v10 then
 			return
 		end
-		n11 = 2
 		local v12 = fn14()
 		table.clear(tbl14)
 		local n24 = 0
@@ -3895,7 +3845,6 @@ do
 				v15 = nil
 				for _, v16 in ipairs(v12) do
 					if v16.Id == id then
-						v15 = v16
 						break
 					else
 						v15 = nil
@@ -3996,15 +3945,12 @@ do
 			if flag4 and not flag3 then
 				flag2 = true
 			end
-			flag3 = flag4
 			if not v13 then
 				return
 			end
 			n12 += deltaTime
 			if flag4 and flag2 or n12 >= n then
-				n12 = 0
 				if flag4 then
-					flag2 = false
 					pcall(fn33)
 				end
 				if tbl7.RefreshFuse then
@@ -4038,7 +3984,6 @@ do
 		if not flag then
 			return
 		end
-		flag = false
 		local v14 = tbl3.Humanoid()
 		local v15 = tbl3.Root()
 		if not v14 or not v15 then
@@ -4058,13 +4003,11 @@ do
 			return
 		end
 		if tbl4.Busy then
-			flag = false
 			return
 		end
 		local v14 = tbl3.Humanoid()
 		local v15 = tbl3.Root()
 		if not v14 or not v15 or v14.Sit or v14.PlatformStand then
-			flag = false
 			return
 		end
 		local moveDirection = v14.MoveDirection
@@ -4078,7 +4021,6 @@ do
 		pcall(function()
 			v15.AssemblyLinearVelocity = Vector3.new(n3.X, assemblyLinearVelocity.Y, n3.Z)
 		end)
-		flag = true
 	end)
 	fn4(function()
 		connection:Disconnect()
@@ -4185,7 +4127,6 @@ do
 			return
 		end
 		if tbl2.Toggle(v15, false) then
-			flag2 = true
 			if not v16.UseJumpPower then
 				v16.UseJumpPower = true
 			end
@@ -4193,7 +4134,6 @@ do
 				v16.JumpPower = jumpPower
 			end
 		elseif flag2 then
-			flag2 = false
 			local jumpPower2 = localPlayer:FindFirstChild("JumpPower")
 			local n3 = jumpPower2 and tonumber(jumpPower2.Value) or 50
 			pcall(function()
@@ -4426,7 +4366,6 @@ do
 			pcall(function()
 				folder:Destroy()
 			end)
-			folder = nil
 		end
 	end
 	local function fn15()
@@ -4449,7 +4388,6 @@ do
 			if n3 < 0.5 then
 				return
 			end
-			n3 = 0
 			local v12 = tbl3.Root()
 			for k, v13 in pairs(tbl15) do
 				if not k.Parent then
@@ -4595,7 +4533,6 @@ end
 				return
 			end
 			fn13(v14)
-			flag2 = true
 			if not flag then
 				fn6("Server Hop Failed", tostring(arg3 ~= "" and arg3 or arg2))
 			end
@@ -4649,8 +4586,6 @@ end
 			if not v17 then
 				return "fetch"
 			end
-			v15 = v16
-			str3 = arg
 			n5 = os.clock()
 		end
 		local function fn15(arg2)
@@ -4672,7 +4607,6 @@ end
 		end
 		if #v17 == 0 then
 			fn13(nil)
-			v15 = nil
 			return "empty"
 		end
 		local id2
@@ -4722,14 +4656,12 @@ end
 			n4 += 1
 			local v16 = n4
 			task.spawn(function()
-				flag = true
 				local n7 = 0
 				while v16 == n4 do
 					n7 += 1
 					local v17 = serverHop(str2)
 					if not (v17 == "waiting" or v16 ~= n4) then
 						if v17 == "empty" then
-							v15 = nil
 							table.clear(tbl14)
 						end
 						if n7 % 10 == 0 then
@@ -4740,9 +4672,7 @@ end
 					end
 					break
 				end
-				if v16 == n4 then
-					flag = false
-				end
+
 			end)
 		end,
 	})
@@ -4770,7 +4700,6 @@ end
 				return controller and controller.GetValue and controller.GetValue()
 			end)
 			if not (ok and type(result) == "string" and result ~= "") then
-				local exitTo = nil
 				for _, v18 in ipairs({ "Get", "GetValue", "GetText" }) do
 					local ok2, result2 = pcall(function()
 						return v16[v18]
@@ -4779,12 +4708,11 @@ end
 						local ok3
 						ok3, result = pcall(result2, v16)
 						if ok3 and type(result) == "string" and result ~= "" then
-							exitTo = 1
 							break
 						end
 					end
 				end
-				if exitTo ~= 1 then
+				if nil ~= 1 then
 					result = v17
 				end
 			end
@@ -4912,11 +4840,9 @@ v13:CreateSlider({
 	Callback = function(arg)
 		local n2 = math.clamp(math.floor(tonumber(arg) or 240), 30, 1000)
 		if type(setfpscap) == "function" and pcall(setfpscap, n2) then
-			flag = false
 			return
 		end
 		if not flag then
-			flag = true
 			fn6("FPS Cap Unavailable", "This environment does not support setfpscap.")
 		end
 	end,
@@ -5347,9 +5273,6 @@ do
 				return
 			end
 			if v19 and input == v19 or not v19 and input.UserInputType == Enum.UserInputType.MouseButton1 then
-				flag3 = false
-				v19 = nil
-				position = nil
 				if frame then
 					fn11(frame.Position)
 				end
@@ -5374,7 +5297,6 @@ do
 			local n11 = math.floor(n7 + 0.5)
 			local text = tostring(n11)
 			if text ~= v17 then
-				v17 = text
 				v15.Text = text
 				v15.TextColor3 = fn12(n11)
 			end
@@ -5385,7 +5307,6 @@ do
 			local n13 = math.floor(n12 + 0.5)
 			local text2 = tostring(n13)
 			if text2 ~= v18 then
-				v18 = text2
 				v16.Text = text2
 				v16.TextColor3 = fn13(n13)
 			end
@@ -5814,9 +5735,6 @@ do
 				screenGui2:Destroy()
 			end)
 		end
-		screenGui2 = nil
-		uiScale = nil
-		uiScale2 = nil
 	end
 	local function fn13()
 		fn12()
@@ -5914,14 +5832,11 @@ do
 		end)
 		tbl14[#tbl14 + 1] = UserInputService.InputEnded:Connect(function(input)
 			if str2 and fn16(input, false) then
-				str2 = nil
-				flag2 = false
 				fn14(1, tweenInfo2)
 			end
 		end)
 		tbl14[#tbl14 + 1] = imageButton.Activated:Connect(function()
 			if flag3 then
-				flag3 = false
 				return
 			end
 			fn10()

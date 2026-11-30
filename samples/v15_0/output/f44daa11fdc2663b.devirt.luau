@@ -70,14 +70,11 @@ end
 local queueOnTeleport = queue_on_teleport or queueonteleport or syn and syn.queue_on_teleport
 local queueOnTeleport2
 if queueOnTeleport then
-	queueOnTeleport2 = queueOnTeleport
 else
 	queueOnTeleport2 = fluxus and fluxus.queue_on_teleport
 end
 local v3 = fn()
-if v3 == "" then
-	v3 = nil
-end
+
 local flag = v3 ~= nil
 fn2()
 local function fn7(arg, arg2)
@@ -149,7 +146,6 @@ if type(txt) == "string" then
 	local v4 = string.lower(txt)
 	flag2 = v4 == "1" or v4 == "on" or v4 == "true"
 end
-local flag3 = false
 local function fn12(arg)
 	if type(arg) ~= "table" then
 		return nil
@@ -170,10 +166,9 @@ local function fn12(arg)
 	return "local P = {" .. table.concat(tbl, ",") .. "}\n" .. "local function belongs()\n" .. "for _, id in ipairs(P) do if id == game.PlaceId then return true end end\n" .. "local ok, r = pcall(function()\n" .. detect .. "\nend)\nreturn ok and r == true\nend\n"
 end
 local function fn13(arg)
-	if flag3 or not queueOnTeleport2 then
+	if false or not queueOnTeleport2 then
 		return
 	end
-	flag3 = true
 	local alias
 	if type(arg) == "table" and type(arg.alias) == "string" and arg.alias ~= "" then
 		alias = arg.alias
@@ -371,7 +366,6 @@ local function fn25(arg, arg2)
 		width = 820,
 		height = 582,
 	})
-	v6 = v9
 	local key = v9:Page("KEY", v8.icon.shield)
 	key:Card(string.upper(tostring(arg.name or arg.alias)), 0):Accent():Label("Dieses Skript ist geschützt. Hol dir einen Key über einen der " .. "beiden Links, füg ihn unten ein und drück EINLÖSEN. Ein Key gilt " .. tostring(v7.hours or 4) .. " Stunden und schaltet ALLE geschützten Skripte frei.")
 	local v10 = key:Card("STATUS", 0):Readout(4)
@@ -426,7 +420,6 @@ local function fn25(arg, arg2)
 			pcall(function()
 				v9:Destroy()
 			end)
-			v6 = nil
 			if _G.__SEL and _G.__SEL.loadGame then
 				_G.__SEL.loadGame(arg, "key")
 			end
@@ -603,7 +596,6 @@ _G.__SEL = {
 		end)
 		_G.__SEL.autoStart = autoStart
 		fn7("Auto-Start in neuen Spielen: " .. (autoStart and "AN" or "AUS"), 4)
-		flag2 = autoStart
 		if autoStart then
 			fn13(_G.__SEL.game)
 		end

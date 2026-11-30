@@ -356,7 +356,6 @@ local function fn2()
 					local flag4 = false
 					for i = 1, #tbl6 do
 						if arg2:GetAttribute(tbl6[i]) then
-							flag4 = true
 							break
 						end
 					end
@@ -376,7 +375,6 @@ local function fn2()
 					local flag2 = false
 					for i = 1, #tbl5 do
 						if arg2:GetAttribute(tbl5[i]) then
-							flag2 = true
 							break
 						end
 					end
@@ -1091,7 +1089,6 @@ local function fn2()
 						if isFrame then
 							local flag2 = arg3 == "no"
 							if flag2 then
-								isFrame = flag2
 							else
 								isFrame = type(arg3) == "table" and table.find(arg3, child.Name)
 							end
@@ -1108,7 +1105,6 @@ local function fn2()
 									if arg2 == "Best" then
 										if flag >= costText and costText > n then
 											name = child.Name
-											n = costText
 										end
 										continue
 									end
@@ -1167,8 +1163,6 @@ local function fn2()
 					local primaryPart
 					if isModel then
 						primaryPart = parent.PrimaryPart or parent:FindFirstChildWhichIsA("BasePart")
-					else
-						primaryPart = isModel
 					end
 					primaryPart = primaryPart or parent
 					if not primaryPart then
@@ -1372,11 +1366,9 @@ local function fn2()
 			local function fn28(character)
 				if connection then
 					connection:Disconnect()
-					connection = nil
 				end
 				if connection2 then
 					connection2:Disconnect()
-					connection2 = nil
 				end
 				connection = character.ChildAdded:Connect(fn27)
 				connection2 = character.ChildRemoved:Connect(fn27)
@@ -1439,7 +1431,6 @@ local function fn2()
 					local str2 = v_7 > 9 and "Titanic"
 					local str3
 					if str2 then
-						str3 = str2
 					else
 						str3 = v_7 >= 6 and v_7 <= 9 and "Semi Titanic"
 					end
@@ -1612,7 +1603,6 @@ local function fn2()
 			connection = gameEvents.DataStream.OnClientEvent:Connect(function(...)
 				if shx.Unloaded then
 					connection:Disconnect()
-					connection = nil
 					return
 				end
 				task.spawn(tbl6.LogClient, ...)
@@ -1621,7 +1611,6 @@ local function fn2()
 			connection2 = gameEvents.EggReadyToHatch_RE.OnClientEvent:Connect(function(arg, arg2)
 				if shx.Unloaded then
 					connection2:Disconnect()
-					connection2 = nil
 					return
 				end
 				task.spawn(tbl6.EggClient, arg2)
@@ -1630,7 +1619,6 @@ local function fn2()
 			connection3 = gameEvents.PetCooldownsUpdated.OnClientEvent:Connect(function(arg, arg2)
 				if shx.Unloaded then
 					connection3:Disconnect()
-					connection3 = nil
 					return
 				end
 				if type(arg) ~= "string" or type(arg2) ~= "table" then
@@ -2397,7 +2385,6 @@ local function fn2()
 		local n = arg2 == "3" and 2
 		local n2
 		if n then
-			n2 = n
 		else
 			n2 = arg2 == "2" and 3
 		end
@@ -2461,13 +2448,11 @@ local function fn2()
 			if flag2 then
 				flag2 = not (enabled["Auto Mutations Pets"] and enabled["Allows Switch Loadouts"])
 			end
-			flag = false
 			if not flag2 then
 				if not shx.Unloaded then
 					managers:SetLoadout(loadout)
 					task.wait(0.4)
 					if managers:SlotLoadout(loadout) then
-						flag = true
 						break
 					else
 						n += 0.4
@@ -5109,7 +5094,6 @@ Value: N/A
 						local flag = not weight or not whitelistWeight or whitelistWeight == "" or whitelistWeight == 0
 						local flag2
 						if flag then
-							flag2 = flag
 						else
 							flag2 = whitelistWeightMode == "Above" and weight.Value > whitelistWeight
 						end
@@ -5488,7 +5472,6 @@ Value: N/A
 							if num2 then
 								local flag3 = selectThresholdMode == "Above" and num2 > n or selectThresholdMode == "Don't Sell Above" and num2 <= n
 								if flag3 then
-									flag2 = flag3
 								else
 									flag2 = selectThresholdMode == "Don't Sell Below" and num2 >= n
 								end
@@ -5637,7 +5620,6 @@ Value: N/A
 									local flag = false
 									for _, selectPetMutation in ipairs(selectPetMutations) do
 										if v_6:GetAttribute(selectPetMutation) then
-											flag = true
 											break
 										end
 									end
@@ -5655,7 +5637,6 @@ Value: N/A
 												local v_7 = nil
 												for _, child2 in ipairs(localPlayer.Backpack:GetChildren()) do
 													if child2:IsA("Tool") and child2.Name:find("Cleansing Pet Shard") then
-														v_7 = child2
 														break
 													end
 												end
@@ -6075,7 +6056,6 @@ Value: N/A
 			local flag = false
 			for _, v_6 in localPlayer.Backpack:GetChildren() do
 				if v_6:IsA("Tool") and v_6:GetAttribute("b") == "j" and fn15(v_6, "Pollinated") then
-					flag = true
 					break
 				end
 			end
@@ -6740,7 +6720,6 @@ Value: N/A
 								task.wait(0.35)
 								if fn18(gameEvents.PetMutationMachineService_RE, "SubmitHeldPet") then
 									cached.PetMutations[v_7] = nil
-									flag = true
 									break
 								else
 									continue
@@ -6858,7 +6837,6 @@ Value: N/A
 																local flag = true
 																for _, v_11 in v_8, nil, nil do
 																	if v_11.BoostType == attribute2 and v_11.BoostAmount == amount then
-																		flag = false
 																		break
 																	end
 																end
@@ -7360,7 +7338,6 @@ Value: N/A
 							tbl10[4] = 5
 							tbl10[5] = 0.5
 							setNotification(v_9, tbl10)
-							flag = true
 							return
 						end
 						if not flag then
@@ -7451,7 +7428,6 @@ Value: N/A
 					local flag2 = not weight or not thresholdWeight or thresholdWeight == "" or thresholdWeight == 0
 					local flag3
 					if flag2 then
-						flag3 = flag2
 					else
 						flag3 = thresholdWeightMode == "Above" and weight.Value > thresholdWeight
 					end
@@ -7711,13 +7687,11 @@ Value: N/A
 			local v_6 = nil
 			for _, v_7 in tradeWorld:GetChildren() do
 				if not v_7:IsA("Model") then
-					v_6 = nil
 					continue
 				end
 				local surfaceGui = v_7:FindFirstChild("SurfaceGui", true)
 				local textLabel = surfaceGui and surfaceGui:FindFirstChild("TextLabel")
 				if not textLabel then
-					v_6 = nil
 					continue
 				end
 				if textLabel.Text:find(localPlayer.Name) then
@@ -8050,7 +8024,6 @@ Value: N/A
 										local str2 = v_8 > 9 and "Titanic" or v_8 >= 6 and v_8 <= 9 and "Semi Titanic"
 										local str3
 										if str2 then
-											str3 = str2
 										else
 											str3 = v_8 > 3 and "Huge"
 										end
@@ -8258,7 +8231,6 @@ local tbl2 = {}
 local v_6 = http_request or request
 local request_
 if v_6 then
-	request_ = v_6
 else
 	request_ = http and http.request
 end
