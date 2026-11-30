@@ -1,74 +1,29 @@
 do
-end
-do
     if r20 == 19998 then
         upv1()
-        upv2 = (589117 * upv2 + 2378429) % 268435456
-        upv2 = (66839 * upv2 + 229786151) % 268435456
-        r20 = (130719 * upv2 + 122802009) % 268435456
-        upv2 = r20
-        upv2 = (419619 * upv2 + 117343389) % 268435456
-        upv2 = (872715 * upv2 + 13360195) % 268435456
-        upv2 = (822349 * upv2 + 113397669) % 268435456
         return
     end
     upv3(r20 + 1)
     if r20 == 19997 then
         if not upv4(upv1, upv5) then
-            upv2 = (688203 * upv2 + 118931769) % 268435456
             return
         end
         upv6()
         if not upv7(upv1) then
-            upv2 = (427083 * upv2 + 79984983) % 268435456
             return
         end
-        if upv4(upv8, upv9) then
-            upv2 = (595565 * upv2 + 57319161) % 268435456
-            upv2 = (571301 * upv2 + 114623903) % 268435456
-        end
     end
-    upv2 = (192259 * upv2 + 31651419) % 268435456
-    upv2 = (419795 * upv2 + 252357405) % 268435456
     return
-end
-do
-    upv1 = (26081 * upv1 + 223621093) % 268435456
-    upv1 = (682873 * upv1 + 209091935) % 268435456
-    r4 = 298313 * upv1
-    r6 = 226538949
-    upv1 = (r4 + r6) % 268435456
-    upv1 = (561993 * upv1 + 31883483) % 268435456
-    upv1 = (677843 * upv1 + 124093755) % 268435456
-    return
-end
-do
-local r2 = 0
-while r2 <= 0 do
-	upv1 = (463545 * upv1 + 240105855) % 268435456
-	upv1 = (934249 * upv1 + 259360465) % 268435456
-	r2 = 1
-end
 end
 do
     upv1 += 1
     if upv1 == 2499 then
         upv2()
-        upv3 = (1015393 * upv3 + 60238601) % 268435456
-        upv3 = (929955 * upv3 + 92758009) % 268435456
-        upv3 = (229845 * upv3 + 161513501) % 268435456
-        r3 = 902251 * upv3
-        upv3 = (r3 + 74106533) % 268435456
-        upv3 = (25553 * upv3 + 184620735) % 268435456
-        upv3 = (771933 * upv3 + 134984835) % 268435456
-        upv3 = (567633 * upv3 + 133361829) % 268435456
         return
     end
     if upv1 == 2498 then
         upv4()
     end
-    upv3 = (100535 * upv3 + 40799149) % 268435456
-    upv3 = (984263 * upv3 + 103450543) % 268435456
     upv5()
     return
 end
@@ -86,7 +41,6 @@ do
         r3_1 = r3_1 or r5 and r4_1
         r6[1] = r2_1
         if r3_1 then
-            r24 = r2_1
             local r2 = r23 % 256
             r23 = (r23 - r2) / 256
             upv1 += 1
@@ -98,12 +52,8 @@ do
     end
 end
 do
-local r2 = 0
-while r2 <= 0 do
 	coroutine.yield(upv1)
 	coroutine.yield(upv2)
-	r2 = 1
-end
 end
 do
     local r3 = not upv2[not r25]
@@ -131,44 +81,17 @@ do
     return true
 end
 do
-local r1 = 1
-while not (r1 <= 0) do
 	upv1 += 1
 	upv2[upv1] = r23 % 256
-	r1 = 0
-end
 end
 do
-local r2 = 1
-while not (r2 <= 0) do
 	upv1 = coroutine.running()
-	r2 = 0
-end
 end
 do
-local r4 = 0
-while r4 <= 0 do
 	coroutine.yield()
-	r4 = 1
-end
-end
-do
-end
-do
-local r2 = 1
-while not (r2 <= 0) do
-	for r33 in next, r30, nil do
-		r31[upv1(r33)] = nil
-	end
-	for r33_1 in next, r31, nil do
-		upv2()
-	end
-	r2 = 0
-end
 end
 do
     r24 = { string.byte(r26, 1, -1) }
-    r26 = 2166136261
     r7 = { nil, 0, 1, #r24 + 0, r7 }
     while true do
         local r4 = r7[3]
@@ -252,11 +175,7 @@ do
     end
     local r7 = false
     r19 = r18.DescendantAdded:Connect(function()
-    local s2 = 1
-    while not (s2 <= 0) do
         r7 = true
-        s2 = 0
-    end
     end)
     if upv5[not r7] then
         upv3()
@@ -278,11 +197,7 @@ do
     return
 end
 do
-local r2 = 1
-while not (r2 <= 0) do
 	upv1.Parent = upv2
-	r2 = 0
-end
 end
 do
 local r15 = nil
@@ -357,9 +272,6 @@ local r15 = nil
     return r9
 end
 do
-upv1 = arg1
-end
-do
     if not upv2[not r27] then
         upv1()
     end
@@ -373,11 +285,4 @@ do
     end
     pcall(setmetatable, r27, nil)
     return
-end
-do
-local r2 = 1
-while not (r2 <= 0) do
-	upv1 = true
-	r2 = 0
-end
 end

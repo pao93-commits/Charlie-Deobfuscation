@@ -56,3 +56,24 @@ precheck layer.
 -- 48 statements recorded in 4.64s
 -- loadstring() of 152453 bytes: "return setmetatable({j={64600,1946669050,2726156711,2097604273,1363168997,295807652,3255500999,3948687574,1269346499},I=function(w,w)w[2]=nil;return true,44,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
 -- [deobf] removed 55 lines of the obfuscator's environment/anti-tamper probes
+
+Round 2 rework (2026-11-30): v15_stateclean deep-clean pass
+-----------------------------------------------------------
+The user flagged the artifact as "not a full devirt": PRNG state chains
+(upvN = (A*upvN + B) % 268435456), do-once while wrappers, empty do-blocks
+and dead sections still remained.  scripts/v15_stateclean.py (new) removes
+exactly that residue with path-aware backward liveness:
+
+* 36 LCG chain statements removed (0 remain; every removal verified live --
+  the guarded probes r7/r10/r15/r31/r2/r25 all survive statement-for-statement)
+* 9 do-once while wrappers unwrapped to their bodies
+* 1 dead all-chain section dropped; empty blocks removed
+* the precheck closure's TOCTOU duplicate reads (.Parent/.Name/.Changed/
+  .Connect twice) are the payload's own anti-tamper and are INTENTIONALLY kept
+* guard-preserved statements after cleaning: r7 = true (DescendantAdded
+  closure), r10 = r3 (FNV loop), r15 = arg1 (gsub closure), r31 = r10 (both
+  arms), r2 = r3 / r25 = r3_1 (else arms) -- all present
+* bin/luau-ast OK; 383 -> 291 lines; zero comment lines; zero LCG lines
+
+The remaining `if r20 == 19998` / `if upv1 == 2499` guards are the protos'
+real root-state checks (external state this program reads), not residue.
