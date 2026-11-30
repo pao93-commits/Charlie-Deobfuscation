@@ -973,6 +973,41 @@ class Machine:
             if roots:
                 self.entry = roots[0]
                 entry = self.heads[self.entry]
+        else:
+            # the walk's fallback init may not be the graph's root: prefer a
+            # state with no incoming edges (the true first dispatch)
+            roots = [v for v in sorted(self.states) if v not in self._targets]
+            if roots and self.entry not in roots:
+                self.entry = roots[0]
+                entry = self.heads[self.entry]
+        # ---- disconnected components: structure each on its own -----------
+        comps = self._components(entry)
+        extra_out = []
+        for root in comps:
+            if root == entry:
+                continue
+            live_c = self._live(root)
+            order_c = self._rpo(root, live_c)
+            if len(live_c) < 1:
+                continue
+            mapping_c = {n: i for i, n in enumerate(order_c, 1)}
+            blocks_c = {}
+            for nid in live_c:
+                b = self.nodes[nid]
+                t = mapping_c[b.tgt] if isinstance(b.tgt, int) else b.tgt
+                f = mapping_c[b.fall] if isinstance(b.fall, int) else b.fall
+                blocks_c[mapping_c[nid]] = Block(b.stmts, b.kind, b.cond, t, f)
+            try:
+                st_c = Structurer(blocks_c, "comp")
+                out_c = st_c.structure()
+            except Unstructurable:
+                # keep the component's statements verbatim
+                out_c = []
+                for nid in order_c:
+                    out_c.extend(self.nodes[nid].stmts)
+            extra_out.append("do")
+            extra_out.extend("    " + l if l.strip() else l for l in out_c)
+            extra_out.append("end")
         # self-loops with a body: spin states -> `while true do ... end`
         for nid in list(self.nodes):
             b = self.nodes[nid]
@@ -996,6 +1031,35 @@ class Machine:
             blocks[mapping[nid]] = Block(b.stmts, b.kind, b.cond, t, f)
         st = Structurer(blocks, "state")
         return st.structure()
+
+    def _components(self, entry):
+        """Weakly-connected component roots (a node per component, chosen as
+        its smallest-id member), entry's component first excluded."""
+        seen = set()
+        roots = []
+        for nid in sorted(self.nodes):
+            if nid in seen:
+                continue
+            comp = set()
+            work = [nid]
+            while work:
+                x = work.pop()
+                if x in comp:
+                    continue
+                comp.add(x)
+                b = self.nodes[x]
+                for t in (b.tgt, b.fall):
+                    if isinstance(t, int):
+                        work.append(t)
+                for y, b2 in self.nodes.items():
+                    if y not in comp:
+                        for t in (b2.tgt, b2.fall):
+                            if t == x:
+                                work.append(y)
+            seen |= comp
+            if entry not in comp:
+                roots.append(min(comp))
+        return roots
 
     def _live(self, entry):
         seen = set()

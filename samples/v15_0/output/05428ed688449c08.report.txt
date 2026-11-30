@@ -34,17 +34,27 @@ DEVIRT STATUS (this round's engine progress)
    the ESP logic: Instance.new("Part")/Attachment/CFrame tracer setup).
 4. Remaining blockers to a full clean lift, all inside the walk's bounded
    fallback rendering:
-   a. the fallback machine `local n = 68; while n <= 103 do ...` renders
-      the bootstrap dispatcher with its state-island disconnected (pcs
-      0-51 handlers form a component with no incoming edge from the
-      fallback's entry state 68);
-   b. merge-completion writes (`n20 = n20 or 11`) pair with one-armed
-      writes across leaves (the split-andor pairing inside one leaf is
-      now handled by scripts/deflatten_v15.py; the cross-leaf pairing is
-      not yet);
-   c. 17 `error("devirt: unexplored successor ...")` boundary markers
-      mark the walk budget's frontier (135:403 = the payload dispatch
-      head lies beyond the 9000-state budget).
+   a. the fallback machine `local n = 68; while n <= 103 do ...` holds only
+      12 visited VM states (the walk's budget frontier): the outer
+      bootstrap chain (entry 68 = the env-init bindings, then n=195 past
+      the guard = boundary) plus a disconnected component (pcs 0-51, the
+      stdlib-binding handlers) with no incoming edge -- the nested-VM
+      handoff (the machine-table store, state 135:1163) is the missing
+      edge and is one of the lifter's Unsupported classes;
+   b. the payload's own closures (fn, fn2) carry their own state machines
+      whose merges use cross-leaf `n20 = n20 or 11` completions (the
+      within-leaf split-andor pairing IS handled by
+      scripts/deflatten_v15.py; the cross-leaf pairing is not);
+   c. 17 `error("devirt: unexplored successor ...")` boundary markers mark
+      the walk budget's frontier (135:403 = the payload dispatch head).
+
+   scripts/deflatten_v15.py now supports: guard machines
+   (`while VAR <= K do` with transitions past K routing to the exit),
+   boundary-marker lowering (documented returns), within-leaf split-andor
+   pairing, no-incoming-edge entry selection, disconnected-component
+   emission (each recovered region structured as its own do-block), spin
+   states, machine exits with post-machine tails, and per-machine
+   luau-ast verification with revert.
 
 NEXT STEPS (engine campaign)
 ----------------------------
