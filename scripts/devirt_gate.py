@@ -154,8 +154,16 @@ def scan_renameable(src):
 # ---------- main ----------
 
 def scan_file(path):
-    cls = "devirt" if path.endswith(".devirt.luau") else (
-        "deobf" if path.endswith(".deobf.luau") else None)
+    cls = None
+    for suf in (".devirt.luau", "_devirt.lua", "_devirt.luau"):
+        if path.endswith(suf):
+            cls = "devirt"
+            break
+    if cls is None:
+        for suf in (".deobf.luau", "_deobf.lua", "_deobf_chunk.lua"):
+            if path.endswith(suf):
+                cls = "deobf"
+                break
     if cls is None:
         return None
     src = open(path, "r", encoding="latin1").read()
