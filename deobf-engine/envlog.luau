@@ -4432,10 +4432,19 @@ end
 -- empty table whose metatable falls through to the globals; Luraph walks it.
 if not CFG.flat_env then
 	local GLOBALS = ENV
-	ENV = R.setmetatable({ script = GLOBALS.script }, { __index = CFG.getlog and function(_, k)
-		R.print("[get]", k)
-		return GLOBALS[k]
-	end or GLOBALS })
+	if CFG.full_getlog then
+		-- every read goes through __index (empty proxy): diagnostic only, do
+		-- not use for runs that must pass (Luraph walks the env raw keys)
+		ENV = R.setmetatable({}, { __index = function(_, k)
+			R.print("[getall]", k)
+			return GLOBALS[k]
+		end })
+	else
+		ENV = R.setmetatable({ script = GLOBALS.script }, { __index = CFG.getlog and function(_, k)
+			R.print("[get]", k)
+			return GLOBALS[k]
+		end or GLOBALS })
+	end
 end
 
 -- probe mode: log global reads and calls of the non-hot functions only
