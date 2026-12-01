@@ -26,6 +26,7 @@ BIN = os.path.join(REPO, 'bin')
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
 
 from vtx15_devirt import split_outer_table  # noqa: E402
+import devirt_names  # noqa: E402
 
 STRONG_APIS = [
     b'game:GetService', b'game.', b'Instance.new', b'SetCore', b'task.',
@@ -53,50 +54,7 @@ NAME_RULES = [
 
 
 def infer_name(body, idx):
-    for pat, name in NAME_RULES:
-        if pat.decode('latin-1') in body:
-            return name
-    return f'programHelper{idx}'
-
-
-def _match_end(s, i):
-    """s[i:] starts at the `function` keyword; return the index of its
-    matching `end` (exclusive), tracking function/if/do/repeat vs end/until
-    and skipping strings/comments."""
-    n = len(s)
-    depth = 0
-    while i < n:
-        c = s[i]
-        if c in '"\'':
-            q = c
-            i += 1
-            while i < n:
-                if s[i] == '\\':
-                    i += 2
-                    continue
-                if s[i] == q:
-                    i += 1
-                    break
-                i += 1
-            continue
-        if s.startswith('--', i):
-            j = s.find('\n', i)
-            i = n if j < 0 else j + 1
-            continue
-        m = re.match(r'\b(function|if|do|repeat)\b', s[i:i+10])
-        if m and not s.startswith('elseif', i):
-            depth += 1
-            i += len(m.group(1))
-            continue
-        m = re.match(r'\b(end|until)\b', s[i:i+8])
-        if m:
-            depth -= 1
-            if depth == 0:
-                return i
-            i += len(m.group(1))
-            continue
-        i += 1
-    return -1
+    return devirt_names.infer_function_name(body, idx)
 
 
 def unwrap_curry(val):
@@ -122,21 +80,10 @@ def unwrap_curry(val):
 
 
 def neutralize(code):
-    """Rename obfuscator single-letter locals to neutral valueN names,
-    token-wise, preserving string literals."""
-    # collect single-letter local/param names
-    names = set(re.findall(r'\blocal\s+([A-Za-z])\b', code))
-    names |= set(re.findall(r'\bfor\s+([A-Za-z])\b', code))
-    # function parameters
-    for pm in re.findall(r'function\s*\(([^)]*)\)', code):
-        for p in re.split(r'[, ]+', pm):
-            if len(p) == 1 and p.isalpha():
-                names.add(p)
-    if not names:
-        return code
-    mapping = {n: f'value{ord(n) % 97}' for n in names}
-    toks = re.split(r'("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[A-Za-z_][A-Za-z0-9_]*)', code)
-    return ''.join(mapping.get(t, t) for t in toks)
+    """Shared neutral renaming from devirt_names."""
+    code = devirt_names.neutralize(code, r'cell', 'value')
+    code = devirt_names.neutralize(code, r'var', 'temp')
+    return code
 
 
 def main():
