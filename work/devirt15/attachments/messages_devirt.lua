@@ -1,5 +1,4 @@
-
-local function prog1(p1_m, p2_m, p3_m, p4_m, m)
+local function childAddedHandler(p1_m, p2_m, p3_m, p4_m, m)
     return function(args,args,res)
         return function(res,state)
             if not(res)then
@@ -21,5 +20,3 @@ local function prog1(p1_m, p2_m, p3_m, p4_m, m)
         end;
     end;
 end
-
-return {prog1}

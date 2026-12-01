@@ -1,5 +1,4 @@
-
-local function prog1(p1_S, p2_S, p3_S, p4_S, p5_S, p6_S, S)
+local function programFunction1(p1_S, p2_S, p3_S, p4_S, p5_S, p6_S, S)
     return function(args)
         local ctx=args[1];
         local state=args[2];
@@ -16,7 +15,7 @@ local function prog1(p1_S, p2_S, p3_S, p4_S, p5_S, p6_S, S)
     end;
 end
 
-local function prog2(p1_S, p2_S, p3_S, p4_S, S)
+local function programFunction2(p1_S, p2_S, p3_S, p4_S, S)
     return function(res,res,res,ctx,ctx)
         local ctx=res[1];
         return function(res,out)
@@ -30,7 +29,7 @@ local function prog2(p1_S, p2_S, p3_S, p4_S, S)
     end;
 end
 
-local function prog3(p1_S, p2_S, p3_S, p4_S, p5_S, p6_S, S)
+local function programFunction3(p1_S, p2_S, p3_S, p4_S, p5_S, p6_S, S)
     return function(res,ctx)
         local ctx=res[1];
         local state=res[2];
@@ -71,7 +70,7 @@ local function prog3(p1_S, p2_S, p3_S, p4_S, p5_S, p6_S, S)
     end;
 end
 
-local function prog4(p1_S, p2_S, p3_S, p4_S, p5_S, S)
+local function programFunction4(p1_S, p2_S, p3_S, p4_S, p5_S, S)
     return function(item,item)
         local ctx=item[1];
         local state=item[2];
@@ -93,7 +92,7 @@ local function prog4(p1_S, p2_S, p3_S, p4_S, p5_S, S)
     end;
 end
 
-local function prog5(p1_S, p2_S, p3_S, S)
+local function programFunction5(p1_S, p2_S, p3_S, S)
     return function(state,ctx,ctx)
         local ctx=state[1];
         return function()
@@ -131,7 +130,7 @@ local function prog5(p1_S, p2_S, p3_S, S)
     end;
 end
 
-local function prog6(p1_S, p2_S, p3_S, S)
+local function humanoidHook(p1_S, p2_S, p3_S, S)
     return function(state,ctx)
         local ctx=state[1];
         return function()
@@ -144,7 +143,7 @@ local function prog6(p1_S, p2_S, p3_S, S)
     end;
 end
 
-local function prog7(S, p2_C, p3_C, p4_C, p5_C, C)
+local function programFunction7(S, p2_C, p3_C, p4_C, p5_C, C)
     return function(item)
         local ctx=item[1];
         local state=item[2];
@@ -173,7 +172,7 @@ local function prog7(S, p2_C, p3_C, p4_C, p5_C, C)
     end;
 end
 
-local function prog8(p1_S, p2_S, p3_S, p4_S, S)
+local function childAddedHandler(p1_S, p2_S, p3_S, p4_S, S)
     return function(acc,acc)
         local ctx=acc[1];
         local state=acc[2];
@@ -248,7 +247,7 @@ local function prog8(p1_S, p2_S, p3_S, p4_S, S)
     end;
 end
 
-local function prog9(p1_S, p2_S, p3_S, p4_S, p5_S, S)
+local function programFunction9(p1_S, p2_S, p3_S, p4_S, p5_S, S)
     return function(out,out,ctx,ctx)
         local ctx=out[1];
         local state=out[2];
@@ -277,7 +276,7 @@ local function prog9(p1_S, p2_S, p3_S, p4_S, p5_S, S)
     end;
 end
 
-local function prog10(p1_S, p2_S, p3_S, p4_S, p5_S, S)
+local function programFunction10(p1_S, p2_S, p3_S, p4_S, p5_S, S)
     return function(res,ctx)
         local ctx=res[1];
         local state=res[2];
@@ -291,5 +290,3 @@ local function prog10(p1_S, p2_S, p3_S, p4_S, p5_S, S)
         end;
     end;
 end
-
-return {prog1, prog2, prog3, prog4, prog5, prog6, prog7, prog8, prog9, prog10}
