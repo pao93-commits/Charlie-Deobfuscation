@@ -62,7 +62,7 @@ programs: the Chilli Library loader, the LPH-stub loader, the TextButton
 "Value" destroyer, etc.). All pass `bin/luau-ast` and the gate after the
 single-use folds.
 
-Two samples (05428ed, f44daa11) still fail the lifter with WalkIncomplete
-(unresolved VM states in the interpreter's own bootstrap); their recovered
-programs are the 33-line compat check and the 16KB trace prefix
-respectively. 392628 is the Centurion boundary.
+f44daa11 also produced a real static devirt (645 lines, gate PASS) from the
+round-3 walk; 05428ed still fails the lifter with WalkIncomplete and keeps
+the 33-line compat check recovered at the harness boundary; 9eccab keeps the
+one-line precheck. 392628 is the Centurion boundary.
