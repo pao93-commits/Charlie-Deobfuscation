@@ -1,0 +1,15 @@
+v150_b88d27811c408631 -- devirtualization report (2026-12-01 update)
+====================================================================
+
+VERIFIED BOUNDARY: silent program, no observable top-level statements.
+
+The vendored Luraph v15 engine loads the 264213B VM chunk and reports
+`run status: finished` with **0 recorded statements**: the program performs
+no top-level side effects in the harness (a silent / event-driven loader).
+The static devirt path returns 0 functions (WalkIncomplete: the interpreter's
+own bootstrap states are unresolved).
+
+No payload could be recovered because the program never crosses an observable
+boundary in the CLI harness. The `return {}` file is a boundary marker, not a
+recovered program; it is kept out of the accepted set and listed as a FAIL in
+the gate until a faithful Roblox event environment is available.
