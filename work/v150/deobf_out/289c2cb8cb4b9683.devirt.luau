@@ -18251,9 +18251,8 @@ do
 			if x <= 0 then
 				return nil
 			end
-			local widthUnits = x / n19
 			arg.WidthKey = v21
-			arg.WidthUnits = widthUnits
+			arg.WidthUnits = x / n19
 			return arg.WidthUnits
 		end
 		local function fn37(arg, arg2)
@@ -18272,9 +18271,8 @@ do
 			if y <= 0 then
 				return nil
 			end
-			local heightUnits = y / n19
 			arg.HeightKey = v21
-			arg.HeightUnits = heightUnits
+			arg.HeightUnits = y / n19
 			return arg.HeightUnits
 		end
 		local function fn38(arg)

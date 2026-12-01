@@ -73,12 +73,11 @@ end
 local v4
 v4 = Random.new()
 local fn3
-local str = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 fn3 = function()
 	local v5 = v4:NextInteger(12, 20)
 	local v6 = table.create(v5)
 	for i = 1, v5 do
-		local v7 = v4:NextInteger(1, #str)
+		local v7 = v4:NextInteger(1, 62)
 		v6[i] = string.sub("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", v7, v7)
 	end
 	return table.concat(v6)
@@ -3220,8 +3219,8 @@ tbl9 = {
 	{ Key = "Growing", Title = "GROWING", Color = tbl7.Color.Growing },
 	{ Key = "Inventory", Title = "IN INVENTORY", Color = tbl7.Color.Inventory },
 }
-local n
-n = 1
+local nLimit
+nLimit = 1
 local paint
 paint = tbl7.Paint
 local bold
@@ -3466,9 +3465,8 @@ do
 		if x <= 0 then
 			return nil
 		end
-		local widthUnits = x / n4
 		arg.WidthKey = v12
-		arg.WidthUnits = widthUnits
+		arg.WidthUnits = x / n4
 		return arg.WidthUnits
 	end
 	local function fn23(arg, arg2)
@@ -3487,9 +3485,8 @@ do
 		if y <= 0 then
 			return nil
 		end
-		local heightUnits = y / n4
 		arg.HeightKey = v12
-		arg.HeightUnits = heightUnits
+		arg.HeightUnits = y / n4
 		return arg.HeightUnits
 	end
 	tbl11.RunAction = function()
@@ -4001,7 +3998,7 @@ do
 				return
 			end
 			n12 += deltaTime
-			if flag4 and flag2 or n12 >= n then
+			if flag4 and flag2 or n12 >= nLimit then
 				n12 = 0
 				if flag4 then
 					flag2 = false
