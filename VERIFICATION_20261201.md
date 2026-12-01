@@ -103,3 +103,26 @@ behind the anti-tamper storm; the engine's static lifter returns 0 functions
 for v15.1/v15.2 because the 3-level closure maker is not recognised. The
 `size-ratio` gate scan now flags every such file. See
 `work/zain20m/devirt/PAYLOAD_RECOVERY.md`.
+
+## New URL samples (2026-12-01, later)
+
+Six Luraph v15.1/v15.2 direct-VM samples (main.lua 2.77MB, main.luau 1.35MB,
+mainvn.luau 1.37MB, NovaHop.lua 673KB, Lib_5.5.0.lua 671KB, loader 284KB).
+All record the same 6-7 statement cover script then enter the anti-tamper
+storm. The engine's static lifter returns 0 functions (the 3-level
+`local function f(...) ... end` maker is not recognised). Documented in
+`samples/new_urls/CLASSIFICATION.md`; they are a verified boundary, not
+devirts.
+
+The `size-ratio` gate scan now flags every devirt below 1% of its obfuscated
+sample: the zain20m 188B files (0.0001-0.0009) are cover scripts, not
+devirtualizations. The correction is recorded in
+`work/zain20m/devirt/PAYLOAD_RECOVERY.md`.
+
+## Remaining boundaries (verified)
+
+| sample | boundary |
+|---|---|
+| v150_b88d27811c408631 | silent program: `finished` with 0 statements and 0 strings -- a decoy/stub sample |
+| loadstring3 | VM chunk without its program-data stage (`readu8(buffer expected, got nil)`) |
+| v15_0 392628e9da400b8a | Centurion env family (60+ non-standard globals), not Luraph v15 |
