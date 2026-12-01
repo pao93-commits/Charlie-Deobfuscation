@@ -109,10 +109,12 @@ do
 				return
 			end
 			if arg2.Text == "None" then
+				flag = true
 				arg2.Text = text
+				flag = false
 			end
 		end
-		local function fn10(descendant)
+		local function onDescendantAdded(descendant)
 			if not descendant:IsA("TextLabel") or descendant.Name ~= "Value" then
 				return
 			end
@@ -127,9 +129,9 @@ do
 			end)
 		end
 		for _, descendant in ipairs(value:GetDescendants()) do
-			fn10(descendant)
+			onDescendantAdded(descendant)
 		end
-		local connection = value.DescendantAdded:Connect(fn10)
+		local connection = value.DescendantAdded:Connect(onDescendantAdded)
 		fn3(function()
 			pcall(function()
 				connection:Disconnect()
@@ -239,6 +241,7 @@ do
 				return v5
 			end
 		end
+		v5 = nil
 		local plots = workspace:FindFirstChild("Plots")
 		if not plots then
 			return nil
@@ -247,6 +250,7 @@ do
 			local data = child:FindFirstChild("Data")
 			data = data and data:FindFirstChild("Owner")
 			if data and data.Value == localPlayer then
+				v5 = child
 				return child
 			end
 		end
@@ -285,6 +289,7 @@ do
 			if arg2 then
 				for _, v9 in ipairs(arg2) do
 					if Vector3.new(v9.X - vector2.X, 0, v9.Z - vector2.Z).Magnitude < arg3 then
+						flag = false
 						break
 					end
 				end
@@ -515,6 +520,7 @@ do
 		local n3 = 1
 		local flag, v6
 		while true do
+			flag = false
 			if not (os.clock() < n2) then
 				break
 			else
@@ -527,8 +533,10 @@ do
 						local magnitude = n4.Magnitude
 						if magnitude <= (flag2 and n or 2) then
 							if flag2 then
+								flag = true
 								break
 							else
+								n3 += 1
 								continue
 							end
 						else
@@ -864,6 +872,7 @@ do
 							if flag2 then
 								for _, v19 in ipairs(fn8(v14.Position)) do
 									if not table.find(tbl4.Manual, v19.Config.Name) then
+										v15 = v19
 										break
 									end
 								end
@@ -922,6 +931,7 @@ do
 										tbl4.Target = nil
 										if v17 < tbl3.BasketCount() then
 											tbl4.Carried[name] = v15.Config
+											flag = true
 										else
 											tbl9[name] = os.clock() + 20
 										end
@@ -939,6 +949,7 @@ do
 						if flag2 then
 							for _, v18 in ipairs(fn8(v14.Position)) do
 								if not table.find(tbl4.Manual, v18.Config.Name) then
+									v15 = v18
 									break
 								end
 							end
@@ -997,6 +1008,7 @@ do
 									tbl4.Target = nil
 									if v17 < tbl3.BasketCount() then
 										tbl4.Carried[name] = v15.Config
+										flag = true
 									else
 										tbl9[name] = os.clock() + 20
 									end
@@ -1121,6 +1133,7 @@ do
 								RunService.Heartbeat:Wait()
 							end
 							if n8 < #fn12() then
+								n7 += 1
 								continue
 							else
 								n5 = os.clock() + 15
@@ -1166,6 +1179,9 @@ do
 						while os.clock() < n8 and v11.Egg.Parent do
 							RunService.Heartbeat:Wait()
 						end
+						if not v11.Egg.Parent then
+							n7 += 1
+						end
 					end
 				end
 				continue
@@ -1182,6 +1198,7 @@ do
 		Name = "Auto Plant Eggs",
 		Default = false,
 		Callback = function()
+			n5 = 0
 			tbl4.Wake()
 		end,
 	})
@@ -1225,24 +1242,24 @@ do
 		pets = pets and pets:FindFirstChild("Pets")
 		return pets and pets:GetChildren() or {}
 	end
-	local function fn8()
+	local function getN()
 		return math.max(1, tonumber(localPlayer:GetAttribute("MaxPets")) or tonumber(tbl3.Saved("MaxPets")) or 5)
 	end
-	local function fn9(arg)
+	local function fn8(arg)
 		local petScore = tbl3.PetScore
 		local attribute = arg:GetAttribute("PetName") or arg.Name
 		local getAttribute = arg.GetAttribute
 		return petScore(attribute, arg:GetAttribute("Weight"), getAttribute(arg, "Mutation"))
 	end
-	local function fn10(arg)
+	local function fn9(arg)
 		local getAttribute = arg.GetAttribute
 		return tbl3.PetScore(tbl3.PetNameOf(arg), arg:GetAttribute("Weight"), getAttribute(arg, "Mutation"))
 	end
-	local function fn11()
+	local function fn10()
 		local n = -1
 		local v7 = nil
 		for _, v8 in ipairs(tbl3.Tools("Pet")) do
-			local v9 = fn10(v8)
+			local v9 = fn9(v8)
 			if v9 > n then
 				n = v9
 				v7 = v8
@@ -1250,11 +1267,11 @@ do
 		end
 		return v7, n
 	end
-	local function fn12()
+	local function fn11()
 		local huge = math.huge
 		local v7 = nil
 		for _, v8 in ipairs(fn7()) do
-			local v9 = fn9(v8)
+			local v9 = fn8(v8)
 			if v9 < huge then
 				huge = v9
 				v7 = v8
@@ -1266,21 +1283,21 @@ do
 		if not tbl2.Toggle(tbl4.Place, false) then
 			return false
 		end
-		local v7, v8 = fn11()
+		local v7, v8 = fn10()
 		if not v7 then
 			return false
 		end
-		if #fn7() < fn8() then
+		if #fn7() < getN() then
 			return true
 		end
 		if tbl2.Toggle(tbl4.Swap, false) then
 			local v9
-			v9, v9 = fn12()
+			v9, v9 = fn11()
 			return v8 > v9 * 1.05
 		end
 		return false
 	end
-	local function fn13(arg, arg2)
+	local function fn12(arg, arg2)
 		local attribute = arg:GetAttribute("PetKey")
 		if not attribute then
 			return false
@@ -1305,18 +1322,19 @@ do
 	end
 	tbl4.PlaceStep = function(arg)
 		local n = 0
-		for i = 1, fn8() do
+		for i = 1, getN() do
 			if not (arg() or not tbl4.PlaceWanted()) then
-				local v7 = fn11()
+				local v7 = fn10()
 				if v7 then
 					local n2 = #fn7()
-					if not (fn8() <= n2) then
+					if not (getN() <= n2) then
 						tbl3.Status = string.format("Placing %s", tbl3.PetNameOf(v7))
-						if fn13(v7, arg) then
+						if fn12(v7, arg) then
+							n += 1
 							continue
 						end
 					else
-						local v8 = fn12()
+						local v8 = fn11()
 						local attribute = v8 and v8:GetAttribute("PetKey")
 						if attribute then
 							tbl3.Status = "Swapping in a stronger pet"
@@ -1331,7 +1349,8 @@ do
 							end
 							if not v8.Parent then
 								tbl3.Status = string.format("Placing %s", tbl3.PetNameOf(v7))
-								if fn13(v7, arg) then
+								if fn12(v7, arg) then
+									n += 1
 									continue
 								end
 							end
@@ -1343,7 +1362,7 @@ do
 		end
 		return n > 0
 	end
-	local function fn14()
+	local function fn13()
 		local huge = math.huge
 		local v7 = nil
 		for _, v8 in ipairs(tbl3.Tools("Food")) do
@@ -1360,7 +1379,7 @@ do
 		return v7
 	end
 	tbl4.FeedWanted = function()
-		if not tbl2.Toggle(tbl4.Feed, false) or not fn14() then
+		if not tbl2.Toggle(tbl4.Feed, false) or not fn13() then
 			return false
 		end
 		local now = os.clock()
@@ -1378,13 +1397,13 @@ do
 	tbl4.FeedStep = function(arg)
 		local v7 = fn7()
 		table.sort(v7, function(arg2, arg3)
-			return fn9(arg2) > fn9(arg3)
+			return fn8(arg2) > fn8(arg3)
 		end)
 		local n = 0
 		for _, v8 in ipairs(v7) do
 			if not arg() then
 				local attribute = v8:GetAttribute("PetKey")
-				local v9 = fn14()
+				local v9 = fn13()
 				if v9 then
 					local flag
 					if attribute then
@@ -1407,6 +1426,7 @@ do
 									RunService.Heartbeat:Wait()
 								end
 								tbl6[attribute] = os.clock() + 2
+								n += 1
 							end
 						end
 					end
@@ -1538,6 +1558,7 @@ do
 		end
 	end)
 	fn3(function()
+		flag2 = false
 	end)
 end
 do
@@ -1611,7 +1632,7 @@ do
 	local function fn14(arg, arg2)
 		TweenService:Create(arg, tweenInfo, { Position = arg2 }):Play()
 	end
-	local function fn15()
+	local function onActivated()
 		if not flag then
 			return
 		end
@@ -1620,7 +1641,7 @@ do
 			fn14(clone, v7)
 		end
 	end
-	local function fn16()
+	local function fn15()
 		local v8 = flag
 		local flag4
 		if flag then
@@ -1636,20 +1657,20 @@ do
 		pcall(fn7)
 		fn14(clone, udim2)
 	end
-	local function fn17()
+	local function fn16()
 		local collect = tbl4.Collect
 		if type(collect) == "table" and type(collect.Set) == "function" then
 			pcall(collect.Set, collect, not tbl2.Toggle(collect, false))
 		end
 		tbl4.Wake()
 	end
-	local function fn18(arg)
+	local function fn17(arg)
 		if not table.find(tbl4.Manual, arg) then
 			table.insert(tbl4.Manual, arg)
 		end
 		tbl4.Wake()
 	end
-	local function fn19(dropped)
+	local function fn18(dropped)
 		local v8 = table.find(tbl4.Manual, dropped)
 		if v8 then
 			table.remove(tbl4.Manual, v8)
@@ -1658,7 +1679,7 @@ do
 			tbl4.Dropped = dropped
 		end
 	end
-	local function fn20(arg, name, position, size, textXAlignment)
+	local function fn19(arg, name, position, size, textXAlignment)
 		local clone4 = arg:Clone()
 		clone4.Name = name
 		clone4.AnchorPoint = Vector2.new(0, 0)
@@ -1670,12 +1691,12 @@ do
 		clone4.Text = ""
 		return clone4
 	end
-	local fn21 = nil
-	local function fn22(arg, arg2)
+	local getN = nil
+	local function fn20(arg, arg2)
 		local clone4 = clone2:Clone()
 		clone4.Name = fn2()
 		clone4.Visible = true
-		clone4.Size = UDim2.new(0.888163447, 0, 0, fn21())
+		clone4.Size = UDim2.new(0.888163447, 0, 0, getN())
 		local holder2 = clone4:FindFirstChild("Holder")
 		holder2 = holder2 and holder2:FindFirstChild("EggImage")
 		local eggWeight = holder2 and holder2:FindFirstChild("EggWeight")
@@ -1686,9 +1707,9 @@ do
 		if progress then
 			progress.Visible = false
 		end
-		local eggName = timeLeft and fn20(timeLeft, "EggName", UDim2.fromScale(0.33, 0.1), UDim2.fromScale(0.64, 0.3))
-		local eggInfo = timeLeft and fn20(timeLeft, "EggInfo", UDim2.fromScale(0.33, 0.4), UDim2.fromScale(0.64, 0.2))
-		local eggStatus = timeLeft and fn20(timeLeft, "EggStatus", UDim2.fromScale(0.33, 0.66), UDim2.fromScale(0.3, 0.22))
+		local eggName = timeLeft and fn19(timeLeft, "EggName", UDim2.fromScale(0.33, 0.1), UDim2.fromScale(0.64, 0.3))
+		local eggInfo = timeLeft and fn19(timeLeft, "EggInfo", UDim2.fromScale(0.33, 0.4), UDim2.fromScale(0.64, 0.2))
+		local eggStatus = timeLeft and fn19(timeLeft, "EggStatus", UDim2.fromScale(0.33, 0.66), UDim2.fromScale(0.3, 0.22))
 		for _, v8 in ipairs({ eggName, eggInfo, eggStatus }) do
 			v8.Parent = clone4
 		end
@@ -1699,10 +1720,11 @@ do
 			open.Size = UDim2.fromScale(0.33, 0.38)
 			open.Activated:Connect(function()
 				if table.find(tbl4.Manual, arg) or tbl4.Target == arg and tbl4.TargetManual then
-					fn19(arg)
-				else
 					fn18(arg)
+				else
+					fn17(arg)
 				end
+				flag2 = true
 			end)
 		end
 		local attribute = arg2:GetAttribute("Egg")
@@ -1730,10 +1752,10 @@ do
 			ButtonText = textLabel3,
 		}
 	end
-	fn21 = function()
+	getN = function()
 		return math.max(40, math.floor((holder and holder.AbsoluteSize.X or 0) * 0.888163447 / 2.55))
 	end
-	local function fn23(arg)
+	local function fn21(arg)
 		local v8 = tbl7[arg]
 		if v8 then
 			tbl7[arg] = nil
@@ -1742,7 +1764,7 @@ do
 			end)
 		end
 	end
-	local function fn24(arg, arg2)
+	local function fn22(arg, arg2)
 		if tbl4.Carried[arg] then
 			return "Bringing home", tbl6.Carry, nil
 		end
@@ -1786,7 +1808,7 @@ do
 		end
 		for k in pairs(tbl7) do
 			if not tbl9[k] then
-				fn23(k)
+				fn21(k)
 			end
 		end
 		local tbl11 = {}
@@ -1872,11 +1894,11 @@ do
 				tbl17[v9] = true
 				local v10 = tbl7[v9]
 				if not v10 then
-					v10 = fn22(v9, tbl9[v9])
+					v10 = fn20(v9, tbl9[v9])
 					tbl7[v9] = v10
 				end
 				v10.Frame.LayoutOrder = i
-				local v11 = fn21()
+				local v11 = getN()
 				if v10.Frame.Size.Y.Offset ~= v11 then
 					v10.Frame.Size = UDim2.new(0.888163447, 0, 0, v11)
 				end
@@ -1885,7 +1907,7 @@ do
 				else
 					fn8(v10.Info, string.format("%s  |  %dm", v10.Rarity, math.floor(tbl16[v9] or 0)))
 				end
-				local v12, v13, v14 = fn24(v9, tbl12[v9])
+				local v12, v13, v14 = fn22(v9, tbl12[v9])
 				fn8(v10.Status, v12)
 				v10.Status.TextColor3 = v13
 				if v10.Button then
@@ -1901,7 +1923,7 @@ do
 		end
 		for k in pairs(tbl7) do
 			if not tbl17[k] then
-				fn23(k)
+				fn21(k)
 			end
 		end
 		fn8(label, string.format("Map Eggs (%d)", #tbl10))
@@ -1918,7 +1940,7 @@ do
 			fn8(notification:FindFirstChild("Count"), v10(n6))
 		end
 	end
-	local function fn25()
+	local function fn23()
 		local v8 = fn9()
 		local plotEggsTracker = v8 and v8:FindFirstChild("PlotEggsTracker")
 		local sideBar = v8 and v8:FindFirstChild("SideBar")
@@ -1933,6 +1955,7 @@ do
 				local children = holder2 and holder2:GetChildren() or {}
 				for _, child in v9(children) do
 					if child:IsA("Frame") and child:FindFirstChild("Holder") then
+						handler = child
 						break
 					end
 				end
@@ -1997,14 +2020,16 @@ do
 			textLabel2 = clone4:FindFirstChild("TextLabel")
 			growAll.Activated:Connect(function()
 				n3 = n3 % #tbl5 + 1
+				flag2 = true
 			end)
 			clone4.Activated:Connect(function()
-				fn17()
+				fn16()
+				flag2 = true
 			end)
 		end
 		local toggle = clone:FindFirstChild("Toggle")
 		if toggle and toggle:IsA("GuiButton") then
-			toggle.Activated:Connect(fn15)
+			toggle.Activated:Connect(onActivated)
 		end
 		clone.Parent = screenGui
 		clone3 = sideBar:Clone()
@@ -2073,15 +2098,15 @@ do
 		clone3.Parent = screenGui
 		clone3.Activated:Connect(function()
 			if flag then
-				fn15()
+				onActivated()
 			else
-				fn16()
+				fn15()
 			end
 		end)
 		screenGui.Parent = v3
 		return true
 	end
-	local function fn26(arg)
+	local function fn24(arg)
 		if not clone3 or not screenGui then
 			return
 		end
@@ -2108,6 +2133,7 @@ do
 		for _, v10 in ipairs({ "BasketTracker", "PlotEggsTracker", "PetsTracker" }) do
 			v9 = v8:FindFirstChild(v10)
 			if v9 and v9:GetAttribute("Open") == true and v9.AbsolutePosition.X - absolutePosition.X < absoluteSize.X then
+				exitTo = 1
 				break
 			end
 		end
@@ -2139,11 +2165,11 @@ do
 		clone3.Position = UDim2.fromOffset(v10.X, v10.Y)
 		clone3.Visible = not flag
 	end
-	local function fn27()
+	local function fn25()
 		if screenGui then
 			return
 		end
-		if not fn25() then
+		if not fn23() then
 			return
 		end
 		table.insert(tbl8, activeEggs.ChildAdded:Connect(function()
@@ -2154,11 +2180,14 @@ do
 		end))
 		local n5 = 0
 		table.insert(tbl8, RunService.RenderStepped:Connect(function(deltaTime)
-			pcall(fn26, deltaTime)
+			pcall(fn24, deltaTime)
 			n5 += deltaTime
 			if flag and (flag2 or n5 >= 0.3) then
+				n5 = 0
+				flag2 = false
 				pcall(fn7)
 			elseif not flag and n5 >= 0.5 then
+				n5 = 0
 				if notification then
 					local n6 = #tbl4.Manual + (tbl4.Target and 1 or 0)
 					notification.Visible = n6 > 0
@@ -2168,11 +2197,12 @@ do
 			end
 		end))
 	end
-	local function fn28()
+	local function fn26()
 		for _, v8 in ipairs(tbl8) do
 			v8:Disconnect()
 		end
 		table.clear(tbl8)
+		flag = false
 		table.clear(tbl7)
 		if screenGui then
 			pcall(function()
@@ -2189,14 +2219,15 @@ do
 	task.spawn(function()
 		local n5 = os.clock() + 30
 		while flag3 and not screenGui and os.clock() < n5 do
-			pcall(fn27)
+			pcall(fn25)
 			if not screenGui then
 				task.wait(1)
 			end
 		end
 	end)
 	fn3(function()
-		fn28()
+		flag3 = false
+		fn26()
 	end)
 end
 do
@@ -2326,6 +2357,7 @@ do
 		end
 	end)
 	fn3(function()
+		flag = false
 		for _, v7 in ipairs(tbl9) do
 			v7:Disconnect()
 		end
@@ -2425,6 +2457,7 @@ do
 		end
 	end)
 	fn3(function()
+		flag = false
 	end)
 end
 do
@@ -2495,8 +2528,10 @@ do
 	local flag = false
 	local connection3 = RunService.Stepped:Connect(function()
 		if tbl2.Toggle(v12, false) then
+			flag = true
 			tbl3.SetNoclip(true)
 		elseif flag then
+			flag = false
 			if not tbl4.Busy then
 				tbl3.SetNoclip(false)
 			end
@@ -2514,7 +2549,7 @@ do
 	local ProximityPromptService = game:GetService("ProximityPromptService")
 	local tbl5 = {}
 	local tbl6 = {}
-	local function fn7(arg)
+	local function onPromptShown(arg)
 		if not arg:IsA("ProximityPrompt") then
 			return
 		end
@@ -2525,7 +2560,7 @@ do
 			arg.HoldDuration = 0
 		end
 	end
-	local function fn8()
+	local function fn7()
 		for _, v13 in ipairs(tbl6) do
 			v13:Disconnect()
 		end
@@ -2539,29 +2574,29 @@ do
 		end
 		table.clear(tbl5)
 	end
-	local function fn9()
-		fn8()
+	local function fn8()
+		fn7()
 		for _, descendant in ipairs(workspace:GetDescendants()) do
 			if descendant:IsA("ProximityPrompt") then
-				fn7(descendant)
+				onPromptShown(descendant)
 			end
 		end
 		table.insert(tbl6, workspace.DescendantAdded:Connect(function(descendant)
 			if descendant:IsA("ProximityPrompt") then
-				task.defer(fn7, descendant)
+				task.defer(onPromptShown, descendant)
 			end
 		end))
-		table.insert(tbl6, ProximityPromptService.PromptShown:Connect(fn7))
+		table.insert(tbl6, ProximityPromptService.PromptShown:Connect(onPromptShown))
 	end
-	fn3(fn8)
+	fn3(fn7)
 	v8:CreateToggle({
 		Name = "Instant Pickup",
 		Default = false,
 		Callback = function(arg)
 			if arg then
-				fn9()
-			else
 				fn8()
+			else
+				fn7()
 			end
 		end,
 	})
@@ -2571,7 +2606,7 @@ do
 	local folder = nil
 	local tbl7 = {}
 	local tbl8 = {}
-	local function fn10(parent, arg)
+	local function fn9(parent, arg)
 		parent.BackgroundTransparency = 1
 		parent.FontFace = font
 		parent.TextScaled = true
@@ -2587,7 +2622,7 @@ do
 		uiStroke.Transparency = 0.05
 		uiStroke.Parent = parent
 	end
-	local function fn11(child)
+	local function onChildRemoved(child)
 		local v13 = tbl7[child]
 		if v13 then
 			tbl7[child] = nil
@@ -2596,7 +2631,7 @@ do
 			end)
 		end
 	end
-	local function fn12(arg)
+	local function fn10(arg)
 		if tbl7[arg] or not folder then
 			return
 		end
@@ -2634,14 +2669,14 @@ do
 		local textLabel = Instance.new("TextLabel")
 		textLabel.Name = fn2()
 		textLabel.LayoutOrder = 1
-		fn10(textLabel, 24)
+		fn9(textLabel, 24)
 		textLabel.Text = attribute
 		textLabel.TextColor3 = tbl3.RarityColors[v13] or Color3.fromRGB(255, 255, 255)
 		textLabel.Parent = frame
 		local textLabel2 = Instance.new("TextLabel")
 		textLabel2.Name = fn2()
 		textLabel2.LayoutOrder = 2
-		fn10(textLabel2, 18)
+		fn9(textLabel2, 18)
 		textLabel2.TextColor3 = Color3.fromRGB(230, 232, 240)
 		textLabel2.Visible = visible
 		textLabel2.Parent = frame
@@ -2654,22 +2689,23 @@ do
 			Weight = tonumber(arg:GetAttribute("Weight")) or 1,
 		}
 	end
-	local function fn13()
+	local function fn11()
 		for _, v13 in ipairs(tbl8) do
 			v13:Disconnect()
 		end
 		table.clear(tbl8)
 		for k in pairs(tbl7) do
-			fn11(k)
+			onChildRemoved(k)
 		end
 		if folder then
 			pcall(function()
 				folder:Destroy()
 			end)
+			folder = nil
 		end
 	end
-	local function fn14()
-		fn13()
+	local function fn12()
+		fn11()
 		folder = Instance.new("Folder")
 		folder.Name = fn2()
 		folder.Parent = v3
@@ -2679,22 +2715,23 @@ do
 			while folder and n3 <= #children do
 				local n4 = os.clock() + 0.004
 				while n3 <= #children and os.clock() < n4 do
-					fn12(children[n3])
+					fn10(children[n3])
 					n3 += 1
 				end
 				RunService.Heartbeat:Wait()
 			end
 		end)
 		table.insert(tbl8, activeEggs.ChildAdded:Connect(function(child)
-			task.defer(fn12, child)
+			task.defer(fn10, child)
 		end))
-		table.insert(tbl8, activeEggs.ChildRemoved:Connect(fn11))
+		table.insert(tbl8, activeEggs.ChildRemoved:Connect(onChildRemoved))
 		local n3 = 0
 		table.insert(tbl8, RunService.Heartbeat:Connect(function(deltaTime)
 			n3 += deltaTime
 			if n3 < 0.5 then
 				return
 			end
+			n3 = 0
 			local v13 = tbl3.Root()
 			if not v13 or not visible then
 				return
@@ -2704,15 +2741,15 @@ do
 			end
 		end))
 	end
-	fn3(fn13)
+	fn3(fn11)
 	local v13 = v9:CreateToggle({
 		Name = "ESP Eggs",
 		Default = false,
 		Callback = function(arg)
 			if arg then
-				fn14()
+				fn12()
 			else
-				fn13()
+				fn11()
 			end
 		end,
 	})
@@ -2724,7 +2761,7 @@ do
 		Callback = function(arg)
 			n2 = tbl3.RarityRank[tostring(arg)] or 0
 			if tbl2.Toggle(v13, false) then
-				fn14()
+				fn12()
 			end
 		end,
 	})
@@ -2831,6 +2868,7 @@ end
 				return
 			end
 			fn10(v9)
+			flag2 = true
 			if not flag then
 				fn5("Server Hop Failed", tostring(arg3 ~= "" and arg3 or arg2))
 			end
@@ -2884,6 +2922,8 @@ end
 			if not v12 then
 				return "fetch"
 			end
+			v10 = v11
+			str2 = arg
 			n4 = os.clock()
 		end
 		local function fn12(arg2)
@@ -2905,6 +2945,7 @@ end
 		end
 		if #v12 == 0 then
 			fn10(nil)
+			v10 = nil
 			return "empty"
 		end
 		local id
@@ -2954,12 +2995,14 @@ end
 			n3 += 1
 			local v11 = n3
 			task.spawn(function()
+				flag = true
 				local n6 = 0
 				while v11 == n3 do
 					n6 += 1
 					local v12 = serverHop(str)
 					if not (v12 == "waiting" or v11 ~= n3) then
 						if v12 == "empty" then
+							v10 = nil
 							table.clear(tbl5)
 						end
 						if n6 % 10 == 0 then
@@ -2969,6 +3012,9 @@ end
 						continue
 					end
 					break
+				end
+				if v11 == n3 then
+					flag = false
 				end
 			end)
 		end,
@@ -3006,6 +3052,7 @@ end
 						local ok3
 						ok3, result = pcall(result2, v11)
 						if ok3 and type(result) == "string" and result ~= "" then
+							exitTo = 1
 							break
 						end
 					end
@@ -3138,9 +3185,11 @@ v9:CreateSlider({
 	Callback = function(arg)
 		local n = math.clamp(math.floor(tonumber(arg) or 240), 30, 1000)
 		if type(setfpscap) == "function" and pcall(setfpscap, n) then
+			flag = false
 			return
 		end
 		if not flag then
+			flag = true
 			fn5("FPS Cap Unavailable", "This environment does not support setfpscap.")
 		end
 	end,
@@ -3564,6 +3613,9 @@ do
 				return
 			end
 			if v15 and input == v15 or not v15 and input.UserInputType == Enum.UserInputType.MouseButton1 then
+				flag3 = false
+				v15 = nil
+				position = nil
 				if frame then
 					fn8(frame.Position)
 				end
@@ -3588,6 +3640,7 @@ do
 			local n10 = math.floor(n6 + 0.5)
 			local text = tostring(n10)
 			if text ~= v13 then
+				v13 = text
 				v11.Text = text
 				v11.TextColor3 = fn9(n10)
 			end
@@ -3598,6 +3651,7 @@ do
 			local n12 = math.floor(n11 + 0.5)
 			local text2 = tostring(n12)
 			if text2 ~= v14 then
+				v14 = text2
 				v12.Text = text2
 				v12.TextColor3 = fn10(n12)
 			end
@@ -4033,6 +4087,9 @@ do
 				screenGui:Destroy()
 			end)
 		end
+		screenGui = nil
+		uiScale = nil
+		uiScale2 = nil
 	end
 	local function fn10()
 		fn9()
@@ -4130,11 +4187,14 @@ do
 		end)
 		tbl5[#tbl5 + 1] = UserInputService.InputEnded:Connect(function(input)
 			if str and fn13(input, false) then
+				str = nil
+				flag2 = false
 				fn11(1, tweenInfo2)
 			end
 		end)
 		tbl5[#tbl5 + 1] = imageButton.Activated:Connect(function()
 			if flag3 then
+				flag3 = false
 				return
 			end
 			fn7()

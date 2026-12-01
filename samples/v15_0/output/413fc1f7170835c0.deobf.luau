@@ -1,8 +1,17 @@
+-- run status: finished
+-- 75 statements recorded in 0.99s
+-- URLs requested:
+--   https://raw.githubusercontent.com/AhmadV99/Main/refs/heads/main/Library/Key%20System/Encrypted
+--   https://raw.githubusercontent.com/AhmadV99/Main/refs/heads/main/Library/Lib_5.5.0.lua
+-- non-standard globals touched: decompile, load
+
 local function onAttributeChanged(value)
 	local connection = value.AttributeChanged:Connect(function(attribute)
 	end)
+
 	connection:Disconnect()
 end
+
 onAttributeChanged(game)
 onAttributeChanged(workspace)
 local Folder = Instance.new("Folder")
@@ -21,11 +30,15 @@ local RunService = game:GetService("RunService")
 onAttributeChanged(RunService)
 task.wait()
 game:IsLoaded()
+
+-- loadstring() of 794 bytes: " \n  function LPH_NO_VIRTUALIZE(f) return f end;\n  function LPH_JIT_MAX(f) return f end;\n  function LPH_JIT(f) return f end;\n\n  function LPH_ENCNUM(n, ...) return n end;\n  function LPH_ENCSTR(s, ...) r"
 local response = request({
 	Method = "GET",
 	Url = "https://raw.githubusercontent.com/AhmadV99/Main/refs/heads/main/Library/Key%20System/Encrypted"
 })
+
 response.Body:find("$", 1, true)
+
 task.spawn(function()
 	local Players = game:GetService("Players")
 	local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -40,11 +53,14 @@ task.spawn(function()
 	local PathfindingService = game:GetService("PathfindingService")
 	local CoreGui = game:GetService("CoreGui")
 	Players.LocalPlayer:WaitForChild("PlayerGui")
+	-- identifyexecutor() -> "Wave"
 	local response2 = game:HttpGet("https://raw.githubusercontent.com/AhmadV99/Main/refs/heads/main/Library/Lib_5.5.0.lua")
 	local result = load(response2)
 	result()
+	-- loadstring() of 966 bytes: "local a={}do function a:Toggle(b,c,d,e,f,g,h)c=c or\"\"d=d or\"\"e=e or false;f=f or false;g=g or function()end;h=h or\"\"return b:AddToggle({Title=c,Content=d,Default=e,Callback=g,Saver=f,Warnings=h})end;f"
 	local SharedModules = ReplicatedStorage:FindFirstChild("SharedModules")
 	local TimeCycleData = SharedModules:FindFirstChild("TimeCycleData")
 	require(TimeCycleData)
 	decompile(TimeCycleData)
+	-- [envlog] error: LPH:2158: LPH:1160: LPH:1081: LPH:1013: LPH:253: Script:3: invalid argument #1 to 'getfenv' (number expected, got userdata)
 end)

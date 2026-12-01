@@ -921,6 +921,7 @@ local function fn2()
 					local n = nil
 					for i, phase in ipairs(weather.Phases) do
 						if phase.Name == attribute then
+							n = i
 							break
 						else
 							n = nil
@@ -1138,7 +1139,9 @@ local function fn2()
 					if v8.ResponseReads then
 						n += n2
 						if n >= 20 then
+							n2 = -1
 						elseif n <= 1 then
+							n2 = 1
 						end
 						v6.Writes.NumberU8(n)
 					end
@@ -1185,7 +1188,7 @@ local function fn2()
 				end
 				return nil
 			end }
-			local function fn19(child)
+			local function onChildAdded(child)
 				if not child:GetAttribute("HarvestedFruit") then
 					return
 				end
@@ -1200,7 +1203,7 @@ local function fn2()
 			task.spawn(function()
 				local v6 = tbl4.ToolFunction.GetAllTool()
 				for _, v7 in ipairs(v6) do
-					fn19(v7)
+					onChildAdded(v7)
 				end
 			end)
 			task.spawn(function()
@@ -1208,18 +1211,18 @@ local function fn2()
 					task.wait(0.1)
 					local v6 = tbl4.ToolFunction.GetAllTool()
 					for _, v7 in ipairs(v6) do
-						fn19(v7)
+						onChildAdded(v7)
 					end
 				end)
 			end)
-			localPlayer.Backpack.ChildAdded:Connect(fn19)
-			local function fn20(character)
-				character.ChildAdded:Connect(fn19)
+			localPlayer.Backpack.ChildAdded:Connect(onChildAdded)
+			local function onCharacterAdded(character)
+				character.ChildAdded:Connect(onChildAdded)
 			end
 			if localPlayer.Character then
-				fn20(localPlayer.Character)
+				onCharacterAdded(localPlayer.Character)
 			end
-			localPlayer.CharacterAdded:Connect(fn20)
+			localPlayer.CharacterAdded:Connect(onCharacterAdded)
 			return tbl5
 		end
 		tbl4.FarmPriceFruit = fn18()
@@ -1405,6 +1408,7 @@ local function fn2()
 								if flag then
 									n = v6:GetAttribute("FruitValue")
 									if not (n and type(n) == "number" and n > 0) then
+										n = 0
 										continue
 									end
 								else
@@ -1569,6 +1573,7 @@ local function fn2()
 				end
 				stored.Fling = nil
 			end
+			flag = false
 			stored.Fling = nil
 			local now2 = tick()
 			while true do
@@ -3067,6 +3072,7 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 				local n = flag and tbl5[math.random(1, #tbl5)]
 				if not n then
 					local flag2 = str == "Mega"
+					n = 255
 					n = flag2 and n
 					n = n or 13938487
 				end
@@ -3308,6 +3314,7 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 							else
 								for k, v35 in pairs(v34) do
 									if typeof(k) == "Instance" and k:IsA("ScreenGui") and k.Parent == playerGui2 and type(v35) == "boolean" then
+										v33 = v34
 										break
 									end
 								end
@@ -3660,6 +3667,7 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 							else
 								local attribute2 = v10:GetAttribute("SprinklerName")
 								if attribute2 and table.find(selectSprinklerForPlants, attribute2) then
+									v9 = v10
 									break
 								else
 									v9 = nil
@@ -3742,6 +3750,7 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 							else
 								local attribute2 = v10:GetAttribute("SprinklerName")
 								if attribute2 and table.find(selectSprinklerForPlants, attribute2) then
+									v9 = v10
 									break
 								else
 									v9 = nil
@@ -4231,6 +4240,12 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 														local attribute2 = v10:GetAttribute("CorePartName") or v10:GetAttribute("SeedName")
 														local attribute3 = v10:GetAttribute("Mutation")
 														local ok, result = pcall(v6, attribute2, v10:GetAttribute("SizeMulti"), attribute3, localPlayer, nil)
+														if not (not ok or result == 0) then
+															if n < result then
+																v7 = v10
+																n = result
+															end
+														end
 													end
 													continue
 												end
@@ -4340,6 +4355,7 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 							end)
 							modules.Networker.Fire("SwingShovel")
 							modules.Networker.Fire("HitPlayer", v6.UserId)
+							flag = true
 						end
 					end
 					continue
@@ -4543,12 +4559,12 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 										if not (attribute and leaderstats.Value < attribute) then
 											local n = tonumber(enabled["Pet Sheckle Limit"]) or 0
 											if not (n > 0 and attribute and attribute > n) then
-												local function fn16()
+												local function proximityPrompt()
 													return v6:FindFirstChildWhichIsA("ProximityPrompt", true)
 												end
-												if fn16() then
+												if proximityPrompt() then
 													stored.Teleport_Handler.Buy_Pet = true
-													local function fn17()
+													local function fn16()
 														local v9 = wildPetRef:FindFirstChild("WildPet_" .. v7)
 														if not v9 then
 															return true
@@ -4559,7 +4575,7 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 														end
 														return false
 													end
-													local function fn18()
+													local function fn17()
 														local character = localPlayer.Character
 														character = character and character:FindFirstChild("HumanoidRootPart")
 														if not character then
@@ -4567,8 +4583,8 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 														end
 														return (character.Position - v6:GetPivot().Position).Magnitude
 													end
-													local function fn19()
-														local v9 = fn16()
+													local function fn18()
+														local v9 = proximityPrompt()
 														if v9 and v9.Enabled then
 															v9.HoldDuration = 0
 															fn6(v9)
@@ -4582,15 +4598,15 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 													local now = tick()
 													while true do
 														modules.TeleportManager.GetTo(v6:GetPivot().Position + Vector3.new(0, 4, 0), "Auto Buy Pet", nil, nil, nil, function()
-															return fn17()
+															return fn16()
 														end)
 														task.wait(0.1)
-														if not (fn18() <= 8 or fn17() or not enabled["Auto Buy Pet"] or shx.Unloaded or tick() - now > 6) then
+														if not (fn17() <= 8 or fn16() or not enabled["Auto Buy Pet"] or shx.Unloaded or tick() - now > 6) then
 															continue
 														end
 														break
 													end
-													if fn17() then
+													if fn16() then
 													else
 														if enabled["Pet Purchase Protection"] then
 															local n2 = 0
@@ -4602,11 +4618,11 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 																	if not (not v6.Parent or not enabled["Auto Buy Pet"] or shx.Unloaded) then
 																		if wildPetRef:FindFirstChild("WildPet_" .. v7) then
 																			modules.TeleportManager.GetTo(v6:GetPivot().Position + Vector3.new(0, 4, 0), "Auto Buy Pet", nil, nil, nil, function()
-																				return fn17()
+																				return fn16()
 																			end)
 																			if tick() - n2 >= 0.4 then
 																				n2 = tick()
-																				fn19()
+																				fn18()
 																			end
 																			for _, v9 in Players:GetChildren() do
 																				if v9 ~= localPlayer then
@@ -4628,7 +4644,7 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 																					end
 																				end
 																			end
-																			if not (fn17() or not v6.Parent or not enabled["Pet Purchase Protection"] or not enabled["Auto Buy Pet"] or shx.Unloaded) then
+																			if not (fn16() or not v6.Parent or not enabled["Pet Purchase Protection"] or not enabled["Auto Buy Pet"] or shx.Unloaded) then
 																				continue
 																			end
 																		end
@@ -4640,11 +4656,11 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 															local now2 = tick()
 															while wildPetRef:FindFirstChild("WildPet_" .. v7) do
 																modules.TeleportManager.GetTo(v6:GetPivot().Position + Vector3.new(0, 4, 0), "Auto Buy Pet", nil, nil, nil, function()
-																	return fn17()
+																	return fn16()
 																end)
-																fn19()
+																fn18()
 																task.wait(0.25)
-																if not (fn17() or not enabled["Auto Buy Pet"] or shx.Unloaded or tick() - now2 > 6) then
+																if not (fn16() or not enabled["Auto Buy Pet"] or shx.Unloaded or tick() - now2 > 6) then
 																	continue
 																end
 																break
@@ -5543,6 +5559,7 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 			for _, v6 in selectWeather, nil, nil do
 				if v6 ~= "" and v6 ~= "None" then
 					if workspace:GetAttribute("ActiveWeather") == v6 or weatherValues:GetAttribute(v6 .. "_Playing") == true then
+						flag = true
 						break
 					end
 				end

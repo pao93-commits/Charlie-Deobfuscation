@@ -733,9 +733,11 @@ local function fn2()
 			end
 			if tween then
 				tween:Cancel()
+				tween = nil
 			end
 			if bodyVelocity then
 				bodyVelocity:Destroy()
+				bodyVelocity = nil
 			end
 			for _, descendant in pairs(v19.Parent:GetDescendants()) do
 				if descendant:IsA("BasePart") then
@@ -774,6 +776,7 @@ local function fn2()
 			bodyVelocity.Velocity = Vector3.zero
 			bodyVelocity.Parent = v19
 			local n3 = math.max(0.05, (v19.CFrame.Position - arg4.Position).Magnitude / math.max(arg5 or 100, 0.01))
+			flag = true
 			tween = tbl5.TweenService:Create(v19, TweenInfo.new(n3, Enum.EasingStyle.Linear), { CFrame = arg4 })
 			connection = tween.Completed:Connect(function()
 				fn9()
@@ -1418,6 +1421,7 @@ local function fn2()
 				for _, v19 in ipairs(tagged) do
 					v19 = v19 and not v19:GetAttribute("IsDisabled")
 					if v19 then
+						flag = true
 						break
 					end
 				end
@@ -1585,6 +1589,7 @@ local function fn2()
 		local v22 = nil
 		for _, v23 in v19, v20, v21 do
 			if v23.name == arg2 then
+				v22 = v23
 				break
 			else
 				v22 = nil
@@ -1826,24 +1831,29 @@ local function fn2()
 		end
 		if value >= 1 and value <= 9 then
 			if str3 == "Marines" then
+				n3 = 1
 				str5 = "MarineQuest"
 				str4 = "Trainee"
 				str6 = "Trainee"
 				cframe = CFrame.new
 				cframe = cframe(-2709.67944, 24.5206585, 2104.24585)
 			else
+				n3 = 1
 				str5 = "BanditQuest1"
 				str4 = "Bandit"
 				str6 = "Bandit"
 				cframe = CFrame.new
 				cframe = cframe(1059.99731, 16.9222069, 1549.28162)
 			end
+			n4 = 1
 			return (fn14())
 		end
 		if value >= 210 and value <= 249 then
+			n3 = 2
 			str5 = "PrisonerQuest"
 			str4 = "Dangerous Prisoner"
 			str6 = "Dangerous Prisoner"
+			n4 = 210
 			cframe = CFrame.new
 			cframe = cframe(5308.93115, 1.65517521, 475.120514)
 			return (fn14())
@@ -1878,6 +1888,7 @@ local function fn2()
 						str5 = k
 						n3 = k2
 						for k3 in pairs(v19.Task) do
+							str4 = k3
 							str6 = string.split(k3, " [Lv. " .. v19.LevelReq .. "]")[1]
 						end
 					end
@@ -1886,13 +1897,17 @@ local function fn2()
 		end
 		if str5 == "ImpelQuest" then
 			str5 = "PrisonerQuest"
+			n3 = 2
 			str4 = "Dangerous Prisoner"
 			str6 = "Dangerous Prisoner"
+			n4 = 210
 			cframe = CFrame.new
 			cframe = cframe(5310.60547, 0.350014925, 474.946594)
 		elseif str5 == "Area2Quest" and n3 == 2 then
+			n3 = 1
 			str4 = "Swan Pirate"
 			str6 = "Swan Pirate"
+			n4 = 775
 		end
 		if value >= 2500 and value <= 2524 then
 			str4 = "Sun-kissed Warrior"
@@ -2094,6 +2109,8 @@ local function fn2()
 				if v19 then
 					local name = localPlayer.Name
 					flag = tostring(owner.Value) == name
+				else
+					flag = v19
 				end
 				flag = flag and humanoid.Value > 0
 				if flag then
@@ -2427,6 +2444,7 @@ local function fn2()
 				local v22 = tbl30[v21.Name]
 				if v22 and v22 < huge then
 					name = v21.Name
+					huge = v22
 				end
 				continue
 			end
@@ -2596,6 +2614,7 @@ local function fn2()
 		local now2 = tick()
 		if n5 < now2 - n4 then
 			vector = tbl31[1] and tbl31[1].Position or tbl31[2] or Vector3.zero
+			n4 = now2
 		end
 		return vector
 	end
@@ -2604,6 +2623,7 @@ local function fn2()
 	end
 	SetAim = function(target)
 		if not target then
+			tbl31 = nil
 			vector = Vector3.zero
 			return
 		end
@@ -2687,6 +2707,7 @@ local function fn2()
 					local flag = false
 					for i = 1, #tbl32 do
 						if tbl32[i] == arg2 then
+							flag = true
 							break
 						end
 					end
@@ -2713,6 +2734,7 @@ local function fn2()
 		end
 		v21.__newindex = function(arg, arg2, arg3)
 			if arg2 == "Part_Aim" and arg3 == nil then
+				tbl31 = nil
 				vector = Vector3.zero
 				return
 			end
@@ -2842,7 +2864,7 @@ local function fn2()
 		["http://www.roblox.com/asset/?id=9709149680"] = "New Moon (1/5)",
 	}
 	local v24 = v12:AddSection("Server & Player Status", true):AddParagraph({ Title = "Status", Content = "" })
-	local function fn16()
+	local function onChanged()
 		local str3 = sky and tbl32[sky.MoonTextureId] or "Unknown"
 		local str4 = tostring(c.Value)
 		local str5 = (({ ["1"] = "", ["2"] = "", ["3"] = "", ["4"] = "" })[str4] or "") .. " Tier " .. str4 .. "/4"
@@ -2854,20 +2876,20 @@ local function fn2()
 			Content = string.format("🌙 %s\n👤 %s\n👁️ %s\n📊 %s\n💰 %s\n💎 %s", str3, str5, str6, str7, (value >= 1000000 and string.format("%.1fM", value / 1000000) or tostring(value)) .. " (" .. value .. ")", (beli.Value >= 1000000 and string.format("%.1fM", beli.Value / 1000000) or tostring(beli.Value)) .. " Beli | " .. fragments.Value .. " Frags"),
 		})
 	end
-	fn16()
-	local function fn17()
+	onChanged()
+	local function fn16()
 		if sky then
-			sky:GetPropertyChangedSignal("MoonTextureId"):Connect(fn16)
+			sky:GetPropertyChangedSignal("MoonTextureId"):Connect(onChanged)
 		end
-		c.Changed:Connect(fn16)
-		visionRadius.Changed:Connect(fn16)
-		level.Changed:Connect(fn16)
-		exp.Changed:Connect(fn16)
-		bountyHonor.Changed:Connect(fn16)
-		beli.Changed:Connect(fn16)
-		fragments.Changed:Connect(fn16)
+		c.Changed:Connect(onChanged)
+		visionRadius.Changed:Connect(onChanged)
+		level.Changed:Connect(onChanged)
+		exp.Changed:Connect(onChanged)
+		bountyHonor.Changed:Connect(onChanged)
+		beli.Changed:Connect(onChanged)
+		fragments.Changed:Connect(onChanged)
 	end
-	fn17()
+	fn16()
 	local v25 = v12:AddSection("Stack Farming System")
 	v25:AddParagraph({
 		"Priority-Based Farming",
@@ -2958,6 +2980,7 @@ local function fn2()
 		local chooseBoss1 = tbl14["Choose World"] == "First" and tbl14["Choose Boss 1"]
 		local chooseBoss2
 		if chooseBoss1 then
+			chooseBoss2 = chooseBoss1
 		else
 			chooseBoss2 = tbl14["Choose World"] == "Second" and tbl14["Choose Boss 2"]
 		end
@@ -3084,7 +3107,7 @@ local function fn2()
 			if not tbl18:CheckStackPriority("Auto Farm Mastery") then
 				return
 			end
-			local function fn18(arg, arg2)
+			local function fn17(arg, arg2)
 				local v30 = tbl18:FindEnemy(arg)
 				if not v30 then
 					return
@@ -3127,7 +3150,7 @@ local function fn2()
 			if chooseMasteryMode == "Level" then
 				local questInfo = tbl18:GetQuestInfo(tbl14["Auto Farm Mastery"])
 				if tbl18:isQuestOn() then
-					fn18({ questInfo[3] }, "Level")
+					fn17({ questInfo[3] }, "Level")
 				else
 					local distance = tbl18:GetDistance(questInfo[2])
 					if distance and distance <= 5 then
@@ -3137,9 +3160,9 @@ local function fn2()
 					end
 				end
 			elseif chooseMasteryMode == "Bone" then
-				fn18({ "Reborn Skeleton", "Demonic Soul", "Living Zombie", "Possessed Mummy" }, "Bone")
+				fn17({ "Reborn Skeleton", "Demonic Soul", "Living Zombie", "Possessed Mummy" }, "Bone")
 			elseif chooseMasteryMode == "Cake Prince" then
-				fn18({ "Baking Staff", "Head Baker", "Cake Guard", "Cookie Crafter" }, "Cake Prince")
+				fn17({ "Baking Staff", "Head Baker", "Cake Guard", "Cookie Crafter" }, "Cake Prince")
 			elseif chooseMasteryMode == "Neareast" then
 				local huge = math.huge
 				local v30 = nil
@@ -3153,7 +3176,7 @@ local function fn2()
 					end
 				end
 				if v30 then
-					fn18({ v30.Name }, "Neareast")
+					fn17({ v30.Name }, "Neareast")
 				end
 			end
 		end)
@@ -3265,6 +3288,7 @@ local function fn2()
 							local humanoid = child:FindFirstChild("Humanoid")
 							if humanoid and humanoid.Health > 0 and child.PrimaryPart then
 								if (child.PrimaryPart.Position - Vector3.new(-5556, 314, -2988)).Magnitude < 700 then
+									v33 = child
 									break
 								else
 									v33 = nil
@@ -3652,6 +3676,7 @@ local function fn2()
 			for _, v43 in v40, v41, v42 do
 				if tbl18:FindEnemy({ v43.name }) then
 					tbl18:EngageEnemy({ v43.name })
+					flag = true
 					break
 				end
 			end
@@ -3674,14 +3699,14 @@ local function fn2()
 		local flag = true
 		local v40 = nil
 		local cframe = CFrame.new(5863.67725, 1209.87292, 809.94458)
-		local function fn18()
+		local function fn17()
 			local response2 = tbl6.Net["RF/DragonHunter"]:InvokeServer({ Context = "Check" })
 			if response2 and response2.Text then
 				return response2.Text
 			end
 			return tbl6.Net["RF/DragonHunter"]:InvokeServer({ Context = "RequestQuest" }).Text
 		end
-		local function fn19()
+		local function fn18()
 			if not tbl5.Workspace:FindFirstChild("EmberTemplate") then
 				return false
 			end
@@ -3700,7 +3725,7 @@ local function fn2()
 			end
 			return false
 		end
-		local function fn20(arg)
+		local function fn19(arg)
 			local tbl36 = {}
 			for _, child in pairs(tbl5.Workspace.Map.Waterfall.IslandModel:GetChildren()) do
 				if child.Name == "Tree" and child:FindFirstChild("Group") then
@@ -3730,16 +3755,20 @@ local function fn2()
 							break
 						end
 					end
+					n6 += 1
 					continue
 				end
 				break
+			end
+			if n6 < arg then
+				flag = true
 			end
 			return n6
 		end
 		tbl18:CreateLoop("Auto Dragon Hunter Quests", function()
 			if flag then
 				if not tbl18:TweenToTargetIfFar(cframe, 10) then
-					v40 = fn18()
+					v40 = fn17()
 					while true do
 						tbl5.RunService.Heartbeat:Wait()
 						if not (type(v40) == "string" or not tbl14["Auto Dragon Hunter Quests"] or not flag) then
@@ -3763,7 +3792,7 @@ local function fn2()
 							tbl18:ExecuteTween(cframe2)
 						end
 						if tbl5.Workspace:FindFirstChild("EmberTemplate") then
-							flag = fn19()
+							flag = fn18()
 						end
 					end
 				else
@@ -3774,9 +3803,9 @@ local function fn2()
 							n6 = tonumber(string.split(v42[2], "/")[2]) or 10
 						end
 					end
-					if fn20(n6) < n6 then
+					if fn19(n6) < n6 then
 						if not flag then
-							flag = fn19()
+							flag = fn18()
 						end
 					end
 				end
@@ -3954,7 +3983,10 @@ local function fn2()
 					playerBoat.VehicleSeat.CFrame = cFrame + Vector3.new(math.random(75, 100), math.random(75, 100), random(75, 100))
 				elseif cFrame then
 					playerBoat.VehicleSeat.CFrame = cFrame
+					cFrame = nil
 				end
+			else
+				cFrame = nil
 			end
 		end)
 	end)
@@ -4658,7 +4690,7 @@ local function fn2()
 		tbl16:SetSave("Auto Fishing", arg)
 	end)
 	tbl4.__spawn(function()
-		local function fn18(arg)
+		local function fn17(arg)
 			if not arg then
 				return
 			end
@@ -4689,7 +4721,7 @@ local function fn2()
 			local vector2 = v54 and v54.Y < v50 and Vector3.new(v52.X, math.max(v54.Y, v50), v52.Z) or nil
 			if attribute == "ReeledIn" then
 				pcall(function()
-					fn18(tbl5.ReplicatedStorage.Util.Anims.Storage["2"].Fishing.Fishing_Cast)
+					fn17(tbl5.ReplicatedStorage.Util.Anims.Storage["2"].Fishing.Fishing_Cast)
 				end)
 				tbl5.ReplicatedStorage.FishReplicated.FishingRequest:InvokeServer("StartCasting")
 				task.wait(0.7)
@@ -4698,14 +4730,14 @@ local function fn2()
 				end
 			elseif attribute == "Biting" then
 				pcall(function()
-					fn18(tbl5.ReplicatedStorage.Util.Anims.Storage["2"].Fishing.Fishing_PullFishOut)
+					fn17(tbl5.ReplicatedStorage.Util.Anims.Storage["2"].Fishing.Fishing_PullFishOut)
 				end)
 				tbl5.ReplicatedStorage.FishReplicated.FishingRequest:InvokeServer("Catching", true)
 				task.wait(0.25)
 				tbl5.ReplicatedStorage.FishReplicated.FishingRequest:InvokeServer("Catch", 1)
 			else
 				pcall(function()
-					fn18(tbl5.ReplicatedStorage.Util.Anims.Storage["2"].Fishing.Fishing_Idle)
+					fn17(tbl5.ReplicatedStorage.Util.Anims.Storage["2"].Fishing.Fishing_Idle)
 				end)
 			end
 		end)
@@ -4810,6 +4842,7 @@ local function fn2()
 									local v54 = tbl5.Workspace:FindFirstChild(v53)
 									if v54 then
 										tbl18:ExecuteTween(v54.CFrame)
+										flag = true
 										break
 									end
 								end
@@ -4894,7 +4927,7 @@ local function fn2()
 	result2:Toggle(v52, "Auto Trial", "Complete race trial automatically", "Save", function(arg)
 		tbl16:SetSave("Auto Trial", arg)
 	end)
-	local function fn18()
+	local function fn17()
 		if not tbl5.Workspace.Map:FindFirstChild("FishmanTrial") then
 			return
 		end
@@ -4922,7 +4955,7 @@ local function fn2()
 				if str3 == "Mink" and character then
 					character.CFrame = tbl5.Workspace.Map.MinkTrial.Ceiling.CFrame * CFrame.new(0, -20, 0)
 				elseif str3 == "Fishman" then
-					local v53 = fn18()
+					local v53 = fn17()
 					if not v53 then
 						return
 					end

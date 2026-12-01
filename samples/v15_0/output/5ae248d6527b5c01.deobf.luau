@@ -1,8 +1,13 @@
+-- run status: finished
+-- 47 statements recorded in 1.16s
+
 local function onAttributeChanged(value)
 	local connection = value.AttributeChanged:Connect(function(attribute)
 	end)
+
 	connection:Disconnect()
 end
+
 onAttributeChanged(game)
 onAttributeChanged(workspace)
 local Folder = Instance.new("Folder")

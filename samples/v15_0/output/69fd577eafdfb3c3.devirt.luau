@@ -290,7 +290,7 @@ do
 					end
 					return nil
 				end
-				local function fn28(...)
+				local function onOnClientEvent(...)
 					if not flag8 then
 						return
 					end
@@ -309,50 +309,54 @@ do
 							if flag11 then
 								str3 = "\nAUTO KICK ACTIVATED" .. "\nYou stole: " .. v17
 							end
+							flag8 = false
 							localPlayer:Kick(str3)
 							return
 						end
 					end
 				end
-				local function fn29(descendant)
+				local function onDescendantAdded(descendant)
 					if not flag8 or not descendant:IsA("RemoteEvent") or obj2[descendant] then
 						return
 					end
 					obj2[descendant] = true
-					tbl4[#tbl4 + 1] = descendant.OnClientEvent:Connect(fn28)
+					tbl4[#tbl4 + 1] = descendant.OnClientEvent:Connect(onOnClientEvent)
 				end
-				local function fn30()
+				local function fn28()
+					flag8 = false
 					fn26()
 				end
-				local function fn31()
-					fn30()
+				local function fn29()
+					fn28()
+					flag8 = true
 					local packages = ReplicatedStorage:FindFirstChild("Packages")
 					packages = packages and packages:FindFirstChild("Net")
 					if not packages then
+						flag8 = false
 						return
 					end
 					for _, descendant in ipairs(packages:GetDescendants()) do
-						fn29(descendant)
+						onDescendantAdded(descendant)
 					end
-					fn29(packages)
-					tbl4[#tbl4 + 1] = packages.DescendantAdded:Connect(fn29)
+					onDescendantAdded(packages)
+					tbl4[#tbl4 + 1] = packages.DescendantAdded:Connect(onDescendantAdded)
 				end
-				local function fn32()
+				local function onEvent()
 					flag9 = false
 					flag10 = false
 					n8 += 1
-					fn30()
+					fn28()
 				end
-				bindableEvent2.Event:Connect(fn32)
-				folder2.Destroying:Connect(fn32)
+				bindableEvent2.Event:Connect(onEvent)
+				folder2.Destroying:Connect(onEvent)
 				v13:CreateToggle({
 					Name = "Auto Kick on Steal",
 					Default = false,
 					Callback = function(arg)
 						if arg then
-							fn31()
+							fn29()
 						else
-							fn30()
+							fn28()
 						end
 					end,
 				})
@@ -364,7 +368,7 @@ do
 				local v15 = nil
 				local n11 = 1
 				local str3 = "M/s"
-				local function fn33(arg, arg2)
+				local function fn30(arg, arg2)
 					if arg ~= nil then
 						n11 = math.floor(tonumber(arg) or n11)
 					end
@@ -380,7 +384,7 @@ do
 					v14 = nil
 					n10 = -math.huge
 				end
-				local function fn34(arg)
+				local function fn31(arg)
 					str3 = tostring(arg)
 					local ms = tbl6[str3] or tbl6["M/s"]
 					if v15 and v15.SetRange then
@@ -392,10 +396,10 @@ do
 						if n12 ~= min then
 							v15:Set(n12)
 						else
-							fn33(n12, str3)
+							fn30(n12, str3)
 						end
 					else
-						fn33(nil, str3)
+						fn30(nil, str3)
 					end
 				end
 				v15 = v13:CreateSlider({
@@ -416,12 +420,12 @@ do
 							Suffix = Color3.fromRGB(58, 255, 55),
 						},
 						Callback = function(arg)
-							fn34(arg)
+							fn31(arg)
 						end,
 					},
 					Quick = false,
 					Callback = function(arg)
-						fn33(arg, nil)
+						fn30(arg, nil)
 					end,
 				})
 			end
@@ -941,9 +945,11 @@ do
 					if not arg and now - n7 < n8 then
 						return
 					end
+					n7 = now
 					local tbl6 = {}
 					local plots = Workspace:FindFirstChild("Plots")
 					if not plots then
+						tbl3 = tbl6
 						return
 					end
 					local debris = Workspace:FindFirstChild("Debris")
@@ -974,6 +980,7 @@ do
 									local v17 = nil
 									for _, descendant in v16(promptAttachment:GetDescendants()) do
 										if descendant:IsA("ProximityPrompt") and tostring(descendant.ActionText) == str then
+											v17 = descendant
 											break
 										else
 											v17 = nil
@@ -1318,6 +1325,7 @@ do
 											local v25 = nil
 											for _, descendant in ipairs(promptAttachment:GetDescendants()) do
 												if descendant:IsA("ProximityPrompt") and tostring(descendant.ActionText) == str then
+													v25 = descendant
 													break
 												else
 													v25 = nil
@@ -1359,6 +1367,7 @@ do
 								local v25 = nil
 								for _, descendant in ipairs(child:GetDescendants()) do
 									if descendant:IsA("ProximityPrompt") and tostring(descendant.ActionText) == str then
+										v25 = descendant
 										break
 									else
 										v25 = nil
@@ -1450,6 +1459,13 @@ do
 						end
 					end
 				end
+				n11 = now
+				v16 = position
+				v17 = v26
+				v18 = v28
+				v19 = v22
+				v20 = v24
+				v21 = n12
 				return v26, v28, v22, v24, n12
 			end
 			fn19 = function(arg)
@@ -1632,6 +1648,7 @@ do
 			end
 			fn21 = function(arg)
 				if not flag5 or not screenGui2.Parent then
+					flag8 = false
 					return
 				end
 				n9 = math.max(tonumber(arg) or 1, 0.01)
@@ -2061,8 +2078,10 @@ do
 							end
 						end
 						local flag11 = not flag2 or not flag3 or arg ~= n5
+						flag9 = false
 						if not flag11 then
 							if not (str2 and string.find(str2, "v20")) and localPlayer:GetAttribute("Stealing") == true then
+								flag7 = true
 								fn20()
 								if flag5 then
 									fn25("GET READY - carrying brainrot", "")
@@ -2077,10 +2096,15 @@ do
 								if not (str2 and string.find(str2, "v19")) then
 									fn32(arg)
 								end
+								flag7 = false
+								if str2 and string.find(str2, "v19") then
+									flag9 = true
+								end
 							else
 								if not (str2 and string.find(str2, "v20")) then
 									fn16(nil)
 								end
+								flag7 = false
 								local character_ = localPlayer.Character
 								character_ = character_ and character_:FindFirstChild("HumanoidRootPart")
 								if not character_ then
@@ -2145,6 +2169,7 @@ do
 					end
 				end)
 			else
+				n12 += 1
 				if not (os.clock() - n4 < 0.5) then
 					local flag9 = false
 					if RagdollController then
@@ -2175,6 +2200,9 @@ do
 						end
 					else
 						flag10 = flag9
+					end
+					if flag10 then
+						flag6 = true
 					end
 				end
 			end
@@ -2809,6 +2837,7 @@ do
 						return
 					end
 					if prompt2 == tbl5.Prompt then
+						prompt2 = nil
 						str4 = ""
 					else
 						prompt2 = tbl5.Prompt
@@ -2946,6 +2975,8 @@ do
 						return
 					end
 					if input.UserInputType == Enum.UserInputType.MouseButton1 or input == flag12 then
+						flag11 = false
+						flag12 = nil
 						if flag13 then
 							fn32(frame4.Position)
 						elseif fn41 then
@@ -3093,6 +3124,7 @@ do
 				textLabel7.Visible = false
 				fn30(textLabel7)
 				textLabel7.Parent = frame6
+				v20 = textLabel7
 				table.clear(tbl4)
 				for i_ = 1, n14 + 1 do
 					tbl4[i_] = fn38(i_)
@@ -3296,6 +3328,7 @@ do
 					str5 ..= "|" .. tostring(v28.Data.Podium.Prompt) .. ":" .. tostring(v28.Rank)
 				end
 				local flag11 = str5 ~= str3
+				str3 = str5
 				if v17 then
 					v17.Text = plot and string.format("%d brainrot here", #tbl5) or "walk into a base"
 				end
@@ -3479,6 +3512,7 @@ do
 				Quick = false,
 				SubOf = v26,
 				Callback = function()
+					prompt2 = nil
 					str4 = ""
 					str3 = ""
 					fn37()
@@ -3501,10 +3535,12 @@ do
 					fn22()
 				end
 				if not flag2 or not flag3 or not flag5 then
+					v20 = nil
 					return
 				end
 				local now = os.clock()
 				if now - n25 >= n22 then
+					n25 = now
 					local str4, str5, generation
 					if flag7 or localPlayer:GetAttribute("Stealing") == true then
 						n26 = 0
@@ -3576,12 +3612,13 @@ do
 					n11 += (n26 - n11) * (1 - math.exp(-n28 * n24))
 					frame3.Size = UDim2.new(n11, 0, 1, 0)
 					if flag11 ~= v21 then
+						v21 = flag11
 						frame3.BackgroundTransparency = flag11 and 0.35 or 0.62
 					end
 				end
 			end))
 		end
-		local function fn30()
+		local function onEvent()
 			if not flag2 then
 				return
 			end
@@ -3605,8 +3642,8 @@ do
 				end)
 			end
 		end
-		bindableEvent.Event:Connect(fn30)
-		folder.Destroying:Connect(fn30)
+		bindableEvent.Event:Connect(onEvent)
+		folder.Destroying:Connect(onEvent)
 		do
 			local flag11 = true
 			local flag12 = false
@@ -3631,13 +3668,13 @@ do
 			local bindableEvent2 = Instance.new("BindableEvent")
 			bindableEvent2.Name = "Cleanup"
 			bindableEvent2.Parent = folder2
-			local function fn31(arg)
+			local function fn30(arg)
 				localPlayer:SetAttribute("ChilliDropBrainrotActive", arg == true)
 			end
-			local function fn32(arg, arg2)
+			local function fn31(arg, arg2)
 				return flag11 and arg == n22 and localPlayer.Character == arg2
 			end
-			local function fn33()
+			local function fn32()
 				if flag12 or localPlayer:GetAttribute("Stealing") ~= true then
 					return
 				end
@@ -3649,7 +3686,8 @@ do
 				end
 				n22 += 1
 				local v20 = n22
-				fn31(true)
+				flag12 = true
+				fn30(true)
 				task.spawn(function()
 					local cFrame = humanoidRootPart.CFrame
 					local assemblyLinearVelocity = humanoidRootPart.AssemblyLinearVelocity
@@ -3664,7 +3702,7 @@ do
 						humanoid:SetStateEnabled(Enum.HumanoidStateType.Dead, false)
 					end)
 					local connection3 = humanoid.HealthChanged:Connect(function(health2)
-						if fn32(v20, character_) and health2 <= 0 then
+						if fn31(v20, character_) and health2 <= 0 then
 							pcall(function()
 								humanoid.Health = math.max(humanoid.MaxHealth, health, 1)
 							end)
@@ -3672,7 +3710,7 @@ do
 					end)
 					pcall(function()
 						local now = os.clock()
-						while fn32(v20, character_) and humanoidRootPart.Parent and humanoid.Parent and os.clock() - now < 0.35 do
+						while fn31(v20, character_) and humanoidRootPart.Parent and humanoid.Parent and os.clock() - now < 0.35 do
 							if humanoid.Health <= 0 then
 								humanoid.Health = math.max(humanoid.MaxHealth, health, 1)
 							end
@@ -3680,12 +3718,12 @@ do
 							humanoidRootPart.CFrame = cFrame
 							task.wait()
 						end
-						if fn32(v20, character_) and humanoidRootPart.Parent then
+						if fn31(v20, character_) and humanoidRootPart.Parent then
 							humanoidRootPart.CFrame = cFrame
 							humanoidRootPart.AssemblyLinearVelocity = assemblyLinearVelocity
 						end
 						local now2 = os.clock()
-						while fn32(v20, character_) and humanoid.Parent and localPlayer:GetAttribute("Stealing") == true and os.clock() - now2 < 1.5 do
+						while fn31(v20, character_) and humanoid.Parent and localPlayer:GetAttribute("Stealing") == true and os.clock() - now2 < 1.5 do
 							if humanoid.Health <= 0 then
 								humanoid.Health = math.max(humanoid.MaxHealth, health, 1)
 							end
@@ -3706,34 +3744,35 @@ do
 						end)
 					end
 					if v20 == n22 then
+						flag12 = false
 						if flag11 then
-							fn31(false)
+							fn30(false)
 						end
 					end
 				end)
 			end
-			local function fn34()
+			local function onEvent2()
 				if not flag11 then
 					return
 				end
 				flag11 = false
 				n22 += 1
 				flag12 = false
-				fn31(false)
+				fn30(false)
 				if connection2 then
 					connection2:Disconnect()
 					connection2 = nil
 				end
 			end
-			fn31(false)
+			fn30(false)
 			connection2 = localPlayer.CharacterAdded:Connect(function()
 				n22 += 1
 				flag12 = false
-				fn31(false)
+				fn30(false)
 			end)
-			bindableEvent2.Event:Connect(fn34)
-			folder2.Destroying:Connect(fn34)
-			v12:CreateButton({ Name = "Drop Brainrot", ButtonText = "Drop", Callback = fn33 })
+			bindableEvent2.Event:Connect(onEvent2)
+			folder2.Destroying:Connect(onEvent2)
+			v12:CreateButton({ Name = "Drop Brainrot", ButtonText = "Drop", Callback = fn32 })
 		end
 		v10 = Helper:CreateSection({ Name = "Helper", Expanded = true })
 		v11 = Helper:CreateSection({ Name = "Aimbot", Expanded = true })
@@ -3774,22 +3813,22 @@ do
 			local bindableEvent2 = Instance.new("BindableEvent")
 			bindableEvent2.Name = "Cleanup"
 			bindableEvent2.Parent = folder2
-			local function fn31()
+			local function fn30()
 				local character_ = localPlayer.Character
 				if not character_ then
 					return nil
 				end
 				return character_:FindFirstChild("HumanoidRootPart") or character_:FindFirstChild("UpperTorso")
 			end
-			local function fn32()
+			local function plots2()
 				return Workspace:FindFirstChild("Plots")
 			end
-			local function fn33(arg, arg2)
+			local function fn31(arg, arg2)
 				local n22 = arg.X - arg2.X
 				local n23 = arg.Z - arg2.Z
 				return math.sqrt(n22 * n22 + n23 * n23)
 			end
-			local function fn34(arg, arg2)
+			local function fn32(arg, arg2)
 				local animalPodiums = arg:FindFirstChild("AnimalPodiums")
 				local huge = math.huge
 				if animalPodiums then
@@ -3797,7 +3836,7 @@ do
 						local base = child:FindFirstChild("Base")
 						base = base and base:FindFirstChild("Spawn")
 						if base and base:IsA("BasePart") then
-							huge = math.min(huge, fn33(arg2, base.Position))
+							huge = math.min(huge, fn31(arg2, base.Position))
 						end
 					end
 				end
@@ -3806,21 +3845,21 @@ do
 						return arg:GetPivot()
 					end)
 					if ok then
-						huge = fn33(arg2, result.Position)
+						huge = fn31(arg2, result.Position)
 					end
 				end
 				return huge
 			end
-			local function fn35()
-				local v21 = fn31()
-				local v22 = fn32()
+			local function fn33()
+				local v21 = fn30()
+				local v22 = plots2()
 				if not v21 or not v22 then
 					return nil
 				end
 				local huge = math.huge
 				local v23 = nil
 				for _, child in ipairs(v22:GetChildren()) do
-					local v24 = fn34(child, v21.Position)
+					local v24 = fn32(child, v21.Position)
 					if v24 < huge then
 						huge = v24
 						v23 = child
@@ -3828,8 +3867,8 @@ do
 				end
 				return v23
 			end
-			local function fn36(arg)
-				local v21 = fn32()
+			local function fn34(arg)
+				local v21 = plots2()
 				while arg and arg ~= Workspace do
 					if arg.Parent == v21 then
 						return arg
@@ -3838,7 +3877,7 @@ do
 				end
 				return nil
 			end
-			local function fn37(arg)
+			local function fn35(arg)
 				arg = arg and arg:FindFirstChild("AnimalPodiums")
 				local tbl5 = {}
 				if not arg then
@@ -3852,6 +3891,7 @@ do
 						local flag12 = false
 						for _, v21 in ipairs(tbl5) do
 							if math.abs(v21 - y) < 1 then
+								flag12 = true
 								break
 							end
 						end
@@ -3863,7 +3903,7 @@ do
 				table.sort(tbl5)
 				return tbl5
 			end
-			local function fn38(arg, arg2)
+			local function fn36(arg, arg2)
 				local animalPodiums = arg2 and arg2:FindFirstChild("AnimalPodiums")
 				while arg and arg ~= arg2 do
 					if arg.Parent == animalPodiums then
@@ -3878,9 +3918,9 @@ do
 				end
 				return nil
 			end
-			local function fn39(arg, arg2)
-				local v21 = fn37(arg2)
-				local v22 = fn38(arg, arg2)
+			local function fn37(arg, arg2)
+				local v21 = fn35(arg2)
+				local v22 = fn36(arg, arg2)
 				if v22 and #v21 > 0 then
 					local huge = math.huge
 					local n22 = 1
@@ -3893,7 +3933,7 @@ do
 					end
 					return math.clamp(n22, 1, 3)
 				end
-				local v23 = fn31()
+				local v23 = fn30()
 				if not v23 or #v21 == 0 then
 					return 1
 				end
@@ -3913,7 +3953,7 @@ do
 				end
 				return n23
 			end
-			local function fn40(arg)
+			local function fn38(arg)
 				arg = arg and arg:FindFirstChild("Unlock")
 				local tbl5 = {}
 				if not arg then
@@ -3944,12 +3984,12 @@ do
 				end)
 				return tbl5
 			end
-			local function fn41(arg, arg2)
+			local function fn39(arg, arg2)
 				local v21 = fireproximityprompt
 				if type(v21) ~= "function" then
 					return false
 				end
-				local v22 = fn40(arg)[arg2]
+				local v22 = fn38(arg)[arg2]
 				if not v22 then
 					return false
 				end
@@ -3961,34 +4001,34 @@ do
 				end
 				return flag12
 			end
-			local function fn42(arg)
-				local v21 = fn35()
+			local function fn40(arg)
+				local v21 = fn33()
 				if v21 then
-					fn41(v21, arg)
+					fn39(v21, arg)
 				end
 			end
-			local function fn43(arg)
+			local function fn41(arg)
 				if not arg or not arg:IsA("ProximityPrompt") then
 					return false
 				end
 				return string.find(string.lower(tostring(arg.ActionText or "")), "steal", 1, true) ~= nil
 			end
 			local connection2 = ProximityPromptService.PromptButtonHoldBegan:Connect(function(prompt3, player)
-				if not flag11 or player and player ~= localPlayer or not fn43(prompt3) then
+				if not flag11 or player and player ~= localPlayer or not fn41(prompt3) then
 					return
 				end
-				local v21 = fn36(prompt3) or fn35()
+				local v21 = fn34(prompt3) or fn33()
 				if not v21 then
 					return
 				end
-				local v22 = fn39(prompt3, v21)
-				task.defer(fn41, v21, v22)
+				local v22 = fn37(prompt3, v21)
+				task.defer(fn39, v21, v22)
 			end)
-			local function fn44(arg)
+			local function fn42(arg)
 				arg._quickBarDefault = 4
 				return arg
 			end
-			fn44(v20:CreateToggle({
+			fn42(v20:CreateToggle({
 				Name = "Auto Unlock Base",
 				Note = "Unlocks the current floor when you start stealing. Requires Robux.",
 				Default = false,
@@ -3998,44 +4038,45 @@ do
 					flag11 = arg == true
 				end,
 			}))
-			fn44(v20:CreateButton({
+			fn42(v20:CreateButton({
 				Name = "Unlock Floor 3",
 				ButtonText = "Unlock",
 				Note = "Unlocks Floor 3 of the nearest base. Requires Robux.",
 				Pin = true,
 				QuickBar = 4,
 				Callback = function()
-					fn42(3)
+					fn40(3)
 				end,
 			}))
-			fn44(v20:CreateButton({
+			fn42(v20:CreateButton({
 				Name = "Unlock Floor 2",
 				ButtonText = "Unlock",
 				Note = "Unlocks Floor 2 of the nearest base. Requires Robux.",
 				Pin = true,
 				QuickBar = 4,
 				Callback = function()
-					fn42(2)
+					fn40(2)
 				end,
 			}))
-			fn44(v20:CreateButton({
+			fn42(v20:CreateButton({
 				Name = "Unlock Floor 1",
 				ButtonText = "Unlock",
 				Note = "Unlocks Floor 1 of the nearest base. Requires Robux.",
 				Pin = true,
 				QuickBar = 4,
 				Callback = function()
-					fn42(1)
+					fn40(1)
 				end,
 			}))
-			local function fn45()
+			local function onEvent2()
 				flag11 = false
 				if connection2 then
 					connection2:Disconnect()
+					connection2 = nil
 				end
 			end
-			bindableEvent2.Event:Connect(fn45)
-			folder2.Destroying:Connect(fn45)
+			bindableEvent2.Event:Connect(onEvent2)
+			folder2.Destroying:Connect(onEvent2)
 		end
 		local chilliHelperLocalRuntime = CoreGui:FindFirstChild("__ChilliHelperLocalRuntime")
 		if chilliHelperLocalRuntime then
@@ -4062,7 +4103,7 @@ do
 			fn2 = function(arg)
 				tbl5[#tbl5 + 1] = arg
 			end
-			local function fn31()
+			local function onEvent2()
 				if not flag then
 					return
 				end
@@ -4072,17 +4113,17 @@ do
 				end
 				table.clear(tbl5)
 			end
-			bindableEvent2.Event:Connect(fn31)
-			folder3.Destroying:Connect(fn31)
+			bindableEvent2.Event:Connect(onEvent2)
+			folder3.Destroying:Connect(onEvent2)
 		end
 		do
-			local function fn31()
+			local function fn30()
 				if localPlayer:GetAttribute("BlockTools") == true then
 					localPlayer:SetAttribute("BlockTools", false)
 				end
 			end
-			fn31()
-			local connection2 = localPlayer:GetAttributeChangedSignal("BlockTools"):Connect(fn31)
+			fn30()
+			local connection2 = localPlayer:GetAttributeChangedSignal("BlockTools"):Connect(fn30)
 			fn2(function()
 				if connection2 then
 					connection2:Disconnect()
@@ -4145,9 +4186,11 @@ do
 				return true
 			end
 			local flag3 = arg.Health <= 0
+			flag2 = true
 			local ok = pcall(function()
 				arg.Health = maxHealth
 			end)
+			flag2 = false
 			if ok and flag3 and arg.Health > 0 then
 				tbl2.RescueSerial = tbl2.RescueSerial + 1
 			end
@@ -4162,6 +4205,7 @@ do
 			if not flag or arg ~= localPlayer.Character or not humanoid or not humanoid:IsA("Humanoid") then
 				return false
 			end
+			v12 = humanoid
 			tbl2.ProtectedHumanoid = humanoid
 			tbl3 = {
 				BreakJointsOnDeath = humanoid.BreakJointsOnDeath,
@@ -4193,6 +4237,7 @@ do
 		local connection2 = RunService.Heartbeat:Connect(function()
 			local now = os.clock()
 			if v12 and now - n2 >= n then
+				n2 = now
 				fn6(v12)
 				fn7(v12)
 			end
@@ -4204,9 +4249,11 @@ do
 			fn5()
 			if connection then
 				connection:Disconnect()
+				connection = nil
 			end
 			if connection2 then
 				connection2:Disconnect()
+				connection2 = nil
 			end
 		end)
 	end
@@ -4246,6 +4293,7 @@ do
 				if pcall(function()
 					v13:Fire()
 				end) then
+					flag2 = true
 					break
 				end
 			end
@@ -4539,7 +4587,9 @@ do
 										local character_, humanoid, bodySwapTool, tool
 										if not v15 or localPlayer.Character ~= v15.Character or not v15.BodySwapTool.Parent then
 											fn14(v15)
+											v13 = nil
 											v15 = fn16(v16)
+											v13 = v15
 											if not v15 then
 												task.wait(0.12)
 												continue
@@ -4624,7 +4674,7 @@ do
 			table.clear(tbl3)
 			n11 = 0
 		end
-		local function fn18(deltaTime)
+		local function onHeartbeat(deltaTime)
 			if localPlayer:GetAttribute("Stealing") == true then
 				n12 = os.clock() + n9
 			end
@@ -4654,6 +4704,7 @@ do
 					end
 				end
 			end
+			v12 = position
 			for _, player in ipairs(Players:GetPlayers()) do
 				if player ~= localPlayer then
 					local v15 = fn9(player)
@@ -4661,7 +4712,7 @@ do
 				end
 			end
 		end
-		local function fn19()
+		local function fn18()
 			local v14 = flag3
 			local flag4
 			if flag3 then
@@ -4681,6 +4732,7 @@ do
 			fn8()
 			if connection then
 				connection:Disconnect()
+				connection = nil
 			end
 			if connection2 then
 				connection2:Disconnect()
@@ -4691,16 +4743,20 @@ do
 				connection3 = nil
 			end
 		end
-		local function fn20()
-			fn19()
+		local function fn19()
+			fn18()
+			flag2 = true
 			fn8()
 			local bodySwapPotion, v14 = fn5("Body Swap Potion")
 			if not bodySwapPotion then
 				fn6("Body Swap Potion", v14)
 			end
 			connection2 = localPlayer.CharacterAdded:Connect(function()
+				n10 += 1
 				local v15 = v13
+				v13 = nil
 				fn14(v15)
+				flag3 = false
 				fn8()
 				task.defer(fn15)
 			end)
@@ -4712,18 +4768,18 @@ do
 			if localPlayer:GetAttribute("Stealing") == true then
 				n12 = os.clock() + n9
 			end
-			connection = RunService.Heartbeat:Connect(fn18)
+			connection = RunService.Heartbeat:Connect(onHeartbeat)
 			return true
 		end
-		fn2(fn19)
+		fn2(fn18)
 		v10:CreateToggle({
 			Name = "Anti Body Swap",
 			Default = true,
 			Callback = function(arg)
 				if arg then
-					fn20()
-				else
 					fn19()
+				else
+					fn18()
 				end
 			end,
 		})
@@ -4924,6 +4980,7 @@ do
 				if flag4 or not flag2 or not arg.Parent then
 					return
 				end
+				flag4 = true
 				pcall(function()
 					if arg.Playing then
 						arg:Stop()
@@ -4932,6 +4989,7 @@ do
 						arg.Volume = 0
 					end
 				end)
+				flag4 = false
 			end
 			fn19()
 			if obj2[arg] then
@@ -4945,6 +5003,7 @@ do
 			if flag3 or not flag2 then
 				return
 			end
+			flag3 = true
 			pcall(function()
 				if currentCamera and currentCamera.Parent and currentCamera.FieldOfView ~= fieldOfView then
 					currentCamera.FieldOfView = fieldOfView
@@ -4953,6 +5012,7 @@ do
 					humanoid.CameraOffset = vector
 				end
 			end)
+			flag3 = false
 		end
 		local function fn20()
 			fn10(tbl5)
@@ -4969,6 +5029,9 @@ do
 		end
 		local function fn21()
 			fn10(tbl5)
+			currentCamera = nil
+			humanoid = nil
+			flag3 = false
 		end
 		local function fn22()
 			if v12 then
@@ -5020,6 +5083,9 @@ do
 			table.clear(obj3)
 		end
 		local function fn25()
+			flag2 = false
+			n3 += 1
+			n4 += 1
 			fn10(tbl3)
 			fn17()
 			fn21()
@@ -5208,12 +5274,14 @@ do
 				if flag3 or not flag2 or not close.Parent or not open.Parent then
 					return
 				end
+				flag3 = true
 				pcall(function()
 					close.Size = vector2
 					close.CFrame = open.CFrame
 					close.CanCollide = true
 					close.CanTouch = false
 				end)
+				flag3 = false
 			end
 			fn14()
 			tbl4.PropertyConnections[#tbl4.PropertyConnections + 1] = close:GetPropertyChangedSignal("Size"):Connect(fn14)
@@ -5245,6 +5313,7 @@ do
 			end
 		end
 		local function fn15()
+			flag2 = false
 			if connection2 then
 				connection2:Disconnect()
 				connection2 = nil
@@ -5651,6 +5720,7 @@ do
 				if flag2 then
 					return false
 				end
+				flag2 = true
 				local character_ = localPlayer.Character
 				character_ = character_ and character_:FindFirstChildWhichIsA("Tool")
 				local quantumCloner = fn8()
@@ -5659,6 +5729,7 @@ do
 					quantumCloner, v12 = fn5("Quantum Cloner")
 					if not quantumCloner then
 						fn6("Quantum Cloner", v12)
+						flag2 = false
 						return false
 					end
 				end
@@ -5667,11 +5738,13 @@ do
 				end
 				if not quantumCloner or not quantumCloner:IsA("Tool") or not fn9(quantumCloner) then
 					fn10(character_, quantumCloner)
+					flag2 = false
 					return false
 				end
 				local v12 = fn12()
 				if not v12 then
 					fn10(character_, quantumCloner)
+					flag2 = false
 					return false
 				end
 				local str = tostring(localPlayer.UserId) .. "_Clone"
@@ -5708,6 +5781,7 @@ do
 						break
 					else
 						RunService.Heartbeat:Wait()
+						ok = false
 						if not (os.clock() - now >= n3) then
 							continue
 						end
@@ -5716,6 +5790,7 @@ do
 				end
 				connection:Disconnect()
 				fn10(character_, quantumCloner)
+				flag2 = false
 				return ok
 			end,
 		})
@@ -5799,6 +5874,7 @@ do
 		local function fn12(arg)
 			local now = os.clock()
 			if arg or not v12 or not v12.Parent or now - n8 >= n3 then
+				n8 = now
 				v12 = fn11()
 			end
 			return v12
@@ -5908,6 +5984,8 @@ do
 			n8 = 0
 			PlayerMouse.Hit = hit
 			PlayerMouse.Target = target
+			hit = nil
+			target = nil
 		end
 		local function fn19()
 			flag2 = false
@@ -5998,6 +6076,8 @@ do
 			return character_ and character_:IsA("Tool") and character_ or nil
 		end
 		local function fn25()
+			flag4 = false
+			n7 += 1
 			local v13 = fn24()
 			if v13 then
 				pcall(function()
@@ -6113,10 +6193,10 @@ do
 		local n18 = 19.1
 		local flag6 = false
 		local y = nil
-		local function fn8()
+		local function getN()
 			return math.max(n17 / n11, 0.01)
 		end
-		local function fn9()
+		local function fn8()
 			if not flag2 or not humanoidRootPart or not humanoidRootPart.Parent then
 				return
 			end
@@ -6127,31 +6207,33 @@ do
 			if flag6 and humanoidRootPart.Position.Y - y >= n18 then
 				return
 			end
-			local v14 = fn8()
+			local v14 = getN()
 			n13 = n11 * v14
 			local n19 = n5 / v14
 			n12 = os.clock() + n19
 			flag5 = true
 			n15 = os.clock()
 		end
-		local function fn10()
+		local function fn9()
 			if not humanoid or not humanoidRootPart or not humanoidRootPart.Parent then
 				return
 			end
 			if humanoid.Health <= 0 then
+				flag4 = false
+				flag5 = false
 				return
 			end
 			local assemblyLinearVelocity = humanoidRootPart.AssemblyLinearVelocity
 			local flag7 = humanoid.FloorMaterial ~= Enum.Material.Air
 			local now = os.clock()
-			local v14 = fn8()
+			local v14 = getN()
 			if flag7 then
 				y = humanoidRootPart.Position.Y
 			end
 			local flag8 = flag6 and (flag4 or flag5) and y and humanoidRootPart.Position.Y - y >= n18
 			if flag4 and not flag8 then
 				if now - n15 >= n7 / v14 or flag5 and n12 - now <= n8 / v14 then
-					fn9()
+					fn8()
 				end
 			end
 			if flag8 then
@@ -6177,7 +6259,7 @@ do
 				end
 			end
 		end
-		local function fn11(deltaTime)
+		local function onHeartbeat(deltaTime)
 			if not flag2 or not flag then
 				return
 			end
@@ -6193,35 +6275,38 @@ do
 				n16 -= n19 * n3
 			end
 			for i_ = 1, n19 do
-				fn10()
+				fn9()
 			end
 		end
-		local function fn12(arg, arg2)
+		local function fn10(arg, arg2)
 			if not flag2 then
 				return Enum.ContextActionResult.Pass
 			end
 			if arg2 == Enum.UserInputState.Begin then
 				local now = os.clock()
 				if n9 <= now - n14 then
+					n14 = now
+					flag4 = true
 					y = humanoidRootPart and humanoidRootPart.Position.Y or nil
-					fn9()
+					fn8()
 				end
 			elseif arg2 == Enum.UserInputState.End or arg2 == Enum.UserInputState.Cancel then
+				flag4 = false
 			end
 			return Enum.ContextActionResult.Pass
 		end
-		local function fn13()
+		local function fn11()
 			if flag3 then
 				ContextActionService:UnbindAction("ChilliInfinityJump2")
 				flag3 = false
 			end
 		end
-		local function fn14()
-			fn13()
-			ContextActionService:BindAction("ChilliInfinityJump2", fn12, false, Enum.KeyCode.Space, Enum.KeyCode.ButtonA)
+		local function fn12()
+			fn11()
+			ContextActionService:BindAction("ChilliInfinityJump2", fn10, false, Enum.KeyCode.Space, Enum.KeyCode.ButtonA)
 			flag3 = true
 		end
-		local function fn15(arg)
+		local function fn13(arg)
 			if connection3 then
 				connection3:Disconnect()
 			end
@@ -6236,7 +6321,7 @@ do
 				if now - n14 >= n9 then
 					n14 = now
 					y = humanoidRootPart and humanoidRootPart.Position.Y or nil
-					fn9()
+					fn8()
 				end
 				flag4 = true
 			end)
@@ -6247,7 +6332,7 @@ do
 				flag4 = false
 			end)
 		end
-		local function fn16()
+		local function fn14()
 			if connection3 then
 				connection3:Disconnect()
 				connection3 = nil
@@ -6261,11 +6346,11 @@ do
 				connection5 = nil
 			end
 		end
-		local function fn17(arg)
+		local function fn15(arg)
 			return (arg:IsA("ImageButton") or arg:IsA("TextButton")) and arg.Name:lower():find("jump", 1, true) ~= nil
 		end
-		local function fn18()
-			fn16()
+		local function fn16()
+			fn14()
 			if not UserInputService.TouchEnabled then
 				return
 			end
@@ -6276,19 +6361,19 @@ do
 			local touchGui = playerGui:FindFirstChild("TouchGui", true)
 			if touchGui then
 				for _, descendant in ipairs(touchGui:GetDescendants()) do
-					if fn17(descendant) then
-						fn15(descendant)
+					if fn15(descendant) then
+						fn13(descendant)
 						break
 					end
 				end
 			end
 			connection5 = playerGui.DescendantAdded:Connect(function(descendant)
-				if flag2 and fn17(descendant) then
-					fn15(descendant)
+				if flag2 and fn15(descendant) then
+					fn13(descendant)
 				end
 			end)
 		end
-		local function fn19(arg)
+		local function fn17(arg)
 			humanoid = arg:FindFirstChildOfClass("Humanoid") or arg:WaitForChild("Humanoid", 5)
 			humanoidRootPart = arg:FindFirstChild("HumanoidRootPart") or arg:WaitForChild("HumanoidRootPart", 5)
 			flag4 = false
@@ -6296,7 +6381,7 @@ do
 			y = humanoidRootPart and humanoidRootPart.Position.Y or nil
 			n16 = 0
 		end
-		local function fn20()
+		local function fn18()
 			flag2 = false
 			flag4 = false
 			flag5 = false
@@ -6308,27 +6393,27 @@ do
 				connection2:Disconnect()
 				connection2 = nil
 			end
-			fn13()
-			fn16()
+			fn11()
+			fn14()
 			humanoid = nil
 			humanoidRootPart = nil
 		end
-		local function fn21()
-			fn20()
+		local function fn19()
+			fn18()
 			flag2 = true
 			if localPlayer.Character then
-				fn19(localPlayer.Character)
+				fn17(localPlayer.Character)
 			end
 			connection2 = localPlayer.CharacterAdded:Connect(function(character_)
 				if flag2 then
-					fn19(character_)
+					fn17(character_)
 				end
 			end)
-			fn14()
-			fn18()
-			connection = RunService.Heartbeat:Connect(fn11)
+			fn12()
+			fn16()
+			connection = RunService.Heartbeat:Connect(onHeartbeat)
 		end
-		fn2(fn20)
+		fn2(fn18)
 		v13:CreateSlider({
 			Name = "Jump Speed",
 			ShowWhen = v13:CreateToggle({
@@ -6336,9 +6421,9 @@ do
 				Default = true,
 				Callback = function(arg)
 					if arg then
-						fn21()
+						fn19()
 					else
-						fn20()
+						fn18()
 					end
 				end,
 			}),
@@ -6401,6 +6486,7 @@ do
 	local n15
 	n15 = 0.52
 	local n16
+	n16 = 52
 	local n17
 	n17 = 28
 	local n18
@@ -6570,6 +6656,7 @@ do
 				return false
 			end
 			if v22 then
+				flag14 = true
 				local flag16 = false
 				pcall(function()
 					flag16 = checkcaller() == false
@@ -6593,6 +6680,7 @@ do
 			if not arg or arg.Parent ~= localPlayer.Character then
 				return
 			end
+			flag14 = true
 			pcall(function()
 				arg:Deactivate()
 				arg:Activate()
@@ -6618,6 +6706,7 @@ do
 					end
 				end)
 			end
+			flag14 = false
 		end
 		local function fn16(arg)
 			if not (flag10 or flag11) or not arg or arg.Parent ~= localPlayer.Character or arg:GetAttribute("CooldownTime") ~= nil then
@@ -6638,6 +6727,7 @@ do
 				return
 			end
 			fn17()
+			v21 = arg
 			connection6 = arg:GetAttributeChangedSignal("CooldownTime"):Connect(function()
 				if (flag10 or flag11) and arg:GetAttribute("CooldownTime") == nil then
 					fn16(arg)
@@ -6648,6 +6738,7 @@ do
 			if not flag9 then
 				return
 			end
+			flag9 = false
 			local v27, v28 = fn9()
 			if not v27 or not v28 or v28.Health <= 0 then
 				return
@@ -6682,7 +6773,9 @@ do
 			if flag12 then
 				return
 			end
+			flag12 = true
 			task.defer(function()
+				flag12 = false
 				fn21()
 			end)
 		end
@@ -6762,8 +6855,11 @@ do
 				v.Notify("Tool unavailable", "Unable to equip " .. v26 .. " right now.", 5)
 				return false
 			end
+			flag5 = true
+			flag8 = true
 			if v26 == str2 then
 				fn14()
+				flag10 = true
 				fn13(v16)
 				fn18(v16)
 				fn16(v16)
@@ -6776,6 +6872,7 @@ do
 			local flag16 = false
 			for _, v32 in v29, v30, v31 do
 				if v32 == v26 then
+					flag16 = true
 					break
 				end
 			end
@@ -6790,15 +6887,17 @@ do
 				v19:SetOptions(v27, v26, false)
 			end
 		end
-		local function fn27()
+		local function onChildAdded()
 			if flag13 then
 				return
 			end
+			flag13 = true
 			task.defer(function()
+				flag13 = false
 				fn26()
 			end)
 		end
-		local function fn28(arg)
+		local function fn27(arg)
 			if connection then
 				connection:Disconnect()
 			end
@@ -6824,7 +6923,7 @@ do
 				end)
 			end)
 			connection2 = arg.ChildAdded:Connect(function(child)
-				fn27()
+				onChildAdded()
 				local humanoid = arg:FindFirstChildOfClass("Humanoid")
 				humanoid = humanoid and humanoid.Health > 0
 				local v27 = flag5
@@ -6836,7 +6935,7 @@ do
 				end
 			end)
 			connection3 = arg.ChildRemoved:Connect(function(child)
-				fn27()
+				onChildAdded()
 				local humanoid = arg:FindFirstChildOfClass("Humanoid")
 				humanoid = humanoid and humanoid.Health > 0
 				local v27 = flag5
@@ -6858,7 +6957,7 @@ do
 				end
 			end)
 		end
-		local function fn29(arg)
+		local function fn28(arg)
 			if connection4 then
 				connection4:Disconnect()
 				connection4 = nil
@@ -6872,44 +6971,51 @@ do
 				connection7 = nil
 			end
 			if arg then
-				connection4 = arg.ChildAdded:Connect(fn27)
-				connection5 = arg.ChildRemoved:Connect(fn27)
+				connection4 = arg.ChildAdded:Connect(onChildAdded)
+				connection5 = arg.ChildRemoved:Connect(onChildAdded)
 			end
 		end
 		if localPlayer.Character then
-			fn28(localPlayer.Character)
+			fn27(localPlayer.Character)
 		end
 		local backpack = localPlayer:FindFirstChildOfClass("Backpack")
 		if backpack then
-			fn29(backpack)
+			fn28(backpack)
 		end
 		connection7 = localPlayer.ChildAdded:Connect(function(child)
 			if child:IsA("Backpack") then
-				fn29(child)
-				fn27()
+				fn28(child)
+				onChildAdded()
 			end
 		end)
-		local function fn30(arg, arg2)
+		local function fn29(arg, arg2)
 			str = arg
 			now = arg2
 			v14 = nil
 		end
-		local function fn31(arg, arg2)
+		local function fn30(arg, arg2)
 			if not arg then
+				v14 = nil
 				return false
 			end
 			local v27 = v14
 			local v28
+			if v14 then
+				v28 = v27
+			else
+				v28 = arg2
+			end
 			v14 = v28
 			return arg2 - v14 >= n6
 		end
-		local function fn32(arg, arg2)
+		local function fn31(arg, arg2)
 			local assemblyLinearVelocity = arg.AssemblyLinearVelocity
 			arg.AssemblyLinearVelocity = Vector3.new(assemblyLinearVelocity.X, arg2, assemblyLinearVelocity.Z)
 		end
-		local function fn33(arg, arg2)
+		local function fn32(arg, arg2)
 			local parent = arg.Parent
 			if v24 ~= parent then
+				v24 = parent
 				raycastParams.FilterDescendantsInstances = { parent }
 			end
 			local n26
@@ -6925,19 +7031,24 @@ do
 			local v27, v28 = fn9()
 			local now3 = os.clock()
 			if not v27 or not v28 or v28.Health <= 0 then
+				v15 = nil
+				y = nil
+				n22 = 0
 				return
 			end
 			if v27 ~= v15 or not y then
+				v15 = v27
 				y = v27.Position.Y
 				now2 = now3
 				n22 = 0
-				fn30("Bottom", now3)
+				fn29("Bottom", now3)
 			else
 				local n26 = now3 - now2
 				if n26 > 0 then
 					n22 = (v27.Position.Y - y) / n26
 				end
 				y = v27.Position.Y
+				now2 = now3
 			end
 			if flag2 then
 				local n26 = math.max(0.02, n3 / n15)
@@ -6947,36 +7058,38 @@ do
 				if str == "Rise" then
 					local n30 = math.clamp(n29 / n26, 0, 1)
 					local n31 = n12 * 3.1415926535897931 / 2 * n26 * math.cos(n30 * 3.1415926535897931 * 0.5)
-					if fn31(n29 >= 0.06 and n31 >= n10 and math.abs(n22) <= n11, now3) then
-						fn30("Fall", now3)
+					if fn30(n29 >= 0.06 and n31 >= n10 and math.abs(n22) <= n11, now3) then
+						fn29("Fall", now3)
 					elseif n30 >= 1 then
-						fn30("Hold", now3)
-						fn32(v27, 0)
+						fn29("Hold", now3)
+						fn31(v27, 0)
 					else
-						fn32(v27, n31)
+						fn31(v27, n31)
 					end
 				elseif str == "Hold" then
 					if n13 <= n29 then
-						fn30("Fall", now3)
+						fn29("Fall", now3)
 					else
-						fn32(v27, 0)
+						fn31(v27, 0)
 					end
 				elseif str == "Fall" then
 					local n30 = math.clamp(n29 / n27, 0, 1)
 					local n31 = -n28 * math.sin(n30 * 3.1415926535897931 * 0.5)
-					if fn31(n29 >= 0.01 and n31 <= -n10 and n22 >= -n11, now3) or n30 >= 1 then
-						fn30("Bottom", now3)
+					if fn30(n29 >= 0.01 and n31 <= -n10 and n22 >= -n11, now3) or n30 >= 1 then
+						fn29("Bottom", now3)
 					else
-						fn32(v27, n31)
+						fn31(v27, n31)
 					end
 				else
-					if n29 >= n14 and fn33(v27, v28) then
-						fn30("Rise", now3)
+					v14 = nil
+					if n29 >= n14 and fn32(v27, v28) then
+						fn29("Rise", now3)
 					end
 				end
 			else
+				v14 = nil
 				if str ~= "Bottom" then
-					fn30("Bottom", now3)
+					fn29("Bottom", now3)
 				end
 			end
 			if flag5 then
@@ -7005,8 +7118,11 @@ do
 			end
 			local flag16 = localPlayer:GetAttribute("Stealing") == true
 			local flag17 = flag16 and not flag7
+			flag7 = flag16
 			if flag17 and flag3 and v18 and (not flag4 or v18:Get() ~= true) and not flag6 then
+				flag6 = true
 				task.defer(function()
+					flag6 = false
 					if not flag or localPlayer:GetAttribute("Stealing") ~= true or not flag3 or not v18 then
 						return
 					end
@@ -7029,6 +7145,7 @@ do
 					vector = moveDirection.Unit * flag15
 				end
 				v27.AssemblyLinearVelocity = Vector3.new(vector.X, assemblyLinearVelocity.Y, vector.Z)
+				flag9 = true
 			else
 				fn19()
 			end
@@ -7036,10 +7153,15 @@ do
 			if v29 then
 				local n26 = math.max(20, n17 - n8)
 				if n17 <= n26 then
+					n20 = n17
 				else
 					n20 += n21 * n9 * deltaTime
 					if n17 <= n20 then
+						n20 = n17
+						n21 = -1
 					elseif n20 <= n26 then
+						n20 = n26
+						n21 = 1
 					end
 				end
 				v30 = n20
@@ -7059,15 +7181,19 @@ do
 			end
 		end)
 		local connection10 = localPlayer.CharacterAdded:Connect(function(character_)
+			v15 = nil
+			y = nil
 			fn17()
 			fn12()
+			v16 = nil
+			flag8 = false
 			n23 = os.clock() + 3
-			fn28(character_)
+			fn27(character_)
 			local backpack2 = localPlayer:FindFirstChildOfClass("Backpack")
 			if backpack2 then
-				fn29(backpack2)
+				fn28(backpack2)
 			end
-			fn27()
+			onChildAdded()
 			if flag5 then
 				task.spawn(function()
 					local humanoid = character_:WaitForChild("Humanoid", 3)
@@ -7101,6 +7227,7 @@ do
 						task.wait(0.15)
 						v16 = fn24(grappleHook)
 						if v16 then
+							flag8 = true
 							if v26 == str2 then
 								fn14()
 								flag10 = true
@@ -7124,6 +7251,7 @@ do
 			flag4 = false
 			flag11 = false
 			fn20()
+			flag14 = false
 			if v22 then
 				pcall(function()
 					hookfunction(checkcaller, v22)
@@ -7131,24 +7259,31 @@ do
 			end
 			if connection10 then
 				connection10:Disconnect()
+				connection10 = nil
 			end
 			if connection then
 				connection:Disconnect()
+				connection = nil
 			end
 			if connection2 then
 				connection2:Disconnect()
+				connection2 = nil
 			end
 			if connection3 then
 				connection3:Disconnect()
+				connection3 = nil
 			end
 			if connection4 then
 				connection4:Disconnect()
+				connection4 = nil
 			end
 			if connection5 then
 				connection5:Disconnect()
+				connection5 = nil
 			end
 			if connection9 then
 				connection9:Disconnect()
+				connection9 = nil
 			end
 		end)
 		v12:CreateSlider({
@@ -7177,6 +7312,7 @@ do
 			Callback = function(arg)
 				flag4 = arg == true
 				n20 = math.max(20, n17 - n8)
+				n21 = 1
 			end,
 		})
 		v12:CreateSlider({
@@ -7191,6 +7327,7 @@ do
 			Callback = function(arg)
 				n17 = math.clamp(tonumber(arg) or 28, 20, 29)
 				n20 = math.max(20, n17 - n8)
+				n21 = 1
 			end,
 		})
 		v17 = v12:CreateToggle({
@@ -7240,8 +7377,10 @@ do
 			Callback = function(arg)
 				if v26 == str2 then
 					n18 = math.clamp(tonumber(arg) or 240, 50, 270)
+					flag15 = n18
 				else
 					n19 = math.clamp(tonumber(arg) or 185, 50, 210)
+					flag15 = n19
 				end
 			end,
 		})
@@ -7251,7 +7390,7 @@ do
 			Note = "Automatically repeats jumps.",
 			Callback = function(arg)
 				flag2 = arg == true
-				fn30("Bottom", os.clock())
+				fn29("Bottom", os.clock())
 			end,
 		})
 		v13:CreateSlider({
@@ -7334,6 +7473,7 @@ do
 			if not fn8(arg) or arg.Name ~= str2 then
 				return false
 			end
+			flag11 = true
 			fn14()
 			fn13(arg)
 			fn18(arg)
@@ -7350,7 +7490,9 @@ do
 			return true
 		end
 		floatSpeedToolBridge.StopGrappleSpam = function()
+			flag11 = false
 			if not flag10 then
+				n24 = 0
 				fn17()
 				fn12()
 			end
@@ -7398,7 +7540,9 @@ do
 			if flag16 then
 				return
 			end
+			flag16 = true
 			task.defer(function()
+				flag16 = false
 				fn9()
 				if v22 and v22:Get() == true then
 					v22:Set(false, true)
@@ -7424,6 +7568,7 @@ do
 			end
 			if flag13 then
 				if n34 <= now3 then
+					flag13 = false
 				else
 					local n37 = (Workspace.Gravity - Workspace.Gravity) * n25
 					arg.AssemblyLinearVelocity = Vector3.new(assemblyLinearVelocity.X, assemblyLinearVelocity.Y + (n35 - assemblyLinearVelocity.Y) * (1 - math.exp(-n28 * n25)) - n37, assemblyLinearVelocity.Z)
@@ -7441,7 +7586,13 @@ do
 		end
 		local function fn13(arg)
 			fn9()
+			v21 = arg
 			local startGrappleSpam = floatSpeedToolBridge.StartGrappleSpam
+			if v21 and type(startGrappleSpam) == "function" then
+				if not startGrappleSpam(v21) then
+					v21 = nil
+				end
+			end
 			flag12 = true
 			local character_ = localPlayer.Character
 			character_ = character_ and character_:FindFirstChild("HumanoidRootPart")
@@ -7467,6 +7618,11 @@ do
 					return
 				end
 				local pulseGrapple = floatSpeedToolBridge.PulseGrapple
+				if v21 and type(pulseGrapple) == "function" then
+					if not pulseGrapple(v21) then
+						v21 = nil
+					end
+				end
 				n33 += deltaTime
 				if n33 < n25 then
 					return
@@ -7555,6 +7711,7 @@ do
 				connection6:Disconnect()
 				connection6 = nil
 			end
+			flag12 = false
 			fn9()
 		end
 		local function createPart()
@@ -7573,6 +7730,7 @@ do
 			part.Size = Vector3.new(6, 1, 6)
 			part.Transparency = 1
 			part.Parent = Workspace
+			v21 = part
 			return part
 		end
 		local function fn11()
@@ -7642,7 +7800,7 @@ do
 	end
 end
 local v9, v10, v11, fn4, fn5, fn6, fn7, fn8, fn9, tbl3
-local fn10, fn11, fn12, n, fn13, fn14, fn15
+local fn10, fn11, fn12, n, fn13, onEvent, fn14
 do
 	do
 		local n2 = 0.01
@@ -7659,7 +7817,7 @@ do
 		local flag4 = false
 		local n4 = 0
 		local obj2 = setmetatable({}, { __mode = "k" })
-		local function fn16(arg)
+		local function fn15(arg)
 			arg = arg and arg.Character
 			local humanoid = arg and arg:FindFirstChildOfClass("Humanoid")
 			local humanoidRootPart
@@ -7672,12 +7830,12 @@ do
 				return arg, humanoid, humanoidRootPart
 			end
 		end
-		local function fn17(arg)
+		local function fn16(arg)
 			local huge = math.huge
 			local v16 = nil
 			for _, player in ipairs(Players:GetPlayers()) do
 				if player ~= localPlayer then
-					local v17, v18, v19 = fn16(player)
+					local v17, v18, v19 = fn15(player)
 					if v19 then
 						local magnitude = (v19.Position - arg.Position).Magnitude
 						if magnitude < huge then
@@ -7689,7 +7847,7 @@ do
 			end
 			return v16
 		end
-		local function fn18(arg)
+		local function fn17(arg)
 			arg = arg and arg:FindFirstChildWhichIsA("Tool")
 			if arg and arg.Name:lower():find("bat", 1, true) then
 				return arg
@@ -7703,16 +7861,23 @@ do
 				end
 			end
 		end
-		local function fn19(arg, arg2)
-			local v16 = fn18(arg)
+		local function fn18(arg, arg2)
+			local v16 = fn17(arg)
 			if not v16 then
 				if not flag4 then
+					flag4 = true
 					v.Notify("Bat unavailable", "Bat was not found in your character or Backpack.", 5)
 				end
 				return nil
 			end
+			flag4 = false
 			if v16.Parent ~= arg then
 				local tool = arg:FindFirstChildWhichIsA("Tool")
+				if tool and tool ~= v16 and not v14 then
+					v14 = tool
+				end
+				v15 = v16
+				flag3 = true
 				pcall(function()
 					fn3(1)
 					arg2:EquipTool(v16)
@@ -7720,7 +7885,7 @@ do
 			end
 			return v16.Parent == arg and v16 or nil
 		end
-		local function fn20(arg)
+		local function fn19(arg)
 			if not arg:IsA("BasePart") then
 				return
 			end
@@ -7729,7 +7894,7 @@ do
 			end
 			arg.CanCollide = false
 		end
-		local function fn21()
+		local function fn20()
 			for k, v16 in pairs(obj2) do
 				if k.Parent then
 					pcall(function()
@@ -7739,7 +7904,7 @@ do
 				obj2[k] = nil
 			end
 		end
-		local function fn22(arg)
+		local function fn21(arg)
 			if v12 == arg then
 				return
 			end
@@ -7747,20 +7912,21 @@ do
 				connection2:Disconnect()
 				connection2 = nil
 			end
-			fn21()
+			fn20()
+			v12 = arg
 			if not arg then
 				return
 			end
 			for _, descendant in ipairs(arg:GetDescendants()) do
-				fn20(descendant)
+				fn19(descendant)
 			end
 			connection2 = arg.DescendantAdded:Connect(function(descendant)
 				if flag2 then
-					fn20(descendant)
+					fn19(descendant)
 				end
 			end)
 		end
-		local function fn23()
+		local function fn22()
 			local v16 = v13
 			v13 = nil
 			if not v16 or not v16.Parent then
@@ -7774,9 +7940,10 @@ do
 				end
 			end)
 		end
-		local function fn24(arg)
+		local function fn23(arg)
 			if v13 ~= arg then
-				fn23()
+				fn22()
+				v13 = arg
 				autoRotate = arg.AutoRotate
 			end
 			arg.AutoRotate = false
@@ -7785,7 +7952,7 @@ do
 				arg:ChangeState(Enum.HumanoidStateType.Physics)
 			end
 		end
-		local function fn25()
+		local function fn24()
 			local character_ = localPlayer.Character
 			local humanoid = character_ and character_:FindFirstChildOfClass("Humanoid")
 			local v16 = v15
@@ -7793,6 +7960,7 @@ do
 			v15 = nil
 			v14 = nil
 			if not flag3 or not character_ or not humanoid or humanoid.Health <= 0 then
+				flag3 = false
 				return
 			end
 			flag3 = false
@@ -7809,7 +7977,7 @@ do
 				end
 			end)
 		end
-		local function fn26()
+		local function fn25()
 			flag2 = false
 			n4 = 0
 			flag4 = false
@@ -7819,27 +7987,32 @@ do
 			end
 			if connection2 then
 				connection2:Disconnect()
+				connection2 = nil
 			end
-			fn23()
-			fn21()
-			fn25()
+			v12 = nil
+			fn22()
+			fn20()
+			fn24()
 		end
-		local function fn27()
-			fn26()
+		local function fn26()
+			fn25()
+			flag2 = true
 			connection = RunService.Heartbeat:Connect(function(deltaTime)
-				local v16, v17, v18 = fn16(localPlayer)
+				local v16, v17, v18 = fn15(localPlayer)
 				if not v16 or not v17 or not v18 then
-					fn23()
+					n4 = 0
+					fn22()
 					return
 				end
-				fn22(v16)
-				local v19 = fn19(v16, v17)
-				local v20 = fn17(v18)
+				fn21(v16)
+				local v19 = fn18(v16, v17)
+				local v20 = fn16(v18)
 				if not v20 then
-					fn23()
+					n4 = 0
+					fn22()
 					return
 				end
-				fn24(v17)
+				fn23(v17)
 				local lookVector = v20.CFrame.LookVector
 				local vector = Vector3.new(lookVector.X, 0, lookVector.Z)
 				local vector2
@@ -7858,6 +8031,7 @@ do
 				v18.AssemblyLinearVelocity = v20.AssemblyLinearVelocity
 				v18.AssemblyAngularVelocity = Vector3.zero
 				if not v19 then
+					n4 = 0
 					return
 				end
 				n4 += deltaTime
@@ -7874,7 +8048,7 @@ do
 				end
 			end)
 		end
-		fn2(fn26)
+		fn2(fn25)
 		v5:CreateSlider({
 			Name = "Follow Speed",
 			DisplayName = "Follow Speed",
@@ -7883,9 +8057,9 @@ do
 				Default = false,
 				Callback = function(arg)
 					if arg then
-						fn27()
-					else
 						fn26()
+					else
+						fn25()
 					end
 				end,
 			}),
@@ -7917,7 +8091,7 @@ do
 			v12 = result
 		end
 		local v13 = nil
-		local function fn16()
+		local function fn15()
 			if v13 then
 				return v13
 			end
@@ -7937,7 +8111,7 @@ do
 		local n6 = 0
 		local v14 = nil
 		local humanoid = nil
-		local function fn17(arg)
+		local function fn16(arg)
 			for _, v15 in ipairs(arg) do
 				if v15.Connected then
 					v15:Disconnect()
@@ -7945,13 +8119,13 @@ do
 			end
 			table.clear(arg)
 		end
-		local function fn18(arg)
+		local function fn17(arg)
 			tbl6[#tbl6 + 1] = arg
 		end
-		local function fn19(arg)
+		local function fn18(arg)
 			tbl7[#tbl7 + 1] = arg
 		end
-		local function fn20()
+		local function fn19()
 			if not v14 or not humanoid then
 				return
 			end
@@ -7978,7 +8152,7 @@ do
 				end)
 			end
 		end
-		local function fn21()
+		local function fn20()
 			if not v14 or not v14.Parent then
 				return
 			end
@@ -7990,7 +8164,7 @@ do
 				end
 			end
 		end
-		local function fn22()
+		local function fn21()
 			if not v14 or not v14.Parent then
 				return
 			end
@@ -8002,15 +8176,15 @@ do
 				end
 			end
 		end
-		local function fn23()
-			local v15 = fn16()
+		local function fn22()
+			local v15 = fn15()
 			if v15 and v15.controlsEnabled == false then
 				pcall(function()
 					v15:Enable()
 				end)
 			end
 		end
-		local function fn24()
+		local function fn23()
 			local currentCamera = Workspace.CurrentCamera
 			if currentCamera and humanoid and currentCamera.CameraSubject ~= humanoid then
 				pcall(function()
@@ -8018,7 +8192,7 @@ do
 				end)
 			end
 		end
-		local function fn25()
+		local function fn24()
 			if not humanoid or not humanoid.Parent or humanoid.Health <= 0 then
 				return
 			end
@@ -8031,7 +8205,7 @@ do
 				humanoid.PlatformStand = false
 			end
 		end
-		local function fn26()
+		local function fn25()
 			if not v12 then
 				return false
 			end
@@ -8040,13 +8214,13 @@ do
 			end)
 			return ok2 and result2 == true
 		end
-		local function fn27()
+		local function fn26()
 			if connection then
 				connection:Disconnect()
 				connection = nil
 			end
 		end
-		local function fn28()
+		local function fn27()
 			if not flag2 or not v14 or v14 ~= localPlayer.Character or not humanoid or not humanoid:IsDescendantOf(v14) then
 				return
 			end
@@ -8056,29 +8230,29 @@ do
 			end
 			connection = RunService.Heartbeat:Connect(function()
 				if not flag2 then
-					fn27()
+					fn26()
 					return
 				end
 				if v14 ~= localPlayer.Character or not humanoid or not humanoid:IsDescendantOf(v14) then
-					fn27()
+					fn26()
 					return
 				end
+				fn19()
 				fn20()
 				fn21()
-				fn22()
-				fn25()
-				fn23()
 				fn24()
-				if os.clock() > n5 or not fn26() then
-					fn27()
+				fn22()
+				fn23()
+				if os.clock() > n5 or not fn25() then
+					fn26()
 				end
 			end)
 		end
-		local function fn29(arg)
+		local function fn28(arg)
 			n6 += 1
 			local v15 = n6
-			fn17(tbl7)
-			fn27()
+			fn16(tbl7)
+			fn26()
 			v14 = arg
 			humanoid = nil
 			if not flag2 or not arg then
@@ -8089,80 +8263,82 @@ do
 				return
 			end
 			if humanoid then
-				fn19(humanoid.StateChanged:Connect(function(old, new)
+				fn18(humanoid.StateChanged:Connect(function(old, new)
 					if flag2 and tbl5[new] then
-						fn28()
+						fn27()
 					end
 				end))
 			end
-			fn19(arg.DescendantAdded:Connect(function(descendant)
+			fn18(arg.DescendantAdded:Connect(function(descendant)
 				if flag2 and tbl4[descendant.ClassName] then
-					fn28()
+					fn27()
 				end
 			end))
-			fn24()
-			if fn26() then
-				fn28()
+			fn23()
+			if fn25() then
+				fn27()
 			end
 		end
-		local function fn30()
+		local function fn29()
 			flag2 = false
 			n6 += 1
-			fn27()
-			fn17(tbl7)
-			fn17(tbl6)
+			fn26()
+			fn16(tbl7)
+			fn16(tbl6)
 			v14 = nil
 			humanoid = nil
 		end
-		local function fn31()
-			fn30()
+		local function fn30()
+			fn29()
 			flag2 = true
-			fn16()
-			fn18(localPlayer.CharacterAdded:Connect(function(character_)
+			fn15()
+			fn17(localPlayer.CharacterAdded:Connect(function(character_)
 				if flag2 then
 					task.defer(function()
 						if flag2 and character_ == localPlayer.Character then
-							fn29(character_)
+							fn28(character_)
 						end
 					end)
 				end
 			end))
-			fn18(localPlayer.CharacterRemoving:Connect(function(character_)
+			fn17(localPlayer.CharacterRemoving:Connect(function(character_)
 				if flag2 and character_ == v14 then
 					n6 += 1
-					fn27()
-					fn17(tbl7)
+					fn26()
+					fn16(tbl7)
+					v14 = nil
+					humanoid = nil
 				end
 			end))
-			fn18(localPlayer:GetAttributeChangedSignal("RagdollEndTime"):Connect(function()
+			fn17(localPlayer:GetAttributeChangedSignal("RagdollEndTime"):Connect(function()
 				if flag2 then
-					fn28()
+					fn27()
 				end
 			end))
 			local packages = ReplicatedStorage:FindFirstChild("Packages")
 			local net = packages and packages:FindFirstChild("Net")
 			net = net and net:FindFirstChild("RE/CombatService/ApplyImpulse")
 			if net then
-				fn18(net.OnClientEvent:Connect(function()
+				fn17(net.OnClientEvent:Connect(function()
 					if flag2 then
-						fn20()
-						fn28()
+						fn19()
+						fn27()
 					end
 				end))
 			end
 			if localPlayer.Character then
-				fn29(localPlayer.Character)
+				fn28(localPlayer.Character)
 			end
 		end
-		fn2(fn30)
+		fn2(fn29)
 		v6:CreateToggle({
 			Name = "Anti Ragdoll",
 			Default = true,
 			Callback = function(arg)
 				if arg then
-					fn31()
-				else
 					fn30()
+				else
+					fn29()
 				end
 			end,
 		})
@@ -8175,7 +8351,7 @@ do
 		local connection3 = nil
 		local v12 = nil
 		local tbl4 = {}
-		local function fn16(arg)
+		local function fn15(arg)
 			local character_ = localPlayer.Character
 			character_ = character_ and character_:FindFirstChildWhichIsA("Tool")
 			if not character_ or not character_:IsA("Tool") then
@@ -8189,21 +8365,23 @@ do
 			local flag4 = string.find(v13, "tool", 1, true) ~= nil or string.find(v13, "paint", 1, true) ~= nil or string.find(v13, "gun", 1, true) ~= nil or string.find(v14, "tool", 1, true) ~= nil or string.find(v14, "paint", 1, true) ~= nil or string.find(v14, "gun", 1, true) ~= nil
 			return flag4 or flag3, flag4
 		end
-		local function fn17()
+		local function fn16()
 			if connection3 then
 				connection3:Disconnect()
 				connection3 = nil
 			end
 		end
-		local function fn18()
+		local function fn17()
 			if connection then
 				connection:Disconnect()
+				connection = nil
 			end
 			if connection2 then
 				connection2:Disconnect()
+				connection2 = nil
 			end
 		end
-		local function fn19(arg, arg2)
+		local function fn18(arg, arg2)
 			local v13 = tbl4[arg]
 			if not v13 then
 				return
@@ -8223,23 +8401,23 @@ do
 				end)
 			end
 		end
-		local function fn20(arg)
+		local function fn19(arg)
 			local tbl5 = {}
 			for k in pairs(tbl4) do
 				tbl5[#tbl5 + 1] = k
 			end
 			for _, v13 in ipairs(tbl5) do
-				fn19(v13, arg)
+				fn18(v13, arg)
 			end
 		end
-		local function fn21(arg)
+		local function fn20(arg)
 			if not flag2 then
 				return
 			end
-			local v13, v14 = fn16(arg)
+			local v13, v14 = fn15(arg)
 			if v13 then
 				if tbl4[arg] then
-					fn19(arg, true)
+					fn18(arg, true)
 				elseif v14 then
 					pcall(function()
 						if arg.IsPlaying and arg.WeightTarget <= 0 and arg.WeightCurrent <= 0.01 then
@@ -8266,8 +8444,8 @@ do
 				if not flag2 or tbl5.Applying then
 					return
 				end
-				if fn16(arg) then
-					fn19(arg, true)
+				if fn15(arg) then
+					fn18(arg, true)
 					return
 				end
 				pcall(function()
@@ -8281,7 +8459,7 @@ do
 				tbl5.Applying = false
 			end)
 			tbl5.StoppedConnection = arg.Stopped:Connect(function()
-				fn19(arg, false)
+				fn18(arg, false)
 			end)
 			tbl5.Applying = true
 			pcall(function()
@@ -8289,21 +8467,21 @@ do
 			end)
 			tbl5.Applying = false
 		end
-		local function fn22(arg)
+		local function fn21(arg)
 			if not flag2 or arg ~= v12 then
 				return
 			end
 			for _, v13 in ipairs(arg:GetPlayingAnimationTracks()) do
-				fn21(v13)
+				fn20(v13)
 			end
 		end
-		local function fn23(arg)
+		local function fn22(arg)
+			fn16()
 			fn17()
-			fn18()
-			fn20(arg)
+			fn19(arg)
 			v12 = nil
 		end
-		local function fn24(arg)
+		local function fn23(arg)
 			n2 += 1
 			local v13 = n2
 			task.spawn(function()
@@ -8315,37 +8493,40 @@ do
 				if not flag2 or n2 ~= v13 or arg ~= localPlayer.Character or not animator then
 					return
 				end
-				fn23(false)
+				fn22(false)
 				v12 = animator
-				fn22(animator)
+				fn21(animator)
 				connection3 = animator.AnimationPlayed:Connect(function(arg2)
 					if flag2 and v12 == animator then
-						fn21(arg2)
+						fn20(arg2)
 					end
 				end)
-				local function fn25(child)
+				local function onChildAdded(child)
 					if not child:IsA("Tool") then
 						return
 					end
 					task.defer(function()
 						if flag2 and n2 == v13 and arg == localPlayer.Character and v12 == animator then
-							fn22(animator)
+							fn21(animator)
 						end
 					end)
 				end
-				connection = arg.ChildAdded:Connect(fn25)
-				connection2 = arg.ChildRemoved:Connect(fn25)
+				connection = arg.ChildAdded:Connect(onChildAdded)
+				connection2 = arg.ChildRemoved:Connect(onChildAdded)
 			end)
 		end
 		local connection4 = localPlayer.CharacterAdded:Connect(function(character_)
 			if flag2 then
-				fn24(character_)
+				fn23(character_)
 			end
 		end)
 		fn2(function()
-			fn23(true)
+			flag2 = false
+			n2 += 1
+			fn22(true)
 			if connection4 then
 				connection4:Disconnect()
+				connection4 = nil
 			end
 		end)
 		v6:CreateToggle({
@@ -8356,10 +8537,11 @@ do
 				if flag2 then
 					local character_ = localPlayer.Character
 					if character_ then
-						fn24(character_)
+						fn23(character_)
 					end
 				else
-					fn23(true)
+					n2 += 1
+					fn22(true)
 				end
 			end,
 		})
@@ -8374,7 +8556,7 @@ do
 		local tbl4 = {}
 		local tbl5 = {}
 		local obj2 = setmetatable({}, { __mode = "k" })
-		local function fn16(arg)
+		local function fn15(arg)
 			local flag3 = arg and arg:GetAttribute("Web") == true
 			local flag4
 			if flag3 then
@@ -8385,12 +8567,12 @@ do
 			end
 			return flag4
 		end
-		local function fn17(arg, arg2)
+		local function fn16(arg, arg2)
 			if not flag2 or not arg.Parent or arg2.Applying then
 				return
 			end
 			local canCollide = false
-			if fn16(arg2.OwnerPlayer) then
+			if fn15(arg2.OwnerPlayer) then
 				canCollide = arg2.OriginalCanCollide
 			end
 			if arg.CanCollide ~= canCollide then
@@ -8401,7 +8583,7 @@ do
 				arg2.Applying = false
 			end
 		end
-		local function fn18(arg, arg2)
+		local function fn17(arg, arg2)
 			local v12 = obj2[arg]
 			if not v12 then
 				return
@@ -8421,41 +8603,41 @@ do
 				end)
 			end
 		end
-		local function fn19(arg, ownerPlayer)
+		local function fn18(arg, ownerPlayer)
 			if not flag2 then
 				return
 			end
 			local v12 = obj2[arg]
 			if v12 then
 				v12.OwnerPlayer = ownerPlayer
-				fn17(arg, v12)
+				fn16(arg, v12)
 				return
 			end
 			local tbl6 = { Applying = false, OwnerPlayer = ownerPlayer, OriginalCanCollide = arg.CanCollide }
 			obj2[arg] = tbl6
 			tbl6.CollisionConnection = arg:GetPropertyChangedSignal("CanCollide"):Connect(function()
 				if flag2 and not tbl6.Applying and arg.Parent then
-					fn17(arg, tbl6)
+					fn16(arg, tbl6)
 				end
 			end)
 			tbl6.DestroyingConnection = arg.Destroying:Connect(function()
-				fn18(arg, false)
+				fn17(arg, false)
 			end)
-			fn17(arg, tbl6)
+			fn16(arg, tbl6)
 		end
-		local function fn20(arg, ownerPlayer)
+		local function fn19(arg, ownerPlayer)
 			if not flag2 then
 				return
 			end
 			local v12 = obj2[arg]
 			if not v12 then
-				fn19(arg, ownerPlayer)
+				fn18(arg, ownerPlayer)
 			else
 				v12.OwnerPlayer = ownerPlayer
-				fn17(arg, v12)
+				fn16(arg, v12)
 			end
 		end
-		local function fn21(arg, arg2)
+		local function fn20(arg, arg2)
 			if arg.DescendantAddedConnection then
 				arg.DescendantAddedConnection:Disconnect()
 				arg.DescendantAddedConnection = nil
@@ -8476,39 +8658,39 @@ do
 				end
 			end
 			for _, v12 in ipairs(tbl6) do
-				fn18(v12, arg2)
+				fn17(v12, arg2)
 			end
 		end
-		local function fn22(arg, character_)
+		local function fn21(arg, character_)
 			local v12 = tbl4[arg]
 			if not flag2 or not v12 or arg == localPlayer then
 				return
 			end
-			fn21(v12, false)
+			fn20(v12, false)
 			v12.Character = character_
 			for _, descendant in ipairs(character_:GetDescendants()) do
 				if descendant:IsA("BasePart") then
-					fn20(descendant, arg)
+					fn19(descendant, arg)
 				end
 			end
 			v12.DescendantAddedConnection = character_.DescendantAdded:Connect(function(descendant)
 				if flag2 and descendant:IsA("BasePart") then
-					fn20(descendant, arg)
+					fn19(descendant, arg)
 				end
 			end)
 			v12.DescendantRemovingConnection = character_.DescendantRemoving:Connect(function(descendant)
 				if descendant:IsA("BasePart") then
-					fn18(descendant, false)
+					fn17(descendant, false)
 				end
 			end)
 		end
-		local function fn23(arg)
+		local function fn22(arg)
 			if not arg:IsA("Model") then
 				return false
 			end
 			return string.sub(string.lower(arg.Name), -6) == "_clone"
 		end
-		local function fn24(arg, arg2)
+		local function fn23(arg, arg2)
 			local v12 = tbl5[arg]
 			if not v12 then
 				return
@@ -8518,40 +8700,40 @@ do
 				v12.DestroyingConnection:Disconnect()
 				v12.DestroyingConnection = nil
 			end
-			fn21(v12, arg2)
+			fn20(v12, arg2)
 		end
-		local function fn25(arg)
-			if not flag2 or tbl5[arg] or not fn23(arg) then
+		local function fn24(arg)
+			if not flag2 or tbl5[arg] or not fn22(arg) then
 				return
 			end
 			local tbl6 = { Character = arg }
 			tbl5[arg] = tbl6
 			for _, descendant in ipairs(arg:GetDescendants()) do
 				if descendant:IsA("BasePart") then
-					fn20(descendant, nil)
+					fn19(descendant, nil)
 				end
 			end
 			tbl6.DescendantAddedConnection = arg.DescendantAdded:Connect(function(descendant)
 				if flag2 and descendant:IsA("BasePart") then
-					fn20(descendant, nil)
+					fn19(descendant, nil)
 				end
 			end)
 			tbl6.DescendantRemovingConnection = arg.DescendantRemoving:Connect(function(descendant)
 				if descendant:IsA("BasePart") then
-					fn18(descendant, false)
+					fn17(descendant, false)
 				end
 			end)
 			tbl6.DestroyingConnection = arg.Destroying:Connect(function()
-				fn24(arg, false)
+				fn23(arg, false)
 			end)
 		end
-		local function fn26()
+		local function fn25()
 			for _, child in ipairs(Workspace:GetChildren()) do
-				if fn23(child) then
-					fn25(child)
+				if fn22(child) then
+					fn24(child)
 					for _, descendant in ipairs(child:GetDescendants()) do
 						if descendant:IsA("BasePart") then
-							fn20(descendant, nil)
+							fn19(descendant, nil)
 						end
 					end
 				end
@@ -8563,23 +8745,23 @@ do
 				end
 			end
 			for _, v12 in ipairs(tbl6) do
-				fn24(v12, false)
+				fn23(v12, false)
 			end
 		end
-		local function fn27(arg)
+		local function fn26(arg)
 			for k, v12 in pairs(obj2) do
 				if v12.OwnerPlayer == arg then
-					fn17(k, v12)
+					fn16(k, v12)
 				end
 			end
 		end
-		local function fn28(arg, arg2)
+		local function fn27(arg, arg2)
 			local v12 = tbl4[arg]
 			if not v12 then
 				return
 			end
 			tbl4[arg] = nil
-			fn21(v12, arg2)
+			fn20(v12, arg2)
 			if v12.CharacterAddedConnection then
 				v12.CharacterAddedConnection:Disconnect()
 			end
@@ -8593,7 +8775,7 @@ do
 				v12.WebTargetConnection:Disconnect()
 			end
 		end
-		local function fn29(arg)
+		local function fn28(arg)
 			if arg == localPlayer or tbl4[arg] then
 				return
 			end
@@ -8601,29 +8783,29 @@ do
 			tbl4[arg] = tbl6
 			tbl6.WebConnection = arg:GetAttributeChangedSignal("Web"):Connect(function()
 				if flag2 then
-					fn27(arg)
+					fn26(arg)
 				end
 			end)
 			tbl6.WebTargetConnection = arg:GetAttributeChangedSignal("WebTo"):Connect(function()
 				if flag2 then
-					fn27(arg)
+					fn26(arg)
 				end
 			end)
 			tbl6.CharacterAddedConnection = arg.CharacterAdded:Connect(function(character_)
 				if flag2 then
-					fn22(arg, character_)
+					fn21(arg, character_)
 				end
 			end)
 			tbl6.CharacterRemovingConnection = arg.CharacterRemoving:Connect(function(character_)
 				if tbl6.Character == character_ then
-					fn21(tbl6, false)
+					fn20(tbl6, false)
 				end
 			end)
 			if arg.Character then
-				fn22(arg, arg.Character)
+				fn21(arg, arg.Character)
 			end
 		end
-		local function fn30()
+		local function fn29()
 			flag2 = false
 			n2 += 1
 			if connection then
@@ -8647,24 +8829,24 @@ do
 				tbl6[#tbl6 + 1] = k
 			end
 			for _, v12 in ipairs(tbl6) do
-				fn28(v12, true)
+				fn27(v12, true)
 			end
 			local tbl7 = {}
 			for k in pairs(tbl5) do
 				tbl7[#tbl7 + 1] = k
 			end
 			for _, v12 in ipairs(tbl7) do
-				fn24(v12, true)
+				fn23(v12, true)
 			end
 			local tbl8 = {}
 			for k in pairs(obj2) do
 				tbl8[#tbl8 + 1] = k
 			end
 			for _, v12 in ipairs(tbl8) do
-				fn18(v12, true)
+				fn17(v12, true)
 			end
 		end
-		local function fn31()
+		local function fn30()
 			n2 += 1
 			local v12 = n2
 			task.spawn(function()
@@ -8672,16 +8854,16 @@ do
 					for _, player in ipairs(Players:GetPlayers()) do
 						if player ~= localPlayer then
 							pcall(function()
-								fn29(player)
+								fn28(player)
 								local v13 = tbl4[player]
 								local character_ = player.Character
 								if v13 and character_ then
 									if v13.Character ~= character_ then
-										fn22(player, character_)
+										fn21(player, character_)
 									else
 										for _, descendant in ipairs(character_:GetDescendants()) do
 											if descendant:IsA("BasePart") then
-												fn20(descendant, player)
+												fn19(descendant, player)
 											end
 										end
 									end
@@ -8689,55 +8871,55 @@ do
 							end)
 						end
 					end
-					fn26()
+					fn25()
 					task.wait(1)
 				end
 			end)
 		end
-		local function fn32()
+		local function fn31()
 			if flag2 then
 				return
 			end
 			flag2 = true
 			connection = Players.PlayerAdded:Connect(function(player)
-				fn29(player)
+				fn28(player)
 				task.defer(function()
 					local v12 = tbl4[player]
 					local character_ = player.Character
 					if flag2 and v12 and character_ and v12.Character ~= character_ then
-						fn22(player, character_)
+						fn21(player, character_)
 					end
 				end)
 			end)
 			connection2 = Players.PlayerRemoving:Connect(function(player)
-				fn28(player, false)
+				fn27(player, false)
 			end)
 			connection3 = Workspace.ChildAdded:Connect(function(child)
-				if flag2 and fn23(child) then
-					fn25(child)
+				if flag2 and fn22(child) then
+					fn24(child)
 				end
 			end)
 			connection4 = Workspace.ChildRemoved:Connect(function(child)
 				if tbl5[child] then
-					fn24(child, false)
+					fn23(child, false)
 				end
 			end)
 			for _, player in ipairs(Players:GetPlayers()) do
-				fn29(player)
+				fn28(player)
 			end
-			fn26()
-			fn31()
+			fn25()
+			fn30()
 		end
-		fn2(fn30)
+		fn2(fn29)
 		v6:CreateToggle({
 			Name = "Disable Player Collision",
 			Note = "Lets you move through other players and player clones without being blocked.",
 			Default = true,
 			Callback = function(arg)
 				if arg then
-					fn32()
+					fn31()
 				else
-					fn30()
+					fn29()
 				end
 			end,
 		})
@@ -8768,6 +8950,7 @@ do
 		local hipHeight = nil
 		local v13 = nil
 		local n9 = 0
+		n7 = 0
 		local n10 = 0
 		local tbl4 = {}
 		local v14 = nil
@@ -8778,22 +8961,22 @@ do
 		local v16 = nil
 		local n14 = 0
 		local createSlider = nil
-		local function fn16(arg)
+		local function fn15(arg)
 			if arg and arg.Connected then
 				arg:Disconnect()
 			end
 		end
-		local function fn17()
+		local function fn16()
 			for _, v17 in ipairs(tbl4) do
-				fn16(v17)
+				fn15(v17)
 			end
 			table.clear(tbl4)
 		end
-		local function fn18(arg)
+		local function fn17(arg)
 			tbl4[#tbl4 + 1] = arg
 			return arg
 		end
-		local function fn19(arg)
+		local function fn18(arg)
 			if not arg or tbl2.ProtectedHumanoid ~= arg or arg.Health <= 0 then
 				return false
 			end
@@ -8802,7 +8985,7 @@ do
 			end)
 			return ok and result == true
 		end
-		local function fn20(arg, arg2)
+		local function fn19(arg, arg2)
 			for _, descendant in ipairs(arg:GetDescendants()) do
 				if descendant:IsA("Weld") or descendant:IsA("WeldConstraint") then
 					local part0 = descendant.Part0
@@ -8827,7 +9010,7 @@ do
 			end
 			return nil
 		end
-		local function fn21(arg)
+		local function fn20(arg)
 			if localPlayer:GetAttribute("Stealing") ~= true then
 				return nil
 			end
@@ -8843,7 +9026,7 @@ do
 					local rootPart = child:FindFirstChild("RootPart") or child.PrimaryPart or child:FindFirstChildWhichIsA("BasePart")
 					if rootPart and rootPart:IsA("BasePart") then
 						for i_, v18 in ipairs(tbl5) do
-							local v19, v20 = fn20(child, v18)
+							local v19, v20 = fn19(child, v18)
 							if v19 and v20 then
 								local v21 = v18.CFrame:PointToObjectSpace(v19.Position)
 								local magnitude = (v20.Position - v18.Position).Magnitude
@@ -8861,13 +9044,13 @@ do
 			end
 			return v17
 		end
-		local function fn22()
+		local function fn21()
 			if localPlayer:GetAttribute("Stealing") == true and v15 and v15.Parent then
 				return v15
 			end
 			return nil
 		end
-		local function fn23()
+		local function fn22()
 			n12 += 1
 			local v17 = n12
 			v15 = nil
@@ -8880,8 +9063,9 @@ do
 					local character_ = localPlayer.Character
 					character_ = character_ and character_:FindFirstChild("HumanoidRootPart")
 					if character_ then
-						local v18 = fn21(character_)
+						local v18 = fn20(character_)
 						if v18 then
+							v15 = v18
 							return
 						end
 					end
@@ -8889,7 +9073,7 @@ do
 				end
 			end)
 		end
-		local function fn24(arg, arg2)
+		local function fn23(arg, arg2)
 			local raycastParams = RaycastParams.new()
 			raycastParams.FilterType = Enum.RaycastFilterType.Exclude
 			raycastParams.IgnoreWater = true
@@ -8897,15 +9081,16 @@ do
 			local hit = Workspace:Raycast(arg.Position + Vector3.new(0, 8, 0), Vector3.new(0, -50, 0), raycastParams)
 			return hit and hit.Position.Y or nil
 		end
-		local function fn25(arg, arg2)
+		local function getN(arg, arg2)
 			return math.abs((arg - arg2 + 180) % 180)
 		end
-		local function fn26(arg, arg2)
-			local v17 = fn22()
+		local function fn24(arg, arg2)
+			local v17 = fn21()
 			if not v17 or not humanoidRootPart or not humanoidRootPart.Parent then
+				v16 = nil
 				return
 			end
-			local v18 = fn24(arg, v17)
+			local v18 = fn23(arg, v17)
 			if not v18 then
 				return
 			end
@@ -8961,9 +9146,9 @@ do
 				end
 				local n24
 				if n21 == 0 then
-					n24 = n20 * 100 + fn25(n17, n16) * 0.001
+					n24 = n20 * 100 + getN(n17, n16) * 0.001
 				else
-					n24 = n21 * 1000 + n23 * 100 + math.max(n20, 0) * 50 + n22 * 10 + fn25(n17, n16) * 0.001
+					n24 = n21 * 1000 + n23 * 100 + math.max(n20, 0) * 50 + n22 * 10 + getN(n17, n16) * 0.001
 				end
 				if n24 < huge then
 					huge = n24
@@ -8972,10 +9157,10 @@ do
 			end
 			v16 = v19
 		end
-		local function fn27(arg, arg2, arg3)
+		local function fn25(arg, arg2, arg3)
 			return (arg + ((arg2 - arg + 180) % 180) * arg3) % 360
 		end
-		local function fn28()
+		local function fn26()
 			local v17 = Workspace:FindFirstChild(localPlayer.Name)
 			if not v17 then
 				return
@@ -8988,7 +9173,7 @@ do
 			if constraints then
 				constraints:Destroy()
 			end
-			fn18(v17.ChildAdded:Connect(function(child)
+			fn17(v17.ChildAdded:Connect(function(child)
 				if child.Name == "DoubleRig" or child.Name == "Constraints" then
 					task.defer(function()
 						if flag3 and child.Parent then
@@ -8998,10 +9183,10 @@ do
 				end
 			end))
 		end
-		local function fn29()
+		local function fn27()
 			local character_ = localPlayer.Character
 			local humanoid = character_ and character_:FindFirstChildOfClass("Humanoid")
-			if not character_ or not humanoid or not fn19(humanoid) then
+			if not character_ or not humanoid or not fn18(humanoid) then
 				return false
 			end
 			hipHeight = humanoid.HipHeight
@@ -9009,6 +9194,7 @@ do
 			if not humanoidRootPart or not humanoidRootPart.Parent then
 				return false
 			end
+			v12 = character_
 			local model = Instance.new("Model")
 			model.Parent = game
 			character_.Parent = model
@@ -9031,7 +9217,7 @@ do
 			model:Destroy()
 			return true
 		end
-		local function fn30()
+		local function fn28()
 			local v17 = v12
 			if not humanoidRootPart or not humanoidRootPart:IsDescendantOf(game) or not v17 then
 				return false
@@ -9070,6 +9256,7 @@ do
 				if clone then
 					local cFrame = clone.CFrame
 					clone:Destroy()
+					clone = nil
 					humanoidRootPart.CFrame = cFrame
 				end
 				local humanoid = v17:FindFirstChildOfClass("Humanoid")
@@ -9085,8 +9272,8 @@ do
 			end
 			return ok
 		end
-		local fn31 = nil
-		fn31 = function()
+		local fn29 = nil
+		fn29 = function()
 			if not flag3 then
 				return
 			end
@@ -9102,9 +9289,9 @@ do
 			v13 = v17
 			v17.Priority = Enum.AnimationPriority.Action4
 			v17:Play(0, 1, 0)
-			fn18(v17.Stopped:Connect(function()
+			fn17(v17.Stopped:Connect(function()
 				if flag3 and v13 == v17 then
-					fn31()
+					fn29()
 				end
 			end))
 			task.defer(function()
@@ -9123,7 +9310,7 @@ do
 			end)
 		end
 		local flag8 = false
-		local function fn32(arg)
+		local function fn30(arg)
 			if arg ~= false then
 				n7 += 1
 				flag8 = false
@@ -9143,16 +9330,17 @@ do
 				pcall(function()
 					v13:Destroy()
 				end)
+				v13 = nil
 			end
-			fn17()
-			fn30()
+			fn16()
+			fn28()
 			clone = nil
 			humanoidRootPart = nil
 			v12 = nil
 			hipHeight = nil
 		end
-		local fn33 = nil
-		local function fn34()
+		local fn31 = nil
+		local function fn32()
 			if flag8 then
 				return
 			end
@@ -9160,7 +9348,7 @@ do
 			n7 += 1
 			local v17 = n7
 			task.spawn(function()
-				fn32(false)
+				fn30(false)
 				local character_ = localPlayer.Character
 				if character_ then
 					character_ = character_.PrimaryPart or character_:FindFirstChild("HumanoidRootPart")
@@ -9179,37 +9367,43 @@ do
 								local position = primaryPart.Position
 								if character_ then
 									if (position - character_).Magnitude > 4 then
+										n15 = 0
+										character_ = position
 										continue
 									else
 										n15 += result
 										local n16 = os.clock() - now
 										if not (n15 >= 0.6 and n16 >= 0.7) then
+											character_ = position
 											continue
 										end
 									end
 								else
+									character_ = position
 									continue
 								end
 							else
+								n15 = 0
 								continue
 							end
 						end
 					end
 					break
 				end
+				flag8 = false
 				if v17 == n7 and flag and flag2 then
-					if fn33 then
-						fn33()
+					if fn31 then
+						fn31()
 					end
 				end
 			end)
 		end
-		fn33 = function()
+		fn31 = function()
 			if flag3 then
 				return true
 			end
 			if humanoidRootPart or clone or v12 then
-				fn32()
+				fn30()
 			end
 			local character_ = localPlayer.Character
 			local humanoid = character_ and character_:FindFirstChildOfClass("Humanoid")
@@ -9219,10 +9413,10 @@ do
 			end
 			n9 += 1
 			local v17 = n9
-			fn17()
-			fn28()
-			if not fn29() then
-				fn17()
+			fn16()
+			fn26()
+			if not fn27() then
+				fn16()
 				return false
 			end
 			flag3 = true
@@ -9230,9 +9424,9 @@ do
 			if v17 ~= n9 or not flag3 then
 				return false
 			end
-			fn31()
-			fn23()
-			fn18(RunService.PreSimulation:Connect(function()
+			fn29()
+			fn22()
+			fn17(RunService.PreSimulation:Connect(function()
 				local character_2 = localPlayer.Character
 				local humanoid2 = character_2 and character_2:FindFirstChildOfClass("Humanoid")
 				character_2 = character_2 and character_2.PrimaryPart
@@ -9242,15 +9436,19 @@ do
 				if flag7 and localPlayer:GetAttribute("Stealing") == true then
 					local now = os.clock()
 					if n4 <= now - n13 then
-						fn26(character_2, humanoid2)
+						n13 = now
+						fn24(character_2, humanoid2)
 					end
 					if v16 ~= nil then
-						n6 = fn27(n6, v16, 0.42)
+						n6 = fn25(n6, v16, 0.42)
 					end
 					if createSlider and now >= n14 then
 						n14 = now + 0.1
 						createSlider:Set(math.floor(n6 + 0.5), false)
 					end
+				else
+					v15 = nil
+					v16 = nil
 				end
 				local cframe = CFrame.Angles
 				humanoidRootPart.CFrame = (character_2.CFrame - Vector3.new(0, humanoid2.HipHeight + character_2.Size.Y * 0.5 - 1 + n5, 0)) * cframe(math.rad(n6), 0, 0)
@@ -9258,8 +9456,9 @@ do
 				humanoidRootPart.CanCollide = false
 			end))
 			v14 = nil
-			fn18(RunService.PreAnimation:Connect(function()
+			fn17(RunService.PreAnimation:Connect(function()
 				if not flag3 or not humanoidRootPart or not humanoidRootPart.Parent then
+					v14 = nil
 					return
 				end
 				local position = humanoidRootPart.Position
@@ -9267,18 +9466,20 @@ do
 					local magnitude = (position - v14).Magnitude
 					local now = os.clock()
 					if magnitude > n2 and now - n11 > n3 then
+						n11 = now
 						if flag5 then
 							v.Notify("Lagback detected", "Invisible position was corrected by the server.", 5)
 						end
 						if flag6 then
-							fn34()
+							fn32()
 						end
 					end
 				end
+				v14 = position
 			end))
 			return true
 		end
-		local function fn35(arg, arg2)
+		local function fn33(arg, arg2)
 			n10 += 1
 			local v17 = n10
 			task.spawn(function()
@@ -9291,8 +9492,8 @@ do
 					end
 					local humanoid = arg and arg:FindFirstChildOfClass("Humanoid")
 					local humanoidRootPart2 = arg and arg:FindFirstChild("HumanoidRootPart")
-					if humanoid and fn19(humanoid) and humanoidRootPart2 and humanoidRootPart2.Parent == arg then
-						if fn33() then
+					if humanoid and fn18(humanoid) and humanoidRootPart2 and humanoidRootPart2.Parent == arg then
+						if fn31() then
 							return
 						end
 					end
@@ -9307,13 +9508,13 @@ do
 			Callback = function(arg)
 				flag2 = arg == true
 				if flag2 then
-					fn35(localPlayer.Character, 0.15)
+					fn33(localPlayer.Character, 0.15)
 				else
-					fn32()
+					fn30()
 				end
 			end,
 		})
-		local function fn36()
+		local function fn34()
 			if not flag4 or not v17 then
 				return
 			end
@@ -9325,11 +9526,11 @@ do
 			if flag9 then
 				flag2 = true
 				if not flag3 then
-					fn35(localPlayer.Character, 0.05)
+					fn33(localPlayer.Character, 0.05)
 				end
 			elseif flag2 or flag3 or humanoidRootPart ~= nil or clone ~= nil then
 				flag2 = false
-				fn32()
+				fn30()
 			end
 		end
 		v7:CreateToggle({
@@ -9338,7 +9539,7 @@ do
 			Callback = function(arg)
 				flag4 = arg == true
 				if flag4 then
-					fn36()
+					fn34()
 				end
 			end,
 		})
@@ -9348,7 +9549,7 @@ do
 			Callback = function(arg)
 				flag7 = arg == true
 				n13 = 0
-				fn23()
+				fn22()
 			end,
 		})
 		createSlider = v7.CreateSlider
@@ -9387,6 +9588,10 @@ do
 			Default = false,
 			Callback = function(arg)
 				flag6 = arg == true
+				if not flag6 then
+					n7 += 1
+					flag8 = false
+				end
 			end,
 		})
 		tbl.IsActive = function()
@@ -9413,37 +9618,40 @@ do
 			end
 			local flag9 = flag3 or humanoidRootPart ~= nil or clone ~= nil
 			if flag9 then
-				fn32()
+				fn30()
 			end
 			return flag9
 		end
 		tbl.ResumeIfRequested = function(arg)
 			if flag2 and arg == localPlayer.Character then
-				fn35(arg, 0.05)
+				fn33(arg, 0.05)
 			end
 		end
 		local connection = localPlayer:GetAttributeChangedSignal("Stealing"):Connect(function()
-			fn36()
-			fn23()
+			fn34()
+			fn22()
 		end)
 		local connection2 = localPlayer.CharacterRemoving:Connect(function(character_)
 			if character_ == localPlayer.Character or character_ == v12 then
-				fn32()
+				fn30()
 			end
 		end)
 		local connection3 = localPlayer.CharacterAdded:Connect(function(character_)
 			if v12 and v12 ~= character_ then
-				fn32()
+				fn30()
 			end
 			if flag2 then
-				fn35(character_, 0.35)
+				fn33(character_, 0.35)
 			end
 		end)
 		fn2(function()
-			fn32()
-			fn16(connection)
-			fn16(connection2)
-			fn16(connection3)
+			flag2 = false
+			flag4 = false
+			flag8 = false
+			fn30()
+			fn15(connection)
+			fn15(connection2)
+			fn15(connection3)
 			tbl.SuspendForReset = nil
 			tbl.ResumeIfRequested = nil
 			tbl.IsActive = nil
@@ -9480,7 +9688,7 @@ do
 		local bindableEvent = Instance.new("BindableEvent")
 		bindableEvent.Name = "Cleanup"
 		bindableEvent.Parent = folder
-		local function fn16()
+		local function fn15()
 			for _, v15 in ipairs(tbl4) do
 				if v15.Connected then
 					v15:Disconnect()
@@ -9488,10 +9696,10 @@ do
 			end
 			table.clear(tbl4)
 		end
-		local function fn17()
+		local function fn16()
 			return localPlayer:GetAttribute("ChilliDropBrainrotActive") == true
 		end
-		local function fn18(arg, arg2)
+		local function fn17(arg, arg2)
 			if not flag8 or flag9 then
 				return false
 			end
@@ -9567,29 +9775,32 @@ do
 						end)
 					end
 				end
+				flag9 = false
 			end)
 			return true
 		end
-		local function fn19()
-			return fn18(localPlayer.Character, false)
+		local function fn18()
+			return fn17(localPlayer.Character, false)
 		end
-		local function fn20()
+		local function fn19()
 			if not flag8 or not flag11 or flag12 then
 				return
 			end
+			flag12 = true
 			task.spawn(function()
 				for i_ = 1, 20 do
 					if not (not flag8 or not flag11 or flag9) then
-						if not fn18(localPlayer.Character, false) then
+						if not fn17(localPlayer.Character, false) then
 							task.wait(0.05)
 							continue
 						end
 					end
 					break
 				end
+				flag12 = false
 			end)
 		end
-		local function fn21()
+		local function fn20()
 			if flag13 and v13 and v14 and type(hookfunction) == "function" then
 				pcall(function()
 					hookfunction(v13, v14)
@@ -9599,7 +9810,7 @@ do
 			v13 = nil
 			v14 = nil
 		end
-		local function fn22()
+		local function fn21()
 			if flag13 then
 				return true
 			end
@@ -9612,30 +9823,39 @@ do
 			if not ok or type(result) ~= "function" then
 				return false
 			end
+			v13 = result
 			local v15 = nil
 			local ok2, result2 = pcall(function()
 				return hookfunction(result, function(...)
 					local v16 = table.pack(v15(...))
 					if flag8 and flag11 then
-						task.defer(fn20)
+						task.defer(fn19)
 					end
 					return table.unpack(v16, 1, v16.n)
 				end)
 			end)
 			if not ok2 or type(result2) ~= "function" then
+				v13 = nil
 				return false
 			end
+			v15 = result2
+			v14 = result2
+			flag13 = true
 			return true
 		end
-		local function fn23(arg)
+		local function fn22(arg)
 			flag11 = arg == true
+			flag12 = false
 			if flag11 then
+				if not fn21() then
+					flag11 = false
+				end
 			else
-				fn21()
+				fn20()
 			end
 		end
-		local function fn24(arg)
-			fn16()
+		local function fn23(arg)
+			fn15()
 			if not flag8 or not flag10 or not arg then
 				return
 			end
@@ -9646,7 +9866,7 @@ do
 				end
 				local flag14 = false
 				local flag15 = false
-				local function fn25()
+				local function onDied()
 					local v15 = flag14
 					local v16
 					if flag14 then
@@ -9654,12 +9874,14 @@ do
 					else
 						v16 = flag15
 					end
-					if v16 or flag9 or arg ~= localPlayer.Character or fn17() then
+					if v16 or flag9 or arg ~= localPlayer.Character or fn16() then
 						return
 					end
+					flag15 = true
 					local rescueSerial = tbl2.RescueSerial
 					task.defer(function()
-						if flag14 or flag9 or arg ~= localPlayer.Character or fn17() or not humanoid.Parent then
+						flag15 = false
+						if flag14 or flag9 or arg ~= localPlayer.Character or fn16() or not humanoid.Parent then
 							return
 						end
 						if tbl2.ProtectedHumanoid == humanoid and (humanoid.Health > 0 or tbl2.RescueSerial ~= rescueSerial) then
@@ -9668,26 +9890,26 @@ do
 						if humanoid.Health > 0 then
 							return
 						end
-						flag14 = fn18(arg, true) == true
+						flag14 = fn17(arg, true) == true
 					end)
 				end
 				tbl4[#tbl4 + 1] = humanoid.HealthChanged:Connect(function(health)
 					if health <= 0 then
-						fn25()
+						onDied()
 					end
 				end)
-				tbl4[#tbl4 + 1] = humanoid.Died:Connect(fn25)
+				tbl4[#tbl4 + 1] = humanoid.Died:Connect(onDied)
 			end)
 		end
-		local function fn25(arg)
+		local function fn24(arg)
 			flag10 = arg == true
 			if flag10 then
-				fn24(localPlayer.Character)
+				fn23(localPlayer.Character)
 			else
-				fn16()
+				fn15()
 			end
 		end
-		local function fn26()
+		local function onEvent2()
 			if not flag8 then
 				return
 			end
@@ -9696,24 +9918,25 @@ do
 			flag10 = false
 			flag11 = false
 			flag12 = false
-			fn16()
-			fn21()
+			fn15()
+			fn20()
 			if connection then
 				connection:Disconnect()
 				connection = nil
 			end
 		end
 		connection = localPlayer.CharacterAdded:Connect(function(character_)
+			flag9 = false
 			if flag10 then
-				fn24(character_)
+				fn23(character_)
 			end
 		end)
-		bindableEvent.Event:Connect(fn26)
-		folder.Destroying:Connect(fn26)
-		v8:CreateButton({ Name = "Fast Reset", ButtonText = "Reset", Callback = fn19 })
-		v8:CreateToggle({ Name = "Auto Fast Reset", Default = true, Callback = fn25 })
-		v8:CreateToggle({ Name = "Auto Reset Balloon", Default = false, Callback = fn23 })
-		fn24(localPlayer.Character)
+		bindableEvent.Event:Connect(onEvent2)
+		folder.Destroying:Connect(onEvent2)
+		v8:CreateButton({ Name = "Fast Reset", ButtonText = "Reset", Callback = fn18 })
+		v8:CreateToggle({ Name = "Auto Fast Reset", Default = true, Callback = fn24 })
+		v8:CreateToggle({ Name = "Auto Reset Balloon", Default = false, Callback = fn22 })
+		fn23(localPlayer.Character)
 	end
 	local v13
 	v13 = esp:CreateSection({ Name = "Player ESP", Expanded = false })
@@ -9800,8 +10023,8 @@ do
 		end
 		return nil
 	end
-	local fn16
-	fn16 = function(arg)
+	local fn15
+	fn15 = function(arg)
 		local str = fn8(arg)
 		if str then
 			str = tostring(str.Text or "")
@@ -9810,12 +10033,12 @@ do
 		return str ~= "" and str or "Base"
 	end
 	fn9 = function(arg)
-		local v14 = string.lower(fn16(arg))
+		local v14 = string.lower(fn15(arg))
 		return string.find(v14, string.lower(localPlayer.Name), 1, true) ~= nil or string.find(v14, string.lower(localPlayer.DisplayName), 1, true) ~= nil
 	end
-	local fn17
+	local fn16
 	local n8 = 12
-	fn17 = function(arg)
+	fn16 = function(arg)
 		if not arg then
 			return nil
 		end
@@ -9866,8 +10089,8 @@ do
 		end
 		return Vector3.new(x, huge2 + n8, z)
 	end
-	local fn18
-	fn18 = function(arg)
+	local fn17
+	fn17 = function(arg)
 		return arg and arg:IsA("BasePart") and (arg.Name == "PlotSign" or arg.Name == "MainRoot" or arg.Name == "Spawn")
 	end
 	tbl3 = { YourBaseClear = false, ClearBaseTransparency = 0.8 }
@@ -10132,8 +10355,8 @@ do
 		tbl8[3] = tbl13
 		tbl8[4] = tbl16
 	end
-	local fn19
-	local function fn20(arg)
+	local fn18
+	local function fn19(arg)
 		if type(arg) ~= "string" then
 			return nil
 		end
@@ -10147,8 +10370,8 @@ do
 		end
 		return num * (tbl7[str] or 1)
 	end
-	fn19 = function(arg)
-		local v17 = fn20(arg)
+	fn18 = function(arg)
+		local v17 = fn19(arg)
 		if not v17 then
 			return tbl8[#tbl8]
 		end
@@ -10161,7 +10384,7 @@ do
 	end
 	local screenGui
 	do
-		local function fn21()
+		local function fn20()
 			if type(gethui) == "function" then
 				local ok, result = pcall(gethui)
 				if ok and typeof(result) == "Instance" then
@@ -10170,7 +10393,7 @@ do
 			end
 			return CoreGui
 		end
-		local v17 = fn21()
+		local v17 = fn20()
 		local tbl10 = {}
 		for _, v18 in ipairs({ v17, CoreGui }) do
 			if v18 and not tbl10[v18] then
@@ -10202,7 +10425,7 @@ do
 	bindableEvent = Instance.new("BindableEvent")
 	bindableEvent.Name = "Cleanup"
 	bindableEvent.Parent = screenGui
-	local flag8, tbl10, n13, tbl11, tbl12, n14, fn21, fn22, fn23, fn24
+	local flag8, tbl10, n13, tbl11, tbl12, n14, fn20, fn21, fn22, fn23
 	do
 		local v17 = screenGui
 		flag8 = false
@@ -10219,7 +10442,7 @@ do
 		tbl12 = {}
 		local tbl13 = {}
 		n14 = 0
-		fn21 = function(arg)
+		fn20 = function(arg)
 			for _, v18 in ipairs(arg) do
 				if v18.Connected then
 					v18:Disconnect()
@@ -10227,7 +10450,7 @@ do
 			end
 			table.clear(arg)
 		end
-		fn22 = function(arg)
+		fn21 = function(arg)
 			local nameDisplayHumanoid = arg.NameDisplayHumanoid
 			local nameDisplayDistance = arg.NameDisplayDistance
 			if nameDisplayHumanoid and nameDisplayHumanoid.Parent and nameDisplayDistance ~= nil then
@@ -10238,19 +10461,19 @@ do
 			arg.NameDisplayHumanoid = nil
 			arg.NameDisplayDistance = nil
 		end
-		fn23 = function(arg, nameDisplayHumanoid)
+		fn22 = function(arg, nameDisplayHumanoid)
 			nameDisplayHumanoid = nameDisplayHumanoid and nameDisplayHumanoid:FindFirstChildOfClass("Humanoid")
 			if not nameDisplayHumanoid then
 				return
 			end
 			if arg.NameDisplayHumanoid ~= nameDisplayHumanoid then
-				fn22(arg)
+				fn21(arg)
 				arg.NameDisplayHumanoid = nameDisplayHumanoid
 				arg.NameDisplayDistance = nameDisplayHumanoid.NameDisplayDistance
 			end
 			nameDisplayHumanoid.NameDisplayDistance = 0
 		end
-		local function fn25(arg)
+		local function fn24(arg)
 			local str = tostring(arg or "")
 			if str == "" then
 				return ""
@@ -10260,11 +10483,11 @@ do
 			end
 			return str
 		end
-		local function fn26(arg)
+		local function fn25(arg)
 			if not arg or not arg:IsA("Tool") then
 				return ""
 			end
-			local v18 = fn25(arg.TextureId)
+			local v18 = fn24(arg.TextureId)
 			if v18 ~= "" then
 				return v18
 			end
@@ -10273,16 +10496,16 @@ do
 				if type(attribute) ~= "string" then
 					continue
 				end
-				v18 = fn25(attribute)
+				v18 = fn24(attribute)
 				if v18 ~= "" then
 					return v18
 				end
 			end
 			for _, descendant in ipairs(arg:GetDescendants()) do
 				if descendant:IsA("Decal") or descendant:IsA("Texture") then
-					v18 = fn25(descendant.Texture)
+					v18 = fn24(descendant.Texture)
 				elseif descendant:IsA("ImageLabel") or descendant:IsA("ImageButton") then
-					v18 = fn25(descendant.Image)
+					v18 = fn24(descendant.Image)
 				end
 				if v18 ~= "" then
 					return v18
@@ -10290,10 +10513,10 @@ do
 			end
 			return ""
 		end
-		local function fn27(arg)
+		local function fn26(arg)
 			return arg and arg:FindFirstChildOfClass("Tool") or nil
 		end
-		fn24 = function(arg, arg2)
+		fn23 = function(arg, arg2)
 			for _, v18 in ipairs(tbl5) do
 				local v19 = arg:FindFirstChild(v18)
 				if v19 and v19:IsA("BasePart") then
@@ -10302,7 +10525,7 @@ do
 			end
 			return arg2
 		end
-		local function fn28(arg, arg2)
+		local function fn27(arg, arg2)
 			if arg2 == arg then
 				return Vector3.new(0, 3.1, 0)
 			end
@@ -10312,7 +10535,7 @@ do
 			end
 			return Vector3.new(0, 4.8, 0)
 		end
-		local function fn29(arg, arg2)
+		local function fn28(arg, arg2)
 			for _, descendant in ipairs(arg:GetDescendants()) do
 				if descendant:IsA("Weld") or descendant:IsA("WeldConstraint") then
 					local part0 = descendant.Part0
@@ -10339,7 +10562,7 @@ do
 			end
 			return nil
 		end
-		local function fn30(arg)
+		local function fn29(arg)
 			if type(arg) ~= "string" or not arg:find("/s", 1, true) then
 				return false
 			end
@@ -10350,7 +10573,7 @@ do
 			end
 			return flag9
 		end
-		local function fn31(arg, arg2)
+		local function fn30(arg, arg2)
 			for k, v18 in pairs(arg:GetAttributes()) do
 				if k ~= "__AssetDescendantCount" and arg2:GetAttribute(k) ~= v18 then
 					return false
@@ -10358,9 +10581,9 @@ do
 			end
 			return true
 		end
-		local function fn32(arg)
+		local function fn31(arg)
 			local generation = arg:FindFirstChild("Generation", true)
-			if generation and generation:IsA("TextLabel") and fn30(generation.Text) then
+			if generation and generation:IsA("TextLabel") and fn29(generation.Text) then
 				return generation
 			end
 			local plots = Workspace:FindFirstChild("Plots")
@@ -10375,7 +10598,7 @@ do
 					if child2:IsA("Model") and child2.Name == arg.Name then
 						local position = child2:GetPivot().Position
 						tbl15[#tbl15 + 1] = position
-						if fn31(arg, child2) then
+						if fn30(arg, child2) then
 							tbl14[#tbl14 + 1] = position
 						end
 					end
@@ -10395,7 +10618,7 @@ do
 					local displayName = animalOverhead and animalOverhead:FindFirstChild("DisplayName")
 					local generation2 = animalOverhead and animalOverhead:FindFirstChild("Generation")
 					animalOverhead = animalOverhead and animalOverhead:FindFirstChild("Mutation")
-					if displayName and displayName:IsA("TextLabel") and displayName.Text == arg.Name and generation2 and generation2:IsA("TextLabel") and fn30(generation2.Text) then
+					if displayName and displayName:IsA("TextLabel") and displayName.Text == arg.Name and generation2 and generation2:IsA("TextLabel") and fn29(generation2.Text) then
 						local huge2 = math.huge
 						for _, v19 in ipairs(tbl14) do
 							huge2 = math.min(huge2, (child.Position - v19).Magnitude)
@@ -10415,7 +10638,7 @@ do
 			end
 			return v18
 		end
-		local function fn33(arg)
+		local function fn32(arg)
 			if not arg then
 				return nil
 			end
@@ -10425,7 +10648,7 @@ do
 			end
 			return nil
 		end
-		local function fn34(arg)
+		local function fn33(arg)
 			if not (arg and arg.Parent and arg.Visible) then
 				return nil
 			end
@@ -10451,7 +10674,7 @@ do
 			end
 			return tbl14
 		end
-		local function fn35(arg)
+		local function fn34(arg)
 			if arg:GetAttribute("Stealing") ~= true then
 				return nil
 			end
@@ -10466,7 +10689,7 @@ do
 				if child:IsA("Model") and child ~= character_ and not Players:GetPlayerFromCharacter(child) and child.Name:sub(-6) ~= "_Clone" then
 					local rootPart = child:FindFirstChild("RootPart") or child.PrimaryPart or child:FindFirstChildWhichIsA("BasePart")
 					if rootPart and rootPart:IsA("BasePart") then
-						local v19, v20 = fn29(child, humanoidRootPart2)
+						local v19, v20 = fn28(child, humanoidRootPart2)
 						if v19 and v20 then
 							local v21 = humanoidRootPart2.CFrame:PointToObjectSpace(v19.Position)
 							local magnitude = (v20.Position - humanoidRootPart2.Position).Magnitude
@@ -10484,14 +10707,14 @@ do
 			if not v18 then
 				return nil
 			end
-			local v19 = fn32(v18)
-			return v18.Name, v18, v19 and v19.Text or nil, v19, fn33(v18)
+			local v19 = fn31(v18)
+			return v18.Name, v18, v19 and v19.Text or nil, v19, fn32(v18)
 		end
-		local function fn36()
+		local function fn35()
 			local currentCamera = Workspace.CurrentCamera
 			return math.max(1, math.floor(math.clamp((currentCamera and currentCamera.ViewportSize.Y or 1080) * 0.024, 26, 35) * n13))
 		end
-		local function fn37(text, font3, size)
+		local function fn36(text, font3, size)
 			local getTextBoundsParams = Instance.new("GetTextBoundsParams")
 			getTextBoundsParams.Text = text
 			getTextBoundsParams.Font = font3
@@ -10506,7 +10729,7 @@ do
 			end
 			return (utf8.len(text) or #text) * size * 0.56
 		end
-		local function fn38(arg, color, arg2, arg3)
+		local function fn37(arg, color, arg2, arg3)
 			arg.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
 			arg.Color = color
 			arg.Enabled = true
@@ -10535,8 +10758,8 @@ do
 			textLabel.Parent = parent
 			return textLabel
 		end
-		local function fn39(arg, hasTool)
-			local v18 = fn36()
+		local function fn38(arg, hasTool)
+			local v18 = fn35()
 			local visible = tbl10.Name == true
 			local text = tbl10.Username == true
 			local visible2 = tbl10.Avatar == true
@@ -10551,7 +10774,7 @@ do
 			text = text and targetPlayer.Name or targetPlayer.DisplayName
 			arg.DisplayName.Text = text
 			arg.NameShadow.Text = text
-			local n19 = math.floor(math.clamp(fn37(arg.DisplayName.Text, font2, n17) + 4, n17, 230))
+			local n19 = math.floor(math.clamp(fn36(arg.DisplayName.Text, font2, n17) + 4, n17, 230))
 			local v19 = flag9 and hasTool
 			local n20 = 0
 			local n21 = 0
@@ -10581,11 +10804,11 @@ do
 			local n25 = math.floor(v18 * 0.88)
 			local n26 = -math.max(2, math.floor(v18 * 0.16))
 			local brainrotName = visible3 and arg.BrainrotName or ""
-			local n27 = visible3 and math.floor(math.clamp(fn37(brainrotName, font2, n25) + 6, n25, 320)) or 0
+			local n27 = visible3 and math.floor(math.clamp(fn36(brainrotName, font2, n25) + 6, n25, 320)) or 0
 			local visible5 = visible3 and type(arg.BrainrotGeneration) == "string" and arg.BrainrotGeneration ~= ""
 			local brainrotGeneration = visible5 and arg.BrainrotGeneration or ""
 			local n28 = math.max(2, math.floor(v18 * 0.12))
-			local n29 = visible5 and math.floor(math.clamp(fn37(brainrotGeneration, font2, n25) + 4, n25, 150)) or 0
+			local n29 = visible5 and math.floor(math.clamp(fn36(brainrotGeneration, font2, n25) + 4, n25, 150)) or 0
 			local n30 = n27 + (visible5 and n28 + n29 or 0)
 			local n31 = visible and n22 + n19 * 0.5 or n24 * 0.5
 			local n32 = n31 - n30 * 0.5
@@ -10594,13 +10817,13 @@ do
 			local v20 = math.ceil(n34 - n33)
 			visible4 = visible4 and arg.IsAdmin == true
 			local n35 = math.max(1, math.floor(v18 * 0.6))
-			local n36 = visible4 and math.floor(math.clamp(fn37("Admin Panel", font, n35) + 3, n35, 150)) or 0
+			local n36 = visible4 and math.floor(math.clamp(fn36("Admin Panel", font, n35) + 3, n35, 150)) or 0
 			local n37 = n35 + -math.max(2, math.floor(v18 * 0.2))
 			local brainrotMutation = visible3 and arg.BrainrotMutation or nil
 			local visible6 = brainrotMutation ~= nil
 			local n38 = math.floor(v18 * 0.62)
 			local n39 = -math.max(1, math.floor(v18 * 0.1))
-			local n40 = visible6 and math.floor(math.clamp(fn37(brainrotMutation.Text:gsub("<[^<>]->", ""), font2, n38) + 6, n38, 260)) or 0
+			local n40 = visible6 and math.floor(math.clamp(fn36(brainrotMutation.Text:gsub("<[^<>]->", ""), font2, n38) + 6, n38, 260)) or 0
 			local n41 = visible6 and n38 + n39 or 0
 			local n42 = n31 - n40 * 0.5
 			local n43
@@ -10697,7 +10920,7 @@ do
 				end
 			end
 		end
-		local function fn40(arg, arg2, arg3)
+		local function fn39(arg, arg2, arg3)
 			local v18 = arg3 or arg2
 			local highlight = Instance.new("Highlight")
 			highlight.Name = "PlayerHighlight"
@@ -10715,7 +10938,7 @@ do
 			billboardGui.LightInfluence = 0
 			billboardGui.MaxDistance = 1000
 			billboardGui.Size = UDim2.fromOffset(1, 1)
-			billboardGui.StudsOffsetWorldSpace = fn28(arg2, v18)
+			billboardGui.StudsOffsetWorldSpace = fn27(arg2, v18)
 			billboardGui.Parent = v17
 			local boxHandleAdornment = Instance.new("BoxHandleAdornment")
 			boxHandleAdornment.Name = "NetworkPosition"
@@ -10753,7 +10976,7 @@ do
 			DisplayName.Text = arg.DisplayName
 			DisplayName.TextColor3 = Color3.fromRGB(255, 255, 255)
 			local uiStroke = Instance.new("UIStroke")
-			fn38(uiStroke, Color3.fromRGB(255, 255, 255), 0.044, 1.4)
+			fn37(uiStroke, Color3.fromRGB(255, 255, 255), 0.044, 1.4)
 			uiStroke.Parent = DisplayName
 			local uiGradient = Instance.new("UIGradient")
 			uiGradient.Color = colorSequence
@@ -10768,7 +10991,7 @@ do
 			local BrainrotText = createTextLabel("BrainrotText", frame, 4)
 			BrainrotText.TextColor3 = Color3.fromRGB(255, 255, 255)
 			local uiStroke2 = Instance.new("UIStroke")
-			fn38(uiStroke2, Color3.fromRGB(124, 0, 15), 0.052, 1.7)
+			fn37(uiStroke2, Color3.fromRGB(124, 0, 15), 0.052, 1.7)
 			uiStroke2.Parent = BrainrotText
 			local uiGradient3 = Instance.new("UIGradient")
 			uiGradient3.Color = v16
@@ -10785,7 +11008,7 @@ do
 			MutationText.TextColor3 = Color3.fromRGB(255, 255, 255)
 			MutationText.RichText = true
 			local uiStroke3 = Instance.new("UIStroke")
-			fn38(uiStroke3, Color3.fromRGB(0, 0, 0), 0.05, 1.5)
+			fn37(uiStroke3, Color3.fromRGB(0, 0, 0), 0.05, 1.5)
 			uiStroke3.Transparency = 0.15
 			uiStroke3.Parent = MutationText
 			local uiGradient5 = Instance.new("UIGradient")
@@ -10798,7 +11021,7 @@ do
 			local GenerationText = createTextLabel("GenerationText", frame, 4)
 			GenerationText.TextColor3 = Color3.fromRGB(115, 255, 0)
 			local uiStroke4 = Instance.new("UIStroke")
-			fn38(uiStroke4, Color3.fromRGB(0, 0, 0), 0.05, 1.5)
+			fn37(uiStroke4, Color3.fromRGB(0, 0, 0), 0.05, 1.5)
 			uiStroke4.Transparency = 0.3
 			uiStroke4.Parent = GenerationText
 			local imageLabel2 = Instance.new("ImageLabel")
@@ -10845,7 +11068,7 @@ do
 			AdminText.Text = "Admin Panel"
 			AdminText.TextColor3 = Color3.fromRGB(255, 255, 255)
 			local uiStroke5 = Instance.new("UIStroke")
-			fn38(uiStroke5, Color3.fromRGB(10, 24, 45), 0.02, 1.45)
+			fn37(uiStroke5, Color3.fromRGB(10, 24, 45), 0.02, 1.45)
 			uiStroke5.Transparency = 0.02
 			uiStroke5.Parent = AdminText
 			local uiGradient6 = Instance.new("UIGradient")
@@ -10892,10 +11115,10 @@ do
 				IsAdmin = false,
 				HasTool = false,
 			}
-			fn39(tbl15, false)
+			fn38(tbl15, false)
 			return tbl15
 		end
-		local function fn41(arg)
+		local function fn40(arg)
 			local tag = arg.Tag
 			local character_ = arg.Character
 			if not tag or not character_ then
@@ -10913,41 +11136,41 @@ do
 			tag.NetworkTracker.Visible = visible
 			return true
 		end
-		local function fn42(arg)
+		local function fn41(arg)
 			if arg:GetAttribute("AdminCommands") == true then
 				return true
 			end
 			local attribute = arg:GetAttribute("Role")
 			return type(attribute) == "string" and string.find(string.lower(attribute), "admin", 1, true) ~= nil
 		end
-		local function fn43(arg, arg2)
+		local function fn42(arg, arg2)
 			if not arg.Tag then
 				return
 			end
-			arg.Tag.IsAdmin = fn42(arg2)
-			fn39(arg.Tag, arg.Tag.HasTool == true)
+			arg.Tag.IsAdmin = fn41(arg2)
+			fn38(arg.Tag, arg.Tag.HasTool == true)
 		end
-		local function fn44(arg)
+		local function fn43(arg)
 			if not arg.Tag or not arg.Character then
 				return
 			end
-			local v18 = fn26(fn27(arg.Character))
+			local v18 = fn25(fn26(arg.Character))
 			local visible = v18 ~= ""
 			arg.Tag.ToolIcon.Image = v18
 			arg.Tag.ToolIcon.Visible = visible
 			arg.Tag.ToolShadow.Image = v18
 			arg.Tag.ToolShadow.Visible = visible
-			fn39(arg.Tag, visible)
+			fn38(arg.Tag, visible)
 		end
-		local function fn45(arg)
+		local function fn44(arg)
 			if not arg.Tag then
 				return
 			end
 			arg.Tag.BrainrotName = arg.BrainrotName
 			arg.Tag.BrainrotGeneration = arg.BrainrotGeneration
-			arg.Tag.BrainrotMutation = fn34(arg.BrainrotMutationLabel)
-			fn39(arg.Tag, arg.Tag.HasTool == true)
-			local v18 = fn19(arg.BrainrotGeneration)
+			arg.Tag.BrainrotMutation = fn33(arg.BrainrotMutationLabel)
+			fn38(arg.Tag, arg.Tag.HasTool == true)
+			local v18 = fn18(arg.BrainrotGeneration)
 			if arg.Tag.BrainrotGradient then
 				arg.Tag.BrainrotGradient.Color = v18.Text
 			end
@@ -10973,7 +11196,7 @@ do
 				arg.BrainrotHighlight.OutlineColor = v18.Outline
 			end
 		end
-		local function fn46(arg)
+		local function fn45(arg)
 			if arg.BrainrotGenerationConnection then
 				arg.BrainrotGenerationConnection:Disconnect()
 				arg.BrainrotGenerationConnection = nil
@@ -10986,31 +11209,31 @@ do
 			arg.BrainrotMutationConnections = nil
 			arg.BrainrotMutationLabel = nil
 		end
-		local function fn47(arg, brainrotMutationLabel, arg2)
+		local function fn46(arg, brainrotMutationLabel, arg2)
 			if not brainrotMutationLabel then
 				return
 			end
 			arg.BrainrotMutationLabel = brainrotMutationLabel
 			local brainrotMutationConnections = {}
-			local function fn48()
+			local function fn47()
 				if arg.BrainrotModel == arg2 then
-					fn45(arg)
+					fn44(arg)
 				end
 			end
-			brainrotMutationConnections[#brainrotMutationConnections + 1] = brainrotMutationLabel:GetPropertyChangedSignal("Text"):Connect(fn48)
-			brainrotMutationConnections[#brainrotMutationConnections + 1] = brainrotMutationLabel:GetPropertyChangedSignal("Visible"):Connect(fn48)
-			brainrotMutationConnections[#brainrotMutationConnections + 1] = brainrotMutationLabel:GetPropertyChangedSignal("TextColor3"):Connect(fn48)
+			brainrotMutationConnections[#brainrotMutationConnections + 1] = brainrotMutationLabel:GetPropertyChangedSignal("Text"):Connect(fn47)
+			brainrotMutationConnections[#brainrotMutationConnections + 1] = brainrotMutationLabel:GetPropertyChangedSignal("Visible"):Connect(fn47)
+			brainrotMutationConnections[#brainrotMutationConnections + 1] = brainrotMutationLabel:GetPropertyChangedSignal("TextColor3"):Connect(fn47)
 			arg.BrainrotMutationConnections = brainrotMutationConnections
 		end
-		local function fn48(arg, arg2)
+		local function fn47(arg, arg2)
 			arg.StealingVersion = arg.StealingVersion + 1
 			local stealingVersion = arg.StealingVersion
 			if arg2:GetAttribute("Stealing") ~= true then
-				fn46(arg)
+				fn45(arg)
 				arg.BrainrotName = nil
 				arg.BrainrotGeneration = nil
 				arg.BrainrotModel = nil
-				fn45(arg)
+				fn44(arg)
 				return
 			end
 			task.spawn(function()
@@ -11018,22 +11241,22 @@ do
 					if not flag8 or arg.StealingVersion ~= stealingVersion or tbl11[arg2] ~= arg then
 						return
 					end
-					local v18, v19, v20, v21, v22 = fn35(arg2)
+					local v18, v19, v20, v21, v22 = fn34(arg2)
 					if v18 then
-						fn46(arg)
+						fn45(arg)
 						arg.BrainrotName = v18
 						arg.BrainrotModel = v19
 						arg.BrainrotGeneration = v20
-						fn47(arg, v22, v19)
+						fn46(arg, v22, v19)
 						if v21 then
 							arg.BrainrotGenerationConnection = v21:GetPropertyChangedSignal("Text"):Connect(function()
 								if arg.BrainrotModel == v19 then
 									arg.BrainrotGeneration = v21.Text
-									fn45(arg)
+									fn44(arg)
 								end
 							end)
 						end
-						fn45(arg)
+						fn44(arg)
 						return
 					end
 					if i_ < 7 then
@@ -11041,15 +11264,15 @@ do
 					end
 				end
 				if arg.StealingVersion == stealingVersion then
-					fn46(arg)
+					fn45(arg)
 					arg.BrainrotName = nil
 					arg.BrainrotGeneration = nil
 					arg.BrainrotModel = nil
-					fn45(arg)
+					fn44(arg)
 				end
 			end)
 		end
-		local function fn49(arg, arg2, arg3)
+		local function fn48(arg, arg2, arg3)
 			local image = tbl13[arg2.UserId]
 			if image == nil then
 				local ok
@@ -11064,13 +11287,13 @@ do
 			end
 		end
 		local flag9 = false
-		local function fn50(arg)
+		local function fn49(arg)
 			if arg:IsA("BasePart") then
 				return arg.Name ~= "HumanoidRootPart"
 			end
 			return arg:IsA("Decal") or arg:IsA("Texture")
 		end
-		local function fn51(arg, arg2)
+		local function fn50(arg, arg2)
 			if flag9 or not arg2.Parent then
 				return
 			end
@@ -11084,14 +11307,16 @@ do
 				return
 			end
 			arg.RevealHidden[arg2] = transparency2
+			flag9 = true
 			pcall(function()
 				arg2.Transparency = transparency
 				if arg2:IsA("BasePart") then
 					arg2.LocalTransparencyModifier = 0
 				end
 			end)
+			flag9 = false
 		end
-		local function fn52(arg, arg2)
+		local function fn51(arg, arg2)
 			if arg.RevealBound[arg2] then
 				return
 			end
@@ -11106,25 +11331,26 @@ do
 			end
 			arg.RevealConnections[#arg.RevealConnections + 1] = arg2:GetPropertyChangedSignal("Transparency"):Connect(function()
 				if flag8 then
-					fn51(arg, arg2)
+					fn50(arg, arg2)
 				end
 			end)
-			fn51(arg, arg2)
+			fn50(arg, arg2)
 		end
-		local function fn53(arg, arg2)
+		local function fn52(arg, arg2)
 			for _, descendant in ipairs(arg2:GetDescendants()) do
-				if fn50(descendant) then
-					fn52(arg, descendant)
+				if fn49(descendant) then
+					fn51(arg, descendant)
 				end
 			end
 			arg.RevealConnections[#arg.RevealConnections + 1] = arg2.DescendantAdded:Connect(function(descendant)
-				if flag8 and fn50(descendant) then
-					fn52(arg, descendant)
+				if flag8 and fn49(descendant) then
+					fn51(arg, descendant)
 				end
 			end)
 		end
-		local function fn54(arg)
-			fn21(arg.RevealConnections)
+		local function fn53(arg)
+			fn20(arg.RevealConnections)
+			flag9 = true
 			for k, v18 in pairs(arg.RevealHidden) do
 				if k.Parent then
 					pcall(function()
@@ -11132,15 +11358,16 @@ do
 					end)
 				end
 			end
+			flag9 = false
 			table.clear(arg.RevealHidden)
 			table.clear(arg.RevealOriginals)
 			table.clear(arg.RevealBound)
 		end
-		local function fn55(arg)
-			fn21(arg.CharacterConnections)
-			fn22(arg)
-			fn54(arg)
-			fn46(arg)
+		local function fn54(arg)
+			fn20(arg.CharacterConnections)
+			fn21(arg)
+			fn53(arg)
+			fn45(arg)
 			if arg.BrainrotHighlight then
 				arg.BrainrotHighlight:Destroy()
 				arg.BrainrotHighlight = nil
@@ -11160,9 +11387,9 @@ do
 			arg.Character = nil
 			arg.BindingCharacter = nil
 		end
-		local fn56 = nil
-		fn56 = function(arg, arg2, character_)
-			fn55(arg)
+		local fn55 = nil
+		fn55 = function(arg, arg2, character_)
+			fn54(arg)
 			arg.Version = arg.Version + 1
 			local version = arg.Version
 			if not flag8 or not character_ then
@@ -11170,25 +11397,25 @@ do
 			end
 			arg.Character = character_
 			arg.BindingCharacter = character_
-			fn23(arg, character_)
-			fn53(arg, character_)
-			local function fn57()
+			fn22(arg, character_)
+			fn52(arg, character_)
+			local function fn56()
 				task.defer(function()
 					if flag8 and arg.Version == version then
-						fn44(arg)
+						fn43(arg)
 					end
 				end)
 			end
 			arg.CharacterConnections[#arg.CharacterConnections + 1] = character_.ChildAdded:Connect(function(child)
 				if child:IsA("Tool") then
-					fn57()
+					fn56()
 				elseif child:IsA("Humanoid") then
-					fn23(arg, character_)
+					fn22(arg, character_)
 				end
 			end)
 			arg.CharacterConnections[#arg.CharacterConnections + 1] = character_.ChildRemoved:Connect(function(child)
 				if child:IsA("Tool") then
-					fn57()
+					fn56()
 				end
 			end)
 			arg.CharacterConnections[#arg.CharacterConnections + 1] = character_.AncestryChanged:Connect(function()
@@ -11199,14 +11426,14 @@ do
 					if not arg.Tag then
 						task.defer(function()
 							if flag8 and arg.Version == version then
-								fn56(arg, arg2, character_)
+								fn55(arg, arg2, character_)
 							end
 						end)
 					end
 					return
 				end
 				arg.Version = arg.Version + 1
-				fn55(arg)
+				fn54(arg)
 			end)
 			task.spawn(function()
 				local head = character_:FindFirstChild("Head") or character_:WaitForChild("Head", 5)
@@ -11216,43 +11443,43 @@ do
 					end
 					return
 				end
-				local v18 = fn24(character_, head)
-				arg.Tag = fn40(arg2, head, v18)
-				fn41(arg)
+				local v18 = fn23(character_, head)
+				arg.Tag = fn39(arg2, head, v18)
+				fn40(arg)
 				arg.BindingCharacter = nil
 				arg.CharacterConnections[#arg.CharacterConnections + 1] = head.AncestryChanged:Connect(function()
 					if not flag8 or arg.Version ~= version or head:IsDescendantOf(character_) then
 						return
 					end
 					arg.Version = arg.Version + 1
-					fn55(arg)
+					fn54(arg)
 					local character_2 = arg2.Character
 					if character_2 and character_2:IsDescendantOf(Workspace) then
 						task.defer(function()
 							if flag8 and tbl11[arg2] == arg then
-								fn56(arg, arg2, character_2)
+								fn55(arg, arg2, character_2)
 							end
 						end)
 					end
 				end)
-				fn43(arg, arg2)
-				fn44(arg)
-				fn48(arg, arg2)
-				fn49(arg, arg2, version)
+				fn42(arg, arg2)
+				fn43(arg)
+				fn47(arg, arg2)
+				fn48(arg, arg2, version)
 			end)
 		end
-		local function fn57(player)
+		local function onPlayerRemoving(player)
 			local v18 = tbl11[player]
 			if not v18 then
 				return
 			end
 			v18.Version = v18.Version + 1
 			v18.StealingVersion = v18.StealingVersion + 1
-			fn55(v18)
-			fn21(v18.PlayerConnections)
+			fn54(v18)
+			fn20(v18.PlayerConnections)
 			tbl11[player] = nil
 		end
-		local function fn58(player)
+		local function onPlayerAdded(player)
 			if player == localPlayer or tbl11[player] then
 				return
 			end
@@ -11280,17 +11507,17 @@ do
 			for _, v18 in ipairs({ "AdminCommands", "Role" }) do
 				tbl14.PlayerConnections[#tbl14.PlayerConnections + 1] = player:GetAttributeChangedSignal(v18):Connect(function()
 					if flag8 and tbl11[player] == tbl14 then
-						fn43(tbl14, player)
+						fn42(tbl14, player)
 					end
 				end)
 			end
 			tbl14.PlayerConnections[#tbl14.PlayerConnections + 1] = player.CharacterAdded:Connect(function(character_)
-				fn56(tbl14, player, character_)
+				fn55(tbl14, player, character_)
 			end)
 			tbl14.PlayerConnections[#tbl14.PlayerConnections + 1] = player.CharacterRemoving:Connect(function(character_)
 				if tbl14.Character == character_ then
 					tbl14.Version = tbl14.Version + 1
-					fn55(tbl14)
+					fn54(tbl14)
 				end
 			end)
 			tbl14.PlayerConnections[#tbl14.PlayerConnections + 1] = player:GetPropertyChangedSignal("Character"):Connect(function()
@@ -11300,21 +11527,21 @@ do
 					end
 					local character_ = player.Character
 					if character_ ~= tbl14.Character then
-						fn56(tbl14, player, character_)
+						fn55(tbl14, player, character_)
 					elseif tbl14.Tag then
 						local adornee = tbl14.Tag.Billboard.Adornee
 						if not adornee or not adornee:IsDescendantOf(Workspace) then
-							fn56(tbl14, player, character_)
+							fn55(tbl14, player, character_)
 						end
 					end
 				end)
 			end)
 			tbl14.PlayerConnections[#tbl14.PlayerConnections + 1] = player:GetAttributeChangedSignal("Stealing"):Connect(function()
-				fn48(tbl14, player)
+				fn47(tbl14, player)
 			end)
-			fn56(tbl14, player, player.Character)
+			fn55(tbl14, player, player.Character)
 		end
-		local function fn59()
+		local function fn56()
 			for k, v18 in pairs(tbl11) do
 				local character_ = k.Character
 				if character_ and character_:IsDescendantOf(Workspace) then
@@ -11322,75 +11549,75 @@ do
 					local billboard = tag and tag.Billboard
 					tag = tag and tag.PlayerHighlight
 					local adornee = billboard and billboard.Adornee
-					local parent = billboard and billboard.Parent and adornee and adornee:IsDescendantOf(character_) and tag and tag.Parent and fn41(v18)
+					local parent = billboard and billboard.Parent and adornee and adornee:IsDescendantOf(character_) and tag and tag.Parent and fn40(v18)
 					if (v18.Character ~= character_ or not parent) and v18.BindingCharacter ~= character_ then
-						fn56(v18, k, character_)
+						fn55(v18, k, character_)
 					end
 				elseif v18.Character then
 					v18.Version = v18.Version + 1
-					fn55(v18)
+					fn54(v18)
 				end
 			end
 		end
-		local function fn60()
+		local function onEvent2()
 			flag8 = false
 			n14 += 1
-			fn21(tbl12)
+			fn20(tbl12)
 			local tbl14 = {}
 			for k in pairs(tbl11) do
 				tbl14[#tbl14 + 1] = k
 			end
 			for _, v18 in ipairs(tbl14) do
-				fn57(v18)
+				onPlayerRemoving(v18)
 			end
 		end
-		local function fn61()
+		local function fn57()
 			for _, v18 in pairs(tbl11) do
 				if v18.Tag and v18.Tag.Billboard.Parent then
-					fn39(v18.Tag, v18.Tag.HasTool == true)
+					fn38(v18.Tag, v18.Tag.HasTool == true)
 				end
 			end
 		end
-		local function fn62()
+		local function fn58()
 			for _, v18 in pairs(tbl11) do
 				if v18.Tag and v18.Tag.Billboard.Parent then
+					fn43(v18)
 					fn44(v18)
-					fn45(v18)
 				end
 			end
 		end
-		local function fn63()
-			fn60()
+		local function fn59()
+			onEvent2()
 			flag8 = true
 			local v18 = n14
-			tbl12[#tbl12 + 1] = Players.PlayerAdded:Connect(fn58)
-			tbl12[#tbl12 + 1] = Players.PlayerRemoving:Connect(fn57)
+			tbl12[#tbl12 + 1] = Players.PlayerAdded:Connect(onPlayerAdded)
+			tbl12[#tbl12 + 1] = Players.PlayerRemoving:Connect(onPlayerRemoving)
 			local currentCamera = Workspace.CurrentCamera
 			if currentCamera then
-				tbl12[#tbl12 + 1] = currentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fn61)
+				tbl12[#tbl12 + 1] = currentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fn57)
 			end
 			for _, player in ipairs(Players:GetPlayers()) do
-				fn58(player)
+				onPlayerAdded(player)
 			end
 			task.spawn(function()
 				while flag8 and n14 == v18 do
 					task.wait(0.2)
 					if flag8 and n14 == v18 then
-						fn59()
+						fn56()
 					end
 				end
 			end)
 		end
-		bindableEvent.Event:Connect(fn60)
-		screenGui.Destroying:Connect(fn60)
+		bindableEvent.Event:Connect(onEvent2)
+		screenGui.Destroying:Connect(onEvent2)
 		v13:CreateToggle({
 			Name = "Player ESP",
 			Default = true,
 			Callback = function(arg)
 				if arg then
-					fn63()
+					fn59()
 				else
-					fn60()
+					onEvent2()
 				end
 			end,
 		})
@@ -11417,7 +11644,8 @@ do
 						end
 					end
 				end
-				fn62()
+				tbl10 = tbl14
+				fn58()
 			end,
 		})
 		v13:CreateSlider({
@@ -11430,7 +11658,7 @@ do
 			Unit = "%",
 			Callback = function(arg)
 				n13 = math.clamp((tonumber(arg) or 100) / 100, 0.5, 2)
-				fn61()
+				fn57()
 			end,
 		})
 	end
@@ -11455,20 +11683,20 @@ do
 			table.move(values, 1, values.n, 3, tbl15)
 		end
 		local v21 = colorSequence2(tbl15)
-		local function fn25()
+		local function fn24()
 			local currentCamera = Workspace.CurrentCamera
 			local n15 = math.floor(math.clamp((currentCamera and currentCamera.ViewportSize.Y or 1080) * 0.064, 52, 76))
 			return math.floor(n15 * 2.8), n15
 		end
-		local function fn26(arg)
+		local function fn25(arg)
 			if not arg.Tag or not arg.Tag.Gui or not arg.Tag.Gui.Parent then
 				return
 			end
-			local v22, v23 = fn25()
+			local v22, v23 = fn24()
 			arg.Tag.Gui.Size = UDim2.fromOffset(math.floor(v22 * n + 0.5), math.floor(v23 * n + 0.5))
 		end
 		local function createPart(arg)
-			local v22 = fn17(arg)
+			local v22 = fn16(arg)
 			if not v22 then
 				return nil
 			end
@@ -11486,7 +11714,7 @@ do
 			part.Parent = folder
 			return part
 		end
-		local function fn27(arg)
+		local function fn26(arg)
 			local v22 = createPart(arg)
 			if not v22 then
 				return nil
@@ -11567,7 +11795,7 @@ do
 				StatusMode = nil,
 			}
 		end
-		local function fn28(arg, arg2, arg3, textColor3)
+		local function fn27(arg, arg2, arg3, textColor3)
 			if arg3 and arg3:IsA("TextLabel") then
 				arg.FontFace = arg3.FontFace
 				arg.TextColor3 = arg3.TextColor3
@@ -11579,7 +11807,7 @@ do
 			arg2.Color = arg.TextStrokeColor3
 			arg2.Transparency = math.clamp(arg.TextStrokeTransparency * 0.35, 0, 0.35)
 		end
-		local function fn29(arg)
+		local function fn28(arg)
 			local str = tostring(arg or "")
 			local n15 = tonumber(str:match("(%d+)%s*[mM]")) or 0
 			local num = tonumber(str:match("(%d+)%s*[sS]"))
@@ -11588,7 +11816,7 @@ do
 			end
 			return n15 * 60 + (num or 0)
 		end
-		local function fn30(arg)
+		local function fn29(arg)
 			if not flag9 or not arg.Tag then
 				return
 			end
@@ -11597,7 +11825,7 @@ do
 				arg.Tag.Gui.Enabled = false
 				return
 			end
-			local v22 = fn17(arg.Base)
+			local v22 = fn16(arg.Base)
 			if v22 and anchor.Position ~= v22 then
 				anchor.Position = v22
 			end
@@ -11619,7 +11847,7 @@ do
 					end
 					if timerLabel.Visible or locked and locked:IsA("GuiObject") and locked.Visible then
 						local str = tostring(timerLabel.Text or "")
-						local v27 = fn29(str)
+						local v27 = fn28(str)
 						flag10 = true
 						local flag11 = true
 						if not (n15 < v27) then
@@ -11632,7 +11860,7 @@ do
 					end
 				end
 			end
-			arg.Tag.Gui.Enabled = not string.find(string.lower(fn16(arg.Base)), "empty base", 1, true)
+			arg.Tag.Gui.Enabled = not string.find(string.lower(fn15(arg.Base)), "empty base", 1, true)
 			if not arg.Tag.Gui.Enabled then
 				return
 			end
@@ -11645,11 +11873,11 @@ do
 				if arg.Tag.StatusMode ~= "Locked" or arg.Tag.StatusStyleSource ~= v23 then
 					arg.Tag.StatusMode = "Locked"
 					arg.Tag.StatusStyleSource = v23
-					fn28(arg.Tag.Status, arg.Tag.StatusStroke, v23, color)
+					fn27(arg.Tag.Status, arg.Tag.StatusStroke, v23, color)
 				end
 				if arg.Tag.TimerStyleSource ~= v26 then
 					arg.Tag.TimerStyleSource = v26
-					fn28(arg.Tag.Timer, arg.Tag.TimerStroke, v26, Color3.fromRGB(255, 255, 255))
+					fn27(arg.Tag.Timer, arg.Tag.TimerStroke, v26, Color3.fromRGB(255, 255, 255))
 				end
 			else
 				arg.Tag.Status.Position = UDim2.fromScale(0.08, 0.15)
@@ -11661,12 +11889,12 @@ do
 				if arg.Tag.StatusMode ~= "Open" or arg.Tag.StatusStyleSource ~= v24 then
 					arg.Tag.StatusMode = "Open"
 					arg.Tag.StatusStyleSource = v24
-					fn28(arg.Tag.Status, arg.Tag.StatusStroke, v24, color2)
+					fn27(arg.Tag.Status, arg.Tag.StatusStroke, v24, color2)
 					arg.Tag.Status.TextColor3 = color2
 				end
 			end
 		end
-		local function fn31(arg)
+		local function fn30(arg)
 			fn6(arg.TimerConnections)
 			table.clear(arg.TimerLabels)
 			if not arg.Base.Parent then
@@ -11676,22 +11904,22 @@ do
 				if descendant:IsA("TextLabel") and descendant.Name == "RemainingTime" then
 					arg.TimerLabels[#arg.TimerLabels + 1] = descendant
 					arg.TimerConnections[#arg.TimerConnections + 1] = descendant:GetPropertyChangedSignal("Text"):Connect(function()
-						fn30(arg)
+						fn29(arg)
 					end)
 					arg.TimerConnections[#arg.TimerConnections + 1] = descendant:GetPropertyChangedSignal("Visible"):Connect(function()
-						fn30(arg)
+						fn29(arg)
 					end)
 					local locked = descendant.Parent and descendant.Parent:FindFirstChild("Locked")
 					if locked and locked:IsA("GuiObject") then
 						arg.TimerConnections[#arg.TimerConnections + 1] = locked:GetPropertyChangedSignal("Visible"):Connect(function()
-							fn30(arg)
+							fn29(arg)
 						end)
 					end
 				end
 			end
-			fn30(arg)
+			fn29(arg)
 		end
-		local function fn32(child)
+		local function onChildRemoved(child)
 			local v22 = tbl13[child]
 			if not v22 then
 				return
@@ -11706,11 +11934,11 @@ do
 			end
 			tbl13[child] = nil
 		end
-		local function fn33(child)
+		local function onChildAdded(child)
 			if not flag9 or not child:IsA("Model") or tbl13[child] then
 				return
 			end
-			local v22 = fn27(child)
+			local v22 = fn26(child)
 			if not v22 then
 				return
 			end
@@ -11723,9 +11951,9 @@ do
 				RefreshPending = false,
 			}
 			tbl13[child] = tbl16
-			fn26(tbl16)
-			local function fn34(descendant)
-				if descendant and descendant.Name ~= "RemainingTime" and descendant.Name ~= "Locked" and not fn18(descendant) then
+			fn25(tbl16)
+			local function onDescendantAdded(descendant)
+				if descendant and descendant.Name ~= "RemainingTime" and descendant.Name ~= "Locked" and not fn17(descendant) then
 					return
 				end
 				if tbl16.RefreshPending then
@@ -11735,59 +11963,63 @@ do
 				task.defer(function()
 					tbl16.RefreshPending = false
 					if flag9 and tbl13[child] == tbl16 then
-						fn31(tbl16)
+						fn30(tbl16)
 					end
 				end)
 			end
-			tbl16.Connections[#tbl16.Connections + 1] = child.DescendantAdded:Connect(fn34)
-			tbl16.Connections[#tbl16.Connections + 1] = child.DescendantRemoving:Connect(fn34)
+			tbl16.Connections[#tbl16.Connections + 1] = child.DescendantAdded:Connect(onDescendantAdded)
+			tbl16.Connections[#tbl16.Connections + 1] = child.DescendantRemoving:Connect(onDescendantAdded)
 			tbl16.Connections[#tbl16.Connections + 1] = child.Destroying:Connect(function()
-				fn32(child)
+				onChildRemoved(child)
 			end)
 			local v23 = fn8(child)
 			if v23 then
 				tbl16.Connections[#tbl16.Connections + 1] = v23:GetPropertyChangedSignal("Text"):Connect(function()
-					fn30(tbl16)
+					fn29(tbl16)
 				end)
 			end
-			fn31(tbl16)
+			fn30(tbl16)
 		end
 		fn13 = function()
 			for _, v22 in pairs(tbl13) do
-				fn26(v22)
+				fn25(v22)
 			end
 		end
-		fn14 = function()
+		onEvent = function()
+			flag9 = false
 			fn6(tbl14)
 			local tbl16 = {}
 			for k in pairs(tbl13) do
 				tbl16[#tbl16 + 1] = k
 			end
 			for _, v22 in ipairs(tbl16) do
-				fn32(v22)
+				onChildRemoved(v22)
 			end
 			if folder then
 				folder:Destroy()
+				folder = nil
 			end
+			v18 = nil
 		end
-		local function fn34(arg)
-			tbl14[#tbl14 + 1] = arg.ChildAdded:Connect(fn33)
-			tbl14[#tbl14 + 1] = arg.ChildRemoved:Connect(fn32)
+		local function fn31(arg)
+			v18 = arg
+			tbl14[#tbl14 + 1] = arg.ChildAdded:Connect(onChildAdded)
+			tbl14[#tbl14 + 1] = arg.ChildRemoved:Connect(onChildRemoved)
 			tbl14[#tbl14 + 1] = arg.DescendantAdded:Connect(function(descendant)
-				if not fn18(descendant) then
+				if not fn17(descendant) then
 					return
 				end
 				local parent = descendant.Parent
 				if parent and parent.Parent == arg then
-					fn33(parent)
+					onChildAdded(parent)
 				end
 			end)
 			for _, child in ipairs(arg:GetChildren()) do
-				fn33(child)
+				onChildAdded(child)
 			end
 		end
-		fn15 = function()
-			fn14()
+		fn14 = function()
+			onEvent()
 			flag9 = true
 			folder = Instance.new("Folder")
 			folder.Name = fn()
@@ -11800,31 +12032,31 @@ do
 			tbl14[#tbl14 + 1] = Workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(fn13)
 			local plots = Workspace:FindFirstChild("Plots")
 			if plots then
-				fn34(plots)
+				fn31(plots)
 			else
 				tbl14[#tbl14 + 1] = Workspace.ChildAdded:Connect(function(child)
 					if flag9 and child.Name == "Plots" then
-						fn34(child)
+						fn31(child)
 					end
 				end)
 			end
 		end
-		v17.Event:Connect(fn14)
-		chilliBaseLockTimerRuntime.Destroying:Connect(fn14)
+		v17.Event:Connect(onEvent)
+		chilliBaseLockTimerRuntime.Destroying:Connect(onEvent)
 	end
 end
 local chilliBrainrotESPRuntime, v12, tbl4, flag2, tbl5, tbl6, n2, flag3, flag4, n3
-local tbl7, tbl8, fn16, fn17, fn18, fn19, fn20, fn21, fn22, fn23
-local attachment, v13, v14, fn24, fn25, fn26, fn27, n4, fn28, fn29
+local tbl7, tbl8, fn15, fn16, fn17, fn18, fn19, fn20, fn21, fn22
+local attachment, v13, v14, fn23, fn24, fn25, fn26, n4, fn27, fn28
 do
 	local v15 = v11:CreateToggle({
 		Name = "Timer ESP",
 		Default = true,
 		Callback = function(arg)
 			if arg then
-				fn15()
-			else
 				fn14()
+			else
+				onEvent()
 			end
 		end,
 	})
@@ -11894,7 +12126,7 @@ do
 		tbl10 = {}
 		tbl11 = {}
 		local connection = nil
-		local function fn30(arg, arg2)
+		local function fn29(arg, arg2)
 			local v21 = obj2[arg]
 			if v21 ~= nil then
 				return v21
@@ -11912,7 +12144,7 @@ do
 			end
 			return flag10
 		end
-		local function fn31(arg, arg2)
+		local function fn30(arg, arg2)
 			if not arg:IsA("BasePart") or arg.Transparency >= 1 then
 				return false
 			end
@@ -11925,15 +12157,15 @@ do
 				end
 			end
 			while arg and arg ~= arg2 do
-				if arg:IsA("Model") and fn30(arg, arg2) then
+				if arg:IsA("Model") and fn29(arg, arg2) then
 					return false
 				end
 				arg = arg.Parent
 			end
 			return arg == arg2
 		end
-		local function fn32(arg, arg2)
-			if tbl14[arg] ~= nil or not fn31(arg, arg2) or #tbl13 == 0 then
+		local function fn31(arg, arg2)
+			if tbl14[arg] ~= nil or not fn30(arg, arg2) or #tbl13 == 0 then
 				return
 			end
 			n6 += 1
@@ -11942,7 +12174,7 @@ do
 			tbl14[arg] = color2
 			arg.Color = color2:Lerp(v21, 0.78)
 		end
-		local function fn33()
+		local function fn32()
 			for k, v21 in pairs(tbl14) do
 				if k.Parent then
 					pcall(function()
@@ -11956,18 +12188,18 @@ do
 			n6 = 0
 			flag9 = false
 		end
-		local function fn34(arg)
-			fn33()
+		local function fn33(arg)
+			fn32()
 			if not arg or not arg.Parent then
 				return
 			end
 			tbl13 = fn12("Phantom")
 			for _, descendant in ipairs(arg:GetDescendants()) do
-				fn32(descendant, arg)
+				fn31(descendant, arg)
 			end
 			flag9 = true
 		end
-		local function fn35(arg)
+		local function fn34(arg)
 			for _, descendant in ipairs(arg:GetDescendants()) do
 				local isTextLabel = descendant:IsA("TextLabel")
 				if isTextLabel then
@@ -11986,7 +12218,7 @@ do
 			local cashPad = arg:FindFirstChild("CashPad") or arg:FindFirstChild("Cash")
 			return cashPad and cashPad:FindFirstChildWhichIsA("BasePart", true) or nil
 		end
-		local function fn36(arg, arg2)
+		local function fn35(arg, arg2)
 			while arg and arg ~= arg2 do
 				local str = string.lower(arg.Name):gsub("[^%w]", "")
 				local flag10 = str == "cashpad" or str == "cash" or string.find(str, "collect", 1, true)
@@ -12003,7 +12235,7 @@ do
 			end
 			return false
 		end
-		local function fn37()
+		local function fn36()
 			if attachment2 then
 				attachment2:Destroy()
 			end
@@ -12017,7 +12249,7 @@ do
 			v19 = nil
 			v20 = nil
 		end
-		local function fn38(arg)
+		local function fn37(arg)
 			local v21 = v18
 			if not v21 then
 				return nil
@@ -12032,15 +12264,15 @@ do
 			if not tbl9.Dirty and arg < tbl9.NextLookup then
 				return nil
 			end
-			local v22 = fn35(v21)
+			local v22 = fn34(v21)
 			tbl9.Part = v22
 			tbl9.Base = v21
 			tbl9.Dirty = false
 			tbl9.NextLookup = arg + n5
 			return v22
 		end
-		local function fn39(parent, parent2)
-			fn37()
+		local function fn38(parent, parent2)
+			fn36()
 			attachment2 = Instance.new("Attachment")
 			attachment2.Name = fn()
 			attachment2.Archivable = false
@@ -12100,18 +12332,18 @@ do
 			v19 = parent
 			v20 = parent2
 		end
-		local function fn40()
+		local function onRenderStepped()
 			if not (flag5 and flag7) then
 				if attachment2 then
-					fn37()
+					fn36()
 				end
 				return
 			end
 			local flag10 = localPlayer:GetAttribute("Stealing") == true and v18 ~= nil and fn7()
-			local v21 = flag10 and fn38(os.clock())
+			local v21 = flag10 and fn37(os.clock())
 			if not (flag10 and v21) then
 				if attachment2 then
-					fn37()
+					fn36()
 				end
 			else
 				local flag11 = v19 ~= flag10 or v20 ~= v21
@@ -12128,39 +12360,39 @@ do
 					flag11 = not (beam2 and beam2.Parent)
 				end
 				if flag11 then
-					fn39(flag10, v21)
+					fn38(flag10, v21)
 				end
 			end
 		end
-		local function fn41()
+		local function fn39()
 			local flag10 = flag5 and v18 ~= nil and localPlayer:GetAttribute("Stealing") == true
 			local v21 = flag10 and flag6
 			flag10 = flag10 and flag7
 			if v21 and not flag9 then
-				fn34(v18)
+				fn33(v18)
 			elseif not v21 and flag9 then
-				fn33()
+				fn32()
 			end
 			if highlight and highlight.Parent then
 				highlight.Enabled = v21
 			end
 			fn11("UnfadedPlot", (v21 or flag10) and v18 or nil)
 		end
-		local function fn42()
+		local function fn40()
 			if connection then
 				connection:Disconnect()
 				connection = nil
 			end
-			fn37()
-			fn33()
+			fn36()
+			fn32()
 			if highlight then
 				highlight:Destroy()
 				highlight = nil
 			end
 			v18 = nil
-			fn41()
+			fn39()
 		end
-		local function fn43(adornee)
+		local function fn41(adornee)
 			v18 = adornee
 			highlight = Instance.new("Highlight")
 			highlight.Name = "YourBaseHighlight"
@@ -12175,16 +12407,16 @@ do
 			connection = adornee.DescendantAdded:Connect(function(descendant)
 				if flag5 and v18 == adornee then
 					if flag9 then
-						fn32(descendant, adornee)
+						fn31(descendant, adornee)
 					end
-					if not (tbl9.Part and tbl9.Part.Parent) and fn36(descendant, adornee) then
+					if not (tbl9.Part and tbl9.Part.Parent) and fn35(descendant, adornee) then
 						tbl9.Dirty = true
 					end
 				end
 			end)
-			fn41()
+			fn39()
 		end
-		local function fn44()
+		local function fn42()
 			if not v17 then
 				return nil
 			end
@@ -12195,28 +12427,29 @@ do
 			end
 			return nil
 		end
-		local function fn45()
+		local function fn43()
 			flag8 = false
 			if not flag5 then
 				return
 			end
-			local v21 = fn44()
+			local v21 = fn42()
 			if v21 == v18 and highlight and highlight.Parent then
-				fn41()
+				fn39()
 				return
 			end
-			fn42()
+			fn40()
 			if v21 then
-				fn43(v21)
+				fn41(v21)
 			end
 		end
-		local function fn46()
+		local function fn44()
 			if flag8 then
 				return
 			end
-			task.defer(fn45)
+			flag8 = true
+			task.defer(fn43)
 		end
-		local function fn47()
+		local function fn45()
 			fn6(tbl11)
 			if not v17 then
 				return
@@ -12224,65 +12457,67 @@ do
 			for _, child in ipairs(v17:GetChildren()) do
 				local v21 = fn8(child)
 				if v21 then
-					tbl11[#tbl11 + 1] = v21:GetPropertyChangedSignal("Text"):Connect(fn46)
+					tbl11[#tbl11 + 1] = v21:GetPropertyChangedSignal("Text"):Connect(fn44)
 				end
 			end
 		end
-		local function fn48()
+		local function fn46()
 			if not flag5 then
 				return
 			end
-			fn47()
-			fn46()
+			fn45()
+			fn44()
 		end
-		local function fn49(arg)
+		local function fn47(arg)
+			v17 = arg
 			tbl10[#tbl10 + 1] = arg.ChildAdded:Connect(function()
-				task.defer(fn48)
+				task.defer(fn46)
 			end)
 			tbl10[#tbl10 + 1] = arg.ChildRemoved:Connect(function()
-				task.defer(fn48)
+				task.defer(fn46)
 			end)
 			tbl10[#tbl10 + 1] = arg.DescendantAdded:Connect(function(descendant)
 				if descendant:IsA("TextLabel") then
-					task.defer(fn48)
+					task.defer(fn46)
 				end
 			end)
-			fn47()
 			fn45()
+			fn43()
 		end
-		local function fn50()
+		local function onEvent2()
 			flag5 = false
 			flag8 = false
 			fn6(tbl10)
 			fn6(tbl11)
-			fn42()
+			fn40()
+			v17 = nil
 		end
-		local function fn51()
-			fn50()
+		local function fn48()
+			onEvent2()
 			flag5 = true
-			tbl10[#tbl10 + 1] = RunService.RenderStepped:Connect(fn40)
-			tbl10[#tbl10 + 1] = localPlayer:GetAttributeChangedSignal("Stealing"):Connect(fn41)
+			tbl10[#tbl10 + 1] = RunService.RenderStepped:Connect(onRenderStepped)
+			tbl10[#tbl10 + 1] = localPlayer:GetAttributeChangedSignal("Stealing"):Connect(fn39)
 			tbl10[#tbl10 + 1] = localPlayer.CharacterAdded:Connect(function(character_)
 				task.spawn(function()
 					character_:WaitForChild("HumanoidRootPart", 5)
 					if flag5 and character_ == localPlayer.Character then
-						fn37()
-						fn41()
+						fn36()
+						fn39()
 					end
 				end)
 			end)
 			local plots = Workspace:FindFirstChild("Plots")
 			if plots then
-				fn49(plots)
+				fn47(plots)
 			else
 				tbl10[#tbl10 + 1] = Workspace.ChildAdded:Connect(function(child)
 					if flag5 and child.Name == "Plots" then
-						fn49(child)
+						fn47(child)
 					end
 				end)
 			end
 		end
-		local function fn52()
+		local function fn49()
 			local v21 = flag6
 			local v22
 			if flag6 then
@@ -12291,21 +12526,21 @@ do
 				v22 = flag7
 			end
 			if v22 and not flag5 then
-				fn51()
+				fn48()
 			elseif not v22 and flag5 then
-				fn50()
+				onEvent2()
 			elseif v22 then
-				fn41()
+				fn39()
 			end
 		end
-		v16.Event:Connect(fn50)
-		chilliYourBaseESPRuntime.Destroying:Connect(fn50)
+		v16.Event:Connect(onEvent2)
+		chilliYourBaseESPRuntime.Destroying:Connect(onEvent2)
 		v11:CreateToggle({
 			Name = "Your Base ESP (While Stealing)",
 			Default = false,
 			Callback = function(arg)
 				flag6 = arg == true
-				fn52()
+				fn49()
 			end,
 		})
 		v11:CreateToggle({
@@ -12313,7 +12548,7 @@ do
 			Default = true,
 			Callback = function(arg)
 				flag7 = arg == true
-				fn52()
+				fn49()
 			end,
 		})
 	end
@@ -12394,7 +12629,7 @@ do
 		local v21 = nil
 		local tbl15 = {}
 		local obj2 = setmetatable({}, { __mode = "k" })
-		local function fn30(arg)
+		local function fn29(arg)
 			while arg do
 				local parent = arg.Parent
 				if parent == plots then
@@ -12407,7 +12642,7 @@ do
 			end
 			return nil
 		end
-		local function fn31(arg, arg2)
+		local function fn30(arg, arg2)
 			local v22 = obj2[arg]
 			if v22 ~= nil then
 				return v22
@@ -12425,16 +12660,16 @@ do
 			end
 			return flag12
 		end
-		local function fn32(arg, arg2)
+		local function fn31(arg, arg2)
 			while arg and arg ~= arg2 do
-				if arg:IsA("Model") and fn31(arg, arg2) then
+				if arg:IsA("Model") and fn30(arg, arg2) then
 					return true
 				end
 				arg = arg.Parent
 			end
 			return false
 		end
-		local function fn33(arg)
+		local function fn32(arg)
 			if tbl15[arg] ~= nil then
 				return
 			end
@@ -12444,8 +12679,8 @@ do
 			if arg.Transparency >= 1 then
 				return
 			end
-			local v22 = fn30(arg)
-			if not v22 or v22 == v21 or fn32(arg, v22) then
+			local v22 = fn29(arg)
+			if not v22 or v22 == v21 or fn31(arg, v22) then
 				return
 			end
 			local localTransparencyModifier = arg.LocalTransparencyModifier
@@ -12457,7 +12692,7 @@ do
 				arg.LocalTransparencyModifier = math.max(localTransparencyModifier, n5)
 			end)
 		end
-		local function fn34()
+		local function fn33()
 			for k, v22 in pairs(tbl15) do
 				pcall(function()
 					k.LocalTransparencyModifier = v22
@@ -12469,9 +12704,9 @@ do
 			n8 = 0
 			flag11 = false
 		end
-		local function fn35(arg)
+		local function fn34(arg)
 			for k, v22 in pairs(tbl15) do
-				if fn30(k) == arg then
+				if fn29(k) == arg then
 					pcall(function()
 						k.LocalTransparencyModifier = v22
 					end)
@@ -12479,30 +12714,31 @@ do
 				end
 			end
 		end
-		local function fn36(arg)
+		local function fn35(arg)
 			if not arg or not arg.Parent then
 				return
 			end
 			for _, descendant in ipairs(arg:GetDescendants()) do
-				fn33(descendant)
+				fn32(descendant)
 			end
 		end
-		local function fn37(arg)
+		local function fn36(arg)
 			if v21 == arg then
 				return
 			end
 			local v22 = v21
+			v21 = arg
 			if not flag10 then
 				return
 			end
 			if arg then
-				fn35(arg)
+				fn34(arg)
 			end
 			if v22 then
-				fn36(v22)
+				fn35(v22)
 			end
 		end
-		local function fn38(arg)
+		local function fn37(arg)
 			n5 = math.clamp(tonumber(arg) or 0.8, 0, 1)
 			if not flag10 then
 				return
@@ -12519,14 +12755,14 @@ do
 		end
 		fn10(function(arg, arg2)
 			if arg == "UnfadedPlot" then
-				local v22 = fn37
+				local v22 = fn36
 				arg2 = typeof(arg2) == "Instance" and arg2
 				v22(arg2 or nil)
 			elseif arg == "ClearBaseTransparency" then
-				fn38(arg2)
+				fn37(arg2)
 			end
 		end)
-		local function fn39(arg)
+		local function fn38(arg)
 			n8 += 1
 			tbl14[n8] = arg
 			if flag11 then
@@ -12542,15 +12778,16 @@ do
 				local v23 = tbl14
 				local v24 = n8
 				tbl14 = {}
+				n8 = 0
 				for i_ = 1, v24 do
 					local v25 = v23[i_]
 					if v25 and v25.Parent then
-						fn33(v25)
+						fn32(v25)
 					end
 				end
 			end)
 		end
-		local function fn40()
+		local function fn39()
 			n7 += 1
 			local v22 = n7
 			task.spawn(function()
@@ -12562,7 +12799,7 @@ do
 						local v23 = children[n9]
 						n9 += 1
 						if v23 then
-							fn33(v23)
+							fn32(v23)
 							for _, child in ipairs(v23:GetChildren()) do
 								children[#children + 1] = child
 							end
@@ -12578,7 +12815,7 @@ do
 				end
 			end)
 		end
-		local function fn41()
+		local function fn40()
 			if connection then
 				connection:Disconnect()
 				connection = nil
@@ -12588,56 +12825,59 @@ do
 			end
 			connection = plots.DescendantAdded:Connect(function(descendant)
 				if flag10 then
-					fn39(descendant)
+					fn38(descendant)
 				end
 			end)
-			fn40()
+			fn39()
 		end
-		local function fn42()
+		local function onEvent2()
 			flag10 = false
 			n7 += 1
 			if connection then
 				connection:Disconnect()
+				connection = nil
 			end
 			if connection2 then
 				connection2:Disconnect()
 				connection2 = nil
 			end
-			fn34()
+			fn33()
 		end
-		local function fn43()
-			fn42()
+		local function fn41()
+			onEvent2()
 			flag10 = true
 			plots = Workspace:FindFirstChild("Plots")
 			if plots then
-				fn41()
+				fn40()
 				return
 			end
 			connection2 = Workspace.ChildAdded:Connect(function(child)
 				if flag10 and child.Name == "Plots" then
+					plots = child
 					if connection2 then
 						connection2:Disconnect()
+						connection2 = nil
 					end
-					fn41()
+					fn40()
 				end
 			end)
 		end
-		local function fn44()
+		local function fn42()
 			local flag12 = tbl3.YourBaseClear == true
 			if flag12 and not flag10 then
-				fn43()
+				fn41()
 			elseif not flag12 and flag10 then
-				fn42()
+				onEvent2()
 			end
 		end
 		fn10(function(arg)
 			if arg == "YourBaseClear" then
-				fn44()
+				fn42()
 			end
 		end)
-		fn44()
-		bindableEvent.Event:Connect(fn42)
-		folder.Destroying:Connect(fn42)
+		fn42()
+		bindableEvent.Event:Connect(onEvent2)
+		folder.Destroying:Connect(onEvent2)
 	end
 	chilliBrainrotESPRuntime, v12 = fn5("__ChilliBrainrotESPRuntime")
 	local font
@@ -12772,7 +13012,7 @@ do
 		end)
 		tbl16 = ok and type(result) == "table" and result or {}
 	end
-	local flag11, fn30
+	local flag11, fn29
 	do
 		local ok, result = pcall(function()
 			return require(ReplicatedStorage.Datas.Mutations)
@@ -12800,6 +13040,7 @@ do
 				end
 			end
 		end
+		flag2 = false
 		tbl5 = {}
 		tbl6 = {}
 		n2 = 1
@@ -12812,7 +13053,7 @@ do
 			["M/s"] = { Min = 0, Max = 1000, Mult = 1000000 },
 			["B/s"] = { Min = 1, Max = 10, Mult = 1e9 },
 		}
-		fn30 = function(arg)
+		fn29 = function(arg)
 			for _, v19 in ipairs(tbl12) do
 				if arg < v19.Limit then
 					return v19
@@ -12820,14 +13061,14 @@ do
 			end
 			return tbl12[#tbl12]
 		end
-		local function fn31(arg)
+		local function fn30(arg)
 			local v19 = tbl4[arg]
 			if type(v19) == "table" and v19.Rarity then
 				return tostring(v19.Rarity)
 			end
 			return nil
 		end
-		local function fn32(arg)
+		local function fn31(arg)
 			if arg >= 1e9 then
 				return string.format("$%.2fB/s", arg / 1e9)
 			end
@@ -12839,7 +13080,7 @@ do
 			end
 			return string.format("$%d/s", math.floor(arg))
 		end
-		local function fn33(arg, arg2)
+		local function fn32(arg, arg2)
 			local debris = Workspace:FindFirstChild("Debris")
 			if not debris then
 				return nil
@@ -12864,16 +13105,16 @@ do
 			end
 			return nil
 		end
-		local function fn34(arg)
+		local function fn33(arg)
 			if arg.CachedOverhead and arg.CachedOverhead.Parent then
 				return arg.CachedOverhead
 			end
-			local v19 = fn33(arg.Model, arg.Root)
+			local v19 = fn32(arg.Model, arg.Root)
 			arg.CachedOverhead = v19
 			return v19
 		end
-		local function fn35(arg, arg2, arg3)
-			local mutation = arg3 or fn33(arg, arg2)
+		local function fn34(arg, arg2, arg3)
+			local mutation = arg3 or fn32(arg, arg2)
 			mutation = mutation and mutation:FindFirstChild("Mutation")
 			if not (mutation and mutation:IsA("TextLabel") and mutation.Visible) then
 				return nil
@@ -12904,7 +13145,7 @@ do
 			end
 			return tbl20
 		end
-		local function fn36(arg)
+		local function fn35(arg)
 			if not arg or arg == "" then
 				return nil
 			end
@@ -12925,11 +13166,11 @@ do
 			end
 			return nil
 		end
-		local function fn37(arg, arg2, arg3, arg4)
+		local function fn36(arg, arg2, arg3, arg4)
 			local v19 = tbl4[arg]
 			local n8 = type(v19) == "table" and tonumber(v19.Generation) or 0
 			if n8 <= 0 then
-				return fn36(arg4) or 0
+				return fn35(arg4) or 0
 			end
 			local v20 = arg2 and tbl17 and tbl17[arg2]
 			local n9 = 1
@@ -12951,18 +13192,18 @@ do
 				end
 			end
 			local v22 = math.round(n8 * n9 * (flag12 and 0.5 or 1))
-			local v23 = fn36(arg4)
+			local v23 = fn35(arg4)
 			if v23 and v23 > v22 then
 				return v23
 			end
 			return v22 > 0 and v22 or v23 or n8
 		end
-		local function fn38(arg, arg2, arg3)
+		local function fn37(arg, arg2, arg3)
 			local tbl20 = {}
 			local tbl21 = {}
 			local tbl22 = {}
 			local tbl23 = {}
-			local function fn39(arg4, arg5)
+			local function fn38(arg4, arg5)
 				if arg4 and not tbl23[arg4] then
 					tbl23[arg4] = true
 					table.insert(tbl21, arg4)
@@ -12980,7 +13221,7 @@ do
 					end
 				end
 			end
-			local traits = arg3 or fn33(arg, arg2)
+			local traits = arg3 or fn32(arg, arg2)
 			traits = traits and traits:FindFirstChild("Traits")
 			if traits and traits.Visible then
 				for _, child in ipairs(traits:GetChildren()) do
@@ -12991,7 +13232,7 @@ do
 						if traitKey then
 							traitKey = traitKey.TraitKey or traitKey.Display or traitKey.Name
 						end
-						fn39(traitKey, child.Image)
+						fn38(traitKey, child.Image)
 					end
 				end
 			end
@@ -12999,21 +13240,21 @@ do
 				local match = child.Name:match("^_Trait%.(.+)$")
 				if match then
 					local v19 = tbl19[match] or tbl19[match:gsub("_", " ")]
-					fn39(match, v19 and v19.Icon)
+					fn38(match, v19 and v19.Icon)
 				end
 			end
 			local attribute = arg:GetAttribute("Trait") or arg:GetAttribute("Traits")
 			if attribute then
 				local str = tostring(attribute)
 				local v19 = tbl19[str] or tbl19[str:gsub("_", " ")]
-				fn39(str, v19 and v19.Icon)
+				fn38(str, v19 and v19.Icon)
 			end
 			return #tbl20 > 0 and tbl20 or nil, #tbl21 > 0 and tbl21 or nil
 		end
-		fn16 = function(arg)
+		fn15 = function(arg)
 			return arg:FindFirstChild("RootPart") or arg.PrimaryPart or arg:FindFirstChildWhichIsA("BasePart")
 		end
-		local function fn39(parent, layoutOrder, arg)
+		local function fn38(parent, layoutOrder, arg)
 			local frame = Instance.new("Frame")
 			frame.BackgroundTransparency = 1
 			frame.LayoutOrder = layoutOrder
@@ -13062,7 +13303,7 @@ do
 			uiGradient2.Parent = textLabel2
 			return { Holder = frame, Label = textLabel2, Shadow = textLabel, Stroke = uiStroke, StrokeGradient = uiGradient, TextGradient = uiGradient2 }
 		end
-		local function fn40(parent, layoutOrder, arg)
+		local function fn39(parent, layoutOrder, arg)
 			local frame = Instance.new("Frame")
 			frame.Name = "TraitRow"
 			frame.BackgroundTransparency = 1
@@ -13078,7 +13319,7 @@ do
 			uiListLayout.Parent = frame
 			return { Holder = frame, Layout = uiListLayout, Icons = {}, CurrentKey = "" }
 		end
-		fn17 = function(adornee, adornee2)
+		fn16 = function(adornee, adornee2)
 			local billboardGui = Instance.new("BillboardGui")
 			billboardGui.Name = "BrainrotTag"
 			billboardGui.Adornee = adornee2
@@ -13099,7 +13340,7 @@ do
 			uiListLayout.SortOrder = Enum.SortOrder.LayoutOrder
 			uiListLayout.VerticalAlignment = Enum.VerticalAlignment.Bottom
 			uiListLayout.Parent = frame
-			local v19 = fn33(adornee, adornee2)
+			local v19 = fn32(adornee, adornee2)
 			local text = v19 and v19:FindFirstChild("Generation") and v19.Generation.Text
 			local text2 = v19 and v19:FindFirstChild("Mutation") and v19.Mutation.Visible and v19.Mutation.Text
 			if not text2 then
@@ -13108,18 +13349,18 @@ do
 					text2 = tostring(attribute)
 				end
 			end
-			local v20, v21 = fn38(adornee, adornee2)
-			local v22 = fn37(adornee.Name, text2, v21, text)
+			local v20, v21 = fn37(adornee, adornee2)
+			local v22 = fn36(adornee.Name, text2, v21, text)
 			local tbl20 = {
 				Model = adornee,
 				Root = adornee2,
 				Billboard = billboardGui,
 				Column = frame,
-				RarityRow = fn39(frame, 0, 16),
-				TraitRow = fn40(frame, 1, 18),
-				MutationRow = fn39(frame, 2, 15),
-				NameRow = fn39(frame, 3, 19),
-				ValueRow = fn39(frame, 4, 16),
+				RarityRow = fn38(frame, 0, 16),
+				TraitRow = fn39(frame, 1, 18),
+				MutationRow = fn38(frame, 2, 15),
+				NameRow = fn38(frame, 3, 19),
+				ValueRow = fn38(frame, 4, 16),
 				Name = adornee.Name,
 				Generation = v22,
 			}
@@ -13127,7 +13368,7 @@ do
 			tbl20.MutationRow.Label.RichText = true
 			tbl20.RarityRow.Holder.Visible = false
 			tbl20.TraitRow.Holder.Visible = false
-			local v23 = fn30(tbl20.Generation)
+			local v23 = fn29(tbl20.Generation)
 			tbl20.NameRow.TextGradient.Color = v23.Text
 			tbl20.NameRow.TextGradient.Enabled = true
 			tbl20.NameRow.StrokeGradient.Color = v23.Stroke
@@ -13139,7 +13380,7 @@ do
 			tbl20.ValueRow.Stroke.Transparency = 0.3
 			tbl20.NameRow.Label.Text = tbl20.Name
 			tbl20.NameRow.Shadow.Text = tbl20.Name
-			local v24 = fn32(tbl20.Generation)
+			local v24 = fn31(tbl20.Generation)
 			tbl20.ValueRow.Label.Text = v24
 			tbl20.ValueRow.Shadow.Text = v24
 			local highlight2 = Instance.new("Highlight")
@@ -13156,7 +13397,7 @@ do
 			tbl20.BeamTint = v23.Outline
 			return tbl20
 		end
-		fn18 = function(arg)
+		fn17 = function(arg)
 			local floor = math.floor
 			local n8 = 95 * n2
 			arg.Billboard.Size = UDim2.fromOffset(math.floor(220 * n2), floor(n8))
@@ -13170,7 +13411,7 @@ do
 			arg.NameRow.Holder.Size = UDim2.new(1, 0, 0, math.floor(19 * n2))
 			arg.ValueRow.Holder.Size = UDim2.new(1, 0, 0, math.floor(16 * n2))
 		end
-		local function fn41(arg)
+		local function fn40(arg)
 			if arg.RarityGradientCleanup then
 				pcall(arg.RarityGradientCleanup)
 				arg.RarityGradientCleanup = nil
@@ -13179,7 +13420,7 @@ do
 			arg.SourceRarityGrad = nil
 			arg.SourceMutationGrad = nil
 		end
-		fn19 = function(arg, arg2)
+		fn18 = function(arg, arg2)
 			pcall(function()
 				if not tbl7.Mutation then
 					arg.MutationShown = false
@@ -13191,7 +13432,7 @@ do
 					return
 				end
 				arg.MutationCheckedAt = arg2 + 0.4
-				local v19 = fn35(arg.Model, arg.Root, fn34(arg))
+				local v19 = fn34(arg.Model, arg.Root, fn33(arg))
 				if not v19 then
 					arg.MutationShown = false
 					arg.MutationRow.Holder.Visible = false
@@ -13231,11 +13472,11 @@ do
 				mutationRow.Shadow.Text = v19.Text:gsub("<[^<>]->", "")
 			end)
 		end
-		fn20 = function(arg, arg2)
+		fn19 = function(arg, arg2)
 			if not tbl7.Rarity then
 				arg.RarityShown = false
 				arg.RarityRow.Holder.Visible = false
-				fn41(arg)
+				fn40(arg)
 				return
 			end
 			if arg2 < (arg.RarityCheckedAt or 0) then
@@ -13243,8 +13484,8 @@ do
 				return
 			end
 			arg.RarityCheckedAt = arg2 + 0.5
-			local text = fn31(arg.Model.Name)
-			local v19 = fn34(arg)
+			local text = fn30(arg.Model.Name)
+			local v19 = fn33(arg)
 			local rarity = v19 and v19:FindFirstChild("Rarity")
 			if rarity and rarity:IsA("TextLabel") and rarity.Visible and rarity.Text ~= "" then
 				text = rarity.Text
@@ -13252,7 +13493,7 @@ do
 			if not text or text == "" then
 				arg.RarityShown = false
 				arg.RarityRow.Holder.Visible = false
-				fn41(arg)
+				fn40(arg)
 				return
 			end
 			arg.RarityShown = true
@@ -13327,7 +13568,7 @@ do
 				end)
 			end
 		end
-		fn21 = function(arg, arg2)
+		fn20 = function(arg, arg2)
 			if not tbl7.Trails then
 				arg.TraitRow.Holder.Visible = false
 				return
@@ -13337,7 +13578,7 @@ do
 				return
 			end
 			arg.TraitCheckedAt = arg2 + 0.5
-			local v19, v20 = fn38(arg.Model, arg.Root, fn34(arg))
+			local v19, v20 = fn37(arg.Model, arg.Root, fn33(arg))
 			arg.ActiveTraitNames = v20
 			if not v19 then
 				arg.TraitIcons = nil
@@ -13375,12 +13616,12 @@ do
 				end
 			end
 		end
-		fn22 = function(arg, arg2)
+		fn21 = function(arg, arg2)
 			if arg2 < (arg.GenerationCheckedAt or 0) then
 				return
 			end
 			arg.GenerationCheckedAt = arg2 + 0.4
-			local mutation = fn34(arg)
+			local mutation = fn33(arg)
 			local text = mutation and mutation:FindFirstChild("Generation") and mutation.Generation.Text
 			mutation = mutation and mutation:FindFirstChild("Mutation")
 			local text2
@@ -13397,16 +13638,16 @@ do
 			local activeTraitNames = arg.ActiveTraitNames
 			if not activeTraitNames then
 				local v19
-				v19, activeTraitNames = fn38(arg.Model, arg.Root)
+				v19, activeTraitNames = fn37(arg.Model, arg.Root)
 				arg.ActiveTraitNames = activeTraitNames
 			end
-			local v19 = fn37(arg.Name, text2, activeTraitNames, text)
+			local v19 = fn36(arg.Name, text2, activeTraitNames, text)
 			if v19 ~= arg.Generation and v19 > 0 then
 				arg.Generation = v19
-				local v20 = fn32(v19)
+				local v20 = fn31(v19)
 				arg.ValueRow.Label.Text = v20
 				arg.ValueRow.Shadow.Text = v20
-				local v21 = fn30(v19)
+				local v21 = fn29(v19)
 				arg.NameRow.TextGradient.Color = v21.Text
 				arg.NameRow.StrokeGradient.Color = v21.Stroke
 				arg.Highlight.FillColor = v21.Outline
@@ -13414,7 +13655,7 @@ do
 				arg.BeamTint = v21.Outline
 			end
 		end
-		fn23 = function(arg, arg2)
+		fn22 = function(arg, arg2)
 			if flag4 then
 				return arg2
 			end
@@ -13426,7 +13667,7 @@ do
 		local beam4 = nil
 		v13 = nil
 		v14 = nil
-		fn24 = function()
+		fn23 = function()
 			pcall(function()
 				if beam3 then
 					beam3:Destroy()
@@ -13454,8 +13695,8 @@ do
 			v13 = nil
 			v14 = nil
 		end
-		fn25 = function(parent, parent2)
-			fn24()
+		fn24 = function(parent, parent2)
+			fn23()
 			if not (parent and parent2) then
 				return
 			end
@@ -13515,8 +13756,8 @@ do
 			v13 = parent
 			v14 = parent2
 		end
-		fn26 = function(arg)
-			fn41(arg)
+		fn25 = function(arg)
+			fn40(arg)
 			pcall(function()
 				arg.Billboard:Destroy()
 			end)
@@ -13524,20 +13765,21 @@ do
 				arg.Highlight:Destroy()
 			end)
 			if v14 == arg.Root then
-				fn24()
+				fn23()
 			end
 		end
 	end
-	fn27 = function()
+	fn26 = function()
 		for k, v19 in pairs(tbl6) do
-			fn26(v19)
+			fn25(v19)
 			tbl6[k] = nil
 		end
 	end
+	n4 = 14
 	do
 		local v19 = nil
 		local obj2 = setmetatable({}, { __mode = "k" })
-		fn28 = function(arg)
+		fn27 = function(arg)
 			if v19 and v19.Parent then
 				return arg == v19
 			end
@@ -13551,13 +13793,14 @@ do
 				if descendant:IsA("TextLabel") then
 					local v22 = string.lower(tostring(descendant.Text or ""))
 					if v22 == "your base" or string.find(v22, v20, 1, true) or string.find(v22, v21, 1, true) then
+						v19 = arg
 						return true
 					end
 				end
 			end
 			return false
 		end
-		local function fn31(arg, arg2)
+		local function fn30(arg, arg2)
 			local v20 = obj2[arg]
 			if v20 and v20.Parent and tostring(v20.ActionText) == "Steal" then
 				return v20
@@ -13571,7 +13814,7 @@ do
 			end
 			return nil
 		end
-		fn29 = function(arg)
+		fn28 = function(arg)
 			local tbl17 = {}
 			local animalPodiums = arg and arg:FindFirstChild("AnimalPodiums")
 			if not animalPodiums then
@@ -13581,7 +13824,7 @@ do
 				local base = child:FindFirstChild("Base")
 				base = base and base:FindFirstChild("Spawn")
 				if base and base:IsA("BasePart") then
-					local v20 = fn31(child, base:FindFirstChild("PromptAttachment") or base)
+					local v20 = fn30(child, base:FindFirstChild("PromptAttachment") or base)
 					if v20 then
 						local str = tostring(v20.ObjectText or "")
 						if str ~= "" then
@@ -13600,7 +13843,7 @@ do
 	end
 end
 do
-	local function fn30(arg, arg2)
+	local function fn29(arg, arg2)
 		if not (arg and arg2) then
 			return false
 		end
@@ -13611,30 +13854,30 @@ do
 		end
 		return false
 	end
-	local function fn31()
+	local function fn30()
 		local plots = Workspace:FindFirstChild("Plots")
 		if not plots then
-			fn27()
+			fn26()
 			return
 		end
 		local tbl9 = {}
 		for _, child in ipairs(plots:GetChildren()) do
-			if not fn28(child) then
-				local v15 = fn29(child)
+			if not fn27(child) then
+				local v15 = fn28(child)
 				for _, child2 in ipairs(child:GetChildren()) do
 					if child2:IsA("Model") and tbl4[child2.Name] then
-						local v16 = fn16(child2)
-						if fn30(v16, v15[child2.Name]) then
+						local v16 = fn15(child2)
+						if fn29(v16, v15[child2.Name]) then
 							tbl9[child2] = true
 							local v17 = tbl6[child2]
 							if v17 and v17.Root ~= v16 then
-								fn26(v17)
+								fn25(v17)
 								v17 = nil
 							end
 							if not v17 then
-								local v18 = fn17(child2, v16)
+								local v18 = fn16(child2, v16)
 								tbl6[child2] = v18
-								fn18(v18)
+								fn17(v18)
 							end
 						end
 					end
@@ -13643,26 +13886,26 @@ do
 		end
 		for k, v15 in pairs(tbl6) do
 			if not tbl9[k] or not k.Parent then
-				fn26(v15)
+				fn25(v15)
 				tbl6[k] = nil
 			end
 		end
 	end
-	local function fn32()
+	local function onEvent2()
 		if not flag2 then
 			return
 		end
 		flag2 = false
 		fn6(tbl5)
-		fn24()
-		fn27()
+		fn23()
+		fn26()
 	end
-	local function fn33()
+	local function fn31()
 		if flag2 then
 			return
 		end
 		flag2 = true
-		fn31()
+		fn30()
 		local n5 = 0
 		tbl5[#tbl5 + 1] = RunService.RenderStepped:Connect(function()
 			if not flag2 then
@@ -13670,7 +13913,8 @@ do
 			end
 			local now = os.clock()
 			if n5 <= now then
-				fn31()
+				n5 = now + 1
+				fn30()
 			end
 			local generation = nil
 			local v15 = nil
@@ -13687,16 +13931,16 @@ do
 				end
 			end
 			for _, v16 in pairs(tbl6) do
-				local v17 = fn23(v16, v16 == v15)
+				local v17 = fn22(v16, v16 == v15)
 				v16.Billboard.Enabled = v17
 				v16.Highlight.Enabled = v17
 				if v17 then
 					v16.NameRow.Holder.Visible = tbl7.Name
 					v16.ValueRow.Holder.Visible = tbl7.Value
-					pcall(fn20, v16, now)
 					pcall(fn19, v16, now)
+					pcall(fn18, v16, now)
+					pcall(fn20, v16, now)
 					pcall(fn21, v16, now)
-					pcall(fn22, v16, now)
 					if tbl7.Rarity and v16.SourceRarityGrad and v16.SourceRarityGrad.Parent then
 						pcall(function()
 							v16.RarityRow.TextGradient.Offset = v16.SourceRarityGrad.Offset
@@ -13723,7 +13967,7 @@ do
 			end
 			if not (v18 and v16) then
 				if attachment then
-					fn24()
+					fn23()
 				end
 			else
 				local flag5 = v13 ~= v16 or v14 ~= v15.Root
@@ -13731,21 +13975,21 @@ do
 					flag5 = not (attachment and attachment.Parent)
 				end
 				if flag5 then
-					fn25(v16, v15.Root, v15.BeamTint)
+					fn24(v16, v15.Root, v15.BeamTint)
 				end
 			end
 		end)
 	end
-	v12.Event:Connect(fn32)
-	chilliBrainrotESPRuntime.Destroying:Connect(fn32)
+	v12.Event:Connect(onEvent2)
+	chilliBrainrotESPRuntime.Destroying:Connect(onEvent2)
 	local v15 = v9:CreateToggle({
 		Name = "Brainrot ESP",
 		Default = true,
 		Callback = function(arg)
 			if arg then
-				fn33()
+				fn31()
 			else
-				fn32()
+				onEvent2()
 			end
 		end,
 	})
@@ -13762,7 +14006,7 @@ do
 		Callback = function(arg)
 			n2 = math.clamp((tonumber(arg) or 100) / 100, 0.5, 2)
 			for _, v16 in pairs(tbl6) do
-				fn18(v16)
+				fn17(v16)
 			end
 		end,
 	})
@@ -13792,12 +14036,13 @@ do
 					end
 				end
 			end
+			tbl7 = tbl9
 		end,
 	})
 	local v16 = nil
 	local n5 = 1
 	local str = "M/s"
-	local function fn34(arg, arg2)
+	local function fn32(arg, arg2)
 		if arg ~= nil then
 			n5 = math.floor(tonumber(arg) or n5)
 		end
@@ -13811,7 +14056,8 @@ do
 		end
 		n3 = n5 * (tbl8[str] or tbl8["M/s"]).Mult
 	end
-	local function fn35(arg)
+	local function fn33(arg)
+		str = arg
 		local ms = tbl8[arg] or tbl8["M/s"]
 		if v16 and v16.SetRange then
 			v16:SetRange(ms.Min, ms.Max)
@@ -13822,10 +14068,10 @@ do
 			if n6 ~= min then
 				v16:Set(n6)
 			else
-				fn34(n6, arg)
+				fn32(n6, arg)
 			end
 		else
-			fn34(nil, arg)
+			fn32(nil, arg)
 		end
 	end
 	v16 = v9:CreateSlider({
@@ -13843,13 +14089,13 @@ do
 			ColorEnabled = true,
 			Colors = { Number = Color3.fromRGB(255, 255, 255), Suffix = Color3.fromRGB(58, 255, 55) },
 			Callback = function(arg)
-				fn35(arg)
+				fn33(arg)
 			end,
 		},
 		Quick = false,
 		SubOf = v15,
 		Callback = function(arg)
-			fn34(arg, nil)
+			fn32(arg, nil)
 		end,
 	})
 	v9:CreateToggle({
@@ -13914,15 +14160,27 @@ tbl11 = {}
 tbl12 = {}
 pcall(function()
 	local Animals = require(ReplicatedStorage.Datas.Animals)
+	if type(Animals) == "table" then
+		tbl10 = Animals
+	end
 end)
 pcall(function()
 	local Mutations = require(ReplicatedStorage.Datas.Mutations)
+	if type(Mutations) == "table" then
+		tbl11 = Mutations
+	end
 end)
 pcall(function()
 	local Traits = require(ReplicatedStorage.Datas.Traits)
+	if type(Traits) == "table" then
+		tbl12 = Traits
+	end
 end)
 pcall(function()
 	local Gradients = require(ReplicatedStorage.Packages.Gradients)
+	if type(Gradients) == "table" then
+		v19 = Gradients
+	end
 end)
 local tbl13
 tbl13 = {}
@@ -13945,9 +14203,9 @@ do
 	tbl14.Colors = colorSequence(tbl15)
 	tbl13["Secret Zebra"] = tbl14
 end
-local fn30, fn31
+local fn29, fn30
 do
-	local function fn32()
+	local function fn31()
 		if v16 then
 			return v16
 		end
@@ -13962,34 +14220,34 @@ do
 		end
 		return v16
 	end
-	local function fn33(arg)
+	local function fn32(arg)
 		local match = tostring(arg or ""):match("(%d+)")
 		if match and tonumber(match) and tonumber(match) > 0 then
 			return "rbxassetid://" .. match
 		end
 		return nil
 	end
-	local function fn34(arg)
+	local function fn33(arg)
 		if not arg then
 			return nil
 		end
 		if arg:IsA("Sound") then
-			return fn33(arg.SoundId)
+			return fn32(arg.SoundId)
 		end
 		if arg:IsA("StringValue") then
-			local v20 = fn33(arg.Value)
+			local v20 = fn32(arg.Value)
 			if v20 then
 				return v20
 			end
 		end
-		local v20 = fn33(arg:GetAttribute("SoundId"))
+		local v20 = fn32(arg:GetAttribute("SoundId"))
 		if v20 then
 			return v20
 		end
 		local sound = arg:FindFirstChildWhichIsA("Sound", true)
-		return sound and fn33(sound.SoundId) or nil
+		return sound and fn32(sound.SoundId) or nil
 	end
-	local function fn35()
+	local function fn34()
 		local v20 = ipairs
 		local tbl14 = {}
 		local v21 = table.pack(game:GetService("SoundService"))
@@ -14000,19 +14258,20 @@ do
 		end
 		for _, v22 in v20(tbl14) do
 			local crystalSpawn = v22:FindFirstChild("CrystalSpawn", true)
-			local v23 = fn34(crystalSpawn)
+			local v23 = fn33(crystalSpawn)
 			if v23 then
 				return v23
 			end
 		end
 		return ""
 	end
-	fn30 = function(arg)
+	fn29 = function(arg)
 		str2 = tostring(arg or "")
 	end
-	fn31 = function()
-		local v20 = fn33(str2)
+	fn30 = function()
+		local v20 = fn32(str2)
 		if not v20 then
+			soundId = str3
 			v.Notify("Sound ID Failed", "Invalid asset ID. Restored the default Crystal sound.", 5)
 			return false
 		end
@@ -14031,13 +14290,16 @@ do
 		end) and (flag7 or sound.IsLoaded or sound.TimeLength > 0)
 		sound:Destroy()
 		if not isLoaded then
+			soundId = str3
 			v.Notify("Sound ID Failed", "Audio unavailable. Restored the default Crystal sound.", 5)
 			return false
 		end
+		soundId = v20
+		str2 = v20
 		v.Notify("Sound ID Applied", v20 .. " is now used for Brainrot notifications.", 5)
 		return true
 	end
-	local function fn36()
+	local function fn35()
 		if soundId == "" then
 			return
 		end
@@ -14054,8 +14316,10 @@ do
 		end
 		game:GetService("Debris"):AddItem(sound, 15)
 	end
-	str3 = fn35()
-	local function fn37(parent, arg)
+	str3 = fn34()
+	soundId = str3
+	str2 = soundId
+	local function fn36(parent, arg)
 		local uiGradient = Instance.new("UIGradient")
 		uiGradient.Color = arg.Colors
 		uiGradient.Rotation = 8
@@ -14066,7 +14330,7 @@ do
 			tween:Cancel()
 		end
 	end
-	local function fn38(arg, parent, name, text, position, size, textSize)
+	local function fn37(arg, parent, name, text, position, size, textSize)
 		local clone = arg:Clone()
 		clone.Name = name
 		clone.Visible = true
@@ -14085,7 +14349,7 @@ do
 		clone.Parent = parent
 		return clone
 	end
-	local function fn39(parent, arg, arg2)
+	local function fn38(parent, arg, arg2)
 		if not (arg2 and arg2.Parent) then
 			return false
 		end
@@ -14145,7 +14409,7 @@ do
 		end
 		return true
 	end
-	local function fn40(arg)
+	local function fn39(arg)
 		local v20 = table.find(tbl9, arg)
 		if v20 then
 			table.remove(tbl9, v20)
@@ -14194,9 +14458,11 @@ do
 		uiListLayout.SortOrder = Enum.SortOrder.LayoutOrder
 		uiListLayout.VerticalAlignment = Enum.VerticalAlignment.Top
 		uiListLayout.Parent = frame
+		v17 = screenGui
+		v18 = frame
 		return frame
 	end
-	local function fn41()
+	local function fn40()
 		local currentCamera = Workspace.CurrentCamera
 		local x = currentCamera and currentCamera.ViewportSize.X or 1280
 		if x <= 0 then
@@ -14204,7 +14470,7 @@ do
 		end
 		return math.clamp((x - 24) / 620, 0.44, 0.72)
 	end
-	local function fn42(arg, arg2, arg3)
+	local function fn41(arg, arg2, arg3)
 		local secretZebra = tbl13[arg3 or "Secret Zebra"] or tbl13["Secret Zebra"]
 		if type(arg) ~= "table" or not arg.Model then
 			return false
@@ -14214,7 +14480,7 @@ do
 		notification = notification and notification:FindFirstChild("Notification")
 		notification = notification and notification:FindFirstChild("Template")
 		if not (notification and notification:IsA("TextLabel")) then
-			local v20 = fn32()
+			local v20 = fn31()
 			if v20 and type(v20.Notify) == "function" then
 				local str4 = string.upper(tostring(arg.Name or "Brainrot")) .. " APPEARED!  " .. tostring(arg.ValueText or "")
 				local v21 = pcall
@@ -14222,7 +14488,7 @@ do
 				arg2 = arg2 or 6
 				local top = v21(notify, v20, str4, arg2, nil, "Top")
 				if top then
-					fn36()
+					fn35()
 				end
 				return top
 			end
@@ -14242,7 +14508,7 @@ do
 		frame.Name = "ChilliSpecialNotificationSlot"
 		frame.BackgroundTransparency = 1
 		frame.BorderSizePixel = 0
-		local v21 = fn41()
+		local v21 = fn40()
 		frame.Size = UDim2.new(1, 0, 0, math.ceil(108 * v21 + 7))
 		frame.ZIndex = 179
 		frame.Parent = v20
@@ -14335,15 +14601,15 @@ do
 		local camera = Instance.new("Camera")
 		camera.Parent = viewportFrame
 		viewportFrame.CurrentCamera = camera
-		fn39(viewportFrame, camera, arg.Model)
-		local brainrotName = fn38(notification, frame3, "BrainrotName", tostring(arg.Name or "Brainrot"), UDim2.fromOffset(115, 7), UDim2.new(1, -252, 0, 34), 22)
+		fn38(viewportFrame, camera, arg.Model)
+		local brainrotName = fn37(notification, frame3, "BrainrotName", tostring(arg.Name or "Brainrot"), UDim2.fromOffset(115, 7), UDim2.new(1, -252, 0, 34), 22)
 		brainrotName.RichText = false
 		brainrotName.TextColor3 = Color3.new(1, 1, 1)
 		brainrotName.TextTruncate = Enum.TextTruncate.AtEnd
 		brainrotName.Font = Enum.Font.GothamBlack
 		brainrotName.ZIndex = 183
 		local tbl15 = {}
-		local function fn43(parent, thickness)
+		local function fn42(parent, thickness)
 			local uiStroke4 = Instance.new("UIStroke")
 			uiStroke4.Name = "SpecialTextOutline"
 			uiStroke4.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
@@ -14351,12 +14617,12 @@ do
 			uiStroke4.Thickness = thickness or 1.15
 			uiStroke4.Transparency = 0.18
 			uiStroke4.Parent = parent
-			local v24 = fn37(parent, secretZebra)
+			local v24 = fn36(parent, secretZebra)
 			if v24 then
 				tbl15[#tbl15 + 1] = v24
 			end
 		end
-		fn43(brainrotName, 1.35)
+		fn42(brainrotName, 1.35)
 		local frame4 = Instance.new("Frame")
 		frame4.Name = "AppearedBadge"
 		frame4.AnchorPoint = Vector2.new(1, 0)
@@ -14380,7 +14646,7 @@ do
 		uiStroke4.Thickness = 1.25
 		uiStroke4.Transparency = 0.2
 		uiStroke4.Parent = frame4
-		local appearedText = fn38(notification, frame4, "AppearedText", "APPEARED!", UDim2.fromOffset(6, 0), UDim2.new(1, -12, 1, 0), 12)
+		local appearedText = fn37(notification, frame4, "AppearedText", "APPEARED!", UDim2.fromOffset(6, 0), UDim2.new(1, -12, 1, 0), 12)
 		appearedText.RichText = false
 		appearedText.Font = Enum.Font.Arcade
 		appearedText.TextColor3 = Color3.new(1, 1, 1)
@@ -14406,7 +14672,7 @@ do
 		uiStroke5.Thickness = 1.2
 		uiStroke5.Transparency = 0.35
 		uiStroke5.Parent = frame5
-		local brainrotValue = fn38(notification, frame5, "BrainrotValue", tostring(arg.ValueText or ""), UDim2.fromOffset(9, 0), UDim2.new(1, -18, 1, 0), 18)
+		local brainrotValue = fn37(notification, frame5, "BrainrotValue", tostring(arg.ValueText or ""), UDim2.fromOffset(9, 0), UDim2.new(1, -18, 1, 0), 18)
 		brainrotValue.RichText = false
 		brainrotValue.Font = Enum.Font.RobotoMono
 		brainrotValue.TextColor3 = Color3.fromRGB(86, 255, 105)
@@ -14435,7 +14701,7 @@ do
 			tween2:Cancel()
 		end
 		if arg.MutationVisible then
-			local brainrotMutation = fn38(notification, frame3, "BrainrotMutation", tostring(arg.MutationText or ""), UDim2.fromOffset(115, 76), UDim2.new(1, -304, 0, 22), 17)
+			local brainrotMutation = fn37(notification, frame3, "BrainrotMutation", tostring(arg.MutationText or ""), UDim2.fromOffset(115, 76), UDim2.new(1, -304, 0, 22), 17)
 			brainrotMutation.RichText = arg.MutationRichText == true
 			brainrotMutation.TextColor3 = arg.MutationColor or Color3.fromRGB(235, 235, 240)
 			brainrotMutation.TextStrokeColor3 = arg.MutationStrokeColor or Color3.fromRGB(0, 0, 0)
@@ -14545,13 +14811,13 @@ do
 		uiGradient6.Parent = frame8
 		TweenService:Create(uiScale, TweenInfo.new(0.42, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = v21 }):Play()
 		TweenService:Create(frame8, TweenInfo.new(1.25, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { Position = UDim2.fromScale(1.18, -0.12) }):Play()
-		fn36()
+		fn35()
 		local n10 = tonumber(arg2) or 6
 		pcall(function()
 			game:GetService("Debris"):AddItem(frame, n10 + 1.5)
 		end)
 		local flag7 = false
-		local function fn44()
+		local function fn43()
 			if flag7 then
 				return
 			end
@@ -14563,7 +14829,7 @@ do
 			pcall(function()
 				tween:Cancel()
 			end)
-			fn40(frame)
+			fn39(frame)
 			if frame.Parent then
 				pcall(function()
 					frame:Destroy()
@@ -14579,7 +14845,7 @@ do
 				flag8 = not frame3.Parent
 			end
 			if flag8 then
-				fn44()
+				fn43()
 				return
 			end
 			pcall(function()
@@ -14601,12 +14867,12 @@ do
 				end
 				TweenService:Create(frame3, TweenInfo.new(0.28), { BackgroundTransparency = 1 }):Play()
 			end)
-			task.delay(0.34, fn44)
+			task.delay(0.34, fn43)
 		end)
-		task.delay(n10 + 1, fn44)
+		task.delay(n10 + 1, fn43)
 		return true
 	end
-	local function fn43(arg)
+	local function fn42(arg)
 		local match, v20 = tostring(arg or ""):gsub("[%$,/s]", ""):gsub("%s+", ""):match("^([%d%.]+)([KkMmBbTt]?)$")
 		local num = tonumber(match)
 		if not num then
@@ -14614,7 +14880,7 @@ do
 		end
 		return num * (({ K = 1000, M = 1000000, B = 1e9, T = 1e12 })[string.upper(v20)] or 1)
 	end
-	local function fn44(arg)
+	local function fn43(arg)
 		if arg >= 1e12 then
 			return string.format("$%.2fT/s", arg / 1e12)
 		end
@@ -14629,10 +14895,10 @@ do
 		end
 		return string.format("$%d/s", math.floor(arg))
 	end
-	local function fn45(arg)
+	local function fn44(arg)
 		return arg:FindFirstChild("RootPart") or arg.PrimaryPart or arg:FindFirstChildWhichIsA("BasePart")
 	end
-	local function fn46()
+	local function fn45()
 		local tbl14 = {}
 		local debris = Workspace:FindFirstChild("Debris")
 		if not debris then
@@ -14646,13 +14912,13 @@ do
 				if displayName and displayName:IsA("TextLabel") and generation and generation:IsA("TextLabel") then
 					local str4 = tostring(displayName.Text or "")
 					tbl14[str4] = tbl14[str4] or {}
-					tbl14[str4][#tbl14[str4] + 1] = { Position = child.Position, Value = fn43(generation.Text), Overhead = animalOverhead }
+					tbl14[str4][#tbl14[str4] + 1] = { Position = child.Position, Value = fn42(generation.Text), Overhead = animalOverhead }
 				end
 			end
 		end
 		return tbl14
 	end
-	local function fn47(arg, arg2, arg3)
+	local function fn46(arg, arg2, arg3)
 		local v20, v21, v22 = ipairs(arg3[arg] or {})
 		local n10 = 14
 		local v23 = nil
@@ -14665,7 +14931,7 @@ do
 		end
 		return v23
 	end
-	local function fn48(arg, arg2)
+	local function fn47(arg, arg2)
 		local v20 = tbl10[arg.Name]
 		local n10 = type(v20) == "table" and tonumber(v20.Generation) or 0
 		if n10 <= 0 then
@@ -14701,21 +14967,21 @@ do
 		end
 		return v21
 	end
-	local function fn49()
+	local function fn48()
 		local tbl14 = {}
 		local plots = Workspace:FindFirstChild("Plots")
 		if not plots then
 			return tbl14, 0
 		end
-		local v20 = fn46()
+		local v20 = fn45()
 		local n10 = 0
 		for _, child in ipairs(plots:GetChildren()) do
 			for _, child2 in ipairs(child:GetChildren()) do
 				if child2:IsA("Model") and tbl10[child2.Name] then
-					local v21 = fn45(child2)
+					local v21 = fn44(child2)
 					if v21 then
-						local overhead = fn47(child2.Name, v21.Position, v20)
-						local v22 = fn48(child2, overhead)
+						local overhead = fn46(child2.Name, v21.Position, v20)
+						local v22 = fn47(child2, overhead)
 						if v22 > 0 then
 							local v23 = tbl10[child2.Name]
 							overhead = overhead and overhead.Overhead
@@ -14769,7 +15035,7 @@ do
 								Model = child2,
 								Name = child2.Name,
 								Value = v22,
-								ValueText = fn44(v22),
+								ValueText = fn43(v22),
 								Rarity = rarity and tostring(rarity) or "",
 								MutationVisible = flag7,
 								MutationText = text and tostring(text) or nil,
@@ -14793,19 +15059,20 @@ do
 		end
 		return tbl14, n10
 	end
-	local function fn50(arg, arg2)
-		fn42(arg, 7, arg2 or "Secret Zebra")
+	local function fn49(arg, arg2)
+		fn41(arg, 7, arg2 or "Secret Zebra")
 	end
-	local function fn51()
+	local function fn50()
 		table.clear(obj2)
-		local v20, v21 = fn49()
+		local v20, v21 = fn48()
 		for _, v22 in ipairs(v20) do
 			obj2[v22.Model] = { FirstSeen = -math.huge, Value = v22.Value }
 		end
+		n8 = v21
 	end
-	local function fn52()
+	local function fn51()
 		local now = os.clock()
-		local v20, v21 = fn49()
+		local v20, v21 = fn48()
 		local tbl14 = {}
 		local n10 = 0
 		for _, v22 in ipairs(v20) do
@@ -14832,26 +15099,28 @@ do
 				end
 			end
 		end
+		n8 = v21
 		if flag6 and v22 then
-			fn50(v22)
+			fn49(v22)
 		elseif not flag6 then
 			table.sort(tbl14, function(arg, arg2)
 				return arg.Value > arg2.Value
 			end)
 			for _, v23 in ipairs(tbl14) do
-				fn50(v23)
+				fn49(v23)
 			end
 		end
 	end
-	local function fn53()
+	local function fn52()
+		flag5 = false
 		if connection then
 			connection:Disconnect()
 			connection = nil
 		end
 	end
-	local function fn54()
-		fn53()
-		fn51()
+	local function fn53()
+		fn52()
+		fn50()
 		flag5 = true
 		n9 = os.clock() + n5
 		connection = RunService.Heartbeat:Connect(function()
@@ -14859,11 +15128,11 @@ do
 				return
 			end
 			n9 = os.clock() + n5
-			pcall(fn52)
+			pcall(fn51)
 		end)
 	end
-	local function fn55()
-		fn53()
+	local function onEvent2()
+		fn52()
 		for i_ = #tbl9, 1, -1 do
 			local v20 = tbl9[i_]
 			if v20 and v20.Parent then
@@ -14874,17 +15143,19 @@ do
 		if v17 and v17.Parent then
 			v17:Destroy()
 		end
+		v17 = nil
+		v18 = nil
 	end
-	v15.Event:Connect(fn55)
-	chilliBrainrotNotificationRuntim.Destroying:Connect(fn55)
+	v15.Event:Connect(onEvent2)
+	chilliBrainrotNotificationRuntim.Destroying:Connect(onEvent2)
 	v10:CreateToggle({
 		Name = "Brainrot Notifications",
 		Default = false,
 		Callback = function(arg)
 			if arg then
-				fn54()
-			else
 				fn53()
+			else
+				fn52()
 			end
 		end,
 	})
@@ -14907,7 +15178,7 @@ do
 	local v20 = nil
 	local n10 = 1
 	local str4 = "M/s"
-	local function fn32(arg, arg2)
+	local function fn31(arg, arg2)
 		if arg ~= nil then
 			n10 = math.floor(tonumber(arg) or n10)
 		end
@@ -14921,7 +15192,7 @@ do
 		end
 		n7 = n10 * (tbl14[str4] or tbl14["M/s"]).Mult
 	end
-	local function fn33(arg)
+	local function fn32(arg)
 		str4 = tostring(arg)
 		local ms = tbl14[str4] or tbl14["M/s"]
 		if v20 and v20.SetRange then
@@ -14933,10 +15204,10 @@ do
 			if n11 ~= min then
 				v20:Set(n11)
 			else
-				fn32(n11, str4)
+				fn31(n11, str4)
 			end
 		else
-			fn32(nil, str4)
+			fn31(nil, str4)
 		end
 	end
 	v20 = v10:CreateSlider({
@@ -14954,12 +15225,12 @@ do
 			ColorEnabled = true,
 			Colors = { Number = Color3.fromRGB(255, 255, 255), Suffix = Color3.fromRGB(58, 255, 55) },
 			Callback = function(arg)
-				fn33(arg)
+				fn32(arg)
 			end,
 		},
 		Quick = false,
 		Callback = function(arg)
-			fn32(arg, nil)
+			fn31(arg, nil)
 		end,
 	})
 end
@@ -14970,7 +15241,7 @@ v10:CreateInput({
 	Default = "rbxassetid://110902246151945",
 	MaxLength = 40,
 	Callback = function(arg)
-		fn30(arg)
+		fn29(arg)
 	end,
 })
 v10:CreateButton({
@@ -14978,7 +15249,7 @@ v10:CreateButton({
 	ButtonText = "Apply",
 	Callback = function()
 		task.spawn(function()
-			fn31()
+			fn30()
 		end)
 	end,
 })
@@ -14998,10 +15269,12 @@ v20:CreateSlider({
 		local n10 = math.clamp(math.floor(tonumber(arg) or 240), 30, 1000)
 		if type(setfpscap) == "function" then
 			if pcall(setfpscap, n10) then
+				flag7 = false
 				return
 			end
 		end
 		if not flag7 then
+			flag7 = true
 			v.Notify("FPS Cap Unavailable", "This environment does not support setfpscap.", 5)
 		end
 	end,
@@ -15034,7 +15307,7 @@ do
 	local bindableEvent = Instance.new("BindableEvent")
 	bindableEvent.Name = "Cleanup"
 	bindableEvent.Parent = folder
-	local function fn32(arg, arg2, arg3)
+	local function fn31(arg, arg2, arg3)
 		local ok, result = pcall(arg)
 		if not ok then
 			return
@@ -15042,7 +15315,7 @@ do
 		tbl15[#tbl15 + 1] = { Setter = arg2, Value = result }
 		pcall(arg2, arg3)
 	end
-	local function fn33(arg, arg2, arg3)
+	local function fn32(arg, arg2, arg3)
 		local tbl16 = obj3[arg]
 		if not tbl16 then
 			tbl16 = {}
@@ -15061,7 +15334,7 @@ do
 			arg[arg2] = arg3
 		end)
 	end
-	local function fn34(arg)
+	local function fn33(arg)
 		if not flag8 or not arg.Parent then
 			return
 		end
@@ -15069,36 +15342,36 @@ do
 			return
 		end
 		if arg:IsA("ParticleEmitter") then
-			fn33(arg, "Enabled", false)
-			fn33(arg, "Rate", 0)
+			fn32(arg, "Enabled", false)
+			fn32(arg, "Rate", 0)
 		elseif arg:IsA("Trail") or arg:IsA("Beam") then
-			fn33(arg, "Enabled", false)
+			fn32(arg, "Enabled", false)
 		elseif arg:IsA("PointLight") or arg:IsA("SpotLight") or arg:IsA("SurfaceLight") then
-			fn33(arg, "Enabled", false)
-			fn33(arg, "Brightness", 0)
+			fn32(arg, "Enabled", false)
+			fn32(arg, "Brightness", 0)
 		elseif arg:IsA("Fire") or arg:IsA("Smoke") or arg:IsA("Sparkles") then
-			fn33(arg, "Enabled", false)
+			fn32(arg, "Enabled", false)
 		elseif arg:IsA("Explosion") then
-			fn33(arg, "Visible", false)
+			fn32(arg, "Visible", false)
 		elseif arg:IsA("SpecialMesh") then
-			fn33(arg, "TextureId", "")
+			fn32(arg, "TextureId", "")
 		elseif arg:IsA("Decal") or arg:IsA("Texture") then
 			if not (arg.Name == "face" and arg.Parent and arg.Parent.Name == "Head") then
-				fn33(arg, "Transparency", 1)
+				fn32(arg, "Transparency", 1)
 			end
 		elseif arg:IsA("BasePart") then
-			fn33(arg, "CastShadow", false)
-			fn33(arg, "Material", Enum.Material.Plastic)
-			fn33(arg, "Reflectance", 0)
+			fn32(arg, "CastShadow", false)
+			fn32(arg, "Material", Enum.Material.Plastic)
+			fn32(arg, "Reflectance", 0)
 		elseif arg:IsA("PostEffect") then
-			fn33(arg, "Enabled", false)
+			fn32(arg, "Enabled", false)
 		elseif arg:IsA("Atmosphere") then
-			fn33(arg, "Density", 0)
-			fn33(arg, "Haze", 0)
-			fn33(arg, "Glare", 0)
+			fn32(arg, "Density", 0)
+			fn32(arg, "Haze", 0)
+			fn32(arg, "Glare", 0)
 		end
 	end
-	local function fn35()
+	local function fn34()
 		for _, v21 in ipairs(tbl14) do
 			if v21.Connected then
 				v21:Disconnect()
@@ -15106,109 +15379,109 @@ do
 		end
 		table.clear(tbl14)
 	end
-	local function fn36()
+	local function fn35()
 		local rendering = settings().Rendering
 		local terrain = Workspace.Terrain
-		fn32(function()
+		fn31(function()
 			return Workspace.StreamingEnabled
 		end, function(streamingEnabled)
 			Workspace.StreamingEnabled = streamingEnabled
 		end, true)
-		fn32(function()
+		fn31(function()
 			return Workspace.StreamingMinRadius
 		end, function(streamingMinRadius)
 			Workspace.StreamingMinRadius = streamingMinRadius
 		end, 64)
-		fn32(function()
+		fn31(function()
 			return Workspace.StreamingTargetRadius
 		end, function(streamingTargetRadius)
 			Workspace.StreamingTargetRadius = streamingTargetRadius
 		end, 256)
-		fn32(function()
+		fn31(function()
 			return Workspace.StreamingIntegrityMode
 		end, function(streamingIntegrityMode)
 			Workspace.StreamingIntegrityMode = streamingIntegrityMode
 		end, Enum.StreamingIntegrityMode.MinimumRadiusPause)
-		fn32(function()
+		fn31(function()
 			return rendering.QualityLevel
 		end, function(qualityLevel)
 			rendering.QualityLevel = qualityLevel
 		end, Enum.QualityLevel.Level01)
-		fn32(function()
+		fn31(function()
 			return rendering.MeshPartDetailLevel
 		end, function(meshPartDetailLevel)
 			rendering.MeshPartDetailLevel = meshPartDetailLevel
 		end, Enum.MeshPartDetailLevel.Level01)
-		fn32(function()
+		fn31(function()
 			return rendering.EditQualityLevel
 		end, function(editQualityLevel)
 			rendering.EditQualityLevel = editQualityLevel
 		end, Enum.QualityLevel.Level01)
-		fn32(function()
+		fn31(function()
 			return Lighting.GlobalShadows
 		end, function(globalShadows)
 			Lighting.GlobalShadows = globalShadows
 		end, false)
-		fn32(function()
+		fn31(function()
 			return Lighting.FogEnd
 		end, function(fogEnd)
 			Lighting.FogEnd = fogEnd
 		end, 9e9)
-		fn32(function()
+		fn31(function()
 			return Lighting.Technology
 		end, function(technology)
 			Lighting.Technology = technology
 		end, Enum.Technology.Legacy)
-		fn32(function()
+		fn31(function()
 			return Lighting.EnvironmentDiffuseScale
 		end, function(environmentDiffuseScale)
 			Lighting.EnvironmentDiffuseScale = environmentDiffuseScale
 		end, 0)
-		fn32(function()
+		fn31(function()
 			return Lighting.EnvironmentSpecularScale
 		end, function(environmentSpecularScale)
 			Lighting.EnvironmentSpecularScale = environmentSpecularScale
 		end, 0)
-		fn32(function()
+		fn31(function()
 			return terrain.Decoration
 		end, function(decoration)
 			terrain.Decoration = decoration
 		end, false)
-		fn32(function()
+		fn31(function()
 			return terrain.WaterWaveSize
 		end, function(waterWaveSize)
 			terrain.WaterWaveSize = waterWaveSize
 		end, 0)
-		fn32(function()
+		fn31(function()
 			return terrain.WaterWaveSpeed
 		end, function(waterWaveSpeed)
 			terrain.WaterWaveSpeed = waterWaveSpeed
 		end, 0)
-		fn32(function()
+		fn31(function()
 			return terrain.WaterReflectance
 		end, function(waterReflectance)
 			terrain.WaterReflectance = waterReflectance
 		end, 0)
-		fn32(function()
+		fn31(function()
 			return terrain.WaterTransparency
 		end, function(waterTransparency)
 			terrain.WaterTransparency = waterTransparency
 		end, 1)
 	end
-	local function fn37(arg, arg2)
+	local function fn36(arg, arg2)
 		local descendants = arg:GetDescendants()
 		for i_, descendant in ipairs(descendants) do
 			if not flag8 or n10 ~= arg2 then
 				return false
 			end
-			fn34(descendant)
+			fn33(descendant)
 			if i_ % n11 == 0 then
 				RunService.Heartbeat:Wait()
 			end
 		end
 		return true
 	end
-	local function fn38()
+	local function fn37()
 		local n12 = 0
 		for k, v21 in pairs(obj3) do
 			if k.Parent then
@@ -15225,37 +15498,37 @@ do
 			end
 		end
 	end
-	local function fn39()
+	local function onEvent2()
 		if not flag8 then
 			return
 		end
 		flag8 = false
 		n10 += 1
-		fn35()
+		fn34()
 		if thread then
 			pcall(task.cancel, thread)
 			thread = nil
 		end
-		fn38()
+		fn37()
 		for i_ = #tbl15, 1, -1 do
 			local v21 = tbl15[i_]
 			pcall(v21.Setter, v21.Value)
 		end
 		table.clear(tbl15)
 	end
-	local function fn40()
+	local function fn38()
 		if flag8 then
 			return
 		end
 		flag8 = true
 		n10 += 1
 		local v21 = n10
-		fn36()
+		fn35()
 		tbl14[#tbl14 + 1] = Workspace.DescendantAdded:Connect(function(descendant)
 			if flag8 and n10 == v21 then
 				task.defer(function()
 					if flag8 and n10 == v21 then
-						fn34(descendant)
+						fn33(descendant)
 					end
 				end)
 			end
@@ -15264,28 +15537,28 @@ do
 			if flag8 and n10 == v21 then
 				task.defer(function()
 					if flag8 and n10 == v21 then
-						fn34(descendant)
+						fn33(descendant)
 					end
 				end)
 			end
 		end)
 		thread = task.spawn(function()
-			if not fn37(Workspace, v21) then
+			if not fn36(Workspace, v21) then
 				return
 			end
-			fn37(Lighting, v21)
+			fn36(Lighting, v21)
 		end)
 	end
-	bindableEvent.Event:Connect(fn39)
-	folder.Destroying:Connect(fn39)
+	bindableEvent.Event:Connect(onEvent2)
+	folder.Destroying:Connect(onEvent2)
 	v20:CreateToggle({
 		Name = "Optimizer",
 		Default = false,
 		Callback = function(arg)
 			if arg then
-				fn40()
+				fn38()
 			else
-				fn39()
+				onEvent2()
 			end
 		end,
 	})
@@ -15296,25 +15569,25 @@ do
 	local connection3 = nil
 	local tbl14 = {}
 	local tbl15 = {}
-	local function fn32(arg)
+	local function fn31(arg)
 		return arg:IsA("Accessory") or arg:IsA("Clothing") or arg:IsA("ShirtGraphic")
 	end
-	local function fn33(arg)
-		if flag9 and arg.Parent and fn32(arg) then
+	local function fn32(arg)
+		if flag9 and arg.Parent and fn31(arg) then
 			pcall(function()
 				arg:Destroy()
 			end)
 		end
 	end
-	local function fn34(arg)
+	local function fn33(arg)
 		if not flag9 or not arg then
 			return
 		end
 		for _, descendant in ipairs(arg:GetDescendants()) do
-			fn33(descendant)
+			fn32(descendant)
 		end
 	end
-	local function fn35(player)
+	local function onPlayerRemoving(player)
 		local v21 = tbl14[player]
 		if v21 then
 			v21:Disconnect()
@@ -15326,63 +15599,66 @@ do
 			tbl15[player] = nil
 		end
 	end
-	local function fn36(arg, arg2)
+	local function fn34(arg, arg2)
 		local v21 = tbl14[arg]
 		if v21 then
 			v21:Disconnect()
 		end
 		tbl14[arg] = arg2.DescendantAdded:Connect(function(descendant)
-			if flag9 and fn32(descendant) then
-				task.defer(fn33, descendant)
+			if flag9 and fn31(descendant) then
+				task.defer(fn32, descendant)
 			end
 		end)
-		fn34(arg2)
+		fn33(arg2)
 	end
-	local function fn37(player)
-		fn35(player)
+	local function onPlayerAdded(player)
+		onPlayerRemoving(player)
 		tbl15[player] = player.CharacterAdded:Connect(function(character_)
 			if flag9 then
-				fn36(player, character_)
+				fn34(player, character_)
 			end
 		end)
 		if player.Character then
-			fn36(player, player.Character)
+			fn34(player, player.Character)
 		end
 	end
-	local function fn38()
+	local function fn35()
 		flag9 = false
 		if connection2 then
 			connection2:Disconnect()
+			connection2 = nil
 		end
 		if connection3 then
 			connection3:Disconnect()
+			connection3 = nil
 		end
 		for k in pairs(tbl15) do
-			fn35(k)
+			onPlayerRemoving(k)
 		end
 		for k in pairs(tbl14) do
-			fn35(k)
+			onPlayerRemoving(k)
 		end
 	end
-	local function fn39()
+	local function fn36()
 		if flag9 then
 			return
 		end
-		connection2 = Players.PlayerAdded:Connect(fn37)
-		connection3 = Players.PlayerRemoving:Connect(fn35)
+		flag9 = true
+		connection2 = Players.PlayerAdded:Connect(onPlayerAdded)
+		connection3 = Players.PlayerRemoving:Connect(onPlayerRemoving)
 		for _, player in ipairs(Players:GetPlayers()) do
-			fn37(player)
+			onPlayerAdded(player)
 		end
 	end
-	fn2(fn38)
+	fn2(fn35)
 	v20:CreateToggle({
 		Name = "Hide Player Cosmetics",
 		Default = false,
 		Callback = function(arg)
 			if arg then
-				fn39()
+				fn36()
 			else
-				fn38()
+				fn35()
 			end
 		end,
 	})
@@ -15397,16 +15673,16 @@ local n13
 n13 = 0.2
 local n14
 n14 = 8
-local fn32, fn33
+local fn31, fn32
 local v21 = v2:CreateState({ Name = "FPS and Ping Position", Default = {} })
-fn32 = function()
+fn31 = function()
 	local v22 = v21:Get()
 	if type(v22) == "table" and type(v22.XOffset) == "number" and type(v22.YOffset) == "number" then
 		return UDim2.new(tonumber(v22.XScale) or 0, v22.XOffset, tonumber(v22.YScale) or 0, v22.YOffset)
 	end
 	return UDim2.new(0, 16, 0, 16)
 end
-fn33 = function(arg)
+fn32 = function(arg)
 	v21:Set({ XScale = arg.X.Scale, XOffset = arg.X.Offset, YScale = arg.Y.Scale, YOffset = arg.Y.Offset })
 end
 local color
@@ -15431,14 +15707,14 @@ do
 	pcall(function()
 		gothamBold = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.ExtraBold, Enum.FontStyle.Normal)
 	end)
-	local function fn34(arg)
+	local function fn33(arg)
 		if typeof(gothamBold) == "Font" then
 			arg.FontFace = gothamBold
 		else
 			arg.Font = Enum.Font.GothamBold
 		end
 	end
-	local function fn35(arg)
+	local function fn34(arg)
 		if arg >= 100 then
 			return color
 		end
@@ -15447,7 +15723,7 @@ do
 		end
 		return color3
 	end
-	local function fn36(arg)
+	local function fn35(arg)
 		if arg <= 90 then
 			return color
 		end
@@ -15456,7 +15732,7 @@ do
 		end
 		return color3
 	end
-	local function fn37()
+	local function fn36()
 		if not uiScale then
 			return
 		end
@@ -15467,7 +15743,7 @@ do
 		end
 		uiScale.Scale = math.clamp(currentCamera.X * n12 / n11, 0.7, 1.4) * n15
 	end
-	local function fn38()
+	local function fn37()
 		for _, v26 in ipairs(tbl14) do
 			pcall(function()
 				v26:Disconnect()
@@ -15497,12 +15773,12 @@ do
 		textLabel.TextColor3 = textColor3
 		textLabel.TextScaled = true
 		textLabel.TextXAlignment = textXAlignment
-		fn34(textLabel)
+		fn33(textLabel)
 		textLabel.Parent = parent
 		return textLabel
 	end
-	local function fn39()
-		fn38()
+	local function fn38()
+		fn37()
 		local v26 = CoreGui
 		if type(gethui) == "function" then
 			local ok, result = pcall(gethui)
@@ -15533,7 +15809,7 @@ do
 		frame.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
 		frame.BackgroundTransparency = 0.28
 		frame.BorderSizePixel = 0
-		frame.Position = fn32()
+		frame.Position = fn31()
 		frame.Size = UDim2.fromOffset(132, 34)
 		frame.Parent = screenGui
 		Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 12)
@@ -15544,7 +15820,7 @@ do
 		uiStroke.Parent = frame
 		uiScale = Instance.new("UIScale")
 		uiScale.Parent = frame
-		fn37()
+		fn36()
 		v22 = createTextLabel(frame, 12, 34, Enum.TextXAlignment.Left, color)
 		createTextLabel(frame, 48, 22, Enum.TextXAlignment.Left, color4).Text = "FPS"
 		local frame2 = Instance.new("Frame")
@@ -15559,7 +15835,7 @@ do
 		createTextLabel(frame, 113, 14, Enum.TextXAlignment.Left, color4).Text = "ms"
 		local currentCamera = Workspace.CurrentCamera
 		if currentCamera then
-			tbl14[#tbl14 + 1] = currentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fn37)
+			tbl14[#tbl14 + 1] = currentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fn36)
 		end
 		local flag10 = false
 		local v27 = nil
@@ -15606,7 +15882,10 @@ do
 				flag12 = not v27 and input.UserInputType == Enum.UserInputType.MouseButton1
 			end
 			if flag12 then
-				fn33(frame.Position)
+				flag10 = false
+				v27 = nil
+				position = nil
+				fn32(frame.Position)
 			end
 		end)
 		tbl14[#tbl14 + 1] = RunService.RenderStepped:Connect(function(deltaTime)
@@ -15628,8 +15907,9 @@ do
 			local n20 = math.floor(n16 + 0.5)
 			local text = tostring(n20)
 			if text ~= v24 then
+				v24 = text
 				v22.Text = text
-				v22.TextColor3 = fn35(n20)
+				v22.TextColor3 = fn34(n20)
 			end
 			local n21 = 0
 			pcall(function()
@@ -15638,8 +15918,9 @@ do
 			local n22 = math.floor(n21 + 0.5)
 			local text2 = tostring(n22)
 			if text2 ~= v25 then
+				v25 = text2
 				v23.Text = text2
-				v23.TextColor3 = fn36(n22)
+				v23.TextColor3 = fn35(n22)
 			end
 		end)
 	end
@@ -15659,22 +15940,22 @@ do
 			Callback = function(arg)
 				flag9 = arg == true
 				if flag9 then
-					fn39()
-				else
 					fn38()
+				else
+					fn37()
 				end
 			end,
 		}),
 		Callback = function(arg)
 			n15 = math.clamp((tonumber(arg) or 100) / 100, 0.6, 1.6)
-			fn37()
+			fn36()
 		end,
 	})
-	fn2(fn38)
+	fn2(fn37)
 end
 do
 	local v22 = Server:CreateSection({ Name = "Server", Expanded = true })
-	local function fn34()
+	local function fn33()
 		if type(queue_on_teleport) == "function" then
 			return queue_on_teleport
 		end
@@ -15689,14 +15970,14 @@ do
 		end
 		return nil
 	end
-	local function fn35(arg)
+	local function fn34(arg)
 		pcall(function()
 			TeleportService:SetTeleportSetting("__ChilliAutoLoadScriptEnabled", arg)
 		end)
 		if not arg then
 			return true
 		end
-		local v23 = fn34()
+		local v23 = fn33()
 		if not v23 then
 			return false
 		end
@@ -15730,9 +16011,9 @@ end
 		Default = true,
 		Callback = function(arg)
 			local flag9 = arg == true
-			if not fn35(flag9) and flag9 then
+			if not fn34(flag9) and flag9 then
 				task.defer(function()
-					fn35(false)
+					fn34(false)
 					if v23 and v23:Get() == true then
 						v23:Set(false, false)
 					end
@@ -15759,6 +16040,7 @@ end
 			if flag9 then
 				return
 			end
+			flag9 = true
 			task.spawn(function()
 				local v24 = str4
 				local str5 = tostring(game.JobId or "")
@@ -15794,16 +16076,18 @@ end
 							nextPageCursor = result.nextPageCursor
 							if not nextPageCursor or nextPageCursor == "" then
 								break
+							else
 							end
 						end
 					end
 				end
 				if #tbl14 == 0 then
+					flag9 = false
 					v.Notify("Server Hop Failed", "No different public server is currently available.", 5)
 					return
 				end
 				if v23 and v23:Get() == true then
-					fn35(true)
+					fn34(true)
 				end
 				local id
 				if flag10 then
@@ -15820,6 +16104,7 @@ end
 				if not pcall(function()
 					TeleportService:TeleportToPlaceInstance(game.PlaceId, id, localPlayer)
 				end) then
+					flag9 = false
 					v.Notify("Server Hop Failed", "Roblox could not join the selected server.", 5)
 				end
 			end)
@@ -15835,7 +16120,7 @@ end
 	})
 	local flag10 = false
 	local str5 = ""
-	local function fn36(arg)
+	local function fn35(arg)
 		return tostring(arg or ""):match("^%s*(.-)%s*$")
 	end
 	v22:CreateInput({
@@ -15844,14 +16129,14 @@ end
 		Default = "",
 		MaxLength = 100,
 		Callback = function(arg)
-			str5 = fn36(arg)
+			str5 = fn35(arg)
 		end,
 	})
 	v22:CreateButton({
 		Name = "Join Job ID",
 		ButtonText = "Join",
 		Callback = function()
-			local v24 = fn36(str5)
+			local v24 = fn35(str5)
 			local v25 = flag10
 			local flag11
 			if flag10 then
@@ -15891,9 +16176,13 @@ end
 			if flag10 or game.JobId == "" then
 				return false
 			end
+			flag10 = true
 			local ok = pcall(function()
 				TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, localPlayer)
 			end)
+			if not ok then
+				flag10 = false
+			end
 			return ok
 		end,
 	})
