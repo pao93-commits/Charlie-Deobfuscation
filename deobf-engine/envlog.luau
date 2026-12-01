@@ -3322,6 +3322,41 @@ local HARNESS_SRC = realInfo(1, "s")
 local fakeDebug = {}
 for k, v in R.pairs(debug) do fakeDebug[k] = v end
 
+-- Lua 5.1 debug.getinfo (Roblox scripts expect it; the stand-alone Luau CLI
+-- only has debug.info). Luraph's environment test walks these fields.
+fakeDebug.getinfo = function(f, what)
+    local fn, level = nil, nil
+    if R.type(f) == "number" then
+        level = f
+        local ok, res = pcall(realInfo, level, "f")
+        fn = ok and res or nil
+    elseif R.type(f) == "function" then
+        fn = f
+    else
+        return nil
+    end
+    if R.type(fn) ~= "function" then return nil end
+    local t = {}
+    local okS, src = pcall(realInfo, fn, "s")
+    local okL, line = pcall(realInfo, fn, "l")
+    local okA, np = pcall(realInfo, fn, "a")
+    local okV, va = pcall(realInfo, fn, "v")
+    local okN, nm, nw = pcall(realInfo, fn, "n")
+    t.source = (okS and src) or "=[C]"
+    t.short_src = (okS and src and src:sub(1, 60)) or "[C]"
+    t.linedefined = (okL and line) or -1
+    t.lastlinedefined = (okL and line) or -1
+    t.currentline = -1
+    t.what = (okS and src and src:find("=[C]", 1, true)) and "C" or "Lua"
+    t.nups = 0
+    t.nparams = (okA and np) or 0
+    t.isvararg = (okV and va) or false
+    t.namewhat = (okN and nw) or ""
+    t.name = (okN and nm) or nil
+    t.func = fn
+    return t
+end
+
 local function isHarness(f)
 	return R.type(f) == "function" and realInfo(f, "s") == HARNESS_SRC
 end
