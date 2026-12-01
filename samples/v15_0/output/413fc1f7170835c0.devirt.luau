@@ -4231,7 +4231,6 @@ If a higher-priority feature is active, it will temporarily pause teleporting fo
 														local attribute2 = v10:GetAttribute("CorePartName") or v10:GetAttribute("SeedName")
 														local attribute3 = v10:GetAttribute("Mutation")
 														local ok, result = pcall(v6, attribute2, v10:GetAttribute("SizeMulti"), attribute3, localPlayer, nil)
-
 													end
 													continue
 												end

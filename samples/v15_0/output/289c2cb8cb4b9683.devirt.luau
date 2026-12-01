@@ -79,7 +79,6 @@ do
 					return result
 				end
 				chilliLibraryFailedToLoad = tostring(result)
-
 				fn("library load attempt " .. i .. " failed: " .. chilliLibraryFailedToLoad)
 				task.wait(1 + i * 0.5)
 			end
@@ -5076,7 +5075,6 @@ do
 				end
 				local num = tonumber(v25)
 				local flag4 = num ~= nil and v22 ~= nil and num < v22
-
 				if flag4 then
 					table.clear(tbl23)
 				end
@@ -5682,7 +5680,6 @@ do
 					if not (i > arg2) then
 						if not v24.Equipped then
 							table.insert(tbl24, v24.Uid)
-
 						end
 						continue
 					end
@@ -16855,7 +16852,6 @@ do
 			end
 			n19 = os.clock()
 			pcall(fn38, arg)
-
 			if flag7 then
 				fn37()
 			end
@@ -18035,9 +18031,8 @@ do
 			if x <= 0 then
 				return nil
 			end
-			local widthUnits = x / n19
 			arg.WidthKey = v21
-			arg.WidthUnits = widthUnits
+			arg.WidthUnits = x / n19
 			return arg.WidthUnits
 		end
 		local function fn37(arg, arg2)
@@ -18056,9 +18051,8 @@ do
 			if y <= 0 then
 				return nil
 			end
-			local heightUnits = y / n19
 			arg.HeightKey = v21
-			arg.HeightUnits = heightUnits
+			arg.HeightUnits = y / n19
 			return arg.HeightUnits
 		end
 		local function fn38(arg)
@@ -20533,7 +20527,6 @@ end
 						end
 						break
 					end
-
 				end)
 			end,
 		})

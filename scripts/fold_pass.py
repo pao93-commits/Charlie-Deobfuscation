@@ -35,8 +35,10 @@ RE_NAME = re.compile(r"[A-Za-z_]\w*")
 
 # pure literal / variable initializer (no calls, no operators beyond arith)
 PURE_RE = re.compile(
-    r"^[-+]?(0[xX][0-9a-fA-F_]+|\d[\d_]*(\.[\d_]*)?([eE][-+]?\d+)?)"
-    r"$|^nil$|^true$|^false$|^[A-Za-z_]\w*$")
+    r"^[-+]?(0[xX][0-9a-fA-F_]+|\d[\d_]*(\.[\d_]*)?([eE][-+]?\d+)?)$"
+    r"|^nil$|^true$|^false$|^[A-Za-z_]\w*$"
+    '|^"(?:\\\\.|[^"\\\\])*"$'
+    "|^'(?:\\\\.|[^'\\\\])*'$")
 
 
 def strip_strings(line):
@@ -119,7 +121,8 @@ def inline_once(lines, decl_idx, decl_m):
         return None
     if not PURE_RE.match(expr) and not re.match(
             r"^[-+]?(0[xX][0-9a-fA-F_]+|\d[\d_]*(\.[\d_]*)?([eE][-+]?\d+)?)"
-            r"\s*[-+*/%^]\s*[-+]?(0[xX][0-9a-fA-F_]+|\d[\d_]*(\.[\d_]*)?([eE][-+]?\d+)?)$", expr):
+            r"\s*[-+*/%^]\s*[-+]?(0[xX][0-9a-fA-F_]+|\d[\d_]*(\.[\d_]*)?([eE][-+]?\d+)?)$", expr) \
+            and not re.match(r"^[A-Za-z_]\w*\s*[-+*/%^]\s*[A-Za-z_]\w*$", expr):
         return None
     if occurrences(lines, name) != 2:
         return None
@@ -136,6 +139,17 @@ def inline_once(lines, decl_idx, decl_m):
     if use_idx is None:
         # dead declaration: drop it
         return lines[:decl_idx] + lines[decl_idx + 1:]
+    # variable/variable split arithmetic: only fold when the use is close and
+    # no operand is reassigned between the def and the use
+    if re.match(r"^[A-Za-z_]\w*\s*[-+*/%^]\s*[A-Za-z_]\w*$", expr):
+        if use_idx - decl_idx > 5:
+            return None
+        ops = re.findall(r"[A-Za-z_]\w*", expr)
+        for k in range(decl_idx + 1, use_idx):
+            masked = strip_strings(lines[k])
+            for op in ops:
+                if re.search(r"\b%s\s*=[^=]" % re.escape(op), masked):
+                    return None
     use = lines[use_idx]
     masked = strip_strings(use)
     # replace only the first occurrence outside strings
@@ -173,7 +187,7 @@ def fold_file(lines):
             if not PURE_RE.match(expr) and not re.match(
                     r"^[-+]?(0[xX][0-9a-fA-F_]+|\d[\d_]*(\.[\d_]*)?([eE][-+]?\d+)?)"
                     r"\s*[-+*/%^]\s*[-+]?(0[xX][0-9a-fA-F_]+|\d[\d_]*(\.[\d_]*)?([eE][-+]?\d+)?)$",
-                    expr):
+                    expr) and not re.match(r"^[A-Za-z_]\w*\s*[-+*/%^]\s*[A-Za-z_]\w*$", expr):
                 continue
             if occ(name) != 2:
                 continue

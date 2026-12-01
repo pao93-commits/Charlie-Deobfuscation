@@ -73,12 +73,11 @@ end
 local v4
 v4 = Random.new()
 local fn3
-local str = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 fn3 = function()
 	local v5 = v4:NextInteger(12, 20)
 	local v6 = table.create(v5)
 	for i = 1, v5 do
-		local v7 = v4:NextInteger(1, #str)
+		local v7 = v4:NextInteger(1, #"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
 		v6[i] = string.sub("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", v7, v7)
 	end
 	return table.concat(v6)
@@ -3421,9 +3420,8 @@ do
 		if x <= 0 then
 			return nil
 		end
-		local widthUnits = x / n4
 		arg.WidthKey = v12
-		arg.WidthUnits = widthUnits
+		arg.WidthUnits = x / n4
 		return arg.WidthUnits
 	end
 	local function fn23(arg, arg2)
@@ -3442,9 +3440,8 @@ do
 		if y <= 0 then
 			return nil
 		end
-		local heightUnits = y / n4
 		arg.HeightKey = v12
-		arg.HeightUnits = heightUnits
+		arg.HeightUnits = y / n4
 		return arg.HeightUnits
 	end
 	tbl11.RunAction = function()
@@ -4672,7 +4669,6 @@ end
 					end
 					break
 				end
-
 			end)
 		end,
 	})
@@ -5690,7 +5686,6 @@ do
 	end
 end
 do
-	local image = "rbxassetid://128961717706452"
 	local n2 = 56
 	local n3 = 0.035
 	local n4 = 8
@@ -5765,7 +5760,7 @@ do
 		imageButton.BackgroundTransparency = 1
 		imageButton.BorderSizePixel = 0
 		imageButton.AutoButtonColor = false
-		imageButton.Image = image
+		imageButton.Image = "rbxassetid://128961717706452"
 		imageButton.ScaleType = Enum.ScaleType.Fit
 		imageButton.Active = true
 		imageButton.Parent = frame

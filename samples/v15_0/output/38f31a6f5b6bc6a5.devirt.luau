@@ -3734,7 +3734,6 @@ local function fn2()
 				end
 				break
 			end
-
 			return n6
 		end
 		tbl18:CreateLoop("Auto Dragon Hunter Quests", function()

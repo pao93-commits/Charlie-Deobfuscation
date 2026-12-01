@@ -24,7 +24,6 @@ local function __uvc(_t)
     end
 end
 local f, q, t, r, p, b, W, l, F, v, L, g, k, w, Y, x, d, s, T, B, E, P, u, _
-
 local function LPH_vm_payload(...)
     Q(E, 1, (u - 1), P, L)
     L[((P + u) - 1)] = f(q(u, ...))

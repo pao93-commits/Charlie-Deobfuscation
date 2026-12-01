@@ -3,7 +3,6 @@ local function onAncestryChanged(value)
 	end)
 	connection:Disconnect()
 end
-
 onAncestryChanged(game)
 onAncestryChanged(workspace)
 local Folder = Instance.new("Folder")

@@ -429,7 +429,6 @@ local function fn()
 						if typeof(arg3) == "boolean" then
 						else
 							local flag = typeof(arg3) == "number" and arg3 <= 1
-
 						end
 					else
 						if typeof(arg2) ~= "table" then

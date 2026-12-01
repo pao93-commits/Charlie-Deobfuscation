@@ -1166,7 +1166,6 @@ do
 						while os.clock() < n8 and v11.Egg.Parent do
 							RunService.Heartbeat:Wait()
 						end
-
 					end
 				end
 				continue
@@ -2971,7 +2970,6 @@ end
 					end
 					break
 				end
-
 			end)
 		end,
 	})

@@ -2077,7 +2077,6 @@ do
 								if not (str2 and string.find(str2, "v19")) then
 									fn32(arg)
 								end
-
 							else
 								if not (str2 and string.find(str2, "v20")) then
 									fn16(nil)
@@ -2177,7 +2176,6 @@ do
 					else
 						flag10 = flag9
 					end
-
 				end
 			end
 		end))
@@ -6902,7 +6900,6 @@ do
 			end
 			local v27 = v14
 			local v28
-
 			v14 = v28
 			return arg2 - v14 >= n6
 		end
@@ -7445,7 +7442,6 @@ do
 		local function fn13(arg)
 			fn9()
 			local startGrappleSpam = floatSpeedToolBridge.StartGrappleSpam
-
 			flag12 = true
 			local character_ = localPlayer.Character
 			character_ = character_ and character_:FindFirstChild("HumanoidRootPart")
@@ -7471,7 +7467,6 @@ do
 					return
 				end
 				local pulseGrapple = floatSpeedToolBridge.PulseGrapple
-
 				n33 += deltaTime
 				if n33 < n25 then
 					return
@@ -7718,7 +7713,6 @@ do
 			end
 			if v16.Parent ~= arg then
 				local tool = arg:FindFirstChildWhichIsA("Tool")
-
 				pcall(function()
 					fn3(1)
 					arg2:EquipTool(v16)
@@ -9393,7 +9387,6 @@ do
 			Default = false,
 			Callback = function(arg)
 				flag6 = arg == true
-
 			end,
 		})
 		tbl.IsActive = function()
@@ -9637,7 +9630,6 @@ do
 		local function fn23(arg)
 			flag11 = arg == true
 			if flag11 then
-
 			else
 				fn21()
 			end
@@ -13922,19 +13914,15 @@ tbl11 = {}
 tbl12 = {}
 pcall(function()
 	local Animals = require(ReplicatedStorage.Datas.Animals)
-
 end)
 pcall(function()
 	local Mutations = require(ReplicatedStorage.Datas.Mutations)
-
 end)
 pcall(function()
 	local Traits = require(ReplicatedStorage.Datas.Traits)
-
 end)
 pcall(function()
 	local Gradients = require(ReplicatedStorage.Packages.Gradients)
-
 end)
 local tbl13
 tbl13 = {}
@@ -15906,7 +15894,6 @@ end
 			local ok = pcall(function()
 				TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, localPlayer)
 			end)
-
 			return ok
 		end,
 	})

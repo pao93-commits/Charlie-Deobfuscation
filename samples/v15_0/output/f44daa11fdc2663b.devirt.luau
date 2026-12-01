@@ -10,7 +10,6 @@ if v then
 	end
 end
 local str = "https://raw.githubusercontent.com/seltonmt012/sel01-rbx/main/"
-local str2 = "sel01/"
 game:GetService("Players")
 local HttpService = game:GetService("HttpService")
 local StarterGui = game:GetService("StarterGui")
@@ -74,7 +73,6 @@ else
 	queueOnTeleport2 = fluxus and fluxus.queue_on_teleport
 end
 local v3 = fn()
-
 local flag = v3 ~= nil
 fn2()
 local function fn7(arg, arg2)
@@ -103,7 +101,7 @@ local function fn9(arg)
 	if not fn5("sel01/") then
 		fn6("sel01/")
 	end
-	local str3 = str2 .. arg:gsub("/", "_")
+	local str3 = "sel01/" .. arg:gsub("/", "_")
 	local v4 = fn8(str .. arg .. "?t=" .. tostring(os.time()))
 	if v4 then
 		pcall(fn3, str3, v4)

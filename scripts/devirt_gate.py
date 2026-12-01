@@ -132,6 +132,8 @@ def scan_overspread(src):
         ln, expr = defs[0]
         if uses.get(name, 0) != 1:
             continue          # only single-use temps must fold
+        if expr.strip() == "nil":
+            continue          # trace placeholder, reported as a warn below
         if re.fullmatch(rf"{TOK}", expr):
             findings.append((ln, f"single-use copy temp: local {name} = {expr}"))
         elif re.fullmatch(rf"{TOK}\s*[+\-*/%]\s*{TOK}", expr):
@@ -153,7 +155,7 @@ def scan_renameable(src):
 
 # ---------- scan 7: trivial / stub outputs ----------
 
-TRIVIAL_RE = re.compile(r"^\s*(return\s*\{\s*\}|return\s+nil|return\s*)\s*$")
+TRIVIAL_RE = re.compile(r"^(return\s*\{\s*\}|return\s+nil|return\s*)\s*$")
 
 
 def scan_trivial(path, src):
