@@ -49,3 +49,24 @@ These are verified boundaries, not devirts. Recovering them needs one of:
 
 The v15.0 corpus remains the only family with real static devirts (8 samples,
 1.9MB, 0 unlifted blocks).
+
+## Diagnostic round (2026-12-01, latest)
+
+* The engine's "endless loop" abort is the **spin watchdog** reading `__SPIN`
+  in the storm loop (48.6M `__SPIN` global reads in the kept harness). The
+  storm reads no other global at all — it is constant-input by design.
+* The engine's own VM entry hooks (`__PID`/`__ENT`/`__PLAST`/`__SKIPP` reads)
+  DO fire: the interpreter runs. But the 3-level-maker hook (added to
+  `vmmap.closure_makers`/`maker_info`) never executes — the local-function
+  statement `maker_info` finds is not on the closure-creation path actually
+  taken (0 `[makerhook]` prints in the kept harness, while the interpreter
+  entry hooks fire). The real closure factory is the 4-level dispatcher VM.
+* A full global-read trace (empty `__index` proxy env, `--cfg
+  full_getlog=true`) is available by running the kept harness directly.
+
+Conclusion: for v15.1/v15.2 the interpreter exists and runs, but the
+protos-capture protocol (maker hook → `__PA` → `dumpProtos`) is not fed —
+the closure factory is in the nested dispatcher VM, which the engine does
+not model. Lifting these needs the nested-VM closure factory modeled (family
+B) or a k-state handler transcriber (family A), plus the anti-tamper check
+defeated so the program phase runs.
