@@ -1,14 +1,14 @@
 local function hookNamecall(...)
     local ctx={...};
     local temp1=getnamecallmethod();
-    if temp1=='InvokeServer'then
+    if temp1_2=='InvokeServer'then
         if _G.Aimbot then
             local constRef=tostring(ctx[2]);
-            local temp1=constRef:sub(-1.0);
-            if temp1=='Z'or temp1=="X"or temp1=='C'or temp1=="V"or temp1=="F"or temp1=='E'or temp1=="B"then
-                for constRef,temp1 in pairs(ctx[3])do
+            local temp1_3=constRef:sub(-1.0);
+            if temp1_4=='Z'or temp1_5=="X"or temp1_6=='C'or temp1_7=="V"or temp1_8=="F"or temp1_9=='E'or temp1_10=="B"then
+                for constRef,temp1_11 in pairs(ctx[3])do
                     if _G.MobData~=nil and _G.MobData.CFrame~=nil then
-                        if typeof(temp1)=='CFrame'then
+                        if typeof(temp1_12)=='CFrame'then
                             ctx[3][constRef]=_G.MobData.CFrame;
                         end;
                     end;

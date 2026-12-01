@@ -147,7 +147,16 @@ def restructure(text):
         # rename remaining obfuscator-chosen cellN / varN locals to neutral,
         # renameable names (token-level, shadowing-safe within the function)
         def neutral(s, pat, prefix):
-            return re.sub(r'\b' + pat + r'(\d+)\b', lambda m: prefix + m.group(1), s)
+            existing = set(re.findall(r'\b[A-Za-z_][A-Za-z0-9_]*\b', s))
+            def rep(m):
+                cand = prefix + m.group(1)
+                k = 2
+                while cand in existing:
+                    cand = prefix + m.group(1) + '_' + str(k)
+                    k += 1
+                existing.add(cand)
+                return cand
+            return re.sub(r'\b' + pat + r'(\d+)\b', rep, s)
         inner2 = neutral(inner2, r'cell', 'value')
         inner2 = neutral(inner2, r'var', 'temp')
         fname = infer_name(inner2, bi)

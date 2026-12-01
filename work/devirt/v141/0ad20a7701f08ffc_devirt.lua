@@ -3,7 +3,7 @@ local function programFunction1()
         local ctx=constRef0[24](function()
             local ctx=constRef0[1][constRef0[2]][constRef0[3]][constRef0[4]][constRef0[5]][constRef0[6]][constRef0[7]];
             local temp1=ctx[constRef0[8]](ctx);
-            for ctx,ctx in constRef0[9](temp1)do
+            for ctx,ctx in constRef0[9](temp1_2)do
                 if ctx[constRef0[10]](ctx,constRef0[11])and ctx[constRef0[12]](ctx,constRef0[20])then
                     local constRef=ctx[constRef0[20]][constRef0[13]];
                     if constRef0[16](const1,constRef[constRef0[14]](constRef,3))then
@@ -47,28 +47,28 @@ local function walkSpeedHook(ctx,var1)
     if const0.ws and not checkcaller()and typeof(ctx)=="Instance"then
         if ctx:IsA("Humanoid")and ctx:IsDescendantOf(const1.char())then
             if type(temp1)=="string"then
-                local ctx=string.split(temp1,"\0")[1];
+                local ctx=string.split(temp1_2,"\0")[1];
                 if ctx=="WalkSpeed"then
                     return 11.708;
                 end;
             end;
         end;
     end;
-    return constRef[1][constRef[2]](ctx,temp1);
+    return constRef[1][constRef[2]](ctx,temp1_3);
 end
 
 local function walkSpeedHook2(ctx,var1,var2)
     if const0.ws and not checkcaller()and typeof(ctx)=='Instance'then
         if ctx:IsA('Humanoid')and ctx:IsDescendantOf(const1.char())then
             if type(temp1)=="string"then
-                local ctx=string.split(temp1,"\0")[1];
+                local ctx=string.split(temp1_2,"\0")[1];
                 if ctx=='WalkSpeed'then
                     return const0.wsv;
                 end;
             end;
         end;
     end;
-    return constRef[1][constRef[2]](ctx,temp1,temp2);
+    return constRef[1][constRef[2]](ctx,temp1_3,temp2);
 end
 
 local function worldScan()
@@ -168,7 +168,7 @@ local function hookNamecall(...)
     if checkcaller()then
         return constRef[1][constRef[2]](...);
     end;
-    if temp1 and(temp1.Name=='GunHandler'or temp1.Name=='MeleeHandler')and const1.AimSection.silent_aim then
+    if temp1_2 and(temp1_3.Name=='GunHandler'or temp1_4.Name=='MeleeHandler')and const1.AimSection.silent_aim then
         local ctx={...};
         if getnamecallmethod()=='Raycast'then
             local const22=ctx[2];
@@ -184,7 +184,7 @@ local function hookNamecall(...)
             end;
         end;
     end;
-    if getnamecallmethod()=='Raycast'and temp1 and temp1.Name=='GunHandler'and const1.ProjectileSection.visualize_projectiles then
+    if getnamecallmethod()=='Raycast'and temp1_5 and temp1_6.Name=='GunHandler'and const1.ProjectileSection.visualize_projectiles then
         local ctx={...};
         local const5=playerRef.Character;
         if const5 and const7(const5,"Head")then
@@ -355,8 +355,8 @@ local function worldScan4()
             print(constRef.ClickDetector);
             if constRef and constRef:IsA('Model')and constRef:FindFirstChild("ClickDetector")then
                 local temp1=game:GetService("TweenService"):Create(game.Players.LocalPlayer.Character.HumanoidRootPart,TweenInfo.new(0.3),{CFrame=ctx.CFrame});
-                temp1:Play();
-                temp1.Completed:Wait();
+                temp1_2:Play();
+                temp1_3.Completed:Wait();
                 wait(1);
                 fireclickdetector(constRef.ClickDetector);
                 print("still looking");

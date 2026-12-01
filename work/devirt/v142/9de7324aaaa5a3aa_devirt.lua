@@ -3,7 +3,7 @@ local function programFunction1()
         local ctx=constRef0[24](function()
             local ctx=constRef0[1][constRef0[2]][constRef0[3]][constRef0[4]][constRef0[5]][constRef0[6]][constRef0[7]];
             local temp1=ctx[constRef0[8]](ctx);
-            for ctx,ctx in constRef0[9](temp1)do
+            for ctx,ctx in constRef0[9](temp1_2)do
                 if ctx[constRef0[10]](ctx,constRef0[11])and ctx[constRef0[12]](ctx,constRef0[20])then
                     local constRef=ctx[constRef0[20]][constRef0[13]];
                     if constRef0[16](const1,constRef[constRef0[14]](constRef,3))then
