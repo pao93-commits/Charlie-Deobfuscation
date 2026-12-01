@@ -66,3 +66,29 @@ f44daa11 also produced a real static devirt (645 lines, gate PASS) from the
 round-3 walk; 05428ed still fails the lifter with WalkIncomplete and keeps
 the 33-line compat check recovered at the harness boundary; 9eccab keeps the
 one-line precheck. 392628 is the Centurion boundary.
+
+## Final gate (2026-12-01)
+
+130 output files, 13 errors, 472 warns. The 4 failing files are the
+documented boundaries:
+
+| file | boundary |
+|---|---|
+| `samples/attachments/output/loadstring3.devirt.luau` | VM chunk without its program-data stage (`readu8` nil) |
+| `samples/v15_0/output/392628e9da400b8a.devirt.luau` | Centurion env family (60+ non-standard globals, not Luraph v15) |
+| `samples/zain20m/output/v150_b88d27811c408631.devirt.luau` | silent program (0 statements in the harness) |
+| `work/zain20m/devirt/v150_b88d27811c408631_devirt.lua` | same sample |
+
+The warns are the neutral `constN`/`valueN`/`tempN`/`fnN` names. The
+constant-pool cells of the v14.x chain VMs are runtime-built and not
+recovered statically; the names are placeholders, not inferred semantics.
+
+## Engine coverage
+
+| family | static devirt | notes |
+|---|---|---|
+| v15.0 | 8 samples, 1.9MB, 0 unlifted blocks | `--timeout 500` |
+| v15.1 | 0 functions | VM generation not supported by the lifter |
+| v15.2 | 0 functions | same |
+| v14.7-14.9 | semantic only | static lift resolves bootstrap scaffolding; program recovered as a compact trace-assisted reconstruction |
+| v14.0-14.6 | closure extraction | program functions are real Lua closures in the chunk; restructured to direct top-level functions |
