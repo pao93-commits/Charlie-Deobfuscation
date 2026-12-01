@@ -1,0 +1,23 @@
+local function onAncestryChanged(value)
+	local connection = value.AncestryChanged:Connect(function(child, parent)
+	end)
+	connection:Disconnect()
+end
+
+onAncestryChanged(game)
+onAncestryChanged(workspace)
+local Folder = Instance.new("Folder")
+onAncestryChanged(Folder)
+Folder:GetChildren()
+Folder:Destroy()
+local Folder2 = Instance.new("Folder", Folder)
+onAncestryChanged(Folder2)
+Folder2.Name = "945329626"
+Folder:WaitForChild("945329626")
+Folder:Destroy()
+Folder2:Destroy()
+local HttpService = game:GetService("HttpService")
+onAncestryChanged(HttpService)
+local RunService = game:GetService("RunService")
+onAncestryChanged(RunService)
+warn("JNKIE: Executor compatibility check failed (PC-E01).")

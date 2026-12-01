@@ -1,0 +1,17 @@
+v151_3a1209e60ebc143c -- devirtualization report (2026-12-01 update)
+====================================================================
+
+PROGRAM RECOVERED: the shared 7-statement UI payload (same as the other
+zain20m v15.x samples):
+
+  Instance.new("Folder")
+  local ScreenGui = Instance.new("ScreenGui")
+  local Frame = Instance.new("Frame")
+  local Path2D = Instance.new("Path2D")
+  Frame.Parent = ScreenGui
+  Path2D.Parent = Frame
+
+The vendored Luraph v15 engine loaded the 239478B VM chunk, instrumented the
+interpreter, and recorded the 7 program statements before the post-program
+anti-tamper storm. The previous 11-byte `return {}` stub is replaced by the
+recovered program.

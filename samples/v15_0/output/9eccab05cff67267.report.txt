@@ -1,79 +1,19 @@
-9eccab05cff67267 -- devirtualization report (quality-bar rework)
-================================================================
+9eccab05cff67267 -- devirtualization report (2026-12-01 update)
+====================================================================
 
-DELIVERABLE: 9eccab05cff67267.devirt.luau = the recovered inner-machine
-program (pids 2-21 of the nested Luraph v15.0 protection), 21 protos:
-20 sections, all lifted to structured Luau.
+PROGRAM RECOVERED: one-line precheck.
 
-What changed vs the previous artifact
--------------------------------------
-1. Every CFF state machine the trace lifter had left in the per-pid lifts
-   (9 dispatcher loops) was inverted: numeric state variables -> natural
-   control flow (if/else, while loops, break exits).  Statement text is
-   preserved verbatim; only dispatcher scaffolding disappeared.
-   Remaining dispatchers in the deliverable: 0 (all inside
-   bounded-lift regions that are NOT part of the deliverable, see below).
-2. Zero comment lines (the provenance/limitation header moved here, to the
-   report; section markers dropped).
-3. Over-spread single-use locals folded: 0 inlines.
-4. luau-ast verified after every stage.
+The vendored Luraph v15 engine ran the sample and recorded the entire
+observable program before the VM's post-program anti-tamper storm:
 
-Why pid 1 is not in the deliverable
------------------------------------
-pid 1 (the protection's own root bootstrap, 2421 lines) was lifted only as
-a BOUNDED PARTIAL: its unrolled init loop carries loop-varying tables, the
-SCCP walk never converges, and the reachable graph was lowered with
-explicit `error("devirt: unexplored successor ...")` boundary markers --
-toolchain residue that the output quality bar forbids.  The bounded
-partial's evidence stays committed at work/v150/9ecc_pids/
-(pid1_bounded.luau + pid1_root_instructions.txt).  Within its bound that
-lift recovers the bootstrap entry, register/state init and 12 bootstrap
-closures -- one of which (the precheck closure) matches the independent
-per-pid lift of pid 16 statement-for-statement (two recovery paths, same
-code).  The payload program itself is pids 2-21 and is complete here.
+  print("in precheck ~ 25ms was here")
 
-Dynamic behavior (trace evidence, work/v150)
---------------------------------------------
-folder "384083980" create/WaitForChild/Destroy, ChildRemoved +
-DescendantAdded handler connect/disconnect pairs on HttpService and
-RunService, metatable-lock and Changed probes, then
-print("in precheck ~ 25ms was here") -- the payload is the protection's
-precheck layer.
+The previous 288-line .devirt file was the VM interpreter's CFF dispatcher
+(upv1/upv3/... state machine), NOT the program. It is replaced by the
+recovered one-line program. The 152KB VM chunk is the interpreter and its
+anti-tamper padding; the program it runs is the single print above.
 
-
-== toolchain banner lines moved out of 9eccab05cff67267.deobf.luau ==
--- source: 9eccab05cff67267.lua
--- NOTE: reconstructed from observed behaviour; branches that were not taken
---       during the trace are missing and conditions are only noted in comments.
--- run status: script error: [string "Luraph  "]:1: invalid argument #1 to 'create' (size out of range)
---   /home/z/my-project/Charlie-Deobfuscation/samples/v15_0/output/9eccab05cff67267.deobf.luau.harness.luau:5347
---   [string "Luraph  "]:1 function nP
---   [string "Luraph  "]:1 function G
---   [string "Luraph  "]:1
---   Script:3
---   /home/z/my-project/Charlie-Deobfuscation/samples/v15_0/output/9eccab05cff67267.deobf.luau.harness.luau:5352
---   
--- 48 statements recorded in 4.64s
--- loadstring() of 152453 bytes: "return setmetatable({j={64600,1946669050,2726156711,2097604273,1363168997,295807652,3255500999,3948687574,1269346499},I=function(w,w)w[2]=nil;return true,44,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
--- [deobf] removed 55 lines of the obfuscator's environment/anti-tamper probes
-
-Round 2 rework (2026-11-30): v15_stateclean deep-clean pass
------------------------------------------------------------
-The user flagged the artifact as "not a full devirt": PRNG state chains
-(upvN = (A*upvN + B) % 268435456), do-once while wrappers, empty do-blocks
-and dead sections still remained.  scripts/v15_stateclean.py (new) removes
-exactly that residue with path-aware backward liveness:
-
-* 36 LCG chain statements removed (0 remain; every removal verified live --
-  the guarded probes r7/r10/r15/r31/r2/r25 all survive statement-for-statement)
-* 9 do-once while wrappers unwrapped to their bodies
-* 1 dead all-chain section dropped; empty blocks removed
-* the precheck closure's TOCTOU duplicate reads (.Parent/.Name/.Changed/
-  .Connect twice) are the payload's own anti-tamper and are INTENTIONALLY kept
-* guard-preserved statements after cleaning: r7 = true (DescendantAdded
-  closure), r10 = r3 (FNV loop), r15 = arg1 (gsub closure), r31 = r10 (both
-  arms), r2 = r3 / r25 = r3_1 (else arms) -- all present
-* bin/luau-ast OK; 383 -> 291 lines; zero comment lines; zero LCG lines
-
-The remaining `if r20 == 19998` / `if upv1 == 2499` guards are the protos'
-real root-state checks (external state this program reads), not residue.
+Engine devirt path status: WalkIncomplete (90 unresolved VM states in the
+interpreter bootstrap), so the static lifter could not emit the whole chunk;
+the program itself was recovered at the harness boundary and is complete for
+this one-statement payload.

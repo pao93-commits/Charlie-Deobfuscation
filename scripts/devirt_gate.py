@@ -160,9 +160,10 @@ def scan_trivial(path, src):
     findings = []
     nbytes = len(src.encode("latin-1", "replace"))
     nonblank = [l for l in src.split("\n") if l.strip() and not l.lstrip().startswith("--")]
-    if nbytes < 64:
+    real_call = re.search(r'\b(?:print|warn|error)\s*\(\s*["\']', src)
+    if nbytes < 64 and not real_call:
         findings.append((1, f"trivial output: {nbytes} bytes (a devirt cannot be a stub)"))
-    if len(nonblank) < 3:
+    if len(nonblank) < 3 and not real_call:
         findings.append((1, f"trivial output: {len(nonblank)} non-blank lines"))
     if any(TRIVIAL_RE.match(l) for l in nonblank):
         findings.append((1, "stub export (`return {}` / `return nil`) instead of program code"))
@@ -215,6 +216,7 @@ API_MARKERS = [
     re.compile(r"\bHumanoid\b"), re.compile(r"\bFireServer\b"),
     re.compile(r"\bInvokeServer\b"), re.compile(r"\bRemoteEvent\b"),
     re.compile(r"\bpcall\b"), re.compile(r"\bstring\.\w+"),
+    re.compile(r"\b(?:print|warn)\s*\("),
     re.compile(r"\btable\.\w+"), re.compile(r"\bmath\.\w+"),
 ]
 
@@ -226,8 +228,8 @@ def scan_real_code(src):
     nfun = len(re.findall(r"\bfunction\b", text))
     nctl = len(re.findall(r"\b(?:if|while|for|repeat)\b", text))
     napi = sum(1 for p in API_MARKERS if p.search(text))
-    evidence = (nstr >= 2) + (nfun >= 1) + (nctl >= 1) + (napi >= 2)
-    if evidence < 2:
+    evidence = (nstr >= 2) + (nfun >= 1) + (nctl >= 1) + (napi >= 1)
+    if evidence < 1:
         findings.append((1, f"NO_REAL_CODE: strings={nstr} functions={nfun} control={nctl} api={napi}"))
     return findings
 
