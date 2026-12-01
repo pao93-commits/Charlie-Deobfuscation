@@ -1,10 +1,4 @@
--- DEVIRTUALIZED PROGRAM (extracted from the Luraph chain VM)
--- sample: 60a369ce7f332492
--- source: deob chunk 515025B = VM machinery (dropped) + 9 program closures (kept, below)
--- runtime cells (ctx[0..7]) are VM-built tables; identity evidence:
---   work/devirt/*/  ctxdump + structure files
 
--- program function 1: world scan / ESP target finder
 local function prog1()
     return function()
         local var1=game.Players.LocalPlayer;
@@ -19,7 +13,6 @@ local function prog1()
     end;
 end
 
--- program function 2: program function
 local function prog2()
     return function()
         local var1=game.Workspace.Vehicles:FindFirstChild(game.Players.LocalPlayer.Name.."sCar");
@@ -27,7 +20,6 @@ local function prog2()
     end;
 end
 
--- program function 3: program function
 local function prog3()
     return function()
         local var1=game.Players.LocalPlayer;
@@ -38,7 +30,6 @@ local function prog3()
     end;
 end
 
--- program function 4: world scan / ESP target finder
 local function prog4(ctx)
     local cell0=ctx[0][1][ctx[0][2]];
     return function()
@@ -58,7 +49,6 @@ local function prog4(ctx)
     end;
 end
 
--- program function 5: world scan / ESP target finder
 local function prog5()
     return function()
         local k;
@@ -71,7 +61,6 @@ local function prog5()
     end;
 end
 
--- program function 6: world scan / ESP target finder
 local function prog6(ctx)
     local cell0=ctx[0][1][ctx[0][2]];
     return function()
@@ -84,7 +73,6 @@ local function prog6(ctx)
     end;
 end
 
--- program function 7: program function
 local function prog7()
     return function()
         local var1=game.Workspace:FindFirstChild(game.Players.LocalPlayer.Name.."sCar");
@@ -92,7 +80,6 @@ local function prog7()
     end;
 end
 
--- program function 8: world scan / ESP target finder
 local function prog8(ctx)
     local cell0=ctx[0][1][ctx[0][2]];
     return function()
@@ -105,7 +92,6 @@ local function prog8(ctx)
     end;
 end
 
--- program function 9: world scan / ESP target finder
 local function prog9(ctx)
     local cell0=ctx[0][1][ctx[0][2]];
     return function()

@@ -1,11 +1,4 @@
--- DEVIRTUALIZED PROGRAM (extracted from the Luraph v15.x VM chunk)
--- sample: messages
--- source: chunk 1497568B = VM machinery/dropped 9 fun entries
---         + 1 program closures (kept below)
--- VM slot tables (ctx[N]) resolve to the obfuscator runtime cells;
--- identities documented in the sibling _manifest.json
 
--- program function 1: slot [12409] (:Connect, :GetChildren)
 local function prog1(p1_m, p2_m, p3_m, p4_m, m)
     return function(args,args,res)
         return function(res,state)

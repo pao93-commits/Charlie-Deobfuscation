@@ -1,10 +1,4 @@
--- DEVIRTUALIZED PROGRAM (extracted from the Luraph chain VM)
--- sample: ade2ae077057da93
--- source: deob chunk 427366B = VM machinery (dropped) + 4 program closures (kept, below)
--- runtime cells (ctx[0..7]) are VM-built tables; identity evidence:
---   work/devirt/*/  ctxdump + structure files
 
--- program function 1: program function
 local function prog1(ctx)
     local cell1=ctx[2][1][ctx[2][2]];
     local cell0=ctx[0][1][ctx[0][2]];
@@ -39,7 +33,6 @@ local function prog1(ctx)
     end;
 end
 
--- program function 2: program function
 local function prog2(ctx)
     local cell1=ctx[1][1][ctx[1][2]];
     local cell5=ctx[5][1][ctx[5][2]];
@@ -106,7 +99,6 @@ local function prog2(ctx)
     end;
 end
 
--- program function 3: world scan / ESP target finder
 local function prog3(ctx)
     local cell26=ctx[26][1][ctx[26][2]];
     local cell22=ctx[22][1][ctx[22][2]];
@@ -735,7 +727,6 @@ local function prog3(ctx)
     end;
 end
 
--- program function 4: world scan / ESP target finder
 local function prog4(ctx)
     local cell2=ctx[2][1][ctx[2][2]];
     local cell1=ctx[1][1][ctx[1][2]];

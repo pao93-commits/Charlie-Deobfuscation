@@ -1,11 +1,4 @@
--- DEVIRTUALIZED PROGRAM (extracted from the Luraph chain VM)
--- sample: aef0e120046922d9
--- source: deob chunk 46510B = VM machinery (dropped) + 14 program closures (kept, below)
--- runtime cells (ctx[0..7]) are VM-built tables; identity evidence:
---   work/devirt/*/  ctxdump + structure files
--- VM dispatch keys: see work/devirt/aef0e120046922d9/aef0e120046922d9_structure.json
 
--- program function 1: program function
 local function prog1(ctx)
     local cell5=ctx[5];
     local cell3=ctx[3];
@@ -45,7 +38,6 @@ local function prog1(ctx)
     end;
 end
 
--- program function 2: program function
 local function prog2(ctx)
     local cell2=ctx[2];
     local cell5=ctx[5];
@@ -73,7 +65,6 @@ local function prog2(ctx)
     end;
 end
 
--- program function 3: world scan / ESP target finder
 local function prog3(ctx)
     local cell0=ctx[0];
     return function()
@@ -152,7 +143,6 @@ local function prog3(ctx)
     end;
 end
 
--- program function 4: auto-enchant loop
 local function prog4(ctx)
     local cell2=ctx[2];
     local cell1=ctx[1];
@@ -634,7 +624,6 @@ local function prog4(ctx)
     end;
 end
 
--- program function 5: world scan / ESP target finder
 local function prog5(ctx)
     local cell0=ctx[0];
     local cell1=ctx[1];
@@ -921,7 +910,6 @@ local function prog5(ctx)
     end;
 end
 
--- program function 6: world scan / ESP target finder
 local function prog6(ctx)
     local cell1=ctx[0];
     local cell1=ctx[1];
@@ -1118,7 +1106,6 @@ local function prog6(ctx)
     end;
 end
 
--- program function 7: program function
 local function prog7(ctx)
     local cell1=ctx[1];
     local cell2=ctx[2];
@@ -1143,7 +1130,6 @@ local function prog7(ctx)
     end;
 end
 
--- program function 8: program function
 local function prog8(ctx)
     local cell1=ctx[1];
     local cell2=ctx[2];
@@ -1173,7 +1159,6 @@ local function prog8(ctx)
     end;
 end
 
--- program function 9: program function
 local function prog9(ctx)
     local cell3=ctx[3];
     local cell0=ctx[0];
@@ -1193,7 +1178,6 @@ local function prog9(ctx)
     end;
 end
 
--- program function 10: program function
 local function prog10(ctx)
     local cell1=ctx[1];
     local cell2=ctx[2];
@@ -1211,7 +1195,6 @@ local function prog10(ctx)
     end;
 end
 
--- program function 11: world scan / ESP target finder
 local function prog11(ctx)
     local cell1=ctx[1];
     local cell0=ctx[0];
@@ -1254,7 +1237,6 @@ local function prog11(ctx)
     end;
 end
 
--- program function 12: world scan / ESP target finder
 local function prog12()
     return function()
         pcall(function()
@@ -1288,7 +1270,6 @@ local function prog12()
     end;
 end
 
--- program function 13: program function
 local function prog13(ctx)
     local cell1=ctx[1];
     local cell0=ctx[0];
@@ -1328,7 +1309,6 @@ local function prog13(ctx)
     end;
 end
 
--- program function 14: program function
 local function prog14(ctx)
     local cell1=ctx[1];
     local cell0=ctx[0];

@@ -170,9 +170,12 @@ def scan_file(path):
     errors, warns = [], []
 
     # 1. syntax
-    r = subprocess.run([LUAU_AST, path], capture_output=True, text=True, timeout=120)
+    r = subprocess.run([LUAU_AST, path], capture_output=True,
+                       timeout=120)
+    r_stdout = (r.stdout or b"").decode("latin-1", "replace")
+    r_stderr = (r.stderr or b"").decode("latin-1", "replace")
     if r.returncode != 0:
-        first = (r.stderr or r.stdout).strip().split("\n")[0][:160]
+        first = (r_stderr or r_stdout).strip().split("\n")[0][:160]
         errors.append(("syntax", 0, first))
 
     if cls == "devirt":

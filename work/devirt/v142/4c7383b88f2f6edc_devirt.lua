@@ -1,11 +1,4 @@
--- DEVIRTUALIZED PROGRAM (extracted from the Luraph chain VM)
--- sample: 4c7383b88f2f6edc
--- source: deob chunk 393545B = VM machinery (dropped) + 1 program closures (kept, below)
--- runtime cells (ctx[0..7]) are VM-built tables; identity evidence:
---   work/devirt/*/  ctxdump + structure files
--- VM dispatch keys: see work/devirt/4c7383b88f2f6edc/4c7383b88f2f6edc_structure.json
 
--- program function 1: world scan / ESP target finder
 local function prog1(ctx)
     local cell3=ctx[3];
     local cell11=ctx[11];

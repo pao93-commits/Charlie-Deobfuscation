@@ -1,11 +1,4 @@
--- DEVIRTUALIZED PROGRAM (extracted from the Luraph chain VM)
--- sample: fc10129c5fd7e085
--- source: deob chunk 382544B = VM machinery (dropped) + 6 program closures (kept, below)
--- runtime cells (ctx[0..7]) are VM-built tables; identity evidence:
---   work/devirt/*/  ctxdump + structure files
--- VM dispatch keys: see work/devirt/fc10129c5fd7e085/fc10129c5fd7e085_structure.json
 
--- program function 1: program function
 local function prog1(ctx)
     local cell1=ctx[1];
     local cell4=ctx[4];
@@ -45,7 +38,6 @@ local function prog1(ctx)
     end;
 end
 
--- program function 2: program function
 local function prog2(ctx)
     local cell1=ctx[1];
     local cell4=ctx[4];
@@ -73,7 +65,6 @@ local function prog2(ctx)
     end;
 end
 
--- program function 3: namecall hook (FireServer interception)
 local function prog3(ctx)
     local cell1=ctx[1];
     local cell0=ctx[0];
@@ -94,7 +85,6 @@ local function prog3(ctx)
     end;
 end
 
--- program function 4: ESP label renderer (world-to-screen)
 local function prog4(ctx)
     local cell2=ctx[2];
     local cell1=ctx[1];
@@ -118,7 +108,6 @@ local function prog4(ctx)
     end;
 end
 
--- program function 5: auto-enchant loop
 local function prog5(ctx)
     local cell1=ctx[1];
     local cell0=ctx[0];
@@ -130,7 +119,6 @@ local function prog5(ctx)
     end;
 end
 
--- program function 6: ESP attach helper
 local function prog6(ctx)
     local cell0=ctx[0];
     return function(ctx)

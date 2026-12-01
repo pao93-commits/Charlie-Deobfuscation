@@ -1,11 +1,4 @@
--- DEVIRTUALIZED PROGRAM (extracted from the Luraph chain VM)
--- sample: c00241e71cb43c08
--- source: deob chunk 574825B = VM machinery (dropped) + 9 program closures (kept, below)
--- runtime cells (ctx[0..7]) are VM-built tables; identity evidence:
---   work/devirt/*/  ctxdump + structure files
--- VM dispatch keys: see work/devirt/c00241e71cb43c08/c00241e71cb43c08_structure.json
 
--- program function 1: world scan / ESP target finder
 local function prog1(ctx)
     local cell1=ctx[1];
     local cell0=ctx[0];
@@ -2139,7 +2132,6 @@ local function prog1(ctx)
     end;
 end
 
--- program function 2: world scan / ESP target finder
 local function prog2(ctx)
     local cell6=ctx[6];
     local cell1=ctx[1];
@@ -2546,7 +2538,6 @@ local function prog2(ctx)
     end;
 end
 
--- program function 3: program function
 local function prog3(ctx)
     local cell1=ctx[1];
     local cell2=ctx[2];
@@ -2579,7 +2570,6 @@ local function prog3(ctx)
     end;
 end
 
--- program function 4: program function
 local function prog4(ctx)
     local cell0=ctx[0];
     local cell1=ctx[1];
@@ -2594,7 +2584,6 @@ local function prog4(ctx)
     end;
 end
 
--- program function 5: program function
 local function prog5(ctx)
     local cell0=ctx[0];
     return function(ctx)
@@ -2604,7 +2593,6 @@ local function prog5(ctx)
     end;
 end
 
--- program function 6: program function
 local function prog6(ctx)
     local cell0=ctx[0];
     return function(ctx,var1)
@@ -2613,7 +2601,6 @@ local function prog6(ctx)
     end;
 end
 
--- program function 7: program function
 local function prog7(ctx)
     local cell0=ctx[0];
     return function(ctx)
@@ -2626,7 +2613,6 @@ local function prog7(ctx)
     end;
 end
 
--- program function 8: world scan / ESP target finder
 local function prog8(ctx)
     local cell7=ctx[7];
     local cell30=ctx[30];
@@ -2941,7 +2927,6 @@ local function prog8(ctx)
     end;
 end
 
--- program function 9: program function
 local function prog9(ctx)
     local cell15=ctx[15];
     local cell10=ctx[10];

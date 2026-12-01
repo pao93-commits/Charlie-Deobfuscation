@@ -1,0 +1,174 @@
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v140_2/f46662c77bbbb5cf_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v140_3/43bce581c7d5b909_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v141/06a31cf5894deaea_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v141/0ad20a7701f08ffc_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v141/198ac21beca516ac_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v141/31ba8202e1882c00_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v141/60a369ce7f332492_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v141/ade2ae077057da93_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v141/c42f98d6f5336e88_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/0cf49b3ab6ad0641_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/0f423fe550af31f8_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/180e038755da88b1_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/26a45d68c836d134_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/2a7cf28f22134810_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/2c3b0567b41a96f8_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/3ca3d2c503d10f02_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/4c7383b88f2f6edc_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/5881851c8d808a02_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/671d668162ff9a10_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/73f630db58cabd2c_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/841b4b82b2276b2f_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/849c3601d6c105ba_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/881f1dad31afe01a_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/8c5d7ad82514c79c_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/9de7324aaaa5a3aa_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/a2399a3dc04c948e_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/aef0e120046922d9_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/bdbd8cdacaa0469d_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/c00241e71cb43c08_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/c152860fe4893d97_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/f84140d80810ad0f_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt/v142/fc10129c5fd7e085_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt15/attachments/d_1793999488.8057005-033_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt15/attachments/loadstring22_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt15/attachments/loadstring2_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt15/attachments/loadstring3_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt15/attachments/loadstring9_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt15/attachments/loadstringgs_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt15/attachments/luarmor1_inner_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt15/attachments/luraph-032_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt15/attachments/message-74-032_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt15/attachments/message3333_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt15/attachments/messages_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/devirt15/attachments/radiant.lua_devirt.lua
+FAIL  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/trackb/v152/15aeeebd75513a05_devirt.lua
+     ERROR syntax line 0: Parse errors were encountered:
+     ERROR comment line 1: -- devirtualized executed prefix of 15aeeebd75513a05 (v15.2 family B program VM)
+     ERROR comment line 2: -- 138 executed steps over 116 unique pcs; modes (in order of first entry): tf=1, tf=2
+     ERROR comment line 3: -- honest stop: r58 = task.cancel -- task is nil in the CLI sandbox (anti-tamper boundary; LESSONS 24)
+     ERROR comment line 4: -- ground truth: per-step probes (pc/op/TF + register snapshots) + post-stop operand dump; jump targets resolved from th
+     ERROR comment line 6: -- DECODED PROGRAM STRING CONSTANTS (82 unique, h-column of the operand arrays):
+     ERROR comment line 7: --   pc 1     "nil"
+FAIL  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/trackb/v152/281533c6e10aa575_devirt.lua
+     ERROR syntax line 0: Parse errors were encountered:
+     ERROR comment line 1: -- devirtualized executed prefix of 281533c6e10aa575 (v15.2 family B program VM)
+     ERROR comment line 2: -- 260 executed steps over 220 unique pcs; modes (in order of first entry): tf=3, tf=4, tf=5
+     ERROR comment line 3: -- honest stop: r58 = task.cancel -- task is nil in the CLI sandbox (anti-tamper boundary; LESSONS 24)
+     ERROR comment line 4: -- ground truth: per-step probes (pc/op/TF + register snapshots) + post-stop operand dump; jump targets resolved from th
+     ERROR comment line 6: -- DECODED PROGRAM STRING CONSTANTS (91 unique, h-column of the operand arrays):
+     ERROR comment line 7: --   pc 7     "EnumType"
+FAIL  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/trackb/v152/3708a45d8b57c469_devirt.lua
+     ERROR syntax line 0: Parse errors were encountered:
+     ERROR comment line 1: -- devirtualized executed prefix of 3708a45d8b57c469 (v15.2 family B program VM)
+     ERROR comment line 2: -- 241 executed steps over 207 unique pcs; modes (in order of first entry): tf=1, tf=2, tf=3
+     ERROR comment line 3: -- honest stop: r58 = task.cancel -- task is nil in the CLI sandbox (anti-tamper boundary; LESSONS 24)
+     ERROR comment line 4: -- ground truth: per-step probes (pc/op/TF + register snapshots) + post-stop operand dump; jump targets resolved from th
+     ERROR comment line 6: -- DECODED PROGRAM STRING CONSTANTS (89 unique, h-column of the operand arrays):
+     ERROR comment line 7: --   pc 2     "char"
+FAIL  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/trackb/v152/5569e537fd1553ef_devirt.lua
+     ERROR syntax line 0: Parse errors were encountered:
+     ERROR comment line 1: -- devirtualized executed prefix of 5569e537fd1553ef (v15.2 family B program VM)
+     ERROR comment line 2: -- 248 executed steps over 211 unique pcs; modes (in order of first entry): tf=221, tf=37, tf=67
+     ERROR comment line 3: -- honest stop: r58 = task.cancel -- task is nil in the CLI sandbox (anti-tamper boundary; LESSONS 24)
+     ERROR comment line 4: -- ground truth: per-step probes (pc/op/TF + register snapshots) + post-stop operand dump; jump targets resolved from th
+     ERROR comment line 6: -- DECODED PROGRAM STRING CONSTANTS (80 unique, h-column of the operand arrays):
+     ERROR comment line 7: --   pc 1     "nil"
+FAIL  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/trackb/v152/aba1f1ef5b0cf302_devirt.lua
+     ERROR syntax line 0: Parse errors were encountered:
+     ERROR comment line 1: -- devirtualized executed prefix of aba1f1ef5b0cf302 (v15.2 family B program VM)
+     ERROR comment line 2: -- 201 executed steps over 170 unique pcs; modes (in order of first entry): tf=234, tf=140, tf=16
+     ERROR comment line 3: -- honest stop: r58 = task.cancel -- task is nil in the CLI sandbox (anti-tamper boundary; LESSONS 24)
+     ERROR comment line 4: -- ground truth: per-step probes (pc/op/TF + register snapshots) + post-stop operand dump; jump targets resolved from th
+     ERROR comment line 6: -- DECODED PROGRAM STRING CONSTANTS (73 unique, h-column of the operand arrays):
+     ERROR comment line 7: --   pc 5     "Scale"
+FAIL  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/trackb/v152/af47cc614d349e10_devirt.lua
+     ERROR syntax line 0: Parse errors were encountered:
+     ERROR comment line 1: -- devirtualized executed prefix of af47cc614d349e10 (v15.2 family B program VM)
+     ERROR comment line 2: -- 132 executed steps over 110 unique pcs; modes (in order of first entry): tf=2, tf=3
+     ERROR comment line 3: -- honest stop: r58 = task.cancel -- task is nil in the CLI sandbox (anti-tamper boundary; LESSONS 24)
+     ERROR comment line 4: -- ground truth: per-step probes (pc/op/TF + register snapshots) + post-stop operand dump; jump targets resolved from th
+     ERROR comment line 6: -- DECODED PROGRAM STRING CONSTANTS (64 unique, h-column of the operand arrays):
+     ERROR comment line 7: --   pc 2     "NormalId"
+FAIL  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/trackb/v152/ec572d807889632c_devirt.lua
+     ERROR syntax line 0: Parse errors were encountered:
+     ERROR comment line 1: -- devirtualized executed prefix of ec572d807889632c (v15.2 family B program VM)
+     ERROR comment line 2: -- 238 executed steps over 203 unique pcs; modes (in order of first entry): tf=217, tf=10, tf=206
+     ERROR comment line 3: -- honest stop: r58 = task.cancel -- task is nil in the CLI sandbox (anti-tamper boundary; LESSONS 24)
+     ERROR comment line 4: -- ground truth: per-step probes (pc/op/TF + register snapshots) + post-stop operand dump; jump targets resolved from th
+     ERROR comment line 6: -- DECODED PROGRAM STRING CONSTANTS (96 unique, h-column of the operand arrays):
+     ERROR comment line 7: --   pc 3     "Abs"
+FAIL  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/trackb/v152/f4185968c47329c4_devirt.lua
+     ERROR syntax line 0: Parse errors were encountered:
+     ERROR comment line 1: -- devirtualized executed prefix of f4185968c47329c4 (v15.2 family B program VM)
+     ERROR comment line 2: -- 268 executed steps over 223 unique pcs; modes (in order of first entry): tf=1, tf=2, tf=3
+     ERROR comment line 3: -- honest stop: r58 = task.cancel -- task is nil in the CLI sandbox (anti-tamper boundary; LESSONS 24)
+     ERROR comment line 4: -- ground truth: per-step probes (pc/op/TF + register snapshots) + post-stop operand dump; jump targets resolved from th
+     ERROR comment line 6: -- DECODED PROGRAM STRING CONSTANTS (89 unique, h-column of the operand arrays):
+     ERROR comment line 7: --   pc 1     "userdata"
+FAIL  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/trackb/v152/fb22d7e487fceab2_devirt.lua
+     ERROR syntax line 0: Parse errors were encountered:
+     ERROR comment line 1: -- devirtualized executed prefix of fb22d7e487fceab2 (v15.2 family B program VM)
+     ERROR comment line 2: -- 258 executed steps over 221 unique pcs; modes (in order of first entry): tf=1, tf=2, tf=3, tf=4
+     ERROR comment line 3: -- honest stop: r58 = task.cancel -- task is nil in the CLI sandbox (anti-tamper boundary; LESSONS 24)
+     ERROR comment line 4: -- ground truth: per-step probes (pc/op/TF + register snapshots) + post-stop operand dump; jump targets resolved from th
+     ERROR comment line 6: -- DECODED PROGRAM STRING CONSTANTS (83 unique, h-column of the operand arrays):
+     ERROR comment line 7: --   pc 1     "nil"
+FAIL  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v148/0622a99c5438a2f6_devirt.lua
+     ERROR syntax line 0: Parse errors were encountered:
+     ERROR comment line 1: -- devirtualized executed program (v14.8 attachment round)
+     ERROR comment line 2: -- source: 0622a99c5438a2f6.lua (entry :A, single interpreter loop k=r[E])
+     ERROR comment line 3: -- trace: 389 executed steps, 28 distinct ops
+     ERROR comment line 4: -- evidence: work/v149/runs/0622a99c5438a2f6_probe1.txt (probe runner, bounded, honest task.cancel stop)
+     ERROR comment line 5: -- semantics: work/v148/0622a99c5438a2f6_arms.txt (byte-exact op arms)
+     ERROR comment line 6: -- note: 'rN' = VM register N; M[] = the machine table; env reads E[K] shown with observed values
+FAIL  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v149/bfa33b1cc040408c_devirt.lua
+     ERROR syntax line 0: Parse errors were encountered:
+     ERROR comment line 1: -- devirtualized executed program (v14.9 attachment round)
+     ERROR comment line 2: -- source: bfa33b1cc040408c.lua (entry :b, single interpreter loop C=(A[Q]))
+     ERROR comment line 3: -- trace: 586 executed steps, 31 distinct ops
+     ERROR comment line 4: -- evidence: work/v149/runs/bfa33b1cc040408c_probe1.txt (probe runner, bounded, honest task.cancel stop)
+     ERROR comment line 5: -- semantics: work/v149/bfa33b1cc040408c_arms.txt (byte-exact op arms)
+     ERROR comment line 6: -- note: 'rN' = VM register N; M[] = the machine table; env reads E[K] shown with observed values
+PASS  [ deobf]  /home/z/my-project/Charlie-Deobfuscation/work/v150/0542_standalone/output/05428ed688449c08_inner_standalone.deobf.luau
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v150/0542_standalone/output/05428ed688449c08_inner_standalone.devirt.luau
+PASS  [ deobf]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/289c2cb8cb4b9683.deobf.luau
+FAIL  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/289c2cb8cb4b9683.devirt.luau
+     ERROR overspread line 18254: single-use split arithmetic: local widthUnits = x / n19
+     ERROR overspread line 18275: single-use split arithmetic: local heightUnits = y / n19
+PASS  [ deobf]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/2bc5f887389dbacd.deobf.luau
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/2bc5f887389dbacd.devirt.luau
+PASS  [ deobf]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/38f31a6f5b6bc6a5.deobf.luau
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/38f31a6f5b6bc6a5.devirt.luau
+PASS  [ deobf]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/392628e9da400b8a.deobf.luau
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/392628e9da400b8a.devirt.luau
+PASS  [ deobf]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/413fc1f7170835c0.deobf.luau
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/413fc1f7170835c0.devirt.luau
+PASS  [ deobf]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/4945198ca1e91312.deobf.luau
+FAIL  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/4945198ca1e91312.devirt.luau
+     ERROR overspread line 76: single-use copy temp: local str = STR
+     ERROR overspread line 3469: single-use split arithmetic: local widthUnits = x / n4
+     ERROR overspread line 3490: single-use split arithmetic: local heightUnits = y / n4
+     warn  renameable line 3223: obfuscator-reserved local name 'n'
+PASS  [ deobf]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/58e9c396dc40ddaf.deobf.luau
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/58e9c396dc40ddaf.devirt.luau
+PASS  [ deobf]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/5ae248d6527b5c01.deobf.luau
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/5ae248d6527b5c01.devirt.luau
+PASS  [ deobf]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/69fd577eafdfb3c3.deobf.luau
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/69fd577eafdfb3c3.devirt.luau
+PASS  [ deobf]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/917b1ddbe4c97928.deobf.luau
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/917b1ddbe4c97928.devirt.luau
+PASS  [ deobf]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/9eccab05cff67267.deobf.luau
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/9eccab05cff67267.devirt.luau
+PASS  [ deobf]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/f44daa11fdc2663b.deobf.luau
+FAIL  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/v150/deobf_out/f44daa11fdc2663b.devirt.luau
+     ERROR overspread line 13: single-use copy temp: local str2 = STR
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/zain20m/devirt/Lura_Obfuscator_v15_1_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/zain20m/devirt/script7_v152_20261201_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/zain20m/devirt/v150_b88d27811c408631_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/zain20m/devirt/v151_3a1209e60ebc143c_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/zain20m/devirt/v152_0b474037e43cf434_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/zain20m/devirt/v152_1da214294f01db61_devirt.lua
+PASS  [devirt]  /home/z/my-project/Charlie-Deobfuscation/work/zain20m/devirt/v152_a57b1601081f8fbc_devirt.lua
+
+83 errors, 1 warns across 88 output files
