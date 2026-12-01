@@ -196,3 +196,38 @@ VM-shell artifact (S8vm_only_real_code), NOT a pipeline failure.
   168555520), strided modulo-cycling offsets (r3/r6 = r26 + mix % r27),
   readback feeding the state (r23/r24/r30/r18-style updates), tail
   r31 = r3.  bin/luau-ast SYNTAX-OK, devirt_gate PASS.
+
+## Next-cycle round 6 (2026-12-01): Cycle-3 folds + Cycle-4 trackb foundation
+
+* Cycle-3 COMPLETE: the 3 overspread-flagged v150 devirt outputs folded
+  (289c2cb8 widthUnits/heightUnits split arithmetic inlined; 4945198c str
+  copy -> literal length 62 + the same width/height folds + the reserved
+  local n renamed nLimit at its single site; f44daa11 str2 inlined).
+  All 3 devirt_gate PASS 0 errors 0 warns (scripts/fold_overspread.py).
+* Full work/ audit re-run: 77 remaining errors = EXACTLY the 11 known
+  broken lifts (9x work/trackb/v152 + work/v148/0622a99c +
+  work/v149/bfa33b1c -- all are trace-format documents, not programs).
+* Cycle-4 foundation laid (the trackb/v152 regeneration pipeline):
+  - fbtrace __PB = the executed steps (pc/op/tf + register snapshots);
+    fbopdump __OP = the per-step operand values; fbL1 = the per-step
+    dispatch-tree text.
+  - scripts/trackb_regen.py: the per-step leaf extraction (source-level
+    descender; the fallthrough-bug fixed); scripts/trackb_render.py:
+    the first mechanical render (138 steps -> 43 stmts, 13 unresolved).
+  - The family-B mode-2 (MJ) tree contains Luau if-expressions and
+    orphan breaks -> the source-level walk cannot parse it; extracted
+    the MJ tree to a standalone file, bin/luau-ast parses clean (252KB
+    AST after wrapping in while-true for the break), scripts/v152_mj_ast.py
+    descends it: the MJ arms grounded (81=div, 99=call2-results,
+    98=ne-branch, 117=load-pair, 144/153=bulk-decode, 5/17/18/19/25/26/
+    63/66=env-read arm group, 90=upvalue-cleanup).
+  - scripts/trackb_semantic.py: the semantic per-op renderer (21 shapes
+    handled; 15aeeebd pilot: 21 stmts emitted, 43 unhandled shapes left).
+* NEXT CYCLES: (a) finish the trackb semantic renderer (the remaining
+  shapes: K-call1/pack, vararg setup, call-info pop, the C+=Q for-loop
+  arm, sub/concat arms, the env-read value semantics -- the fbopdump
+  operand labels s<num>:<content> = the string-pool contents), regenerate
+  the 9 trackb files + v148/0622a99c + v149/bfa33b1c through it; (b) the
+  zain20m stub verdicts through the cap7 nested-VM chain (b88d/3a12/0b47/
+  a57b/Lura_v15_1 -- the same engine as the script7 cycle, per-chunk
+  mode census first).
