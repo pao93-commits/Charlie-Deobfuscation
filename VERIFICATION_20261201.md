@@ -126,3 +126,29 @@ devirtualizations. The correction is recorded in
 | v150_b88d27811c408631 | silent program: `finished` with 0 statements and 0 strings -- a decoy/stub sample |
 | loadstring3 | VM chunk without its program-data stage (`readu8(buffer expected, got nil)`) |
 | v15_0 392628e9da400b8a | Centurion env family (60+ non-standard globals), not Luraph v15 |
+
+## Attachments round 2 (2026-12-01, later)
+
+Nine more files were attached and processed. One (`superflow.lua`) is a
+different protector (Superflow bytecode, not Luraph). The other eight are
+Luraph v15.1/v15.2 direct-VM samples (283KB-2.18MB). All eight were run
+through the engine with `--timeout 150-200`; **all return 0 functions** and
+stop at the cover script + anti-tamper storm. Classification and evidence in
+`samples/attach2/CLASSIFICATION.md`.
+
+The v15.1/v15.2 3-level local-function maker is now recognised by
+`vmmap.closure_makers`/`maker_info` (the hook is inserted and `maker_info`
+finds the entry), but the anti-tamper check fires **before any closure is
+created**, so `__PA` stays empty and the lifter has nothing to walk. The
+boundary is the check, not the maker detection.
+
+The six URL samples from the previous round remain the same boundary
+(`samples/new_urls/CLASSIFICATION.md`).
+
+## Size heuristic (user rule, now enforced)
+
+devirt size ~ obfuscated size + VM dispatcher + noise. The `size-ratio` gate
+scan flags any devirt below 1% of its sample. Every v15.1/v15.2 file in this
+round is flagged (they are cover scripts, not devirts). The v15.0 static
+devirts are the only outputs that satisfy the heuristic (718KB/464KB/224KB/
+191KB/185KB/160KB/113KB for 200-700KB samples).
