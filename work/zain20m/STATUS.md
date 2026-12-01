@@ -157,3 +157,42 @@ VM-shell artifact (S8vm_only_real_code), NOT a pipeline failure.
   readback (readu16@r3, readu8@r6) feeding the state update
   (r30 = mask(mix), r18 = r7^r4, r31 = r4).  bin/luau-ast SYNTAX-OK,
   devirt_gate PASS (all 7 zain20m outputs now PASS the gate).
+
+## Next-cycle round 5 (2026-12-01): script7 (the new attachment) FULL DEVIRT
+
+* Boot probe (cap7_v1): the 1da2 runner env boots script7 (boot-ok=true) --
+  the earlier quiet-run task.cancel failure does not reproduce under the
+  permissive nested-capture env.
+* Mode census (cap7_v2, hooks on all 8 mode loops + the outer table-driven
+  loop): mode 112 (tn==112, dispatch D=j[p]) dominates (80M+ steps);
+  modes 184/0 fire only in boot.
+* KEY LESSON: script7's operand tables are NOT plain arrays -- extra
+  reads in the capture hook trigger lazy-decode metamethods (readu8 with
+  nil offsets, observed via pcall-wrapped hook reads) and corrupt the VM
+  trajectory.  Hooks must record (p, D) only; operands come from the
+  steady pairs() dump.  ALSO: dump stride must be 3 (key,type,value) --
+  the first dump pass overwrote slots and captured garbage.
+* Dense window (cap7_v8): 2M (p, D) quads at mode-112 steps 1M-3M (the
+  run length varies 7M-28M with shim divergence; window kept reachable),
+  + steady dumps j/o/s/b/A/t/u/i via pairs.  Parsed: 234 slots, 97
+  executed, 11-register file, 2000000 quads.
+* Arms: bin/luau-ast on the extracted mode-112 tree (18KB standalone) +
+  the AST descender (scripts/v152_s7_ast.py) = all 21 executed ops
+  grounded byte-exact.  Op map = the 1da2 op set renumbered
+  (152=le-branch, 174=register dispatch, 106=jump, 146=NOP/decode marker,
+  40=vararg call, 85=call2, 68=pool load, 42=move-pair, 173=LOADI...).
+* Helper identities behavioral-probed (cap7_v9): H[46]=buffer.writei16,
+  H[73]=buffer.writei8, H[115]=buffer.readu16.
+* Cycle: period 550 (asserted periodic), dispatch slot 332 (selector
+  register i15), 13 states, branches on i8 (values 1/11/17 threaded at
+  slots 431/57/303) -- ALL branches constant-folded against the observed
+  outcomes (the branch at 693 flips across phases and both arms execute).
+* NEW LIFTER scripts/v152_s7_lift.py (the v152_lift_full machinery
+  adapted): 275 statements -> dead-store pass -> copy propagation -> 166
+  lines.  OUTPUT: work/zain20m/devirt/script7_v152_20261201_devirt.lua =
+  the complete executed program: 5 unrolled hash groups per iteration,
+  each = readu16@r31/readu16@r6, bxor/band/lshift mix with constants
+  628616029/2147483647, writei8@r3 + writei16@r6 (bors 2083040512/
+  168555520), strided modulo-cycling offsets (r3/r6 = r26 + mix % r27),
+  readback feeding the state (r23/r24/r30/r18-style updates), tail
+  r31 = r3.  bin/luau-ast SYNTAX-OK, devirt_gate PASS.
