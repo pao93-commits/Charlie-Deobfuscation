@@ -2,17 +2,17 @@ local function spawnTask()
     workspace:FindFirstChild('nigga stop deobfuscating my script you black monkey nigger - iray');
     do
     local ctx={};
-    local const6={updates={},instances={},shapes={}};
+    local targetRef6={updates={},instances={},shapes={}};
     if metaRef[2][metaRef[1]]-4611~=2752 then
         while true do
         end;
     end;
-    local const7='http://www.roblox.com/asset/?id=18975909718';
-    if const1[2][const1[1]]+2360~=4942 then
+    local targetRef7='http://www.roblox.com/asset/?id=18975909718';
+    if targetRef[2][targetRef[1]]+2360~=4942 then
         while true do
         end;
     end;
-    local const8='http://www.roblox.com/asset/?id=18975907988';
+    local targetRef8='http://www.roblox.com/asset/?id=18975907988';
     local temp1=Instance.new('ScreenGui');
     local temp2=Color3.new(0,0,0);
     local _=Vector2;
@@ -24,38 +24,38 @@ local function spawnTask()
     local temp5={Square={Position=temp3,Size=temp3,Thickness=1,Filled=false},Circle={Position=temp3,NumSides=8,Radius=200,Thickness=1,Filled=false},Line={From=temp3,To=temp3,Thickness=1},Text={Text='',Size=14,Center=false,Outline=false,OutlineColor=temp2,Position=temp3,TextBounds=temp3,Font=0},Triangle={Thickness=1,PointA=temp3,PointB=temp3,PointC=temp3,Filled=false},Image={Position=temp3,Size=temp3,Data=""},Quad={Thickness=1,PointA=temp3,PointB=temp3,PointC=temp3,PointD=temp3,Filled=false}};
     ctx.Fonts={UI=0,System=1,Plex=2,Monospace=3};
     local temp3={[0]=Enum.Font.Legacy,[1]=Enum.Font.Ubuntu,[2]=Enum.Font.Code,[3]=Enum.Font.Jura};
-    local temp6={__index=function(ctx,const1)
-        if const1=="TextBounds"and ctx._data.shape==metaRef2[2][metaRef2[1]]then
+    local temp6={__index=function(ctx,targetRef)
+        if targetRef=="TextBounds"and ctx._data.shape==metaRef2[2][metaRef2[1]]then
             return ctx._data.drawings.label.TextBounds;
         end;
-        return ctx._data[const1];
-    end,__newindex=function(ctx,const1,metaRef)
-        if const3[2][const3[1]]and ctx._data[const1]==nil then elseif ctx._data[const1]~=metaRef then
+        return ctx._data[targetRef];
+    end,__newindex=function(ctx,targetRef,metaRef)
+        if targetRef3[2][targetRef3[1]]and ctx._data[targetRef]==nil then elseif ctx._data[targetRef]~=metaRef then
             local metaRef5=ctx._data.index;
-            if const3[2][const3[1]]and ctx._data.shape==metaRef2[2][metaRef2[1]]then
-                if const1==metaRef2[2][metaRef2[1]]then
+            if targetRef3[2][targetRef3[1]]and ctx._data.shape==metaRef2[2][metaRef2[1]]then
+                if targetRef==metaRef2[2][metaRef2[1]]then
                     ctx._data.drawings.label.Text=metaRef;
-                    ctx._data[const1]=metaRef;
-                    return;elseif const1=='Font'then
+                    ctx._data[targetRef]=metaRef;
+                    return;elseif targetRef=='Font'then
                     ctx._data.drawings.label.Font=temp3[metaRef];
-                    ctx._data[const1]=metaRef;
-                    return;elseif const1=='Size'then
+                    ctx._data[targetRef]=metaRef;
+                    return;elseif targetRef=='Size'then
                     ctx._data.drawings.label.TextSize=metaRef*0.66;
-                    ctx._data[const1]=metaRef;
+                    ctx._data[targetRef]=metaRef;
                     return;
                 end;
             end;
-            if not const6.updates[metaRef5]then
-                const6.updates[metaRef5]={};
+            if not targetRef6.updates[metaRef5]then
+                targetRef6.updates[metaRef5]={};
             end;
-            if const1=="Thickness"or const1=='NumSides'then
+            if targetRef=="Thickness"or targetRef=='NumSides'then
                 metaRef=math.max(math.abs(metaRef),1);
             end;
-            if const4[2][const4[1]]and const1=='NumSides'then
+            if targetRef4[2][targetRef4[1]]and targetRef=='NumSides'then
                 metaRef=math.min(metaRef,64);
             end;
-            const6.updates[metaRef5][const1]=metaRef;
-            ctx._data[const1]=metaRef;
+            targetRef6.updates[metaRef5][targetRef]=metaRef;
+            ctx._data[targetRef]=metaRef;
         end;
     end};
     local function temp7(ctx)
@@ -74,14 +74,14 @@ local function spawnTask()
         end;
     end;
     local function f(ctx)
-        local const1={};
+        local targetRef={};
         for ctx,metaRef in temp4 do
-            const1[ctx]=metaRef;
+            targetRef[ctx]=metaRef;
         end;
         for ctx,metaRef in temp5[ctx]do
-            const1[ctx]=metaRef;
+            targetRef[ctx]=metaRef;
         end;
-        return const1;
+        return targetRef;
     end;
     local function temp4()
         local ctx=Instance.new("Frame",temp1);
@@ -92,124 +92,124 @@ local function spawnTask()
     end;
     local function temp5()
         local ctx=Instance.new('ImageLabel',temp1);
-        ctx.Image=const8;
+        ctx.Image=targetRef8;
         ctx.Visible=false;
         ctx.BackgroundTransparency=1;
         ctx.AnchorPoint=_.new(0.5,0.5);
         ctx.ImageColor3=temp2;
-        local const1=Instance.new("ImageLabel",temp1);
-        const1.Image=const7;
-        const1.Visible=false;
-        const1.BackgroundTransparency=1;
-        const1.AnchorPoint=_.new(0.5,0.5);
-        const1.ImageColor3=temp2;
-        return ctx,const1;
+        local targetRef=Instance.new("ImageLabel",temp1);
+        targetRef.Image=targetRef7;
+        targetRef.Visible=false;
+        targetRef.BackgroundTransparency=1;
+        targetRef.AnchorPoint=_.new(0.5,0.5);
+        targetRef.ImageColor3=temp2;
+        return ctx,targetRef;
     end;
     function ctx.new(ctx)
         if ctx==metaRef5[2][metaRef5[1]]then
-            local const1=f(ctx);
-            local metaRef={_data=const1,Remove=temp7,Destroy=temp7};
-            const1.drawings={box=temp4(),line1=temp4(),line2=temp4(),line3=temp4(),line4=temp4()};
-            const1._data=const1;
-            const1.index=#const6.shapes+1;
-            const1.shape=ctx;
-            const6.shapes[const1.index]=metaRef;
-            table.insert(const6.instances,const1.drawings);
+            local targetRef=f(ctx);
+            local metaRef={_data=targetRef,Remove=temp7,Destroy=temp7};
+            targetRef.drawings={box=temp4(),line1=temp4(),line2=temp4(),line3=temp4(),line4=temp4()};
+            targetRef._data=targetRef;
+            targetRef.index=#targetRef6.shapes+1;
+            targetRef.shape=ctx;
+            targetRef6.shapes[targetRef.index]=metaRef;
+            table.insert(targetRef6.instances,targetRef.drawings);
             return setmetatable(metaRef,temp6);elseif ctx=="Circle"then
-            local const1=f(ctx);
-            local metaRef={_data=const1,Remove=temp7,Destroy=temp7};
-            const1.drawings={lines={},triangles={}};
-            const1._data=const1;
-            const1.index=#const6.shapes+1;
-            const1.shape=ctx;
-            const6.shapes[const1.index]=metaRef;
+            local targetRef=f(ctx);
+            local metaRef={_data=targetRef,Remove=temp7,Destroy=temp7};
+            targetRef.drawings={lines={},triangles={}};
+            targetRef._data=targetRef;
+            targetRef.index=#targetRef6.shapes+1;
+            targetRef.shape=ctx;
+            targetRef6.shapes[targetRef.index]=metaRef;
             for ctx=1,8 do
                 local ctx=temp4();
                 ctx.AnchorPoint=_.new(0.5,0.5);
-                table.insert(const1.drawings.lines,ctx);
+                table.insert(targetRef.drawings.lines,ctx);
             end;
             for ctx=1,8 do
-                table.insert(const1.drawings.triangles,{temp5()});
+                table.insert(targetRef.drawings.triangles,{temp5()});
             end;
-            table.insert(const6.instances,const1.drawings);
+            table.insert(targetRef6.instances,targetRef.drawings);
             return setmetatable(metaRef,temp6);elseif ctx=='Image'then
             local metaRef=f(ctx);
-            if const1[2][const1[1]]-1730~=852 then
+            if targetRef[2][targetRef[1]]-1730~=852 then
                 while true do
                 end;
             end;
-            local const1={_data=metaRef,Remove=temp7,Destroy=temp7};
+            local targetRef={_data=metaRef,Remove=temp7,Destroy=temp7};
             metaRef.drawings={image=Instance.new('ImageLabel',temp1)};
             metaRef._data=metaRef;
-            metaRef.index=#const6.shapes+1;
+            metaRef.index=#targetRef6.shapes+1;
             metaRef.shape=ctx;
             metaRef.drawings.image.Image='';
             metaRef.drawings.image.Visible=false;
             metaRef.drawings.image.BackgroundTransparency=1;
             metaRef.drawings.image.Size=UDim2.new(0,0,0,0);
-            const6.shapes[metaRef.index]=const1;
-            table.insert(const6.instances,metaRef.drawings);
-            return setmetatable(const1,temp6);elseif ctx=='Line'then
-            local const1=f(ctx);
-            local metaRef={_data=const1,Remove=temp7,Destroy=temp7};
-            const1.drawings={line=temp4()};
-            const1.drawings.line.AnchorPoint=_.new(0.5,0.5);
-            const1._data=const1;
-            const1.index=#const6.shapes+1;
-            const1.shape=ctx;
-            const6.shapes[const1.index]=metaRef;
-            table.insert(const6.instances,const1.drawings);
+            targetRef6.shapes[metaRef.index]=targetRef;
+            table.insert(targetRef6.instances,metaRef.drawings);
+            return setmetatable(targetRef,temp6);elseif ctx=='Line'then
+            local targetRef=f(ctx);
+            local metaRef={_data=targetRef,Remove=temp7,Destroy=temp7};
+            targetRef.drawings={line=temp4()};
+            targetRef.drawings.line.AnchorPoint=_.new(0.5,0.5);
+            targetRef._data=targetRef;
+            targetRef.index=#targetRef6.shapes+1;
+            targetRef.shape=ctx;
+            targetRef6.shapes[targetRef.index]=metaRef;
+            table.insert(targetRef6.instances,targetRef.drawings);
             return setmetatable(metaRef,temp6);elseif ctx==metaRef2[2][metaRef2[1]]then
             local metaRef=f(ctx);
-            local const4={_data=metaRef,Remove=temp7,Destroy=temp7};
-            if const1[2][const1[1]]+466~=3048 then
+            local targetRef4={_data=metaRef,Remove=temp7,Destroy=temp7};
+            if targetRef[2][targetRef[1]]+466~=3048 then
                 while true do
                 end;
             end;
-            local const1=Instance.new('TextLabel',temp1);
-            const1.Text="";
-            const1.TextColor3=temp2;
-            const1.BackgroundTransparency=1;
-            const1.AutomaticSize=Enum.AutomaticSize.XY;
-            const1.Size=UDim2.new(0,0,0,0);
-            const1.Font=temp3[0];
-            const1.Visible=false;
-            metaRef.drawings={label=const1};
+            local targetRef=Instance.new('TextLabel',temp1);
+            targetRef.Text="";
+            targetRef.TextColor3=temp2;
+            targetRef.BackgroundTransparency=1;
+            targetRef.AutomaticSize=Enum.AutomaticSize.XY;
+            targetRef.Size=UDim2.new(0,0,0,0);
+            targetRef.Font=temp3[0];
+            targetRef.Visible=false;
+            metaRef.drawings={label=targetRef};
             metaRef._data=metaRef;
-            metaRef.index=#const6.shapes+1;
+            metaRef.index=#targetRef6.shapes+1;
             metaRef.shape=ctx;
-            const6.shapes[metaRef.index]=const4;
-            table.insert(const6.instances,metaRef.drawings);
-            return setmetatable(const4,temp6);elseif ctx=="Triangle"then
+            targetRef6.shapes[metaRef.index]=targetRef4;
+            table.insert(targetRef6.instances,metaRef.drawings);
+            return setmetatable(targetRef4,temp6);elseif ctx=="Triangle"then
             local metaRef=f(ctx);
-            if const1[2][const1[1]]-595~=1987 then
+            if targetRef[2][targetRef[1]]-595~=1987 then
                 while true do
                 end;
             end;
-            local const1={_data=metaRef,Remove=temp7,Destroy=temp7};
-            local const4,metaRef5=temp5();
-            metaRef.drawings={left=const4,right=metaRef5,a=temp4(),temp15=temp4(),c=temp4()};
+            local targetRef={_data=metaRef,Remove=temp7,Destroy=temp7};
+            local targetRef4,metaRef5=temp5();
+            metaRef.drawings={left=targetRef4,right=metaRef5,a=temp4(),temp15=temp4(),c=temp4()};
             metaRef.drawings.a.AnchorPoint=_.new(0.5,0.5);
             metaRef.drawings.temp15.AnchorPoint=_.new(0.5,0.5);
             metaRef.drawings.c.AnchorPoint=_.new(0.5,0.5);
             metaRef._data=metaRef;
-            metaRef.index=#const6.shapes+1;
+            metaRef.index=#targetRef6.shapes+1;
             metaRef.shape=ctx;
-            const6.shapes[metaRef.index]=const1;
-            table.insert(const6.instances,metaRef.drawings);
-            return setmetatable(const1,temp6);elseif ctx=='Quad'then
+            targetRef6.shapes[metaRef.index]=targetRef;
+            table.insert(targetRef6.instances,metaRef.drawings);
+            return setmetatable(targetRef,temp6);elseif ctx=='Quad'then
             local metaRef=f(ctx);
-            local const4={_data=metaRef,Remove=temp7,Destroy=temp7};
-            if const1[2][const1[1]]-2409~=173 then
+            local targetRef4={_data=metaRef,Remove=temp7,Destroy=temp7};
+            if targetRef[2][targetRef[1]]-2409~=173 then
                 while true do
                 end;
             end;
-            local const1,const1=temp5();
+            local targetRef,targetRef=temp5();
             metaRef.drawings={lines={},triangles={}};
             metaRef._data=metaRef;
-            metaRef.index=#const6.shapes+1;
+            metaRef.index=#targetRef6.shapes+1;
             metaRef.shape=ctx;
-            const6.shapes[metaRef.index]=const4;
+            targetRef6.shapes[metaRef.index]=targetRef4;
             for ctx=1,4 do
                 local ctx=temp4();
                 ctx.AnchorPoint=_.new(0.5,0.5);
@@ -218,242 +218,242 @@ local function spawnTask()
             for ctx=1,2 do
                 table.insert(metaRef.drawings.triangles,{temp5()});
             end;
-            table.insert(const6.instances,metaRef.drawings);
-            return setmetatable(const4,temp6);
+            table.insert(targetRef6.instances,metaRef.drawings);
+            return setmetatable(targetRef4,temp6);
         else
         end;
     end;
-    local function const7(ctx)
+    local function targetRef7(ctx)
         return math.floor(ctx+0.5);
     end;
-    if const1[2][const1[1]]-2252~=330 then
+    if targetRef[2][targetRef[1]]-2252~=330 then
         while true do
         end;
     end;
-    local function const8(ctx)
-        return _.new(const7(ctx.metaRef2),const7(ctx.temp6));
+    local function targetRef8(ctx)
+        return _.new(targetRef7(ctx.metaRef2),targetRef7(ctx.temp6));
     end;
     if metaRef[2][metaRef[1]]-1818~=5545 then
         while true do
         end;
     end;
-    local function metaRef(ctx,const1,metaRef)
-        local const4,metaRef5,const6;
-        local const7,const8,metaRef2=(ctx-const1).Magnitude,(metaRef-const1).Magnitude,(ctx-metaRef).Magnitude;
-        local const3,temp1,temp2,_,temp3;
-        if const7>const8 and const7>metaRef2 then
-            const3=ctx;
-            temp1=const1;
+    local function metaRef(ctx,targetRef,metaRef)
+        local targetRef4,metaRef5,targetRef6;
+        local targetRef7,targetRef8,metaRef2=(ctx-targetRef).Magnitude,(metaRef-targetRef).Magnitude,(ctx-metaRef).Magnitude;
+        local targetRef3,temp1,temp2,_,temp3;
+        if targetRef7>targetRef8 and targetRef7>metaRef2 then
+            targetRef3=ctx;
+            temp1=targetRef;
             temp2=metaRef;
             _=metaRef2;
-            temp3=const8;elseif const8>metaRef2 and const8>const7 then
-            const3=metaRef;
-            temp1=const1;
+            temp3=targetRef8;elseif targetRef8>metaRef2 and targetRef8>targetRef7 then
+            targetRef3=metaRef;
+            temp1=targetRef;
             temp2=ctx;
             _=metaRef2;
-            temp3=const7;
+            temp3=targetRef7;
         else
-            const3=metaRef;
+            targetRef3=metaRef;
             temp1=ctx;
-            temp2=const1;
-            _=const8;
-            temp3=const7;
+            temp2=targetRef;
+            _=targetRef8;
+            temp3=targetRef7;
         end;
         if _<temp3 then
-            const4=const3;
+            targetRef4=targetRef3;
             metaRef5=temp1;
-            const6=temp2;
+            targetRef6=temp2;
         else
-            const4=temp1;
-            metaRef5=const3;
-            const6=temp2;
+            targetRef4=temp1;
+            metaRef5=targetRef3;
+            targetRef6=temp2;
         end;
-        return const4,metaRef5,const6;
+        return targetRef4,metaRef5,targetRef6;
     end;
-    local function const7(ctx,metaRef,const4,metaRef5,const6)
-        if const1[2][const1[1]]-187~=2395 then
+    local function targetRef7(ctx,metaRef,targetRef4,metaRef5,targetRef6)
+        if targetRef[2][targetRef[1]]-187~=2395 then
             while true do
             end;
         end;
-        local const1=metaRef5.ctx-const4.ctx;
-        local const7=metaRef5.temp13-const4.temp13;
-        local const8=(const7==0 and 1 or const7)/(const1==0 and 1 or const1);
-        local const1=const4.temp13-const8*const4.ctx;
-        local const7=-1.0/const8;
-        local metaRef2=const6.temp13-const7*const6.ctx;
-        local const3=(const8-const7);
-        local const8=(metaRef2-const1)/(const3==0 and 1 or const3);
-        local const1=_.new(const8,const7*const8+metaRef2);
-        local const7=const6-const1;
-        local const6=const7.Magnitude;
-        local const8=metaRef5-const1;
-        local metaRef2=const8.Magnitude;
-        local const3=const4-const1;
-        local temp1=const3.Magnitude;
-        local temp2=const1+const7*0.5+const8*0.5;
-        local temp3=const1+const7*0.5+const3*0.5;
-        local const1=metaRef5-const4;
-        local const4,metaRef5=ctx,metaRef;
-        local const3=math.deg(math.atan2(const1.temp6,const1.metaRef2));
-        local temp4=const8:Dot(_.new(1,0));
-        local const8=const7:Dot(_.new(0,-1.0));
-        if temp4>0 and const8<0 or temp4<0 and const8>0 then
-            if const1.metaRef2~=0 then
-                const4=metaRef;
+        local targetRef=metaRef5.ctx-targetRef4.ctx;
+        local targetRef7=metaRef5.temp13-targetRef4.temp13;
+        local targetRef8=(targetRef7==0 and 1 or targetRef7)/(targetRef==0 and 1 or targetRef);
+        local targetRef=targetRef4.temp13-targetRef8*targetRef4.ctx;
+        local targetRef7=-1.0/targetRef8;
+        local metaRef2=targetRef6.temp13-targetRef7*targetRef6.ctx;
+        local targetRef3=(targetRef8-targetRef7);
+        local targetRef8=(metaRef2-targetRef)/(targetRef3==0 and 1 or targetRef3);
+        local targetRef=_.new(targetRef8,targetRef7*targetRef8+metaRef2);
+        local targetRef7=targetRef6-targetRef;
+        local targetRef6=targetRef7.Magnitude;
+        local targetRef8=metaRef5-targetRef;
+        local metaRef2=targetRef8.Magnitude;
+        local targetRef3=targetRef4-targetRef;
+        local temp1=targetRef3.Magnitude;
+        local temp2=targetRef+targetRef7*0.5+targetRef8*0.5;
+        local temp3=targetRef+targetRef7*0.5+targetRef3*0.5;
+        local targetRef=metaRef5-targetRef4;
+        local targetRef4,metaRef5=ctx,metaRef;
+        local targetRef3=math.deg(math.atan2(targetRef.temp6,targetRef.metaRef2));
+        local temp4=targetRef8:Dot(_.new(1,0));
+        local targetRef8=targetRef7:Dot(_.new(0,-1.0));
+        if temp4>0 and targetRef8<0 or temp4<0 and targetRef8>0 then
+            if targetRef.metaRef2~=0 then
+                targetRef4=metaRef;
                 metaRef5=ctx;
-                const3=const3+math.deg(math.pi);
-            end;elseif const1.metaRef2==0 then
-            const4=metaRef;
+                targetRef3=targetRef3+math.deg(math.pi);
+            end;elseif targetRef.metaRef2==0 then
+            targetRef4=metaRef;
             metaRef5=ctx;
-            const3=const3+math.deg(math.pi);
+            targetRef3=targetRef3+math.deg(math.pi);
         end;
-        const4.Position=UDim2.new(0,temp2.metaRef2,0,temp2.temp6);
-        const4.Size=UDim2.new(0,metaRef2,0,const6);
-        const4.Rotation=const3;
+        targetRef4.Position=UDim2.new(0,temp2.metaRef2,0,temp2.temp6);
+        targetRef4.Size=UDim2.new(0,metaRef2,0,targetRef6);
+        targetRef4.Rotation=targetRef3;
         metaRef5.Position=UDim2.new(0,temp3.metaRef2,0,temp3.temp6);
-        metaRef5.Size=UDim2.new(0,temp1,0,const6);
-        metaRef5.Rotation=const3;
+        metaRef5.Size=UDim2.new(0,temp1,0,targetRef6);
+        metaRef5.Rotation=targetRef3;
     end;
-    local function const1()
-        for ctx,const1 in const6.updates do
-            local temp1=const6.shapes[ctx]._data;
+    local function targetRef()
+        for ctx,targetRef in targetRef6.updates do
+            local temp1=targetRef6.shapes[ctx]._data;
             if temp1.shape=="Line"then
                 local ctx=temp1.drawings.line;
-                if const1.From or const1.To then
-                    local const1=temp1.From;
+                if targetRef.From or targetRef.To then
+                    local targetRef=temp1.From;
                     local metaRef=temp1.To;
-                    local const4=metaRef-const1;
-                    local metaRef=const1+const4*0.5;
-                    local const1=const4.Magnitude;
+                    local targetRef4=metaRef-targetRef;
+                    local metaRef=targetRef+targetRef4*0.5;
+                    local targetRef=targetRef4.Magnitude;
                     ctx.Position=UDim2.new(0,metaRef.metaRef2,0,metaRef.temp6);
-                    ctx.Rotation=math.deg(math.atan(const4.temp6/const4.metaRef2));
-                    ctx.Size=UDim2.new(0,math.floor(const1+0.5),0,math.abs(temp1.Thickness));
+                    ctx.Rotation=math.deg(math.atan(targetRef4.temp6/targetRef4.metaRef2));
+                    ctx.Size=UDim2.new(0,math.floor(targetRef+0.5),0,math.abs(temp1.Thickness));
                 end;
-                if const1.Thickness then
+                if targetRef.Thickness then
                     local metaRef=(temp1.From-temp1.To).Magnitude;
-                    ctx.Size=UDim2.new(0,math.floor(metaRef+0.5),0,math.abs(const1.Thickness));
+                    ctx.Size=UDim2.new(0,math.floor(metaRef+0.5),0,math.abs(targetRef.Thickness));
                 end;
-                if const3[2][const3[1]]and const1.Color then
-                    ctx.BackgroundColor3=const1.Color;
+                if targetRef3[2][targetRef3[1]]and targetRef.Color then
+                    ctx.BackgroundColor3=targetRef.Color;
                 end;
-                if const3[2][const3[1]]and const1.Visible~=nil then
-                    ctx.Visible=const1.Visible;
+                if targetRef3[2][targetRef3[1]]and targetRef.Visible~=nil then
+                    ctx.Visible=targetRef.Visible;
                 end;
-                if const1.Transparency then
-                    ctx.Transparency=1-const1.Transparency;
+                if targetRef.Transparency then
+                    ctx.Transparency=1-targetRef.Transparency;
                 end;
-                if const1.ZIndex then
-                    ctx.ZIndex=const1.ZIndex;
+                if targetRef.ZIndex then
+                    ctx.ZIndex=targetRef.ZIndex;
                 end;elseif temp1.shape==metaRef2[2][metaRef2[1]]then
                 local ctx=temp1.drawings.label;
-                if const1.Position then
-                    ctx.Position=UDim2.new(0,const1.Position.metaRef2,0,const1.Position.temp6+2);
+                if targetRef.Position then
+                    ctx.Position=UDim2.new(0,targetRef.Position.metaRef2,0,targetRef.Position.temp6+2);
                 end;
-                if const1.Center~=nil then
-                    ctx.AutomaticSize=const1.Center and Enum.AutomaticSize.temp6 or Enum.AutomaticSize.XY;
+                if targetRef.Center~=nil then
+                    ctx.AutomaticSize=targetRef.Center and Enum.AutomaticSize.temp6 or Enum.AutomaticSize.XY;
                 end;
-                if const1.Outline~=nil then
-                    ctx.TextStrokeTransparency=const1.Outline and 0 or 1;
+                if targetRef.Outline~=nil then
+                    ctx.TextStrokeTransparency=targetRef.Outline and 0 or 1;
                 end;
-                if const1.OutlineColor then
-                    ctx.TextStrokeColor3=const1.OutlineColor;
+                if targetRef.OutlineColor then
+                    ctx.TextStrokeColor3=targetRef.OutlineColor;
                 end;
-                if const1.Color then
-                    ctx.TextColor3=const1.Color;
+                if targetRef.Color then
+                    ctx.TextColor3=targetRef.Color;
                 end;
-                if const3[2][const3[1]]and const1.Visible~=nil then
-                    ctx.Visible=const1.Visible;
+                if targetRef3[2][targetRef3[1]]and targetRef.Visible~=nil then
+                    ctx.Visible=targetRef.Visible;
                 end;
-                if const1.Transparency then
-                    ctx.TextTransparency=1-const1.Transparency;
+                if targetRef.Transparency then
+                    ctx.TextTransparency=1-targetRef.Transparency;
                 end;
-                if const1.ZIndex then
-                    ctx.ZIndex=const1.ZIndex;
+                if targetRef.ZIndex then
+                    ctx.ZIndex=targetRef.ZIndex;
                 end;elseif temp1.shape==metaRef5[2][metaRef5[1]]then
                 local ctx=temp1.drawings;
-                if const1.Position or const1.Thickness or const1.Size then
-                    local const1=const8(temp1.Size);
+                if targetRef.Position or targetRef.Thickness or targetRef.Size then
+                    local targetRef=targetRef8(temp1.Size);
                     local metaRef=temp1.Position;
-                    if const1.metaRef2<0 then
-                        const1=_.new(math.abs(const1.metaRef2),const1.temp6);
-                        metaRef=_.new(metaRef.metaRef2-const1.metaRef2,metaRef.temp6);
+                    if targetRef.metaRef2<0 then
+                        targetRef=_.new(math.abs(targetRef.metaRef2),targetRef.temp6);
+                        metaRef=_.new(metaRef.metaRef2-targetRef.metaRef2,metaRef.temp6);
                     end;
-                    if const1.temp6<0 then
-                        const1=_.new(const1.metaRef2,math.abs(const1.temp6));
-                        metaRef=_.new(metaRef.metaRef2,metaRef.temp6-const1.temp6);
+                    if targetRef.temp6<0 then
+                        targetRef=_.new(targetRef.metaRef2,math.abs(targetRef.temp6));
+                        metaRef=_.new(metaRef.metaRef2,metaRef.temp6-targetRef.temp6);
                     end;
-                    local const4=temp1.Thickness;
-                    local metaRef5=const4-1;
-                    local const6=math.floor(metaRef5*1);
-                    local const7=const8(_.new(metaRef.metaRef2-const6,metaRef.temp6-const6));
-                    ctx.box.Position=UDim2.new(0,const7.metaRef2,0,const7.temp6);
-                    ctx.box.Size=UDim2.new(0,const1.metaRef2+metaRef5,0,const1.temp6+metaRef5);
+                    local targetRef4=temp1.Thickness;
+                    local metaRef5=targetRef4-1;
+                    local targetRef6=math.floor(metaRef5*0.5+0.5);
+                    local targetRef7=targetRef8(_.new(metaRef.metaRef2-targetRef6,metaRef.temp6-targetRef6));
+                    ctx.box.Position=UDim2.new(0,targetRef7.metaRef2,0,targetRef7.temp6);
+                    ctx.box.Size=UDim2.new(0,targetRef.metaRef2+metaRef5,0,targetRef.temp6+metaRef5);
                     ctx.line1.Position=ctx.box.Position;
-                    ctx.line2.Position=UDim2.new(0,const7.metaRef2+const1.metaRef2-1,0,const7.temp6+const4);
-                    ctx.line3.Position=UDim2.new(0,const7.metaRef2,0,const7.temp6+const1.temp6-1);
-                    ctx.line4.Position=UDim2.new(0,const7.metaRef2,0,const7.temp6+const4);
-                    ctx.line2.Size=UDim2.new(0,const4,0,const1.temp6-const4-1);
-                    ctx.line1.Size=UDim2.new(0,const1.metaRef2+metaRef5,0,const4);
-                    ctx.line4.Size=UDim2.new(0,const4,0,const1.temp6-const4-1);
-                    ctx.line3.Size=UDim2.new(0,const1.metaRef2+metaRef5,0,const4);
+                    ctx.line2.Position=UDim2.new(0,targetRef7.metaRef2+targetRef.metaRef2-1,0,targetRef7.temp6+targetRef4);
+                    ctx.line3.Position=UDim2.new(0,targetRef7.metaRef2,0,targetRef7.temp6+targetRef.temp6-1);
+                    ctx.line4.Position=UDim2.new(0,targetRef7.metaRef2,0,targetRef7.temp6+targetRef4);
+                    ctx.line2.Size=UDim2.new(0,targetRef4,0,targetRef.temp6-targetRef4-1);
+                    ctx.line1.Size=UDim2.new(0,targetRef.metaRef2+metaRef5,0,targetRef4);
+                    ctx.line4.Size=UDim2.new(0,targetRef4,0,targetRef.temp6-targetRef4-1);
+                    ctx.line3.Size=UDim2.new(0,targetRef.metaRef2+metaRef5,0,targetRef4);
                 end;
-                if const1.Filled~=nil then
+                if targetRef.Filled~=nil then
                     if temp1.Visible then
-                        ctx.box.Visible=const1.Filled;
-                        ctx.line1.Visible=not const1.Filled;
-                        ctx.line2.Visible=not const1.Filled;
-                        ctx.line3.Visible=not const1.Filled;
-                        ctx.line4.Visible=not const1.Filled;
+                        ctx.box.Visible=targetRef.Filled;
+                        ctx.line1.Visible=not targetRef.Filled;
+                        ctx.line2.Visible=not targetRef.Filled;
+                        ctx.line3.Visible=not targetRef.Filled;
+                        ctx.line4.Visible=not targetRef.Filled;
                     end;
                 end;
-                if const4[2][const4[1]]and const1.Visible~=nil then
-                    if const3[2][const3[1]]and temp1.Filled then
-                        ctx.box.Visible=const1.Visible;
+                if targetRef4[2][targetRef4[1]]and targetRef.Visible~=nil then
+                    if targetRef3[2][targetRef3[1]]and temp1.Filled then
+                        ctx.box.Visible=targetRef.Visible;
                     else
-                        ctx.line1.Visible=const1.Visible;
-                        ctx.line2.Visible=const1.Visible;
-                        ctx.line3.Visible=const1.Visible;
-                        ctx.line4.Visible=const1.Visible;
+                        ctx.line1.Visible=targetRef.Visible;
+                        ctx.line2.Visible=targetRef.Visible;
+                        ctx.line3.Visible=targetRef.Visible;
+                        ctx.line4.Visible=targetRef.Visible;
                     end;
                 end;
-                if const1.Transparency then
-                    ctx.box.Transparency=1-const1.Transparency;
-                    ctx.line1.Transparency=1-const1.Transparency;
-                    ctx.line2.Transparency=1-const1.Transparency;
-                    ctx.line3.Transparency=1-const1.Transparency;
-                    ctx.line4.Transparency=1-const1.Transparency;
+                if targetRef.Transparency then
+                    ctx.box.Transparency=1-targetRef.Transparency;
+                    ctx.line1.Transparency=1-targetRef.Transparency;
+                    ctx.line2.Transparency=1-targetRef.Transparency;
+                    ctx.line3.Transparency=1-targetRef.Transparency;
+                    ctx.line4.Transparency=1-targetRef.Transparency;
                 end;
-                if const3[2][const3[1]]and const1.Color then
+                if targetRef3[2][targetRef3[1]]and targetRef.Color then
                     for ctx,ctx in ctx do
-                        ctx.BackgroundColor3=const1.Color;
+                        ctx.BackgroundColor3=targetRef.Color;
                     end;
                 end;
-                if const1.ZIndex then
+                if targetRef.ZIndex then
                     for ctx,ctx in ctx do
-                        ctx.ZIndex=const1.ZIndex;
+                        ctx.ZIndex=targetRef.ZIndex;
                     end;
                 end;elseif temp1.shape=='Image'then
                 local ctx=temp1.drawings.image;
-                if const1.Position then
-                    ctx.Position=UDim2.new(0,const1.Position.metaRef2,0,const1.Position.temp6);
+                if targetRef.Position then
+                    ctx.Position=UDim2.new(0,targetRef.Position.metaRef2,0,targetRef.Position.temp6);
                 end;
-                if const1.Size then
-                    ctx.Size=UDim2.new(0,const1.Size.metaRef2,0,const1.Size.temp6);
+                if targetRef.Size then
+                    ctx.Size=UDim2.new(0,targetRef.Size.metaRef2,0,targetRef.Size.temp6);
                 end;
-                if const1.Data then
-                    ctx.Image=const1.Data;
+                if targetRef.Data then
+                    ctx.Image=targetRef.Data;
                 end;
-                if const1.Visible~=nil then
-                    ctx.Visible=const1.Visible;
+                if targetRef.Visible~=nil then
+                    ctx.Visible=targetRef.Visible;
                 end;
-                if const1.Transparency then
-                    ctx.ImageTransparency=1-const1.Transparency;
+                if targetRef.Transparency then
+                    ctx.ImageTransparency=1-targetRef.Transparency;
                 end;
-                if const1.ZIndex then
-                    ctx.ZIndex=const1.ZIndex;
+                if targetRef.ZIndex then
+                    ctx.ZIndex=targetRef.ZIndex;
                 end;elseif temp1.shape=="Circle"then
                 local ctx=temp1.drawings;
-                if const1.NumSides then
+                if targetRef.NumSides then
                     for ctx,ctx in ctx.triangles do
                         for ctx,ctx in ctx do
                             ctx:Destroy();
@@ -464,323 +464,323 @@ local function spawnTask()
                     end;
                     ctx.lines={};
                     ctx.triangles={};
-                    for const1=1,const1.NumSides do
-                        local const1=temp4();
-                        const1.AnchorPoint=_.new(0.5,0.5);
-                        table.insert(ctx.lines,const1);
+                    for targetRef=1,targetRef.NumSides do
+                        local targetRef=temp4();
+                        targetRef.AnchorPoint=_.new(0.5,0.5);
+                        table.insert(ctx.lines,targetRef);
                         table.insert(ctx.triangles,{temp5()});
                     end;
-                    const1.Filled=temp1.Filled;
-                    const1.Visible=temp1.Visible;
-                    const1.Transparency=temp1.Transparency;
-                    const1.Color=temp1.Color;
-                    const1.ZIndex=temp1.ZIndex;
+                    targetRef.Filled=temp1.Filled;
+                    targetRef.Visible=temp1.Visible;
+                    targetRef.Transparency=temp1.Transparency;
+                    targetRef.Color=temp1.Color;
+                    targetRef.ZIndex=temp1.ZIndex;
                 end;
-                if const1.Position or const1.Thickness or const1.Radius or const1.NumSides then
-                    local const1=temp1.Position;
+                if targetRef.Position or targetRef.Thickness or targetRef.Radius or targetRef.NumSides then
+                    local targetRef=temp1.Position;
                     local metaRef=temp1.Radius;
-                    local const4=temp1.NumSides;
-                    local metaRef5=2*math.pi/const4;
-                    for const4=1,const4 do
-                        local const6=(const4-1)*metaRef5;
-                        local const7=const4*metaRef5;
-                        local const8=_.new(math.cos(const6),math.sin(const6));
-                        local const6=_.new(math.cos(const7),math.sin(const7));
-                        local const7=const1+const8*metaRef;
-                        local const8=const1+const6*metaRef;
-                        local const6=const8-const7;
-                        local const8=const7+const6*0.5;
-                        local const7=const6.Magnitude;
-                        local metaRef2=(const8-const1).Magnitude;
-                        local const3=ctx.lines[const4];
-                        local temp2=ctx.triangles[const4][1];
-                        local temp3=ctx.triangles[const4][2];
-                        const3.Position=UDim2.new(0,const8.metaRef2,0,const8.temp6);
-                        const3.Rotation=math.deg(math.atan(const6.temp6/const6.metaRef2));
-                        const3.Size=UDim2.new(0,math.floor(const7+0.5),0,math.abs(temp1.Thickness));
-                        local ctx=math.deg((const4-0.5)*metaRef5-math.pi*0.5);
-                        local const6=(const4-1)*metaRef5;
-                        const6=const1+_.new(math.cos(const6),math.sin(const6))*metaRef*0.5;
-                        temp2.Position=UDim2.new(0,const6.metaRef2,0,const6.temp6);
-                        temp2.Size=UDim2.new(0,const7*0.5,0,metaRef2);
+                    local targetRef4=temp1.NumSides;
+                    local metaRef5=2*math.pi/targetRef4;
+                    for targetRef4=1,targetRef4 do
+                        local targetRef6=(targetRef4-1)*metaRef5;
+                        local targetRef7=targetRef4*metaRef5;
+                        local targetRef8=_.new(math.cos(targetRef6),math.sin(targetRef6));
+                        local targetRef6=_.new(math.cos(targetRef7),math.sin(targetRef7));
+                        local targetRef7=targetRef+targetRef8*metaRef;
+                        local targetRef8=targetRef+targetRef6*metaRef;
+                        local targetRef6=targetRef8-targetRef7;
+                        local targetRef8=targetRef7+targetRef6*0.5;
+                        local targetRef7=targetRef6.Magnitude;
+                        local metaRef2=(targetRef8-targetRef).Magnitude;
+                        local targetRef3=ctx.lines[targetRef4];
+                        local temp2=ctx.triangles[targetRef4][1];
+                        local temp3=ctx.triangles[targetRef4][2];
+                        targetRef3.Position=UDim2.new(0,targetRef8.metaRef2,0,targetRef8.temp6);
+                        targetRef3.Rotation=math.deg(math.atan(targetRef6.temp6/targetRef6.metaRef2));
+                        targetRef3.Size=UDim2.new(0,math.floor(targetRef7+0.5),0,math.abs(temp1.Thickness));
+                        local ctx=math.deg((targetRef4-0.5)*metaRef5-math.pi*0.5);
+                        local targetRef6=(targetRef4-1)*metaRef5;
+                        targetRef6=targetRef+_.new(math.cos(targetRef6),math.sin(targetRef6))*metaRef*0.5;
+                        temp2.Position=UDim2.new(0,targetRef6.metaRef2,0,targetRef6.temp6);
+                        temp2.Size=UDim2.new(0,targetRef7*0.5,0,metaRef2);
                         temp2.Rotation=ctx;
-                        local const6=(const4-0)*metaRef5;
-                        const6=const1+_.new(math.cos(const6),math.sin(const6))*metaRef*0.5;
-                        temp3.Position=UDim2.new(0,const6.metaRef2,0,const6.temp6);
-                        temp3.Size=UDim2.new(0,const7*0.5,0,metaRef2);
+                        local targetRef6=(targetRef4-0)*metaRef5;
+                        targetRef6=targetRef+_.new(math.cos(targetRef6),math.sin(targetRef6))*metaRef*0.5;
+                        temp3.Position=UDim2.new(0,targetRef6.metaRef2,0,targetRef6.temp6);
+                        temp3.Size=UDim2.new(0,targetRef7*0.5,0,metaRef2);
                         temp3.Rotation=ctx;
                     end;
                 end;
-                if const1.Filled~=nil then
+                if targetRef.Filled~=nil then
                     if temp1.Visible then
                         for ctx,ctx in ctx.triangles do
                             for ctx,ctx in ctx do
-                                ctx.Visible=const1.Filled;
+                                ctx.Visible=targetRef.Filled;
                             end;
                         end;
                         for ctx,ctx in ctx.lines do
-                            ctx.Visible=not const1.Filled;
+                            ctx.Visible=not targetRef.Filled;
                         end;
                     end;
                 end;
-                if const3[2][const3[1]]and const1.Visible~=nil then
+                if targetRef3[2][targetRef3[1]]and targetRef.Visible~=nil then
                     if temp1.Filled then
                         for ctx,ctx in ctx.triangles do
                             for ctx,ctx in ctx do
-                                ctx.Visible=const1.Visible;
+                                ctx.Visible=targetRef.Visible;
                             end;
                         end;
                     else
                         for ctx,ctx in ctx.lines do
-                            ctx.Visible=const1.Visible;
+                            ctx.Visible=targetRef.Visible;
                         end;
                     end;
                 end;
-                if const1.Transparency then
+                if targetRef.Transparency then
                     for ctx,ctx in ctx.lines do
-                        ctx.Transparency=1-const1.Transparency;
+                        ctx.Transparency=1-targetRef.Transparency;
                     end;
                     for ctx,ctx in ctx.triangles do
                         for ctx,ctx in ctx do
-                            ctx.ImageTransparency=1-const1.Transparency;
+                            ctx.ImageTransparency=1-targetRef.Transparency;
                         end;
                     end;
                 end;
-                if const1.Color then
+                if targetRef.Color then
                     for ctx,ctx in ctx.lines do
-                        ctx.BackgroundColor3=const1.Color;
+                        ctx.BackgroundColor3=targetRef.Color;
                     end;
                     for ctx,ctx in ctx.triangles do
                         for ctx,ctx in ctx do
-                            ctx.ImageColor3=const1.Color;
+                            ctx.ImageColor3=targetRef.Color;
                         end;
                     end;
                 end;
-                if const1.ZIndex then
+                if targetRef.ZIndex then
                     for ctx,ctx in ctx.lines do
-                        ctx.ZIndex=const1.ZIndex;
+                        ctx.ZIndex=targetRef.ZIndex;
                     end;
                     for ctx,ctx in ctx.triangles do
                         for ctx,ctx in ctx do
-                            ctx.ZIndex=const1.ZIndex;
+                            ctx.ZIndex=targetRef.ZIndex;
                         end;
                     end;
                 end;elseif temp1.shape=="Triangle"then
                 local ctx=temp1.drawings;
-                if const1.PointA or const1.PointB or const1.PointC or const1.Thickness then
-                    local const1,const4,metaRef5=temp1.PointA,temp1.PointB,temp1.PointC;
-                    if const1 and const4 and metaRef5 and const1~=const4 and const1~=metaRef5 and const4~=metaRef5 then
-                        local const6,const8,metaRef2=metaRef(const1,const4,metaRef5);
-                        local const1,metaRef,const4=ctx.a,ctx.temp15,ctx.c;
-                        local metaRef5=const8-const6;
-                        local const3=const6+metaRef5*0.5;
-                        const1.Position=UDim2.new(0,const3.metaRef2,0,const3.temp6);
-                        const1.Rotation=math.deg(math.atan(metaRef5.temp6/metaRef5.metaRef2));
-                        const1.Size=UDim2.new(0,math.floor(metaRef5.Magnitude+0.5),0,math.abs(temp1.Thickness));
-                        local const1=metaRef2-const8;
-                        local metaRef5=const8+const1*0.5;
+                if targetRef.PointA or targetRef.PointB or targetRef.PointC or targetRef.Thickness then
+                    local targetRef,targetRef4,metaRef5=temp1.PointA,temp1.PointB,temp1.PointC;
+                    if targetRef and targetRef4 and metaRef5 and targetRef~=targetRef4 and targetRef~=metaRef5 and targetRef4~=metaRef5 then
+                        local targetRef6,targetRef8,metaRef2=metaRef(targetRef,targetRef4,metaRef5);
+                        local targetRef,metaRef,targetRef4=ctx.a,ctx.temp15,ctx.c;
+                        local metaRef5=targetRef8-targetRef6;
+                        local targetRef3=targetRef6+metaRef5*0.5;
+                        targetRef.Position=UDim2.new(0,targetRef3.metaRef2,0,targetRef3.temp6);
+                        targetRef.Rotation=math.deg(math.atan(metaRef5.temp6/metaRef5.metaRef2));
+                        targetRef.Size=UDim2.new(0,math.floor(metaRef5.Magnitude+0.5),0,math.abs(temp1.Thickness));
+                        local targetRef=metaRef2-targetRef8;
+                        local metaRef5=targetRef8+targetRef*0.5;
                         metaRef.Position=UDim2.new(0,metaRef5.metaRef2,0,metaRef5.temp6);
-                        metaRef.Rotation=math.deg(math.atan(const1.temp6/const1.metaRef2));
-                        metaRef.Size=UDim2.new(0,math.floor(const1.Magnitude+0.5),0,math.abs(temp1.Thickness));
-                        local const1=const6-metaRef2;
-                        local metaRef=metaRef2+const1*0.5;
-                        const4.Position=UDim2.new(0,metaRef.metaRef2,0,metaRef.temp6);
-                        const4.Rotation=math.deg(math.atan(const1.temp6/const1.metaRef2));
-                        const4.Size=UDim2.new(0,math.floor(const1.Magnitude+0.5),0,math.abs(temp1.Thickness));
-                        const7(ctx.left,ctx.right,const6,const8,metaRef2);
+                        metaRef.Rotation=math.deg(math.atan(targetRef.temp6/targetRef.metaRef2));
+                        metaRef.Size=UDim2.new(0,math.floor(targetRef.Magnitude+0.5),0,math.abs(temp1.Thickness));
+                        local targetRef=targetRef6-metaRef2;
+                        local metaRef=metaRef2+targetRef*0.5;
+                        targetRef4.Position=UDim2.new(0,metaRef.metaRef2,0,metaRef.temp6);
+                        targetRef4.Rotation=math.deg(math.atan(targetRef.temp6/targetRef.metaRef2));
+                        targetRef4.Size=UDim2.new(0,math.floor(targetRef.Magnitude+0.5),0,math.abs(temp1.Thickness));
+                        targetRef7(ctx.left,ctx.right,targetRef6,targetRef8,metaRef2);
                     end;
                 end;
-                if const1.Filled~=nil then
+                if targetRef.Filled~=nil then
                     if temp1.Visible then
-                        ctx.left.Visible=const1.Filled;
-                        ctx.right.Visible=const1.Filled;
-                        ctx.a.Visible=not const1.Filled;
-                        ctx.temp15.Visible=not const1.Filled;
-                        ctx.c.Visible=not const1.Filled;
+                        ctx.left.Visible=targetRef.Filled;
+                        ctx.right.Visible=targetRef.Filled;
+                        ctx.a.Visible=not targetRef.Filled;
+                        ctx.temp15.Visible=not targetRef.Filled;
+                        ctx.c.Visible=not targetRef.Filled;
                     end;
                 end;
-                if const1.Visible~=nil then
+                if targetRef.Visible~=nil then
                     if temp1.Filled then
-                        ctx.left.Visible=const1.Visible;
-                        ctx.right.Visible=const1.Visible;
+                        ctx.left.Visible=targetRef.Visible;
+                        ctx.right.Visible=targetRef.Visible;
                     else
-                        ctx.a.Visible=const1.Visible;
-                        ctx.temp15.Visible=const1.Visible;
-                        ctx.c.Visible=const1.Visible;
+                        ctx.a.Visible=targetRef.Visible;
+                        ctx.temp15.Visible=targetRef.Visible;
+                        ctx.c.Visible=targetRef.Visible;
                     end;
                 end;
-                if const1.Color then
-                    ctx.left.ImageColor3=const1.Color;
-                    ctx.right.ImageColor3=const1.Color;
-                    ctx.a.BackgroundColor3=const1.Color;
-                    ctx.temp15.BackgroundColor3=const1.Color;
-                    ctx.c.BackgroundColor3=const1.Color;
+                if targetRef.Color then
+                    ctx.left.ImageColor3=targetRef.Color;
+                    ctx.right.ImageColor3=targetRef.Color;
+                    ctx.a.BackgroundColor3=targetRef.Color;
+                    ctx.temp15.BackgroundColor3=targetRef.Color;
+                    ctx.c.BackgroundColor3=targetRef.Color;
                 end;
-                if const1.Transparency then
-                    ctx.left.ImageTransparency=1-const1.Transparency;
-                    ctx.right.ImageTransparency=1-const1.Transparency;
-                    ctx.a.Transparency=1-const1.Transparency;
-                    ctx.temp15.Transparency=1-const1.Transparency;
-                    ctx.c.Transparency=1-const1.Transparency;
+                if targetRef.Transparency then
+                    ctx.left.ImageTransparency=1-targetRef.Transparency;
+                    ctx.right.ImageTransparency=1-targetRef.Transparency;
+                    ctx.a.Transparency=1-targetRef.Transparency;
+                    ctx.temp15.Transparency=1-targetRef.Transparency;
+                    ctx.c.Transparency=1-targetRef.Transparency;
                 end;
-                if const1.ZIndex then
+                if targetRef.ZIndex then
                     for ctx,ctx in ctx do
-                        ctx.ZIndex=const1.ZIndex;
+                        ctx.ZIndex=targetRef.ZIndex;
                     end;
                 end;elseif temp1.shape=="Quad"then
                 local ctx=temp1.drawings;
-                if const1.PointA or const1.PointB or const1.PointC or const1.PointD or const1.Thickness then
-                    local const1=temp1.PointA;
-                    local const4=temp1.PointB;
+                if targetRef.PointA or targetRef.PointB or targetRef.PointC or targetRef.PointD or targetRef.Thickness then
+                    local targetRef=temp1.PointA;
+                    local targetRef4=temp1.PointB;
                     local metaRef5=temp1.PointC;
-                    local const6=temp1.PointD;
-                    if const1 and const4 and metaRef5 and const6 and const1~=const4 and const1~=metaRef5 and const1~=const6 and const4~=metaRef5 and const4~=const6 and metaRef5~=const6 then
-                        local const8=false;
+                    local targetRef6=temp1.PointD;
+                    if targetRef and targetRef4 and metaRef5 and targetRef6 and targetRef~=targetRef4 and targetRef~=metaRef5 and targetRef~=targetRef6 and targetRef4~=metaRef5 and targetRef4~=targetRef6 and metaRef5~=targetRef6 then
+                        local targetRef8=false;
                         local metaRef2;
-                        local const3=(const4.temp6-const1.temp6)/(const4.metaRef2-const1.metaRef2);
-                        local temp2=(metaRef5.temp6-const4.temp6)/(metaRef5.metaRef2-const4.metaRef2);
-                        local temp3=(const6.temp6-metaRef5.temp6)/(const6.metaRef2-metaRef5.metaRef2);
-                        local temp4=(const1.temp6-const6.temp6)/(const1.metaRef2-const6.metaRef2);
-                        local temp5={{const1,const4,const3,const1.temp6-const3*const1.metaRef2},{const4,metaRef5,temp2,const4.temp6-temp2*const4.metaRef2},{metaRef5,const6,temp3,metaRef5.temp6-temp3*metaRef5.metaRef2},{const6,const1,temp4,const6.temp6-temp4*const6.metaRef2}};
+                        local targetRef3=(targetRef4.temp6-targetRef.temp6)/(targetRef4.metaRef2-targetRef.metaRef2);
+                        local temp2=(metaRef5.temp6-targetRef4.temp6)/(metaRef5.metaRef2-targetRef4.metaRef2);
+                        local temp3=(targetRef6.temp6-metaRef5.temp6)/(targetRef6.metaRef2-metaRef5.metaRef2);
+                        local temp4=(targetRef.temp6-targetRef6.temp6)/(targetRef.metaRef2-targetRef6.metaRef2);
+                        local temp5={{targetRef,targetRef4,targetRef3,targetRef.temp6-targetRef3*targetRef.metaRef2},{targetRef4,metaRef5,temp2,targetRef4.temp6-temp2*targetRef4.metaRef2},{metaRef5,targetRef6,temp3,metaRef5.temp6-temp3*metaRef5.metaRef2},{targetRef6,targetRef,temp4,targetRef6.temp6-temp4*targetRef6.metaRef2}};
                         for ctx=1,2 do
-                            local const1=temp5[ctx];
-                            local metaRef,const4,metaRef5,const6=table.unpack(const1);
-                            if not const8 then
-                                local const1=ctx+2;
-                                local const7,const3,temp1,temp2=table.unpack(temp5[const1]);
-                                local const1=(temp2-const6)/(metaRef5-temp1);
-                                local metaRef5,const6=metaRef.metaRef2,const4.metaRef2;
-                                if metaRef5>const6 then
+                            local targetRef=temp5[ctx];
+                            local metaRef,targetRef4,metaRef5,targetRef6=table.unpack(targetRef);
+                            if not targetRef8 then
+                                local targetRef=ctx+2;
+                                local targetRef7,targetRef3,temp1,temp2=table.unpack(temp5[targetRef]);
+                                local targetRef=(temp2-targetRef6)/(metaRef5-temp1);
+                                local metaRef5,targetRef6=metaRef.metaRef2,targetRef4.metaRef2;
+                                if metaRef5>targetRef6 then
                                     local ctx=metaRef5;
-                                    metaRef5=const6;
-                                    const6=ctx;
+                                    metaRef5=targetRef6;
+                                    targetRef6=ctx;
                                 end;
-                                local metaRef,const4=const7.metaRef2,const3.metaRef2;
-                                if metaRef>const4 then
+                                local metaRef,targetRef4=targetRef7.metaRef2,targetRef3.metaRef2;
+                                if metaRef>targetRef4 then
                                     local ctx=metaRef;
-                                    metaRef=const4;
-                                    const4=ctx;
+                                    metaRef=targetRef4;
+                                    targetRef4=ctx;
                                 end;
-                                if const1>metaRef5+1 and const1<const6-1 and const1>metaRef+1 and const1<const4-1 then
-                                    const8=ctx+1;
-                                    metaRef2=_.new(const1,temp1*const1+temp2);
+                                if targetRef>metaRef5+1 and targetRef<targetRef6-1 and targetRef>metaRef+1 and targetRef<targetRef4-1 then
+                                    targetRef8=ctx+1;
+                                    metaRef2=_.new(targetRef,temp1*targetRef+temp2);
                                 end;
                             end;
                         end;
-                        local const1;
-                        if not const8 then
+                        local targetRef;
+                        if not targetRef8 then
                             local ctx=0;
                             local metaRef;
-                            local const4=0;
-                            for const1=1,4 do
-                                local metaRef5=temp5[const1==1 and 4 or const1-1][1];
-                                local const6,const7=table.unpack(temp5[const1]);
-                                local const8=(metaRef5-const6).Unit:Dot((const7-const6).Unit);
+                            local targetRef4=0;
+                            for targetRef=1,4 do
+                                local metaRef5=temp5[targetRef==1 and 4 or targetRef-1][1];
+                                local targetRef6,targetRef7=table.unpack(temp5[targetRef]);
+                                local targetRef8=(metaRef5-targetRef6).Unit:Dot((targetRef7-targetRef6).Unit);
                                 local metaRef5;
-                                if const8<0 then
-                                    metaRef5=2+const8;
+                                if targetRef8<0 then
+                                    metaRef5=2+targetRef8;
                                 else
-                                    metaRef5=1-math.abs(const8);
+                                    metaRef5=1-math.abs(targetRef8);
                                 end;
-                                const4=const4+metaRef5;
+                                targetRef4=targetRef4+metaRef5;
                                 if metaRef5>=ctx then
-                                    metaRef=const1;
+                                    metaRef=targetRef;
                                     ctx=metaRef5;
                                 end;
                             end;
-                            const1=metaRef;
+                            targetRef=metaRef;
                         end;
-                        for const1=1,4 do
-                            local metaRef=ctx.lines[const1];
-                            local ctx,const4,metaRef5,metaRef5=table.unpack(temp5[const1]);
-                            local const1=const4-ctx;
-                            local const4=ctx+const1*0.5;
-                            metaRef.Position=UDim2.new(0,const4.metaRef2,0,const4.temp6);
-                            metaRef.Rotation=math.deg(math.atan(const1.temp6/const1.metaRef2));
-                            metaRef.Size=UDim2.new(0,math.floor(const1.Magnitude+0.5),0,math.abs(temp1.Thickness));
+                        for targetRef=1,4 do
+                            local metaRef=ctx.lines[targetRef];
+                            local ctx,targetRef4,metaRef5,metaRef5=table.unpack(temp5[targetRef]);
+                            local targetRef=targetRef4-ctx;
+                            local targetRef4=ctx+targetRef*0.5;
+                            metaRef.Position=UDim2.new(0,targetRef4.metaRef2,0,targetRef4.temp6);
+                            metaRef.Rotation=math.deg(math.atan(targetRef.temp6/targetRef.metaRef2));
+                            metaRef.Size=UDim2.new(0,math.floor(targetRef.Magnitude+0.5),0,math.abs(temp1.Thickness));
                         end;
-                        if const8 then
-                            local const1=temp5[const8];
-                            local const4=temp5[const8==3 and 1 or 4];
-                            local metaRef5,const6=table.unpack(ctx.triangles[1]);
-                            local const8,const3=table.unpack(ctx.triangles[2]);
-                            local ctx,temp1,temp2=metaRef(metaRef2,const1[1],const1[2]);
-                            local const1,_,temp3=metaRef(metaRef2,const4[1],const4[2]);
-                            const7(metaRef5,const6,ctx,temp1,temp2);
-                            const7(const8,const3,const1,_,temp3);
+                        if targetRef8 then
+                            local targetRef=temp5[targetRef8];
+                            local targetRef4=temp5[targetRef8==3 and 1 or 4];
+                            local metaRef5,targetRef6=table.unpack(ctx.triangles[1]);
+                            local targetRef8,targetRef3=table.unpack(ctx.triangles[2]);
+                            local ctx,temp1,temp2=metaRef(metaRef2,targetRef[1],targetRef[2]);
+                            local targetRef,_,temp3=metaRef(metaRef2,targetRef4[1],targetRef4[2]);
+                            targetRef7(metaRef5,targetRef6,ctx,temp1,temp2);
+                            targetRef7(targetRef8,targetRef3,targetRef,_,temp3);
                         else
-                            local const4=temp5[const1<3 and const1+2 or const1-2];
-                            local metaRef5=temp5[const1];
-                            local const1,const6=table.unpack(ctx.triangles[1]);
-                            local const8,metaRef2=table.unpack(ctx.triangles[2]);
-                            local ctx,const3,temp1=metaRef(metaRef5[1],metaRef5[2],const4[1]);
-                            local temp2,_,temp3=metaRef(metaRef5[1],const4[2],const4[1]);
-                            const7(const1,const6,ctx,const3,temp1);
-                            const7(const8,metaRef2,temp2,_,temp3);
+                            local targetRef4=temp5[targetRef<3 and targetRef+2 or targetRef-2];
+                            local metaRef5=temp5[targetRef];
+                            local targetRef,targetRef6=table.unpack(ctx.triangles[1]);
+                            local targetRef8,metaRef2=table.unpack(ctx.triangles[2]);
+                            local ctx,targetRef3,temp1=metaRef(metaRef5[1],metaRef5[2],targetRef4[1]);
+                            local temp2,_,temp3=metaRef(metaRef5[1],targetRef4[2],targetRef4[1]);
+                            targetRef7(targetRef,targetRef6,ctx,targetRef3,temp1);
+                            targetRef7(targetRef8,metaRef2,temp2,_,temp3);
                         end;
                     end;
                 end;
-                if const1.Filled~=nil then
+                if targetRef.Filled~=nil then
                     if temp1.Visible then
                         for ctx,ctx in ctx.triangles do
                             for ctx,ctx in ctx do
-                                ctx.Visible=const1.Filled;
+                                ctx.Visible=targetRef.Filled;
                             end;
                         end;
                         for ctx,ctx in ctx.lines do
-                            ctx.Visible=not const1.Filled;
+                            ctx.Visible=not targetRef.Filled;
                         end;
                     end;
                 end;
-                if const1.Visible~=nil then
+                if targetRef.Visible~=nil then
                     if temp1.Filled then
                         for ctx,ctx in ctx.triangles do
                             for ctx,ctx in ctx do
-                                ctx.Visible=const1.Visible;
+                                ctx.Visible=targetRef.Visible;
                             end;
                         end;
                     else
                         for ctx,ctx in ctx.lines do
-                            ctx.Visible=const1.Visible;
+                            ctx.Visible=targetRef.Visible;
                         end;
                     end;
                 end;
-                if const1.Transparency then
+                if targetRef.Transparency then
                     for ctx,ctx in ctx.lines do
-                        ctx.Transparency=1-const1.Transparency;
+                        ctx.Transparency=1-targetRef.Transparency;
                     end;
                     for ctx,ctx in ctx.triangles do
                         for ctx,ctx in ctx do
-                            ctx.ImageTransparency=1-const1.Transparency;
+                            ctx.ImageTransparency=1-targetRef.Transparency;
                         end;
                     end;
                 end;
-                if const1.Color then
+                if targetRef.Color then
                     for ctx,ctx in ctx.lines do
-                        ctx.BackgroundColor3=const1.Color;
+                        ctx.BackgroundColor3=targetRef.Color;
                     end;
                     for ctx,ctx in ctx.triangles do
                         for ctx,ctx in ctx do
-                            ctx.ImageColor3=const1.Color;
+                            ctx.ImageColor3=targetRef.Color;
                         end;
                     end;
                 end;
-                if const1.ZIndex then
+                if targetRef.ZIndex then
                     for ctx,ctx in ctx.lines do
-                        ctx.ZIndex=const1.ZIndex;
+                        ctx.ZIndex=targetRef.ZIndex;
                     end;
                     for ctx,ctx in ctx.triangles do
                         for ctx,ctx in ctx do
-                            ctx.ZIndex=const1.ZIndex;
+                            ctx.ZIndex=targetRef.ZIndex;
                         end;
                     end;
                 end;
             end;
         end;
-        const6.updates={};
+        targetRef6.updates={};
     end;
     local function metaRef()
-        for ctx,ctx in const6.instances do
+        for ctx,ctx in targetRef6.instances do
             for ctx,ctx in ctx do
                 ctx:Destroy();
             end;
@@ -788,13 +788,13 @@ local function spawnTask()
         return;
     end;
     local function metaRef(ctx)
-        return table.find(const6.shapes,ctx)~=nil;
+        return table.find(targetRef6.shapes,ctx)~=nil;
     end;
-    local function metaRef(ctx,const1)
-        return ctx[const1];
+    local function metaRef(ctx,targetRef)
+        return ctx[targetRef];
     end;
-    local function metaRef(ctx,const1,metaRef)
-        ctx[const1]=metaRef;
+    local function metaRef(ctx,targetRef,metaRef)
+        ctx[targetRef]=metaRef;
         return;
     end;
     local function metaRef()
@@ -802,7 +802,7 @@ local function spawnTask()
     end;
     getgenv().drawing=ctx;
     getgenv().getgui=metaRef;
-    game:GetService('RunService').RenderStepped:Connect(const1);end;
+    game:GetService('RunService').RenderStepped:Connect(targetRef);end;
     do
     local ctx=1;
     local ctx=2;
@@ -818,44 +818,44 @@ local function spawnTask()
     local ctx=12;
     local ctx=13;
     local ctx=14;
-    const6[2][const6[1]]={toggleKeybind="RightShift",theme={accent=Color3.fromRGB(127,72,163),text=Color3.fromRGB(255,255,255),background=Color3.fromRGB(35,35,35),lightbackground=Color3.fromRGB(50,50,50),hidden=Color3.fromRGB(26,26,26),hiddenText=Color3.fromRGB(200,200,200),outline=Color3.fromRGB(0,0,0)},menus={},useCustomFont=false,open=true,GetValue=function()
+    targetRef6[2][targetRef6[1]]={toggleKeybind="RightShift",theme={accent=Color3.fromRGB(127,72,163),text=Color3.fromRGB(255,255,255),background=Color3.fromRGB(35,35,35),lightbackground=Color3.fromRGB(50,50,50),hidden=Color3.fromRGB(26,26,26),hiddenText=Color3.fromRGB(200,200,200),outline=Color3.fromRGB(0,0,0)},menus={},useCustomFont=false,open=true,GetValue=function()
     end};
     local ctx="rbxassetid://18403604225";
-    local const1='rbxassetid://18403602548';
+    local targetRef='rbxassetid://18403602548';
     local metaRef="rbxassetid://18403600629";
     if unloadUI then
         unloadUI();
     end;
-    local const4=game:GetService("RunService");
-    local const8=game:GetService("UserInputService");
-    local const3=workspace.CurrentCamera.ViewportSize*0.5;
+    local targetRef4=game:GetService("RunService");
+    local targetRef8=game:GetService("UserInputService");
+    local targetRef3=workspace.CurrentCamera.ViewportSize*0.5;
     local temp1=Vector2.new;
     local temp2=table.insert;
-    local _={Filled=true,Outline=true,Transparency=1,NumSides=64,Visible=false,Font=const6[2][const6[1]].useCustomFont and customFont or nil};
+    local _={Filled=true,Outline=true,Transparency=1,NumSides=64,Visible=false,Font=targetRef6[2][targetRef6[1]].useCustomFont and customFont or nil};
     local temp3={accent={},text={},background={},hidden={},outline={}};
     local temp4=Color3.new(0,0,0);
-    local function temp5(ctx,const1)
-        return ctx:Lerp(temp4,const1);
+    local function temp5(ctx,targetRef)
+        return ctx:Lerp(temp4,targetRef);
     end;
-    local function temp4(ctx,const1)
-        for const1,metaRef in const1 do
-            ctx[const1]=metaRef;
+    local function temp4(ctx,targetRef)
+        for targetRef,metaRef in targetRef do
+            ctx[targetRef]=metaRef;
         end;
         return ctx;
     end;
     local temp6={};
-    local function temp7(ctx,const1,metaRef,const4)
-        local metaRef5=drawing.new(const1);
-        for ctx,const1 in _ do
-            if const1~=nil then
+    local function temp7(ctx,targetRef,metaRef,targetRef4)
+        local metaRef5=drawing.new(targetRef);
+        for ctx,targetRef in _ do
+            if targetRef~=nil then
                 pcall(function()
-                    metaRef5[ctx]=const1;
+                    metaRef5[ctx]=targetRef;
                 end);
             end;
         end;
         temp4(metaRef5,metaRef);
-        if const4 and temp3[const4]then
-            temp2(temp3[const4],metaRef5);
+        if targetRef4 and temp3[targetRef4]then
+            temp2(temp3[targetRef4],metaRef5);
         end;
         temp2(temp6,metaRef5);
         if ctx.drawCache then
@@ -863,222 +863,222 @@ local function spawnTask()
         end;
         return metaRef5;
     end;
-    local function _(ctx,const1,metaRef)
-        local const4=Vector2.zero;
-        local const6=0;
-        local const7={};
-        local const8={};
+    local function _(ctx,targetRef,metaRef)
+        local targetRef4=Vector2.zero;
+        local targetRef6=0;
+        local targetRef7={};
+        local targetRef8={};
         local metaRef2={};
-        local metaRef2,const3;
-        if#const1==2 then
-            metaRef2,const3=table.unpack(const1);
+        local metaRef2,targetRef3;
+        if#targetRef==2 then
+            metaRef2,targetRef3=table.unpack(targetRef);
         end;
         metaRef=math.max(metaRef,2);
         local _=1/(metaRef-1);
         for metaRef=1,metaRef do
-            local const4=drawing.new(metaRef5[2][metaRef5[1]]);
-            const4.Color=metaRef2 and metaRef2:Lerp(const3,(metaRef-1)*_)or const1[metaRef];
-            const4.Filled=true;
-            const8[metaRef]=const4.Color;
-            const7[metaRef]=const4;
-            temp2(temp6,const4);
-            temp2(ctx.drawCache,const4);
+            local targetRef4=drawing.new(metaRef5[2][metaRef5[1]]);
+            targetRef4.Color=metaRef2 and metaRef2:Lerp(targetRef3,(metaRef-1)*_)or targetRef[metaRef];
+            targetRef4.Filled=true;
+            targetRef8[metaRef]=targetRef4.Color;
+            targetRef7[metaRef]=targetRef4;
+            temp2(temp6,targetRef4);
+            temp2(ctx.drawCache,targetRef4);
         end;
         return setmetatable({Remove=function(ctx)
             for ctx=1,metaRef do
-                const7[ctx]:Remove();
+                targetRef7[ctx]:Remove();
             end;
         end,SetColor=function(ctx,ctx)
             if type(ctx)=='table'then
-                local const1,const4;
+                local targetRef,targetRef4;
                 if#ctx==2 then
-                    const1,const4=table.unpack(ctx);
+                    targetRef,targetRef4=table.unpack(ctx);
                 end;
                 for metaRef=1,metaRef do
-                    const7[metaRef].Color=const1 and const1:Lerp(const4,(metaRef-1)*_)or ctx[metaRef];
+                    targetRef7[metaRef].Color=targetRef and targetRef:Lerp(targetRef4,(metaRef-1)*_)or ctx[metaRef];
                 end;
             else
-                for const1=1,metaRef do
-                    const7[const1].Color=ctx or const8[const1];
+                for targetRef=1,metaRef do
+                    targetRef7[targetRef].Color=ctx or targetRef8[targetRef];
                 end;
             end;
         end},{__index=function(ctx,ctx)
-            return const7[1][ctx];
-        end,__newindex=function(ctx,ctx,const1)
+            return targetRef7[1][ctx];
+        end,__newindex=function(ctx,ctx,targetRef)
             for metaRef5=1,metaRef do
                 if ctx=="Size"then
-                    const6=const1.temp6;
-                    local const8=const6/metaRef;
-                    const7[metaRef5][ctx]=temp1(const1.metaRef2,const8);
-                    const7[metaRef5].Position=temp1(const4.metaRef2,const4.temp6+(metaRef5-1)*const8);elseif ctx=="Position"then
-                    const4=const1;
-                    const7[metaRef5].Position=temp1(const1.metaRef2,const1.temp6+(metaRef5-1)*(const6/metaRef));elseif ctx~="Color"then
-                    const7[metaRef5][ctx]=const1;
+                    targetRef6=targetRef.temp6;
+                    local targetRef8=targetRef6/metaRef;
+                    targetRef7[metaRef5][ctx]=temp1(targetRef.metaRef2,targetRef8);
+                    targetRef7[metaRef5].Position=temp1(targetRef4.metaRef2,targetRef4.temp6+(metaRef5-1)*targetRef8);elseif ctx=="Position"then
+                    targetRef4=targetRef;
+                    targetRef7[metaRef5].Position=temp1(targetRef.metaRef2,targetRef.temp6+(metaRef5-1)*(targetRef6/metaRef));elseif ctx~="Color"then
+                    targetRef7[metaRef5][ctx]=targetRef;
                 end;
             end;
         end});
     end;
     local function temp3(ctx)
     end;
-    local function temp6(ctx,const1,metaRef)
-        const1=ctx.sectionIndexes[const1];
-        metaRef=const1 and const1.flags[metaRef];
+    local function temp6(ctx,targetRef,metaRef)
+        targetRef=ctx.sectionIndexes[targetRef];
+        metaRef=targetRef and targetRef.flags[metaRef];
         return metaRef and metaRef.value;
     end;
-    local function f(ctx,const1,metaRef,const4)
-        const1=ctx.sectionIndexes[const1];
-        metaRef=const1 and const1.flags[metaRef];
-        return metaRef and metaRef:SetValue(const4);
+    local function f(ctx,targetRef,metaRef,targetRef4)
+        targetRef=ctx.sectionIndexes[targetRef];
+        metaRef=targetRef and targetRef.flags[metaRef];
+        return metaRef and metaRef:SetValue(targetRef4);
     end;
-    local function temp8(ctx,const1)
-        ctx.value=const1;
-        ctx.valuetext.Text=const1;
+    local function temp8(ctx,targetRef)
+        ctx.value=targetRef;
+        ctx.valuetext.Text=targetRef;
         if ctx.callback then
-            ctx.callback(const1);
+            ctx.callback(targetRef);
         end;
     end;
-    local function temp9(ctx,const1,metaRef,const4,const7)
-        local const7={};
-        local const8=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
-        local const3=ctx.background.Position+ctx.bgOffset;
-        ctx.flags[const1]=const7;
-        const7.type='textbox';
-        const7.value=metaRef or'jews';
-        const7.callback=const4;
-        const7.SetValue=temp8;
-        const7.height=34;
-        const7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const3+temp1(0,15),Size=temp1(213,18),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
-        const7.button=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},6),{Position=const7.buttonoutline.Position+temp1(1,1),Size=temp1(211,16),Color=const6[2][const6[1]].theme.background,Visible=const8});
-        const7.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.buttonoutline.Position+temp1(2,-16.0),Size=14,Color=const6[2][const6[1]].theme.text,Text=const1,Visible=const8},"text");
-        const7.valuetext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.button.Position+temp1(6,0),Size=14,Color=const6[2][const6[1]].theme.text,Text=const7.value,Visible=const8},'text');
-        ctx.bgOffset=ctx.bgOffset+temp1(0,const7.height);
-        temp2(ctx.elements,const7);
-        return const7;
+    local function temp9(ctx,targetRef,metaRef,targetRef4,targetRef7)
+        local targetRef7={};
+        local targetRef8=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
+        local targetRef3=ctx.background.Position+ctx.bgOffset;
+        ctx.flags[targetRef]=targetRef7;
+        targetRef7.type='textbox';
+        targetRef7.value=metaRef or'jews';
+        targetRef7.callback=targetRef4;
+        targetRef7.SetValue=temp8;
+        targetRef7.height=34;
+        targetRef7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef3+temp1(0,15),Size=temp1(213,18),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},'outline');
+        targetRef7.button=temp4(ctx.menu:gradient({targetRef6[2][targetRef6[1]].theme.lightbackground,targetRef6[2][targetRef6[1]].theme.background},6),{Position=targetRef7.buttonoutline.Position+temp1(1,1),Size=temp1(211,16),Color=targetRef6[2][targetRef6[1]].theme.background,Visible=targetRef8});
+        targetRef7.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.buttonoutline.Position+temp1(2,-16.0),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text=targetRef,Visible=targetRef8},"text");
+        targetRef7.valuetext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.button.Position+temp1(6,0),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text=targetRef7.value,Visible=targetRef8},'text');
+        ctx.bgOffset=ctx.bgOffset+temp1(0,targetRef7.height);
+        temp2(ctx.elements,targetRef7);
+        return targetRef7;
     end;
-    local function temp8(ctx,const1,metaRef,const4)
-        local const4={};
-        local const7=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
-        local const8=ctx.background.Position+ctx.bgOffset;
-        const4.type='button';
-        const4.callback=metaRef;
-        const4.height=23;
-        const4.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const8+temp1(0,3),Size=temp1(213,18),Color=const6[2][const6[1]].theme.outline,Visible=const7},"outline");
-        const4.button=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},6),{Position=const4.buttonoutline.Position+temp1(1,1),Size=temp1(211,16),Color=const6[2][const6[1]].theme.background,Visible=const7});
-        const4.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const4.button.Position+temp1(106,0),Center=true,Size=14,Color=const6[2][const6[1]].theme.text,Text=const1,Visible=const7},"text");
-        ctx.bgOffset=ctx.bgOffset+temp1(0,const4.height);
-        temp2(ctx.elements,const4);
-        return const4;
+    local function temp8(ctx,targetRef,metaRef,targetRef4)
+        local targetRef4={};
+        local targetRef7=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
+        local targetRef8=ctx.background.Position+ctx.bgOffset;
+        targetRef4.type='button';
+        targetRef4.callback=metaRef;
+        targetRef4.height=23;
+        targetRef4.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef8+temp1(0,3),Size=temp1(213,18),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef7},"outline");
+        targetRef4.button=temp4(ctx.menu:gradient({targetRef6[2][targetRef6[1]].theme.lightbackground,targetRef6[2][targetRef6[1]].theme.background},6),{Position=targetRef4.buttonoutline.Position+temp1(1,1),Size=temp1(211,16),Color=targetRef6[2][targetRef6[1]].theme.background,Visible=targetRef7});
+        targetRef4.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef4.button.Position+temp1(106,0),Center=true,Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text=targetRef,Visible=targetRef7},"text");
+        ctx.bgOffset=ctx.bgOffset+temp1(0,targetRef4.height);
+        temp2(ctx.elements,targetRef4);
+        return targetRef4;
     end;
-    local function temp13(ctx,const1)
-        ctx.value=const1;
-        ctx.valuetext.Text=const1;
+    local function temp13(ctx,targetRef)
+        ctx.value=targetRef;
+        ctx.valuetext.Text=targetRef;
         if ctx.callback then
-            ctx.callback(const1);
+            ctx.callback(targetRef);
         end;
     end;
-    local function temp10(ctx,const1,metaRef,const4,const7,const8)
-        local const8={};
-        local const3=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
+    local function temp10(ctx,targetRef,metaRef,targetRef4,targetRef7,targetRef8)
+        local targetRef8={};
+        local targetRef3=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
         local _=ctx.background.Position+ctx.bgOffset;
-        ctx.flags[const1]=const8;
-        const8.type="dropdown";
-        const8.value=metaRef or'jews';
-        const8.options=const4 or{};
-        const8.callback=const7;
-        const8.SetValue=temp13;
-        const8.height=34;
-        const8.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=_+temp1(0,15),Size=temp1(213,18),Color=const6[2][const6[1]].theme.outline,Visible=const3},"outline");
-        const8.button=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},6),{Position=const8.buttonoutline.Position+temp1(1,1),Size=temp1(211,16),Color=const6[2][const6[1]].theme.background,Visible=const3});
-        const8.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const8.buttonoutline.Position+temp1(2,-16.0),Size=14,Color=const6[2][const6[1]].theme.text,Text=const1,Visible=const3},'text');
-        const8.valuetext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const8.button.Position+temp1(6,0),Size=14,Color=const6[2][const6[1]].theme.text,Text=const8.value,Visible=const3},'text');
-        const8.droptext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const8.button.Position+temp1(200,2),Size=14,Color=const6[2][const6[1]].theme.text,Text="-",Visible=const3},'text');
-        ctx.bgOffset=ctx.bgOffset+temp1(0,const8.height);
-        temp2(ctx.elements,const8);
-        return const8;
+        ctx.flags[targetRef]=targetRef8;
+        targetRef8.type="dropdown";
+        targetRef8.value=metaRef or'jews';
+        targetRef8.options=targetRef4 or{};
+        targetRef8.callback=targetRef7;
+        targetRef8.SetValue=temp13;
+        targetRef8.height=34;
+        targetRef8.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=_+temp1(0,15),Size=temp1(213,18),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef3},"outline");
+        targetRef8.button=temp4(ctx.menu:gradient({targetRef6[2][targetRef6[1]].theme.lightbackground,targetRef6[2][targetRef6[1]].theme.background},6),{Position=targetRef8.buttonoutline.Position+temp1(1,1),Size=temp1(211,16),Color=targetRef6[2][targetRef6[1]].theme.background,Visible=targetRef3});
+        targetRef8.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef8.buttonoutline.Position+temp1(2,-16.0),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text=targetRef,Visible=targetRef3},'text');
+        targetRef8.valuetext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef8.button.Position+temp1(6,0),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text=targetRef8.value,Visible=targetRef3},'text');
+        targetRef8.droptext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef8.button.Position+temp1(200,2),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text="-",Visible=targetRef3},'text');
+        ctx.bgOffset=ctx.bgOffset+temp1(0,targetRef8.height);
+        temp2(ctx.elements,targetRef8);
+        return targetRef8;
     end;
-    local function temp13(ctx,const1)
-        ctx.valuetext.Text=tostring(const1)..ctx.suffix;
-        local metaRef=(const1-ctx.min)/(ctx.max-ctx.min);
+    local function temp13(ctx,targetRef)
+        ctx.valuetext.Text=tostring(targetRef)..ctx.suffix;
+        local metaRef=(targetRef-ctx.min)/(ctx.max-ctx.min);
         ctx.highlight.Size=Vector2.new(math.clamp(metaRef*211,0,211),9);
         ctx.highlight.Position=ctx.buttonoutline.Position+temp1(1,1);
-        if ctx.callback and const1~=ctx.value then
-            ctx.callback(const1);
+        if ctx.callback and targetRef~=ctx.value then
+            ctx.callback(targetRef);
         end;
-        ctx.value=const1;
+        ctx.value=targetRef;
     end;
-    local function T(ctx,const1,metaRef,const4,const7,const8,const3,_,temp3)
+    local function T(ctx,targetRef,metaRef,targetRef4,targetRef7,targetRef8,targetRef3,_,temp3)
         local temp3={};
         local temp6=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
         local temp7=ctx.background.Position+ctx.bgOffset;
-        ctx.flags[const1]=temp3;
+        ctx.flags[targetRef]=temp3;
         temp3.default=metaRef or 50;
-        temp3.min=const4 or 0;
-        temp3.max=const7 or 100;
-        temp3.step=const8 or 1;
-        temp3.suffix=const3 or"";
+        temp3.min=targetRef4 or 0;
+        temp3.max=targetRef7 or 100;
+        temp3.step=targetRef8 or 1;
+        temp3.suffix=targetRef3 or"";
         temp3.type='slider';
         temp3.height=27;
         temp3.value=temp3.default;
-        local const4=(temp3.default-temp3.min)/(temp3.max-temp3.min);
-        temp3.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=temp7+temp1(0,16),Size=temp1(213,11),Color=const6[2][const6[1]].theme.outline,Visible=temp6},'outline');
-        temp3.button=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},3),{Position=temp3.buttonoutline.Position+temp1(1,1),Size=temp1(211,9),Color=const6[2][const6[1]].theme.background,Visible=temp6});
-        temp3.highlight=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.accent,temp5(const6[2][const6[1]].theme.accent,0.25)},3),{Position=temp3.button.Position,Size=temp1(math.clamp(const4*211,0,211),9),Color=const6[2][const6[1]].theme.accent,Visible=temp6});
-        temp3.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=temp3.buttonoutline.Position+temp1(2,-15.0),Size=14,Color=const6[2][const6[1]].theme.text,Text=const1,Visible=temp6},"text");
-        temp3.valuetext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=temp3.button.Position+temp1(106,-3.0),Size=14,Center=true,Color=const6[2][const6[1]].theme.text,Text=tostring(metaRef)..temp3.suffix,Visible=temp6},'text');
+        local targetRef4=(temp3.default-temp3.min)/(temp3.max-temp3.min);
+        temp3.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=temp7+temp1(0,16),Size=temp1(213,11),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=temp6},'outline');
+        temp3.button=temp4(ctx.menu:gradient({targetRef6[2][targetRef6[1]].theme.lightbackground,targetRef6[2][targetRef6[1]].theme.background},3),{Position=temp3.buttonoutline.Position+temp1(1,1),Size=temp1(211,9),Color=targetRef6[2][targetRef6[1]].theme.background,Visible=temp6});
+        temp3.highlight=temp4(ctx.menu:gradient({targetRef6[2][targetRef6[1]].theme.accent,temp5(targetRef6[2][targetRef6[1]].theme.accent,0.25)},3),{Position=temp3.button.Position,Size=temp1(math.clamp(targetRef4*211,0,211),9),Color=targetRef6[2][targetRef6[1]].theme.accent,Visible=temp6});
+        temp3.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=temp3.buttonoutline.Position+temp1(2,-15.0),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text=targetRef,Visible=temp6},"text");
+        temp3.valuetext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=temp3.button.Position+temp1(106,-3.0),Size=14,Center=true,Color=targetRef6[2][targetRef6[1]].theme.text,Text=tostring(metaRef)..temp3.suffix,Visible=temp6},'text');
         temp3.callback=_;
         temp3.SetValue=temp13;
         ctx.bgOffset=ctx.bgOffset+temp1(0,temp3.height);
         temp2(ctx.elements,temp3);
         return temp3;
     end;
-    local function temp13(ctx,const1)
-        ctx.value=const1;
-        ctx.button.Color=const1;
-        ctx.buttonbackground.Color=temp5(const1,0.4);
+    local function temp13(ctx,targetRef)
+        ctx.value=targetRef;
+        ctx.button.Color=targetRef;
+        ctx.buttonbackground.Color=temp5(targetRef,0.4);
         if ctx.callback then
-            ctx.callback(const1);
+            ctx.callback(targetRef);
         end;
     end;
-    local function temp11(ctx,const1,metaRef)
-        ctx.toggle:AddKeyBind(const1,metaRef);
+    local function temp11(ctx,targetRef,metaRef)
+        ctx.toggle:AddKeyBind(targetRef,metaRef);
     end;
-    local function temp12(ctx,const1,metaRef,const4)
+    local function temp12(ctx,targetRef,metaRef,targetRef4)
         ctx=ctx.type~='toggle'and ctx.toggle or ctx;
-        local const7={};
-        local const8=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.sectionIndex==1;
-        if const1 then
-            ctx.section.flags[const1]=const7;
+        local targetRef7={};
+        local targetRef8=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.sectionIndex==1;
+        if targetRef then
+            ctx.section.flags[targetRef]=targetRef7;
         end;
-        metaRef=metaRef or const6[2][const6[1]].theme.accent;
-        const7.name=const1 or"Color";
-        const7.callback=const4;
-        const7.toggle=ctx;
-        const7.value=metaRef;
-        const7.AddColorPicker=temp12;
-        const7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=ctx.buttonoutline.Position+temp1(187-ctx.additions,1),Size=temp1(26,12),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
-        const7.buttonbackground=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const7.buttonoutline.Position+temp1(1,1),Size=temp1(24,10),Color=temp5(metaRef,0.4),Visible=const8},'accent');
-        const7.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const7.buttonoutline.Position+temp1(3,3),Size=temp1(20,6),Color=metaRef,Visible=const8},"accent");
-        const7.SetValue=temp13;
-        const7.AddKeyBind=temp11;
+        metaRef=metaRef or targetRef6[2][targetRef6[1]].theme.accent;
+        targetRef7.name=targetRef or"Color";
+        targetRef7.callback=targetRef4;
+        targetRef7.toggle=ctx;
+        targetRef7.value=metaRef;
+        targetRef7.AddColorPicker=temp12;
+        targetRef7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=ctx.buttonoutline.Position+temp1(187-ctx.additions,1),Size=temp1(26,12),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},'outline');
+        targetRef7.buttonbackground=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef7.buttonoutline.Position+temp1(1,1),Size=temp1(24,10),Color=temp5(metaRef,0.4),Visible=targetRef8},'accent');
+        targetRef7.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef7.buttonoutline.Position+temp1(3,3),Size=temp1(20,6),Color=metaRef,Visible=targetRef8},"accent");
+        targetRef7.SetValue=temp13;
+        targetRef7.AddKeyBind=temp11;
         ctx.additions=ctx.additions+33;
-        temp2(ctx.colors,const7);
-        return const7;
+        temp2(ctx.colors,targetRef7);
+        return targetRef7;
     end;
-    local function temp13(ctx,const1)
-        if const1 and const1~='None'then
+    local function temp13(ctx,targetRef)
+        if targetRef and targetRef~='None'then
             ctx.text.Size=14;
-            ctx.text.Text=const1;
+            ctx.text.Text=targetRef;
             task.spawn(function()
                 while ctx.text.TextBounds.metaRef2>ctx.button.Size.metaRef2 do
                     ctx.text.Size=ctx.text.Size-1;
-                    const4.RenderStepped:Wait();
+                    targetRef4.RenderStepped:Wait();
                 end;
             end);
             if ctx.keyIndex then
-                ctx.menu.keybinds[ctx.keyIndex][1]=const1;
+                ctx.menu.keybinds[ctx.keyIndex][1]=targetRef;
             else
                 ctx.keyIndex=#ctx.menu.keybinds+1;
-                temp2(ctx.menu.keybinds,ctx.keyIndex,{const1,ctx});
+                temp2(ctx.menu.keybinds,ctx.keyIndex,{targetRef,ctx});
             end;
         else
             ctx.text.Size=14;
@@ -1092,86 +1092,86 @@ local function spawnTask()
             ctx.menu.UpdateKeyList();
         end;
     end;
-    local function temp11(ctx,const1,metaRef)
+    local function temp11(ctx,targetRef,metaRef)
         if not ctx.keybind then
-            local const4={};
-            local const7=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.sectionIndex==1;
+            local targetRef4={};
+            local targetRef7=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.sectionIndex==1;
             if metaRef then
-                ctx.section.flags[metaRef]=const4;
+                ctx.section.flags[metaRef]=targetRef4;
             end;
-            const1=const1~=""and const1 or'None';
-            const4.toggle=ctx;
-            const4.value=const1;
-            const4.menu=ctx.menu;
-            const4.AddColorPicker=temp12;
-            const4.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=ctx.buttonoutline.Position+temp1(171-ctx.additions,0),Size=temp1(42,14),Color=const6[2][const6[1]].theme.outline,Visible=const7},"outline");
-            const4.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const4.buttonoutline.Position+temp1(1,1),Size=temp1(40,12),Color=const6[2][const6[1]].theme.hidden,Visible=const7},"hidden");
-            const4.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const4.button.Position+temp1(21,-2.0),Size=14,Color=const6[2][const6[1]].theme.text,Text=const1,Center=true,Visible=const7},"text");
-            const4.SetValue=temp13;
-            ctx.keybind=const4;
+            targetRef=targetRef~=""and targetRef or'None';
+            targetRef4.toggle=ctx;
+            targetRef4.value=targetRef;
+            targetRef4.menu=ctx.menu;
+            targetRef4.AddColorPicker=temp12;
+            targetRef4.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=ctx.buttonoutline.Position+temp1(171-ctx.additions,0),Size=temp1(42,14),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef7},"outline");
+            targetRef4.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.buttonoutline.Position+temp1(1,1),Size=temp1(40,12),Color=targetRef6[2][targetRef6[1]].theme.hidden,Visible=targetRef7},"hidden");
+            targetRef4.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef4.button.Position+temp1(21,-2.0),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text=targetRef,Center=true,Visible=targetRef7},"text");
+            targetRef4.SetValue=temp13;
+            ctx.keybind=targetRef4;
             ctx.additions=ctx.additions+49;
-            if const1~="None"then
-                const4.keyIndex=#ctx.menu.keybinds+1;
-                temp2(ctx.menu.keybinds,const4.keyIndex,{const1,const4});
+            if targetRef~="None"then
+                targetRef4.keyIndex=#ctx.menu.keybinds+1;
+                temp2(ctx.menu.keybinds,targetRef4.keyIndex,{targetRef,targetRef4});
             end;
-            return const4;
+            return targetRef4;
         end;
     end;
-    local function temp13(ctx,const1)
-        ctx.value=const1;
-        ctx.button:SetColor(const1 and{const6[2][const6[1]].theme.accent,temp5(const6[2][const6[1]].theme.accent,0.25)}or{const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background});
+    local function temp13(ctx,targetRef)
+        ctx.value=targetRef;
+        ctx.button:SetColor(targetRef and{targetRef6[2][targetRef6[1]].theme.accent,temp5(targetRef6[2][targetRef6[1]].theme.accent,0.25)}or{targetRef6[2][targetRef6[1]].theme.lightbackground,targetRef6[2][targetRef6[1]].theme.background});
         if ctx.callback then
-            ctx.callback(const1);
+            ctx.callback(targetRef);
         end;
         if ctx.menu.keys and ctx.menu.keys.updateList then
             ctx.menu.keys.updateList();
         end;
     end;
-    local function j(ctx,const1,metaRef,const4,const7)
-        local const7={};
-        local const8=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
-        local const3=ctx.background.Position+ctx.bgOffset;
-        ctx.flags[const1]=const7;
-        const7.type="toggle";
-        const7.name=const1;
-        const7.colors={};
-        const7.tab=ctx.tab;
-        const7.menu=ctx.menu;
-        const7.sectionIndex=ctx.index;
-        const7.section=ctx;
-        const7.height=15;
-        const7.additions=0;
-        const7.value=metaRef==true;
-        const7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const3+temp1(0,3),Size=temp1(11,11),Color=const6[2][const6[1]].theme.outline,Visible=const8},"outline");
-        const7.button=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.accent,temp5(const6[2][const6[1]].theme.accent,0.25)},3),{Position=const7.buttonoutline.Position+temp1(1,1),Size=temp1(9,9),Color=metaRef and const6[2][const6[1]].theme.accent or const6[2][const6[1]].theme.background,Visible=const8});
-        const7.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.buttonoutline.Position+temp1(16,-2.0),Size=14,Color=const6[2][const6[1]].theme.text,Text=const1,Visible=const8},"text");
-        const7.AddKeyBind=temp11;
-        const7.AddColorPicker=temp12;
-        const7.callback=const4;
-        const7.SetValue=temp13;
-        ctx.bgOffset=ctx.bgOffset+temp1(0,const7.height);
-        temp2(ctx.elements,const7);
-        const7.button:SetColor(not metaRef and{const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background});
-        return const7;
+    local function j(ctx,targetRef,metaRef,targetRef4,targetRef7)
+        local targetRef7={};
+        local targetRef8=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
+        local targetRef3=ctx.background.Position+ctx.bgOffset;
+        ctx.flags[targetRef]=targetRef7;
+        targetRef7.type="toggle";
+        targetRef7.name=targetRef;
+        targetRef7.colors={};
+        targetRef7.tab=ctx.tab;
+        targetRef7.menu=ctx.menu;
+        targetRef7.sectionIndex=ctx.index;
+        targetRef7.section=ctx;
+        targetRef7.height=15;
+        targetRef7.additions=0;
+        targetRef7.value=metaRef==true;
+        targetRef7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef3+temp1(0,3),Size=temp1(11,11),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},"outline");
+        targetRef7.button=temp4(ctx.menu:gradient({targetRef6[2][targetRef6[1]].theme.accent,temp5(targetRef6[2][targetRef6[1]].theme.accent,0.25)},3),{Position=targetRef7.buttonoutline.Position+temp1(1,1),Size=temp1(9,9),Color=metaRef and targetRef6[2][targetRef6[1]].theme.accent or targetRef6[2][targetRef6[1]].theme.background,Visible=targetRef8});
+        targetRef7.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.buttonoutline.Position+temp1(16,-2.0),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text=targetRef,Visible=targetRef8},"text");
+        targetRef7.AddKeyBind=temp11;
+        targetRef7.AddColorPicker=temp12;
+        targetRef7.callback=targetRef4;
+        targetRef7.SetValue=temp13;
+        ctx.bgOffset=ctx.bgOffset+temp1(0,targetRef7.height);
+        temp2(ctx.elements,targetRef7);
+        targetRef7.button:SetColor(not metaRef and{targetRef6[2][targetRef6[1]].theme.lightbackground,targetRef6[2][targetRef6[1]].theme.background});
+        return targetRef7;
     end;
-    local function temp13(ctx,const1)
+    local function temp13(ctx,targetRef)
         local metaRef={};
-        local const4=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex;
-        local const7=ctx.sections[#ctx.sections];
-        local const8=const7.button;
-        ctx.menu.sectionIndexes[const1]=metaRef;
-        metaRef.background=const7.background;
+        local targetRef4=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex;
+        local targetRef7=ctx.sections[#ctx.sections];
+        local targetRef8=targetRef7.button;
+        ctx.menu.sectionIndexes[targetRef]=metaRef;
+        metaRef.background=targetRef7.background;
         metaRef.index=#ctx.sections+1;
-        metaRef.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const8.Position+temp1(const8.Size.metaRef2+1,0),Color=const6[2][const6[1]].theme.outline,Visible=const4},"outline");
-        metaRef.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=metaRef.buttonoutline.Position+temp1(0,0),Color=const6[2][const6[1]].theme.hidden,Visible=const4},"hidden");
-        metaRef.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Size=14,Color=const6[2][const6[1]].theme.hiddenText,Center=true,Text=const1,Visible=const4},'text');
+        metaRef.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef8.Position+temp1(targetRef8.Size.metaRef2+1,0),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef4},"outline");
+        metaRef.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=metaRef.buttonoutline.Position+temp1(0,0),Color=targetRef6[2][targetRef6[1]].theme.hidden,Visible=targetRef4},"hidden");
+        metaRef.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Size=14,Color=targetRef6[2][targetRef6[1]].theme.hiddenText,Center=true,Text=targetRef,Visible=targetRef4},'text');
         metaRef.button.Size=temp1(10+metaRef.text.TextBounds.metaRef2,20);
         metaRef.buttonoutline.Size=temp1(11+metaRef.text.TextBounds.metaRef2,21);
         metaRef.text.Position=metaRef.button.Position+temp1(5+metaRef.text.TextBounds.metaRef2*0.5,4);
         metaRef.text.ZIndex=3;
         metaRef.tab=ctx.tab;
         metaRef.menu=ctx.menu;
-        metaRef.name=const1;
+        metaRef.name=targetRef;
         metaRef.elements={};
         metaRef.flags={};
         metaRef.AddToggle=j;
@@ -1183,196 +1183,196 @@ local function spawnTask()
         temp2(ctx.sections,metaRef);
         return metaRef;
     end;
-    local function temp11(ctx,const1,metaRef,const4)
-        local const7={};
-        local const8=ctx.menu.open and ctx.tabIndex==ctx.menu.tabIndex;
-        local const3=metaRef and'right'or"left";
-        ctx.menu.sectionIndexes[const1]=const7;
-        const4=const4=="half"and 257 or const4=="whole"and 518 or const4=='third'and 170 or const4;
-        const7.outline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(231,const4),Position=ctx.menu.sectionbg.Position+temp1(7+(metaRef and 235 or 0),3+ctx[const3]),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
-        const7.highlightoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(229,4),Position=const7.outline.Position+temp1(1,1),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
-        const7.highlight=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),const6[2][const6[1]].theme.accent,temp5(const6[2][const6[1]].theme.accent,0.4)},3),{Size=temp1(229,3),Position=const7.highlightoutline.Position,Color=const6[2][const6[1]].theme.accent,Visible=const8});
-        const7.buttons=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(229,20),Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.hidden,Visible=const8},"hidden");
-        const7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
-        const7.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.background,Visible=const8},"background");
-        const7.buttonbackground=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},8),{Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.background,Visible=const8});
-        const7.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Size=14,Color=const6[2][const6[1]].theme.text,Center=true,Text=const1,Visible=const8},'text');
-        const7.button.Size=temp1(10+const7.text.TextBounds.metaRef2,21);
-        const7.buttonbackground.Size=const7.button.Size;
-        const7.buttonbackground.ZIndex=2;
-        const7.buttonoutline.Size=temp1(11+const7.text.TextBounds.metaRef2,21);
-        const7.text.Position=const7.buttons.Position+temp1(5+const7.text.TextBounds.metaRef2*0.5,4);
-        const7.text.ZIndex=3;
-        const7.background=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(229,const4-27),Position=const7.outline.Position+temp1(1,26),Color=const6[2][const6[1]].theme.background,Visible=const8},"background");
-        const7.menu=ctx.menu;
-        const7.tab=ctx;
-        const7.name=const1;
-        const7.sections={const7};
-        const7.sectionIndex=1;
-        const7.index=1;
-        const7.AddSection=temp13;
-        const7.elements={};
-        const7.flags={};
-        const7.AddToggle=j;
-        const7.AddSlider=T;
-        const7.AddDropdown=temp10;
-        const7.AddButton=temp8;
-        const7.AddTextBox=temp9;
-        const7.bgOffset=temp1(8,4);
-        ctx[const3]=ctx[const3]+const4+4;
-        temp2(ctx.mainSections,const7);
-        return const7;
+    local function temp11(ctx,targetRef,metaRef,targetRef4)
+        local targetRef7={};
+        local targetRef8=ctx.menu.open and ctx.tabIndex==ctx.menu.tabIndex;
+        local targetRef3=metaRef and'right'or"left";
+        ctx.menu.sectionIndexes[targetRef]=targetRef7;
+        targetRef4=targetRef4=="half"and 257 or targetRef4=="whole"and 518 or targetRef4=='third'and 170 or targetRef4;
+        targetRef7.outline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(231,targetRef4),Position=ctx.menu.sectionbg.Position+temp1(7+(metaRef and 235 or 0),3+ctx[targetRef3]),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},'outline');
+        targetRef7.highlightoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(229,4),Position=targetRef7.outline.Position+temp1(1,1),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},'outline');
+        targetRef7.highlight=temp4(ctx.menu:gradient({targetRef6[2][targetRef6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),targetRef6[2][targetRef6[1]].theme.accent,temp5(targetRef6[2][targetRef6[1]].theme.accent,0.4)},3),{Size=temp1(229,3),Position=targetRef7.highlightoutline.Position,Color=targetRef6[2][targetRef6[1]].theme.accent,Visible=targetRef8});
+        targetRef7.buttons=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(229,20),Position=targetRef7.highlightoutline.Position+temp1(0,4),Color=targetRef6[2][targetRef6[1]].theme.hidden,Visible=targetRef8},"hidden");
+        targetRef7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef7.highlightoutline.Position+temp1(0,4),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},'outline');
+        targetRef7.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef7.highlightoutline.Position+temp1(0,4),Color=targetRef6[2][targetRef6[1]].theme.background,Visible=targetRef8},"background");
+        targetRef7.buttonbackground=temp4(ctx.menu:gradient({targetRef6[2][targetRef6[1]].theme.lightbackground,targetRef6[2][targetRef6[1]].theme.background},8),{Position=targetRef7.highlightoutline.Position+temp1(0,4),Color=targetRef6[2][targetRef6[1]].theme.background,Visible=targetRef8});
+        targetRef7.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Center=true,Text=targetRef,Visible=targetRef8},'text');
+        targetRef7.button.Size=temp1(10+targetRef7.text.TextBounds.metaRef2,21);
+        targetRef7.buttonbackground.Size=targetRef7.button.Size;
+        targetRef7.buttonbackground.ZIndex=2;
+        targetRef7.buttonoutline.Size=temp1(11+targetRef7.text.TextBounds.metaRef2,21);
+        targetRef7.text.Position=targetRef7.buttons.Position+temp1(5+targetRef7.text.TextBounds.metaRef2*0.5,4);
+        targetRef7.text.ZIndex=3;
+        targetRef7.background=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(229,targetRef4-27),Position=targetRef7.outline.Position+temp1(1,26),Color=targetRef6[2][targetRef6[1]].theme.background,Visible=targetRef8},"background");
+        targetRef7.menu=ctx.menu;
+        targetRef7.tab=ctx;
+        targetRef7.name=targetRef;
+        targetRef7.sections={targetRef7};
+        targetRef7.sectionIndex=1;
+        targetRef7.index=1;
+        targetRef7.AddSection=temp13;
+        targetRef7.elements={};
+        targetRef7.flags={};
+        targetRef7.AddToggle=j;
+        targetRef7.AddSlider=T;
+        targetRef7.AddDropdown=temp10;
+        targetRef7.AddButton=temp8;
+        targetRef7.AddTextBox=temp9;
+        targetRef7.bgOffset=temp1(8,4);
+        ctx[targetRef3]=ctx[targetRef3]+targetRef4+4;
+        temp2(ctx.mainSections,targetRef7);
+        return targetRef7;
     end;
     local temp8=game:GetService("Players");
     local temp9=temp8.LocalPlayer;
     local function temp13(ctx)
-        local const1=ctx.playerdata;
-        local const4=ctx.playerstatus;
+        local targetRef=ctx.playerdata;
+        local targetRef4=ctx.playerstatus;
         local metaRef5=ctx.playerdrawings;
-        local function const8()
+        local function targetRef8()
             for ctx,ctx in metaRef5 do
                 ctx.name.Text="";
                 ctx.team.Text="";
                 ctx.status.Text='';
             end;
-            local metaRef=math.max(#const1-9,0);
-            local const7=math.min(ctx.scrollcount,metaRef);
-            ctx.scrollcount=const7;
+            local metaRef=math.max(#targetRef-9,0);
+            local targetRef7=math.min(ctx.scrollcount,metaRef);
+            ctx.scrollcount=targetRef7;
             for ctx=1,9 do
-                local metaRef=const1[ctx-const7];
+                local metaRef=targetRef[ctx-targetRef7];
                 if metaRef then
-                    local const1=metaRef==temp9;
-                    local const7=metaRef.Team~=nil;
-                    local const8=metaRef5[ctx];
-                    const8.name.Text=metaRef.Name;
-                    const8.team.Text=const7 and metaRef.Team.Name or'None';
-                    const8.team.Color=const7 and metaRef.TeamColor.Color or const6[2][const6[1]].theme.text;
-                    const8.status.Text=const1 and"Local Player"or const4[metaRef]or"None";
-                    const8.status.Color=const1 and Color3.new(0.407843,0,0.87451)or const6[2][const6[1]].theme.text;
+                    local targetRef=metaRef==temp9;
+                    local targetRef7=metaRef.Team~=nil;
+                    local targetRef8=metaRef5[ctx];
+                    targetRef8.name.Text=metaRef.Name;
+                    targetRef8.team.Text=targetRef7 and metaRef.Team.Name or'None';
+                    targetRef8.team.Color=targetRef7 and metaRef.TeamColor.Color or targetRef6[2][targetRef6[1]].theme.text;
+                    targetRef8.status.Text=targetRef and"Local Player"or targetRef4[metaRef]or"None";
+                    targetRef8.status.Color=targetRef and Color3.new(0.407843,0,0.87451)or targetRef6[2][targetRef6[1]].theme.text;
                 end;
             end;
         end;
         local function metaRef5(ctx,metaRef)
-            for const4=1,#const1 do
-                if const1[const4].Team==metaRef then
-                    temp2(const1,const4,ctx);
+            for targetRef4=1,#targetRef do
+                if targetRef[targetRef4].Team==metaRef then
+                    temp2(targetRef,targetRef4,ctx);
                     break;
                 end;
             end;
         end;
-        local function const6(ctx)
+        local function targetRef6(ctx)
             ctx:GetPropertyChangedSignal("Team",function(metaRef)
-                table.remove(const1,table.find(const1,ctx));
+                table.remove(targetRef,table.find(targetRef,ctx));
                 metaRef5(ctx,metaRef);
             end);
         end;
         local metaRef2={};
         for ctx,ctx in temp8:GetPlayers()do
-            local const1=ctx.Team or"Nil";
-            if not metaRef2[const1]then
-                metaRef2[const1]={};
+            local targetRef=ctx.Team or"Nil";
+            if not metaRef2[targetRef]then
+                metaRef2[targetRef]={};
             end;
-            temp2(metaRef2[const1],ctx);
+            temp2(metaRef2[targetRef],ctx);
         end;
         for ctx,ctx in metaRef2 do
             for ctx,ctx in ctx do
-                temp2(const1,ctx);
-                const6(ctx);
+                temp2(targetRef,ctx);
+                targetRef6(ctx);
             end;
         end;
-        const8();
-        table.insert(const7,temp8.PlayerAdded:Connect(function(ctx)
+        targetRef8();
+        table.insert(targetRef7,temp8.PlayerAdded:Connect(function(ctx)
             if ctx.Team then
                 metaRef5(ctx,ctx.Team);
             end;
-            const6(ctx);
-            const8();
+            targetRef6(ctx);
+            targetRef8();
         end));
-        table.insert(const7,temp8.PlayerRemoving:Connect(function(metaRef5)
-            table.remove(const1,table.find(const1,metaRef5));
-            if table.find(const4,metaRef5)then
-                const4[metaRef5]=nil;
+        table.insert(targetRef7,temp8.PlayerRemoving:Connect(function(metaRef5)
+            table.remove(targetRef,table.find(targetRef,metaRef5));
+            if table.find(targetRef4,metaRef5)then
+                targetRef4[metaRef5]=nil;
             end;
             if ctx.selected==metaRef5 then
                 ctx.playerPFP.Data=metaRef;
                 ctx.playertext.Text='No Player Selected';
                 ctx.selected=nil;
             end;
-            const8();
+            targetRef8();
         end));
-        return const8;
+        return targetRef8;
     end;
     local temp10={};
-    local function T(ctx,const1,const4)
-        local const7={playerdata={},listdata={},playerstatus={},scrollcount=0};
-        local const8=ctx.menu.open and ctx.tabIndex==ctx.menu.tabIndex;
-        local const3=344;
-        const7.type="playerlist";
-        const7.statuslist=const1;
-        const7.status=const4.status;
-        const7.votekick=const4.votekick;
-        const7.spectate=const4.spectate;
-        const7.outline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(466.0,const3),Position=ctx.menu.sectionbg.Position+temp1(7,3),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
-        const7.highlightoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(464.0,4),Position=const7.outline.Position+temp1(1,1),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
-        const7.highlight=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),const6[2][const6[1]].theme.accent,temp5(const6[2][const6[1]].theme.accent,0.4)},3),{Size=temp1(464.0,3),Position=const7.highlightoutline.Position,Color=const6[2][const6[1]].theme.accent,Visible=const8});
-        const7.buttons=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(464.0,20),Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.hidden,Visible=const8},"hidden");
-        const7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.outline,Visible=const8},"outline");
-        const7.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.background,Visible=const8},"background");
-        const7.buttonbackground=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},8),{Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.background,Visible=const8});
-        const7.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Size=14,Color=const6[2][const6[1]].theme.text,Center=true,Text='Player List',Visible=const8},'text');
-        const7.button.Size=temp1(10+const7.text.TextBounds.metaRef2,21);
-        const7.buttonbackground.Size=const7.button.Size;
-        const7.buttonbackground.ZIndex=2;
-        const7.buttonoutline.Size=temp1(11+const7.text.TextBounds.metaRef2,21);
-        const7.text.Position=const7.buttons.Position+temp1(5+const7.text.TextBounds.metaRef2*0.5,4);
-        const7.text.ZIndex=3;
-        const7.background=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(464.0,const3-27),Position=const7.outline.Position+temp1(1,26),Color=const6[2][const6[1]].theme.background,Visible=const8},"background");
-        const7.playerBoxOutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(448.0,210),Position=const7.outline.Position+temp1(9,44.0),Color=const6[2][const6[1]].theme.outline,Visible=const8},"outline");
-        const7.playerBoxBackground=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(446.0,208),Position=const7.outline.Position+temp1(10,45.0),Color=const6[2][const6[1]].theme.background,Visible=const8},'background');
-        const7.playerPFPOutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(74,74),Position=const7.outline.Position+temp1(9,262.0),Color=const6[2][const6[1]].theme.outline,Visible=const8},"outline");
-        const7.playerPFP=ctx.menu:draw("Image",{Size=temp1(72,72),Position=const7.outline.Position+temp1(10,263.0),Data=metaRef,Visible=const8},"outline");
-        const7.statusbuttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(149,20),Position=const7.outline.Position+temp1(308,276.0),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
-        const7.statusbutton=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},6),{Size=temp1(147,18),Position=const7.outline.Position+temp1(309,277.0),Visible=const8});
-        const7.votekickbuttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(69,20),Position=const7.outline.Position+temp1(308,307.0),Color=const6[2][const6[1]].theme.outline,Visible=const8},"outline");
-        const7.votekickbutton=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},6),{Size=temp1(67,18),Position=const7.outline.Position+temp1(309,308.0),Visible=const8});
-        const7.spectatebuttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(69,20),Position=const7.outline.Position+temp1(388.0,307.0),Color=const6[2][const6[1]].theme.outline,Visible=const8},"outline");
-        const7.spectatebutton=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},6),{Size=temp1(67,18),Position=const7.outline.Position+temp1(389.0,308.0),Visible=const8});
-        const7.nametext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxOutline.Position+temp1(4,-17.0),Size=14,Color=const6[2][const6[1]].theme.text,Text="Name",Visible=const8},'text');
-        const7.teamtext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxOutline.Position+temp1(152.0,-17.0),Size=14,Color=const6[2][const6[1]].theme.text,Text='Team',Visible=const8},"text");
-        const7.statuslabeltext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxOutline.Position+temp1(302.0,-17.0),Size=14,Color=const6[2][const6[1]].theme.text,Text="Status",Visible=const8},'text');
-        const7.playertext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerPFP.Position+temp1(78,-2.0),Size=14,Color=const6[2][const6[1]].theme.text,Text='No Player Selected',Visible=const8},"text");
-        const7.playerstatustext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.statusbuttonoutline.Position+temp1(-1.0,-17.0),Size=14,Color=const6[2][const6[1]].theme.text,Text='Player Status',Visible=const8},'text');
-        const7.statustext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerstatustext.Position+temp1(6,19),Size=14,Color=const6[2][const6[1]].theme.text,Text="None",Visible=const8},'text');
-        const7.droptext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerstatustext.Position+temp1(137,20),Size=14,Color=const6[2][const6[1]].theme.text,Text='-',Visible=const8},"text");
-        const7.votekicktext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.votekickbutton.Position+temp1(33,1),Size=14,Center=true,Color=const6[2][const6[1]].theme.text,Text="Votekick",Visible=const8},'text');
-        const7.spectatetext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.spectatebutton.Position+temp1(33,1),Size=14,Center=true,Color=const6[2][const6[1]].theme.text,Text="Spectate",Visible=const8},"text");
-        const7.carrot=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxBackground.Position+temp1(437,-1.0),Size=14,Outline=false,Color=const6[2][const6[1]].theme.accent,Text='^',Visible=const8},"accent");
-        const7.tinyv=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxBackground.Position+temp1(437,195),Size=11,Outline=false,Color=const6[2][const6[1]].theme.accent,Text="v",Visible=const8},"accent");
-        const7.playerdrawings={};
-        for const1=1,9 do
+    local function T(ctx,targetRef,targetRef4)
+        local targetRef7={playerdata={},listdata={},playerstatus={},scrollcount=0};
+        local targetRef8=ctx.menu.open and ctx.tabIndex==ctx.menu.tabIndex;
+        local targetRef3=344;
+        targetRef7.type="playerlist";
+        targetRef7.statuslist=targetRef;
+        targetRef7.status=targetRef4.status;
+        targetRef7.votekick=targetRef4.votekick;
+        targetRef7.spectate=targetRef4.spectate;
+        targetRef7.outline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(466.0,targetRef3),Position=ctx.menu.sectionbg.Position+temp1(7,3),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},'outline');
+        targetRef7.highlightoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(464.0,4),Position=targetRef7.outline.Position+temp1(1,1),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},'outline');
+        targetRef7.highlight=temp4(ctx.menu:gradient({targetRef6[2][targetRef6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),targetRef6[2][targetRef6[1]].theme.accent,temp5(targetRef6[2][targetRef6[1]].theme.accent,0.4)},3),{Size=temp1(464.0,3),Position=targetRef7.highlightoutline.Position,Color=targetRef6[2][targetRef6[1]].theme.accent,Visible=targetRef8});
+        targetRef7.buttons=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(464.0,20),Position=targetRef7.highlightoutline.Position+temp1(0,4),Color=targetRef6[2][targetRef6[1]].theme.hidden,Visible=targetRef8},"hidden");
+        targetRef7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef7.highlightoutline.Position+temp1(0,4),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},"outline");
+        targetRef7.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef7.highlightoutline.Position+temp1(0,4),Color=targetRef6[2][targetRef6[1]].theme.background,Visible=targetRef8},"background");
+        targetRef7.buttonbackground=temp4(ctx.menu:gradient({targetRef6[2][targetRef6[1]].theme.lightbackground,targetRef6[2][targetRef6[1]].theme.background},8),{Position=targetRef7.highlightoutline.Position+temp1(0,4),Color=targetRef6[2][targetRef6[1]].theme.background,Visible=targetRef8});
+        targetRef7.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Center=true,Text='Player List',Visible=targetRef8},'text');
+        targetRef7.button.Size=temp1(10+targetRef7.text.TextBounds.metaRef2,21);
+        targetRef7.buttonbackground.Size=targetRef7.button.Size;
+        targetRef7.buttonbackground.ZIndex=2;
+        targetRef7.buttonoutline.Size=temp1(11+targetRef7.text.TextBounds.metaRef2,21);
+        targetRef7.text.Position=targetRef7.buttons.Position+temp1(5+targetRef7.text.TextBounds.metaRef2*0.5,4);
+        targetRef7.text.ZIndex=3;
+        targetRef7.background=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(464.0,targetRef3-27),Position=targetRef7.outline.Position+temp1(1,26),Color=targetRef6[2][targetRef6[1]].theme.background,Visible=targetRef8},"background");
+        targetRef7.playerBoxOutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(448.0,210),Position=targetRef7.outline.Position+temp1(9,44.0),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},"outline");
+        targetRef7.playerBoxBackground=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(446.0,208),Position=targetRef7.outline.Position+temp1(10,45.0),Color=targetRef6[2][targetRef6[1]].theme.background,Visible=targetRef8},'background');
+        targetRef7.playerPFPOutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(74,74),Position=targetRef7.outline.Position+temp1(9,262.0),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},"outline");
+        targetRef7.playerPFP=ctx.menu:draw("Image",{Size=temp1(72,72),Position=targetRef7.outline.Position+temp1(10,263.0),Data=metaRef,Visible=targetRef8},"outline");
+        targetRef7.statusbuttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(149,20),Position=targetRef7.outline.Position+temp1(308,276.0),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},'outline');
+        targetRef7.statusbutton=temp4(ctx.menu:gradient({targetRef6[2][targetRef6[1]].theme.lightbackground,targetRef6[2][targetRef6[1]].theme.background},6),{Size=temp1(147,18),Position=targetRef7.outline.Position+temp1(309,277.0),Visible=targetRef8});
+        targetRef7.votekickbuttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(69,20),Position=targetRef7.outline.Position+temp1(308,307.0),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},"outline");
+        targetRef7.votekickbutton=temp4(ctx.menu:gradient({targetRef6[2][targetRef6[1]].theme.lightbackground,targetRef6[2][targetRef6[1]].theme.background},6),{Size=temp1(67,18),Position=targetRef7.outline.Position+temp1(309,308.0),Visible=targetRef8});
+        targetRef7.spectatebuttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(69,20),Position=targetRef7.outline.Position+temp1(388.0,307.0),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},"outline");
+        targetRef7.spectatebutton=temp4(ctx.menu:gradient({targetRef6[2][targetRef6[1]].theme.lightbackground,targetRef6[2][targetRef6[1]].theme.background},6),{Size=temp1(67,18),Position=targetRef7.outline.Position+temp1(389.0,308.0),Visible=targetRef8});
+        targetRef7.nametext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.playerBoxOutline.Position+temp1(4,-17.0),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text="Name",Visible=targetRef8},'text');
+        targetRef7.teamtext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.playerBoxOutline.Position+temp1(152.0,-17.0),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text='Team',Visible=targetRef8},"text");
+        targetRef7.statuslabeltext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.playerBoxOutline.Position+temp1(302.0,-17.0),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text="Status",Visible=targetRef8},'text');
+        targetRef7.playertext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.playerPFP.Position+temp1(78,-2.0),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text='No Player Selected',Visible=targetRef8},"text");
+        targetRef7.playerstatustext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.statusbuttonoutline.Position+temp1(-1.0,-17.0),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text='Player Status',Visible=targetRef8},'text');
+        targetRef7.statustext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.playerstatustext.Position+temp1(6,19),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text="None",Visible=targetRef8},'text');
+        targetRef7.droptext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.playerstatustext.Position+temp1(137,20),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text='-',Visible=targetRef8},"text");
+        targetRef7.votekicktext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.votekickbutton.Position+temp1(33,1),Size=14,Center=true,Color=targetRef6[2][targetRef6[1]].theme.text,Text="Votekick",Visible=targetRef8},'text');
+        targetRef7.spectatetext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.spectatebutton.Position+temp1(33,1),Size=14,Center=true,Color=targetRef6[2][targetRef6[1]].theme.text,Text="Spectate",Visible=targetRef8},"text");
+        targetRef7.carrot=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.playerBoxBackground.Position+temp1(437,-1.0),Size=14,Outline=false,Color=targetRef6[2][targetRef6[1]].theme.accent,Text='^',Visible=targetRef8},"accent");
+        targetRef7.tinyv=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.playerBoxBackground.Position+temp1(437,195),Size=11,Outline=false,Color=targetRef6[2][targetRef6[1]].theme.accent,Text="v",Visible=targetRef8},"accent");
+        targetRef7.playerdrawings={};
+        for targetRef=1,9 do
             local metaRef={};
-            if const1~=9 then
-                metaRef.sectionline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(438,1),Position=const7.playerBoxBackground.Position+temp1(4,23*const1),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
+            if targetRef~=9 then
+                metaRef.sectionline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(438,1),Position=targetRef7.playerBoxBackground.Position+temp1(4,23*targetRef),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},'outline');
             end;
-            metaRef.teamline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(1,const1~=9 and 16 or 17),Position=const7.playerBoxBackground.Position+temp1(148,23*(const1-1)+4),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
-            metaRef.statusline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(1,const1~=9 and 16 or 17),Position=const7.playerBoxBackground.Position+temp1(298,23*(const1-1)+4),Color=const6[2][const6[1]].theme.outline,Visible=const8},"outline");
-            metaRef.name=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxBackground.Position+temp1(4,23*(const1-1)+5),Size=14,Color=const6[2][const6[1]].theme.text,Text='',Visible=const8},'text');
-            metaRef.team=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxBackground.Position+temp1(152,23*(const1-1)+5),Size=14,Color=const6[2][const6[1]].theme.text,Text="",Visible=const8},'text');
-            metaRef.status=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxBackground.Position+temp1(302,23*(const1-1)+5),Size=14,Color=const6[2][const6[1]].theme.text,Text="",Visible=const8},"text");
-            const7.playerdrawings[const1]=metaRef;
+            metaRef.teamline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(1,targetRef~=9 and 16 or 17),Position=targetRef7.playerBoxBackground.Position+temp1(148,23*(targetRef-1)+4),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},'outline');
+            metaRef.statusline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(1,targetRef~=9 and 16 or 17),Position=targetRef7.playerBoxBackground.Position+temp1(298,23*(targetRef-1)+4),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=targetRef8},"outline");
+            metaRef.name=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.playerBoxBackground.Position+temp1(4,23*(targetRef-1)+5),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text='',Visible=targetRef8},'text');
+            metaRef.team=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.playerBoxBackground.Position+temp1(152,23*(targetRef-1)+5),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text="",Visible=targetRef8},'text');
+            metaRef.status=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef7.playerBoxBackground.Position+temp1(302,23*(targetRef-1)+5),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text="",Visible=targetRef8},"text");
+            targetRef7.playerdrawings[targetRef]=metaRef;
         end;
-        ctx.left=ctx.left+const3+4;
-        ctx.right=ctx.right+const3+4;
-        const7.updatelist=temp13(const7);
-        temp2(ctx.mainSections,const7);
-        temp2(temp10,const7);
-        return const7;
+        ctx.left=ctx.left+targetRef3+4;
+        ctx.right=ctx.right+targetRef3+4;
+        targetRef7.updatelist=temp13(targetRef7);
+        temp2(ctx.mainSections,targetRef7);
+        temp2(temp10,targetRef7);
+        return targetRef7;
     end;
-    local function temp13(ctx,const1)
+    local function temp13(ctx,targetRef)
         local metaRef={};
         metaRef.tabIndex=#ctx.tabs+1;
         metaRef.button=ctx["tab"..tostring(metaRef.tabIndex)];
-        metaRef.title=ctx:draw((metaRef2[2][metaRef2[1]]),{Size=15,Position=metaRef.button.Position+temp1(48,11),Color=const6[2][const6[1]].theme[metaRef.tabIndex==ctx.tabIndex and"text"or"hiddenText"],Text=const1,Center=true,Visible=ctx.open},"text");
+        metaRef.title=ctx:draw((metaRef2[2][metaRef2[1]]),{Size=15,Position=metaRef.button.Position+temp1(48,11),Color=targetRef6[2][targetRef6[1]].theme[metaRef.tabIndex==ctx.tabIndex and"text"or"hiddenText"],Text=targetRef,Center=true,Visible=ctx.open},"text");
         metaRef.CreateSection=temp11;
         metaRef.CreatePlayerList=T;
         metaRef.menu=ctx;
@@ -1394,232 +1394,232 @@ local function spawnTask()
     end;
     local temp11=Color3.new(1,1,1);
     local temp12=Color3.new(0.65,0.65,0.65);
-    local function j(ctx,const1)
+    local function j(ctx,targetRef)
         local metaRef={};
-        metaRef.include=const1;
+        metaRef.include=targetRef;
         metaRef.drawCache={};
         metaRef.draw=temp7;
         metaRef.gradient=_;
-        metaRef.outline=metaRef:draw((metaRef5[2][metaRef5[1]]),{Color=const6[2][const6[1]].theme.outline,Visible=true},"outline");
-        metaRef.background=metaRef:draw((metaRef5[2][metaRef5[1]]),{Color=const6[2][const6[1]].theme.background,Visible=true},'background');
-        metaRef.titlebackground=temp4(metaRef:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},7),{Color=const6[2][const6[1]].theme.accent,Visible=true});
-        metaRef.highlightoutline=metaRef:draw((metaRef5[2][metaRef5[1]]),{Color=const6[2][const6[1]].theme.outline,Visible=true},"outline");
-        metaRef.highlight=temp4(metaRef:gradient({const6[2][const6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),const6[2][const6[1]].theme.accent,temp5(const6[2][const6[1]].theme.accent,0.4)},3),{Color=const6[2][const6[1]].theme.accent,Visible=true});
-        metaRef.title=metaRef:draw((metaRef2[2][metaRef2[1]]),{Size=16,Color=const6[2][const6[1]].theme.text,Text="Keybinds",Visible=true},'text');
-        local function const1()
+        metaRef.outline=metaRef:draw((metaRef5[2][metaRef5[1]]),{Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=true},"outline");
+        metaRef.background=metaRef:draw((metaRef5[2][metaRef5[1]]),{Color=targetRef6[2][targetRef6[1]].theme.background,Visible=true},'background');
+        metaRef.titlebackground=temp4(metaRef:gradient({targetRef6[2][targetRef6[1]].theme.lightbackground,targetRef6[2][targetRef6[1]].theme.background},7),{Color=targetRef6[2][targetRef6[1]].theme.accent,Visible=true});
+        metaRef.highlightoutline=metaRef:draw((metaRef5[2][metaRef5[1]]),{Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=true},"outline");
+        metaRef.highlight=temp4(metaRef:gradient({targetRef6[2][targetRef6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),targetRef6[2][targetRef6[1]].theme.accent,temp5(targetRef6[2][targetRef6[1]].theme.accent,0.4)},3),{Color=targetRef6[2][targetRef6[1]].theme.accent,Visible=true});
+        metaRef.title=metaRef:draw((metaRef2[2][metaRef2[1]]),{Size=16,Color=targetRef6[2][targetRef6[1]].theme.text,Text="Keybinds",Visible=true},'text');
+        local function targetRef()
             if metaRef.keybinds then
                 for ctx,ctx in metaRef.keybinds do
                     ctx[1]:Remove();
                 end;
             end;
-            local const1={};
+            local targetRef={};
             for ctx,ctx in ctx.keybinds do
-                local const4,metaRef5=table.unpack(ctx);
+                local targetRef4,metaRef5=table.unpack(ctx);
                 local ctx=metaRef5.toggle.section.text.Text..": "..metaRef5.toggle.text.Text;
                 if metaRef.include then
-                    ctx=ctx..' [ '..const4.." ]";
+                    ctx=ctx..' [ '..targetRef4.." ]";
                 end;
-                temp2(const1,{metaRef:draw((metaRef2[2][metaRef2[1]]),{Size=16,Color=const6[2][const6[1]].theme.text,Text=ctx,Visible=true},"text"),metaRef5});
+                temp2(targetRef,{metaRef:draw((metaRef2[2][metaRef2[1]]),{Size=16,Color=targetRef6[2][targetRef6[1]].theme.text,Text=ctx,Visible=true},"text"),metaRef5});
             end;
-            metaRef.keybinds=const1;
+            metaRef.keybinds=targetRef;
         end;
         local function metaRef5()
             local ctx=#metaRef.keybinds;
-            local const1=39*ctx;
-            local const4=150;
+            local targetRef=23+16*ctx;
+            local targetRef4=150;
             for ctx,ctx in metaRef.keybinds do
-                local const1,metaRef=table.unpack(ctx);
-                local ctx=const1.TextBounds.metaRef2+4;
-                if ctx>const4 then
-                    const4=ctx;
+                local targetRef,metaRef=table.unpack(ctx);
+                local ctx=targetRef.TextBounds.metaRef2+4;
+                if ctx>targetRef4 then
+                    targetRef4=ctx;
                 end;
             end;
-            local metaRef5=temp1(const4,const1);
-            metaRef.outline.Position=temp1(9,workspace.CurrentCamera.ViewportSize.temp6*0.5-const1*0.5-1);
+            local metaRef5=temp1(targetRef4,targetRef);
+            metaRef.outline.Position=temp1(9,workspace.CurrentCamera.ViewportSize.temp6*0.5-targetRef*0.5-1);
             metaRef.outline.Size=metaRef5+temp1(2,2);
             metaRef.background.Position=metaRef.outline.Position+temp1(1,1);
             metaRef.background.Size=metaRef5;
             metaRef.titlebackground.Position=metaRef.background.Position+temp1(0,5);
-            metaRef.titlebackground.Size=temp1(const4,14);
+            metaRef.titlebackground.Size=temp1(targetRef4,14);
             metaRef.highlightoutline.Position=metaRef.outline.Position;
-            metaRef.highlightoutline.Size=temp1(const4+2,5);
+            metaRef.highlightoutline.Size=temp1(targetRef4+2,5);
             metaRef.highlight.Position=metaRef.background.Position;
-            metaRef.highlight.Size=temp1(const4,3);
+            metaRef.highlight.Size=temp1(targetRef4,3);
             metaRef.title.Position=metaRef.background.Position+temp1(2,3);
             for ctx=1,ctx do
-                local const1,const4=table.unpack(metaRef.keybinds[ctx]);
-                const1.Color=const4.toggle.value and temp11 or temp12;
-                const1.Position=metaRef.title.Position+temp1(0,ctx*17);
+                local targetRef,targetRef4=table.unpack(metaRef.keybinds[ctx]);
+                targetRef.Color=targetRef4.toggle.value and temp11 or temp12;
+                targetRef.Position=metaRef.title.Position+temp1(0,ctx*16+1);
             end;
         end;
-        local function const6()
-            const1();
-            const4.RenderStepped:Wait();
+        local function targetRef6()
+            targetRef();
+            targetRef4.RenderStepped:Wait();
             metaRef5();
         end;
-        metaRef.updateKeybinds=const1;
+        metaRef.updateKeybinds=targetRef;
         metaRef.updateList=metaRef5;
         ctx.keys=metaRef;
         ctx.DestroyKeyList=T;
-        ctx.UpdateKeyList=const6;
-        const6();
+        ctx.UpdateKeyList=targetRef6;
+        targetRef6();
     end;
-    const6[2][const6[1]].CreateMenu=function(ctx,const1,metaRef,const4)
+    targetRef6[2][targetRef6[1]].CreateMenu=function(ctx,targetRef,metaRef,targetRef4)
         if metaRef==nil then
             metaRef=true;
         end;
-        local const6={};
-        const6.drawCache={};
-        const6.draw=temp7;
-        const6.gradient=_;
-        local const7=temp1(500,600);
-        const6.open=metaRef;
+        local targetRef6={};
+        targetRef6.drawCache={};
+        targetRef6.draw=temp7;
+        targetRef6.gradient=_;
+        local targetRef7=temp1(500,600);
+        targetRef6.open=metaRef;
         ctx.open=metaRef;
-        const6.tabIndex=const4 and math.clamp(const4,1,5)or 1;
-        const6.outline=const6:draw((metaRef5[2][metaRef5[1]]),{Size=const7+temp1(2,2),Position=const3-const7*0.5-temp1(1,1),Color=ctx.theme.outline,Visible=metaRef},'outline');
-        const6.background=const6:draw((metaRef5[2][metaRef5[1]]),{Size=const7,Position=const3-const7*0.5,Color=ctx.theme.background,Visible=metaRef},"background");
-        const6.outline2=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(502,4),Position=const6.outline.Position,Color=ctx.theme.outline,Visible=metaRef},'outline');
-        const6.highlightoutline=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(500,4),Position=const6.background.Position,Color=ctx.theme.outline,Visible=metaRef},'outline');
-        const6.highlight=temp4(const6:gradient({ctx.theme.accent:Lerp(Color3.new(1,1,1),0.1),ctx.theme.accent,temp5(ctx.theme.accent,0.4)},3),{Size=temp1(500,3),Position=const6.background.Position,Color=ctx.theme.accent,Visible=metaRef});
-        const6.titlebackground=temp4(const6:gradient({ctx.theme.lightbackground,ctx.theme.background},7),{Size=temp1(500,21),Position=const6.background.Position+temp1(0,4),Color=ctx.theme.accent,Visible=metaRef});
-        const6.title=const6:draw((metaRef2[2][metaRef2[1]]),{Size=16,Position=const6.background.Position+temp1(5,5),Color=ctx.theme.text,Text=const1,Visible=metaRef},"text");
-        const6.inline=const6:draw((metaRef5[2][metaRef5[1]]),{Size=const7+temp1(-18.0,-33.0),Position=const6.outline.Position+temp1(10,25),Color=ctx.theme.outline,Visible=metaRef},"outline");
-        const6.tab1=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(95,35),Position=const6.inline.Position+temp1(1,3),Color=ctx.theme.hidden,Visible=metaRef},'hidden');
-        const6.tab2=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(95,35),Position=const6.tab1.Position+temp1(96,0),Color=ctx.theme.hidden,Visible=metaRef},"hidden");
-        const6.tab3=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(96,35),Position=const6.tab2.Position+temp1(96,0),Color=ctx.theme.hidden,Visible=metaRef},'hidden');
-        const6.tab4=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(95,35),Position=const6.tab3.Position+temp1(97,0),Color=ctx.theme.hidden,Visible=metaRef},'hidden');
-        const6.tab5=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(95,35),Position=const6.tab4.Position+temp1(96,0),Color=ctx.theme.hidden,Visible=metaRef},'hidden');
-        const6.tabbackground=temp4(const6:gradient({ctx.theme.lightbackground,ctx.theme.background},14),{Visible=metaRef});
-        const6.inlightoutline=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(480,4),Position=const6.inline.Position+temp1(1,1),Color=ctx.theme.outline,Visible=metaRef},'outline');
-        const6.inlight=temp4(const6:gradient({ctx.theme.accent:Lerp(Color3.new(1,1,1),0.20),ctx.theme.accent,temp5(ctx.theme.accent,0.4)},3),{Size=temp1(480,3),Position=const6.inlightoutline.Position,Color=ctx.theme.accent,Visible=metaRef});
-        const6.sectionbg=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(480,527),Position=const6.inlight.Position+temp1(0,38),Color=ctx.theme.background,Visible=metaRef},'background');
-        const6.sectionIndexes={};
-        const6.tabs={};
-        const6.keybinds={};
-        const6.UpdateTheme=temp3;
-        const6.GetValue=temp6;
-        const6.SetValue=f;
-        const6.CreateTab=temp13;
-        local const1=const6["tab"..tostring(const6.tabIndex)];
-        const1.Color=ctx.theme.background;
-        const1.Size=const1.Size+temp1(0,1);
-        const6.tabbackground.Position=const1.Position;
-        const6.tabbackground.Size=const1.Size;
-        const6.CreateKeyList=j;
-        temp2(ctx.menus,const6);
-        return const6;
+        targetRef6.tabIndex=targetRef4 and math.clamp(targetRef4,1,5)or 1;
+        targetRef6.outline=targetRef6:draw((metaRef5[2][metaRef5[1]]),{Size=targetRef7+temp1(2,2),Position=targetRef3-targetRef7*0.5-temp1(1,1),Color=ctx.theme.outline,Visible=metaRef},'outline');
+        targetRef6.background=targetRef6:draw((metaRef5[2][metaRef5[1]]),{Size=targetRef7,Position=targetRef3-targetRef7*0.5,Color=ctx.theme.background,Visible=metaRef},"background");
+        targetRef6.outline2=targetRef6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(502,4),Position=targetRef6.outline.Position,Color=ctx.theme.outline,Visible=metaRef},'outline');
+        targetRef6.highlightoutline=targetRef6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(500,4),Position=targetRef6.background.Position,Color=ctx.theme.outline,Visible=metaRef},'outline');
+        targetRef6.highlight=temp4(targetRef6:gradient({ctx.theme.accent:Lerp(Color3.new(1,1,1),0.1),ctx.theme.accent,temp5(ctx.theme.accent,0.4)},3),{Size=temp1(500,3),Position=targetRef6.background.Position,Color=ctx.theme.accent,Visible=metaRef});
+        targetRef6.titlebackground=temp4(targetRef6:gradient({ctx.theme.lightbackground,ctx.theme.background},7),{Size=temp1(500,21),Position=targetRef6.background.Position+temp1(0,4),Color=ctx.theme.accent,Visible=metaRef});
+        targetRef6.title=targetRef6:draw((metaRef2[2][metaRef2[1]]),{Size=16,Position=targetRef6.background.Position+temp1(5,5),Color=ctx.theme.text,Text=targetRef,Visible=metaRef},"text");
+        targetRef6.inline=targetRef6:draw((metaRef5[2][metaRef5[1]]),{Size=targetRef7+temp1(-18.0,-33.0),Position=targetRef6.outline.Position+temp1(10,25),Color=ctx.theme.outline,Visible=metaRef},"outline");
+        targetRef6.tab1=targetRef6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(95,35),Position=targetRef6.inline.Position+temp1(1,3),Color=ctx.theme.hidden,Visible=metaRef},'hidden');
+        targetRef6.tab2=targetRef6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(95,35),Position=targetRef6.tab1.Position+temp1(96,0),Color=ctx.theme.hidden,Visible=metaRef},"hidden");
+        targetRef6.tab3=targetRef6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(96,35),Position=targetRef6.tab2.Position+temp1(96,0),Color=ctx.theme.hidden,Visible=metaRef},'hidden');
+        targetRef6.tab4=targetRef6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(95,35),Position=targetRef6.tab3.Position+temp1(97,0),Color=ctx.theme.hidden,Visible=metaRef},'hidden');
+        targetRef6.tab5=targetRef6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(95,35),Position=targetRef6.tab4.Position+temp1(96,0),Color=ctx.theme.hidden,Visible=metaRef},'hidden');
+        targetRef6.tabbackground=temp4(targetRef6:gradient({ctx.theme.lightbackground,ctx.theme.background},14),{Visible=metaRef});
+        targetRef6.inlightoutline=targetRef6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(480,4),Position=targetRef6.inline.Position+temp1(1,1),Color=ctx.theme.outline,Visible=metaRef},'outline');
+        targetRef6.inlight=temp4(targetRef6:gradient({ctx.theme.accent:Lerp(Color3.new(1,1,1),0.20),ctx.theme.accent,temp5(ctx.theme.accent,0.4)},3),{Size=temp1(480,3),Position=targetRef6.inlightoutline.Position,Color=ctx.theme.accent,Visible=metaRef});
+        targetRef6.sectionbg=targetRef6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(480,527),Position=targetRef6.inlight.Position+temp1(0,38),Color=ctx.theme.background,Visible=metaRef},'background');
+        targetRef6.sectionIndexes={};
+        targetRef6.tabs={};
+        targetRef6.keybinds={};
+        targetRef6.UpdateTheme=temp3;
+        targetRef6.GetValue=temp6;
+        targetRef6.SetValue=f;
+        targetRef6.CreateTab=temp13;
+        local targetRef=targetRef6["tab"..tostring(targetRef6.tabIndex)];
+        targetRef.Color=ctx.theme.background;
+        targetRef.Size=targetRef.Size+temp1(0,1);
+        targetRef6.tabbackground.Position=targetRef.Position;
+        targetRef6.tabbackground.Size=targetRef.Size;
+        targetRef6.CreateKeyList=j;
+        temp2(ctx.menus,targetRef6);
+        return targetRef6;
     end;
-    local function const3(ctx,const1)
-        local metaRef,const4=ctx.metaRef2,ctx.temp6;
-        local ctx,metaRef5=const1.metaRef2,const1.temp6;
-        return metaRef>=0 and metaRef<=ctx and const4>=0 and const4<=metaRef5;
+    local function targetRef3(ctx,targetRef)
+        local metaRef,targetRef4=ctx.metaRef2,ctx.temp6;
+        local ctx,metaRef5=targetRef.metaRef2,targetRef.temp6;
+        return metaRef>=0 and metaRef<=ctx and targetRef4>=0 and targetRef4<=metaRef5;
     end;
-    local function temp3(ctx,const1)
-        return const3(ctx-const1.Position,const1.Size);
+    local function temp3(ctx,targetRef)
+        return targetRef3(ctx-targetRef.Position,targetRef.Size);
     end;
     local function temp6(ctx)
-        local const1={};
+        local targetRef={};
         for ctx,ctx in ctx.elements do
             if ctx.type=="toggle"then
-                temp2(const1,ctx.buttonoutline);
-                temp2(const1,ctx.button);
-                temp2(const1,ctx.text);
+                temp2(targetRef,ctx.buttonoutline);
+                temp2(targetRef,ctx.button);
+                temp2(targetRef,ctx.text);
                 if ctx.keybind then
-                    temp2(const1,ctx.keybind.buttonoutline);
-                    temp2(const1,ctx.keybind.button);
-                    temp2(const1,ctx.keybind.text);
+                    temp2(targetRef,ctx.keybind.buttonoutline);
+                    temp2(targetRef,ctx.keybind.button);
+                    temp2(targetRef,ctx.keybind.text);
                 end;
                 for metaRef=1,#ctx.colors do
-                    local const4=ctx.colors[metaRef];
-                    temp2(const1,const4.buttonoutline);
-                    temp2(const1,const4.buttonbackground);
-                    temp2(const1,const4.button);
+                    local targetRef4=ctx.colors[metaRef];
+                    temp2(targetRef,targetRef4.buttonoutline);
+                    temp2(targetRef,targetRef4.buttonbackground);
+                    temp2(targetRef,targetRef4.button);
                 end;elseif ctx.type=='slider'then
-                temp2(const1,ctx.buttonoutline);
-                temp2(const1,ctx.button);
-                temp2(const1,ctx.highlight);
-                temp2(const1,ctx.text);
-                temp2(const1,ctx.valuetext);elseif ctx.type=="dropdown"then
-                temp2(const1,ctx.buttonoutline);
-                temp2(const1,ctx.button);
-                temp2(const1,ctx.text);
-                temp2(const1,ctx.valuetext);
-                temp2(const1,ctx.droptext);elseif ctx.type=='button'then
-                temp2(const1,ctx.buttonoutline);
-                temp2(const1,ctx.button);
-                temp2(const1,ctx.text);elseif ctx.type=='textbox'then
-                temp2(const1,ctx.buttonoutline);
-                temp2(const1,ctx.button);
-                temp2(const1,ctx.text);
-                temp2(const1,ctx.valuetext);
+                temp2(targetRef,ctx.buttonoutline);
+                temp2(targetRef,ctx.button);
+                temp2(targetRef,ctx.highlight);
+                temp2(targetRef,ctx.text);
+                temp2(targetRef,ctx.valuetext);elseif ctx.type=="dropdown"then
+                temp2(targetRef,ctx.buttonoutline);
+                temp2(targetRef,ctx.button);
+                temp2(targetRef,ctx.text);
+                temp2(targetRef,ctx.valuetext);
+                temp2(targetRef,ctx.droptext);elseif ctx.type=='button'then
+                temp2(targetRef,ctx.buttonoutline);
+                temp2(targetRef,ctx.button);
+                temp2(targetRef,ctx.text);elseif ctx.type=='textbox'then
+                temp2(targetRef,ctx.buttonoutline);
+                temp2(targetRef,ctx.button);
+                temp2(targetRef,ctx.text);
+                temp2(targetRef,ctx.valuetext);
             end;
         end;
-        return const1;
+        return targetRef;
     end;
     local function f(ctx)
-        local const1={};
+        local targetRef={};
         for ctx,ctx in ctx.mainSections do
             if ctx.type=='playerlist'then
-                temp2(const1,ctx.outline);
-                temp2(const1,ctx.highlightoutline);
-                temp2(const1,ctx.highlight);
-                temp2(const1,ctx.buttons);
-                temp2(const1,ctx.buttonoutline);
-                temp2(const1,ctx.button);
-                temp2(const1,ctx.buttonbackground);
-                temp2(const1,ctx.text);
-                temp2(const1,ctx.background);
-                temp2(const1,ctx.playerBoxOutline);
-                temp2(const1,ctx.playerBoxBackground);
-                temp2(const1,ctx.playerPFPOutline);
-                temp2(const1,ctx.playerPFP);
-                temp2(const1,ctx.statusbuttonoutline);
-                temp2(const1,ctx.statusbutton);
-                temp2(const1,ctx.votekickbuttonoutline);
-                temp2(const1,ctx.votekickbutton);
-                temp2(const1,ctx.spectatebuttonoutline);
-                temp2(const1,ctx.spectatebutton);
-                temp2(const1,ctx.nametext);
-                temp2(const1,ctx.teamtext);
-                temp2(const1,ctx.statuslabeltext);
-                temp2(const1,ctx.playertext);
-                temp2(const1,ctx.playerstatustext);
-                temp2(const1,ctx.statustext);
-                temp2(const1,ctx.droptext);
-                temp2(const1,ctx.votekicktext);
-                temp2(const1,ctx.spectatetext);
-                temp2(const1,ctx.carrot);
-                temp2(const1,ctx.tinyv);
+                temp2(targetRef,ctx.outline);
+                temp2(targetRef,ctx.highlightoutline);
+                temp2(targetRef,ctx.highlight);
+                temp2(targetRef,ctx.buttons);
+                temp2(targetRef,ctx.buttonoutline);
+                temp2(targetRef,ctx.button);
+                temp2(targetRef,ctx.buttonbackground);
+                temp2(targetRef,ctx.text);
+                temp2(targetRef,ctx.background);
+                temp2(targetRef,ctx.playerBoxOutline);
+                temp2(targetRef,ctx.playerBoxBackground);
+                temp2(targetRef,ctx.playerPFPOutline);
+                temp2(targetRef,ctx.playerPFP);
+                temp2(targetRef,ctx.statusbuttonoutline);
+                temp2(targetRef,ctx.statusbutton);
+                temp2(targetRef,ctx.votekickbuttonoutline);
+                temp2(targetRef,ctx.votekickbutton);
+                temp2(targetRef,ctx.spectatebuttonoutline);
+                temp2(targetRef,ctx.spectatebutton);
+                temp2(targetRef,ctx.nametext);
+                temp2(targetRef,ctx.teamtext);
+                temp2(targetRef,ctx.statuslabeltext);
+                temp2(targetRef,ctx.playertext);
+                temp2(targetRef,ctx.playerstatustext);
+                temp2(targetRef,ctx.statustext);
+                temp2(targetRef,ctx.droptext);
+                temp2(targetRef,ctx.votekicktext);
+                temp2(targetRef,ctx.spectatetext);
+                temp2(targetRef,ctx.carrot);
+                temp2(targetRef,ctx.tinyv);
                 for ctx,ctx in ctx.playerdrawings do
                     if ctx.sectionline then
-                        temp2(const1,ctx.sectionline);
+                        temp2(targetRef,ctx.sectionline);
                     end;
-                    temp2(const1,ctx.teamline);
-                    temp2(const1,ctx.statusline);
-                    temp2(const1,ctx.name);
-                    temp2(const1,ctx.team);
-                    temp2(const1,ctx.status);
+                    temp2(targetRef,ctx.teamline);
+                    temp2(targetRef,ctx.statusline);
+                    temp2(targetRef,ctx.name);
+                    temp2(targetRef,ctx.team);
+                    temp2(targetRef,ctx.status);
                 end;
             else
-                temp2(const1,ctx.outline);
-                temp2(const1,ctx.highlightoutline);
-                temp2(const1,ctx.buttons);
-                temp2(const1,ctx.highlight);
-                temp2(const1,ctx.background);
-                for metaRef,const4 in ctx.sections do
-                    temp2(const1,const4.buttonoutline);
-                    temp2(const1,const4.buttonbackground);
-                    temp2(const1,const4.button);
-                    temp2(const1,const4.text);
+                temp2(targetRef,ctx.outline);
+                temp2(targetRef,ctx.highlightoutline);
+                temp2(targetRef,ctx.buttons);
+                temp2(targetRef,ctx.highlight);
+                temp2(targetRef,ctx.background);
+                for metaRef,targetRef4 in ctx.sections do
+                    temp2(targetRef,targetRef4.buttonoutline);
+                    temp2(targetRef,targetRef4.buttonbackground);
+                    temp2(targetRef,targetRef4.button);
+                    temp2(targetRef,targetRef4.text);
                     if metaRef==ctx.sectionIndex then
-                        for ctx,ctx in temp6(const4)do
-                            temp2(const1,ctx);
+                        for ctx,ctx in temp6(targetRef4)do
+                            temp2(targetRef,ctx);
                         end;
                     end;
                 end;
             end;
         end;
-        return const1;
+        return targetRef;
     end;
     local temp13,T,temp11,temp12,j,c,l,w;
     local temp14=0.125;
@@ -1628,43 +1628,43 @@ local function spawnTask()
     local temp16="QWERTYUIOPASDFGHJKLZXCVBNM";
     local temp17={Backquote='~',One='!',Two='@',Three="#",Four='$',Five="%",Six='^',Seven='&',Eight='*',Nine="(",Zero=')',Minus="_",Equals='+',LeftBracket='{',RightBracket=']',BackSlash='|',Semicolon=':',Quote="\"",Comma="<",Period='>',Slash="?"};
     local temp18={Space=' ',QuotedDouble="\34",Hash='#',Dollar='$',Percent="%",Ampersand='&',Quote='\'',LeftParenthesis='(',RightParenthesis=")",Asterisk='*',Plus="+",Comma=',',Minus="-",Period='.',Slash='/',Zero="0",One='1',Two="2",Three='3',Four='4',Five="5",Six='6',Seven="7",Eight="8",Nine="9",Colon=':',Semicolon=";",LessThan="<",Equals='=',GreaterThan='>',Question='?',At="@",LeftBracket="[",BackSlash='\92',RightBracket=']',Caret="^",Underscore='_',Backquote="`",LeftCurly='{',Pipe="|",RightCurly="}",Tilde="~"};
-    table.insert(const7,const8.InputBegan:Connect(function(ctx)
+    table.insert(targetRef7,targetRef8.InputBegan:Connect(function(ctx)
         if ctx.KeyCode~=Enum.KeyCode.Unknown then
-            local const1=ctx.KeyCode.Name;
+            local targetRef=ctx.KeyCode.Name;
             if c then
                 local ctx=c.valuetext.Text;
-                if const1=='Backspace'or const1=="Delete"then
-                    ctx=string.sub(ctx,1,string.len(ctx)-1);elseif const1=="Return"or const1=='Escape'then
+                if targetRef=='Backspace'or targetRef=="Delete"then
+                    ctx=string.sub(ctx,1,string.len(ctx)-1);elseif targetRef=="Return"or targetRef=='Escape'then
                     c:SetValue(ctx);
                     c=false;
                     return;
                 else
-                    local metaRef=not const8:IsKeyDown(Enum.KeyCode.LeftShift)and not const8:IsKeyDown(Enum.KeyCode.RightShift);
-                    if string.find(temp16,const1)then
+                    local metaRef=not targetRef8:IsKeyDown(Enum.KeyCode.LeftShift)and not targetRef8:IsKeyDown(Enum.KeyCode.RightShift);
+                    if string.find(temp16,targetRef)then
                         if metaRef then
-                            const1=string.lower(const1);
+                            targetRef=string.lower(targetRef);
                         end;
-                        ctx=ctx..const1;elseif not metaRef and temp17[const1]then
-                        ctx=ctx..temp17[const1];elseif temp18[const1]then
-                        ctx=ctx..temp18[const1];
+                        ctx=ctx..targetRef;elseif not metaRef and temp17[targetRef]then
+                        ctx=ctx..temp17[targetRef];elseif temp18[targetRef]then
+                        ctx=ctx..temp18[targetRef];
                     end;
                 end;
                 c.valuetext.Text=ctx;
                 return;
             end;
             if l then
-                if const1=="Escape"then
+                if targetRef=="Escape"then
                     l:SetValue();
                     l=false;
                 else
-                    l:SetValue(const1);
+                    l:SetValue(targetRef);
                     l=false;
                 end;
                 return;
             end;
-            for ctx,ctx in const6[2][const6[1]].menus do
+            for ctx,ctx in targetRef6[2][targetRef6[1]].menus do
                 for metaRef,metaRef in ctx.keybinds do
-                    if const1==metaRef[1]then
+                    if targetRef==metaRef[1]then
                         metaRef[2].toggle:SetValue(not metaRef[2].toggle.value);
                         if ctx.keys and ctx.keys.updateList then
                             ctx.keys.updateList();
@@ -1672,17 +1672,17 @@ local function spawnTask()
                     end;
                 end;
             end;
-            local const1=os.clock();
-            if ctx.KeyCode==Enum.KeyCode[const6[2][const6[1]].toggleKeybind]and const1-e>temp14*2 and not T and not temp11 and not temp12 and not w then
-                const6[2][const6[1]].open=not const6[2][const6[1]].open;
-                e=const1;
-                for ctx,ctx in const6[2][const6[1]].menus do
-                    local const1=(const6[2][const6[1]].open and 0 or 1);
+            local targetRef=os.clock();
+            if ctx.KeyCode==Enum.KeyCode[targetRef6[2][targetRef6[1]].toggleKeybind]and targetRef-e>temp14*2 and not T and not temp11 and not temp12 and not w then
+                targetRef6[2][targetRef6[1]].open=not targetRef6[2][targetRef6[1]].open;
+                e=targetRef;
+                for ctx,ctx in targetRef6[2][targetRef6[1]].menus do
+                    local targetRef=(targetRef6[2][targetRef6[1]].open and 0 or 1);
                     local metaRef=1/temp15;
-                    local const4=metaRef*(const6[2][const6[1]].open and 1 or-1.0);
+                    local targetRef4=metaRef*(targetRef6[2][targetRef6[1]].open and 1 or-1.0);
                     local metaRef5=metaRef*temp14;
                     local metaRef={ctx.outline,ctx.background,ctx.outline2,ctx.highlightoutline,ctx.highlight,ctx.title,ctx.inline,ctx.tab1,ctx.tab2,ctx.tab3,ctx.tab4,ctx.tab5,ctx.inlightoutline,ctx.inlight,ctx.sectionbg,ctx.titlebackground,ctx.tabbackground};
-                    ctx.open=const6[2][const6[1]].open;
+                    ctx.open=targetRef6[2][targetRef6[1]].open;
                     if ctx.updateCache then
                         ctx.updateCache();
                     end;
@@ -1693,19 +1693,19 @@ local function spawnTask()
                         temp2(metaRef,ctx.title);
                     end;
                     task.spawn(function()
-                        if const6[2][const6[1]].open then
+                        if targetRef6[2][targetRef6[1]].open then
                             for ctx,ctx in metaRef do
                                 ctx.Visible=true;
                             end;
                         end;
                         for ctx=1,temp15 do
-                            const1=const1+const4;
+                            targetRef=targetRef+targetRef4;
                             for ctx,ctx in metaRef do
-                                ctx.Transparency=const1;
+                                ctx.Transparency=targetRef;
                             end;
                             task.wait(metaRef5);
                         end;
-                        if not const6[2][const6[1]].open then
+                        if not targetRef6[2][targetRef6[1]].open then
                             for ctx,ctx in metaRef do
                                 ctx.Visible=false;
                             end;
@@ -1715,12 +1715,12 @@ local function spawnTask()
             end;
         end;
     end));
-    table.insert(const7,const8.InputChanged:Connect(function(ctx)
+    table.insert(targetRef7,targetRef8.InputChanged:Connect(function(ctx)
         if ctx.UserInputType==Enum.UserInputType.MouseWheel then
-            for const1,const1 in temp10 do
-                if const1.playerBoxBackground.Visible and temp3(const8:GetMouseLocation(),const1.playerBoxBackground)then
-                    const1.scrollcount=math.max(math.min(const1.scrollcount+(ctx.Position.Z>0 and 1 or-1.0),0),-#const1.playerdata+9);
-                    const1.updatelist();
+            for targetRef,targetRef in temp10 do
+                if targetRef.playerBoxBackground.Visible and temp3(targetRef8:GetMouseLocation(),targetRef.playerBoxBackground)then
+                    targetRef.scrollcount=math.max(math.min(targetRef.scrollcount+(ctx.Position.Z>0 and 1 or-1.0),0),-#targetRef.playerdata+9);
+                    targetRef.updatelist();
                 end;
             end;
         end;
@@ -1728,17 +1728,17 @@ local function spawnTask()
     local temp2=60;
     local temp10=1/temp2;
     local temp2=false;
-    table.insert(const7,const4.RenderStepped:Connect(function(const4)
-        local const4=const8:IsMouseButtonPressed(Enum.UserInputType.MouseButton1);
-        local const7=const4 and not temp2;
-        temp2=const4;
-        if const6[2][const6[1]].open then
+    table.insert(targetRef7,targetRef4.RenderStepped:Connect(function(targetRef4)
+        local targetRef4=targetRef8:IsMouseButtonPressed(Enum.UserInputType.MouseButton1);
+        local targetRef7=targetRef4 and not temp2;
+        temp2=targetRef4;
+        if targetRef6[2][targetRef6[1]].open then
             if temp11 then
-                if const4 then
-                    local ctx=const8:GetMouseLocation().metaRef2-temp11.button.Position.metaRef2;
-                    local const1=math.clamp(ctx,0,211)/211;
+                if targetRef4 then
+                    local ctx=targetRef8:GetMouseLocation().metaRef2-temp11.button.Position.metaRef2;
+                    local targetRef=math.clamp(ctx,0,211)/211;
                     local ctx=temp11.max-temp11.min;
-                    local metaRef=math.floor(ctx*const1/temp11.step+0.5);
+                    local metaRef=math.floor(ctx*targetRef/temp11.step+0.5);
                     temp11:SetValue(temp11.min+metaRef*temp11.step);
                     return;
                 else
@@ -1746,40 +1746,40 @@ local function spawnTask()
                 end;
             end;
             if temp12 then
-                if const7 then
-                    local ctx=const8:GetMouseLocation();
-                    local const1=temp12.value;
+                if targetRef7 then
+                    local ctx=targetRef8:GetMouseLocation();
+                    local targetRef=temp12.value;
                     for metaRef,metaRef in temp12.optionDrawings do
                         if temp3(ctx,metaRef.button)then
-                            const1=metaRef.valuetext.Text;
+                            targetRef=metaRef.valuetext.Text;
                         end;
                         for ctx,ctx in metaRef do
                             ctx:Remove();
                         end;
                     end;
-                    temp12:SetValue(const1);
+                    temp12:SetValue(targetRef);
                     temp12.optionDrawings=nil;
                     temp12=false;
                 end;
                 return;
             end;
             if j then
-                if const7 then
-                    local ctx=const8:GetMouseLocation();
-                    local const1;
+                if targetRef7 then
+                    local ctx=targetRef8:GetMouseLocation();
+                    local targetRef;
                     for metaRef,metaRef in j.buttons do
                         if temp3(ctx,metaRef.button)then
-                            const1=metaRef.status;
+                            targetRef=metaRef.status;
                             break;
                         end;
                     end;
                     for ctx,ctx in j.drawCache do
                         ctx:Remove();
                     end;
-                    if const1 then
+                    if targetRef then
                         local ctx=j.list.selected;
-                        j.list.playerstatus[ctx]=const1;
-                        j.list.status(ctx,const1);
+                        j.list.playerstatus[ctx]=targetRef;
+                        j.list.status(ctx,targetRef);
                         j.list.updatelist();
                     end;
                     j=nil;
@@ -1787,112 +1787,112 @@ local function spawnTask()
                 return;
             end;
             if c then
-                if const7 then
+                if targetRef7 then
                     c:SetValue(c.valuetext.Text);
                     c=false;
                 end;
                 return;
             end;
             if l then
-                if const7 then
+                if targetRef7 then
                     l:SetValue();
                     l=false;
                 end;
                 return;
             end;
             if w then
-                local ctx=const8:GetMouseLocation();
-                local const1=w.picker;
-                if const7 then
-                    if temp3(ctx,const1.outline)then
+                local ctx=targetRef8:GetMouseLocation();
+                local targetRef=w.picker;
+                if targetRef7 then
+                    if temp3(ctx,targetRef.outline)then
                         local metaRef=os.clock();
-                        if ctx.temp6<const1.outline.Position.temp6+18 then
-                            const1.dragging={ctx,metaRef};elseif temp3(ctx,const1.hsvOutline)then
-                            const1.clicked={"hsv",metaRef,Vector2.zero};elseif temp3(ctx,const1.hue)then
-                            const1.clicked={'hue',metaRef,Vector2.zero};elseif temp3(ctx,const1.valuebar)then
-                            const1.clicked={"val",metaRef,Vector2.zero};elseif const3(ctx-(const1.background.Position+temp1(193,135)),temp1(80,80))then
-                            for ctx,ctx in const1.drawCache do
+                        if ctx.temp6<targetRef.outline.Position.temp6+18 then
+                            targetRef.dragging={ctx,metaRef};elseif temp3(ctx,targetRef.hsvOutline)then
+                            targetRef.clicked={"hsv",metaRef,Vector2.zero};elseif temp3(ctx,targetRef.hue)then
+                            targetRef.clicked={'hue',metaRef,Vector2.zero};elseif temp3(ctx,targetRef.valuebar)then
+                            targetRef.clicked={"val",metaRef,Vector2.zero};elseif targetRef3(ctx-(targetRef.background.Position+temp1(193,135)),temp1(80,80))then
+                            for ctx,ctx in targetRef.drawCache do
                                 ctx:Remove();
                             end;
-                            w:SetValue(Color3.fromHSV(table.unpack(const1.current)));
+                            w:SetValue(Color3.fromHSV(table.unpack(targetRef.current)));
                             w.picker=nil;
                             w=nil;
                         end;
                     else
-                        for ctx,ctx in const1.drawCache do
+                        for ctx,ctx in targetRef.drawCache do
                             ctx:Remove();
                         end;
                         w:SetValue(w.value);
                         w.picker=nil;
                         w=nil;
-                    end;elseif const4 then
+                    end;elseif targetRef4 then
                     local metaRef=os.clock();
-                    if const1.dragging then
-                        local const4,metaRef5=table.unpack(const1.dragging);
+                    if targetRef.dragging then
+                        local targetRef4,metaRef5=table.unpack(targetRef.dragging);
                         if metaRef>metaRef5+temp10 then
-                            local metaRef5=ctx-const4;
+                            local metaRef5=ctx-targetRef4;
                             if metaRef5.Magnitude>0 then
-                                for ctx,ctx in const1.drawCache do
+                                for ctx,ctx in targetRef.drawCache do
                                     ctx.Position=ctx.Position+metaRef5;
                                 end;
-                                const1.dragging={ctx,metaRef};
+                                targetRef.dragging={ctx,metaRef};
                             end;
                         end;
                     end;
-                    if const1.clicked then
-                        local const4,metaRef5,const6=table.unpack(const1.clicked);
-                        if metaRef>metaRef5+temp10 and(ctx-const6).Magnitude>0 then
-                            if const4=='hsv'then
-                                local metaRef=const1.hsvOutline.Position+temp1(1,1);
-                                local const4=ctx-metaRef;
-                                local ctx,metaRef5=math.clamp(const4.metaRef2,0,166),math.clamp(const4.temp6,0,166);
-                                local const4=ctx/166;
-                                local const6=1-metaRef5/166;
-                                const1.newColor.Color=Color3.fromHSV(const1.current[1],const4,const6);
-                                const1.current[2]=const4;
-                                const1.current[3]=const6;
-                                const1.hsvButtonOutline.Position=metaRef+temp1(ctx-3,metaRef5-3);
-                                const1.hsvButton.Position=metaRef+temp1(ctx-2,metaRef5-2);
-                                const1.valueButtonOutline.Position=temp1(const1.valuebar.Position.metaRef2+166-metaRef5-3,const1.valueButtonOutline.Position.temp6);
-                                const1.valueButton.Position=const1.valueButtonOutline.Position+temp1(1,1);elseif const4=='val'then
-                                local metaRef=math.clamp(ctx.metaRef2-const1.valuebar.Position.metaRef2,0,166);
+                    if targetRef.clicked then
+                        local targetRef4,metaRef5,targetRef6=table.unpack(targetRef.clicked);
+                        if metaRef>metaRef5+temp10 and(ctx-targetRef6).Magnitude>0 then
+                            if targetRef4=='hsv'then
+                                local metaRef=targetRef.hsvOutline.Position+temp1(1,1);
+                                local targetRef4=ctx-metaRef;
+                                local ctx,metaRef5=math.clamp(targetRef4.metaRef2,0,166),math.clamp(targetRef4.temp6,0,166);
+                                local targetRef4=ctx/166;
+                                local targetRef6=1-metaRef5/166;
+                                targetRef.newColor.Color=Color3.fromHSV(targetRef.current[1],targetRef4,targetRef6);
+                                targetRef.current[2]=targetRef4;
+                                targetRef.current[3]=targetRef6;
+                                targetRef.hsvButtonOutline.Position=metaRef+temp1(ctx-3,metaRef5-3);
+                                targetRef.hsvButton.Position=metaRef+temp1(ctx-2,metaRef5-2);
+                                targetRef.valueButtonOutline.Position=temp1(targetRef.valuebar.Position.metaRef2+166-metaRef5-3,targetRef.valueButtonOutline.Position.temp6);
+                                targetRef.valueButton.Position=targetRef.valueButtonOutline.Position+temp1(1,1);elseif targetRef4=='val'then
+                                local metaRef=math.clamp(ctx.metaRef2-targetRef.valuebar.Position.metaRef2,0,166);
                                 local ctx=metaRef/166;
-                                const1.newColor.Color=Color3.fromHSV(const1.current[1],const1.current[2],ctx);
-                                const1.current[3]=ctx;
-                                const1.valueButtonOutline.Position=temp1(const1.valuebar.Position.metaRef2+metaRef-3,const1.valueButtonOutline.Position.temp6);
-                                const1.valueButton.Position=const1.valueButtonOutline.Position+temp1(1,1);
-                                const1.hsvButtonOutline.Position=temp1(const1.hsvButtonOutline.Position.metaRef2,const1.hsvOutline.Position.temp6+166-metaRef-2);
-                                const1.hsvButton.Position=const1.hsvButtonOutline.Position+temp1(1,1);elseif const4=="hue"then
-                                local const4=math.clamp(ctx.temp6-const1.hue.Position.temp6,0,166);
-                                local ctx=(166-const4)/166;
-                                const1.newColor.Color=Color3.fromHSV(ctx,const1.current[2],const1.current[3]);
-                                const1.current[1]=ctx;
-                                const1.hueButtonOutline.Position=temp1(const1.hueButtonOutline.Position.metaRef2,const1.hue.Position.temp6+const4-3);
-                                const1.hueButton.Position=const1.hueButtonOutline.Position+temp1(1,1);
-                                const1.clicked[2]=metaRef;
-                                const1.hueSquare.Color=Color3.fromHSV(ctx,1,1);
+                                targetRef.newColor.Color=Color3.fromHSV(targetRef.current[1],targetRef.current[2],ctx);
+                                targetRef.current[3]=ctx;
+                                targetRef.valueButtonOutline.Position=temp1(targetRef.valuebar.Position.metaRef2+metaRef-3,targetRef.valueButtonOutline.Position.temp6);
+                                targetRef.valueButton.Position=targetRef.valueButtonOutline.Position+temp1(1,1);
+                                targetRef.hsvButtonOutline.Position=temp1(targetRef.hsvButtonOutline.Position.metaRef2,targetRef.hsvOutline.Position.temp6+166-metaRef-2);
+                                targetRef.hsvButton.Position=targetRef.hsvButtonOutline.Position+temp1(1,1);elseif targetRef4=="hue"then
+                                local targetRef4=math.clamp(ctx.temp6-targetRef.hue.Position.temp6,0,166);
+                                local ctx=(166-targetRef4)/166;
+                                targetRef.newColor.Color=Color3.fromHSV(ctx,targetRef.current[2],targetRef.current[3]);
+                                targetRef.current[1]=ctx;
+                                targetRef.hueButtonOutline.Position=temp1(targetRef.hueButtonOutline.Position.metaRef2,targetRef.hue.Position.temp6+targetRef4-3);
+                                targetRef.hueButton.Position=targetRef.hueButtonOutline.Position+temp1(1,1);
+                                targetRef.clicked[2]=metaRef;
+                                targetRef.hueSquare.Color=Color3.fromHSV(ctx,1,1);
                             end;
                         end;
-                    end;elseif const1.dragging then
-                    const1.dragging=false;elseif const1.clicked then
-                    const1.clicked=false;
+                    end;elseif targetRef.dragging then
+                    targetRef.dragging=false;elseif targetRef.clicked then
+                    targetRef.clicked=false;
                 end;
                 return;
             end;
-            for temp2,temp2 in const6[2][const6[1]].menus do
+            for temp2,temp2 in targetRef6[2][targetRef6[1]].menus do
                 if temp2.open then
-                    local temp10=const8:GetMouseLocation();
-                    local const8=temp3(temp10,temp2.outline);
-                    local temp14=const8 and temp3(temp10,temp2.inline);
-                    if const7 and not T and const8 and not temp14 then
+                    local temp10=targetRef8:GetMouseLocation();
+                    local targetRef8=temp3(temp10,temp2.outline);
+                    local temp14=targetRef8 and temp3(temp10,temp2.inline);
+                    if targetRef7 and not T and targetRef8 and not temp14 then
                         T=true;
                         temp13=temp10;
                     end;
-                    if T and const4 then
+                    if T and targetRef4 then
                         local ctx=temp10-temp13;
                         if ctx.Magnitude>0 then
-                            for const1,const1 in temp2.drawCache do
-                                const1.Position=const1.Position+ctx;
+                            for targetRef,targetRef in temp2.drawCache do
+                                targetRef.Position=targetRef.Position+ctx;
                             end;
                             temp13=temp10;
                         end;
@@ -1900,23 +1900,23 @@ local function spawnTask()
                         T=false;
                     end;
                     if temp14 then
-                        local const4=temp2.sectionbg.Position;
-                        if temp10.temp6<const4.temp6 then
-                            if const7 then
-                                local ctx=math.clamp(math.ceil((temp10.metaRef2-const4.metaRef2)/96),1,5);
-                                local const1=temp2.tabs[temp2.tabIndex];
+                        local targetRef4=temp2.sectionbg.Position;
+                        if temp10.temp6<targetRef4.temp6 then
+                            if targetRef7 then
+                                local ctx=math.clamp(math.ceil((temp10.metaRef2-targetRef4.metaRef2)/96),1,5);
+                                local targetRef=temp2.tabs[temp2.tabIndex];
                                 local metaRef=temp2.tabs[ctx];
-                                const1.title.Color=const6[2][const6[1]].theme.hiddenText;
-                                metaRef.title.Color=const6[2][const6[1]].theme.text;
-                                local const4=temp2['tab'..tostring(temp2.tabIndex)];
+                                targetRef.title.Color=targetRef6[2][targetRef6[1]].theme.hiddenText;
+                                metaRef.title.Color=targetRef6[2][targetRef6[1]].theme.text;
+                                local targetRef4=temp2['tab'..tostring(temp2.tabIndex)];
                                 local metaRef5=temp2['tab'..tostring(ctx)];
-                                const4.Size=const4.Size-temp1(0,1);
+                                targetRef4.Size=targetRef4.Size-temp1(0,1);
                                 metaRef5.Size=metaRef5.Size+temp1(0,1);
-                                const4.Color=const6[2][const6[1]].theme.hidden;
-                                metaRef5.Color=const6[2][const6[1]].theme.background;
+                                targetRef4.Color=targetRef6[2][targetRef6[1]].theme.hidden;
+                                metaRef5.Color=targetRef6[2][targetRef6[1]].theme.background;
                                 temp2.tabbackground.Position=metaRef5.Position;
                                 temp2.tabbackground.Size=metaRef5.Size;
-                                for ctx,ctx in f(const1)do
+                                for ctx,ctx in f(targetRef)do
                                     ctx.Visible=false;
                                 end;
                                 for ctx,ctx in f(metaRef)do
@@ -1928,71 +1928,71 @@ local function spawnTask()
                                 end;
                             end;
                         else
-                            for const4,const4 in temp2.tabs[temp2.tabIndex].mainSections do
-                                if const4.type=='playerlist'then
-                                    if const7 and temp3(temp10,const4.outline)then
-                                        if temp3(temp10,const4.playerBoxBackground)then
-                                            local ctx=math.min(math.ceil((temp10.temp6-const4.playerBoxBackground.Position.temp6)/23),9);
-                                            local const1=const4.playerdata[ctx-const4.scrollcount];
-                                            if const1 and const1~=temp9 then
-                                                const4.selected=const1;
-                                                const4.playerPFP.Data=temp8:GetUserThumbnailAsync(const1.UserId,Enum.ThumbnailType.HeadShot,Enum.ThumbnailSize.Size420x420)or metaRef;
-                                                const4.playertext.Text=const1.Name;
+                            for targetRef4,targetRef4 in temp2.tabs[temp2.tabIndex].mainSections do
+                                if targetRef4.type=='playerlist'then
+                                    if targetRef7 and temp3(temp10,targetRef4.outline)then
+                                        if temp3(temp10,targetRef4.playerBoxBackground)then
+                                            local ctx=math.min(math.ceil((temp10.temp6-targetRef4.playerBoxBackground.Position.temp6)/23),9);
+                                            local targetRef=targetRef4.playerdata[ctx-targetRef4.scrollcount];
+                                            if targetRef and targetRef~=temp9 then
+                                                targetRef4.selected=targetRef;
+                                                targetRef4.playerPFP.Data=temp8:GetUserThumbnailAsync(targetRef.UserId,Enum.ThumbnailType.HeadShot,Enum.ThumbnailSize.Size420x420)or metaRef;
+                                                targetRef4.playertext.Text=targetRef.Name;
                                             end;
                                         end;
-                                        if const4.selected then
-                                            if temp3(temp10,const4.votekickbuttonoutline)then
-                                                const4.votekick(const4.selected);
+                                        if targetRef4.selected then
+                                            if temp3(temp10,targetRef4.votekickbuttonoutline)then
+                                                targetRef4.votekick(targetRef4.selected);
                                             end;
-                                            if temp3(temp10,const4.spectatebuttonoutline)then
-                                                const4.votekick(const4.selected);
+                                            if temp3(temp10,targetRef4.spectatebuttonoutline)then
+                                                targetRef4.votekick(targetRef4.selected);
                                             end;
-                                            local ctx=const4.statusbuttonoutline;
+                                            local ctx=targetRef4.statusbuttonoutline;
                                             if temp3(temp10,ctx)then
-                                                j={list=const4,buttons={},drawCache={},draw=temp7};
-                                                for const1=1,#const4.statuslist+1 do
-                                                    local metaRef=const1==1 and"None"or const4.statuslist[const1-1];
-                                                    local const4={};
-                                                    const4.status=metaRef;
-                                                    const4.outline=j:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(149,20),Position=ctx.Position+temp1(0,19*const1),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4},"outline");
-                                                    const4.button=j:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(147,18),Position=const4.outline.Position+temp1(1,1),Color=const6[2][const6[1]].theme.background,Visible=true,ZIndex=4},"outline");
-                                                    const4.text=j:draw((metaRef2[2][metaRef2[1]]),{Position=const4.button.Position+temp1(4,1),Size=14,Color=const6[2][const6[1]].theme.text,Text=metaRef,Visible=true,ZIndex=4},"text");
-                                                    j.buttons[const1]=const4;
+                                                j={list=targetRef4,buttons={},drawCache={},draw=temp7};
+                                                for targetRef=1,#targetRef4.statuslist+1 do
+                                                    local metaRef=targetRef==1 and"None"or targetRef4.statuslist[targetRef-1];
+                                                    local targetRef4={};
+                                                    targetRef4.status=metaRef;
+                                                    targetRef4.outline=j:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(149,20),Position=ctx.Position+temp1(0,19*targetRef),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=true,ZIndex=4},"outline");
+                                                    targetRef4.button=j:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(147,18),Position=targetRef4.outline.Position+temp1(1,1),Color=targetRef6[2][targetRef6[1]].theme.background,Visible=true,ZIndex=4},"outline");
+                                                    targetRef4.text=j:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef4.button.Position+temp1(4,1),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text=metaRef,Visible=true,ZIndex=4},"text");
+                                                    j.buttons[targetRef]=targetRef4;
                                                 end;
                                             end;
                                         end;
-                                    end;elseif temp3(temp10,const4.outline)then
-                                    if temp10.temp6<const4.background.Position.temp6 then
-                                        if const7 then
-                                            for ctx,const1 in const4.sections do
-                                                if temp3(temp10,const1.button)then
-                                                    local metaRef=const4.sections[const4.sectionIndex];
-                                                    metaRef.text.Color=const6[2][const6[1]].theme.hiddenText;
-                                                    const1.text.Color=const6[2][const6[1]].theme.text;
+                                    end;elseif temp3(temp10,targetRef4.outline)then
+                                    if temp10.temp6<targetRef4.background.Position.temp6 then
+                                        if targetRef7 then
+                                            for ctx,targetRef in targetRef4.sections do
+                                                if temp3(temp10,targetRef.button)then
+                                                    local metaRef=targetRef4.sections[targetRef4.sectionIndex];
+                                                    metaRef.text.Color=targetRef6[2][targetRef6[1]].theme.hiddenText;
+                                                    targetRef.text.Color=targetRef6[2][targetRef6[1]].theme.text;
                                                     metaRef.button.Size=metaRef.button.Size-temp1(0,1);
-                                                    const1.button.Size=const1.button.Size+temp1(0,1);
-                                                    metaRef.button.Color=const6[2][const6[1]].theme.hidden;
-                                                    const1.button.Color=const6[2][const6[1]].theme.background;
-                                                    const4.buttonbackground.Position=const1.button.Position;
-                                                    const4.buttonbackground.Size=const1.button.Size;
+                                                    targetRef.button.Size=targetRef.button.Size+temp1(0,1);
+                                                    metaRef.button.Color=targetRef6[2][targetRef6[1]].theme.hidden;
+                                                    targetRef.button.Color=targetRef6[2][targetRef6[1]].theme.background;
+                                                    targetRef4.buttonbackground.Position=targetRef.button.Position;
+                                                    targetRef4.buttonbackground.Size=targetRef.button.Size;
                                                     for ctx,ctx in temp6(metaRef)do
                                                         ctx.Visible=false;
                                                     end;
-                                                    for ctx,ctx in temp6(const1)do
+                                                    for ctx,ctx in temp6(targetRef)do
                                                         ctx.Visible=true;
                                                     end;
-                                                    const4.sectionIndex=ctx;
+                                                    targetRef4.sectionIndex=ctx;
                                                 end;
                                             end;
                                         end;
                                     else
-                                        if const7 then
-                                            local metaRef=const4.sections[const4.sectionIndex];
-                                            local const7=temp10-(const4.background.Position+temp1(8,4));
-                                            local const4=0;
-                                            for const8=1,#metaRef.elements do
-                                                local temp6=metaRef.elements[const8];
-                                                if const3(const7-temp1(0,const4),temp1(230,temp6.height))then
+                                        if targetRef7 then
+                                            local metaRef=targetRef4.sections[targetRef4.sectionIndex];
+                                            local targetRef7=temp10-(targetRef4.background.Position+temp1(8,4));
+                                            local targetRef4=0;
+                                            for targetRef8=1,#metaRef.elements do
+                                                local temp6=metaRef.elements[targetRef8];
+                                                if targetRef3(targetRef7-temp1(0,targetRef4),temp1(230,temp6.height))then
                                                     if temp6.type=='toggle'then
                                                         if temp6.keybind and temp3(temp10,temp6.keybind.buttonoutline)then
                                                             temp6.keybind:SetValue();
@@ -2002,47 +2002,47 @@ local function spawnTask()
                                                         end;
                                                         for metaRef,metaRef in temp6.colors do
                                                             if temp3(temp10,metaRef.buttonoutline)then
-                                                                local const4={drawCache={},draw=temp7,gradient=_};
-                                                                const4.outline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=metaRef.toggle.buttonoutline.Position+temp1(-57.0,-8.0),Size=temp1(275,217),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                const4.background=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.outline.Position+temp1(1,1),Size=temp1(273,215),Color=const6[2][const6[1]].theme.background,Visible=true,ZIndex=4});
-                                                                const4.highlightbackground=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.outline.Position+temp1(1,1),Size=temp1(273,4),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                const4.highlight=temp4(const4:gradient({const6[2][const6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),const6[2][const6[1]].theme.accent,temp5(const6[2][const6[1]].theme.accent,0.4)},3),{Position=const4.highlightbackground.Position,Size=temp1(273,3),Visible=true,ZIndex=4});
-                                                                const4.titlebackground=temp4(const4:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},6),{Size=temp1(273,17),Position=const4.background.Position+temp1(0,4),Visible=true,ZIndex=4});
-                                                                const4.title=const4:draw((metaRef2[2][metaRef2[1]]),{Position=const4.background.Position+temp1(3,3),Size=14,Color=const6[2][const6[1]].theme.text,Text=metaRef.name,Visible=true,ZIndex=4});
-                                                                const4.hsvOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.background.Position+temp1(7,19),Size=temp1(168.0,168),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                const4.hueOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.hsvOutline.Position+temp1(7+const4.hsvOutline.Size.metaRef2,0),Size=temp1(12,168),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                const4.hue=const4:draw("Image",{Position=const4.hsvOutline.Position+temp1(8+const4.hsvOutline.Size.metaRef2,1),Size=temp1(10,166),Data=ctx,Visible=true,ZIndex=4});
-                                                                const4.valueOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.background.Position+temp1(7,195),Size=temp1(168.0,12),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                const4.valuebar=const4:draw('Image',{Position=const4.background.Position+temp1(8,196),Size=temp1(166.0,10),Data=const1,Visible=true,ZIndex=4});
-                                                                const4.newtext=const4:draw((metaRef2[2][metaRef2[1]]),{Position=const4.hueOutline.Position+temp1(19,-2.0),Size=14,Color=const6[2][const6[1]].theme.text,Text='New Color',Visible=true,ZIndex=4});
-                                                                const4.newOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.newtext.Position+temp1(0,17),Size=temp1(65,35),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                const4.newColor=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.newtext.Position+temp1(1,18),Size=temp1(63,33),Color=metaRef.value,Visible=true,ZIndex=4});
-                                                                const4.oldtext=const4:draw((metaRef2[2][metaRef2[1]]),{Position=const4.hueOutline.Position+temp1(19,52),Size=14,Color=const6[2][const6[1]].theme.text,Text="Old Color",Visible=true,ZIndex=4});
-                                                                const4.oldOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.oldtext.Position+temp1(0,17),Size=temp1(65,35),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                const4.oldColor=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.oldtext.Position+temp1(1,18),Size=temp1(63,33),Color=metaRef.value,Visible=true,ZIndex=4});
-                                                                const4.applytext=const4:draw((metaRef2[2][metaRef2[1]]),{Position=const4.hueOutline.Position+temp1(27,175),Size=14,Color=const6[2][const6[1]].theme.text,Text='[  Apply  ]',Visible=true,ZIndex=4});
-                                                                const4.colordrawings={};
-                                                                local ctx,const1,const7=metaRef.value:ToHSV();
-                                                                const4.current={ctx,const1,const7};
-                                                                local const8=const4.hsvOutline.Position+temp1(1,1);
-                                                                const4.hueSquare=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.hsvOutline.Position+temp1(1,1),Size=temp1(166,166),Color=Color3.fromHSV(ctx,1,1),Visible=true,ZIndex=4});
-                                                                const4.satSquare=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.hsvOutline.Position+temp1(1,1),Size=temp1(166,166),Color=Color3.fromHSV(0,0,1),Visible=true,ZIndex=4});
-                                                                const4.valSquare=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.hsvOutline.Position+temp1(1,1),Size=temp1(166,166),Color=Color3.fromHSV(0,1,0),Visible=true,ZIndex=4});
+                                                                local targetRef4={drawCache={},draw=temp7,gradient=_};
+                                                                targetRef4.outline=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=metaRef.toggle.buttonoutline.Position+temp1(-57.0,-8.0),Size=temp1(275,217),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                targetRef4.background=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.outline.Position+temp1(1,1),Size=temp1(273,215),Color=targetRef6[2][targetRef6[1]].theme.background,Visible=true,ZIndex=4});
+                                                                targetRef4.highlightbackground=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.outline.Position+temp1(1,1),Size=temp1(273,4),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                targetRef4.highlight=temp4(targetRef4:gradient({targetRef6[2][targetRef6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),targetRef6[2][targetRef6[1]].theme.accent,temp5(targetRef6[2][targetRef6[1]].theme.accent,0.4)},3),{Position=targetRef4.highlightbackground.Position,Size=temp1(273,3),Visible=true,ZIndex=4});
+                                                                targetRef4.titlebackground=temp4(targetRef4:gradient({targetRef6[2][targetRef6[1]].theme.lightbackground,targetRef6[2][targetRef6[1]].theme.background},6),{Size=temp1(273,17),Position=targetRef4.background.Position+temp1(0,4),Visible=true,ZIndex=4});
+                                                                targetRef4.title=targetRef4:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef4.background.Position+temp1(3,3),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text=metaRef.name,Visible=true,ZIndex=4});
+                                                                targetRef4.hsvOutline=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.background.Position+temp1(7,19),Size=temp1(168.0,168),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                targetRef4.hueOutline=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.hsvOutline.Position+temp1(7+targetRef4.hsvOutline.Size.metaRef2,0),Size=temp1(12,168),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                targetRef4.hue=targetRef4:draw("Image",{Position=targetRef4.hsvOutline.Position+temp1(8+targetRef4.hsvOutline.Size.metaRef2,1),Size=temp1(10,166),Data=ctx,Visible=true,ZIndex=4});
+                                                                targetRef4.valueOutline=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.background.Position+temp1(7,195),Size=temp1(168.0,12),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                targetRef4.valuebar=targetRef4:draw('Image',{Position=targetRef4.background.Position+temp1(8,196),Size=temp1(166.0,10),Data=targetRef,Visible=true,ZIndex=4});
+                                                                targetRef4.newtext=targetRef4:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef4.hueOutline.Position+temp1(19,-2.0),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text='New Color',Visible=true,ZIndex=4});
+                                                                targetRef4.newOutline=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.newtext.Position+temp1(0,17),Size=temp1(65,35),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                targetRef4.newColor=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.newtext.Position+temp1(1,18),Size=temp1(63,33),Color=metaRef.value,Visible=true,ZIndex=4});
+                                                                targetRef4.oldtext=targetRef4:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef4.hueOutline.Position+temp1(19,52),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text="Old Color",Visible=true,ZIndex=4});
+                                                                targetRef4.oldOutline=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.oldtext.Position+temp1(0,17),Size=temp1(65,35),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                targetRef4.oldColor=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.oldtext.Position+temp1(1,18),Size=temp1(63,33),Color=metaRef.value,Visible=true,ZIndex=4});
+                                                                targetRef4.applytext=targetRef4:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef4.hueOutline.Position+temp1(27,175),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text='[  Apply  ]',Visible=true,ZIndex=4});
+                                                                targetRef4.colordrawings={};
+                                                                local ctx,targetRef,targetRef7=metaRef.value:ToHSV();
+                                                                targetRef4.current={ctx,targetRef,targetRef7};
+                                                                local targetRef8=targetRef4.hsvOutline.Position+temp1(1,1);
+                                                                targetRef4.hueSquare=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.hsvOutline.Position+temp1(1,1),Size=temp1(166,166),Color=Color3.fromHSV(ctx,1,1),Visible=true,ZIndex=4});
+                                                                targetRef4.satSquare=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.hsvOutline.Position+temp1(1,1),Size=temp1(166,166),Color=Color3.fromHSV(0,0,1),Visible=true,ZIndex=4});
+                                                                targetRef4.valSquare=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.hsvOutline.Position+temp1(1,1),Size=temp1(166,166),Color=Color3.fromHSV(0,1,0),Visible=true,ZIndex=4});
                                                                 for ctx=1,2 do
-                                                                    local const1=ctx==1 and"satSquare"or"valSquare";
-                                                                    local const1=Instance.new("UIGradient",const4[ctx==1 and'satSquare'or"valSquare"]._data.drawings.box);
-                                                                    const1.Transparency=NumberSequence.new(0,1);
+                                                                    local targetRef=ctx==1 and"satSquare"or"valSquare";
+                                                                    local targetRef=Instance.new("UIGradient",targetRef4[ctx==1 and'satSquare'or"valSquare"]._data.drawings.box);
+                                                                    targetRef.Transparency=NumberSequence.new(0,1);
                                                                     if ctx==2 then
-                                                                        const1.Rotation=270;
+                                                                        targetRef.Rotation=270;
                                                                     end;
                                                                 end;
-                                                                const4.hsvButtonOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const8+temp1(const1*164,(1-const7)*164),Size=temp1(5,5),Filled=false,Thickness=1,Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                const4.hsvButton=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.hsvButtonOutline.Position+temp1(1,1),Size=temp1(3,3),Filled=false,Thickness=1,Color=Color3.new(1,1,1),Visible=true,ZIndex=4});
-                                                                const4.hueButtonOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.hue.Position+temp1(-3.0,(1-ctx)*163),Size=temp1(16,5),Filled=false,Thickness=1,Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                const4.hueButton=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.hueButtonOutline.Position+temp1(1,1),Size=temp1(14,3),Filled=false,Thickness=1,Color=Color3.new(1,1,1),Visible=true,ZIndex=4});
-                                                                const4.valueButtonOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.valuebar.Position+temp1(const7*163,-3.0),Size=temp1(5,16),Filled=false,Thickness=1,Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                const4.valueButton=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.valueButtonOutline.Position+temp1(1,1),Size=temp1(3,14),Filled=false,Thickness=1,Color=Color3.new(1,1,1),Visible=true,ZIndex=4});
-                                                                metaRef.picker=const4;
+                                                                targetRef4.hsvButtonOutline=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef8+temp1(targetRef*166-2,(1-targetRef7)*166-2),Size=temp1(5,5),Filled=false,Thickness=1,Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                targetRef4.hsvButton=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.hsvButtonOutline.Position+temp1(1,1),Size=temp1(3,3),Filled=false,Thickness=1,Color=Color3.new(1,1,1),Visible=true,ZIndex=4});
+                                                                targetRef4.hueButtonOutline=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.hue.Position+temp1(-3.0,(1-ctx)*166-3),Size=temp1(16,5),Filled=false,Thickness=1,Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                targetRef4.hueButton=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.hueButtonOutline.Position+temp1(1,1),Size=temp1(14,3),Filled=false,Thickness=1,Color=Color3.new(1,1,1),Visible=true,ZIndex=4});
+                                                                targetRef4.valueButtonOutline=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.valuebar.Position+temp1(targetRef7*166-3,-3.0),Size=temp1(5,16),Filled=false,Thickness=1,Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                targetRef4.valueButton=targetRef4:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef4.valueButtonOutline.Position+temp1(1,1),Size=temp1(3,14),Filled=false,Thickness=1,Color=Color3.new(1,1,1),Visible=true,ZIndex=4});
+                                                                metaRef.picker=targetRef4;
                                                                 w=metaRef;
                                                                 return;
                                                             end;
@@ -2052,11 +2052,11 @@ local function spawnTask()
                                                         temp12=temp6;
                                                         temp6.optionDrawings={};
                                                         for ctx=1,#temp6.options do
-                                                            local const1={};
-                                                            const1.outline=temp2:draw((metaRef5[2][metaRef5[1]]),{Position=temp6.buttonoutline.Position+temp1(0,ctx*17),Size=temp1(213,18),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4},"outline");
-                                                            const1.button=temp2:draw((metaRef5[2][metaRef5[1]]),{Position=const1.outline.Position+temp1(1,1),Size=temp1(211,16),Color=const6[2][const6[1]].theme.background,Visible=true,ZIndex=4},"background");
-                                                            const1.valuetext=temp2:draw((metaRef2[2][metaRef2[1]]),{Position=const1.button.Position+temp1(6,0),Size=14,Color=const6[2][const6[1]].theme.text,Text=temp6.options[ctx],Visible=true,ZIndex=4},"text");
-                                                            temp6.optionDrawings[ctx]=const1;
+                                                            local targetRef={};
+                                                            targetRef.outline=temp2:draw((metaRef5[2][metaRef5[1]]),{Position=temp6.buttonoutline.Position+temp1(0,ctx*17),Size=temp1(213,18),Color=targetRef6[2][targetRef6[1]].theme.outline,Visible=true,ZIndex=4},"outline");
+                                                            targetRef.button=temp2:draw((metaRef5[2][metaRef5[1]]),{Position=targetRef.outline.Position+temp1(1,1),Size=temp1(211,16),Color=targetRef6[2][targetRef6[1]].theme.background,Visible=true,ZIndex=4},"background");
+                                                            targetRef.valuetext=temp2:draw((metaRef2[2][metaRef2[1]]),{Position=targetRef.button.Position+temp1(6,0),Size=14,Color=targetRef6[2][targetRef6[1]].theme.text,Text=temp6.options[ctx],Visible=true,ZIndex=4},"text");
+                                                            temp6.optionDrawings[ctx]=targetRef;
                                                         end;elseif temp6.type=="button"then
                                                         if temp6.callback then
                                                             temp6.callback();
@@ -2065,7 +2065,7 @@ local function spawnTask()
                                                         temp6.valuetext.Text="";
                                                     end;
                                                 end;
-                                                const4=const4+temp6.height;
+                                                targetRef4=targetRef4+temp6.height;
                                             end;
                                         end;
                                     end;
@@ -2079,39 +2079,39 @@ local function spawnTask()
     end));end;
     do
     local ctx={};
-    function const8.new(const1,metaRef,const4,metaRef5,const6)
+    function targetRef8.new(targetRef,metaRef,targetRef4,metaRef5,targetRef6)
         metaRef=metaRef or{};
-        local const8={};
-        local metaRef2={model=const1,parts=const8,properties=metaRef,ignore=const6,hide=(type(const4)=="table"and const4)};
-        local const4=const1:GetDescendants();
-        table.insert(const4,const1);
+        local targetRef8={};
+        local metaRef2={model=targetRef,parts=targetRef8,properties=metaRef,ignore=targetRef6,hide=(type(targetRef4)=="table"and targetRef4)};
+        local targetRef4=targetRef:GetDescendants();
+        table.insert(targetRef4,targetRef);
         table.insert(ctx,metaRef2);
-        local function const6()
+        local function targetRef6()
             table.remove(ctx,table.find(ctx,metaRef2));
         end;
         local function ctx(ctx)
             if ctx:IsA("BasePart")then
-                table.insert(const8,ctx);elseif metaRef5 and(ctx.ClassName=='Decal'or ctx.ClassName=="Texture")then
+                table.insert(targetRef8,ctx);elseif metaRef5 and(ctx.ClassName=='Decal'or ctx.ClassName=="Texture")then
                 ctx:Destroy();
             end;
         end;
-        for const1,const1 in const4 do
-            ctx(const1);
+        for targetRef,targetRef in targetRef4 do
+            ctx(targetRef);
         end;
-        table.insert(const7,const1.DescendantAdded:Connect(ctx));
-        return metaRef,const6;
+        table.insert(targetRef7,targetRef.DescendantAdded:Connect(ctx));
+        return metaRef,targetRef6;
     end;
-    table.insert(const7,game:GetService("RunService").RenderStepped:Connect(function()
+    table.insert(targetRef7,game:GetService("RunService").RenderStepped:Connect(function()
         for ctx,ctx in ctx do
             if ctx.model:IsDescendantOf(workspace)then
-                for const1,const1 in ctx.parts do
-                    if ctx.hide and table.find(ctx.hide,const1)then
-                        const1.Transparency=1;elseif const1.Transparency<1 or ctx.ignore then
+                for targetRef,targetRef in ctx.parts do
+                    if ctx.hide and table.find(ctx.hide,targetRef)then
+                        targetRef.Transparency=1;elseif targetRef.Transparency<1 or ctx.ignore then
                         for ctx,metaRef in ctx.properties do
-                            if ctx=="Color"and const1:IsA("SpecialMesh")then
-                                const1.VertexColor=Vector3.new(metaRef.metaRef*1.2,metaRef.G*1.2,metaRef.const7*1.2);
+                            if ctx=="Color"and targetRef:IsA("SpecialMesh")then
+                                targetRef.VertexColor=Vector3.new(metaRef.metaRef*1.2,metaRef.G*1.2,metaRef.targetRef7*1.2);
                             end;
-                            const1[ctx]=metaRef;
+                            targetRef[ctx]=metaRef;
                         end;
                     end;
                 end;
@@ -2119,6 +2119,7 @@ local function spawnTask()
         end;
     end));end;
 end
+
 local function healthHook()
     local ctx=game:GetService('HttpService');
     if not isfolder(const0)then
@@ -2511,29 +2512,31 @@ local function healthHook()
         end;
     end;
 end
+
 local function programFunction3(...)
-    const0(...);
-    if const1[2][const1[1]]:GetValue('Third Person',const2[2][const2[1]])then
-        local ctx=const3.getActiveWeaponController();
-        if ctx and(const1[2][const1[1]]:GetValue("Third Person","Show Character While Aiming")or not ctx:getActiveWeapon()._aiming)then
-            local ctx=Vector3.new(const1[2][const1[1]]:GetValue('Third Person','Camera Offset X'),const1[2][const1[1]]:GetValue("Third Person","Camera Offset Y"),const1[2][const1[1]]:GetValue('Third Person','Camera Offset Z'));
-            local const2=false;
-            if const1[2][const1[1]]:GetValue('Third Person','Camera Offset Always Visible')then
-                local const1=targetRef.CFrame.Position;
-                local const0=targetRef.CFrame*ctx;
-                local const3=const0-const1;
-                local const0,k=const5(const1,const3);
-                if const0 then
-                    targetRef.CFrame=targetRef.CFrame*CFrame.new(ctx*((k-const1).Magnitude/ctx.Magnitude)*0.99);
-                    const2=true;
+    targetRef0(...);
+    if targetRef[2][targetRef[1]]:GetValue('Third Person',targetRef2[2][targetRef2[1]])then
+        local ctx=targetRef3.getActiveWeaponController();
+        if ctx and(targetRef[2][targetRef[1]]:GetValue("Third Person","Show Character While Aiming")or not ctx:getActiveWeapon()._aiming)then
+            local ctx=Vector3.new(targetRef[2][targetRef[1]]:GetValue('Third Person','Camera Offset X'),targetRef[2][targetRef[1]]:GetValue("Third Person","Camera Offset Y"),targetRef[2][targetRef[1]]:GetValue('Third Person','Camera Offset Z'));
+            local targetRef2=false;
+            if targetRef[2][targetRef[1]]:GetValue('Third Person','Camera Offset Always Visible')then
+                local targetRef=targetRef4.CFrame.Position;
+                local targetRef0=targetRef4.CFrame*ctx;
+                local targetRef3=targetRef0-targetRef;
+                local targetRef0,k=targetRef5(targetRef,targetRef3);
+                if targetRef0 then
+                    targetRef4.CFrame=targetRef4.CFrame*CFrame.new(ctx*((k-targetRef).Magnitude/ctx.Magnitude)*0.99);
+                    targetRef2=true;
                 end;
             end;
-            if not const2 then
-                targetRef.CFrame=targetRef.CFrame*CFrame.new(ctx);
+            if not targetRef2 then
+                targetRef4.CFrame=targetRef4.CFrame*CFrame.new(ctx);
             end;
         end;
     end;
 end
+
 local function programFunction4(ctx,var1)
     if const0[2][const0[1]]or const1[2][const1[1]]:GetValue("Gun Mods",'No Camera Sway')then
         const2(ctx,0);
@@ -2542,15 +2545,18 @@ local function programFunction4(ctx,var1)
     end;
     return const2(ctx,temp1);
 end
+
 local function programFunction5(ctx)
     local temp1=const0.getEntry(ctx);
     local ctx=temp1:isAlive()and temp1:getThirdPersonObject();
     return ctx and ctx:getCharacterModel(),ctx and ctx:getRootPart();
 end
+
 local function programFunction6(ctx,var1)
     local temp1=const0.getEntry(ctx);
     return temp1:getHealth(),100;
 end
+
 local function programFunction7(ctx)
     local temp1=const0.getEntry(ctx);
     local ctx=temp1:getWeaponObject();
@@ -2559,104 +2565,105 @@ local function programFunction7(ctx)
     end;
     return"Unknown";
 end
-local function programFunction8(ctx)
-    local temp1=const0.getCharacterObject();
-    local const0=temp1 and temp1:getRealRootPart();
+
+local function findFirstChild(ctx)
+    local temp1=targetRef0.getCharacterObject();
+    local targetRef0=temp1 and temp1:getRealRootPart();
     local temp2=os.clock();
-    local temp3=const1.getActiveWeaponController();
-    local const1=temp3 and temp3:getActiveWeapon();
-    local temp4=const1 and const1._aiming;
-    if temp2>const2[2][const2[1]]+1 then
-        const3[2][const3[1]]=math.random(1,100);
-        const4[2][const4[1]]=math.random(1,100);
-        const2[2][const2[1]]=temp2;
+    local temp3=targetRef1.getActiveWeaponController();
+    local targetRef1=temp3 and temp3:getActiveWeapon();
+    local temp4=targetRef1 and targetRef1._aiming;
+    if temp2>targetRef2[2][targetRef2[1]]+1 then
+        targetRef3[2][targetRef3[1]]=math.random(1,100);
+        targetRef4[2][targetRef4[1]]=math.random(1,100);
+        targetRef2[2][targetRef2[1]]=temp2;
     end;
     if temp3 then
         local ctx={};
-        local const30=(hidden or const1._blackScoped or const5[2][const5[1]]:GetValue("Third Person",const6[2][const6[1]])and const5[2][const5[1]]:GetValue("Third Person","Show Character")and(const5[2][const5[1]]:GetValue('Third Person',"Show Character While Aiming")or not temp4))and 1 or 0;
-        for const7,const7 in next,const7[2][const7[1]]do
-            if const7.Parent~=nil then
-                const7.Transparency=const30;
-                table.insert(ctx,const7);
+        local targetRef30=(hidden or targetRef1._blackScoped or targetRef5[2][targetRef5[1]]:GetValue("Third Person",targetRef6[2][targetRef6[1]])and targetRef5[2][targetRef5[1]]:GetValue("Third Person","Show Character")and(targetRef5[2][targetRef5[1]]:GetValue('Third Person',"Show Character While Aiming")or not temp4))and 1 or 0;
+        for targetRef,targetRef in next,targetRef[2][targetRef[1]]do
+            if targetRef.Parent~=nil then
+                targetRef.Transparency=targetRef30;
+                table.insert(ctx,targetRef);
             end;
         end;
-        const7[2][const7[1]]=ctx;
+        targetRef[2][targetRef[1]]=ctx;
     end;
-    const8.operateOnAllEntries(function(ctx,const7)
-        if ctx.Team~=const9.Team then
-            local const30=const7._thirdPersonObject and const7._thirdPersonObject._characterHash;
-            const10.position[ctx]=const10.position[ctx]or{};
-            if const30 then
-                table.insert(const10.position[ctx],1,const30.Head.Position);
-                table.remove(const10.position[ctx],16);
+    targetRef8.operateOnAllEntries(function(ctx,targetRef)
+        if ctx.Team~=targetRef9.Team then
+            local targetRef30=targetRef._thirdPersonObject and targetRef._thirdPersonObject._characterHash;
+            targetRef10.position[ctx]=targetRef10.position[ctx]or{};
+            if targetRef30 then
+                table.insert(targetRef10.position[ctx],1,targetRef30.Head.Position);
+                table.remove(targetRef10.position[ctx],16);
             end;
         end;
     end);
-    table.insert(const10.time,1,temp2);
-    table.remove(const10.time,16);
-    if const5[2][const5[1]]:GetValue("Third Person",const6[2][const6[1]])and const5[2][const5[1]]:GetValue("Third Person",'Show Character')then
-        const11[2][const11[1]]=const11[2][const11[1]]+ctx;
-        if const0 then
-            local ctx=const0.Position;
-            const12[2][const12[1]]=const12[2][const12[1]]or ctx;
-            local const7=(ctx-const12[2][const12[1]])/const11[2][const11[1]];
-            const11[2][const11[1]]=0;
-            if const13[2][const13[1]]or const14[2][const14[1]]then
-                if const14[2][const14[1]]then
-                    local ctx=const15.getPlayerData().settings.classdata;
-                    const16[2][const16[1]]:spawn(nil,ctx[ctx.curclass]);
-                    const13[2][const13[1]]=const16[2][const16[1]]._thirdPersonObject;
-                    if const5[2][const5[1]]:GetValue("More Chams",'Third Person Character Chams')then
+    table.insert(targetRef10.time,1,temp2);
+    table.remove(targetRef10.time,16);
+    if targetRef5[2][targetRef5[1]]:GetValue("Third Person",targetRef6[2][targetRef6[1]])and targetRef5[2][targetRef5[1]]:GetValue("Third Person",'Show Character')then
+        targetRef11[2][targetRef11[1]]=targetRef11[2][targetRef11[1]]+ctx;
+        if targetRef0 then
+            local ctx=targetRef0.Position;
+            targetRef12[2][targetRef12[1]]=targetRef12[2][targetRef12[1]]or ctx;
+            local targetRef=(ctx-targetRef12[2][targetRef12[1]])/targetRef11[2][targetRef11[1]];
+            targetRef11[2][targetRef11[1]]=0;
+            if targetRef13[2][targetRef13[1]]or targetRef14[2][targetRef14[1]]then
+                if targetRef14[2][targetRef14[1]]then
+                    local ctx=targetRef15.getPlayerData().settings.classdata;
+                    targetRef16[2][targetRef16[1]]:spawn(nil,ctx[ctx.curclass]);
+                    targetRef13[2][targetRef13[1]]=targetRef16[2][targetRef16[1]]._thirdPersonObject;
+                    if targetRef5[2][targetRef5[1]]:GetValue("More Chams",'Third Person Character Chams')then
                         task.delay(0.15,function()
-                            local ctx,ctx=const17.new(const13[2][const13[1]]._character,{Transparency=const5[2][const5[1]]:GetValue('More Chams','Character Transparency')*0.01,Material=Enum.Material[const5[2][const5[1]]:GetValue('More Chams','Character Material')],Color=const5[2][const5[1]]:GetValue('More Chams',"Character Color")},false,true,false);
-                            const18[2][const18[1]]=ctx;
+                            local ctx,ctx=targetRef17.new(targetRef13[2][targetRef13[1]]._character,{Transparency=targetRef5[2][targetRef5[1]]:GetValue('More Chams','Character Transparency')*0.01,Material=Enum.Material[targetRef5[2][targetRef5[1]]:GetValue('More Chams','Character Material')],Color=targetRef5[2][targetRef5[1]]:GetValue('More Chams',"Character Color")},false,true,false);
+                            targetRef18[2][targetRef18[1]]=ctx;
                         end);
                     end;
-                    if const5[2][const5[1]]:GetValue('Anti Aim',const6[2][const6[1]])and const5[2][const5[1]]:GetValue("Anti Aim",'Force Stance')and const5[2][const5[1]]:GetValue("Third Person","Apply Anti Aim To Character")and const13[2][const13[1]]then
-                        const13[2][const13[1]]:setStance(string.lower(const5[2][const5[1]]:GetValue('Anti Aim','Set Stance')));
+                    if targetRef5[2][targetRef5[1]]:GetValue('Anti Aim',targetRef6[2][targetRef6[1]])and targetRef5[2][targetRef5[1]]:GetValue("Anti Aim",'Force Stance')and targetRef5[2][targetRef5[1]]:GetValue("Third Person","Apply Anti Aim To Character")and targetRef13[2][targetRef13[1]]then
+                        targetRef13[2][targetRef13[1]]:setStance(string.lower(targetRef5[2][targetRef5[1]]:GetValue('Anti Aim','Set Stance')));
                     end;
                 end;
-                local const30=const19:getActiveCamera():getAngles();
-                if const5[2][const5[1]]:GetValue('Anti Aim',const6[2][const6[1]])and const5[2][const5[1]]:GetValue('Third Person',"Apply Anti Aim To Character")then
-                    const30=const20(const30);
+                local targetRef30=targetRef19:getActiveCamera():getAngles();
+                if targetRef5[2][targetRef5[1]]:GetValue('Anti Aim',targetRef6[2][targetRef6[1]])and targetRef5[2][targetRef5[1]]:GetValue('Third Person',"Apply Anti Aim To Character")then
+                    targetRef30=targetRef20(targetRef30);
                 end;
-                local const11=tick();
-                const16[2][const16[1]]._smoothReplication:receive(temp2,const11,{temp1=const11,position=ctx,velocity=const7,angles=const30,breakcount=0},false);
-                const16[2][const16[1]]._updaterecieved=true;
-                const16[2][const16[1]]._receivedPosition=ctx;
-                const16[2][const16[1]]._receivedFrameTime=const21.getTime();
-                const16[2][const16[1]]._lastPacketTime=temp2;
-                const16[2][const16[1]]:step(3,true);
-                const22[2][const22[1]]=temp2;
-                const14[2][const14[1]]=false;
-                if not const5[2][const5[1]]:GetValue("Third Person",'Show Character While Aiming')and temp3 and temp4 then
-                    const23(const13[2][const13[1]],false);
+                local targetRef11=tick();
+                targetRef16[2][targetRef16[1]]._smoothReplication:receive(temp2,targetRef11,{temp1=targetRef11,position=ctx,velocity=targetRef,angles=targetRef30,breakcount=0},false);
+                targetRef16[2][targetRef16[1]]._updaterecieved=true;
+                targetRef16[2][targetRef16[1]]._receivedPosition=ctx;
+                targetRef16[2][targetRef16[1]]._receivedFrameTime=targetRef21.getTime();
+                targetRef16[2][targetRef16[1]]._lastPacketTime=temp2;
+                targetRef16[2][targetRef16[1]]:step(3,true);
+                targetRef22[2][targetRef22[1]]=temp2;
+                targetRef14[2][targetRef14[1]]=false;
+                if not targetRef5[2][targetRef5[1]]:GetValue("Third Person",'Show Character While Aiming')and temp3 and temp4 then
+                    targetRef23(targetRef13[2][targetRef13[1]],false);
                 end;
-            end;elseif not const14[2][const14[1]]and const13[2][const13[1]]then
-            const16[2][const16[1]]:despawn();
-            const13[2][const13[1]]:Destroy();
-            const13[2][const13[1]]=nil;
-            const12[2][const12[1]]=nil;
-            if const18[2][const18[1]]then
-                const18[2][const18[1]]();
-                const18[2][const18[1]]=nil;
+            end;elseif not targetRef14[2][targetRef14[1]]and targetRef13[2][targetRef13[1]]then
+            targetRef16[2][targetRef16[1]]:despawn();
+            targetRef13[2][targetRef13[1]]:Destroy();
+            targetRef13[2][targetRef13[1]]=nil;
+            targetRef12[2][targetRef12[1]]=nil;
+            if targetRef18[2][targetRef18[1]]then
+                targetRef18[2][targetRef18[1]]();
+                targetRef18[2][targetRef18[1]]=nil;
             end;
         end;
     end;
-    if const5[2][const5[1]]:GetValue("Anti Aim",const6[2][const6[1]])and const5[2][const5[1]]:GetValue("Anti Aim","Jitter")and const0 and temp2-const24[2][const24[1]]>1/const5[2][const5[1]]:GetValue('Anti Aim',"Jitter Speed")/2 then
-        const25[2][const25[1]]=not const25[2][const25[1]];
-        const26(const21,'aim',const25[2][const25[1]]);
-        const24[2][const24[1]]=temp2;
-        if const5[2][const5[1]]:GetValue('Third Person','Apply Anti Aim To Character')and const13[2][const13[1]]then
-            const13[2][const13[1]]:setAim(const25[2][const25[1]]);
+    if targetRef5[2][targetRef5[1]]:GetValue("Anti Aim",targetRef6[2][targetRef6[1]])and targetRef5[2][targetRef5[1]]:GetValue("Anti Aim","Jitter")and targetRef0 and temp2-targetRef24[2][targetRef24[1]]>1/targetRef5[2][targetRef5[1]]:GetValue('Anti Aim',"Jitter Speed")/2 then
+        targetRef25[2][targetRef25[1]]=not targetRef25[2][targetRef25[1]];
+        targetRef26(targetRef21,'aim',targetRef25[2][targetRef25[1]]);
+        targetRef24[2][targetRef24[1]]=temp2;
+        if targetRef5[2][targetRef5[1]]:GetValue('Third Person','Apply Anti Aim To Character')and targetRef13[2][targetRef13[1]]then
+            targetRef13[2][targetRef13[1]]:setAim(targetRef25[2][targetRef25[1]]);
         end;
     end;
-    if const5[2][const5[1]]:GetValue('Movement',"Bunny Hop")and const0 and(not const5[2][const5[1]]:GetValue('Movement',"Only While Jumping")or const27:IsKeyDown(Enum.KeyCode.Space))then
+    if targetRef5[2][targetRef5[1]]:GetValue('Movement',"Bunny Hop")and targetRef0 and(not targetRef5[2][targetRef5[1]]:GetValue('Movement',"Only While Jumping")or targetRef27:IsKeyDown(Enum.KeyCode.Space))then
         temp1._lastJumpTime=0;
-        temp1:jump(4+(const5[2][const5[1]]:GetValue('Movement','Jump Power')and const5[2][const5[1]]:GetValue('Movement',"Height Addition")or 0));
+        temp1:jump(4+(targetRef5[2][targetRef5[1]]:GetValue('Movement','Jump Power')and targetRef5[2][targetRef5[1]]:GetValue('Movement',"Height Addition")or 0));
     end;
-    if const5[2][const5[1]]:GetValue("Movement",'Noclip')and const0 then
-        local ctx=const28:FindFirstChildOfClass("Model");
+    if targetRef5[2][targetRef5[1]]:GetValue("Movement",'Noclip')and targetRef0 then
+        local ctx=targetRef28:FindFirstChildOfClass("Model");
         if ctx then
             for ctx,ctx in ctx:GetDescendants()do
                 if ctx.ClassName:find("Part")then
@@ -2665,159 +2672,159 @@ local function programFunction8(ctx)
             end;
         end;
     end;
-    if const5[2][const5[1]]:GetValue('Movement',"Fly")and const0 then
-        local ctx=targetRef.CFrame;
-        local const7=Vector3.zero;
-        local const30=ctx.LookVector;
-        local const11=ctx.RightVector;
-        if const27:IsKeyDown(Enum.KeyCode.const28)then
-            const7=const7+const30;
+    if targetRef5[2][targetRef5[1]]:GetValue('Movement',"Fly")and targetRef0 then
+        local ctx=targetRef29.CFrame;
+        local targetRef=Vector3.zero;
+        local targetRef30=ctx.LookVector;
+        local targetRef11=ctx.RightVector;
+        if targetRef27:IsKeyDown(Enum.KeyCode.targetRef28)then
+            targetRef=targetRef+targetRef30;
         end;
-        if const27:IsKeyDown(Enum.KeyCode.const22)then
-            const7=const7-const30;
+        if targetRef27:IsKeyDown(Enum.KeyCode.targetRef22)then
+            targetRef=targetRef-targetRef30;
         end;
-        if const27:IsKeyDown(Enum.KeyCode.const24)then
-            const7=const7+const11;
+        if targetRef27:IsKeyDown(Enum.KeyCode.targetRef24)then
+            targetRef=targetRef+targetRef11;
         end;
-        if const27:IsKeyDown(Enum.KeyCode.const26)then
-            const7=const7-const11;
+        if targetRef27:IsKeyDown(Enum.KeyCode.targetRef26)then
+            targetRef=targetRef-targetRef11;
         end;
-        if const27:IsKeyDown(Enum.KeyCode.Space)then
-            const7=const7+Vector3.yAxis;
+        if targetRef27:IsKeyDown(Enum.KeyCode.Space)then
+            targetRef=targetRef+Vector3.yAxis;
         end;
-        if const27:IsKeyDown(Enum.KeyCode.LeftControl)then
-            const7=const7-Vector3.yAxis;
+        if targetRef27:IsKeyDown(Enum.KeyCode.LeftControl)then
+            targetRef=targetRef-Vector3.yAxis;
         end;
-        if const7==Vector3.zero then
-            const0.Anchored=true;
+        if targetRef==Vector3.zero then
+            targetRef0.Anchored=true;
         else
-            const0.Anchored=false;
-            const0.Velocity=const7.Unit*const5[2][const5[1]]:GetValue("Movement","Fly Speed");
+            targetRef0.Anchored=false;
+            targetRef0.Velocity=targetRef.Unit*targetRef5[2][targetRef5[1]]:GetValue("Movement","Fly Speed");
         end;
     end;
-    if const5[2][const5[1]]:GetValue('Hit Boxes',const6[2][const6[1]])then
-        const8.operateOnAllEntries(function(ctx,const7)
-            if ctx.Team~=const9.Team then
-                local const11=const30:FindFirstChild(ctx.Name);
-                if const7._receivedPosition then
-                    if not const11 then
-                        local const7=const5[2][const5[1]]:GetValue('Hit Boxes','Size');
-                        const11=Instance.new("Part");
-                        const11.Name=ctx.Name;
-                        const11.CanCollide=true;
-                        const11.Shape=Enum.PartType.Ball;
-                        const11.Size=Vector3.new(const7,const7,const7);
-                        const11.Material=Enum.Material[const5[2][const5[1]]:GetValue('Hit Boxes',"Material")];
-                        const11.Transparency=const5[2][const5[1]]:GetValue('Hit Boxes',"Transparency")*0.01;
-                        const11.Color=const5[2][const5[1]]:GetValue("Hit Boxes",'Color');
-                        const11.Parent=const30;
+    if targetRef5[2][targetRef5[1]]:GetValue('Hit Boxes',targetRef6[2][targetRef6[1]])then
+        targetRef8.operateOnAllEntries(function(ctx,targetRef)
+            if ctx.Team~=targetRef9.Team then
+                local targetRef11=targetRef30:FindFirstChild(ctx.Name);
+                if targetRef._receivedPosition then
+                    if not targetRef11 then
+                        local targetRef=targetRef5[2][targetRef5[1]]:GetValue('Hit Boxes','Size');
+                        targetRef11=Instance.new("Part");
+                        targetRef11.Name=ctx.Name;
+                        targetRef11.CanCollide=true;
+                        targetRef11.Shape=Enum.PartType.Ball;
+                        targetRef11.Size=Vector3.new(targetRef,targetRef,targetRef);
+                        targetRef11.Material=Enum.Material[targetRef5[2][targetRef5[1]]:GetValue('Hit Boxes',"Material")];
+                        targetRef11.Transparency=targetRef5[2][targetRef5[1]]:GetValue('Hit Boxes',"Transparency")*0.01;
+                        targetRef11.Color=targetRef5[2][targetRef5[1]]:GetValue("Hit Boxes",'Color');
+                        targetRef11.Parent=targetRef30;
                     end;
-                    const11.Position=const7._receivedPosition;elseif const11 then
-                    const11:Destroy();
+                    targetRef11.Position=targetRef._receivedPosition;elseif targetRef11 then
+                    targetRef11:Destroy();
                 end;
             end;
         end);
     end;
-    if const5[2][const5[1]]:GetValue("Backtracking",const6[2][const6[1]])then
-        local ctx=1/const5[2][const5[1]]:GetValue('Backtracking','Refresh Rate');
-        if temp2>const31[2][const31[1]]+ctx then
-            const8.operateOnAllEntries(function(ctx,const7)
-                local const30=const7._thirdPersonObject;
-                local const7=const30 and const30._character;
-                if ctx.Team~=const9.Team and const7 then
-                    local const11;
-                    if const5[2][const5[1]]:GetValue('Backtracking','Clone Character')then
-                        const11=const7:Clone();
+    if targetRef5[2][targetRef5[1]]:GetValue("Backtracking",targetRef6[2][targetRef6[1]])then
+        local ctx=1/targetRef5[2][targetRef5[1]]:GetValue('Backtracking','Refresh Rate');
+        if temp2>targetRef31[2][targetRef31[1]]+ctx then
+            targetRef8.operateOnAllEntries(function(ctx,targetRef)
+                local targetRef30=targetRef._thirdPersonObject;
+                local targetRef=targetRef30 and targetRef30._character;
+                if ctx.Team~=targetRef9.Team and targetRef then
+                    local targetRef11;
+                    if targetRef5[2][targetRef5[1]]:GetValue('Backtracking','Clone Character')then
+                        targetRef11=targetRef:Clone();
                     else
-                        const11=Instance.new('Model');
+                        targetRef11=Instance.new('Model');
                         local ctx=Instance.new("Part");
-                        ctx.CFrame=const30._root.CFrame;
+                        ctx.CFrame=targetRef30._root.CFrame;
                         ctx.Size=Vector3.new(4,5,1);
                         ctx.CanCollide=false;
                         ctx.Anchored=true;
-                        ctx.Parent=const11;
+                        ctx.Parent=targetRef11;
                     end;
-                    const11.Name=ctx.Name;
-                    local ctx={Material=Enum.Material[const5[2][const5[1]]:GetValue('Backtracking','Character Material')],Transparency=const5[2][const5[1]]:GetValue('Backtracking','Character Transparency')*0.01,Color=const5[2][const5[1]]:GetValue("Backtracking","Character Color"),CanCollide=true};
-                    local const7,const7=const17.new(const11,ctx,false,true,false);
-                    const11.Parent=const32;
-                    task.delay(const5[2][const5[1]]:GetValue('Backtracking','Character Duration'),function()
-                        local const30=(1-ctx.Transparency)/5;
-                        for const7=1,5 do
-                            ctx.Transparency=ctx.Transparency+const30;
+                    targetRef11.Name=ctx.Name;
+                    local ctx={Material=Enum.Material[targetRef5[2][targetRef5[1]]:GetValue('Backtracking','Character Material')],Transparency=targetRef5[2][targetRef5[1]]:GetValue('Backtracking','Character Transparency')*0.01,Color=targetRef5[2][targetRef5[1]]:GetValue("Backtracking","Character Color"),CanCollide=true};
+                    local targetRef,targetRef=targetRef17.new(targetRef11,ctx,false,true,false);
+                    targetRef11.Parent=targetRef32;
+                    task.delay(targetRef5[2][targetRef5[1]]:GetValue('Backtracking','Character Duration'),function()
+                        local targetRef30=(1-ctx.Transparency)/5;
+                        for targetRef=1,5 do
+                            ctx.Transparency=ctx.Transparency+targetRef30;
                             task.wait(0.05);
                         end;
-                        const11:Destroy();
-                        const7();
+                        targetRef11:Destroy();
+                        targetRef();
                     end);
                 end;
             end);
-            const31[2][const31[1]]=temp2;
+            targetRef31[2][targetRef31[1]]=temp2;
         end;
     end;
-    if const5[2][const5[1]]:GetValue("Rage Bot",const6[2][const6[1]])and temp2>const33[2][const33[1]]and _[2][_[1]].hasPinged and not const35.roundLock and not const5[2][const5[1]]:GetValue('Knife Bot','Kill All Enabled')then
-        if const1 and const1._weaponData and _[2][_[1]].lastUpdate and not teleporting then
+    if targetRef5[2][targetRef5[1]]:GetValue("Rage Bot",targetRef6[2][targetRef6[1]])and temp2>targetRef33[2][targetRef33[1]]and _[2][_[1]].hasPinged and not targetRef35.roundLock and not targetRef5[2][targetRef5[1]]:GetValue('Knife Bot','Kill All Enabled')then
+        if targetRef1 and targetRef1._weaponData and _[2][_[1]].lastUpdate and not teleporting then
             local ctx=_[2][_[1]].lastUpdate;
-            local const7=const36(ctx,false,const5[2][const5[1]]:GetValue("Rage Bot",'Only Shoot Target Status'),const5[2][const5[1]]:GetValue("Rage Bot","Whitelist Friendly Status"));
-            local const30=const1._weaponData;
-            local const11=const30.penetrationdepth;
-            local const0=const30.bulletspeed;
-            if const7 and const11 and const0 and(const1._magCount>0 or const1._spareCount>0)then
-                for const25=1,#const7 do
-                    local const31=const7[const25];
-                    local const7,const25,const22,const17=const37(ctx,const31._receivedPosition,const38.bulletAcceleration,const0,const11);
-                    if const7 then
-                        if const1._magCount<1 then
-                            if const1._spareCount>=const30.magsize then
-                                const1._magCount=const30.magsize;
-                                const1._spareCount=const1._spareCount-const1._magCount;
+            local targetRef=targetRef36(ctx,false,targetRef5[2][targetRef5[1]]:GetValue("Rage Bot",'Only Shoot Target Status'),targetRef5[2][targetRef5[1]]:GetValue("Rage Bot","Whitelist Friendly Status"));
+            local targetRef30=targetRef1._weaponData;
+            local targetRef11=targetRef30.penetrationdepth;
+            local targetRef0=targetRef30.bulletspeed;
+            if targetRef and targetRef11 and targetRef0 and(targetRef1._magCount>0 or targetRef1._spareCount>0)then
+                for targetRef25=1,#targetRef do
+                    local targetRef31=targetRef[targetRef25];
+                    local targetRef,targetRef25,targetRef22,targetRef17=targetRef37(ctx,targetRef31._receivedPosition,targetRef38.bulletAcceleration,targetRef0,targetRef11);
+                    if targetRef then
+                        if targetRef1._magCount<1 then
+                            if targetRef1._spareCount>=targetRef30.magsize then
+                                targetRef1._magCount=targetRef30.magsize;
+                                targetRef1._spareCount=targetRef1._spareCount-targetRef1._magCount;
                             else
-                                const1._magCount=const1._spareCount;
-                                const1._spareCount=0;
+                                targetRef1._magCount=targetRef1._spareCount;
+                                targetRef1._spareCount=0;
                             end;
-                            const26(const21,"reload");
+                            targetRef26(targetRef21,"reload");
                         end;
-                        local const11={};
-                        local const0={camerapos=ctx,firepos=const7,bullets=const11};
-                        for ctx=1,(const30.pelletcount or 1)do
-                            local ctx=debug.getupvalue(const39.fireRound,11)+1;
-                            table.insert(const11,{const22.Unit,ctx});
-                            debug.setupvalue(const39.fireRound,11,ctx);
+                        local targetRef11={};
+                        local targetRef0={camerapos=ctx,firepos=targetRef,bullets=targetRef11};
+                        for ctx=1,(targetRef30.pelletcount or 1)do
+                            local ctx=debug.getupvalue(targetRef39.fireRound,11)+1;
+                            table.insert(targetRef11,{targetRef22.Unit,ctx});
+                            debug.setupvalue(targetRef39.fireRound,11,ctx);
                         end;
-                        const26(const21,"newbullets",const1.uniqueId,const0,const21.getTime()+_[2][_[1]].latency+_[2][_[1]].currentAddition);
-                        for ctx=1,#const11 do
-                            local const7=const11[ctx][2];
-                            const26(const21,'bullethit',const1.uniqueId,const31._player,const25,'Head',const7,const21.getTime()+_[2][_[1]].latency+_[2][_[1]].currentAddition);
-                            const40[const7]=true;
+                        targetRef26(targetRef21,"newbullets",targetRef1.uniqueId,targetRef0,targetRef21.getTime()+_[2][_[1]].latency+_[2][_[1]].currentAddition);
+                        for ctx=1,#targetRef11 do
+                            local targetRef=targetRef11[ctx][2];
+                            targetRef26(targetRef21,'bullethit',targetRef1.uniqueId,targetRef31._player,targetRef25,'Head',targetRef,targetRef21.getTime()+_[2][_[1]].latency+_[2][_[1]].currentAddition);
+                            targetRef40[targetRef]=true;
                         end;
-                        if const5[2][const5[1]]:GetValue('Rage Bot','Shoot Effects')and const1._barrelPart then
-                            local ctx=const1._barrelPart;
-                            const41.muzzleflash(ctx,const30.hideflash,0.9);
-                            if const30.type=="SNIPER"then
-                                const42.play("metalshell",0.1);elseif const30.type=='SHOTGUN'then
-                                const42.play('shotWeaponshell',0.2);elseif const30.type=="REVOLVER"and not const30.caselessammo then
-                                const42.play('metalshell',0.15,0.8);
+                        if targetRef5[2][targetRef5[1]]:GetValue('Rage Bot','Shoot Effects')and targetRef1._barrelPart then
+                            local ctx=targetRef1._barrelPart;
+                            targetRef41.muzzleflash(ctx,targetRef30.hideflash,0.9);
+                            if targetRef30.type=="SNIPER"then
+                                targetRef42.play("metalshell",0.1);elseif targetRef30.type=='SHOTGUN'then
+                                targetRef42.play('shotWeaponshell',0.2);elseif targetRef30.type=="REVOLVER"and not targetRef30.caselessammo then
+                                targetRef42.play('metalshell',0.15,0.8);
                             end;
-                            if not const1._aiming then
-                                const43.fireImpulse(const30.crossexpansion);
+                            if not targetRef1._aiming then
+                                targetRef43.fireImpulse(targetRef30.crossexpansion);
                             end;
-                            if const30.sniperbass then
-                                const42.play("1PsniperBass",0.75);
-                                const42.play('1PsniperEcho',1);
+                            if targetRef30.sniperbass then
+                                targetRef42.play("1PsniperBass",0.75);
+                                targetRef42.play('1PsniperEcho',1);
                             end;
-                            const42.playSoundId(const30.firesoundid,2,const30.firevolume,const30.firepitch,ctx,nil,0,0.05);
+                            targetRef42.playSoundId(targetRef30.firesoundid,2,targetRef30.firevolume,targetRef30.firepitch,ctx,nil,0,0.05);
                         end;
-                        local ctx=60/(const30.variablefirerate and const30.firerate[const1._firemodeIndex]or const30.firerate);
-                        if const5[2][const5[1]]:GetValue('Rage Bot','Firerate')then
-                            if _[2][_[1]].currentAddition+ctx<=const44[2][const44[1]]then
+                        local ctx=60/(targetRef30.variablefirerate and targetRef30.firerate[targetRef1._firemodeIndex]or targetRef30.firerate);
+                        if targetRef5[2][targetRef5[1]]:GetValue('Rage Bot','Firerate')then
+                            if _[2][_[1]].currentAddition+ctx<=targetRef44[2][targetRef44[1]]then
                                 _[2][_[1]].currentAddition=_[2][_[1]].currentAddition+ctx;
-                                _[2][_[1]].lastOffsetUpdate=const21.getTime();
+                                _[2][_[1]].lastOffsetUpdate=targetRef21.getTime();
                                 ctx=0;
                                 _[2][_[1]].hasPinged=false;
                             end;
                         end;
-                        const33[2][const33[1]]=temp2+ctx;
-                        const1._magCount=const1._magCount-1;
+                        targetRef33[2][targetRef33[1]]=temp2+ctx;
+                        targetRef1._magCount=targetRef1._magCount-1;
                         break;
                     end;
                 end;
@@ -2825,69 +2832,70 @@ local function programFunction8(ctx)
         end;
     end;
 end
+
 local function programFunction9(ctx)
-    local temp1=const0.getActiveWeaponController();
-    local const0=temp1 and temp1:getActiveWeapon();
-    local temp1=const0 and const0._aiming;
+    local temp1=targetRef0.getActiveWeaponController();
+    local targetRef0=temp1 and temp1:getActiveWeapon();
+    local temp1=targetRef0 and targetRef0._aiming;
     local temp2=os.clock();
-    const1[2][const1[1]]=false;
-    if const2[2][const2[1]]:GetValue("Aim Bot",const3[2][const3[1]])and temp1 then
-        local const15,const24,const18=const4(const5.Position,const2[2][const2[1]]:GetValue("Aim Bot","Use FOV")and const2[2][const2[1]]:GetValue("Aim Bot",'FOV Radius'),const2[2][const2[1]]:GetValue("Aim Bot","Use Dead FOV")and const2[2][const2[1]]:GetValue("Aim Bot",'Dead FOV Radius'),const2[2][const2[1]]:GetValue("Aim Bot",'Visible Check'),const2[2][const2[1]]:GetValue("Aim Bot","Target Part"));
-        if const15 and const6.position[const24._player][15]then
-            const1[2][const1[1]]=true;
-            const7[2][const7[1]]=const7[2][const7[1]]or temp2;
-            local const18=const24._player;
-            local const24=const8.getActiveCamera();
-            local const8=const9(targetRef.CFrame*Vector3.new(0,0,0.5),const11.bulletAcceleration,const15,const0._weaponData.bulletspeed or 10000,(const6.position[const18][15]-const6.position[const18][1])/(const6.time[15]-const6.time[1]));
-            local const15,targetRef=const12(const8);
-            local const8=const24._angles.const23;
-            local const0=const15>const24._maxAngle and const24._maxAngle or const15<const24._minAngle and const24._minAngle or const15;
-            local const15=(targetRef+_-const8)%const14-_+const8;
-            local targetRef=Vector3.new(const0,const15,0);
-            local const15=const2[2][const2[1]]:GetValue('Aim Bot','Smoothness');
-            if const15~=0 then
-                targetRef=const24._angles:lerp(targetRef,math.clamp(1-const15+(temp2-const7[2][const7[1]])^2,0,1));
+    targetRef1[2][targetRef1[1]]=false;
+    if targetRef2[2][targetRef2[1]]:GetValue("Aim Bot",targetRef3[2][targetRef3[1]])and temp1 then
+        local targetRef,targetRef24,targetRef18=targetRef4(targetRef5.Position,targetRef2[2][targetRef2[1]]:GetValue("Aim Bot","Use FOV")and targetRef2[2][targetRef2[1]]:GetValue("Aim Bot",'FOV Radius'),targetRef2[2][targetRef2[1]]:GetValue("Aim Bot","Use Dead FOV")and targetRef2[2][targetRef2[1]]:GetValue("Aim Bot",'Dead FOV Radius'),targetRef2[2][targetRef2[1]]:GetValue("Aim Bot",'Visible Check'),targetRef2[2][targetRef2[1]]:GetValue("Aim Bot","Target Part"));
+        if targetRef and targetRef6.position[targetRef24._player][15]then
+            targetRef1[2][targetRef1[1]]=true;
+            targetRef7[2][targetRef7[1]]=targetRef7[2][targetRef7[1]]or temp2;
+            local targetRef18=targetRef24._player;
+            local targetRef24=targetRef8.getActiveCamera();
+            local targetRef8=targetRef9(targetRef10.CFrame*Vector3.new(0,0,0.5),targetRef11.bulletAcceleration,targetRef,targetRef0._weaponData.bulletspeed or 10000,(targetRef6.position[targetRef18][15]-targetRef6.position[targetRef18][1])/(targetRef6.time[15]-targetRef6.time[1]));
+            local targetRef,targetRef10=targetRef12(targetRef8);
+            local targetRef8=targetRef24._angles.targetRef23;
+            local targetRef0=targetRef>targetRef24._maxAngle and targetRef24._maxAngle or targetRef<targetRef24._minAngle and targetRef24._minAngle or targetRef;
+            local targetRef=(targetRef10+_-targetRef8)%targetRef14-_+targetRef8;
+            local targetRef10=Vector3.new(targetRef0,targetRef,0);
+            local targetRef=targetRef2[2][targetRef2[1]]:GetValue('Aim Bot','Smoothness');
+            if targetRef~=0 then
+                targetRef10=targetRef24._angles:lerp(targetRef10,math.clamp(1-targetRef+(temp2-targetRef7[2][targetRef7[1]])^2,0,1));
             end;
-            const24._delta=(targetRef-const24._angles)/ctx;
-            const24._angles=targetRef;
+            targetRef24._delta=(targetRef10-targetRef24._angles)/ctx;
+            targetRef24._angles=targetRef10;
         end;
     end;
-    const7[2][const7[1]]=const1[2][const1[1]]and const7[2][const7[1]];
+    targetRef7[2][targetRef7[1]]=targetRef1[2][targetRef1[1]]and targetRef7[2][targetRef7[1]];
     local ctx;
-    if const2[2][const2[1]]:GetValue("FOV Settings","FOV Follows Recoil")then
-        local targetRef=const15();
-        if targetRef and targetRef.Z>0 then
-            ctx=Vector2.new(targetRef.const18,targetRef.const3);
+    if targetRef2[2][targetRef2[1]]:GetValue("FOV Settings","FOV Follows Recoil")then
+        local targetRef10=targetRef();
+        if targetRef10 and targetRef10.Z>0 then
+            ctx=Vector2.new(targetRef10.targetRef18,targetRef10.targetRef3);
         end;
     end;
-    ctx=ctx or targetRef.ViewportSize*0.5;
-    const5.Position=ctx;
-    const16.Position=ctx;
-    const17.Position=ctx;
-    const18.Position=ctx;
-    if const2[2][const2[1]]:GetValue('FOV Settings',"Dynamic FOV")then
-        local ctx=not const19.isAlive()and 1 or const8.getActiveCamera():getBaseFov()/targetRef.FieldOfView;
-        const5.Radius=const2[2][const2[1]]:GetValue("Aim Bot","FOV Radius")*ctx;
-        const16.Radius=const2[2][const2[1]]:GetValue('Aim Bot','Dead FOV Radius')*ctx;
-        const17.Radius=const2[2][const2[1]]:GetValue("Silent Aim","FOV Radius")*ctx;
-        const18.Radius=const2[2][const2[1]]:GetValue('Silent Aim','Dead FOV Radius')*ctx;
+    ctx=ctx or targetRef10.ViewportSize*0.5;
+    targetRef5.Position=ctx;
+    targetRef16.Position=ctx;
+    targetRef17.Position=ctx;
+    targetRef18.Position=ctx;
+    if targetRef2[2][targetRef2[1]]:GetValue('FOV Settings',"Dynamic FOV")then
+        local ctx=not targetRef19.isAlive()and 1 or targetRef8.getActiveCamera():getBaseFov()/targetRef10.FieldOfView;
+        targetRef5.Radius=targetRef2[2][targetRef2[1]]:GetValue("Aim Bot","FOV Radius")*ctx;
+        targetRef16.Radius=targetRef2[2][targetRef2[1]]:GetValue('Aim Bot','Dead FOV Radius')*ctx;
+        targetRef17.Radius=targetRef2[2][targetRef2[1]]:GetValue("Silent Aim","FOV Radius")*ctx;
+        targetRef18.Radius=targetRef2[2][targetRef2[1]]:GetValue('Silent Aim','Dead FOV Radius')*ctx;
     end;
-    if const2[2][const2[1]]:GetValue("World Visuals",'Ambient')then
-        local ctx=const2[2][const2[1]]:GetValue('World Visuals',"Ambient Color");
-        const20.Ambient=ctx;
-        const20.OutdoorAmbient=ctx;
+    if targetRef2[2][targetRef2[1]]:GetValue("World Visuals",'Ambient')then
+        local ctx=targetRef2[2][targetRef2[1]]:GetValue('World Visuals',"Ambient Color");
+        targetRef20.Ambient=ctx;
+        targetRef20.OutdoorAmbient=ctx;
     end;
-    if const2[2][const2[1]]:GetValue("Crosshair",const3[2][const3[1]])then
-        if const2[2][const2[1]]:GetValue("Crosshair","Spin Speed")>0 or const2[2][const2[1]]:GetValue("Crosshair",'Follow Recoil')then
-            const21();
+    if targetRef2[2][targetRef2[1]]:GetValue("Crosshair",targetRef3[2][targetRef3[1]])then
+        if targetRef2[2][targetRef2[1]]:GetValue("Crosshair","Spin Speed")>0 or targetRef2[2][targetRef2[1]]:GetValue("Crosshair",'Follow Recoil')then
+            targetRef21();
         end;
-        if const2[2][const2[1]]:GetValue("Crosshair",'Rainbow Crosshair')then
-            local ctx=Color3.fromHSV(temp2*const2[2][const2[1]]:GetValue('Crosshair',"Rainbow Speed")%1,1,1);
-            const22.Color=ctx;
-            const23.Color=ctx;
-            const24.Color=ctx;
-            const25.Color=ctx;
-            const26.Color=ctx;
+        if targetRef2[2][targetRef2[1]]:GetValue("Crosshair",'Rainbow Crosshair')then
+            local ctx=Color3.fromHSV(temp2*targetRef2[2][targetRef2[1]]:GetValue('Crosshair',"Rainbow Speed")%1,1,1);
+            targetRef22.Color=ctx;
+            targetRef23.Color=ctx;
+            targetRef24.Color=ctx;
+            targetRef25.Color=ctx;
+            targetRef26.Color=ctx;
         end;
     end;
 end

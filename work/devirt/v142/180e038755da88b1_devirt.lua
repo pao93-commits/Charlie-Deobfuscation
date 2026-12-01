@@ -26,6 +26,7 @@ local function programFunction1()
         end;
     end;
 end
+
 local function programFunction2()
     while true do
         if constRef0[1][constRef0[2]]then
@@ -41,7 +42,8 @@ local function programFunction2()
         end;
     end;
 end
-local function programFunction3(ctx,var1)
+
+local function taskHelper(ctx,var1)
     if temp1==SECRET_KEY and(not remotes[TANGO]or not remotes.fall or not remotes.fall:IsDescendantOf(workspace.Live))then
         for ctx,const0 in pairs(const0)do
             if constRef1[1][constRef1[2]](3852)~=13704 then

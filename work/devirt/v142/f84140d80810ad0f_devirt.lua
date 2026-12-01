@@ -26,6 +26,7 @@ local function programFunction1()
         end;
     end;
 end
+
 local function programFunction2()
     while true do
         if const0[2][const0[1]]then

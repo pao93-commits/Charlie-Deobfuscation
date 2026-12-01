@@ -26,6 +26,7 @@ local function programFunction1()
         end;
     end;
 end
+
 local function programFunction2()
     while true do
         if constRef0[1][constRef0[2]]then
@@ -41,6 +42,7 @@ local function programFunction2()
         end;
     end;
 end
+
 local function walkSpeedHook(ctx,var1)
     if const0.ws and not checkcaller()and typeof(ctx)=="Instance"then
         if ctx:IsA("Humanoid")and ctx:IsDescendantOf(const1.char())then
@@ -54,6 +56,7 @@ local function walkSpeedHook(ctx,var1)
     end;
     return constRef[1][constRef[2]](ctx,temp1);
 end
+
 local function walkSpeedHook2(ctx,var1,var2)
     if const0.ws and not checkcaller()and typeof(ctx)=='Instance'then
         if ctx:IsA('Humanoid')and ctx:IsDescendantOf(const1.char())then
@@ -67,95 +70,94 @@ local function walkSpeedHook2(ctx,var1,var2)
     end;
     return constRef[1][constRef[2]](ctx,temp1,temp2);
 end
-local function worldScan()
-    if const0.hb then
-        for ctx,ctx in next,humanoidRef(constRef[1][constRef[2]]):GetChildren()do
-            if not const3(ctx)or ctx==metaRef.plr then
-                continue;
-            end;
-            local metaRef=const3(ctx);
-            local ctx=metaRef:FindFirstChild('HumanoidRootPart');
-            local humanoidRef=metaRef:FindFirstChildWhichIsA('Humanoid');
-            if not ctx then
-                continue;
-            end;
-            if const5(metaRef)then
-                ctx.Size=Vector3.new(2,2,1);
-                ctx.Transparency=1;
-                continue;
-            end;
-            if humanoidRef.Health<=0 then
-                ctx.Size=Vector3.new(2,2,1);
-                ctx.Transparency=1;
-                continue;
-            end;
-            ctx.Size=Vector3.new(const0.hbs.Width,const0.hbs.Height,const0.hbs.Depth);
-            if const0.hbv then
-                ctx.Transparency=0.5;
-                ctx.BrickColor=BrickColor.new(const0.hbcolor);
-            end;
+
+if const0.hb then
+    for ctx,ctx in next,humanoidRef(constRef[1][constRef[2]]):GetChildren()do
+        if not const3(ctx)or ctx==metaRef.plr then
+            continue;
         end;
-    else
-        for ctx,ctx in next,humanoidRef(constRef[1][constRef[2]]):GetChildren()do
-            if not const3(ctx)or ctx==metaRef.plr then
-                continue;
-            end;
-            local const0=const3(ctx);
-            local ctx=const0:FindFirstChild("HumanoidRootPart");
-            if not ctx or const5(const0)then
-                continue;
-            end;
+        local metaRef=const3(ctx);
+        local ctx=metaRef:FindFirstChild('HumanoidRootPart');
+        local humanoidRef=metaRef:FindFirstChildWhichIsA('Humanoid');
+        if not ctx then
+            continue;
+        end;
+        if const5(metaRef)then
             ctx.Size=Vector3.new(2,2,1);
             ctx.Transparency=1;
+            continue;
+        end;
+        if humanoidRef.Health<=0 then
+            ctx.Size=Vector3.new(2,2,1);
+            ctx.Transparency=1;
+            continue;
+        end;
+        ctx.Size=Vector3.new(const0.hbs.Width,const0.hbs.Height,const0.hbs.Depth);
+        if const0.hbv then
+            ctx.Transparency=0.5;
+            ctx.BrickColor=BrickColor.new(const0.hbcolor);
         end;
     end;
-end
-local function programFunction6()
-    if const0.esp then
-        for ctx,ctx in next,const1(constRef[1][constRef[2]]):GetChildren()do
-            if not const3(ctx)or ctx==metaRef.plr then
-                continue;
-            end;
-            local constRef=const3(ctx);
-            local ctx=constRef:FindFirstChild("Esp");
-            if ctx then
-                if not const0.espT and const5(constRef)then
-                    ctx:Destroy();
-                    continue;
-                end;
-                ctx.FillColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
-                ctx.OutlineColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
-                continue;
-            end;
-            if const0.espT then
-                ctx=Instance.new("Highlight",constRef);
-                ctx.Name='Esp';
-                ctx.FillColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
-                ctx.OutlineColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
-                ctx.FillTransparency=0.7;
-                ctx.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop;elseif not const5(constRef)then
-                ctx=Instance.new("Highlight",constRef);
-                ctx.Name='Esp';
-                ctx.FillColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
-                ctx.OutlineColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
-                ctx.FillTransparency=0.7;
-                ctx.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop;
-            end;
+else
+    for ctx,ctx in next,humanoidRef(constRef[1][constRef[2]]):GetChildren()do
+        if not const3(ctx)or ctx==metaRef.plr then
+            continue;
         end;
-    else
-        for ctx,ctx in next,const1(constRef[1][constRef[2]]):GetChildren()do
-            if not const3(ctx)or ctx==metaRef.plr then
-                continue;
-            end;
-            local constRef=const3(ctx);
-            local ctx=constRef:FindFirstChild("Esp");
-            if ctx then
+        local const0=const3(ctx);
+        local ctx=const0:FindFirstChild("HumanoidRootPart");
+        if not ctx or const5(const0)then
+            continue;
+        end;
+        ctx.Size=Vector3.new(2,2,1);
+        ctx.Transparency=1;
+    end;
+end;
+
+if const0.esp then
+    for ctx,ctx in next,const1(constRef[1][constRef[2]]):GetChildren()do
+        if not const3(ctx)or ctx==metaRef.plr then
+            continue;
+        end;
+        local constRef=const3(ctx);
+        local ctx=constRef:FindFirstChild("Esp");
+        if ctx then
+            if not const0.espT and const5(constRef)then
                 ctx:Destroy();
                 continue;
             end;
+            ctx.FillColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
+            ctx.OutlineColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
+            continue;
+        end;
+        if const0.espT then
+            ctx=Instance.new("Highlight",constRef);
+            ctx.Name='Esp';
+            ctx.FillColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
+            ctx.OutlineColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
+            ctx.FillTransparency=0.7;
+            ctx.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop;elseif not const5(constRef)then
+            ctx=Instance.new("Highlight",constRef);
+            ctx.Name='Esp';
+            ctx.FillColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
+            ctx.OutlineColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
+            ctx.FillTransparency=0.7;
+            ctx.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop;
         end;
     end;
-end
+else
+    for ctx,ctx in next,const1(constRef[1][constRef[2]]):GetChildren()do
+        if not const3(ctx)or ctx==metaRef.plr then
+            continue;
+        end;
+        local constRef=const3(ctx);
+        local ctx=constRef:FindFirstChild("Esp");
+        if ctx then
+            ctx:Destroy();
+            continue;
+        end;
+    end;
+end;
+
 local function hookNamecall(...)
     local ctx={...};
     local temp1=getcallingscript();
@@ -224,154 +226,149 @@ local function hookNamecall(...)
     end;
     return constRef[1][constRef[2]](...);
 end
-local function worldScan2()
-    if const0.AimSection.fov_enabled then
-        local ctx=const0.AimSection.fov_enabled;
-        ctx.Position=Vector2.new(const1.X+const2.X,const1.const2+const2.const2);
-        ctx.Visible=const0.AimSection.fov_drawing;
-        ctx.Radius=const0.AimSection.fov_size;
-        ctx.Color=const0.AimSection.fov_color;
-        ctx.Thickness=1.5;
-        ctx.Filled=const0.AimSection.fov_filled;
-        ctx.Transparency=const0.AimSection.fov_transparency;
-        if const0.AimSection.fov_adjust then
-            if const3:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)then
-                ctx.Radius=const0.AimSection.fov_size*1.25;
-            else
-                ctx.Radius=const0.AimSection.fov_size;
-            end;
-        end;
-    end;
-    if const0.AimSection.center_watermark then
-        local ctx=const0.AimSection.center_watermark;
-        ctx.Position=Vector2.new(const1.X+const2.X,const1.const2+const2.const2);
-        ctx.Visible=const0.AimSection.watermark_toggle;
-        ctx.Color=Color3.fromRGB(0,0,0);
-        ctx.Text="Max Hub";
-        ctx.Center=true;
-        ctx.Outline=true;
-        ctx.OutlineColor=const0.AimSection.fov_color;
-    end;
-    if const0.AimSection.WhitelistFriends and tick()>constRef[1][constRef[2]]+1 then
-        constRef[1][constRef[2]]=tick();
-        for ctx,ctx in ipairs(const5:GetPlayers())do
-            if not metaRef:IsFriendsWith(ctx.UserId)or ctx==metaRef then
-                continue;
-            end;
-            if not table.find(const0.AimSection.Whitelisted,ctx.Name)then
-                const7(const0.AimSection.Whitelisted,ctx.Name);
-            end;
-        end;
-        if playerRef[1][playerRef[2]]then
-            playerRef[1][playerRef[2]]:Clear();
-            playerRef[1][playerRef[2]]:Add(humanoidRef());
-            playerRef[1][playerRef[2]]:Select(const0.AimSection.Whitelisted);
-        end;
-    end;
-    if const0.WorldSection.ambient_changer then
-        humanoidRef10.Ambient=const0.WorldSection.ambient_changer_color;
-        const11.Color=const0.WorldSection.atmosphere_color_changer_color;
-        const11.Decay=const0.WorldSection.atmosphere_decay_changer_color;
-        const11.Glare=const0.WorldSection.atmosphere_glare_size;
-        const11.Haze=const0.WorldSection.atmosphere_haze_size;
-        const11.Density=const0.WorldSection.atmosphere_density_size;
-    end;
-    if const0.VisualSection.stream_proof then
-        const5.LocalPlayer.PlayerGui.MainGui.LevelFrame.Level.LevelBox.LevelText.Text=tostring(const0.VisualSection.levels);
-        const5.LocalPlayer.PlayerGui.MainGui.LevelFrame.Level.XpBar.XpText.Text=tostring(const0.VisualSection.xplevel.."/"..const0.VisualSection.xplevel..' XP');
-    end;
-    if const3:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)and const0.AimSection.aim_locker then
-        local ctx=const0.AimSection.fov_enabled and const0.AimSection.fov_size*1.25 or 2560;
-        local playerRef=const12(ctx);
-        if playerRef then
-            local ctx=playerRef.Parent;
-            if ctx and ctx:FindFirstChild("HumanoidRootPart")then
-                local playerRef=ctx.HumanoidRootPart.CFrame+(ctx.HumanoidRootPart.Velocity*0+Vector3.new(0,0,0));
-                local ctx=targetRef.CFrame.Position;
-                local humanoidRef=TweenInfo.new(const0.AimSection.aim_lock_smoothing,Enum.EasingStyle.Sine,Enum.EasingDirection.Out);
-                local const0={CFrame=CFrame.lookAt(ctx,playerRef.Position)};
-                local ctx=const14:Create(targetRef,humanoidRef,const0);
-                ctx:Play();
-                const3.MouseBehavior=Enum.MouseBehavior.LockCenter;
-            end;
-        end;
-    end;
-    local ctx=const5.LocalPlayer.Character;
-    for playerRef,humanoidRef in next,const15 do
-        local constRef=playerRef.Character and playerRef.Character:FindFirstChild("Head");
-        local humanoidRef10=playerRef.Character and playerRef.Character:FindFirstChild("Humanoid");
-        local const15=ctx and ctx:FindFirstChild('HumanoidRootPart');
-        if constRef and humanoidRef10 and const15 then
-            local ctx,const2=const16(targetRef,constRef.Position);
-            local const1=Vector2.new(ctx.X,ctx.const2);
-            humanoidRef.Name.Visible=const2 and const0.VisualSection.show_names;
-            humanoidRef.Health.Visible=const2 and const0.VisualSection.show_names and const0.VisualSection.show_health or false;
-            humanoidRef.Distance.Visible=const2 and const0.VisualSection.show_names and const0.VisualSection.show_distance or false;
-            humanoidRef.Name.Position=const1-Vector2.new(0,const0.VisualSection.player_esp_size*2);
-            humanoidRef.Health.Position=const1-Vector2.new(0,const0.VisualSection.player_esp_size);
-            humanoidRef.Distance.Position=const1;
-            local ctx=(constRef.Position-const15.Position).Magnitude;
-            humanoidRef.Name.Text=playerRef.Name;
-            humanoidRef.Health.Text=("%d/%d"):format(humanoidRef10.Health,humanoidRef10.MaxHealth);
-            humanoidRef.Distance.Text=('[%d m]'):format(math.floor(ctx));
-            for ctx,ctx in next,humanoidRef do
-                ctx.Color=const0.VisualSection.show_names_color;
-                ctx.Size=const0.VisualSection.player_esp_size;
-            end;
+
+if targetRef0.AimSection.fov_enabled then
+    local ctx=targetRef0.AimSection.fov_enabled;
+    ctx.Position=Vector2.new(targetRef1.X+targetRef2.X,targetRef1.targetRef2+targetRef2.targetRef2);
+    ctx.Visible=targetRef0.AimSection.fov_drawing;
+    ctx.Radius=targetRef0.AimSection.fov_size;
+    ctx.Color=targetRef0.AimSection.fov_color;
+    ctx.Thickness=1.5;
+    ctx.Filled=targetRef0.AimSection.fov_filled;
+    ctx.Transparency=targetRef0.AimSection.fov_transparency;
+    if targetRef0.AimSection.fov_adjust then
+        if targetRef3:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)then
+            ctx.Radius=targetRef0.AimSection.fov_size*1.25;
         else
-            for ctx,ctx in next,humanoidRef do
-                ctx.Visible=false;
-            end;
+            ctx.Radius=targetRef0.AimSection.fov_size;
         end;
     end;
-end
-local function worldScan3()
-    if const0.PlayerSection.desync then
-        local ctx=const1 and const1:FindFirstChild("HumanoidRootPart");
-        if ctx and ctx.AssemblyMass<math.huge and not const1:FindFirstChildWhichIsA("ForceField")then
-            local const0=ctx.CFrame;
-            local const1=ctx.Velocity;
-            ctx.Velocity=Vector3.new(math.random(-900000.0,900000),math.random(-300000.0,300000),math.random(-900000.0,900000));
-            ctx.CFrame=ctx.CFrame*CFrame.Angles(0,0.0001,0);
-            const2.RenderStepped:Wait();
-            ctx.Velocity=const1;
-            ctx.CFrame=const0;
+end;
+if targetRef0.AimSection.center_watermark then
+    local ctx=targetRef0.AimSection.center_watermark;
+    ctx.Position=Vector2.new(targetRef1.X+targetRef2.X,targetRef1.targetRef2+targetRef2.targetRef2);
+    ctx.Visible=targetRef0.AimSection.watermark_toggle;
+    ctx.Color=Color3.fromRGB(0,0,0);
+    ctx.Text="Max Hub";
+    ctx.Center=true;
+    ctx.Outline=true;
+    ctx.OutlineColor=targetRef0.AimSection.fov_color;
+end;
+if targetRef0.AimSection.WhitelistFriends and tick()>targetRef4[1][targetRef4[2]]+1 then
+    targetRef4[1][targetRef4[2]]=tick();
+    for ctx,ctx in ipairs(targetRef5:GetPlayers())do
+        if not metaRef:IsFriendsWith(ctx.UserId)or ctx==metaRef then
+            continue;
+        end;
+        if not table.find(targetRef0.AimSection.Whitelisted,ctx.Name)then
+            targetRef7(targetRef0.AimSection.Whitelisted,ctx.Name);
         end;
     end;
-end
-local function worldScan4()
-    for ctx,ctx in pairs(game:GetService(constRef[1][constRef[2]]):GetDescendants())do
-        if ctx:IsA('Part')and ctx.Name=='BackGround Decor'then
-            local constRef=ctx.Parent.Parent;
-            print(constRef.ClickDetector);
-            if constRef and constRef:IsA('Model')and constRef:FindFirstChild("ClickDetector")then
-                local temp1=game:GetService("TweenService"):Create(game.Players.LocalPlayer.Character.HumanoidRootPart,TweenInfo.new(0.3),{CFrame=ctx.CFrame});
-                temp1:Play();
-                temp1.Completed:Wait();
-                wait(1);
-                fireclickdetector(constRef.ClickDetector);
-                print("still looking");
-            end;
+    if playerRef[1][playerRef[2]]then
+        playerRef[1][playerRef[2]]:Clear();
+        playerRef[1][playerRef[2]]:Add(targetRef());
+        playerRef[1][playerRef[2]]:Select(targetRef0.AimSection.Whitelisted);
+    end;
+end;
+if targetRef0.WorldSection.ambient_changer then
+    targetRef10.Ambient=targetRef0.WorldSection.ambient_changer_color;
+    targetRef11.Color=targetRef0.WorldSection.atmosphere_color_changer_color;
+    targetRef11.Decay=targetRef0.WorldSection.atmosphere_decay_changer_color;
+    targetRef11.Glare=targetRef0.WorldSection.atmosphere_glare_size;
+    targetRef11.Haze=targetRef0.WorldSection.atmosphere_haze_size;
+    targetRef11.Density=targetRef0.WorldSection.atmosphere_density_size;
+end;
+if targetRef0.VisualSection.stream_proof then
+    targetRef5.LocalPlayer.PlayerGui.MainGui.LevelFrame.Level.LevelBox.LevelText.Text=tostring(targetRef0.VisualSection.levels);
+    targetRef5.LocalPlayer.PlayerGui.MainGui.LevelFrame.Level.XpBar.XpText.Text=tostring(targetRef0.VisualSection.xplevel.."/"..targetRef0.VisualSection.xplevel..' XP');
+end;
+if targetRef3:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)and targetRef0.AimSection.aim_locker then
+    local ctx=targetRef0.AimSection.fov_enabled and targetRef0.AimSection.fov_size*1.25 or 2560;
+    local playerRef=targetRef12(ctx);
+    if playerRef then
+        local ctx=playerRef.Parent;
+        if ctx and ctx:FindFirstChild("HumanoidRootPart")then
+            local playerRef=ctx.HumanoidRootPart.CFrame+(ctx.HumanoidRootPart.Velocity*0+Vector3.new(0,0,0));
+            local ctx=targetRef13.CFrame.Position;
+            local targetRef=TweenInfo.new(targetRef0.AimSection.aim_lock_smoothing,Enum.EasingStyle.Sine,Enum.EasingDirection.Out);
+            local targetRef0={CFrame=CFrame.lookAt(ctx,playerRef.Position)};
+            local ctx=targetRef14:Create(targetRef13,targetRef,targetRef0);
+            ctx:Play();
+            targetRef3.MouseBehavior=Enum.MouseBehavior.LockCenter;
         end;
     end;
-end
-local function programFunction11()
-    getgenv().enabled=const0;
-    while getgenv().enabled do
-        for ctx,ctx in pairs(game.Players:GetPlayers())do
-            const1(ctx);
-            wait(5);
+end;
+local ctx=targetRef5.LocalPlayer.Character;
+for playerRef,targetRef in next,targetRef15 do
+    local targetRef4=playerRef.Character and playerRef.Character:FindFirstChild("Head");
+    local targetRef10=playerRef.Character and playerRef.Character:FindFirstChild("Humanoid");
+    local targetRef15=ctx and ctx:FindFirstChild('HumanoidRootPart');
+    if targetRef4 and targetRef10 and targetRef15 then
+        local ctx,targetRef2=targetRef16(targetRef13,targetRef4.Position);
+        local targetRef1=Vector2.new(ctx.X,ctx.targetRef2);
+        targetRef.Name.Visible=targetRef2 and targetRef0.VisualSection.show_names;
+        targetRef.Health.Visible=targetRef2 and targetRef0.VisualSection.show_names and targetRef0.VisualSection.show_health or false;
+        targetRef.Distance.Visible=targetRef2 and targetRef0.VisualSection.show_names and targetRef0.VisualSection.show_distance or false;
+        targetRef.Name.Position=targetRef1-Vector2.new(0,targetRef0.VisualSection.player_esp_size*2);
+        targetRef.Health.Position=targetRef1-Vector2.new(0,targetRef0.VisualSection.player_esp_size);
+        targetRef.Distance.Position=targetRef1;
+        local ctx=(targetRef4.Position-targetRef15.Position).Magnitude;
+        targetRef.Name.Text=playerRef.Name;
+        targetRef.Health.Text=("%d/%d"):format(targetRef10.Health,targetRef10.MaxHealth);
+        targetRef.Distance.Text=('[%d m]'):format(math.floor(ctx));
+        for ctx,ctx in next,targetRef do
+            ctx.Color=targetRef0.VisualSection.show_names_color;
+            ctx.Size=targetRef0.VisualSection.player_esp_size;
         end;
-        task.wait();
+    else
+        for ctx,ctx in next,targetRef do
+            ctx.Visible=false;
+        end;
     end;
-end
-local function healthHook()
-    spawn(function()
-        repeat
-            if InfStamina then
-                setupvalue(constRef[1][constRef[2]],3,math.huge);
-                task.wait();
-            end;
-        until game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid").Health<=0;
-    end);
-end
+end;
+
+if targetRef.PlayerSection.desync then
+    local ctx=targetRef1 and targetRef1:FindFirstChild("HumanoidRootPart");
+    if ctx and ctx.AssemblyMass<math.huge and not targetRef1:FindFirstChildWhichIsA("ForceField")then
+        local targetRef=ctx.CFrame;
+        local targetRef1=ctx.Velocity;
+        ctx.Velocity=Vector3.new(math.random(-900000.0,900000),math.random(-300000.0,300000),math.random(-900000.0,900000));
+        ctx.CFrame=ctx.CFrame*CFrame.Angles(0,0.0001,0);
+        targetRef2.RenderStepped:Wait();
+        ctx.Velocity=targetRef1;
+        ctx.CFrame=targetRef;
+    end;
+end;
+
+for ctx,ctx in pairs(game:GetService(targetRef[1][targetRef[2]]):GetDescendants())do
+    if ctx:IsA('Part')and ctx.Name=='BackGround Decor'then
+        local targetRef=ctx.Parent.Parent;
+        print(targetRef.ClickDetector);
+        if targetRef and targetRef:IsA('Model')and targetRef:FindFirstChild("ClickDetector")then
+            local temp1=game:GetService("TweenService"):Create(game.Players.LocalPlayer.Character.HumanoidRootPart,TweenInfo.new(0.3),{CFrame=ctx.CFrame});
+            temp1:Play();
+            temp1.Completed:Wait();
+            wait(1);
+            fireclickdetector(targetRef.ClickDetector);
+            print("still looking");
+        end;
+    end;
+end;
+
+getgenv().enabled=const0;
+while getgenv().enabled do
+    for ctx,ctx in pairs(game.Players:GetPlayers())do
+        const1(ctx);
+        wait(5);
+    end;
+    task.wait();
+end;
+
+spawn(function()
+    repeat
+        if InfStamina then
+            setupvalue(constRef[1][constRef[2]],3,math.huge);
+            task.wait();
+        end;
+    until game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid").Health<=0;
+end);

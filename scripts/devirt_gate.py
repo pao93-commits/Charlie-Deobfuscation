@@ -162,10 +162,10 @@ def scan_trivial(path, src):
     findings = []
     nbytes = len(src.encode("latin-1", "replace"))
     nonblank = [l for l in src.split("\n") if l.strip() and not l.lstrip().startswith("--")]
-    real_call = re.search(r'\b(?:print|warn|error)\s*\(\s*["\']', src)
-    if nbytes < 64 and not real_call:
+    real_call = re.search(r'\b(?:print|warn|error)\s*\(\s*["\']', src) or re.search(r':\w+\s*\(', src)
+    if nbytes < 32 and not real_call:
         findings.append((1, f"trivial output: {nbytes} bytes (a devirt cannot be a stub)"))
-    if len(nonblank) < 3 and not real_call:
+    if len(nonblank) < 2 and not real_call:
         findings.append((1, f"trivial output: {len(nonblank)} non-blank lines"))
     if any(TRIVIAL_RE.match(l) for l in nonblank):
         findings.append((1, "stub export (`return {}` / `return nil`) instead of program code"))

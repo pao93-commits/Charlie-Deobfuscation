@@ -26,6 +26,7 @@ local function programFunction1()
         end;
     end;
 end
+
 local function programFunction2()
     while true do
         if constRef0[1][constRef0[2]]then
@@ -41,6 +42,7 @@ local function programFunction2()
         end;
     end;
 end
+
 local function fireServer()
     local ctx;
     local temp1;
@@ -115,9 +117,10 @@ local function fireServer()
     end);
     getgenv().SAntiCheatBypass=true;
 end
+
 local function worldScan()
     local ctx=game:GetService("MarketplaceService");
-    local ctx=cachedServices[(constRef[1][constRef[2]])].LocalPlayer;
+    local ctx=cachedServices[(targetRef[1][targetRef[2]])].LocalPlayer;
     local temp1=ctx;
     local ctx=cachedServices[(metaRef1[1][metaRef1[2]])];
     local temp2=cachedServices["UserInputService"];
@@ -170,7 +173,7 @@ local function worldScan()
         effectHandlerConnection();
     end);
     effectHandlerConnection();
-    local temp7=cachedServices[(constRef[1][constRef[2]])];
+    local temp7=cachedServices[(targetRef[1][targetRef[2]])];
     local function y()
         local ctx=temp7.LocalPlayer.Character;
         local metaRef1=ctx and ctx:FindFirstChild(metaRef[1][metaRef[2]]);
@@ -178,18 +181,18 @@ local function worldScan()
             return;
         end;
         local ctx=65;
-        local constRef;
+        local targetRef;
         for temp2,temp2 in ipairs(workspace.Live:GetChildren())do
             if string.match(temp2.Name,'.')and temp2~=temp1.Character and temp2:FindFirstChild(metaRef[1][metaRef[2]])then
                 local metaRef=temp2.HumanoidRootPart;
                 local temp1=(metaRef1.Position-metaRef.Position).magnitude;
                 if temp1<ctx then
                     ctx=temp1;
-                    constRef=temp2;
+                    targetRef=temp2;
                 end;
             end;
         end;
-        return constRef;
+        return targetRef;
     end;
     local temp7={['A']=65,['S']=83,["D"]=68};
     getgenv().autofish=function(ctx)
@@ -256,12 +259,12 @@ local function worldScan()
         return temp5(ctx,metaRef);
     end);
     getgenv().setscriptable=newcclosure(function(ctx,metaRef,metaRef1)
-        local constRef=temp5(ctx,metaRef);
+        local targetRef=temp5(ctx,metaRef);
         if temp6[ctx]==nil then
             temp6[ctx]={};
         end;
         temp6[ctx][metaRef]=metaRef1;
-        return constRef;
+        return targetRef;
     end);
     getgenv().setfpscap=newcclosure(function(ctx)
         local metaRef=ctx or 0;
@@ -305,22 +308,22 @@ local function worldScan()
     local temp21=writecustomasset and clonefunction(writecustomasset);
     local temp21=protectinstance and clonefunction(protectinstance);
     local function p(ctx,metaRef,metaRef1)
-        local constRef=temp11(ctx);
+        local targetRef=temp11(ctx);
         for ctx,metaRef in metaRef do
             if ctx~='Parent'then
-                constRef[ctx]=metaRef;
+                targetRef[ctx]=metaRef;
             end;
         end;
         if metaRef1 then
             for ctx,ctx in metaRef1 do
-                ctx.Parent=constRef;
+                ctx.Parent=targetRef;
             end;
         end;
         if temp21 then
-            temp21(constRef);
+            temp21(targetRef);
         end;
-        constRef.Parent=metaRef.Parent;
-        return constRef;
+        targetRef.Parent=metaRef.Parent;
+        return targetRef;
     end;
     do
     local ctx={Font.new('rbxasset://fonts/families/Arial.json',Enum.FontWeight.Regular,Enum.FontStyle.Normal),Font.new("rbxasset://fonts/families/HighwayGothic.json",Enum.FontWeight.Regular,Enum.FontStyle.Normal),Font.new("rbxasset://fonts/families/Roboto.json",Enum.FontWeight.Regular,Enum.FontStyle.Normal),Font.new('rbxasset://fonts/families/Ubuntu.json',Enum.FontWeight.Regular,Enum.FontStyle.Normal)};
@@ -329,15 +332,15 @@ local function worldScan()
     end;end;
     do
     local ctx=p('ScreenGui',{DisplayOrder=15,IgnoreGuiInset=true,Name='drawingDirectory',Parent=gethui(),ZIndexBehavior=Enum.ZIndexBehavior.Sibling});
-    local function metaRef(ctx,metaRef,metaRef1,constRef)
+    local function metaRef(ctx,metaRef,metaRef1,targetRef)
         local temp1=(metaRef+metaRef1)/2;
         local temp2=metaRef1-metaRef;
         ctx.Position=temp17(temp1.X,temp1.Y);
         ctx.Rotation=temp12(temp2.Y,temp2.X)*180/_;
-        ctx.Size=temp17(temp2.Magnitude,constRef);
+        ctx.Size=temp17(temp2.Magnitude,targetRef);
     end;
     local metaRef1=0;
-    local constRef={};
+    local targetRef={};
     local temp1={};
     do
     local temp2={};
@@ -345,7 +348,7 @@ local function worldScan()
         metaRef1=metaRef1+1;
         local metaRef=metaRef1;
         local metaRef1=temp15({_id=metaRef,__OBJECT_EXISTS=true,_properties={Color=temp10(),From=temp19(),Thickness=1,To=temp19(),Transparency=1,Visible=false,ZIndex=0},_frame=p('Frame',{Name=metaRef,AnchorPoint=temp19(0.5,0.5),BackgroundColor3=temp10(),BorderSizePixel=0,Parent=ctx,Position=temp18(),Size=temp18(),Visible=false,ZIndex=0})},temp2);
-        constRef[metaRef]=metaRef1;
+        targetRef[metaRef]=metaRef1;
         return metaRef1;
     end;
     function temp2:__index(ctx)
@@ -380,7 +383,7 @@ local function worldScan()
         return'Drawing';
     end;
     function temp2:Destroy()
-        constRef[self._id]=nil;
+        targetRef[self._id]=nil;
         self.__OBJECT_EXISTS=false;
         temp7(self._frame);
     end;
@@ -396,7 +399,7 @@ local function worldScan()
         metaRef1=metaRef1+1;
         local temp1=metaRef1;
         local metaRef1=temp15({_id=temp1,__OBJECT_EXISTS=true,_properties={Color=temp10(),Filled=false,NumSides=0,Position=temp19(),Radius=0,Thickness=1,Transparency=1,Visible=false,ZIndex=0},_frame=p("Frame",{Name=temp1,AnchorPoint=temp19(0.5,0.5),BackgroundColor3=temp10(),BackgroundTransparency=1,BorderSizePixel=0,Parent=ctx,Position=temp18(),Size=temp18(),Visible=false,ZIndex=0},{p('UICorner',{Name='_corner',CornerRadius=temp16(1,0)}),p("UIStroke",{Name="_stroke",Color=temp10(),Thickness=1})})},metaRef);
-        constRef[temp1]=metaRef1;
+        targetRef[temp1]=metaRef1;
         return metaRef1;
     end;
     function metaRef:__index(ctx)
@@ -437,7 +440,7 @@ local function worldScan()
         return"Drawing";
     end;
     function metaRef:Destroy()
-        constRef[self._id]=nil;
+        targetRef[self._id]=nil;
         self.__OBJECT_EXISTS=false;
         temp7(self._frame);
     end;
@@ -455,7 +458,7 @@ local function worldScan()
         metaRef1=metaRef1+1;
         local temp1=metaRef1;
         local metaRef1=temp15({_id=temp1,__OBJECT_EXISTS=true,_properties={Center=false,Color=temp10(),Font=0,Outline=false,OutlineColor=temp10(),Position=temp19(),Size=12,Text='',TextBounds=temp19(),Transparency=1,Visible=false,ZIndex=0},_frame=p("TextLabel",{Name=temp1,BackgroundTransparency=1,FontFace=metaRef[0],Parent=ctx,Position=temp18(),Size=temp18(),Text='',TextColor3=temp10(),TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top,Visible=false,ZIndex=0},{p("UIStroke",{Name="_stroke",Color=temp10(),Enabled=false,Thickness=1})})},temp2);
-        constRef[temp1]=metaRef1;
+        targetRef[temp1]=metaRef1;
         return metaRef1;
     end;
     function temp2:__index(ctx)
@@ -467,11 +470,11 @@ local function worldScan()
     end;
     function temp2:__newindex(ctx,metaRef1)
         if self.__OBJECT_EXISTS==true then
-            local constRef=self._properties;
-            if ctx=="TextBounds"or constRef[ctx]==nil or constRef[ctx]==metaRef1 or typeof(constRef[ctx])~=typeof(metaRef1)then
+            local targetRef=self._properties;
+            if ctx=="TextBounds"or targetRef[ctx]==nil or targetRef[ctx]==metaRef1 or typeof(targetRef[ctx])~=typeof(metaRef1)then
                 return;
             end;
-            constRef[ctx]=metaRef1;
+            targetRef[ctx]=metaRef1;
             if ctx=="Center"then
                 self._frame.TextXAlignment=metaRef1 and Enum.TextXAlignment.Center or Enum.TextXAlignment.Left;elseif ctx=='Color'then
                 self._frame.TextColor3=metaRef1;elseif ctx=="Font"then
@@ -498,7 +501,7 @@ local function worldScan()
         return"Drawing";
     end;
     function temp2:Destroy()
-        constRef[self._id]=nil;
+        targetRef[self._id]=nil;
         self.__OBJECT_EXISTS=false;
         temp7(self._frame);
     end;
@@ -559,17 +562,17 @@ local function worldScan()
     end;
     function M1Hold()
         xpcall(function()
-            if temp2:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)and getgenv().LeftClickRemote and game:GetService(constRef[1][constRef[2]]).LocalPlayer.Character:FindFirstChild('Weapon')then
+            if temp2:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)and getgenv().LeftClickRemote and game:GetService(targetRef[1][targetRef[2]]).LocalPlayer.Character:FindFirstChild('Weapon')then
                 getgenv().LeftClickRemote:FireServer(InAir(),temp3.Hit,{['A']=false,["S"]=false,["D"]=false,["W"]=false,["Right"]=false,['Left']=false});
             end;
         end,warn);
     end;
     local ctx={['Left Leg']=true,["Right Leg"]=true,["Right Arm"]=true,['Left Arm']=true,['Torso']=true,["Head"]=true};
-    local constRef=game:GetService(metaRef1[1][metaRef1[2]]).Assets.Anims.Mobs.Monky.Throw;
+    local targetRef=game:GetService(metaRef1[1][metaRef1[2]]).Assets.Anims.Mobs.Monky.Throw;
     function charOffset()
         local temp2=Options.CharOffsetMode.Value;
         for ctx,ctx in pairs(getHumanoid(temp1):GetPlayingAnimationTracks())do
-            if ctx.Animation.AnimationId~=game:GetService(metaRef1[1][metaRef1[2]]).Assets.Anims.Mobs.Mudskipper.Spawn.AnimationId and ctx.Animation.AnimationId~=constRef.AnimationId then
+            if ctx.Animation.AnimationId~=game:GetService(metaRef1[1][metaRef1[2]]).Assets.Anims.Mobs.Mudskipper.Spawn.AnimationId and ctx.Animation.AnimationId~=targetRef.AnimationId then
                 ctx:Stop();
             end;
         end;
@@ -581,7 +584,7 @@ local function worldScan()
         temp1.Character.HumanoidRootPart.Transparency=0;
         temp1.Character.HumanoidRootPart.CanCollide=true;
         if temp2~='Down'then
-            local ctx=getHumanoid(temp1):LoadAnimation(constRef);
+            local ctx=getHumanoid(temp1):LoadAnimation(targetRef);
             ctx:Play();
         else
             local ctx=getHumanoid(temp1):LoadAnimation(game:GetService(metaRef1[1][metaRef1[2]]).Assets.Anims.Mobs.Mudskipper.Spawn);
@@ -590,6 +593,7 @@ local function worldScan()
     end;
     return{noanimations=temp4,charOffset=charOffset,apBreaker=apBreaker,tpMobToMouse=tpMobToMouse,atb=attachToBack,autoclicker=M1Hold,getShouldBlockInput=getShouldBlockInput};
 end
+
 local function walkSpeedHook()
     local ctx=cachedServices[(playerRef[1][playerRef[2]])].LocalPlayer;
     local playerRef=ctx;
@@ -871,6 +875,7 @@ local function walkSpeedHook()
     end;
     return{speed=speed,bvBoost=bvBoost,infjump=infjump,flight=flight,speedOff=speedOff,fixGravity=fixGravity,Noclip=Noclip,kowner=kowner,revertNoclip=revertNoclip};
 end
+
 local function worldScan2()
     local ctx=cachedServices[(constRef1[1][constRef1[2]])].LocalPlayer;
     local e=ctx;
@@ -1062,70 +1067,67 @@ local function worldScan2()
     end;
     return{streamermode=streamermode,autoloot=autoloot,autowisp=autowisp,proximitycheck=proximitycheck,unStreamerMode=unStreamerMode,compactextendedlb=compactextendedlb};
 end
-local function programFunction7()
-    pcall(function()
-        if Toggles.FullBright.Value then
-            constRef[1][constRef[2]]=Connect(const1.RenderStepped,function()
-                pcall(function()
-                    const2.ClockVal.Value=14;
-                    const2.AreaBrightness.Value=2;
-                    const2.AreaOutdoorAmbient.Value=Color3.new(255,255,255);
-                    const2.AreaAmbient.Value=Color3.new(255,255,255);
-                end);
+
+pcall(function()
+    if Toggles.FullBright.Value then
+        constRef[1][constRef[2]]=Connect(const1.RenderStepped,function()
+            pcall(function()
+                const2.ClockVal.Value=14;
+                const2.AreaBrightness.Value=2;
+                const2.AreaOutdoorAmbient.Value=Color3.new(255,255,255);
+                const2.AreaAmbient.Value=Color3.new(255,255,255);
             end);
-        else
-            if constRef[1][constRef[2]]~=nil then
-                getgenv().Disconnect(constRef[1][constRef[2]]);
-            end;
+        end);
+    else
+        if constRef[1][constRef[2]]~=nil then
+            getgenv().Disconnect(constRef[1][constRef[2]]);
         end;
-    end);
-end
-local function programFunction8()
-    pcall(function()
-        if Toggles.NoFog.Value then
-            constRef0[1][constRef0[2]]=Connect(const1.RenderStepped,function()
-                pcall(function()
-                    game.Lighting.FogStart=10000000000;
-                    game.Lighting.FogEnd=10000000000;
-                    if not cachedServices['Lighting'].Atmosphere:IsA("Folder")then
-                        cachedServices["Lighting"].Atmosphere:Destroy();
-                        Instance.new("Folder",cachedServices["Lighting"].Atmosphere).Name="Atmosphere";
-                    end;
-                    if cachedServices["Lighting"].Atmosphere then
-                        cachedServices['Lighting'].Atmosphere.Parent=cachedServices[(constRef[1][constRef[2]])];
-                    end;
-                end);
+    end;
+end);
+
+pcall(function()
+    if Toggles.NoFog.Value then
+        targetRef0[1][targetRef0[2]]=Connect(targetRef.RenderStepped,function()
+            pcall(function()
+                game.Lighting.FogStart=10000000000;
+                game.Lighting.FogEnd=10000000000;
+                if not cachedServices['Lighting'].Atmosphere:IsA("Folder")then
+                    cachedServices["Lighting"].Atmosphere:Destroy();
+                    Instance.new("Folder",cachedServices["Lighting"].Atmosphere).Name="Atmosphere";
+                end;
+                if cachedServices["Lighting"].Atmosphere then
+                    cachedServices['Lighting'].Atmosphere.Parent=cachedServices[(targetRef2[1][targetRef2[2]])];
+                end;
             end);
-        else
-            if constRef0[1][constRef0[2]]~=nil then
-                getgenv().Disconnect(constRef0[1][constRef0[2]]);
-            end;
+        end);
+    else
+        if targetRef0[1][targetRef0[2]]~=nil then
+            getgenv().Disconnect(targetRef0[1][targetRef0[2]]);
         end;
-    end);
-end
-local function programFunction9()
-    xpcall(function()
-        if Toggles.ATB.Value then
-            constRef[1][constRef[2]]=Connect(const1.RenderStepped,const2.atb);
-        else
-            if constRef[1][constRef[2]]~=nil then
-                getgenv().Disconnect(constRef[1][constRef[2]]);
-                firesignal(game.ReplicatedStorage.Requests.SetCameraSubject.OnClientEvent,getHumanoid(const3));
-            end;
+    end;
+end);
+
+xpcall(function()
+    if Toggles.ATB.Value then
+        constRef[1][constRef[2]]=Connect(const1.RenderStepped,const2.atb);
+    else
+        if constRef[1][constRef[2]]~=nil then
+            getgenv().Disconnect(constRef[1][constRef[2]]);
+            firesignal(game.ReplicatedStorage.Requests.SetCameraSubject.OnClientEvent,getHumanoid(const3));
         end;
-    end,warn);
-end
-local function programFunction10()
-    pcall(function()
-        if Toggles.InfJump.Value then
-            constRef[1][constRef[2]]=Connect(const1.RenderStepped,const2.infjump);
-        else
-            if constRef[1][constRef[2]]~=nil then
-                getgenv().Disconnect(constRef[1][constRef[2]]);
-            end;
+    end;
+end,warn);
+
+pcall(function()
+    if Toggles.InfJump.Value then
+        constRef[1][constRef[2]]=Connect(const1.RenderStepped,const2.infjump);
+    else
+        if constRef[1][constRef[2]]~=nil then
+            getgenv().Disconnect(constRef[1][constRef[2]]);
         end;
-    end);
-end
+    end;
+end);
+
 local function worldScan3()
     if Toggles.SilentAim.Value then
         constRef[1][constRef[2]]=Connect(const1.RenderStepped,function()
@@ -1161,9 +1163,10 @@ local function worldScan3()
         end;
     end;
 end
+
 local function spawnTask()
-    local ctx=game:GetService(constRef[1][constRef[2]]).Assets.Anims.Gestures;
-    local constRef=ctx:FindFirstChild(const1[1]);
+    local ctx=game:GetService(targetRef0[1][targetRef0[2]]).Assets.Anims.Gestures;
+    local targetRef0=ctx:FindFirstChild(targetRef[1]);
     local temp1=Player.Character and Player.Character:WaitForChild("Humanoid");
     local temp2=getgenv().require(game.ReplicatedStorage.EffectReplicator);
     if not temp1 or temp2:FindEffect('Gesturing')then
@@ -1172,12 +1175,12 @@ local function spawnTask()
     local temp3=temp2:CreateEffect('Action');
     local temp4=temp2:CreateEffect("Gesturing");
     local temp5=temp2:CreateEffect("MobileAction");
-    for const1,const1 in pairs(temp1:GetPlayingAnimationTracks())do
-        if const1.Animation.Parent==ctx then
-            const1:Stop();
+    for targetRef,targetRef in pairs(temp1:GetPlayingAnimationTracks())do
+        if targetRef.Animation.Parent==ctx then
+            targetRef:Stop();
         end;
     end;
-    temp1:LoadAnimation(constRef):Play();
+    temp1:LoadAnimation(targetRef0):Play();
     repeat
         task.wait();
     until temp1.MoveDirection.Magnitude>0;
@@ -1185,28 +1188,29 @@ local function spawnTask()
     temp3:Remove();
     temp4:Remove();
     temp5:Remove();
-    for constRef,constRef in pairs(temp1:GetPlayingAnimationTracks())do
-        if constRef.Animation.Parent==ctx then
-            constRef:Stop();
-            if Self.Name=='Gesture'and Toggles.UnlockEmotes.Value and const1[1]then
-                task.spawn(const2,const1);
+    for targetRef0,targetRef0 in pairs(temp1:GetPlayingAnimationTracks())do
+        if targetRef0.Animation.Parent==ctx then
+            targetRef0:Stop();
+            if Self.Name=='Gesture'and Toggles.UnlockEmotes.Value and targetRef[1]then
+                task.spawn(targetRef2,targetRef);
             end;
         end;
     end;
 end
-local function programFunction13()
-    const0.__index=const0;
-    self=setmetatable(const0,{});
+
+local function findFirstChild()
+    targetRef0.__index=targetRef0;
+    self=setmetatable(targetRef0,{});
     local ctx={["rbxassetid://4648298786"]=true,['rbxassetid://9598537410']=true,["rbxassetid://5953542566"]=true,["rbxassetid://5808247302"]=true,['rbxassetid://4350692902']=true,["rbxassetid://5298493979"]=true,['rbxassetid://6383768294']=true,['rbxassetid://4350475114']=true,["rbxassetid://4340253186"]=true,["rbxassetid://5641574212"]=true,["rbxassetid://28166555"]=true,["rbxassetid://9598562590"]=true,['rbxassetid://4350691676']=true,['rbxassetid://4350477664']=true,["rbxassetid://379398649"]=true,["rbxassetid://5697563351"]=true,["rbxassetid://8009408489"]=true,["rbxassetid://6383781483"]=true,["rbxassetid://211059855"]=true,['rbxassetid://4350402741']=true,['rbxassetid://4350403698']=true,['rbxassetid://8230353450']=true,['rbxassetid://5647992785']=true,["rbxassetid://9598551746"]=true,['rbxassetid://4954186776']=true,["http://www.roblox.com/asset/?id=180435571"]=true};
     local temp1={};
     local temp2={};
     local temp3=false;
     getgenv().ParryableAnimPlayed=false;
-    const0.rollOnFeint=function(ctx,const1,constRef)
-        if ctx.TimePosition==0 and tick()-constRef>0.1 and ctx.Speed>0.1 and string.match(const1.Name,".")~='.'then
+    targetRef0.rollOnFeint=function(ctx,targetRef,targetRef7)
+        if ctx.TimePosition==0 and tick()-targetRef7>0.1 and ctx.Speed>0.1 and string.match(targetRef.Name,".")~='.'then
             if Toggles.RollOnFeint.Value then
                 rainlibrary:Notify('feinted. blocking');
-                const0.pvpblock();
+                targetRef0.pvpblock();
             end;
             rainlibrary:Notify("caught feint");
             getgenv().ParryableAnimPlayed=false;
@@ -1214,171 +1218,171 @@ local function programFunction13()
         end;
         return false;
     end;
-    const0.pvpblock=function()
-        const1:SendKeyEvent(true,'F',false,game);
+    targetRef0.pvpblock=function()
+        targetRef:SendKeyEvent(true,'F',false,game);
         task.wait(0.3);
-        const1:SendKeyEvent(false,'F',false,game);
+        targetRef:SendKeyEvent(false,'F',false,game);
     end;
-    const0.forceNonFeintedRoll=function()
-        const1:SendKeyEvent(true,"Q",false,game);
+    targetRef0.forceNonFeintedRoll=function()
+        targetRef:SendKeyEvent(true,"Q",false,game);
         task.wait(0.1);
-        const1:SendKeyEvent(false,'Q',false,game);
+        targetRef:SendKeyEvent(false,'Q',false,game);
     end;
-    const0.roll=function()
-        const1:SendKeyEvent(true,'Q',false,game);
+    targetRef0.roll=function()
+        targetRef:SendKeyEvent(true,'Q',false,game);
         task.wait(0.1);
-        const1:SendKeyEvent(false,'Q',false,game);
+        targetRef:SendKeyEvent(false,'Q',false,game);
     end;
-    const0.showState=function(ctx,...)
+    targetRef0.showState=function(ctx,...)
         if Toggles.ShowAPState.Value then
             getgenv().rainlibrary:Notify(string.format(...),ctx<1 and 1 or ctx);
         end;
     end;
-    const0.parry=function()
-        const1:SendKeyEvent(true,'F',false,game);
+    targetRef0.parry=function()
+        targetRef:SendKeyEvent(true,'F',false,game);
         task.wait(0.1);
-        const1:SendKeyEvent(false,'F',false,game);
+        targetRef:SendKeyEvent(false,'F',false,game);
     end;
-    const0.handleAnimation=function(const1,temp2)
+    targetRef0.handleAnimation=function(targetRef,temp2)
         local temp4,_=pcall(function()
             local temp4=tostring(temp2.Animation.AnimationId);
-            if Toggles.OnlyParryMobs.Value and game:GetService(constRef2[1][constRef2[2]]):FindFirstChild(const1.Name)then
+            if Toggles.OnlyParryMobs.Value and game:GetService(targetRef2[1][targetRef2[2]]):FindFirstChild(targetRef.Name)then
                 return;
             end;
-            if Toggles.OnlyParryPlayers.Value and not game:GetService(constRef2[1][constRef2[2]]):FindFirstChild(const1.Name)then
+            if Toggles.OnlyParryPlayers.Value and not game:GetService(targetRef2[1][targetRef2[2]]):FindFirstChild(targetRef.Name)then
                 return;
             end;
             if temp1[temp4]then
                 return;
             end;
-            local constRef2=0;
+            local targetRef2=0;
             temp1[temp4]=true;
-            constRef2=task.wait();
+            targetRef2=task.wait();
             temp1[temp4]=false;
-            if constRef3[1][constRef3[2]][temp4]or constRef3[1][constRef3[2]][temp4:match("%d+")]then
+            if targetRef3[1][targetRef3[2]][temp4]or targetRef3[1][targetRef3[2]][temp4:match("%d+")]then
                 if temp2.Animation.AnimationId=='rbxassetid://8940731625'then
-                    constRef4[1][constRef4[2]]=true;
-                    getgenv().primaname=const1.Name;
+                    targetRef4[1][targetRef4[2]]=true;
+                    getgenv().primaname=targetRef.Name;
                 end;
                 if temp2.Animation.AnimationId=="rbxassetid://9657469282"and not Toggles.ParryVents.Value then
                     return;
                 end;
-                local ctx=constRef3[1][constRef3[2]][temp4]or constRef3[1][constRef3[2]][temp4:match("%d+")];
-                if(const1:GetPivot().Position-playerRef.Character:GetPivot().Position).Magnitude>ctx['Range']then
+                local ctx=targetRef3[1][targetRef3[2]][temp4]or targetRef3[1][targetRef3[2]][temp4:match("%d+")];
+                if(targetRef:GetPivot().Position-playerRef.Character:GetPivot().Position).Magnitude>ctx['Range']then
                     return;
                 end;
                 if temp3 then
                     return;
                 end;
-                if Toggles.DontParryGuildMates.Value and const6:GetPlayerFromCharacter(const1)then
-                    local ctx=const6:GetPlayerFromCharacter(const1);
+                if Toggles.DontParryGuildMates.Value and targetRef6:GetPlayerFromCharacter(targetRef)then
+                    local ctx=targetRef6:GetPlayerFromCharacter(targetRef);
                     if ctx:GetAttribute('Guild')==playerRef:GetAttribute("Guild")then
                         return;
                     end;
                 end;
                 getgenv().ParryableAnimPlayed=true;
-                local const6=ctx["Wait"];
-                if constRef4[1][constRef4[2]]and temp2.Animation.AnimationId=="rbxassetid://6432260013"then
-                    getgenv().primaname=const1.Name;
-                    const6=500;
+                local targetRef6=ctx["Wait"];
+                if targetRef4[1][targetRef4[2]]and temp2.Animation.AnimationId=="rbxassetid://6432260013"then
+                    getgenv().primaname=targetRef.Name;
+                    targetRef6=500;
                 end;
-                const6=const6-constRef2*1000;
+                targetRef6=targetRef6-targetRef2*1000;
                 if Toggles.OnlyRoll.Value then
-                    const6=const6-75;
+                    targetRef6=targetRef6-75;
                 end;
                 if Toggles.AutoPingAdjust.Value then
-                    const6=ctx['Wait']-calculatedPingOffset();
-                    const6=ctx['Wait']-Options["PingAdjust"].Value/1000;
+                    targetRef6=ctx['Wait']-calculatedPingOffset();
+                    targetRef6=ctx['Wait']-Options["PingAdjust"].Value/1000;
                 else
-                    const6=ctx['Wait']-Options["PingAdjust"].Value/1000;
+                    targetRef6=ctx['Wait']-Options["PingAdjust"].Value/1000;
                 end;
-                if constRef[1][constRef[2]]:FindEffect("MidAttack")and Toggles.AutoFeint.Value then
+                if targetRef7[1][targetRef7[2]]:FindEffect("MidAttack")and Toggles.AutoFeint.Value then
                     mouse2click(0,0);
                 end;
-                if constRef[1][constRef[2]]:FindEffect('UsingSpell')then
+                if targetRef7[1][targetRef7[2]]:FindEffect('UsingSpell')then
                     getgenv().ParryableAnimPlayed=false;
                     return;
                 end;
-                local constRef2=tick();
-                const0.showState(math.round(ctx.Wait)/1000,'Auto Parry [Waiting] %s ms %s',tostring(math.round(ctx.Wait)),ctx.Name);
+                local targetRef2=tick();
+                targetRef0.showState(math.round(ctx.Wait)/1000,'Auto Parry [Waiting] %s ms %s',tostring(math.round(ctx.Wait)),ctx.Name);
                 repeat
                     task.wait();
-                    const6=ctx['Wait'];
+                    targetRef6=ctx['Wait'];
                     if Toggles.AutoPingAdjust.Value then
-                        const6=ctx['Wait']-calculatedPingOffset();
-                        const6=const6-Options['PingAdjust'].Value/1000;
+                        targetRef6=ctx['Wait']-calculatedPingOffset();
+                        targetRef6=targetRef6-Options['PingAdjust'].Value/1000;
                     else
-                        const6=ctx["Wait"]-Options['PingAdjust'].Value/1000;
+                        targetRef6=ctx["Wait"]-Options['PingAdjust'].Value/1000;
                     end;
-                    if const0.rollOnFeint(temp2,const1,constRef2)==true then
+                    if targetRef0.rollOnFeint(temp2,targetRef,targetRef2)==true then
                         getgenv().ParryableAnimPlayed=false;
                         return;
                     end;
-                until Toggles.ProperPingAdjustTest.Value and temp2.TimePosition>=const6/1000 or not Toggles.ProperPingAdjustTest.Value and tick()-constRef2>=const6/1000 or not temp2.IsPlaying;
+                until Toggles.ProperPingAdjustTest.Value and temp2.TimePosition>=targetRef6/1000 or not Toggles.ProperPingAdjustTest.Value and tick()-targetRef2>=targetRef6/1000 or not temp2.IsPlaying;
                 if not temp2.IsPlaying then
                     getgenv().ParryableAnimPlayed=false;
                     temp3=false;
                     return;
                 end;
-                if not constRef2 then
+                if not targetRef2 then
                     getgenv().ParryableAnimPlayed=false;
                     return;
                 end;
-                if const0.rollOnFeint(temp2,const1,constRef2)==true then
+                if targetRef0.rollOnFeint(temp2,targetRef,targetRef2)==true then
                     getgenv().ParryableAnimPlayed=false;
                     return;
                 end;
-                if constRef[1][constRef[2]]:FindEffect('UsingSpell')then
+                if targetRef7[1][targetRef7[2]]:FindEffect('UsingSpell')then
                     getgenv().ParryableAnimPlayed=false;
                     return;
                 end;
-                const0.showState(math.round(ctx.Wait)/1000,"Auto Parry [Handling] %s ms %s",tostring(math.round(ctx.Wait)),ctx.Name);
-                if constRef[1][constRef[2]]:FindEffect('ParryCool')then
+                targetRef0.showState(math.round(ctx.Wait)/1000,"Auto Parry [Handling] %s ms %s",tostring(math.round(ctx.Wait)),ctx.Name);
+                if targetRef7[1][targetRef7[2]]:FindEffect('ParryCool')then
                     getgenv().ParryableAnimPlayed=false;
-                    const0.showState(1.5,'Auto Parry [Backed up] ParryCD %s',ctx.Name);
-                    const0.roll();
+                    targetRef0.showState(1.5,'Auto Parry [Backed up] ParryCD %s',ctx.Name);
+                    targetRef0.roll();
                     return;
                 end;
                 if ctx["Roll"]then
                     getgenv().ParryableAnimPlayed=false;
-                    const0.showState(1.5,"Auto Parry [Handled] Rolled %s",ctx.Name);
-                    const0.roll();
+                    targetRef0.showState(1.5,"Auto Parry [Handled] Rolled %s",ctx.Name);
+                    targetRef0.roll();
                     return;
                 end;
                 temp3=true;
-                for constRef=1,ctx["RepeatParryAmount"]+1 do
-                    constRef2=tick();
-                    if not workspace:FindFirstChild("Live"):FindFirstChild(const1.Name)then
+                for targetRef7=1,ctx["RepeatParryAmount"]+1 do
+                    targetRef2=tick();
+                    if not workspace:FindFirstChild("Live"):FindFirstChild(targetRef.Name)then
                         getgenv().ParryableAnimPlayed=false;
                         temp3=false;
                         break;
                     end;
-                    if(const1:GetPivot().Position-playerRef.Character:GetPivot().Position).Magnitude<ctx['Range']then
+                    if(targetRef:GetPivot().Position-playerRef.Character:GetPivot().Position).Magnitude<ctx['Range']then
                         if ctx['Roll']then
                             getgenv().ParryableAnimPlayed=false;
-                            const0.showState(ctx["RepeatParryDelay"]/1000,"Auto Parry [Handled] Rolled %s",ctx.Name);
-                            const0.roll();
+                            targetRef0.showState(ctx["RepeatParryDelay"]/1000,"Auto Parry [Handled] Rolled %s",ctx.Name);
+                            targetRef0.roll();
                             return;
                         else
-                            const0.showState(ctx["RepeatParryDelay"]/1000,'Auto Parry [Handled] Parried %s',ctx.Name);
-                            const0.parry();
+                            targetRef0.showState(ctx["RepeatParryDelay"]/1000,'Auto Parry [Handled] Parried %s',ctx.Name);
+                            targetRef0.parry();
                         end;
                     end;
-                    constRef2=tick();
+                    targetRef2=tick();
                     repeat
                         task.wait();
-                        const6=ctx['RepeatParryDelay'];
-                        if constRef4[1][constRef4[2]]and temp2.Animation.AnimationId=="rbxassetid://6432260013"then
-                            const6=0.25;
+                        targetRef6=ctx['RepeatParryDelay'];
+                        if targetRef4[1][targetRef4[2]]and temp2.Animation.AnimationId=="rbxassetid://6432260013"then
+                            targetRef6=0.25;
                         end;
                         if Toggles.AutoPingAdjust.Value then
-                            local const1=calculatedPingOffset();
-                            const6=ctx['RepeatParryDelay']-const1;
-                            const6=const6-Options["PingAdjust"].Value/1000;
+                            local targetRef=calculatedPingOffset();
+                            targetRef6=ctx['RepeatParryDelay']-targetRef;
+                            targetRef6=targetRef6-Options["PingAdjust"].Value/1000;
                         else
-                            const6=ctx['RepeatParryDelay']-Options["PingAdjust"].Value/1000;
+                            targetRef6=ctx['RepeatParryDelay']-Options["PingAdjust"].Value/1000;
                         end;
-                    until Toggles.ProperPingAdjustTest.Value and temp2.TimePosition>=const6/1000 or not Toggles.ProperPingAdjustTest.Value and tick()-constRef2>=const6/1000 or not temp2.IsPlaying;
+                    until Toggles.ProperPingAdjustTest.Value and temp2.TimePosition>=targetRef6/1000 or not Toggles.ProperPingAdjustTest.Value and tick()-targetRef2>=targetRef6/1000 or not temp2.IsPlaying;
                     if not temp2.IsPlaying then
                         getgenv().ParryableAnimPlayed=false;
                         temp3=false;
@@ -1388,17 +1392,17 @@ local function programFunction13()
                 getgenv().ParryableAnimPlayed=false;
                 temp3=false;
             else
-                if not Toggles.AnimLog.Value or(const1:GetPivot().Position-playerRef.Character:GetPivot().Position).Magnitude>Options["MaxLogDistance"].Value then
+                if not Toggles.AnimLog.Value or(targetRef:GetPivot().Position-playerRef.Character:GetPivot().Position).Magnitude>Options["MaxLogDistance"].Value then
                     return;
                 end;
-                local const1=5;
+                local targetRef=5;
                 if Toggles.PERMAAnimNotifications.Value then
-                    const1=9e9;
+                    targetRef=9e9;
                 end;
                 if ctx[temp4]then
                     return;
                 end;
-                rainlibrary:Notify('Unrecognized anim: '..temp4:match("%d+").." | "..getInfo(temp4:match('%d+')).Name,const1);
+                rainlibrary:Notify('Unrecognized anim: '..temp4:match("%d+").." | "..getInfo(temp4:match('%d+')).Name,targetRef);
             end;
         end);
         if not temp4 then
@@ -1406,36 +1410,36 @@ local function programFunction13()
             temp3=false;
         end;
     end;
-    const0.newProjectile=function(ctx)
+    targetRef0.newProjectile=function(ctx)
         if Toggles.AutoParry.Value then
-            local const1,constRef=pcall(function()
+            local targetRef,targetRef7=pcall(function()
                 if not throwndata[ctx.Name]then
                     return;
                 end;
                 if ctx.Name=='PerilousAttack'and not workspace.Live:FindFirstChild('.chaser')then
                     return;
                 end;
-                local const1=throwndata[ctx.Name];
-                if const1 then
+                local targetRef=throwndata[ctx.Name];
+                if targetRef then
                     while task.wait()do
                         repeat
                             task.wait();
-                        until not const1.IgnoreRange and(ctx.CFrame.Position-getRoot(playerRef).CFrame.Position).Magnitude<const1.Range or const1.IgnoreRange or ctx.Parent~=workspace.Thrown;
+                        until not targetRef.IgnoreRange and(ctx.CFrame.Position-getRoot(playerRef).CFrame.Position).Magnitude<targetRef.Range or targetRef.IgnoreRange or ctx.Parent~=workspace.Thrown;
                         if(ctx.Parent~=workspace.Thrown or ctx.Parent==nil or ctx==nil)and ctx.Parent.Name~='.chaser'then
                             getgenv().ParryableAnimPlayed=false;
                             break;
                         end;
                         getgenv().ParryableAnimPlayed=true;
-                        local constRef=calculatedPingOffset();
-                        task.wait(const1.Delay/1000-constRef/1000);
-                        if const1.Roll then
-                            const0.showState(1.5,"Auto Parry [Handled] Rolled %s",ctx.Name);
-                            const0.roll();
+                        local targetRef7=calculatedPingOffset();
+                        task.wait(targetRef.Delay/1000-targetRef7/1000);
+                        if targetRef.Roll then
+                            targetRef0.showState(1.5,"Auto Parry [Handled] Rolled %s",ctx.Name);
+                            targetRef0.roll();
                             getgenv().ParryableAnimPlayed=false;
                             break;
                         else
-                            const0.showState(1.5,"Auto Parry [Handled] Parried %s",ctx.Name);
-                            const0.parry();
+                            targetRef0.showState(1.5,"Auto Parry [Handled] Parried %s",ctx.Name);
+                            targetRef0.parry();
                             getgenv().ParryableAnimPlayed=false;
                             break;
                         end;
@@ -1443,12 +1447,12 @@ local function programFunction13()
                     end;
                 end;
             end);
-            if not const1 then
+            if not targetRef then
                 getgenv().ParryableAnimPlayed=false;
             end;
         end;
     end;
-    const0.newCharacter=function(ctx)
+    targetRef0.newCharacter=function(ctx)
         xpcall(function()
             if temp2[ctx.Name]then
                 return;
@@ -1457,33 +1461,33 @@ local function programFunction13()
             repeat
                 task.wait();
             until ctx:FindFirstChild("Humanoid");
-            local const1=ctx:FindFirstChild('Humanoid');
-            local constRef;
+            local targetRef=ctx:FindFirstChild('Humanoid');
+            local targetRef7;
             if ctx.Name==".chaser"then
-                constRef=Connect(ctx.ChildAdded,function(const1)
+                targetRef7=Connect(ctx.ChildAdded,function(targetRef)
                     if Toggles.AutoParry.Value and ctx~=playerRef.Character then
-                        const0.newProjectile(const1);
+                        targetRef0.newProjectile(targetRef);
                     end;
                 end);
             end;
-            local constRef2=Connect(const1.AnimationPlayed,function(const1)
+            local targetRef2=Connect(targetRef.AnimationPlayed,function(targetRef)
                 if Toggles.AutoParry.Value and(ctx~=playerRef.Character and not Toggles.LogSelf.Value or Toggles.LogSelf.Value)then
-                    const0.handleAnimation(ctx,const1);
+                    targetRef0.handleAnimation(ctx,targetRef);
                 end;
                 if ctx==playerRef.Character and Toggles.AutoFish.Value then
-                    getgenv().autofish(const1);
+                    getgenv().autofish(targetRef);
                 end;
             end);
             repeat
                 task.wait(5);
             until ctx.Parent~=workspace.Live;
-            if constRef then
-                Disconnect(constRef);
+            if targetRef7 then
+                Disconnect(targetRef7);
             end;
-            Disconnect(constRef2);
+            Disconnect(targetRef2);
             temp2[ctx.Name]=false;
             if getgenv().primaname~=nil and ctx.Name==getgenv().primaname then
-                constRef4[1][constRef4[2]]=false;
+                targetRef4[1][targetRef4[2]]=false;
             end;
         end,warn);
     end;

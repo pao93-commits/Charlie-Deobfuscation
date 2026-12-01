@@ -26,6 +26,7 @@ local function programFunction1()
         end;
     end;
 end
+
 local function programFunction2()
     while true do
         if const0[2][const0[1]]then
@@ -41,6 +42,7 @@ local function programFunction2()
         end;
     end;
 end
+
 local function hookNamecall(ctx,...)
     if const0[2][const0[1]]then
         return const1[2][const1[1]](ctx,...);
@@ -56,28 +58,27 @@ local function hookNamecall(ctx,...)
     end;
     return const1[2][const1[1]](ctx,...);
 end
-local function worldScan()
-    local ctx,P=const0:WorldToViewportPoint(const1.Position+Vector3.new(0,const1.Size.Y/2,0));
-    if P then
-        const2.text.Position=Vector2.new(ctx.X,ctx.Y);
-        if const3=="Events"then
-            const2.text.Text=const1.Name.." | "..tostring(math.floor((const1.Position-playerRef.Character.HumanoidRootPart.Position).Magnitude))..'m';elseif const3=="Bobber"then
-            const2.text.Text=const1.Name.." | "..tostring(const1.Parent.values.bobberzone.Value);
-        else
-            const2.text.Text=const1.Name;
-        end;
-        const2.text.Visible=true;
+
+local ctx,P=targetRef0:WorldToViewportPoint(targetRef1.Position+Vector3.new(0,targetRef1.Size.Y/2,0));
+if P then
+    targetRef.text.Position=Vector2.new(ctx.X,ctx.Y);
+    if targetRef3=="Events"then
+        targetRef.text.Text=targetRef1.Name.." | "..tostring(math.floor((targetRef1.Position-playerRef.Character.HumanoidRootPart.Position).Magnitude))..'m';elseif targetRef3=="Bobber"then
+        targetRef.text.Text=targetRef1.Name.." | "..tostring(targetRef1.Parent.values.bobberzone.Value);
     else
-        const2.text.Visible=false;
+        targetRef.text.Text=targetRef1.Name;
     end;
-end
-local function worldScan2()
-    while Settings.Items.AutoEnchant do
-        const0[2][const0[1]].HumanoidRootPart.CFrame=const1;
-        task.wait(0.25);
-    end;
-end
-local function programFunction6(ctx)
+    targetRef.text.Visible=true;
+else
+    targetRef.text.Visible=false;
+end;
+
+while Settings.Items.AutoEnchant do
+    targetRef0[2][targetRef0[1]].HumanoidRootPart.CFrame=targetRef;
+    task.wait(0.25);
+end;
+
+local function taskHelper(ctx)
     task.wait();
     if ctx and ctx.Name=='bobber'then
         const0:ClearESP("Bobber");

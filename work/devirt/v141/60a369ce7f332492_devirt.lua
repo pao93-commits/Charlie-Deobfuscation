@@ -1,4 +1,4 @@
-local function programFunction1()
+local function scanChildren()
     local ctx=game.Players.LocalPlayer;
     local temp1=ctx.Character and ctx.Character:FindFirstChild("Humanoid");
     if not temp1 then
@@ -13,27 +13,30 @@ local function programFunction1()
         end;
     end;
 end
+
 local function programFunction2()
     local ctx=game.Players.LocalPlayer;
-    for const0,const0 in next,const0:GetDescendants()do
-        if const0:IsA("StringValue")and const0.Value==tostring(ctx)or const0:IsA('ObjectValue')and const0.Value==ctx then
-            return const0.Parent.Parent;
+    for targetRef,targetRef in next,targetRef:GetDescendants()do
+        if targetRef:IsA("StringValue")and targetRef.Value==tostring(ctx)or targetRef:IsA('ObjectValue')and targetRef.Value==ctx then
+            return targetRef.Parent.Parent;
         end;
     end;
 end
+
 local function programFunction3()
     local ctx=game.Players.LocalPlayer;
-    for const0,const0 in next,const0:GetDescendants()do
-        if const0:IsA('StringValue')and const0.Value==tostring(ctx)or const0:IsA("ObjectValue")and const0.Value==ctx then
-            return const0.Parent.Parent;
+    for targetRef,targetRef in next,targetRef:GetDescendants()do
+        if targetRef:IsA('StringValue')and targetRef.Value==tostring(ctx)or targetRef:IsA("ObjectValue")and targetRef.Value==ctx then
+            return targetRef.Parent.Parent;
         end;
     end;
 end
+
 local function programFunction4()
     local ctx=game.Players.LocalPlayer;
-    for const0,const0 in next,const0:GetDescendants()do
-        if const0:IsA("StringValue")and const0.Value==ctx or const0:IsA("ObjectValue")and const0.Value==ctx then
-            return const0.Parent;
+    for targetRef,targetRef in next,targetRef:GetDescendants()do
+        if targetRef:IsA("StringValue")and targetRef.Value==ctx or targetRef:IsA("ObjectValue")and targetRef.Value==ctx then
+            return targetRef.Parent;
         end;
     end;
 end

@@ -30,6 +30,8 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(REPO, 'bin')
+sys.path.insert(0, os.path.join(REPO, 'scripts'))
+import devirt_names  # noqa: E402
 
 NAME_RULES = [
     (r'getrawmetatable\(game\)', 'installIndexHook'),
@@ -47,25 +49,11 @@ NAME_RULES = [
 
 
 def infer_name(body, idx):
-    for pat, name in NAME_RULES:
-        if re.search(pat, body):
-            return name
-    return f'programFunction{idx}'
+    return devirt_names.infer_function_name(body, idx)
 
 
 def infer_cell_name(cell, body):
-    # usage-based naming: the most distinctive access wins
-    if re.search(r'\b' + cell + r'\.Character\b', body):
-        return 'playerRef'
-    if re.search(r'==\s*' + cell + r'\b', body):
-        return 'metaRef'
-    if re.search(r'\b' + cell + r'\.ClassName\b', body) or re.search(r'\b' + cell + r'\.CFrame\b', body):
-        return 'targetRef'
-    if re.search(r'\b' + cell + r'\.Health\b', body):
-        return 'humanoidRef'
-    if re.search(r'\b' + cell + r'\[1\]\[\s*' + cell + r'\[2\]\s*\]', body):
-        return 'constRef'
-    return None
+    return devirt_names.infer_cell_name(cell, body)
 
 
 def split_top_level_blocks(text):
@@ -147,21 +135,7 @@ def restructure(text):
         # rename remaining obfuscator-chosen cellN / varN locals to neutral,
         # renameable names (token-level, shadowing-safe within the function)
         def neutral(s, pat, prefix):
-            existing = set(re.findall(r'\b[A-Za-z_][A-Za-z0-9_]*\b', s))
-            mapping = {}
-            def rep(m):
-                orig = m.group(0)
-                if orig in mapping:
-                    return mapping[orig]
-                cand = prefix + m.group(1)
-                k = 2
-                while cand in existing:
-                    cand = prefix + m.group(1) + '_' + str(k)
-                    k += 1
-                existing.add(cand)
-                mapping[orig] = cand
-                return cand
-            return re.sub(r'\b' + pat + r'(\d+)\b', rep, s)
+            return devirt_names.neutralize(s, pat, prefix)
         inner2 = neutral(inner2, r'cell', 'value')
         inner2 = neutral(inner2, r'var', 'temp')
         fname = infer_name(inner2, bi)
@@ -177,7 +151,18 @@ def restructure(text):
         while lines and not lines[-1].strip():
             lines.pop()
         lines = [l[4:] if l.startswith('    ') else l for l in lines]
-        out.append(f'local function {fname}({params})\n' + '\n'.join(lines) + '\nend')
+        body_text = '\n'.join(lines)
+        can_inline = (params.strip() == ''
+                      and not re.search(r'\bbreak\b', body_text)
+                      and not re.search(r'\breturn\b', body_text)
+                      and '...' not in body_text)
+        if can_inline:
+            # zero-parameter closure = the VM's top-level chunk; emit its
+            # body as top-level statements, not as an uncalled function.
+            # A body with break/return/... only compiles inside a function.
+            out.append(body_text)
+        else:
+            out.append(f'local function {fname}({params})\n' + '\n'.join(lines) + '\nend')
     return '\n\n'.join(out) + '\n' if out else ''
 
 
