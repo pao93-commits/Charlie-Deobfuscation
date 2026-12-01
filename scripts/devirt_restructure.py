@@ -54,15 +54,15 @@ def infer_name(body, idx):
 
 
 def infer_cell_name(cell, body):
-    # usage-based naming: the first distinctive access wins
+    # usage-based naming: the most distinctive access wins
     if re.search(r'\b' + cell + r'\.Character\b', body):
         return 'playerRef'
+    if re.search(r'==\s*' + cell + r'\b', body):
+        return 'metaRef'
     if re.search(r'\b' + cell + r'\.ClassName\b', body) or re.search(r'\b' + cell + r'\.CFrame\b', body):
         return 'targetRef'
     if re.search(r'\b' + cell + r'\.Health\b', body):
         return 'humanoidRef'
-    if re.search(r'==\s*' + cell + r'\b', body):
-        return 'metaRef'
     if re.search(r'\b' + cell + r'\[1\]\[\s*' + cell + r'\[2\]\s*\]', body):
         return 'constRef'
     return None
@@ -148,13 +148,18 @@ def restructure(text):
         # renameable names (token-level, shadowing-safe within the function)
         def neutral(s, pat, prefix):
             existing = set(re.findall(r'\b[A-Za-z_][A-Za-z0-9_]*\b', s))
+            mapping = {}
             def rep(m):
+                orig = m.group(0)
+                if orig in mapping:
+                    return mapping[orig]
                 cand = prefix + m.group(1)
                 k = 2
                 while cand in existing:
                     cand = prefix + m.group(1) + '_' + str(k)
                     k += 1
                 existing.add(cand)
+                mapping[orig] = cand
                 return cand
             return re.sub(r'\b' + pat + r'(\d+)\b', rep, s)
         inner2 = neutral(inner2, r'cell', 'value')

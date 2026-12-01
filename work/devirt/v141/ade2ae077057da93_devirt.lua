@@ -13,7 +13,7 @@ local function programFunction1()
                     const0.Text.Text=const11;
                     task.wait(0.01);
                 end;
-                task.wait(value2_2);
+                task.wait(value2);
                 const3(const0,0.5,{Position=UDim2.new(0.5,-100.0,0,-150.0)});
                 task.wait(0.5);
                 const0.Text.Text="";
@@ -32,11 +32,11 @@ local function programFunction2()
             local ctx=_(function()
                 local ctx=const1[1];
                 local temp1=const3('Frame',{Name="Message"..math.random(0,9)..math.random(0,9)..math.random(0,9),Parent=const0,ZIndex=31,Position=UDim2.new(1,50,1,-150.0),Size=UDim2.new(0,200,0,100),BackgroundColor3=const4.colors.title});
-                local const0=const3('UICorner',{Parent=temp1_2,CornerRadius=UDim.new(0,10)});
-                local const0=const3('Frame',{Name="Border",Parent=temp1_3,ZIndex=30,BackgroundColor3=const4.colors.titleBorder,Size=UDim2.new(1,2,1,2),Position=UDim2.new(0,-1.0,0,-1.0)});
+                local const0=const3('UICorner',{Parent=temp1,CornerRadius=UDim.new(0,10)});
+                local const0=const3('Frame',{Name="Border",Parent=temp1,ZIndex=30,BackgroundColor3=const4.colors.titleBorder,Size=UDim2.new(1,2,1,2),Position=UDim2.new(0,-1.0,0,-1.0)});
                 local temp2=const3("UICorner",{Parent=const0,CornerRadius=UDim.new(0,10)});
-                local const0=const3('TextLabel',{Name='Text',Parent=temp1_4,ZIndex=32,BackgroundTransparency=1,Position=UDim2.new(0,5,0,5),Size=UDim2.new(0,170,0,100),FontFace=const4.fonts.text,Text=ctx,TextColor3=const4.colors.titleText,TextSize=15,TextWrapped=true,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top});
-                local ctx=const3("ImageButton",{Name='Button',Parent=temp1_5,ZIndex=32,BackgroundTransparency=1,Position=UDim2.new(0,180,0,5),Size=UDim2.new(0,15,0,15),Image=const4.images.x,ImageColor3=const4.colors.fill,AutoButtonColor=false,ScaleType=Enum.ScaleType.Fit});
+                local const0=const3('TextLabel',{Name='Text',Parent=temp1,ZIndex=32,BackgroundTransparency=1,Position=UDim2.new(0,5,0,5),Size=UDim2.new(0,170,0,100),FontFace=const4.fonts.text,Text=ctx,TextColor3=const4.colors.titleText,TextSize=15,TextWrapped=true,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Top});
+                local ctx=const3("ImageButton",{Name='Button',Parent=temp1,ZIndex=32,BackgroundTransparency=1,Position=UDim2.new(0,180,0,5),Size=UDim2.new(0,15,0,15),Image=const4.images.x,ImageColor3=const4.colors.fill,AutoButtonColor=false,ScaleType=Enum.ScaleType.Fit});
                 local const3;
                 const3=ctx.MouseButton1Click:Connect(function()
                     _(function()
@@ -44,15 +44,15 @@ local function programFunction2()
                         const5(ctx,0.1,{Position=UDim2.new(0,181,0,6),Size=UDim2.new(0,13,0,13)});
                         task.wait(0.1);
                         const5(ctx,0.1,{Position=UDim2.new(0,180,0,5),Size=UDim2.new(0,15,0,15)});
-                        table.insert(const6,temp1_6);
+                        table.insert(const6,temp1);
                     end);
                 end);
                 for ctx,ctx in pairs(const7)do
                     const5(ctx,0.4,{Position=UDim2.new(1,-250.0,1,ctx.Position.Y.Offset-125)});
                 end;
-                const5(temp1_7,0.4,{Position=UDim2.new(1,-250.0,1,temp1_8.Position.Y.Offset)});
+                const5(temp1,0.4,{Position=UDim2.new(1,-250.0,1,temp1.Position.Y.Offset)});
                 task.wait(0.4);
-                table.insert(const7,temp1_9);
+                table.insert(const7,temp1);
                 table.remove(const1,1);
             end);
             if not ctx and#const1>0 then
@@ -82,53 +82,53 @@ local function programFunction2()
 end
 local function programFunction3(ctx)
     local temp1=ctx:gsub(" ",'');
-    local temp2=const0("Frame",{Name=temp1_2,Parent=const1,ZIndex=1,Size=UDim2.new(0,500,0,300),Position=const2.config[temp1_3..'Pos']and UDim2.new(0,const2.config[temp1_4.."Pos"][1],0,const2.config[temp1_5.."Pos"][2])or UDim2.new(0.5,-250.0,0.5,-150.0),BackgroundColor3=const3.colors.white,ClipsDescendants=true});
-    const4(temp2_2);
-    local const4=setmetatable({instance=temp2_3},{__index=function(ctx,ctx)
+    local temp2=const0("Frame",{Name=temp1,Parent=const1,ZIndex=1,Size=UDim2.new(0,500,0,300),Position=const2.config[temp1..'Pos']and UDim2.new(0,const2.config[temp1.."Pos"][1],0,const2.config[temp1.."Pos"][2])or UDim2.new(0.5,-250.0,0.5,-150.0),BackgroundColor3=const3.colors.white,ClipsDescendants=true});
+    const4(temp2);
+    local const4=setmetatable({instance=temp2},{__index=function(ctx,ctx)
         if ctx=='visible'then
-            return temp2_4.Visible;elseif ctx=='text'then
-            return temp2_5.Title.Text.Text;
+            return temp2.Visible;elseif ctx=='text'then
+            return temp2.Title.Text.Text;
         end;
     end,__newindex=function(ctx,const26,const22)
         if const26=="visible"then
-            temp2_6.Visible=const22;elseif const26=="text"then
-            temp2_7.Title.Text.Text=const22;
+            temp2.Visible=const22;elseif const26=="text"then
+            temp2.Title.Text.Text=const22;
         else
             rawset(ctx,const26,const22);
         end;
     end});
     const4.Delete=function()
-        temp2_8:Destroy();
+        temp2:Destroy();
         const4=nil;
     end;
-    local const1=const0("UICorner",{Parent=temp2_9,CornerRadius=UDim.new(0,10)});
-    local const1=const0("UIGradient",{Parent=temp2_10,Color=ColorSequence.new({ColorSequenceKeypoint.new(0,const3.colors.frameStart),ColorSequenceKeypoint.new(1,const3.colors.frameEnd)}),Rotation=45});
-    local const1=const0('ImageButton',{Name="Title",Parent=temp2_11,ZIndex=3,BackgroundColor3=const3.colors.title,Size=UDim2.new(0,150,0,30),Position=UDim2.new(0,340,0,15),AutoButtonColor=false,ScaleType=Enum.ScaleType.Fit});
+    local const1=const0("UICorner",{Parent=temp2,CornerRadius=UDim.new(0,10)});
+    local const1=const0("UIGradient",{Parent=temp2,Color=ColorSequence.new({ColorSequenceKeypoint.new(0,const3.colors.frameStart),ColorSequenceKeypoint.new(1,const3.colors.frameEnd)}),Rotation=45});
+    local const1=const0('ImageButton',{Name="Title",Parent=temp2,ZIndex=3,BackgroundColor3=const3.colors.title,Size=UDim2.new(0,150,0,30),Position=UDim2.new(0,340,0,15),AutoButtonColor=false,ScaleType=Enum.ScaleType.Fit});
     local temp3=const0("UICorner",{Parent=const1,CornerRadius=UDim.new(0,5)});
-    local temp3_2=const0('Frame',{Name="Border",Parent=const1,ZIndex=2,BackgroundColor3=const3.colors.titleBorder,Size=UDim2.new(1,2,1,2),Position=UDim2.new(0,-1.0,0,-1.0)});
-    local temp4=const0("UICorner",{Parent=temp3_3,CornerRadius=UDim.new(0,5)});
-    local temp3_4=const0("TextLabel",{Name='Text',Parent=const1,ZIndex=4,BackgroundTransparency=1,Position=UDim2.new(0,5,0,0),Size=UDim2.new(0,140,0,30),FontFace=const3.fonts.text,Text=ctx,TextColor3=const3.colors.titleText,TextSize=15,TextWrapped=true});
-    local ctx=const0('Frame',{Name='Buttons',Parent=temp2_12,ZIndex=20,Position=UDim2.new(0,10,0,10),Size=UDim2.new(0,100,0,45),BackgroundColor3=const3.colors.white});
-    local temp3_5=const0('UICorner',{Parent=ctx,CornerRadius=UDim.new(0,10)});
-    local temp3_6=const0('UIGradient',{Parent=ctx,Color=ColorSequence.new({ColorSequenceKeypoint.new(0,const3.colors.buttonsStart),ColorSequenceKeypoint.new(1,const3.colors.buttonsEnd)}),Rotation=45});
-    local temp3_7=const0("Frame",{Name="Border",Parent=ctx,ZIndex=19,Position=UDim2.new(0,-1.0,0,-1.0),Size=UDim2.new(1,2,1,2),BackgroundColor3=const3.colors.buttonsBorder});
-    local temp4_2=const0("UICorner",{Parent=temp3_8,CornerRadius=UDim.new(0,10)});
-    local temp3_9=const0("ImageButton",{Name="Button",Parent=ctx,ZIndex=21,Position=UDim2.new(0.5,-12.0,0,10),Size=UDim2.new(0,25,0,25),BackgroundColor3=const3.colors.buttonsButton,AutoButtonColor=false,ScaleType=Enum.ScaleType.Fit});
-    local temp4_3=const0("UICorner",{Parent=temp3_10,CornerRadius=UDim.new(1,0)});
-    local temp4_4=const0("ImageLabel",{Name="Icon",Parent=temp3_11,ZIndex=22,Position=UDim2.new(0,3,0,3),Size=UDim2.new(0,19,0,19),BackgroundTransparency=1,Image=const3.images.buttonsButton,ImageColor3=const3.colors.buttonsIcon,ScaleType=Enum.ScaleType.Fit});
-    local temp4_5=const0('ScrollingFrame',{Name='Inner',Parent=ctx,ZIndex=20,Position=UDim2.new(0,0,0,55),Size=UDim2.new(0,100,0,0),BackgroundTransparency=1,ScrollBarImageTransparency=1,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.const9,CanvasSize=UDim2.new(0,0,0,0)});
-    local temp5=const0("UIListLayout",{Parent=temp4_6,Padding=UDim.new(0,15),HorizontalAlignment=Enum.HorizontalAlignment.Center,FillDirection=Enum.FillDirection.Vertical,SortOrder=Enum.SortOrder.LayoutOrder});
-    local temp5_2=const0("Frame",{Name='Tabs',Parent=temp2_13,ZIndex=1,BackgroundTransparency=1,Position=UDim2.new(0,10,0,15),Size=UDim2.new(0,480,0,275)});
-    local temp6=const0("ScrollingFrame",{Name='Inner',Parent=temp5_3,ZIndex=1,Position=UDim2.new(0,0,0,45),Size=UDim2.new(0,480,0,230),BackgroundTransparency=1,ScrollBarImageTransparency=1,ScrollBarThickness=0,ScrollingEnabled=false,AutomaticCanvasSize=Enum.AutomaticSize.const9,CanvasSize=UDim2.new(0,0,0,0)});
-    local temp7=const0('UIListLayout',{Parent=temp6_2,Padding=UDim.new(0,0),HorizontalAlignment=Enum.HorizontalAlignment.Center,FillDirection=Enum.FillDirection.Vertical,SortOrder=Enum.SortOrder.LayoutOrder});
-    local temp6_3=const0('ImageLabel',{Name='TabIcon',Parent=temp5_4,ZIndex=2,BackgroundTransparency=1,Position=UDim2.new(0,105,0,5),Size=UDim2.new(0,25,0,25),ImageColor3=const3.colors.text,ScaleType=Enum.ScaleType.Fit});
-    local temp6_4=const0("TextLabel",{Name="TabText",Parent=temp5_5,ZIndex=2,BackgroundTransparency=1,Position=UDim2.new(0,135,0,5),Size=UDim2.new(0,100,0,25),FontFace=const3.fonts.text,TextColor3=const3.colors.text,TextXAlignment=Enum.TextXAlignment.Left,TextSize=15,TextWrapped=true,Text=""});
-    const5(ctx,temp3_12);
-    const6(temp2_14,const1);
+    local temp3=const0('Frame',{Name="Border",Parent=const1,ZIndex=2,BackgroundColor3=const3.colors.titleBorder,Size=UDim2.new(1,2,1,2),Position=UDim2.new(0,-1.0,0,-1.0)});
+    local temp4=const0("UICorner",{Parent=temp3,CornerRadius=UDim.new(0,5)});
+    local temp3=const0("TextLabel",{Name='Text',Parent=const1,ZIndex=4,BackgroundTransparency=1,Position=UDim2.new(0,5,0,0),Size=UDim2.new(0,140,0,30),FontFace=const3.fonts.text,Text=ctx,TextColor3=const3.colors.titleText,TextSize=15,TextWrapped=true});
+    local ctx=const0('Frame',{Name='Buttons',Parent=temp2,ZIndex=20,Position=UDim2.new(0,10,0,10),Size=UDim2.new(0,100,0,45),BackgroundColor3=const3.colors.white});
+    local temp3=const0('UICorner',{Parent=ctx,CornerRadius=UDim.new(0,10)});
+    local temp3=const0('UIGradient',{Parent=ctx,Color=ColorSequence.new({ColorSequenceKeypoint.new(0,const3.colors.buttonsStart),ColorSequenceKeypoint.new(1,const3.colors.buttonsEnd)}),Rotation=45});
+    local temp3=const0("Frame",{Name="Border",Parent=ctx,ZIndex=19,Position=UDim2.new(0,-1.0,0,-1.0),Size=UDim2.new(1,2,1,2),BackgroundColor3=const3.colors.buttonsBorder});
+    local temp4=const0("UICorner",{Parent=temp3,CornerRadius=UDim.new(0,10)});
+    local temp3=const0("ImageButton",{Name="Button",Parent=ctx,ZIndex=21,Position=UDim2.new(0.5,-12.0,0,10),Size=UDim2.new(0,25,0,25),BackgroundColor3=const3.colors.buttonsButton,AutoButtonColor=false,ScaleType=Enum.ScaleType.Fit});
+    local temp4=const0("UICorner",{Parent=temp3,CornerRadius=UDim.new(1,0)});
+    local temp4=const0("ImageLabel",{Name="Icon",Parent=temp3,ZIndex=22,Position=UDim2.new(0,3,0,3),Size=UDim2.new(0,19,0,19),BackgroundTransparency=1,Image=const3.images.buttonsButton,ImageColor3=const3.colors.buttonsIcon,ScaleType=Enum.ScaleType.Fit});
+    local temp4=const0('ScrollingFrame',{Name='Inner',Parent=ctx,ZIndex=20,Position=UDim2.new(0,0,0,55),Size=UDim2.new(0,100,0,0),BackgroundTransparency=1,ScrollBarImageTransparency=1,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.const9,CanvasSize=UDim2.new(0,0,0,0)});
+    local temp5=const0("UIListLayout",{Parent=temp4,Padding=UDim.new(0,15),HorizontalAlignment=Enum.HorizontalAlignment.Center,FillDirection=Enum.FillDirection.Vertical,SortOrder=Enum.SortOrder.LayoutOrder});
+    local temp5=const0("Frame",{Name='Tabs',Parent=temp2,ZIndex=1,BackgroundTransparency=1,Position=UDim2.new(0,10,0,15),Size=UDim2.new(0,480,0,275)});
+    local temp6=const0("ScrollingFrame",{Name='Inner',Parent=temp5,ZIndex=1,Position=UDim2.new(0,0,0,45),Size=UDim2.new(0,480,0,230),BackgroundTransparency=1,ScrollBarImageTransparency=1,ScrollBarThickness=0,ScrollingEnabled=false,AutomaticCanvasSize=Enum.AutomaticSize.const9,CanvasSize=UDim2.new(0,0,0,0)});
+    local temp7=const0('UIListLayout',{Parent=temp6,Padding=UDim.new(0,0),HorizontalAlignment=Enum.HorizontalAlignment.Center,FillDirection=Enum.FillDirection.Vertical,SortOrder=Enum.SortOrder.LayoutOrder});
+    local temp6=const0('ImageLabel',{Name='TabIcon',Parent=temp5,ZIndex=2,BackgroundTransparency=1,Position=UDim2.new(0,105,0,5),Size=UDim2.new(0,25,0,25),ImageColor3=const3.colors.text,ScaleType=Enum.ScaleType.Fit});
+    local temp6=const0("TextLabel",{Name="TabText",Parent=temp5,ZIndex=2,BackgroundTransparency=1,Position=UDim2.new(0,135,0,5),Size=UDim2.new(0,100,0,25),FontFace=const3.fonts.text,TextColor3=const3.colors.text,TextXAlignment=Enum.TextXAlignment.Left,TextSize=15,TextWrapped=true,Text=""});
+    const5(ctx,temp3);
+    const6(temp2,const1);
     const4.AddTab=function(ctx,const5)
-        local const6=temp1_6..":"..ctx:gsub(" ",'');
-        local const1=const0("Frame",{Name=const6,Parent=temp2_15.Tabs.Inner,ZIndex=1,BackgroundTransparency=1,Size=UDim2.new(0,480,0,230),BackgroundColor3=const3.colors.white});
-        local temp1_7=setmetatable({instance=const1},{__index=function(ctx,ctx)
+        local const6=temp1..":"..ctx:gsub(" ",'');
+        local const1=const0("Frame",{Name=const6,Parent=temp2.Tabs.Inner,ZIndex=1,BackgroundTransparency=1,Size=UDim2.new(0,480,0,230),BackgroundColor3=const3.colors.white});
+        local temp1=setmetatable({instance=const1},{__index=function(ctx,ctx)
             if ctx=='visible'then
                 return const4.Buttons.Inner:FindFirstChild(const6).Visible;elseif ctx=="text"then
                 return const4.Buttons.Inner:FindFirstChild(const6):GetAttribute('TabName');elseif ctx=="icon"then
@@ -143,29 +143,29 @@ local function programFunction3(ctx)
                 rawset(ctx,const26,const22);
             end;
         end});
-        temp1_8.Delete=function()
+        temp1.Delete=function()
             const1:Destroy();
             const4.Buttons.Inner:FindFirstChild(const6):Destroy();
-            temp1_9=nil;
+            temp1=nil;
         end;
         local const4=const0("Frame",{Name="Collum1",Parent=const1,ZIndex=3,Position=UDim2.new(0,1,0,1),Size=UDim2.new(0,233,0,228),BackgroundColor3=const3.colors.white});
-        local temp3_13=const0('UICorner',{Parent=const4,CornerRadius=UDim.new(0,5)});
-        local temp3_14=const0("UIGradient",{Parent=const4,Color=ColorSequence.new({ColorSequenceKeypoint.new(0,const3.colors.tabStart),ColorSequenceKeypoint.new(1,const3.colors.tabEnd)}),Rotation=90});
-        local temp3_15=const0("Frame",{Name='Border',Parent=const4,ZIndex=2,Position=UDim2.new(0,-1.0,0,-1.0),Size=UDim2.new(1,2,1,2),BackgroundColor3=const3.colors.tabBorder});
-        local temp5_6=const0("UICorner",{Parent=temp3_16,CornerRadius=UDim.new(0,5)});
-        local temp3_17=const0("ScrollingFrame",{Name='Inner',Parent=const4,ZIndex=3,Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ScrollBarImageTransparency=1,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.const9,CanvasSize=UDim2.new(0,0,0,0)});
-        local temp5_7=const0('UIListLayout',{Parent=temp3_18,Padding=UDim.new(0,5),HorizontalAlignment=Enum.HorizontalAlignment.Center,FillDirection=Enum.FillDirection.Vertical,SortOrder=Enum.SortOrder.LayoutOrder});
-        local temp5_8=const0("Frame",{Name="Gap",Parent=temp3_19,ZIndex=1,BackgroundTransparency=1,Size=UDim2.new(0,200,0,0),LayoutOrder=-9.0E7});
-        local temp5_9=const0("Frame",{Name='Gap1',Parent=temp3_20,ZIndex=1,BackgroundTransparency=1,Size=UDim2.new(0,200,0,0),LayoutOrder=9e7});
-        local temp3_21=const4:Clone();
-        temp3_22.Parent=const1;
-        temp3_23.Name="Collum2";
-        temp3_24.Position=UDim2.new(0,245,0,1);
-        local const4=const0("ImageButton",{Name=const6,Parent=temp4_7,ZIndex=21,Size=UDim2.new(0,25,0,25),BackgroundTransparency=1,ImageColor3=#temp4_8:GetChildren()==1 and const3.colors.tabButtonSelected or const3.colors.tabButtonUnselected,Image=const5,AutoButtonColor=false,ScaleType=Enum.ScaleType.Fit});
+        local temp3=const0('UICorner',{Parent=const4,CornerRadius=UDim.new(0,5)});
+        local temp3=const0("UIGradient",{Parent=const4,Color=ColorSequence.new({ColorSequenceKeypoint.new(0,const3.colors.tabStart),ColorSequenceKeypoint.new(1,const3.colors.tabEnd)}),Rotation=90});
+        local temp3=const0("Frame",{Name='Border',Parent=const4,ZIndex=2,Position=UDim2.new(0,-1.0,0,-1.0),Size=UDim2.new(1,2,1,2),BackgroundColor3=const3.colors.tabBorder});
+        local temp5=const0("UICorner",{Parent=temp3,CornerRadius=UDim.new(0,5)});
+        local temp3=const0("ScrollingFrame",{Name='Inner',Parent=const4,ZIndex=3,Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ScrollBarImageTransparency=1,ScrollBarThickness=0,AutomaticCanvasSize=Enum.AutomaticSize.const9,CanvasSize=UDim2.new(0,0,0,0)});
+        local temp5=const0('UIListLayout',{Parent=temp3,Padding=UDim.new(0,5),HorizontalAlignment=Enum.HorizontalAlignment.Center,FillDirection=Enum.FillDirection.Vertical,SortOrder=Enum.SortOrder.LayoutOrder});
+        local temp5=const0("Frame",{Name="Gap",Parent=temp3,ZIndex=1,BackgroundTransparency=1,Size=UDim2.new(0,200,0,0),LayoutOrder=-9.0E7});
+        local temp5=const0("Frame",{Name='Gap1',Parent=temp3,ZIndex=1,BackgroundTransparency=1,Size=UDim2.new(0,200,0,0),LayoutOrder=9e7});
+        local temp3=const4:Clone();
+        temp3.Parent=const1;
+        temp3.Name="Collum2";
+        temp3.Position=UDim2.new(0,245,0,1);
+        local const4=const0("ImageButton",{Name=const6,Parent=temp4,ZIndex=21,Size=UDim2.new(0,25,0,25),BackgroundTransparency=1,ImageColor3=#temp4:GetChildren()==1 and const3.colors.tabButtonSelected or const3.colors.tabButtonUnselected,Image=const5,AutoButtonColor=false,ScaleType=Enum.ScaleType.Fit});
         const4:SetAttribute('TabName',ctx);
-        local ctx=const0('Frame',{Name='Selected',Parent=const4,ZIndex=21,BackgroundColor3=const3.colors.tabButtonSelected,Position=UDim2.new(0,-38.0,0,0),Size=UDim2.new(0,2,0,25),Visible=#temp4_9:GetChildren()==2});
-        _(const4,temp2_16);
-        temp1_10.AddSection=function(ctx,const4)
+        local ctx=const0('Frame',{Name='Selected',Parent=const4,ZIndex=21,BackgroundColor3=const3.colors.tabButtonSelected,Position=UDim2.new(0,-38.0,0,0),Size=UDim2.new(0,2,0,25),Visible=#temp4:GetChildren()==2});
+        _(const4,temp2);
+        temp1.AddSection=function(ctx,const4)
             local _=const6..':'..ctx:gsub(' ','');
             local const5=const0('Frame',{Name=_,Parent=const1['Collum'..tostring(const4)].Inner,ZIndex=5,Size=UDim2.new(0,221,0,50),BackgroundColor3=const3.colors.white});
             const5:SetAttribute("isExpanded",true);
@@ -197,10 +197,10 @@ local function programFunction3(ctx)
             local const1=const0("Frame",{Name="Gap",Parent=ctx,ZIndex=1,BackgroundTransparency=1,Size=UDim2.new(0,200,0,0),LayoutOrder=-9.0E7});
             local const1=const0("UIListLayout",{Parent=ctx,Padding=UDim.new(0,5),HorizontalAlignment=Enum.HorizontalAlignment.Center,FillDirection=Enum.FillDirection.Vertical,SortOrder=Enum.SortOrder.LayoutOrder});
             local const1=const0('ImageButton',{Name="SearchButton",Parent=const5,ZIndex=6,BackgroundTransparency=1,Position=UDim2.new(0,175,0,15),Size=UDim2.new(0,15,0,15),Image=const3.images.search,ImageColor3=const3.colors.text,AutoButtonColor=false,ScaleType=Enum.ScaleType.Fit});
-            local temp1_11=const0('Frame',{Name="SearchBar",Parent=const1,ZIndex=7,BackgroundColor3=const3.colors.black,BackgroundTransparency=0.7,Position=UDim2.new(0,-5.0,0,0),Size=UDim2.new(0,0,0,15)});
-            local temp2_17=const0("UICorner",{Parent=temp1_12,CornerRadius=UDim.new(0,5)});
-            local temp2_18=const0("TextBox",{Name='Input',Parent=temp1_13,ZIndex=8,BackgroundTransparency=1,Size=UDim2.new(1,-10.0,1,0),Position=UDim2.new(0,5,0,0),FontFace=const3.fonts.text,Text="",TextColor3=const3.colors.text2,TextSize=10,TextXAlignment=Enum.TextXAlignment.Right,TextWrapped=true});
-            const8(const5,const1,temp1_14);
+            local temp1=const0('Frame',{Name="SearchBar",Parent=const1,ZIndex=7,BackgroundColor3=const3.colors.black,BackgroundTransparency=0.7,Position=UDim2.new(0,-5.0,0,0),Size=UDim2.new(0,0,0,15)});
+            local temp2=const0("UICorner",{Parent=temp1,CornerRadius=UDim.new(0,5)});
+            local temp2=const0("TextBox",{Name='Input',Parent=temp1,ZIndex=8,BackgroundTransparency=1,Size=UDim2.new(1,-10.0,1,0),Position=UDim2.new(0,5,0,0),FontFace=const3.fonts.text,Text="",TextColor3=const3.colors.text2,TextSize=10,TextXAlignment=Enum.TextXAlignment.Right,TextWrapped=true});
+            const8(const5,const1,temp1);
             const9(const5,const6);
             const4.AddToggle=function(const26,const22)
                 local const24=_..":"..const26:gsub(" ","");
@@ -673,7 +673,7 @@ local function programFunction3(ctx)
             end;
             return const4;
         end;
-        return temp1_15;
+        return temp1;
     end;
     return const4;
 end
@@ -714,7 +714,7 @@ local function programFunction4(ctx)
         const4(function()
             const0(function()
                 while const3.Parent~=nil do
-                    temp1_2();
+                    temp1();
                     task.wait(1);
                 end;
             end);

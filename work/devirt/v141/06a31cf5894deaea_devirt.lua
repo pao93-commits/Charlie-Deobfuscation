@@ -10,7 +10,7 @@ local function hookNamecall()
         return tonumber(a)or 0;
     end;
     function GetCurrentWeapon()
-        local ctx=value2_2.activeController;
+        local ctx=value2.activeController;
         local playerRef=ctx.blades[1];
         if not playerRef then
             return playerRef;
@@ -21,13 +21,13 @@ local function hookNamecall()
         return playerRef;
     end;
     ctx.wrapAttackAnimationAsync=function(playerRef,playerRef,temp2,temp3,temp4)
-        local temp1=value2_3.activeController;
-        local value2_4=tick();
-        if temp1_2 and temp1_3.equipped then
-            local temp1_4=ctx.getBladeHits(playerRef,temp2_2,temp3_2);
-            if#temp1_5>0 then
+        local temp1=value2.activeController;
+        local value2=tick();
+        if temp1 and temp1.equipped then
+            local temp1=ctx.getBladeHits(playerRef,temp2,temp3);
+            if#temp1>0 then
                 do
-                temp4_2(temp1_6);
+                temp4(temp1);
                 if Options["Select Speed Attack"].Value==0 then
                     game.ReplicatedStorage.RigControllerEvent:FireServer('weaponChange',GetCurrentWeapon().Name);
                 else
@@ -35,7 +35,7 @@ local function hookNamecall()
                     if Options['Select Speed Attack'].Value=='Safe Attack'then
                         ctx=00120;
                     end;
-                    if tick()-value2_5>=ctx then
+                    if tick()-value2>=ctx then
                         game.ReplicatedStorage.RigControllerEvent:FireServer("weaponChange",GetCurrentWeapon().Name);
                     end;
                 end;end;
@@ -46,10 +46,10 @@ local function hookNamecall()
     ctx=hookmetamethod(game,'__namecall',function(...)
         local playerRef=...;
         if getnamecallmethod()=='Play'then
-            local value2_6=ctx(...);
+            local value2=ctx(...);
             if tostring(playerRef)==getgenv().AnimationId then
                 playerRef:AdjustSpeed(0);
-                return value2_7;
+                return value2;
             end;
         end;
         return ctx(...);
@@ -57,7 +57,7 @@ local function hookNamecall()
     spawn(function()
         equiptool(NameWeapon("Melee"));
         task.wait(.5);
-        local ctx=value2_8.activeController;
+        local ctx=value2.activeController;
         if not ctx or not ctx.equipped then
             repeat
                 task.wait();
@@ -73,7 +73,7 @@ local function hookNamecall()
     hookfunction(require(game:GetService('ReplicatedStorage').Effect.Container.Death),function()
     end);
     function AttackFunction()
-        local ctx=value2_9.activeController;
+        local ctx=value2.activeController;
         if ctx and ctx.equipped then
             if playerRef.Character.Stun.Value==0 then
                 ctx.hitboxMagnitude=70;

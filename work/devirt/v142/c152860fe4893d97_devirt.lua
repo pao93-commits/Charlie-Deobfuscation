@@ -1,9 +1,9 @@
 local function programFunction1()
     local ctx=game:GetService('Players');
     local temp1=ctx.LocalPlayer;
-    local ctx=temp1_2.PlayerScripts.Modules.ClientReplicatedClasses;
-    local temp1_3=require(ctx.ClientFighter.ClientItem);
-    local ctx=temp1_4.Input;
+    local ctx=temp1.PlayerScripts.Modules.ClientReplicatedClasses;
+    local temp1=require(ctx.ClientFighter.ClientItem);
+    local ctx=temp1.Input;
     constRef[1][constRef[2]]=hookfunction(ctx,function(...)
         local ctx={...};
         if type(ctx[1])=='table'then

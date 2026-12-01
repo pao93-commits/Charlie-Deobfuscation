@@ -3,7 +3,7 @@ local function programFunction1()
         local ctx=constRef[24](function()
             local ctx=constRef[1][constRef[2]][constRef[3]][constRef[4]][constRef[5]][constRef[6]][constRef[7]];
             local temp1=ctx[constRef[8]](ctx);
-            for ctx,ctx in constRef[9](temp1_2)do
+            for ctx,ctx in constRef[9](temp1)do
                 if ctx[constRef[10]](ctx,constRef[11])and ctx[constRef[12]](ctx,constRef[20])then
                     local const4=ctx[constRef[20]][constRef[13]];
                     if constRef[16](const1,const4[constRef[14]](const4,3))then
@@ -47,10 +47,10 @@ local function hookNamecall(ctx,...)
     end;
     local temp1={...};
     local temp2=getnamecallmethod();
-    if temp2_2=="FireServer"then
+    if temp2=="FireServer"then
         if ctx.Name=='cast'then
-            table.remove(temp1_2,1);
-            Settings.Storage.SillyValues=temp1_3;
+            table.remove(temp1,1);
+            Settings.Storage.SillyValues=temp1;
             const0[2][const0[1]]=true;
         end;
     end;
