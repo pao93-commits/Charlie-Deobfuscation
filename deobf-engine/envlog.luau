@@ -3328,7 +3328,7 @@ fakeDebug.getinfo = function(f, what)
     local fn, level = nil, nil
     if R.type(f) == "number" then
         level = f
-        local ok, res = pcall(realInfo, level, "f")
+        local ok, res = pcall(fakeDebug.info, level, "f")
         fn = ok and res or nil
     elseif R.type(f) == "function" then
         fn = f
@@ -3337,11 +3337,11 @@ fakeDebug.getinfo = function(f, what)
     end
     if R.type(fn) ~= "function" then return nil end
     local t = {}
-    local okS, src = pcall(realInfo, fn, "s")
-    local okL, line = pcall(realInfo, fn, "l")
-    local okA, np = pcall(realInfo, fn, "a")
-    local okV, va = pcall(realInfo, fn, "v")
-    local okN, nm, nw = pcall(realInfo, fn, "n")
+    local okS, src = pcall(fakeDebug.info, fn, "s")
+    local okL, line = pcall(fakeDebug.info, fn, "l")
+    local okA, np = pcall(fakeDebug.info, fn, "a")
+    local okV, va = pcall(fakeDebug.info, fn, "v")
+    local okN, nm, nw = pcall(fakeDebug.info, fn, "n")
     t.source = (okS and src) or "=[C]"
     t.short_src = (okS and src and src:sub(1, 60)) or "[C]"
     t.linedefined = (okL and line) or -1

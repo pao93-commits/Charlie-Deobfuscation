@@ -1,9 +1,4 @@
--- run status: aborted: endless loop in the script's own code (no environment access)
--- 6 statements recorded in 4.85s
+-- run status: compile error: Script:3: Incomplete statement: expected assignment or a function call
+-- 0 statements recorded in 0.01s
 
-Instance.new("Folder")
-local ScreenGui = Instance.new("ScreenGui")
-local Frame = Instance.new("Frame")
-local Path2D = Instance.new("Path2D")
-Frame.Parent = ScreenGui
-Path2D.Parent = Frame
+
