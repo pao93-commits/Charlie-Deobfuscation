@@ -307,13 +307,18 @@ def closure_makers(root):
                 oi = max(i for i, f in enumerate(stack) if len(f["args"]) >= 2)
                 if oi + 1 < len(stack):
                     clo = stack[oi + 1]
-                    st = [s for s, d in stmts if d == oi + 1]
-                    st = st[-1] if st else None
-                    if st and st["type"] == "AstStatAssign":
-                        for v, e in zip(st["vars"], st["values"]):
-                            if e is clo and local_name(v):
-                                _, _, l2, c2 = loc(st)
-                                seen[(l2, c2)] = (local_name(v), stack[oi]["args"][1]["name"])
+                    st_list = [s for s, d in stmts if d == oi + 1]
+                    for st in st_list:
+                        if st["type"] == "AstStatAssign":
+                            for v, e in zip(st["vars"], st["values"]):
+                                if e is clo and local_name(v):
+                                    _, _, l2, c2 = loc(st)
+                                    seen[(l2, c2)] = (local_name(v), stack[oi]["args"][1]["name"])
+                        elif st["type"] == "AstStatLocalFunction" and st.get("func") is clo:
+                            # v15.1/v15.2: the interpreter is a local function
+                            # (`local function f(...) ... end`) returned by the maker
+                            _, _, l2, c2 = loc(st)
+                            seen[(l2, c2)] = (st["name"]["name"], stack[oi]["args"][1]["name"])
             for v in n.values():
                 walk(v, stack, stmts)
         elif isinstance(n, list):
@@ -348,21 +353,27 @@ def maker_info(root):
                 oi = max(i for i, f in enumerate(stack) if len(f["args"]) >= 2)
                 if oi + 1 < len(stack):
                     clo = stack[oi + 1]
-                    st = [s for s, d in stmts if d == oi + 1]
-                    st = st[-1] if st else None
-                    if st and st["type"] == "AstStatAssign":
-                        for v, e in zip(st["vars"], st["values"]):
-                            if e is clo and local_name(v):
-                                _, _, l2, c2 = loc(st)
-                                if (l2, c2) not in out:
-                                    pi, ui = _maker_params(stack[oi])
-                                    out[(l2, c2)] = {"at": (l2, c2), "var": local_name(v),
-                                                     "proto": stack[oi]["args"][pi]["name"],
-                                                     "proto_index": pi, "upvals_index": ui,
-                                                     # key the entry hooks number protos by (__PID);
-                                                     # closure -> proto attribution must use the same
-                                                     "pf_key": stack[oi]["args"][pi]["name"],
-                                                     "maker": stack[oi], "vm": clo, "stmt": st}
+                    st_list = [s for s, d in stmts if d == oi + 1]
+                    for st in st_list:
+                        hit = None
+                        if st["type"] == "AstStatAssign":
+                            for v, e in zip(st["vars"], st["values"]):
+                                if e is clo and local_name(v):
+                                    hit = local_name(v)
+                                    break
+                        elif st["type"] == "AstStatLocalFunction" and st.get("func") is clo:
+                            hit = st["name"]["name"]
+                        if hit:
+                            _, _, l2, c2 = loc(st)
+                            if (l2, c2) not in out:
+                                pi, ui = _maker_params(stack[oi])
+                                out[(l2, c2)] = {"at": (l2, c2), "var": hit,
+                                                 "proto": stack[oi]["args"][pi]["name"],
+                                                 "proto_index": pi, "upvals_index": ui,
+                                                 # key the entry hooks number protos by (__PID);
+                                                 # closure -> proto attribution must use the same
+                                                 "pf_key": stack[oi]["args"][pi]["name"],
+                                                 "maker": stack[oi], "vm": clo, "stmt": st}
             for v in n.values():
                 walk(v, stack, stmts)
         elif isinstance(n, list):
