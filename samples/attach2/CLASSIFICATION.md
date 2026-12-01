@@ -1,6 +1,9 @@
 # Attached files — classification and boundary (2026-12-01)
 
-Nine files were attached. One is a different protector; eight are Luraph
+Nine files were attached. `superflow.lua` LOOKS like a different protector
+but is Luraph: the `superflow_bytecode` table is the program data the VM
+entry (`:cE()(...)`) consumes as its first vararg. The engine's detector was
+extended to recognise the data-table-then-VM shape. Eight are Luraph
 v15.1/v15.2 direct-VM samples. Every Luraph file was run through the vendored
 engine with `--timeout 150-200`; **all eight return 0 functions** (the v15.1/
 v15.2 lifter is not implemented), and the run stops at the cover script +
@@ -9,7 +12,7 @@ anti-tamper storm. The size heuristic (devirt ~ obfuscated size + dispatcher
 
 | file | bytes | version | VM family | engine |
 |---|---|---|---|---|
-| superflow.lua | 730805 | Superflow bytecode (`superflow_bytecode={...}`) | not Luraph | n/a |
+| superflow.lua | 730805 | v15.x (data-table shape, `superflow_bytecode={...}` + `return setmetatable(...):cE()(...)`) | Luraph (data table = the program buffer passed to the VM entry) | 0 functions (same boundary) |
 | fetched3.lua | 283581 | v15.2 | B array-dispatch (47 loops) | 0 functions |
 | bde0c0e3_2.lua | 220522 | v15.2 | A k-state (1 loop) | 0 functions |
 | script_obf.lua | 402919 | v15.x | B array-dispatch (85) | 0 functions |

@@ -24,6 +24,13 @@ class LuraphV15(Obfuscator):
         if head.startswith("return setmetatable({") and (
                 re.search(r"\[\d+\]=(bit32|buffer|string|table|math)\.\w+", head) or "LPH" in source[:200000]):
             return 0.8
+        # data-table-then-VM shape (e.g. `superflow_bytecode={...}; return
+        # setmetatable({...},{}):entry()(...)`) -- the table is the program
+        # buffer the VM entry consumes as its first vararg
+        win = source[:400000]
+        m2 = re.search(r"return setmetatable\(\{", win)
+        if m2 and (re.search(r"\[\d+\]=(bit32|buffer|string|table|math)\.\w+", win) or "LPH" in win):
+            return 0.8
         return 0.0
 
     def add_arguments(self, ap):
