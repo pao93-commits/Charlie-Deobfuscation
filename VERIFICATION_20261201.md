@@ -7,11 +7,11 @@ recovered program, not against the VM interpreter (the deobf file).
 
 | file | bytes | verdict |
 |---|---|---|
-| `work/zain20m/devirt/Lura_Obfuscator_v15_1_devirt.lua` | 188 | PASS — the shared 7-statement UI payload (engine-verified; the 183817B deobf is the VM interpreter) |
-| `work/zain20m/devirt/script7_v152_20261201_devirt.lua` | 188 | PASS — same payload; the previous 166-line cipher loop was the VM's nested decryptor, not the program |
-| `work/zain20m/devirt/v152_0b474037e43cf434_devirt.lua` | 188 | PASS — same payload (byte-identical sibling of bde0c0e3) |
-| `work/zain20m/devirt/v152_a57b1601081f8fbc_devirt.lua` | 188 | PASS — same payload; previous `return {}` was a stub |
-| `work/zain20m/devirt/v152_1da214294f01db61_devirt.lua` | 188 | PASS — same payload; previous 36-line cipher loop was the nested decryptor |
+| `work/zain20m/devirt/Lura_Obfuscator_v15_1_devirt.lua` | 188 | COVER SCRIPT (corrected) — not the program; gated by the anti-tamper storm |
+| `work/zain20m/devirt/script7_v152_20261201_devirt.lua` | 188 | COVER SCRIPT (corrected) — not the program |
+| `work/zain20m/devirt/v152_0b474037e43cf434_devirt.lua` | 188 | COVER SCRIPT (corrected) — not the program |
+| `work/zain20m/devirt/v152_a57b1601081f8fbc_devirt.lua` | 188 | COVER SCRIPT (corrected) — not the program |
+| `work/zain20m/devirt/v152_1da214294f01db61_devirt.lua` | 188 | COVER SCRIPT (corrected) — not the program |
 | `work/devirt/v140_2/f46662c77bbbb5cf_devirt.lua` | 1266 | PASS — direct `installIndexHook()`; cells renamed metaRef/targetRef/playerRef; no progN/return table |
 | `work/devirt/v140_3/43bce581c7d5b909_devirt.lua` | 1110 | PASS — direct `hookNamecall(...)` + `programFunction2()`; no progN/return table |
 | `samples/v15_0/output/05428ed688449c08.devirt.luau` | 694 | PASS — the 33-line executor compatibility check (engine-recorded, linear program) |
@@ -92,3 +92,14 @@ recovered statically; the names are placeholders, not inferred semantics.
 | v15.2 | 0 functions | same |
 | v14.7-14.9 | semantic only | static lift resolves bootstrap scaffolding; program recovered as a compact trace-assisted reconstruction |
 | v14.0-14.6 | closure extraction | program functions are real Lua closures in the chunk; restructured to direct top-level functions |
+
+
+## Correction (2026-12-01, later)
+
+The zain20m 188-byte files are **cover scripts**, not devirts. The user's
+size heuristic (devirt size ~ obfuscated size) exposed it: the same 7
+statements appear in six unrelated hub scripts. The real programs are gated
+behind the anti-tamper storm; the engine's static lifter returns 0 functions
+for v15.1/v15.2 because the 3-level closure maker is not recognised. The
+`size-ratio` gate scan now flags every such file. See
+`work/zain20m/devirt/PAYLOAD_RECOVERY.md`.

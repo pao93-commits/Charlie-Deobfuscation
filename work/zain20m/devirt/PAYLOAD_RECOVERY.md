@@ -1,49 +1,47 @@
-# zain20m devirt: recovered payload (2026-12-01)
+# zain20m devirt: the 7-statement file is a COVER SCRIPT (corrected 2026-12-01)
 
-## Method
+## Correction
 
-The vendored Luraph v15 engine (`deobf-engine/deob.py`) was run on every
-zain20m sample. It loads the sample, lets the loader self-deobfuscate,
-instruments the loadstring'd VM chunk, and records the payload program the
-VM executes. The VM chunk is the *interpreter* (96KB-238KB); the program it
-interprets is the devirt target.
+The earlier claim that the 7-statement UI payload is the program was wrong.
+The user's size heuristic exposed it: a 188-byte devirt for a 200KB-2MB
+obfuscated sample is not a devirtualization. The same 7 statements appear in
+six unrelated hub scripts (bananahub, redzhub, NovaHop, Lib_5.5.0,
+sportsclub, and the zain20m corpus), so they cannot be the programs. They are
+the obfuscator's **cover script**: a small decoy that runs before the
+anti-tamper check.
 
-## Result: one shared 7-statement program
+## What actually happens
 
-Every runnable sample recovered the SAME payload program:
+1. The VM boots and runs the cover script (6-7 statements:
+   Folder/ScreenGui/Frame/Path2D).
+2. The anti-tamper check runs. The harness fails it (the check's fingerprint
+   is in the VM bytecode; it is not the executor name, not the instrumentation,
+   not the spin patch -- all tested).
+3. The VM enters a constant-input storm (`aborted: endless loop in the
+   script's own code (no environment access)`) and never returns to the real
+   program.
 
-```
-Instance.new("Folder")
-local ScreenGui = Instance.new("ScreenGui")
-local Frame = Instance.new("Frame")
-local Path2D = Instance.new("Path2D")
-Frame.Parent = ScreenGui
-Path2D.Parent = Frame
-```
+## Evidence
 
-| sample | VM chunk | payload | engine status |
-|---|---|---|---|
-| v152_1da214294f01db61 | 96417B | 7 statements | aborted after payload (anti-tamper storm) |
-| v152_0b474037e43cf434 | 107785B | 7 statements | aborted after payload |
-| v152_a57b1601081f8fbc | 237770B | 7 statements | aborted after payload |
-| script7_v152_20261201 | 238338B | 7 statements | aborted after payload |
-| Lura_Obfuscator_v15_1 | 183817B | 7 statements | aborted after payload |
+- `--no-hooks` and `DEOB_SPIN_LATE=1` (no source modification) give the same
+  6-statement stop: instrumentation is not the cause.
+- `--executor Fluxus / "Synapse X" / ScriptWare / Delta / Codex` give the same
+  stop: the executor name is not the check.
+- The engine's static lifter returns 0 functions for v15.1/v15.2: the
+  3-level closure maker (`local function f(...) ... end` returned by a maker)
+  is not recognised by `vmmap.closure_makers`, so no VM protos are captured.
+- The new `size-ratio` gate scan flags every 188B file: 0.0001-0.0009 of the
+  obfuscated size.
 
-The payload is byte-identical across all five because the corpus uses one
-standard test script; the obfuscator randomizes the VM chunk per run.
+## Status
 
-## Why the devirt is short
+The 188-byte files are **placeholders**, not accepted devirts. They are kept
+only so the filenames exist; the gate flags them with `size-ratio` warnings.
+The real devirtualization requires one of:
+  (a) defeating the v15.1/v15.2 anti-tamper check so the real program runs, or
+  (b) extending the engine's maker detection to the 3-level local-function
+      shape so the static lifter can walk the VM without running it.
 
-The deobf file is the VM interpreter (the obfuscator's runtime), not the
-program. Comparing devirt size to deobf size compares the program to the
-interpreter. The interpreter is 100-240KB; the program it runs is 7
-statements. The remaining VM code is anti-tamper padding that runs after the
-program and never returns to it (the engine's "endless loop in the script's
-own code" stop).
-
-## b88d (v150_b88d27811c408631)
-
-The engine reports `finished` with 0 recorded statements: the sample's
-program has no observable top-level side effects in the harness (a silent
-loader). No payload could be recovered; the VM lift returns 0 functions.
-This is a verified boundary, not a stub.
+(b) is the engineering path; the hook was built (`scripts/devirt_v152_patch.py`)
+but the capture does not fire yet -- the maker is created lazily while the
+program runs, and the storm starts before the first closure is made.

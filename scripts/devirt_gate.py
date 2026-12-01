@@ -236,6 +236,44 @@ def scan_real_code(src):
     return findings
 
 
+# ---------- scan 11: devirt size vs obfuscated size ----------
+
+def _find_sample(stem):
+    """Locate the obfuscated sample for a devirt stem (samples/**/<stem>.lua)."""
+    import glob
+    for pat in ('samples/**/%s.lua' % stem, 'samples/**/%s.luau' % stem,
+                'samples/**/%s.txt' % stem):
+        hits = glob.glob(os.path.join(REPO, pat), recursive=True)
+        if hits:
+            return hits[0]
+    return None
+
+
+def scan_size_ratio(path, src):
+    """The user's heuristic: a devirt is comparable in size to the obfuscated
+    file (plus noise). A 5KB devirt for a 1MB sample is almost certainly a
+    cover script or a stub. WARN, not ERROR: a genuinely small program is
+    possible, but it must be reviewed."""
+    base = os.path.basename(path)
+    stem = re.sub(r'(_devirt)?(\.luau?|\.lua)$', '', base)
+    stem = stem.replace('.devirt', '').replace('_devirt', '')
+    sample = _find_sample(stem)
+    if not sample:
+        return []
+    try:
+        ssize = os.path.getsize(sample)
+    except OSError:
+        return []
+    dsize = len(src.encode('latin-1', 'replace'))
+    if ssize <= 0:
+        return []
+    ratio = dsize / ssize
+    if ratio < 0.01:
+        return [(1, 'size-ratio %.4f: devirt %dB vs sample %dB (%s) -- likely a cover script or stub'
+                 % (ratio, dsize, ssize, os.path.relpath(sample, REPO)))]
+    return []
+
+
 # ---------- main ----------
 
 def scan_file(path):
@@ -298,6 +336,9 @@ def scan_file(path):
         # 10. real-code evidence
         for ln, msg in scan_real_code(src):
             errors.append(("no-real-code", ln, msg))
+        # 11. devirt size vs obfuscated size (WARN)
+        for ln, msg in scan_size_ratio(path, src):
+            warns.append(("size-ratio", ln, msg))
     else:
         for ln, line in enumerate(src.split("\n"), 1):
             m = PLACEHOLDER_RE.search(line)
