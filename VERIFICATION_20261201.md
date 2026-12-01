@@ -40,3 +40,29 @@ VM's per-closure cell table, which the quiet harness does not reach.
   `b88d` x2) and 4 attachment files whose devirts were moved to
   `work/devirt15/attachments/boundaries/`.
 - The warns are the neutral `constN`/`valueN`/`tempN` names above.
+
+## v15.0 real static devirts (engine --timeout 500)
+
+The vendored engine's static lifter completes on seven v15.0 samples when the
+run timeout is raised from 90s to 500s. Each reports **0 unlifted blocks**:
+
+| sample | devirt bytes | functions |
+|---|---|---|
+| 289c2cb8cb4b9683 | 718652 | 1740 |
+| 69fd577eafdfb3c3 | 463764 | 1138 |
+| 413fc1f7170835c0 | 224550 | 545 |
+| 38f31a6f5b6bc6a5 | 191214 | 520 |
+| 58e9c396dc40ddaf | 185482 | -- |
+| 4945198ca1e91312 | 160110 | 457 |
+| 917b1ddbe4c97928 | 113069 | -- |
+
+These replace the previous behaviour-trace files (the traces were the
+executed prefix; the devirts include untaken branches and are the real
+programs: the Chilli Library loader, the LPH-stub loader, the TextButton
+"Value" destroyer, etc.). All pass `bin/luau-ast` and the gate after the
+single-use folds.
+
+Two samples (05428ed, f44daa11) still fail the lifter with WalkIncomplete
+(unresolved VM states in the interpreter's own bootstrap); their recovered
+programs are the 33-line compat check and the 16KB trace prefix
+respectively. 392628 is the Centurion boundary.
