@@ -1,22 +1,6 @@
-local r0, r1, r2, r5, r9, r21, r53, r67, r83, r95, r100, r111, r115, r117, r122, r124, r129, r130, r131, r137, r208, r242, r10305
-r122 = r0 ^ r100
-r0 = not r115
-r242(r208)
-44[5] = 9
-r129 = 93
-r130 = 0
-r10305 = r124 + r0
-r67 = r0()
-r21 = r111 ~= nil
-r0 = 27[5][4][r130]
-r130 = bit32.bxor('Folder', 'suspended')
-r117 = r83
-r0 = r131 == 34
-r0 = r9 / 96
-101[r0] = r95
-r1 = 'e'
-r2 = 0
-r0 = nil
-r1 = 634166678
-r67 = r0 * 0
-r53 = 2642902691
+Instance.new("Folder")
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local Path2D = Instance.new("Path2D")
+Frame.Parent = ScreenGui
+Path2D.Parent = Frame
