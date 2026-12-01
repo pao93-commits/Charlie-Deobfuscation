@@ -1,534 +1,388 @@
-
-local function prog1(ctx)
-    local cell4=ctx[4];
-    local cell1=ctx[1][1][ctx[1][2]];
-    local cell6=ctx[6];
-    local cell0=ctx[0][1][ctx[0][2]];
-    local cell3=ctx[3][1][ctx[3][2]];
-    local cell2=ctx[2];
-    local cell7=ctx[7];
-    local cell5=ctx[5];
-    return function()
-        while true do
-            local ctx=cell0[24](function()
-                local ctx=cell0[1][cell0[2]][cell0[3]][cell0[4]][cell0[5]][cell0[6]][cell0[7]];
-                local var1=ctx[cell0[8]](ctx);
-                for ctx,ctx in cell0[9](var1)do
-                    if ctx[cell0[10]](ctx,cell0[11])and ctx[cell0[12]](ctx,cell0[20])then
-                        local cell4=ctx[cell0[20]][cell0[13]];
-                        if cell0[16](cell1,cell4[cell0[14]](cell4,3))then
-                            cell2[1][cell2[2]]=ctx;
-                            break;
-                        end;
-                    end;
-                end;
-                if cell2[1][cell2[2]]then
-                    local ctx=cell2[1][cell2[2]][cell0[20]][cell0[13]];
-                    cell2[1][cell2[2]][cell0[20]][cell0[13]]=ctx[cell0[14]](ctx,1,2)..cell1[1][cell0[14]](cell1[1],1,10)..cell3..cell4[1][cell4[2]]..cell5[1][cell5[2]];
-                    cell2[1][cell2[2]][cell0[17]][cell0[18]]=cell6[1][cell6[2]];
-                    cell2[1][cell2[2]][cell0[20]][cell0[19]]=cell7[1][cell7[2]];
-                end;
-            end);
-            if not ctx then
-                cell0[21](cell0[22]);
-            else
-                cell0[21](cell0[23]);
-            end;
-        end;
-    end;
-end
-
-local function prog2(ctx)
-    local cell1=ctx[1];
-    local cell0=ctx[0];
-    local cell4=ctx[4];
-    local cell2=ctx[2];
-    local cell5=ctx[5];
-    local cell6=ctx[6];
-    local cell7=ctx[7][1][ctx[7][2]];
-    local cell8=ctx[8];
-    local cell3=ctx[3];
-    return function()
-        while true do
-            if cell0[1][cell0[2]]then
-                if cell1[1][cell1[2]]<cell2[1][cell2[2]]then
-                    cell1[1][cell1[2]]=cell1[1][cell1[2]]+1;
-                end;
-                local ctx=cell3[1][cell3[2]](cell1[1][cell1[2]]/5);
-                cell4[1][cell4[2]]=cell5[1][cell5[2]][cell6[1][cell6[2]]('\214',28768568895656)]..cell5[1][cell5[2]][cell6[1][cell6[2]]("\225",3700227247478)]:rep(ctx)..cell5[1][cell5[2]][cell6[1][cell6[2]]("f",34942772805406)]:rep(20-ctx)..cell5[1][cell5[2]][cell6[1][cell6[2]]("\235\194\142",33294528805151)]..cell1[1][cell1[2]]..cell5[1][cell5[2]][cell6[1][cell6[2]]("\179}\252\254o",4568910893215)];
-            end;
-            cell7(.03);
-            if cell8[1][cell8[2]]then
-                break;
-            end;
-        end;
-    end;
-end
-
-local function prog3(ctx)
-    local cell1=ctx[1][1][ctx[1][2]];
-    local cell0=ctx[0][1][ctx[0][2]];
-    local cell2=ctx[2];
-    return function(ctx,var1)
-        if cell0.ws and not checkcaller()and typeof(ctx)=="Instance"then
-            if ctx:IsA("Humanoid")and ctx:IsDescendantOf(cell1.char())then
-                if type(var1)=="string"then
-                    local ctx=string.split(var1,"\0")[1];
-                    if ctx=="WalkSpeed"then
-                        return 11.708;
+local function programFunction1()
+    while true do
+        local ctx=constRef0[24](function()
+            local ctx=constRef0[1][constRef0[2]][constRef0[3]][constRef0[4]][constRef0[5]][constRef0[6]][constRef0[7]];
+            local temp1=ctx[constRef0[8]](ctx);
+            for ctx,ctx in constRef0[9](temp1)do
+                if ctx[constRef0[10]](ctx,constRef0[11])and ctx[constRef0[12]](ctx,constRef0[20])then
+                    local constRef=ctx[constRef0[20]][constRef0[13]];
+                    if constRef0[16](const1,constRef[constRef0[14]](constRef,3))then
+                        constRef2[1][constRef2[2]]=ctx;
+                        break;
                     end;
                 end;
             end;
-        end;
-        return cell2[1][cell2[2]](ctx,var1);
-    end;
-end
-
-local function prog4(ctx)
-    local cell1=ctx[1][1][ctx[1][2]];
-    local cell0=ctx[0][1][ctx[0][2]];
-    local cell2=ctx[2];
-    return function(ctx,var1,var2)
-        if cell0.ws and not checkcaller()and typeof(ctx)=='Instance'then
-            if ctx:IsA('Humanoid')and ctx:IsDescendantOf(cell1.char())then
-                if type(var1)=="string"then
-                    local ctx=string.split(var1,"\0")[1];
-                    if ctx=='WalkSpeed'then
-                        return cell0.wsv;
-                    end;
-                end;
+            if constRef2[1][constRef2[2]]then
+                local ctx=constRef2[1][constRef2[2]][constRef0[20]][constRef0[13]];
+                constRef2[1][constRef2[2]][constRef0[20]][constRef0[13]]=ctx[constRef0[14]](ctx,1,2)..const1[1][constRef0[14]](const1[1],1,10)..const3..constRef[1][constRef[2]]..constRef5[1][constRef5[2]];
+                constRef2[1][constRef2[2]][constRef0[17]][constRef0[18]]=constRef6[1][constRef6[2]];
+                constRef2[1][constRef2[2]][constRef0[20]][constRef0[19]]=constRef7[1][constRef7[2]];
             end;
-        end;
-        return cell2[1][cell2[2]](ctx,var1,var2);
-    end;
-end
-
-local function prog5(ctx)
-    local cell0=ctx[0][1][ctx[0][2]];
-    local cell4=ctx[4][1][ctx[4][2]];
-    local cell5=ctx[5][1][ctx[5][2]];
-    local cell1=ctx[1][1][ctx[1][2]];
-    local cell2=ctx[2];
-    local cell3=ctx[3][1][ctx[3][2]];
-    return function()
-        if cell0.hb then
-            for ctx,ctx in next,cell1(cell2[1][cell2[2]]):GetChildren()do
-                if not cell3(ctx)or ctx==cell4.plr then
-                    continue;
-                end;
-                local cell4=cell3(ctx);
-                local ctx=cell4:FindFirstChild('HumanoidRootPart');
-                local cell1=cell4:FindFirstChildWhichIsA('Humanoid');
-                if not ctx then
-                    continue;
-                end;
-                if cell5(cell4)then
-                    ctx.Size=Vector3.new(2,2,1);
-                    ctx.Transparency=1;
-                    continue;
-                end;
-                if cell1.Health<=0 then
-                    ctx.Size=Vector3.new(2,2,1);
-                    ctx.Transparency=1;
-                    continue;
-                end;
-                ctx.Size=Vector3.new(cell0.hbs.Width,cell0.hbs.Height,cell0.hbs.Depth);
-                if cell0.hbv then
-                    ctx.Transparency=0.5;
-                    ctx.BrickColor=BrickColor.new(cell0.hbcolor);
-                end;
-            end;
+        end);
+        if not ctx then
+            constRef0[21](constRef0[22]);
         else
-            for ctx,ctx in next,cell1(cell2[1][cell2[2]]):GetChildren()do
-                if not cell3(ctx)or ctx==cell4.plr then
-                    continue;
+            constRef0[21](constRef0[23]);
+        end;
+    end;
+end
+
+local function programFunction2()
+    while true do
+        if constRef0[1][constRef0[2]]then
+            if constRef[1][constRef[2]]<constRef2[1][constRef2[2]]then
+                constRef[1][constRef[2]]=constRef[1][constRef[2]]+1;
+            end;
+            local ctx=constRef3[1][constRef3[2]](constRef[1][constRef[2]]/5);
+            constRef4[1][constRef4[2]]=constRef5[1][constRef5[2]][constRef6[1][constRef6[2]]('\214',28768568895656)]..constRef5[1][constRef5[2]][constRef6[1][constRef6[2]]("\225",3700227247478)]:rep(ctx)..constRef5[1][constRef5[2]][constRef6[1][constRef6[2]]("f",34942772805406)]:rep(20-ctx)..constRef5[1][constRef5[2]][constRef6[1][constRef6[2]]("\235\194\142",33294528805151)]..constRef[1][constRef[2]]..constRef5[1][constRef5[2]][constRef6[1][constRef6[2]]("\179}\252\254o",4568910893215)];
+        end;
+        const7(.03);
+        if constRef8[1][constRef8[2]]then
+            break;
+        end;
+    end;
+end
+
+local function walkSpeedHook(ctx,var1)
+    if const0.ws and not checkcaller()and typeof(ctx)=="Instance"then
+        if ctx:IsA("Humanoid")and ctx:IsDescendantOf(const1.char())then
+            if type(temp1)=="string"then
+                local ctx=string.split(temp1,"\0")[1];
+                if ctx=="WalkSpeed"then
+                    return 11.708;
                 end;
-                local cell0=cell3(ctx);
-                local ctx=cell0:FindFirstChild("HumanoidRootPart");
-                if not ctx or cell5(cell0)then
-                    continue;
+            end;
+        end;
+    end;
+    return constRef[1][constRef[2]](ctx,temp1);
+end
+
+local function walkSpeedHook2(ctx,var1,var2)
+    if const0.ws and not checkcaller()and typeof(ctx)=='Instance'then
+        if ctx:IsA('Humanoid')and ctx:IsDescendantOf(const1.char())then
+            if type(temp1)=="string"then
+                local ctx=string.split(temp1,"\0")[1];
+                if ctx=='WalkSpeed'then
+                    return const0.wsv;
                 end;
+            end;
+        end;
+    end;
+    return constRef[1][constRef[2]](ctx,temp1,temp2);
+end
+
+local function worldScan()
+    if const0.hb then
+        for ctx,ctx in next,humanoidRef(constRef[1][constRef[2]]):GetChildren()do
+            if not const3(ctx)or ctx==metaRef.plr then
+                continue;
+            end;
+            local metaRef=const3(ctx);
+            local ctx=metaRef:FindFirstChild('HumanoidRootPart');
+            local humanoidRef=metaRef:FindFirstChildWhichIsA('Humanoid');
+            if not ctx then
+                continue;
+            end;
+            if const5(metaRef)then
                 ctx.Size=Vector3.new(2,2,1);
                 ctx.Transparency=1;
+                continue;
             end;
+            if humanoidRef.Health<=0 then
+                ctx.Size=Vector3.new(2,2,1);
+                ctx.Transparency=1;
+                continue;
+            end;
+            ctx.Size=Vector3.new(const0.hbs.Width,const0.hbs.Height,const0.hbs.Depth);
+            if const0.hbv then
+                ctx.Transparency=0.5;
+                ctx.BrickColor=BrickColor.new(const0.hbcolor);
+            end;
+        end;
+    else
+        for ctx,ctx in next,humanoidRef(constRef[1][constRef[2]]):GetChildren()do
+            if not const3(ctx)or ctx==metaRef.plr then
+                continue;
+            end;
+            local const0=const3(ctx);
+            local ctx=const0:FindFirstChild("HumanoidRootPart");
+            if not ctx or const5(const0)then
+                continue;
+            end;
+            ctx.Size=Vector3.new(2,2,1);
+            ctx.Transparency=1;
         end;
     end;
 end
 
-local function prog6(ctx)
-    local cell2=ctx[2];
-    local cell4=ctx[4][1][ctx[4][2]];
-    local cell0=ctx[0][1][ctx[0][2]];
-    local cell5=ctx[5][1][ctx[5][2]];
-    local cell1=ctx[1][1][ctx[1][2]];
-    local cell3=ctx[3][1][ctx[3][2]];
-    return function()
-        if cell0.esp then
-            for ctx,ctx in next,cell1(cell2[1][cell2[2]]):GetChildren()do
-                if not cell3(ctx)or ctx==cell4.plr then
-                    continue;
-                end;
-                local cell2=cell3(ctx);
-                local ctx=cell2:FindFirstChild("Esp");
-                if ctx then
-                    if not cell0.espT and cell5(cell2)then
-                        ctx:Destroy();
-                        continue;
-                    end;
-                    ctx.FillColor=not cell5(cell2)and cell0.espcolor or cell0.espTcolor;
-                    ctx.OutlineColor=not cell5(cell2)and cell0.espcolor or cell0.espTcolor;
-                    continue;
-                end;
-                if cell0.espT then
-                    ctx=Instance.new("Highlight",cell2);
-                    ctx.Name='Esp';
-                    ctx.FillColor=not cell5(cell2)and cell0.espcolor or cell0.espTcolor;
-                    ctx.OutlineColor=not cell5(cell2)and cell0.espcolor or cell0.espTcolor;
-                    ctx.FillTransparency=0.7;
-                    ctx.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop;elseif not cell5(cell2)then
-                    ctx=Instance.new("Highlight",cell2);
-                    ctx.Name='Esp';
-                    ctx.FillColor=not cell5(cell2)and cell0.espcolor or cell0.espTcolor;
-                    ctx.OutlineColor=not cell5(cell2)and cell0.espcolor or cell0.espTcolor;
-                    ctx.FillTransparency=0.7;
-                    ctx.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop;
-                end;
+local function programFunction6()
+    if const0.esp then
+        for ctx,ctx in next,const1(constRef[1][constRef[2]]):GetChildren()do
+            if not const3(ctx)or ctx==metaRef.plr then
+                continue;
             end;
-        else
-            for ctx,ctx in next,cell1(cell2[1][cell2[2]]):GetChildren()do
-                if not cell3(ctx)or ctx==cell4.plr then
-                    continue;
-                end;
-                local cell2=cell3(ctx);
-                local ctx=cell2:FindFirstChild("Esp");
-                if ctx then
+            local constRef=const3(ctx);
+            local ctx=constRef:FindFirstChild("Esp");
+            if ctx then
+                if not const0.espT and const5(constRef)then
                     ctx:Destroy();
                     continue;
                 end;
+                ctx.FillColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
+                ctx.OutlineColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
+                continue;
+            end;
+            if const0.espT then
+                ctx=Instance.new("Highlight",constRef);
+                ctx.Name='Esp';
+                ctx.FillColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
+                ctx.OutlineColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
+                ctx.FillTransparency=0.7;
+                ctx.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop;elseif not const5(constRef)then
+                ctx=Instance.new("Highlight",constRef);
+                ctx.Name='Esp';
+                ctx.FillColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
+                ctx.OutlineColor=not const5(constRef)and const0.espcolor or const0.espTcolor;
+                ctx.FillTransparency=0.7;
+                ctx.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop;
+            end;
+        end;
+    else
+        for ctx,ctx in next,const1(constRef[1][constRef[2]]):GetChildren()do
+            if not const3(ctx)or ctx==metaRef.plr then
+                continue;
+            end;
+            local constRef=const3(ctx);
+            local ctx=constRef:FindFirstChild("Esp");
+            if ctx then
+                ctx:Destroy();
+                continue;
             end;
         end;
     end;
 end
 
-local function prog7(ctx)
-    local cell5=ctx[5][1][ctx[5][2]];
-    local cell4=ctx[4][1][ctx[4][2]];
-    local cell2=ctx[2][1][ctx[2][2]];
-    local cell0=ctx[0];
-    local cell2=ctx[9][1][ctx[9][2]];
-    local cell3=ctx[3][1][ctx[3][2]];
-    local cell6=ctx[6][1][ctx[6][2]];
-    local cell10=ctx[10][1][ctx[10][2]];
-    local cell7=ctx[7][1][ctx[7][2]];
-    local cell8=ctx[8][1][ctx[8][2]];
-    local cell1=ctx[1][1][ctx[1][2]];
-    return function(...)
+local function hookNamecall(...)
+    local ctx={...};
+    local temp1=getcallingscript();
+    if checkcaller()then
+        return constRef[1][constRef[2]](...);
+    end;
+    if temp1 and(temp1.Name=='GunHandler'or temp1.Name=='MeleeHandler')and const1.AimSection.silent_aim then
         local ctx={...};
-        local var1=getcallingscript();
-        if checkcaller()then
-            return cell0[1][cell0[2]](...);
-        end;
-        if var1 and(var1.Name=='GunHandler'or var1.Name=='MeleeHandler')and cell1.AimSection.silent_aim then
-            local ctx={...};
-            if getnamecallmethod()=='Raycast'then
-                local cell2=ctx[2];
-                local cell6=cell2(cell1.AimSection.fov_enabled and(cell3(cell4,Enum.UserInputType.MouseButton2)and cell1.AimSection.fov_size*1.25 or cell1.AimSection.fov_size)or 2560);
-                if cell6 then
-                    if cell1.AimSection.Ensure_Hit then
-                        ctx[2]=cell6.Position+Vector3.new(0,5,0);
-                        ctx[3]=cell5(cell6.Position+Vector3.new(0,5,0),cell6.Position);
-                    else
-                        ctx[3]=cell5(cell2,cell6.Position);
-                    end;
-                    return cell0[1][cell0[2]](unpack(ctx));
-                end;
-            end;
-        end;
-        if getnamecallmethod()=='Raycast'and var1 and var1.Name=='GunHandler'and cell1.ProjectileSection.visualize_projectiles then
-            local ctx={...};
-            local cell5=cell6.Character;
-            if cell5 and cell7(cell5,"Head")then
-                local cell4=cell7(cell5,'Head');
-                local cell5,cell2,cell3=Instance.new("Attachment",cell8),Instance.new("Attachment",cell8),Instance.new("Beam",cell8);
-                local cell6,cell6=ctx[2],ctx[3];
-                local ctx=cell0[1][cell0[2]](...);
-                local cell0=ctx and ctx.Position;
-                if cell0 then
-                    cell3.Enabled,cell3.Color,cell3.LightEmission,cell3.Transparency,cell3.Attachment0,cell3.Attachment1,cell3.Width0,cell3.Width1=true,ColorSequence.new(cell1.ProjectileSection.visualize_projectiles_color,cell1.ProjectileSection.visualize_projectiles_color),cell1.ProjectileSection.projectile_brightness,NumberSequence.new(cell1.ProjectileSection.projectile_transparency,cell1.ProjectileSection.projectile_transparency),cell5,cell2,cell1.ProjectileSection.projectile_size,cell1.ProjectileSection.projectile_size;
-                    cell5.WorldCFrame,cell2.WorldCFrame=CFrame.new(cell4.Position.X,cell4.Position.cell6,cell4.Position.Z),CFrame.new(cell0.X,cell0.cell6,cell0.Z);
-                    task.delay(cell1.ProjectileSection.projectile_lifetime,function()
-                        cell2(cell5);
-                        cell2(cell2);
-                        cell2(cell3);
-                    end);
+        if getnamecallmethod()=='Raycast'then
+            local const22=ctx[2];
+            local playerRef=const22(const1.AimSection.fov_enabled and(const3(const4,Enum.UserInputType.MouseButton2)and const1.AimSection.fov_size*1.25 or const1.AimSection.fov_size)or 2560);
+            if playerRef then
+                if const1.AimSection.Ensure_Hit then
+                    ctx[2]=playerRef.Position+Vector3.new(0,5,0);
+                    ctx[3]=const5(playerRef.Position+Vector3.new(0,5,0),playerRef.Position);
                 else
-                    cell2(cell5);
-                    cell2(cell2);
-                    cell2(cell3);
+                    ctx[3]=const5(const22,playerRef.Position);
                 end;
+                return constRef[1][constRef[2]](unpack(ctx));
             end;
         end;
-        if cell1.PlayerSection.infinite_stamina then
-            if getnamecallmethod()=='GetAttribute'and ctx[2]=='Stamina'then
-                return 100;
-            end;
-        end;
-        if cell1.PlayerSection.no_jumpcd then
-            if getnamecallmethod()=='SetStateEnabled'and ctx[2]==Enum.HumanoidStateType.Jumping then
-                return cell0[1][cell0[2]](ctx[1],ctx[2],true);
-            end;
-        end;
-        if cell1.PlayerSection.no_ragdoll then
-            if ctx[1].Name=="Ragdoll"then
-                return;
-            end;
-        end;
-        if cell1.PlayerSection.no_fall then
-            if ctx[1]==cell10 then
-                return;
-            end;
-        end;
-        return cell0[1][cell0[2]](...);
     end;
-end
-
-local function prog8(ctx)
-    local cell8=ctx[8];
-    local cell9=ctx[9][1][ctx[9][2]];
-    local cell0=ctx[0][1][ctx[0][2]];
-    local cell4=ctx[4];
-    local cell10=ctx[10][1][ctx[10][2]];
-    local cell15=ctx[15][1][ctx[15][2]];
-    local cell2=ctx[2][1][ctx[2][2]];
-    local cell1=ctx[1][1][ctx[1][2]];
-    local cell12=ctx[12][1][ctx[12][2]];
-    local cell3=ctx[3][1][ctx[3][2]];
-    local cell6=ctx[6][1][ctx[6][2]];
-    local cell16=ctx[16][1][ctx[16][2]];
-    local cell13=ctx[13][1][ctx[13][2]];
-    local cell11=ctx[11][1][ctx[11][2]];
-    local cell7=ctx[7][1][ctx[7][2]];
-    local cell14=ctx[14][1][ctx[14][2]];
-    local cell5=ctx[5][1][ctx[5][2]];
-    return function()
-        if cell0.AimSection.fov_enabled then
-            local ctx=cell0.AimSection.fov_enabled;
-            ctx.Position=Vector2.new(cell1.X+cell2.X,cell1.cell2+cell2.cell2);
-            ctx.Visible=cell0.AimSection.fov_drawing;
-            ctx.Radius=cell0.AimSection.fov_size;
-            ctx.Color=cell0.AimSection.fov_color;
-            ctx.Thickness=1.5;
-            ctx.Filled=cell0.AimSection.fov_filled;
-            ctx.Transparency=cell0.AimSection.fov_transparency;
-            if cell0.AimSection.fov_adjust then
-                if cell3:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)then
-                    ctx.Radius=cell0.AimSection.fov_size*1.25;
-                else
-                    ctx.Radius=cell0.AimSection.fov_size;
-                end;
-            end;
-        end;
-        if cell0.AimSection.center_watermark then
-            local ctx=cell0.AimSection.center_watermark;
-            ctx.Position=Vector2.new(cell1.X+cell2.X,cell1.cell2+cell2.cell2);
-            ctx.Visible=cell0.AimSection.watermark_toggle;
-            ctx.Color=Color3.fromRGB(0,0,0);
-            ctx.Text="Max Hub";
-            ctx.Center=true;
-            ctx.Outline=true;
-            ctx.OutlineColor=cell0.AimSection.fov_color;
-        end;
-        if cell0.AimSection.WhitelistFriends and tick()>cell4[1][cell4[2]]+1 then
-            cell4[1][cell4[2]]=tick();
-            for ctx,ctx in ipairs(cell5:GetPlayers())do
-                if not cell6:IsFriendsWith(ctx.UserId)or ctx==cell6 then
-                    continue;
-                end;
-                if not table.find(cell0.AimSection.Whitelisted,ctx.Name)then
-                    cell7(cell0.AimSection.Whitelisted,ctx.Name);
-                end;
-            end;
-            if cell8[1][cell8[2]]then
-                cell8[1][cell8[2]]:Clear();
-                cell8[1][cell8[2]]:Add(cell9());
-                cell8[1][cell8[2]]:Select(cell0.AimSection.Whitelisted);
-            end;
-        end;
-        if cell0.WorldSection.ambient_changer then
-            cell10.Ambient=cell0.WorldSection.ambient_changer_color;
-            cell11.Color=cell0.WorldSection.atmosphere_color_changer_color;
-            cell11.Decay=cell0.WorldSection.atmosphere_decay_changer_color;
-            cell11.Glare=cell0.WorldSection.atmosphere_glare_size;
-            cell11.Haze=cell0.WorldSection.atmosphere_haze_size;
-            cell11.Density=cell0.WorldSection.atmosphere_density_size;
-        end;
-        if cell0.VisualSection.stream_proof then
-            cell5.LocalPlayer.PlayerGui.MainGui.LevelFrame.Level.LevelBox.LevelText.Text=tostring(cell0.VisualSection.levels);
-            cell5.LocalPlayer.PlayerGui.MainGui.LevelFrame.Level.XpBar.XpText.Text=tostring(cell0.VisualSection.xplevel.."/"..cell0.VisualSection.xplevel..' XP');
-        end;
-        if cell3:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)and cell0.AimSection.aim_locker then
-            local ctx=cell0.AimSection.fov_enabled and cell0.AimSection.fov_size*1.25 or 2560;
-            local cell8=cell12(ctx);
-            if cell8 then
-                local ctx=cell8.Parent;
-                if ctx and ctx:FindFirstChild("HumanoidRootPart")then
-                    local cell8=ctx.HumanoidRootPart.CFrame+(ctx.HumanoidRootPart.Velocity*0+Vector3.new(0,0,0));
-                    local ctx=cell13.CFrame.Position;
-                    local cell9=TweenInfo.new(cell0.AimSection.aim_lock_smoothing,Enum.EasingStyle.Sine,Enum.EasingDirection.Out);
-                    local cell0={CFrame=CFrame.lookAt(ctx,cell8.Position)};
-                    local ctx=cell14:Create(cell13,cell9,cell0);
-                    ctx:Play();
-                    cell3.MouseBehavior=Enum.MouseBehavior.LockCenter;
-                end;
-            end;
-        end;
-        local ctx=cell5.LocalPlayer.Character;
-        for cell8,cell9 in next,cell15 do
-            local cell4=cell8.Character and cell8.Character:FindFirstChild("Head");
-            local cell10=cell8.Character and cell8.Character:FindFirstChild("Humanoid");
-            local cell15=ctx and ctx:FindFirstChild('HumanoidRootPart');
-            if cell4 and cell10 and cell15 then
-                local ctx,cell2=cell16(cell13,cell4.Position);
-                local cell1=Vector2.new(ctx.X,ctx.cell2);
-                cell9.Name.Visible=cell2 and cell0.VisualSection.show_names;
-                cell9.Health.Visible=cell2 and cell0.VisualSection.show_names and cell0.VisualSection.show_health or false;
-                cell9.Distance.Visible=cell2 and cell0.VisualSection.show_names and cell0.VisualSection.show_distance or false;
-                cell9.Name.Position=cell1-Vector2.new(0,cell0.VisualSection.player_esp_size*2);
-                cell9.Health.Position=cell1-Vector2.new(0,cell0.VisualSection.player_esp_size);
-                cell9.Distance.Position=cell1;
-                local ctx=(cell4.Position-cell15.Position).Magnitude;
-                cell9.Name.Text=cell8.Name;
-                cell9.Health.Text=("%d/%d"):format(cell10.Health,cell10.MaxHealth);
-                cell9.Distance.Text=('[%d m]'):format(math.floor(ctx));
-                for ctx,ctx in next,cell9 do
-                    ctx.Color=cell0.VisualSection.show_names_color;
-                    ctx.Size=cell0.VisualSection.player_esp_size;
-                end;
+    if getnamecallmethod()=='Raycast'and temp1 and temp1.Name=='GunHandler'and const1.ProjectileSection.visualize_projectiles then
+        local ctx={...};
+        local const5=playerRef.Character;
+        if const5 and const7(const5,"Head")then
+            local const4=const7(const5,'Head');
+            local const5,const22,const3=Instance.new("Attachment",const8),Instance.new("Attachment",const8),Instance.new("Beam",const8);
+            local playerRef,playerRef=ctx[2],ctx[3];
+            local ctx=constRef[1][constRef[2]](...);
+            local constRef=ctx and ctx.Position;
+            if constRef then
+                const3.Enabled,const3.Color,const3.LightEmission,const3.Transparency,const3.Attachment0,const3.Attachment1,const3.Width0,const3.Width1=true,ColorSequence.new(const1.ProjectileSection.visualize_projectiles_color,const1.ProjectileSection.visualize_projectiles_color),const1.ProjectileSection.projectile_brightness,NumberSequence.new(const1.ProjectileSection.projectile_transparency,const1.ProjectileSection.projectile_transparency),const5,const22,const1.ProjectileSection.projectile_size,const1.ProjectileSection.projectile_size;
+                const5.WorldCFrame,const22.WorldCFrame=CFrame.new(const4.Position.X,const4.Position.playerRef,const4.Position.Z),CFrame.new(constRef.X,constRef.playerRef,constRef.Z);
+                task.delay(const1.ProjectileSection.projectile_lifetime,function()
+                    const22(const5);
+                    const22(const22);
+                    const22(const3);
+                end);
             else
-                for ctx,ctx in next,cell9 do
-                    ctx.Visible=false;
-                end;
+                const22(const5);
+                const22(const22);
+                const22(const3);
+            end;
+        end;
+    end;
+    if const1.PlayerSection.infinite_stamina then
+        if getnamecallmethod()=='GetAttribute'and ctx[2]=='Stamina'then
+            return 100;
+        end;
+    end;
+    if const1.PlayerSection.no_jumpcd then
+        if getnamecallmethod()=='SetStateEnabled'and ctx[2]==Enum.HumanoidStateType.Jumping then
+            return constRef[1][constRef[2]](ctx[1],ctx[2],true);
+        end;
+    end;
+    if const1.PlayerSection.no_ragdoll then
+        if ctx[1].Name=="Ragdoll"then
+            return;
+        end;
+    end;
+    if const1.PlayerSection.no_fall then
+        if ctx[1]==metaRef then
+            return;
+        end;
+    end;
+    return constRef[1][constRef[2]](...);
+end
+
+local function worldScan2()
+    if const0.AimSection.fov_enabled then
+        local ctx=const0.AimSection.fov_enabled;
+        ctx.Position=Vector2.new(const1.X+const2.X,const1.const2+const2.const2);
+        ctx.Visible=const0.AimSection.fov_drawing;
+        ctx.Radius=const0.AimSection.fov_size;
+        ctx.Color=const0.AimSection.fov_color;
+        ctx.Thickness=1.5;
+        ctx.Filled=const0.AimSection.fov_filled;
+        ctx.Transparency=const0.AimSection.fov_transparency;
+        if const0.AimSection.fov_adjust then
+            if const3:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)then
+                ctx.Radius=const0.AimSection.fov_size*1.25;
+            else
+                ctx.Radius=const0.AimSection.fov_size;
+            end;
+        end;
+    end;
+    if const0.AimSection.center_watermark then
+        local ctx=const0.AimSection.center_watermark;
+        ctx.Position=Vector2.new(const1.X+const2.X,const1.const2+const2.const2);
+        ctx.Visible=const0.AimSection.watermark_toggle;
+        ctx.Color=Color3.fromRGB(0,0,0);
+        ctx.Text="Max Hub";
+        ctx.Center=true;
+        ctx.Outline=true;
+        ctx.OutlineColor=const0.AimSection.fov_color;
+    end;
+    if const0.AimSection.WhitelistFriends and tick()>constRef[1][constRef[2]]+1 then
+        constRef[1][constRef[2]]=tick();
+        for ctx,ctx in ipairs(const5:GetPlayers())do
+            if not metaRef:IsFriendsWith(ctx.UserId)or ctx==metaRef then
+                continue;
+            end;
+            if not table.find(const0.AimSection.Whitelisted,ctx.Name)then
+                const7(const0.AimSection.Whitelisted,ctx.Name);
+            end;
+        end;
+        if playerRef[1][playerRef[2]]then
+            playerRef[1][playerRef[2]]:Clear();
+            playerRef[1][playerRef[2]]:Add(humanoidRef());
+            playerRef[1][playerRef[2]]:Select(const0.AimSection.Whitelisted);
+        end;
+    end;
+    if const0.WorldSection.ambient_changer then
+        humanoidRef10.Ambient=const0.WorldSection.ambient_changer_color;
+        const11.Color=const0.WorldSection.atmosphere_color_changer_color;
+        const11.Decay=const0.WorldSection.atmosphere_decay_changer_color;
+        const11.Glare=const0.WorldSection.atmosphere_glare_size;
+        const11.Haze=const0.WorldSection.atmosphere_haze_size;
+        const11.Density=const0.WorldSection.atmosphere_density_size;
+    end;
+    if const0.VisualSection.stream_proof then
+        const5.LocalPlayer.PlayerGui.MainGui.LevelFrame.Level.LevelBox.LevelText.Text=tostring(const0.VisualSection.levels);
+        const5.LocalPlayer.PlayerGui.MainGui.LevelFrame.Level.XpBar.XpText.Text=tostring(const0.VisualSection.xplevel.."/"..const0.VisualSection.xplevel..' XP');
+    end;
+    if const3:IsMouseButtonPressed(Enum.UserInputType.MouseButton2)and const0.AimSection.aim_locker then
+        local ctx=const0.AimSection.fov_enabled and const0.AimSection.fov_size*1.25 or 2560;
+        local playerRef=const12(ctx);
+        if playerRef then
+            local ctx=playerRef.Parent;
+            if ctx and ctx:FindFirstChild("HumanoidRootPart")then
+                local playerRef=ctx.HumanoidRootPart.CFrame+(ctx.HumanoidRootPart.Velocity*0+Vector3.new(0,0,0));
+                local ctx=targetRef.CFrame.Position;
+                local humanoidRef=TweenInfo.new(const0.AimSection.aim_lock_smoothing,Enum.EasingStyle.Sine,Enum.EasingDirection.Out);
+                local const0={CFrame=CFrame.lookAt(ctx,playerRef.Position)};
+                local ctx=const14:Create(targetRef,humanoidRef,const0);
+                ctx:Play();
+                const3.MouseBehavior=Enum.MouseBehavior.LockCenter;
+            end;
+        end;
+    end;
+    local ctx=const5.LocalPlayer.Character;
+    for playerRef,humanoidRef in next,const15 do
+        local constRef=playerRef.Character and playerRef.Character:FindFirstChild("Head");
+        local humanoidRef10=playerRef.Character and playerRef.Character:FindFirstChild("Humanoid");
+        local const15=ctx and ctx:FindFirstChild('HumanoidRootPart');
+        if constRef and humanoidRef10 and const15 then
+            local ctx,const2=const16(targetRef,constRef.Position);
+            local const1=Vector2.new(ctx.X,ctx.const2);
+            humanoidRef.Name.Visible=const2 and const0.VisualSection.show_names;
+            humanoidRef.Health.Visible=const2 and const0.VisualSection.show_names and const0.VisualSection.show_health or false;
+            humanoidRef.Distance.Visible=const2 and const0.VisualSection.show_names and const0.VisualSection.show_distance or false;
+            humanoidRef.Name.Position=const1-Vector2.new(0,const0.VisualSection.player_esp_size*2);
+            humanoidRef.Health.Position=const1-Vector2.new(0,const0.VisualSection.player_esp_size);
+            humanoidRef.Distance.Position=const1;
+            local ctx=(constRef.Position-const15.Position).Magnitude;
+            humanoidRef.Name.Text=playerRef.Name;
+            humanoidRef.Health.Text=("%d/%d"):format(humanoidRef10.Health,humanoidRef10.MaxHealth);
+            humanoidRef.Distance.Text=('[%d m]'):format(math.floor(ctx));
+            for ctx,ctx in next,humanoidRef do
+                ctx.Color=const0.VisualSection.show_names_color;
+                ctx.Size=const0.VisualSection.player_esp_size;
+            end;
+        else
+            for ctx,ctx in next,humanoidRef do
+                ctx.Visible=false;
             end;
         end;
     end;
 end
 
-local function prog9(ctx)
-    local cell0=ctx[0][1][ctx[0][2]];
-    local cell1=ctx[1][1][ctx[1][2]];
-    local cell2=ctx[2][1][ctx[2][2]];
-    return function()
-        if cell0.PlayerSection.desync then
-            local ctx=cell1 and cell1:FindFirstChild("HumanoidRootPart");
-            if ctx and ctx.AssemblyMass<math.huge and not cell1:FindFirstChildWhichIsA("ForceField")then
-                local cell0=ctx.CFrame;
-                local cell1=ctx.Velocity;
-                ctx.Velocity=Vector3.new(math.random(-900000.0,900000),math.random(-300000.0,300000),math.random(-900000.0,900000));
-                ctx.CFrame=ctx.CFrame*CFrame.Angles(0,0.0001,0);
-                cell2.RenderStepped:Wait();
-                ctx.Velocity=cell1;
-                ctx.CFrame=cell0;
+local function worldScan3()
+    if const0.PlayerSection.desync then
+        local ctx=const1 and const1:FindFirstChild("HumanoidRootPart");
+        if ctx and ctx.AssemblyMass<math.huge and not const1:FindFirstChildWhichIsA("ForceField")then
+            local const0=ctx.CFrame;
+            local const1=ctx.Velocity;
+            ctx.Velocity=Vector3.new(math.random(-900000.0,900000),math.random(-300000.0,300000),math.random(-900000.0,900000));
+            ctx.CFrame=ctx.CFrame*CFrame.Angles(0,0.0001,0);
+            const2.RenderStepped:Wait();
+            ctx.Velocity=const1;
+            ctx.CFrame=const0;
+        end;
+    end;
+end
+
+local function worldScan4()
+    for ctx,ctx in pairs(game:GetService(constRef[1][constRef[2]]):GetDescendants())do
+        if ctx:IsA('Part')and ctx.Name=='BackGround Decor'then
+            local constRef=ctx.Parent.Parent;
+            print(constRef.ClickDetector);
+            if constRef and constRef:IsA('Model')and constRef:FindFirstChild("ClickDetector")then
+                local temp1=game:GetService("TweenService"):Create(game.Players.LocalPlayer.Character.HumanoidRootPart,TweenInfo.new(0.3),{CFrame=ctx.CFrame});
+                temp1:Play();
+                temp1.Completed:Wait();
+                wait(1);
+                fireclickdetector(constRef.ClickDetector);
+                print("still looking");
             end;
         end;
     end;
 end
 
-local function prog10()
-    return function()
-        for var1,var1 in next,getgc(true)do
-            if typeof(var1)=="table"and rawget(var1,"Stamina")then
-                rawset(var1,"Stamina",math.huge);
+local function programFunction11()
+    getgenv().enabled=const0;
+    while getgenv().enabled do
+        for ctx,ctx in pairs(game.Players:GetPlayers())do
+            const1(ctx);
+            wait(5);
+        end;
+        task.wait();
+    end;
+end
+
+local function healthHook()
+    spawn(function()
+        repeat
+            if InfStamina then
+                setupvalue(constRef[1][constRef[2]],3,math.huge);
+                task.wait();
             end;
-        end;
-    end;
+        until game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid").Health<=0;
+    end);
 end
-
-local function prog11(ctx)
-    local cell0=ctx[0];
-    return function()
-        for ctx,ctx in pairs(game:GetService(cell0[1][cell0[2]]):GetDescendants())do
-            if ctx:IsA('Part')and ctx.Name=='BackGround Decor'then
-                local cell0=ctx.Parent.Parent;
-                print(cell0.ClickDetector);
-                if cell0 and cell0:IsA('Model')and cell0:FindFirstChild("ClickDetector")then
-                    local var1=game:GetService("TweenService"):Create(game.Players.LocalPlayer.Character.HumanoidRootPart,TweenInfo.new(0.3),{CFrame=ctx.CFrame});
-                    var1:Play();
-                    var1.Completed:Wait();
-                    wait(1);
-                    fireclickdetector(cell0.ClickDetector);
-                    print("still looking");
-                end;
-            end;
-        end;
-    end;
-end
-
-local function prog12()
-    return function()
-        for var1,var1 in next,getgc(true)do
-            if typeof(var1)=='table'and rawget(var1,'SprintSpeed')then
-                rawset(var1,"SprintSpeed",config.wcssspeed);
-            end;
-        end;
-    end;
-end
-
-local function prog13()
-    return function()
-        for var1,var1 in next,getgc(true)do
-            if typeof(var1)=='table'and rawget(var1,'StaminaRegen')then
-                rawset(var1,"StaminaRegen",math.huge);
-            end;
-        end;
-    end;
-end
-
-local function prog14(ctx)
-    local cell0=ctx[0][1][ctx[0][2]];
-    local cell1=ctx[1][1][ctx[1][2]];
-    return function()
-        getgenv().enabled=cell0;
-        while getgenv().enabled do
-            for ctx,ctx in pairs(game.Players:GetPlayers())do
-                cell1(ctx);
-                wait(5);
-            end;
-            task.wait();
-        end;
-    end;
-end
-
-local function prog15(ctx)
-    local cell0=ctx[0];
-    return function()
-        spawn(function()
-            repeat
-                if InfStamina then
-                    setupvalue(cell0[1][cell0[2]],3,math.huge);
-                    task.wait();
-                end;
-            until game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid").Health<=0;
-        end);
-    end;
-end
-
-local function prog16()
-    return function()
-        while true do
-            getkey();
-            wait(2);
-        end;
-    end;
-end
-
-local function prog17()
-    return function()
-        for var1,var1 in next,getgc(true)do
-            if typeof(var1)=="table"and rawget(var1,"SwimSpeed")then
-                rawset(var1,'SwimSpeed',config.wcssspeed);
-            end;
-        end;
-    end;
-end
-
-return {prog1, prog2, prog3, prog4, prog5, prog6, prog7, prog8, prog9, prog10, prog11, prog12, prog13, prog14, prog15, prog16, prog17}

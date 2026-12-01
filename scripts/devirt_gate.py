@@ -151,6 +151,87 @@ def scan_renameable(src):
     return findings
 
 
+# ---------- scan 7: trivial / stub outputs ----------
+
+TRIVIAL_RE = re.compile(r"^\s*(return\s*\{\s*\}|return\s+nil|return\s*)\s*$")
+
+
+def scan_trivial(path, src):
+    findings = []
+    nbytes = len(src.encode("latin-1", "replace"))
+    nonblank = [l for l in src.split("\n") if l.strip() and not l.lstrip().startswith("--")]
+    if nbytes < 64:
+        findings.append((1, f"trivial output: {nbytes} bytes (a devirt cannot be a stub)"))
+    if len(nonblank) < 3:
+        findings.append((1, f"trivial output: {len(nonblank)} non-blank lines"))
+    if any(TRIVIAL_RE.match(l) for l in nonblank):
+        findings.append((1, "stub export (`return {}` / `return nil`) instead of program code"))
+    return findings
+
+
+# ---------- scan 8: VM closure-factory residue ----------
+
+VM_RESIDUE = [
+    (re.compile(r"\bprog\d+\b"), "progN closure-factory name"),
+    (re.compile(r"\bcell\d+\b"), "cellN VM upvalue name"),
+    (re.compile(r"return\s*\{\s*prog\d+"), "return {progN} export table"),
+    (re.compile(r"\blocal\s+function\s+prog\d+\s*\(\s*ctx\s*\)"), "progN(ctx) factory wrapper"),
+]
+
+
+def scan_vm_residue(src):
+    findings = []
+    text = _strip_strings_and_comments(src)
+    for ln, line in enumerate(text.split("\n"), 1):
+        for pat, msg in VM_RESIDUE:
+            if pat.search(line):
+                findings.append((ln, msg + ": " + line.strip()[:100]))
+    return findings
+
+
+# ---------- scan 9: auto-generated naming ----------
+
+AUTO_NAME = re.compile(r"\b(?:var|v|r|n|s|fn|f|prog|cell|const)\d+\b")
+
+
+def scan_naming(src):
+    findings = []
+    text = _strip_strings_and_comments(src)
+    for ln, line in enumerate(text.split("\n"), 1):
+        for m in AUTO_NAME.finditer(line):
+            findings.append((ln, f"auto-generated identifier '{m.group(0)}'"))
+    return findings
+
+
+# ---------- scan 10: real-code evidence ----------
+
+API_MARKERS = [
+    re.compile(r"\bInstance\.new\b"), re.compile(r"\bGetService\b"),
+    re.compile(r"\bgetgenv\b"), re.compile(r"\bgetrawmetatable\b"),
+    re.compile(r"\bnewcclosure\b"), re.compile(r"\bhookmetamethod\b"),
+    re.compile(r"\btask\.(?:spawn|wait|delay|defer)\b"),
+    re.compile(r"\bgame\.|workspace\."), re.compile(r"\bPlayers\b"),
+    re.compile(r"\bCFrame\b"), re.compile(r"\bVector3\b"),
+    re.compile(r"\bHumanoid\b"), re.compile(r"\bFireServer\b"),
+    re.compile(r"\bInvokeServer\b"), re.compile(r"\bRemoteEvent\b"),
+    re.compile(r"\bpcall\b"), re.compile(r"\bstring\.\w+"),
+    re.compile(r"\btable\.\w+"), re.compile(r"\bmath\.\w+"),
+]
+
+
+def scan_real_code(src):
+    findings = []
+    text = _strip_strings_and_comments(src)
+    nstr = len(re.findall(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', src))
+    nfun = len(re.findall(r"\bfunction\b", text))
+    nctl = len(re.findall(r"\b(?:if|while|for|repeat)\b", text))
+    napi = sum(1 for p in API_MARKERS if p.search(text))
+    evidence = (nstr >= 2) + (nfun >= 1) + (nctl >= 1) + (napi >= 2)
+    if evidence < 2:
+        findings.append((1, f"NO_REAL_CODE: strings={nstr} functions={nfun} control={nctl} api={napi}"))
+    return findings
+
+
 # ---------- main ----------
 
 def scan_file(path):
@@ -201,6 +282,18 @@ def scan_file(path):
         # 6. renameable
         for ln, msg in scan_renameable(src):
             warns.append(("renameable", ln, msg))
+        # 7. trivial / stub
+        for ln, msg in scan_trivial(path, src):
+            errors.append(("trivial", ln, msg))
+        # 8. VM closure-factory residue
+        for ln, msg in scan_vm_residue(src)[:20]:
+            errors.append(("vm-residue", ln, msg))
+        # 9. auto-generated naming (WARN: renameability is a quality bar)
+        for ln, msg in scan_naming(src)[:20]:
+            warns.append(("auto-name", ln, msg))
+        # 10. real-code evidence
+        for ln, msg in scan_real_code(src):
+            errors.append(("no-real-code", ln, msg))
     else:
         for ln, line in enumerate(src.split("\n"), 1):
             m = PLACEHOLDER_RE.search(line)

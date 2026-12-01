@@ -1,27 +1,21 @@
-
-local function prog1(ctx)
-    local cell0=ctx[0];
-    return function(...)
-        local ctx={...};
-        local var1=getnamecallmethod();
-        if var1=='InvokeServer'then
-            if _G.Aimbot then
-                local cell0=tostring(ctx[2]);
-                local var1=cell0:sub(-1.0);
-                if var1=='Z'or var1=="X"or var1=='C'or var1=="V"or var1=="F"or var1=='E'or var1=="B"then
-                    for cell0,var1 in pairs(ctx[3])do
-                        if _G.MobData~=nil and _G.MobData.CFrame~=nil then
-                            if typeof(var1)=='CFrame'then
-                                ctx[3][cell0]=_G.MobData.CFrame;
-                            end;
+local function hookNamecall(...)
+    local ctx={...};
+    local temp1=getnamecallmethod();
+    if temp1=='InvokeServer'then
+        if _G.Aimbot then
+            local constRef=tostring(ctx[2]);
+            local temp1=constRef:sub(-1.0);
+            if temp1=='Z'or temp1=="X"or temp1=='C'or temp1=="V"or temp1=="F"or temp1=='E'or temp1=="B"then
+                for constRef,temp1 in pairs(ctx[3])do
+                    if _G.MobData~=nil and _G.MobData.CFrame~=nil then
+                        if typeof(temp1)=='CFrame'then
+                            ctx[3][constRef]=_G.MobData.CFrame;
                         end;
                     end;
                 end;
             end;
-            return cell0[1][cell0[2]](unpack(ctx));
         end;
-        return cell0[1][cell0[2]](...);
+        return constRef[1][constRef[2]](unpack(ctx));
     end;
+    return constRef[1][constRef[2]](...);
 end
-
-return {prog1}

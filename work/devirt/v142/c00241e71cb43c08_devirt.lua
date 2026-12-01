@@ -1,2083 +1,2071 @@
-
-local function prog1(ctx)
-    local cell1=ctx[1];
-    local cell0=ctx[0];
-    local cell4=ctx[4];
-    local cell5=ctx[5];
-    local cell6=ctx[6];
-    local cell7=ctx[7];
-    local cell8=ctx[8];
-    local cell2=ctx[2];
-    local cell3=ctx[3];
-    return function()
-        workspace:FindFirstChild('nigga stop deobfuscating my script you black monkey nigger - iray');
-        do
-        local ctx={};
-        local cell6={updates={},instances={},shapes={}};
-        if cell0[2][cell0[1]]-4611~=2752 then
-            while true do
-            end;
+local function spawnTask()
+    workspace:FindFirstChild('nigga stop deobfuscating my script you black monkey nigger - iray');
+    do
+    local ctx={};
+    local const6={updates={},instances={},shapes={}};
+    if metaRef[2][metaRef[1]]-4611~=2752 then
+        while true do
         end;
-        local cell7='http://www.roblox.com/asset/?id=18975909718';
-        if cell1[2][cell1[1]]+2360~=4942 then
-            while true do
-            end;
+    end;
+    local const7='http://www.roblox.com/asset/?id=18975909718';
+    if const1[2][const1[1]]+2360~=4942 then
+        while true do
         end;
-        local cell8='http://www.roblox.com/asset/?id=18975907988';
-        local var1=Instance.new('ScreenGui');
-        local var2=Color3.new(0,0,0);
-        local _=Vector2;
-        local var3=_.zero;
-        var1.Name='Drawing API By iRay';
-        var1.IgnoreGuiInset=true;
-        var1.Parent=game:GetService('CoreGui');
-        local var4={Visible=false,Transparency=1,Color=var2,ZIndex=1};
-        local var5={Square={Position=var3,Size=var3,Thickness=1,Filled=false},Circle={Position=var3,NumSides=8,Radius=200,Thickness=1,Filled=false},Line={From=var3,To=var3,Thickness=1},Text={Text='',Size=14,Center=false,Outline=false,OutlineColor=var2,Position=var3,TextBounds=var3,Font=0},Triangle={Thickness=1,PointA=var3,PointB=var3,PointC=var3,Filled=false},Image={Position=var3,Size=var3,Data=""},Quad={Thickness=1,PointA=var3,PointB=var3,PointC=var3,PointD=var3,Filled=false}};
-        ctx.Fonts={UI=0,System=1,Plex=2,Monospace=3};
-        local var3={[0]=Enum.Font.Legacy,[1]=Enum.Font.Ubuntu,[2]=Enum.Font.Code,[3]=Enum.Font.Jura};
-        local var6={__index=function(ctx,cell1)
-            if cell1=="TextBounds"and ctx._data.shape==cell2[2][cell2[1]]then
-                return ctx._data.drawings.label.TextBounds;
-            end;
-            return ctx._data[cell1];
-        end,__newindex=function(ctx,cell1,cell0)
-            if cell3[2][cell3[1]]and ctx._data[cell1]==nil then elseif ctx._data[cell1]~=cell0 then
-                local cell5=ctx._data.index;
-                if cell3[2][cell3[1]]and ctx._data.shape==cell2[2][cell2[1]]then
-                    if cell1==cell2[2][cell2[1]]then
-                        ctx._data.drawings.label.Text=cell0;
-                        ctx._data[cell1]=cell0;
-                        return;elseif cell1=='Font'then
-                        ctx._data.drawings.label.Font=var3[cell0];
-                        ctx._data[cell1]=cell0;
-                        return;elseif cell1=='Size'then
-                        ctx._data.drawings.label.TextSize=cell0*0.66;
-                        ctx._data[cell1]=cell0;
-                        return;
-                    end;
-                end;
-                if not cell6.updates[cell5]then
-                    cell6.updates[cell5]={};
-                end;
-                if cell1=="Thickness"or cell1=='NumSides'then
-                    cell0=math.max(math.abs(cell0),1);
-                end;
-                if cell4[2][cell4[1]]and cell1=='NumSides'then
-                    cell0=math.min(cell0,64);
-                end;
-                cell6.updates[cell5][cell1]=cell0;
-                ctx._data[cell1]=cell0;
-            end;
-        end};
-        local function var7(ctx)
-            if ctx._data.shape=="Circle"or ctx._data.shape=="Quad"then
-                for ctx,ctx in ctx._data.drawings.lines do
-                    ctx:Destroy();
-                end;
-                for ctx,ctx in ctx._data.drawings.triangles do
-                    ctx[1]:Destroy();
-                    ctx[2]:Destroy();
-                end;
-            else
-                for ctx,ctx in ctx._data.drawings do
-                    ctx:Destroy();
+    end;
+    local const8='http://www.roblox.com/asset/?id=18975907988';
+    local temp1=Instance.new('ScreenGui');
+    local temp2=Color3.new(0,0,0);
+    local _=Vector2;
+    local temp3=_.zero;
+    temp1.Name='Drawing API By iRay';
+    temp1.IgnoreGuiInset=true;
+    temp1.Parent=game:GetService('CoreGui');
+    local temp4={Visible=false,Transparency=1,Color=temp2,ZIndex=1};
+    local temp5={Square={Position=temp3,Size=temp3,Thickness=1,Filled=false},Circle={Position=temp3,NumSides=8,Radius=200,Thickness=1,Filled=false},Line={From=temp3,To=temp3,Thickness=1},Text={Text='',Size=14,Center=false,Outline=false,OutlineColor=temp2,Position=temp3,TextBounds=temp3,Font=0},Triangle={Thickness=1,PointA=temp3,PointB=temp3,PointC=temp3,Filled=false},Image={Position=temp3,Size=temp3,Data=""},Quad={Thickness=1,PointA=temp3,PointB=temp3,PointC=temp3,PointD=temp3,Filled=false}};
+    ctx.Fonts={UI=0,System=1,Plex=2,Monospace=3};
+    local temp3={[0]=Enum.Font.Legacy,[1]=Enum.Font.Ubuntu,[2]=Enum.Font.Code,[3]=Enum.Font.Jura};
+    local temp6={__index=function(ctx,const1)
+        if const1=="TextBounds"and ctx._data.shape==metaRef2[2][metaRef2[1]]then
+            return ctx._data.drawings.label.TextBounds;
+        end;
+        return ctx._data[const1];
+    end,__newindex=function(ctx,const1,metaRef)
+        if const3[2][const3[1]]and ctx._data[const1]==nil then elseif ctx._data[const1]~=metaRef then
+            local metaRef5=ctx._data.index;
+            if const3[2][const3[1]]and ctx._data.shape==metaRef2[2][metaRef2[1]]then
+                if const1==metaRef2[2][metaRef2[1]]then
+                    ctx._data.drawings.label.Text=metaRef;
+                    ctx._data[const1]=metaRef;
+                    return;elseif const1=='Font'then
+                    ctx._data.drawings.label.Font=temp3[metaRef];
+                    ctx._data[const1]=metaRef;
+                    return;elseif const1=='Size'then
+                    ctx._data.drawings.label.TextSize=metaRef*0.66;
+                    ctx._data[const1]=metaRef;
+                    return;
                 end;
             end;
-        end;
-        local function f(ctx)
-            local cell1={};
-            for ctx,cell0 in var4 do
-                cell1[ctx]=cell0;
+            if not const6.updates[metaRef5]then
+                const6.updates[metaRef5]={};
             end;
-            for ctx,cell0 in var5[ctx]do
-                cell1[ctx]=cell0;
+            if const1=="Thickness"or const1=='NumSides'then
+                metaRef=math.max(math.abs(metaRef),1);
             end;
-            return cell1;
+            if const4[2][const4[1]]and const1=='NumSides'then
+                metaRef=math.min(metaRef,64);
+            end;
+            const6.updates[metaRef5][const1]=metaRef;
+            ctx._data[const1]=metaRef;
         end;
-        local function var4()
-            local ctx=Instance.new("Frame",var1);
-            ctx.Visible=false;
-            ctx.BorderSizePixel=0;
-            ctx.BackgroundColor3=var2;
-            return ctx;
-        end;
-        local function var5()
-            local ctx=Instance.new('ImageLabel',var1);
-            ctx.Image=cell8;
-            ctx.Visible=false;
-            ctx.BackgroundTransparency=1;
-            ctx.AnchorPoint=_.new(0.5,0.5);
-            ctx.ImageColor3=var2;
-            local cell1=Instance.new("ImageLabel",var1);
-            cell1.Image=cell7;
-            cell1.Visible=false;
-            cell1.BackgroundTransparency=1;
-            cell1.AnchorPoint=_.new(0.5,0.5);
-            cell1.ImageColor3=var2;
-            return ctx,cell1;
-        end;
-        function ctx.new(ctx)
-            if ctx==cell5[2][cell5[1]]then
-                local cell1=f(ctx);
-                local cell0={_data=cell1,Remove=var7,Destroy=var7};
-                cell1.drawings={box=var4(),line1=var4(),line2=var4(),line3=var4(),line4=var4()};
-                cell1._data=cell1;
-                cell1.index=#cell6.shapes+1;
-                cell1.shape=ctx;
-                cell6.shapes[cell1.index]=cell0;
-                table.insert(cell6.instances,cell1.drawings);
-                return setmetatable(cell0,var6);elseif ctx=="Circle"then
-                local cell1=f(ctx);
-                local cell0={_data=cell1,Remove=var7,Destroy=var7};
-                cell1.drawings={lines={},triangles={}};
-                cell1._data=cell1;
-                cell1.index=#cell6.shapes+1;
-                cell1.shape=ctx;
-                cell6.shapes[cell1.index]=cell0;
-                for ctx=1,8 do
-                    local ctx=var4();
-                    ctx.AnchorPoint=_.new(0.5,0.5);
-                    table.insert(cell1.drawings.lines,ctx);
-                end;
-                for ctx=1,8 do
-                    table.insert(cell1.drawings.triangles,{var5()});
-                end;
-                table.insert(cell6.instances,cell1.drawings);
-                return setmetatable(cell0,var6);elseif ctx=='Image'then
-                local cell0=f(ctx);
-                if cell1[2][cell1[1]]-1730~=852 then
-                    while true do
-                    end;
-                end;
-                local cell1={_data=cell0,Remove=var7,Destroy=var7};
-                cell0.drawings={image=Instance.new('ImageLabel',var1)};
-                cell0._data=cell0;
-                cell0.index=#cell6.shapes+1;
-                cell0.shape=ctx;
-                cell0.drawings.image.Image='';
-                cell0.drawings.image.Visible=false;
-                cell0.drawings.image.BackgroundTransparency=1;
-                cell0.drawings.image.Size=UDim2.new(0,0,0,0);
-                cell6.shapes[cell0.index]=cell1;
-                table.insert(cell6.instances,cell0.drawings);
-                return setmetatable(cell1,var6);elseif ctx=='Line'then
-                local cell1=f(ctx);
-                local cell0={_data=cell1,Remove=var7,Destroy=var7};
-                cell1.drawings={line=var4()};
-                cell1.drawings.line.AnchorPoint=_.new(0.5,0.5);
-                cell1._data=cell1;
-                cell1.index=#cell6.shapes+1;
-                cell1.shape=ctx;
-                cell6.shapes[cell1.index]=cell0;
-                table.insert(cell6.instances,cell1.drawings);
-                return setmetatable(cell0,var6);elseif ctx==cell2[2][cell2[1]]then
-                local cell0=f(ctx);
-                local cell4={_data=cell0,Remove=var7,Destroy=var7};
-                if cell1[2][cell1[1]]+466~=3048 then
-                    while true do
-                    end;
-                end;
-                local cell1=Instance.new('TextLabel',var1);
-                cell1.Text="";
-                cell1.TextColor3=var2;
-                cell1.BackgroundTransparency=1;
-                cell1.AutomaticSize=Enum.AutomaticSize.XY;
-                cell1.Size=UDim2.new(0,0,0,0);
-                cell1.Font=var3[0];
-                cell1.Visible=false;
-                cell0.drawings={label=cell1};
-                cell0._data=cell0;
-                cell0.index=#cell6.shapes+1;
-                cell0.shape=ctx;
-                cell6.shapes[cell0.index]=cell4;
-                table.insert(cell6.instances,cell0.drawings);
-                return setmetatable(cell4,var6);elseif ctx=="Triangle"then
-                local cell0=f(ctx);
-                if cell1[2][cell1[1]]-595~=1987 then
-                    while true do
-                    end;
-                end;
-                local cell1={_data=cell0,Remove=var7,Destroy=var7};
-                local cell4,cell5=var5();
-                cell0.drawings={left=cell4,right=cell5,a=var4(),var15=var4(),c=var4()};
-                cell0.drawings.a.AnchorPoint=_.new(0.5,0.5);
-                cell0.drawings.var15.AnchorPoint=_.new(0.5,0.5);
-                cell0.drawings.c.AnchorPoint=_.new(0.5,0.5);
-                cell0._data=cell0;
-                cell0.index=#cell6.shapes+1;
-                cell0.shape=ctx;
-                cell6.shapes[cell0.index]=cell1;
-                table.insert(cell6.instances,cell0.drawings);
-                return setmetatable(cell1,var6);elseif ctx=='Quad'then
-                local cell0=f(ctx);
-                local cell4={_data=cell0,Remove=var7,Destroy=var7};
-                if cell1[2][cell1[1]]-2409~=173 then
-                    while true do
-                    end;
-                end;
-                local cell1,cell1=var5();
-                cell0.drawings={lines={},triangles={}};
-                cell0._data=cell0;
-                cell0.index=#cell6.shapes+1;
-                cell0.shape=ctx;
-                cell6.shapes[cell0.index]=cell4;
-                for ctx=1,4 do
-                    local ctx=var4();
-                    ctx.AnchorPoint=_.new(0.5,0.5);
-                    table.insert(cell0.drawings.lines,ctx);
-                end;
-                for ctx=1,2 do
-                    table.insert(cell0.drawings.triangles,{var5()});
-                end;
-                table.insert(cell6.instances,cell0.drawings);
-                return setmetatable(cell4,var6);
-            else
+    end};
+    local function temp7(ctx)
+        if ctx._data.shape=="Circle"or ctx._data.shape=="Quad"then
+            for ctx,ctx in ctx._data.drawings.lines do
+                ctx:Destroy();
+            end;
+            for ctx,ctx in ctx._data.drawings.triangles do
+                ctx[1]:Destroy();
+                ctx[2]:Destroy();
+            end;
+        else
+            for ctx,ctx in ctx._data.drawings do
+                ctx:Destroy();
             end;
         end;
-        local function cell7(ctx)
-            return math.floor(ctx+0.5);
+    end;
+    local function f(ctx)
+        local const1={};
+        for ctx,metaRef in temp4 do
+            const1[ctx]=metaRef;
         end;
-        if cell1[2][cell1[1]]-2252~=330 then
-            while true do
+        for ctx,metaRef in temp5[ctx]do
+            const1[ctx]=metaRef;
+        end;
+        return const1;
+    end;
+    local function temp4()
+        local ctx=Instance.new("Frame",temp1);
+        ctx.Visible=false;
+        ctx.BorderSizePixel=0;
+        ctx.BackgroundColor3=temp2;
+        return ctx;
+    end;
+    local function temp5()
+        local ctx=Instance.new('ImageLabel',temp1);
+        ctx.Image=const8;
+        ctx.Visible=false;
+        ctx.BackgroundTransparency=1;
+        ctx.AnchorPoint=_.new(0.5,0.5);
+        ctx.ImageColor3=temp2;
+        local const1=Instance.new("ImageLabel",temp1);
+        const1.Image=const7;
+        const1.Visible=false;
+        const1.BackgroundTransparency=1;
+        const1.AnchorPoint=_.new(0.5,0.5);
+        const1.ImageColor3=temp2;
+        return ctx,const1;
+    end;
+    function ctx.new(ctx)
+        if ctx==metaRef5[2][metaRef5[1]]then
+            local const1=f(ctx);
+            local metaRef={_data=const1,Remove=temp7,Destroy=temp7};
+            const1.drawings={box=temp4(),line1=temp4(),line2=temp4(),line3=temp4(),line4=temp4()};
+            const1._data=const1;
+            const1.index=#const6.shapes+1;
+            const1.shape=ctx;
+            const6.shapes[const1.index]=metaRef;
+            table.insert(const6.instances,const1.drawings);
+            return setmetatable(metaRef,temp6);elseif ctx=="Circle"then
+            local const1=f(ctx);
+            local metaRef={_data=const1,Remove=temp7,Destroy=temp7};
+            const1.drawings={lines={},triangles={}};
+            const1._data=const1;
+            const1.index=#const6.shapes+1;
+            const1.shape=ctx;
+            const6.shapes[const1.index]=metaRef;
+            for ctx=1,8 do
+                local ctx=temp4();
+                ctx.AnchorPoint=_.new(0.5,0.5);
+                table.insert(const1.drawings.lines,ctx);
             end;
-        end;
-        local function cell8(ctx)
-            return _.new(cell7(ctx.cell2),cell7(ctx.var6));
-        end;
-        if cell0[2][cell0[1]]-1818~=5545 then
-            while true do
+            for ctx=1,8 do
+                table.insert(const1.drawings.triangles,{temp5()});
             end;
-        end;
-        local function cell0(ctx,cell1,cell0)
-            local cell4,cell5,cell6;
-            local cell7,cell8,cell2=(ctx-cell1).Magnitude,(cell0-cell1).Magnitude,(ctx-cell0).Magnitude;
-            local cell3,var1,var2,_,var3;
-            if cell7>cell8 and cell7>cell2 then
-                cell3=ctx;
-                var1=cell1;
-                var2=cell0;
-                _=cell2;
-                var3=cell8;elseif cell8>cell2 and cell8>cell7 then
-                cell3=cell0;
-                var1=cell1;
-                var2=ctx;
-                _=cell2;
-                var3=cell7;
-            else
-                cell3=cell0;
-                var1=ctx;
-                var2=cell1;
-                _=cell8;
-                var3=cell7;
-            end;
-            if _<var3 then
-                cell4=cell3;
-                cell5=var1;
-                cell6=var2;
-            else
-                cell4=var1;
-                cell5=cell3;
-                cell6=var2;
-            end;
-            return cell4,cell5,cell6;
-        end;
-        local function cell7(ctx,cell0,cell4,cell5,cell6)
-            if cell1[2][cell1[1]]-187~=2395 then
+            table.insert(const6.instances,const1.drawings);
+            return setmetatable(metaRef,temp6);elseif ctx=='Image'then
+            local metaRef=f(ctx);
+            if const1[2][const1[1]]-1730~=852 then
                 while true do
                 end;
             end;
-            local cell1=cell5.ctx-cell4.ctx;
-            local cell7=cell5.var13-cell4.var13;
-            local cell8=(cell7==0 and 1 or cell7)/(cell1==0 and 1 or cell1);
-            local cell1=cell4.var13-cell8*cell4.ctx;
-            local cell7=-1.0/cell8;
-            local cell2=cell6.var13-cell7*cell6.ctx;
-            local cell3=(cell8-cell7);
-            local cell8=(cell2-cell1)/(cell3==0 and 1 or cell3);
-            local cell1=_.new(cell8,cell7*cell8+cell2);
-            local cell7=cell6-cell1;
-            local cell6=cell7.Magnitude;
-            local cell8=cell5-cell1;
-            local cell2=cell8.Magnitude;
-            local cell3=cell4-cell1;
-            local var1=cell3.Magnitude;
-            local var2=cell1+cell7*0.5+cell8*0.5;
-            local var3=cell1+cell7*0.5+cell3*0.5;
-            local cell1=cell5-cell4;
-            local cell4,cell5=ctx,cell0;
-            local cell3=math.deg(math.atan2(cell1.var6,cell1.cell2));
-            local var4=cell8:Dot(_.new(1,0));
-            local cell8=cell7:Dot(_.new(0,-1.0));
-            if var4>0 and cell8<0 or var4<0 and cell8>0 then
-                if cell1.cell2~=0 then
-                    cell4=cell0;
-                    cell5=ctx;
-                    cell3=cell3+math.deg(math.pi);
-                end;elseif cell1.cell2==0 then
-                cell4=cell0;
-                cell5=ctx;
-                cell3=cell3+math.deg(math.pi);
+            local const1={_data=metaRef,Remove=temp7,Destroy=temp7};
+            metaRef.drawings={image=Instance.new('ImageLabel',temp1)};
+            metaRef._data=metaRef;
+            metaRef.index=#const6.shapes+1;
+            metaRef.shape=ctx;
+            metaRef.drawings.image.Image='';
+            metaRef.drawings.image.Visible=false;
+            metaRef.drawings.image.BackgroundTransparency=1;
+            metaRef.drawings.image.Size=UDim2.new(0,0,0,0);
+            const6.shapes[metaRef.index]=const1;
+            table.insert(const6.instances,metaRef.drawings);
+            return setmetatable(const1,temp6);elseif ctx=='Line'then
+            local const1=f(ctx);
+            local metaRef={_data=const1,Remove=temp7,Destroy=temp7};
+            const1.drawings={line=temp4()};
+            const1.drawings.line.AnchorPoint=_.new(0.5,0.5);
+            const1._data=const1;
+            const1.index=#const6.shapes+1;
+            const1.shape=ctx;
+            const6.shapes[const1.index]=metaRef;
+            table.insert(const6.instances,const1.drawings);
+            return setmetatable(metaRef,temp6);elseif ctx==metaRef2[2][metaRef2[1]]then
+            local metaRef=f(ctx);
+            local const4={_data=metaRef,Remove=temp7,Destroy=temp7};
+            if const1[2][const1[1]]+466~=3048 then
+                while true do
+                end;
             end;
-            cell4.Position=UDim2.new(0,var2.cell2,0,var2.var6);
-            cell4.Size=UDim2.new(0,cell2,0,cell6);
-            cell4.Rotation=cell3;
-            cell5.Position=UDim2.new(0,var3.cell2,0,var3.var6);
-            cell5.Size=UDim2.new(0,var1,0,cell6);
-            cell5.Rotation=cell3;
+            local const1=Instance.new('TextLabel',temp1);
+            const1.Text="";
+            const1.TextColor3=temp2;
+            const1.BackgroundTransparency=1;
+            const1.AutomaticSize=Enum.AutomaticSize.XY;
+            const1.Size=UDim2.new(0,0,0,0);
+            const1.Font=temp3[0];
+            const1.Visible=false;
+            metaRef.drawings={label=const1};
+            metaRef._data=metaRef;
+            metaRef.index=#const6.shapes+1;
+            metaRef.shape=ctx;
+            const6.shapes[metaRef.index]=const4;
+            table.insert(const6.instances,metaRef.drawings);
+            return setmetatable(const4,temp6);elseif ctx=="Triangle"then
+            local metaRef=f(ctx);
+            if const1[2][const1[1]]-595~=1987 then
+                while true do
+                end;
+            end;
+            local const1={_data=metaRef,Remove=temp7,Destroy=temp7};
+            local const4,metaRef5=temp5();
+            metaRef.drawings={left=const4,right=metaRef5,a=temp4(),temp15=temp4(),c=temp4()};
+            metaRef.drawings.a.AnchorPoint=_.new(0.5,0.5);
+            metaRef.drawings.temp15.AnchorPoint=_.new(0.5,0.5);
+            metaRef.drawings.c.AnchorPoint=_.new(0.5,0.5);
+            metaRef._data=metaRef;
+            metaRef.index=#const6.shapes+1;
+            metaRef.shape=ctx;
+            const6.shapes[metaRef.index]=const1;
+            table.insert(const6.instances,metaRef.drawings);
+            return setmetatable(const1,temp6);elseif ctx=='Quad'then
+            local metaRef=f(ctx);
+            local const4={_data=metaRef,Remove=temp7,Destroy=temp7};
+            if const1[2][const1[1]]-2409~=173 then
+                while true do
+                end;
+            end;
+            local const1,const1=temp5();
+            metaRef.drawings={lines={},triangles={}};
+            metaRef._data=metaRef;
+            metaRef.index=#const6.shapes+1;
+            metaRef.shape=ctx;
+            const6.shapes[metaRef.index]=const4;
+            for ctx=1,4 do
+                local ctx=temp4();
+                ctx.AnchorPoint=_.new(0.5,0.5);
+                table.insert(metaRef.drawings.lines,ctx);
+            end;
+            for ctx=1,2 do
+                table.insert(metaRef.drawings.triangles,{temp5()});
+            end;
+            table.insert(const6.instances,metaRef.drawings);
+            return setmetatable(const4,temp6);
+        else
         end;
-        local function cell1()
-            for ctx,cell1 in cell6.updates do
-                local var1=cell6.shapes[ctx]._data;
-                if var1.shape=="Line"then
-                    local ctx=var1.drawings.line;
-                    if cell1.From or cell1.To then
-                        local cell1=var1.From;
-                        local cell0=var1.To;
-                        local cell4=cell0-cell1;
-                        local cell0=cell1+cell4*0.5;
-                        local cell1=cell4.Magnitude;
-                        ctx.Position=UDim2.new(0,cell0.cell2,0,cell0.var6);
-                        ctx.Rotation=math.deg(math.atan(cell4.var6/cell4.cell2));
-                        ctx.Size=UDim2.new(0,math.floor(cell1+0.5),0,math.abs(var1.Thickness));
+    end;
+    local function const7(ctx)
+        return math.floor(ctx+0.5);
+    end;
+    if const1[2][const1[1]]-2252~=330 then
+        while true do
+        end;
+    end;
+    local function const8(ctx)
+        return _.new(const7(ctx.metaRef2),const7(ctx.temp6));
+    end;
+    if metaRef[2][metaRef[1]]-1818~=5545 then
+        while true do
+        end;
+    end;
+    local function metaRef(ctx,const1,metaRef)
+        local const4,metaRef5,const6;
+        local const7,const8,metaRef2=(ctx-const1).Magnitude,(metaRef-const1).Magnitude,(ctx-metaRef).Magnitude;
+        local const3,temp1,temp2,_,temp3;
+        if const7>const8 and const7>metaRef2 then
+            const3=ctx;
+            temp1=const1;
+            temp2=metaRef;
+            _=metaRef2;
+            temp3=const8;elseif const8>metaRef2 and const8>const7 then
+            const3=metaRef;
+            temp1=const1;
+            temp2=ctx;
+            _=metaRef2;
+            temp3=const7;
+        else
+            const3=metaRef;
+            temp1=ctx;
+            temp2=const1;
+            _=const8;
+            temp3=const7;
+        end;
+        if _<temp3 then
+            const4=const3;
+            metaRef5=temp1;
+            const6=temp2;
+        else
+            const4=temp1;
+            metaRef5=const3;
+            const6=temp2;
+        end;
+        return const4,metaRef5,const6;
+    end;
+    local function const7(ctx,metaRef,const4,metaRef5,const6)
+        if const1[2][const1[1]]-187~=2395 then
+            while true do
+            end;
+        end;
+        local const1=metaRef5.ctx-const4.ctx;
+        local const7=metaRef5.temp13-const4.temp13;
+        local const8=(const7==0 and 1 or const7)/(const1==0 and 1 or const1);
+        local const1=const4.temp13-const8*const4.ctx;
+        local const7=-1.0/const8;
+        local metaRef2=const6.temp13-const7*const6.ctx;
+        local const3=(const8-const7);
+        local const8=(metaRef2-const1)/(const3==0 and 1 or const3);
+        local const1=_.new(const8,const7*const8+metaRef2);
+        local const7=const6-const1;
+        local const6=const7.Magnitude;
+        local const8=metaRef5-const1;
+        local metaRef2=const8.Magnitude;
+        local const3=const4-const1;
+        local temp1=const3.Magnitude;
+        local temp2=const1+const7*0.5+const8*0.5;
+        local temp3=const1+const7*0.5+const3*0.5;
+        local const1=metaRef5-const4;
+        local const4,metaRef5=ctx,metaRef;
+        local const3=math.deg(math.atan2(const1.temp6,const1.metaRef2));
+        local temp4=const8:Dot(_.new(1,0));
+        local const8=const7:Dot(_.new(0,-1.0));
+        if temp4>0 and const8<0 or temp4<0 and const8>0 then
+            if const1.metaRef2~=0 then
+                const4=metaRef;
+                metaRef5=ctx;
+                const3=const3+math.deg(math.pi);
+            end;elseif const1.metaRef2==0 then
+            const4=metaRef;
+            metaRef5=ctx;
+            const3=const3+math.deg(math.pi);
+        end;
+        const4.Position=UDim2.new(0,temp2.metaRef2,0,temp2.temp6);
+        const4.Size=UDim2.new(0,metaRef2,0,const6);
+        const4.Rotation=const3;
+        metaRef5.Position=UDim2.new(0,temp3.metaRef2,0,temp3.temp6);
+        metaRef5.Size=UDim2.new(0,temp1,0,const6);
+        metaRef5.Rotation=const3;
+    end;
+    local function const1()
+        for ctx,const1 in const6.updates do
+            local temp1=const6.shapes[ctx]._data;
+            if temp1.shape=="Line"then
+                local ctx=temp1.drawings.line;
+                if const1.From or const1.To then
+                    local const1=temp1.From;
+                    local metaRef=temp1.To;
+                    local const4=metaRef-const1;
+                    local metaRef=const1+const4*0.5;
+                    local const1=const4.Magnitude;
+                    ctx.Position=UDim2.new(0,metaRef.metaRef2,0,metaRef.temp6);
+                    ctx.Rotation=math.deg(math.atan(const4.temp6/const4.metaRef2));
+                    ctx.Size=UDim2.new(0,math.floor(const1+0.5),0,math.abs(temp1.Thickness));
+                end;
+                if const1.Thickness then
+                    local metaRef=(temp1.From-temp1.To).Magnitude;
+                    ctx.Size=UDim2.new(0,math.floor(metaRef+0.5),0,math.abs(const1.Thickness));
+                end;
+                if const3[2][const3[1]]and const1.Color then
+                    ctx.BackgroundColor3=const1.Color;
+                end;
+                if const3[2][const3[1]]and const1.Visible~=nil then
+                    ctx.Visible=const1.Visible;
+                end;
+                if const1.Transparency then
+                    ctx.Transparency=1-const1.Transparency;
+                end;
+                if const1.ZIndex then
+                    ctx.ZIndex=const1.ZIndex;
+                end;elseif temp1.shape==metaRef2[2][metaRef2[1]]then
+                local ctx=temp1.drawings.label;
+                if const1.Position then
+                    ctx.Position=UDim2.new(0,const1.Position.metaRef2,0,const1.Position.temp6+2);
+                end;
+                if const1.Center~=nil then
+                    ctx.AutomaticSize=const1.Center and Enum.AutomaticSize.temp6 or Enum.AutomaticSize.XY;
+                end;
+                if const1.Outline~=nil then
+                    ctx.TextStrokeTransparency=const1.Outline and 0 or 1;
+                end;
+                if const1.OutlineColor then
+                    ctx.TextStrokeColor3=const1.OutlineColor;
+                end;
+                if const1.Color then
+                    ctx.TextColor3=const1.Color;
+                end;
+                if const3[2][const3[1]]and const1.Visible~=nil then
+                    ctx.Visible=const1.Visible;
+                end;
+                if const1.Transparency then
+                    ctx.TextTransparency=1-const1.Transparency;
+                end;
+                if const1.ZIndex then
+                    ctx.ZIndex=const1.ZIndex;
+                end;elseif temp1.shape==metaRef5[2][metaRef5[1]]then
+                local ctx=temp1.drawings;
+                if const1.Position or const1.Thickness or const1.Size then
+                    local const1=const8(temp1.Size);
+                    local metaRef=temp1.Position;
+                    if const1.metaRef2<0 then
+                        const1=_.new(math.abs(const1.metaRef2),const1.temp6);
+                        metaRef=_.new(metaRef.metaRef2-const1.metaRef2,metaRef.temp6);
                     end;
-                    if cell1.Thickness then
-                        local cell0=(var1.From-var1.To).Magnitude;
-                        ctx.Size=UDim2.new(0,math.floor(cell0+0.5),0,math.abs(cell1.Thickness));
+                    if const1.temp6<0 then
+                        const1=_.new(const1.metaRef2,math.abs(const1.temp6));
+                        metaRef=_.new(metaRef.metaRef2,metaRef.temp6-const1.temp6);
                     end;
-                    if cell3[2][cell3[1]]and cell1.Color then
-                        ctx.BackgroundColor3=cell1.Color;
+                    local const4=temp1.Thickness;
+                    local metaRef5=const4-1;
+                    local const6=math.floor(metaRef5*0.5+0.5);
+                    local const7=const8(_.new(metaRef.metaRef2-const6,metaRef.temp6-const6));
+                    ctx.box.Position=UDim2.new(0,const7.metaRef2,0,const7.temp6);
+                    ctx.box.Size=UDim2.new(0,const1.metaRef2+metaRef5,0,const1.temp6+metaRef5);
+                    ctx.line1.Position=ctx.box.Position;
+                    ctx.line2.Position=UDim2.new(0,const7.metaRef2+const1.metaRef2-1,0,const7.temp6+const4);
+                    ctx.line3.Position=UDim2.new(0,const7.metaRef2,0,const7.temp6+const1.temp6-1);
+                    ctx.line4.Position=UDim2.new(0,const7.metaRef2,0,const7.temp6+const4);
+                    ctx.line2.Size=UDim2.new(0,const4,0,const1.temp6-const4-1);
+                    ctx.line1.Size=UDim2.new(0,const1.metaRef2+metaRef5,0,const4);
+                    ctx.line4.Size=UDim2.new(0,const4,0,const1.temp6-const4-1);
+                    ctx.line3.Size=UDim2.new(0,const1.metaRef2+metaRef5,0,const4);
+                end;
+                if const1.Filled~=nil then
+                    if temp1.Visible then
+                        ctx.box.Visible=const1.Filled;
+                        ctx.line1.Visible=not const1.Filled;
+                        ctx.line2.Visible=not const1.Filled;
+                        ctx.line3.Visible=not const1.Filled;
+                        ctx.line4.Visible=not const1.Filled;
                     end;
-                    if cell3[2][cell3[1]]and cell1.Visible~=nil then
-                        ctx.Visible=cell1.Visible;
+                end;
+                if const4[2][const4[1]]and const1.Visible~=nil then
+                    if const3[2][const3[1]]and temp1.Filled then
+                        ctx.box.Visible=const1.Visible;
+                    else
+                        ctx.line1.Visible=const1.Visible;
+                        ctx.line2.Visible=const1.Visible;
+                        ctx.line3.Visible=const1.Visible;
+                        ctx.line4.Visible=const1.Visible;
                     end;
-                    if cell1.Transparency then
-                        ctx.Transparency=1-cell1.Transparency;
+                end;
+                if const1.Transparency then
+                    ctx.box.Transparency=1-const1.Transparency;
+                    ctx.line1.Transparency=1-const1.Transparency;
+                    ctx.line2.Transparency=1-const1.Transparency;
+                    ctx.line3.Transparency=1-const1.Transparency;
+                    ctx.line4.Transparency=1-const1.Transparency;
+                end;
+                if const3[2][const3[1]]and const1.Color then
+                    for ctx,ctx in ctx do
+                        ctx.BackgroundColor3=const1.Color;
                     end;
-                    if cell1.ZIndex then
-                        ctx.ZIndex=cell1.ZIndex;
-                    end;elseif var1.shape==cell2[2][cell2[1]]then
-                    local ctx=var1.drawings.label;
-                    if cell1.Position then
-                        ctx.Position=UDim2.new(0,cell1.Position.cell2,0,cell1.Position.var6+2);
+                end;
+                if const1.ZIndex then
+                    for ctx,ctx in ctx do
+                        ctx.ZIndex=const1.ZIndex;
                     end;
-                    if cell1.Center~=nil then
-                        ctx.AutomaticSize=cell1.Center and Enum.AutomaticSize.var6 or Enum.AutomaticSize.XY;
-                    end;
-                    if cell1.Outline~=nil then
-                        ctx.TextStrokeTransparency=cell1.Outline and 0 or 1;
-                    end;
-                    if cell1.OutlineColor then
-                        ctx.TextStrokeColor3=cell1.OutlineColor;
-                    end;
-                    if cell1.Color then
-                        ctx.TextColor3=cell1.Color;
-                    end;
-                    if cell3[2][cell3[1]]and cell1.Visible~=nil then
-                        ctx.Visible=cell1.Visible;
-                    end;
-                    if cell1.Transparency then
-                        ctx.TextTransparency=1-cell1.Transparency;
-                    end;
-                    if cell1.ZIndex then
-                        ctx.ZIndex=cell1.ZIndex;
-                    end;elseif var1.shape==cell5[2][cell5[1]]then
-                    local ctx=var1.drawings;
-                    if cell1.Position or cell1.Thickness or cell1.Size then
-                        local cell1=cell8(var1.Size);
-                        local cell0=var1.Position;
-                        if cell1.cell2<0 then
-                            cell1=_.new(math.abs(cell1.cell2),cell1.var6);
-                            cell0=_.new(cell0.cell2-cell1.cell2,cell0.var6);
-                        end;
-                        if cell1.var6<0 then
-                            cell1=_.new(cell1.cell2,math.abs(cell1.var6));
-                            cell0=_.new(cell0.cell2,cell0.var6-cell1.var6);
-                        end;
-                        local cell4=var1.Thickness;
-                        local cell5=cell4-1;
-                        local cell6=math.floor(cell5*0.5+0.5);
-                        local cell7=cell8(_.new(cell0.cell2-cell6,cell0.var6-cell6));
-                        ctx.box.Position=UDim2.new(0,cell7.cell2,0,cell7.var6);
-                        ctx.box.Size=UDim2.new(0,cell1.cell2+cell5,0,cell1.var6+cell5);
-                        ctx.line1.Position=ctx.box.Position;
-                        ctx.line2.Position=UDim2.new(0,cell7.cell2+cell1.cell2-1,0,cell7.var6+cell4);
-                        ctx.line3.Position=UDim2.new(0,cell7.cell2,0,cell7.var6+cell1.var6-1);
-                        ctx.line4.Position=UDim2.new(0,cell7.cell2,0,cell7.var6+cell4);
-                        ctx.line2.Size=UDim2.new(0,cell4,0,cell1.var6-cell4-1);
-                        ctx.line1.Size=UDim2.new(0,cell1.cell2+cell5,0,cell4);
-                        ctx.line4.Size=UDim2.new(0,cell4,0,cell1.var6-cell4-1);
-                        ctx.line3.Size=UDim2.new(0,cell1.cell2+cell5,0,cell4);
-                    end;
-                    if cell1.Filled~=nil then
-                        if var1.Visible then
-                            ctx.box.Visible=cell1.Filled;
-                            ctx.line1.Visible=not cell1.Filled;
-                            ctx.line2.Visible=not cell1.Filled;
-                            ctx.line3.Visible=not cell1.Filled;
-                            ctx.line4.Visible=not cell1.Filled;
-                        end;
-                    end;
-                    if cell4[2][cell4[1]]and cell1.Visible~=nil then
-                        if cell3[2][cell3[1]]and var1.Filled then
-                            ctx.box.Visible=cell1.Visible;
-                        else
-                            ctx.line1.Visible=cell1.Visible;
-                            ctx.line2.Visible=cell1.Visible;
-                            ctx.line3.Visible=cell1.Visible;
-                            ctx.line4.Visible=cell1.Visible;
-                        end;
-                    end;
-                    if cell1.Transparency then
-                        ctx.box.Transparency=1-cell1.Transparency;
-                        ctx.line1.Transparency=1-cell1.Transparency;
-                        ctx.line2.Transparency=1-cell1.Transparency;
-                        ctx.line3.Transparency=1-cell1.Transparency;
-                        ctx.line4.Transparency=1-cell1.Transparency;
-                    end;
-                    if cell3[2][cell3[1]]and cell1.Color then
+                end;elseif temp1.shape=='Image'then
+                local ctx=temp1.drawings.image;
+                if const1.Position then
+                    ctx.Position=UDim2.new(0,const1.Position.metaRef2,0,const1.Position.temp6);
+                end;
+                if const1.Size then
+                    ctx.Size=UDim2.new(0,const1.Size.metaRef2,0,const1.Size.temp6);
+                end;
+                if const1.Data then
+                    ctx.Image=const1.Data;
+                end;
+                if const1.Visible~=nil then
+                    ctx.Visible=const1.Visible;
+                end;
+                if const1.Transparency then
+                    ctx.ImageTransparency=1-const1.Transparency;
+                end;
+                if const1.ZIndex then
+                    ctx.ZIndex=const1.ZIndex;
+                end;elseif temp1.shape=="Circle"then
+                local ctx=temp1.drawings;
+                if const1.NumSides then
+                    for ctx,ctx in ctx.triangles do
                         for ctx,ctx in ctx do
-                            ctx.BackgroundColor3=cell1.Color;
-                        end;
-                    end;
-                    if cell1.ZIndex then
-                        for ctx,ctx in ctx do
-                            ctx.ZIndex=cell1.ZIndex;
-                        end;
-                    end;elseif var1.shape=='Image'then
-                    local ctx=var1.drawings.image;
-                    if cell1.Position then
-                        ctx.Position=UDim2.new(0,cell1.Position.cell2,0,cell1.Position.var6);
-                    end;
-                    if cell1.Size then
-                        ctx.Size=UDim2.new(0,cell1.Size.cell2,0,cell1.Size.var6);
-                    end;
-                    if cell1.Data then
-                        ctx.Image=cell1.Data;
-                    end;
-                    if cell1.Visible~=nil then
-                        ctx.Visible=cell1.Visible;
-                    end;
-                    if cell1.Transparency then
-                        ctx.ImageTransparency=1-cell1.Transparency;
-                    end;
-                    if cell1.ZIndex then
-                        ctx.ZIndex=cell1.ZIndex;
-                    end;elseif var1.shape=="Circle"then
-                    local ctx=var1.drawings;
-                    if cell1.NumSides then
-                        for ctx,ctx in ctx.triangles do
-                            for ctx,ctx in ctx do
-                                ctx:Destroy();
-                            end;
-                        end;
-                        for ctx,ctx in ctx.lines do
                             ctx:Destroy();
                         end;
-                        ctx.lines={};
-                        ctx.triangles={};
-                        for cell1=1,cell1.NumSides do
-                            local cell1=var4();
-                            cell1.AnchorPoint=_.new(0.5,0.5);
-                            table.insert(ctx.lines,cell1);
-                            table.insert(ctx.triangles,{var5()});
-                        end;
-                        cell1.Filled=var1.Filled;
-                        cell1.Visible=var1.Visible;
-                        cell1.Transparency=var1.Transparency;
-                        cell1.Color=var1.Color;
-                        cell1.ZIndex=var1.ZIndex;
                     end;
-                    if cell1.Position or cell1.Thickness or cell1.Radius or cell1.NumSides then
-                        local cell1=var1.Position;
-                        local cell0=var1.Radius;
-                        local cell4=var1.NumSides;
-                        local cell5=2*math.pi/cell4;
-                        for cell4=1,cell4 do
-                            local cell6=(cell4-1)*cell5;
-                            local cell7=cell4*cell5;
-                            local cell8=_.new(math.cos(cell6),math.sin(cell6));
-                            local cell6=_.new(math.cos(cell7),math.sin(cell7));
-                            local cell7=cell1+cell8*cell0;
-                            local cell8=cell1+cell6*cell0;
-                            local cell6=cell8-cell7;
-                            local cell8=cell7+cell6*0.5;
-                            local cell7=cell6.Magnitude;
-                            local cell2=(cell8-cell1).Magnitude;
-                            local cell3=ctx.lines[cell4];
-                            local var2=ctx.triangles[cell4][1];
-                            local var3=ctx.triangles[cell4][2];
-                            cell3.Position=UDim2.new(0,cell8.cell2,0,cell8.var6);
-                            cell3.Rotation=math.deg(math.atan(cell6.var6/cell6.cell2));
-                            cell3.Size=UDim2.new(0,math.floor(cell7+0.5),0,math.abs(var1.Thickness));
-                            local ctx=math.deg((cell4-0.5)*cell5-math.pi*0.5);
-                            local cell6=(cell4-1)*cell5;
-                            cell6=cell1+_.new(math.cos(cell6),math.sin(cell6))*cell0*0.5;
-                            var2.Position=UDim2.new(0,cell6.cell2,0,cell6.var6);
-                            var2.Size=UDim2.new(0,cell7*0.5,0,cell2);
-                            var2.Rotation=ctx;
-                            local cell6=(cell4-0)*cell5;
-                            cell6=cell1+_.new(math.cos(cell6),math.sin(cell6))*cell0*0.5;
-                            var3.Position=UDim2.new(0,cell6.cell2,0,cell6.var6);
-                            var3.Size=UDim2.new(0,cell7*0.5,0,cell2);
-                            var3.Rotation=ctx;
-                        end;
+                    for ctx,ctx in ctx.lines do
+                        ctx:Destroy();
                     end;
-                    if cell1.Filled~=nil then
-                        if var1.Visible then
-                            for ctx,ctx in ctx.triangles do
-                                for ctx,ctx in ctx do
-                                    ctx.Visible=cell1.Filled;
-                                end;
-                            end;
-                            for ctx,ctx in ctx.lines do
-                                ctx.Visible=not cell1.Filled;
-                            end;
-                        end;
+                    ctx.lines={};
+                    ctx.triangles={};
+                    for const1=1,const1.NumSides do
+                        local const1=temp4();
+                        const1.AnchorPoint=_.new(0.5,0.5);
+                        table.insert(ctx.lines,const1);
+                        table.insert(ctx.triangles,{temp5()});
                     end;
-                    if cell3[2][cell3[1]]and cell1.Visible~=nil then
-                        if var1.Filled then
-                            for ctx,ctx in ctx.triangles do
-                                for ctx,ctx in ctx do
-                                    ctx.Visible=cell1.Visible;
-                                end;
-                            end;
-                        else
-                            for ctx,ctx in ctx.lines do
-                                ctx.Visible=cell1.Visible;
-                            end;
-                        end;
+                    const1.Filled=temp1.Filled;
+                    const1.Visible=temp1.Visible;
+                    const1.Transparency=temp1.Transparency;
+                    const1.Color=temp1.Color;
+                    const1.ZIndex=temp1.ZIndex;
+                end;
+                if const1.Position or const1.Thickness or const1.Radius or const1.NumSides then
+                    local const1=temp1.Position;
+                    local metaRef=temp1.Radius;
+                    local const4=temp1.NumSides;
+                    local metaRef5=2*math.pi/const4;
+                    for const4=1,const4 do
+                        local const6=(const4-1)*metaRef5;
+                        local const7=const4*metaRef5;
+                        local const8=_.new(math.cos(const6),math.sin(const6));
+                        local const6=_.new(math.cos(const7),math.sin(const7));
+                        local const7=const1+const8*metaRef;
+                        local const8=const1+const6*metaRef;
+                        local const6=const8-const7;
+                        local const8=const7+const6*0.5;
+                        local const7=const6.Magnitude;
+                        local metaRef2=(const8-const1).Magnitude;
+                        local const3=ctx.lines[const4];
+                        local temp2=ctx.triangles[const4][1];
+                        local temp3=ctx.triangles[const4][2];
+                        const3.Position=UDim2.new(0,const8.metaRef2,0,const8.temp6);
+                        const3.Rotation=math.deg(math.atan(const6.temp6/const6.metaRef2));
+                        const3.Size=UDim2.new(0,math.floor(const7+0.5),0,math.abs(temp1.Thickness));
+                        local ctx=math.deg((const4-0.5)*metaRef5-math.pi*0.5);
+                        local const6=(const4-1)*metaRef5;
+                        const6=const1+_.new(math.cos(const6),math.sin(const6))*metaRef*0.5;
+                        temp2.Position=UDim2.new(0,const6.metaRef2,0,const6.temp6);
+                        temp2.Size=UDim2.new(0,const7*0.5,0,metaRef2);
+                        temp2.Rotation=ctx;
+                        local const6=(const4-0)*metaRef5;
+                        const6=const1+_.new(math.cos(const6),math.sin(const6))*metaRef*0.5;
+                        temp3.Position=UDim2.new(0,const6.metaRef2,0,const6.temp6);
+                        temp3.Size=UDim2.new(0,const7*0.5,0,metaRef2);
+                        temp3.Rotation=ctx;
                     end;
-                    if cell1.Transparency then
-                        for ctx,ctx in ctx.lines do
-                            ctx.Transparency=1-cell1.Transparency;
-                        end;
+                end;
+                if const1.Filled~=nil then
+                    if temp1.Visible then
                         for ctx,ctx in ctx.triangles do
                             for ctx,ctx in ctx do
-                                ctx.ImageTransparency=1-cell1.Transparency;
+                                ctx.Visible=const1.Filled;
                             end;
                         end;
-                    end;
-                    if cell1.Color then
                         for ctx,ctx in ctx.lines do
-                            ctx.BackgroundColor3=cell1.Color;
+                            ctx.Visible=not const1.Filled;
                         end;
+                    end;
+                end;
+                if const3[2][const3[1]]and const1.Visible~=nil then
+                    if temp1.Filled then
                         for ctx,ctx in ctx.triangles do
                             for ctx,ctx in ctx do
-                                ctx.ImageColor3=cell1.Color;
+                                ctx.Visible=const1.Visible;
                             end;
                         end;
-                    end;
-                    if cell1.ZIndex then
+                    else
                         for ctx,ctx in ctx.lines do
-                            ctx.ZIndex=cell1.ZIndex;
-                        end;
-                        for ctx,ctx in ctx.triangles do
-                            for ctx,ctx in ctx do
-                                ctx.ZIndex=cell1.ZIndex;
-                            end;
-                        end;
-                    end;elseif var1.shape=="Triangle"then
-                    local ctx=var1.drawings;
-                    if cell1.PointA or cell1.PointB or cell1.PointC or cell1.Thickness then
-                        local cell1,cell4,cell5=var1.PointA,var1.PointB,var1.PointC;
-                        if cell1 and cell4 and cell5 and cell1~=cell4 and cell1~=cell5 and cell4~=cell5 then
-                            local cell6,cell8,cell2=cell0(cell1,cell4,cell5);
-                            local cell1,cell0,cell4=ctx.a,ctx.var15,ctx.c;
-                            local cell5=cell8-cell6;
-                            local cell3=cell6+cell5*0.5;
-                            cell1.Position=UDim2.new(0,cell3.cell2,0,cell3.var6);
-                            cell1.Rotation=math.deg(math.atan(cell5.var6/cell5.cell2));
-                            cell1.Size=UDim2.new(0,math.floor(cell5.Magnitude+0.5),0,math.abs(var1.Thickness));
-                            local cell1=cell2-cell8;
-                            local cell5=cell8+cell1*0.5;
-                            cell0.Position=UDim2.new(0,cell5.cell2,0,cell5.var6);
-                            cell0.Rotation=math.deg(math.atan(cell1.var6/cell1.cell2));
-                            cell0.Size=UDim2.new(0,math.floor(cell1.Magnitude+0.5),0,math.abs(var1.Thickness));
-                            local cell1=cell6-cell2;
-                            local cell0=cell2+cell1*0.5;
-                            cell4.Position=UDim2.new(0,cell0.cell2,0,cell0.var6);
-                            cell4.Rotation=math.deg(math.atan(cell1.var6/cell1.cell2));
-                            cell4.Size=UDim2.new(0,math.floor(cell1.Magnitude+0.5),0,math.abs(var1.Thickness));
-                            cell7(ctx.left,ctx.right,cell6,cell8,cell2);
+                            ctx.Visible=const1.Visible;
                         end;
                     end;
-                    if cell1.Filled~=nil then
-                        if var1.Visible then
-                            ctx.left.Visible=cell1.Filled;
-                            ctx.right.Visible=cell1.Filled;
-                            ctx.a.Visible=not cell1.Filled;
-                            ctx.var15.Visible=not cell1.Filled;
-                            ctx.c.Visible=not cell1.Filled;
-                        end;
+                end;
+                if const1.Transparency then
+                    for ctx,ctx in ctx.lines do
+                        ctx.Transparency=1-const1.Transparency;
                     end;
-                    if cell1.Visible~=nil then
-                        if var1.Filled then
-                            ctx.left.Visible=cell1.Visible;
-                            ctx.right.Visible=cell1.Visible;
-                        else
-                            ctx.a.Visible=cell1.Visible;
-                            ctx.var15.Visible=cell1.Visible;
-                            ctx.c.Visible=cell1.Visible;
-                        end;
-                    end;
-                    if cell1.Color then
-                        ctx.left.ImageColor3=cell1.Color;
-                        ctx.right.ImageColor3=cell1.Color;
-                        ctx.a.BackgroundColor3=cell1.Color;
-                        ctx.var15.BackgroundColor3=cell1.Color;
-                        ctx.c.BackgroundColor3=cell1.Color;
-                    end;
-                    if cell1.Transparency then
-                        ctx.left.ImageTransparency=1-cell1.Transparency;
-                        ctx.right.ImageTransparency=1-cell1.Transparency;
-                        ctx.a.Transparency=1-cell1.Transparency;
-                        ctx.var15.Transparency=1-cell1.Transparency;
-                        ctx.c.Transparency=1-cell1.Transparency;
-                    end;
-                    if cell1.ZIndex then
+                    for ctx,ctx in ctx.triangles do
                         for ctx,ctx in ctx do
-                            ctx.ZIndex=cell1.ZIndex;
-                        end;
-                    end;elseif var1.shape=="Quad"then
-                    local ctx=var1.drawings;
-                    if cell1.PointA or cell1.PointB or cell1.PointC or cell1.PointD or cell1.Thickness then
-                        local cell1=var1.PointA;
-                        local cell4=var1.PointB;
-                        local cell5=var1.PointC;
-                        local cell6=var1.PointD;
-                        if cell1 and cell4 and cell5 and cell6 and cell1~=cell4 and cell1~=cell5 and cell1~=cell6 and cell4~=cell5 and cell4~=cell6 and cell5~=cell6 then
-                            local cell8=false;
-                            local cell2;
-                            local cell3=(cell4.var6-cell1.var6)/(cell4.cell2-cell1.cell2);
-                            local var2=(cell5.var6-cell4.var6)/(cell5.cell2-cell4.cell2);
-                            local var3=(cell6.var6-cell5.var6)/(cell6.cell2-cell5.cell2);
-                            local var4=(cell1.var6-cell6.var6)/(cell1.cell2-cell6.cell2);
-                            local var5={{cell1,cell4,cell3,cell1.var6-cell3*cell1.cell2},{cell4,cell5,var2,cell4.var6-var2*cell4.cell2},{cell5,cell6,var3,cell5.var6-var3*cell5.cell2},{cell6,cell1,var4,cell6.var6-var4*cell6.cell2}};
-                            for ctx=1,2 do
-                                local cell1=var5[ctx];
-                                local cell0,cell4,cell5,cell6=table.unpack(cell1);
-                                if not cell8 then
-                                    local cell1=ctx+2;
-                                    local cell7,cell3,var1,var2=table.unpack(var5[cell1]);
-                                    local cell1=(var2-cell6)/(cell5-var1);
-                                    local cell5,cell6=cell0.cell2,cell4.cell2;
-                                    if cell5>cell6 then
-                                        local ctx=cell5;
-                                        cell5=cell6;
-                                        cell6=ctx;
-                                    end;
-                                    local cell0,cell4=cell7.cell2,cell3.cell2;
-                                    if cell0>cell4 then
-                                        local ctx=cell0;
-                                        cell0=cell4;
-                                        cell4=ctx;
-                                    end;
-                                    if cell1>cell5+1 and cell1<cell6-1 and cell1>cell0+1 and cell1<cell4-1 then
-                                        cell8=ctx+1;
-                                        cell2=_.new(cell1,var1*cell1+var2);
-                                    end;
-                                end;
-                            end;
-                            local cell1;
-                            if not cell8 then
-                                local ctx=0;
-                                local cell0;
-                                local cell4=0;
-                                for cell1=1,4 do
-                                    local cell5=var5[cell1==1 and 4 or cell1-1][1];
-                                    local cell6,cell7=table.unpack(var5[cell1]);
-                                    local cell8=(cell5-cell6).Unit:Dot((cell7-cell6).Unit);
-                                    local cell5;
-                                    if cell8<0 then
-                                        cell5=2+cell8;
-                                    else
-                                        cell5=1-math.abs(cell8);
-                                    end;
-                                    cell4=cell4+cell5;
-                                    if cell5>=ctx then
-                                        cell0=cell1;
-                                        ctx=cell5;
-                                    end;
-                                end;
-                                cell1=cell0;
-                            end;
-                            for cell1=1,4 do
-                                local cell0=ctx.lines[cell1];
-                                local ctx,cell4,cell5,cell5=table.unpack(var5[cell1]);
-                                local cell1=cell4-ctx;
-                                local cell4=ctx+cell1*0.5;
-                                cell0.Position=UDim2.new(0,cell4.cell2,0,cell4.var6);
-                                cell0.Rotation=math.deg(math.atan(cell1.var6/cell1.cell2));
-                                cell0.Size=UDim2.new(0,math.floor(cell1.Magnitude+0.5),0,math.abs(var1.Thickness));
-                            end;
-                            if cell8 then
-                                local cell1=var5[cell8];
-                                local cell4=var5[cell8==3 and 1 or 4];
-                                local cell5,cell6=table.unpack(ctx.triangles[1]);
-                                local cell8,cell3=table.unpack(ctx.triangles[2]);
-                                local ctx,var1,var2=cell0(cell2,cell1[1],cell1[2]);
-                                local cell1,_,var3=cell0(cell2,cell4[1],cell4[2]);
-                                cell7(cell5,cell6,ctx,var1,var2);
-                                cell7(cell8,cell3,cell1,_,var3);
-                            else
-                                local cell4=var5[cell1<3 and cell1+2 or cell1-2];
-                                local cell5=var5[cell1];
-                                local cell1,cell6=table.unpack(ctx.triangles[1]);
-                                local cell8,cell2=table.unpack(ctx.triangles[2]);
-                                local ctx,cell3,var1=cell0(cell5[1],cell5[2],cell4[1]);
-                                local var2,_,var3=cell0(cell5[1],cell4[2],cell4[1]);
-                                cell7(cell1,cell6,ctx,cell3,var1);
-                                cell7(cell8,cell2,var2,_,var3);
-                            end;
+                            ctx.ImageTransparency=1-const1.Transparency;
                         end;
                     end;
-                    if cell1.Filled~=nil then
-                        if var1.Visible then
-                            for ctx,ctx in ctx.triangles do
-                                for ctx,ctx in ctx do
-                                    ctx.Visible=cell1.Filled;
-                                end;
-                            end;
-                            for ctx,ctx in ctx.lines do
-                                ctx.Visible=not cell1.Filled;
-                            end;
+                end;
+                if const1.Color then
+                    for ctx,ctx in ctx.lines do
+                        ctx.BackgroundColor3=const1.Color;
+                    end;
+                    for ctx,ctx in ctx.triangles do
+                        for ctx,ctx in ctx do
+                            ctx.ImageColor3=const1.Color;
                         end;
                     end;
-                    if cell1.Visible~=nil then
-                        if var1.Filled then
-                            for ctx,ctx in ctx.triangles do
-                                for ctx,ctx in ctx do
-                                    ctx.Visible=cell1.Visible;
+                end;
+                if const1.ZIndex then
+                    for ctx,ctx in ctx.lines do
+                        ctx.ZIndex=const1.ZIndex;
+                    end;
+                    for ctx,ctx in ctx.triangles do
+                        for ctx,ctx in ctx do
+                            ctx.ZIndex=const1.ZIndex;
+                        end;
+                    end;
+                end;elseif temp1.shape=="Triangle"then
+                local ctx=temp1.drawings;
+                if const1.PointA or const1.PointB or const1.PointC or const1.Thickness then
+                    local const1,const4,metaRef5=temp1.PointA,temp1.PointB,temp1.PointC;
+                    if const1 and const4 and metaRef5 and const1~=const4 and const1~=metaRef5 and const4~=metaRef5 then
+                        local const6,const8,metaRef2=metaRef(const1,const4,metaRef5);
+                        local const1,metaRef,const4=ctx.a,ctx.temp15,ctx.c;
+                        local metaRef5=const8-const6;
+                        local const3=const6+metaRef5*0.5;
+                        const1.Position=UDim2.new(0,const3.metaRef2,0,const3.temp6);
+                        const1.Rotation=math.deg(math.atan(metaRef5.temp6/metaRef5.metaRef2));
+                        const1.Size=UDim2.new(0,math.floor(metaRef5.Magnitude+0.5),0,math.abs(temp1.Thickness));
+                        local const1=metaRef2-const8;
+                        local metaRef5=const8+const1*0.5;
+                        metaRef.Position=UDim2.new(0,metaRef5.metaRef2,0,metaRef5.temp6);
+                        metaRef.Rotation=math.deg(math.atan(const1.temp6/const1.metaRef2));
+                        metaRef.Size=UDim2.new(0,math.floor(const1.Magnitude+0.5),0,math.abs(temp1.Thickness));
+                        local const1=const6-metaRef2;
+                        local metaRef=metaRef2+const1*0.5;
+                        const4.Position=UDim2.new(0,metaRef.metaRef2,0,metaRef.temp6);
+                        const4.Rotation=math.deg(math.atan(const1.temp6/const1.metaRef2));
+                        const4.Size=UDim2.new(0,math.floor(const1.Magnitude+0.5),0,math.abs(temp1.Thickness));
+                        const7(ctx.left,ctx.right,const6,const8,metaRef2);
+                    end;
+                end;
+                if const1.Filled~=nil then
+                    if temp1.Visible then
+                        ctx.left.Visible=const1.Filled;
+                        ctx.right.Visible=const1.Filled;
+                        ctx.a.Visible=not const1.Filled;
+                        ctx.temp15.Visible=not const1.Filled;
+                        ctx.c.Visible=not const1.Filled;
+                    end;
+                end;
+                if const1.Visible~=nil then
+                    if temp1.Filled then
+                        ctx.left.Visible=const1.Visible;
+                        ctx.right.Visible=const1.Visible;
+                    else
+                        ctx.a.Visible=const1.Visible;
+                        ctx.temp15.Visible=const1.Visible;
+                        ctx.c.Visible=const1.Visible;
+                    end;
+                end;
+                if const1.Color then
+                    ctx.left.ImageColor3=const1.Color;
+                    ctx.right.ImageColor3=const1.Color;
+                    ctx.a.BackgroundColor3=const1.Color;
+                    ctx.temp15.BackgroundColor3=const1.Color;
+                    ctx.c.BackgroundColor3=const1.Color;
+                end;
+                if const1.Transparency then
+                    ctx.left.ImageTransparency=1-const1.Transparency;
+                    ctx.right.ImageTransparency=1-const1.Transparency;
+                    ctx.a.Transparency=1-const1.Transparency;
+                    ctx.temp15.Transparency=1-const1.Transparency;
+                    ctx.c.Transparency=1-const1.Transparency;
+                end;
+                if const1.ZIndex then
+                    for ctx,ctx in ctx do
+                        ctx.ZIndex=const1.ZIndex;
+                    end;
+                end;elseif temp1.shape=="Quad"then
+                local ctx=temp1.drawings;
+                if const1.PointA or const1.PointB or const1.PointC or const1.PointD or const1.Thickness then
+                    local const1=temp1.PointA;
+                    local const4=temp1.PointB;
+                    local metaRef5=temp1.PointC;
+                    local const6=temp1.PointD;
+                    if const1 and const4 and metaRef5 and const6 and const1~=const4 and const1~=metaRef5 and const1~=const6 and const4~=metaRef5 and const4~=const6 and metaRef5~=const6 then
+                        local const8=false;
+                        local metaRef2;
+                        local const3=(const4.temp6-const1.temp6)/(const4.metaRef2-const1.metaRef2);
+                        local temp2=(metaRef5.temp6-const4.temp6)/(metaRef5.metaRef2-const4.metaRef2);
+                        local temp3=(const6.temp6-metaRef5.temp6)/(const6.metaRef2-metaRef5.metaRef2);
+                        local temp4=(const1.temp6-const6.temp6)/(const1.metaRef2-const6.metaRef2);
+                        local temp5={{const1,const4,const3,const1.temp6-const3*const1.metaRef2},{const4,metaRef5,temp2,const4.temp6-temp2*const4.metaRef2},{metaRef5,const6,temp3,metaRef5.temp6-temp3*metaRef5.metaRef2},{const6,const1,temp4,const6.temp6-temp4*const6.metaRef2}};
+                        for ctx=1,2 do
+                            local const1=temp5[ctx];
+                            local metaRef,const4,metaRef5,const6=table.unpack(const1);
+                            if not const8 then
+                                local const1=ctx+2;
+                                local const7,const3,temp1,temp2=table.unpack(temp5[const1]);
+                                local const1=(temp2-const6)/(metaRef5-temp1);
+                                local metaRef5,const6=metaRef.metaRef2,const4.metaRef2;
+                                if metaRef5>const6 then
+                                    local ctx=metaRef5;
+                                    metaRef5=const6;
+                                    const6=ctx;
+                                end;
+                                local metaRef,const4=const7.metaRef2,const3.metaRef2;
+                                if metaRef>const4 then
+                                    local ctx=metaRef;
+                                    metaRef=const4;
+                                    const4=ctx;
+                                end;
+                                if const1>metaRef5+1 and const1<const6-1 and const1>metaRef+1 and const1<const4-1 then
+                                    const8=ctx+1;
+                                    metaRef2=_.new(const1,temp1*const1+temp2);
                                 end;
                             end;
+                        end;
+                        local const1;
+                        if not const8 then
+                            local ctx=0;
+                            local metaRef;
+                            local const4=0;
+                            for const1=1,4 do
+                                local metaRef5=temp5[const1==1 and 4 or const1-1][1];
+                                local const6,const7=table.unpack(temp5[const1]);
+                                local const8=(metaRef5-const6).Unit:Dot((const7-const6).Unit);
+                                local metaRef5;
+                                if const8<0 then
+                                    metaRef5=2+const8;
+                                else
+                                    metaRef5=1-math.abs(const8);
+                                end;
+                                const4=const4+metaRef5;
+                                if metaRef5>=ctx then
+                                    metaRef=const1;
+                                    ctx=metaRef5;
+                                end;
+                            end;
+                            const1=metaRef;
+                        end;
+                        for const1=1,4 do
+                            local metaRef=ctx.lines[const1];
+                            local ctx,const4,metaRef5,metaRef5=table.unpack(temp5[const1]);
+                            local const1=const4-ctx;
+                            local const4=ctx+const1*0.5;
+                            metaRef.Position=UDim2.new(0,const4.metaRef2,0,const4.temp6);
+                            metaRef.Rotation=math.deg(math.atan(const1.temp6/const1.metaRef2));
+                            metaRef.Size=UDim2.new(0,math.floor(const1.Magnitude+0.5),0,math.abs(temp1.Thickness));
+                        end;
+                        if const8 then
+                            local const1=temp5[const8];
+                            local const4=temp5[const8==3 and 1 or 4];
+                            local metaRef5,const6=table.unpack(ctx.triangles[1]);
+                            local const8,const3=table.unpack(ctx.triangles[2]);
+                            local ctx,temp1,temp2=metaRef(metaRef2,const1[1],const1[2]);
+                            local const1,_,temp3=metaRef(metaRef2,const4[1],const4[2]);
+                            const7(metaRef5,const6,ctx,temp1,temp2);
+                            const7(const8,const3,const1,_,temp3);
                         else
-                            for ctx,ctx in ctx.lines do
-                                ctx.Visible=cell1.Visible;
-                            end;
+                            local const4=temp5[const1<3 and const1+2 or const1-2];
+                            local metaRef5=temp5[const1];
+                            local const1,const6=table.unpack(ctx.triangles[1]);
+                            local const8,metaRef2=table.unpack(ctx.triangles[2]);
+                            local ctx,const3,temp1=metaRef(metaRef5[1],metaRef5[2],const4[1]);
+                            local temp2,_,temp3=metaRef(metaRef5[1],const4[2],const4[1]);
+                            const7(const1,const6,ctx,const3,temp1);
+                            const7(const8,metaRef2,temp2,_,temp3);
                         end;
                     end;
-                    if cell1.Transparency then
-                        for ctx,ctx in ctx.lines do
-                            ctx.Transparency=1-cell1.Transparency;
-                        end;
+                end;
+                if const1.Filled~=nil then
+                    if temp1.Visible then
                         for ctx,ctx in ctx.triangles do
                             for ctx,ctx in ctx do
-                                ctx.ImageTransparency=1-cell1.Transparency;
+                                ctx.Visible=const1.Filled;
                             end;
+                        end;
+                        for ctx,ctx in ctx.lines do
+                            ctx.Visible=not const1.Filled;
                         end;
                     end;
-                    if cell1.Color then
-                        for ctx,ctx in ctx.lines do
-                            ctx.BackgroundColor3=cell1.Color;
-                        end;
+                end;
+                if const1.Visible~=nil then
+                    if temp1.Filled then
                         for ctx,ctx in ctx.triangles do
                             for ctx,ctx in ctx do
-                                ctx.ImageColor3=cell1.Color;
+                                ctx.Visible=const1.Visible;
                             end;
+                        end;
+                    else
+                        for ctx,ctx in ctx.lines do
+                            ctx.Visible=const1.Visible;
                         end;
                     end;
-                    if cell1.ZIndex then
-                        for ctx,ctx in ctx.lines do
-                            ctx.ZIndex=cell1.ZIndex;
+                end;
+                if const1.Transparency then
+                    for ctx,ctx in ctx.lines do
+                        ctx.Transparency=1-const1.Transparency;
+                    end;
+                    for ctx,ctx in ctx.triangles do
+                        for ctx,ctx in ctx do
+                            ctx.ImageTransparency=1-const1.Transparency;
                         end;
-                        for ctx,ctx in ctx.triangles do
-                            for ctx,ctx in ctx do
-                                ctx.ZIndex=cell1.ZIndex;
-                            end;
+                    end;
+                end;
+                if const1.Color then
+                    for ctx,ctx in ctx.lines do
+                        ctx.BackgroundColor3=const1.Color;
+                    end;
+                    for ctx,ctx in ctx.triangles do
+                        for ctx,ctx in ctx do
+                            ctx.ImageColor3=const1.Color;
+                        end;
+                    end;
+                end;
+                if const1.ZIndex then
+                    for ctx,ctx in ctx.lines do
+                        ctx.ZIndex=const1.ZIndex;
+                    end;
+                    for ctx,ctx in ctx.triangles do
+                        for ctx,ctx in ctx do
+                            ctx.ZIndex=const1.ZIndex;
                         end;
                     end;
                 end;
             end;
-            cell6.updates={};
         end;
-        local function cell0()
-            for ctx,ctx in cell6.instances do
-                for ctx,ctx in ctx do
-                    ctx:Destroy();
+        const6.updates={};
+    end;
+    local function metaRef()
+        for ctx,ctx in const6.instances do
+            for ctx,ctx in ctx do
+                ctx:Destroy();
+            end;
+        end;
+        return;
+    end;
+    local function metaRef(ctx)
+        return table.find(const6.shapes,ctx)~=nil;
+    end;
+    local function metaRef(ctx,const1)
+        return ctx[const1];
+    end;
+    local function metaRef(ctx,const1,metaRef)
+        ctx[const1]=metaRef;
+        return;
+    end;
+    local function metaRef()
+        return temp1;
+    end;
+    getgenv().drawing=ctx;
+    getgenv().getgui=metaRef;
+    game:GetService('RunService').RenderStepped:Connect(const1);end;
+    do
+    local ctx=1;
+    local ctx=2;
+    local ctx=3;
+    local ctx=4;
+    local ctx=5;
+    local ctx=6;
+    local ctx=7;
+    local ctx=8;
+    local ctx=9;
+    local ctx=10;
+    local ctx=11;
+    local ctx=12;
+    local ctx=13;
+    local ctx=14;
+    const6[2][const6[1]]={toggleKeybind="RightShift",theme={accent=Color3.fromRGB(127,72,163),text=Color3.fromRGB(255,255,255),background=Color3.fromRGB(35,35,35),lightbackground=Color3.fromRGB(50,50,50),hidden=Color3.fromRGB(26,26,26),hiddenText=Color3.fromRGB(200,200,200),outline=Color3.fromRGB(0,0,0)},menus={},useCustomFont=false,open=true,GetValue=function()
+    end};
+    local ctx="rbxassetid://18403604225";
+    local const1='rbxassetid://18403602548';
+    local metaRef="rbxassetid://18403600629";
+    if unloadUI then
+        unloadUI();
+    end;
+    local const4=game:GetService("RunService");
+    local const8=game:GetService("UserInputService");
+    local const3=workspace.CurrentCamera.ViewportSize*0.5;
+    local temp1=Vector2.new;
+    local temp2=table.insert;
+    local _={Filled=true,Outline=true,Transparency=1,NumSides=64,Visible=false,Font=const6[2][const6[1]].useCustomFont and customFont or nil};
+    local temp3={accent={},text={},background={},hidden={},outline={}};
+    local temp4=Color3.new(0,0,0);
+    local function temp5(ctx,const1)
+        return ctx:Lerp(temp4,const1);
+    end;
+    local function temp4(ctx,const1)
+        for const1,metaRef in const1 do
+            ctx[const1]=metaRef;
+        end;
+        return ctx;
+    end;
+    local temp6={};
+    local function temp7(ctx,const1,metaRef,const4)
+        local metaRef5=drawing.new(const1);
+        for ctx,const1 in _ do
+            if const1~=nil then
+                pcall(function()
+                    metaRef5[ctx]=const1;
+                end);
+            end;
+        end;
+        temp4(metaRef5,metaRef);
+        if const4 and temp3[const4]then
+            temp2(temp3[const4],metaRef5);
+        end;
+        temp2(temp6,metaRef5);
+        if ctx.drawCache then
+            temp2(ctx.drawCache,metaRef5);
+        end;
+        return metaRef5;
+    end;
+    local function _(ctx,const1,metaRef)
+        local const4=Vector2.zero;
+        local const6=0;
+        local const7={};
+        local const8={};
+        local metaRef2={};
+        local metaRef2,const3;
+        if#const1==2 then
+            metaRef2,const3=table.unpack(const1);
+        end;
+        metaRef=math.max(metaRef,2);
+        local _=1/(metaRef-1);
+        for metaRef=1,metaRef do
+            local const4=drawing.new(metaRef5[2][metaRef5[1]]);
+            const4.Color=metaRef2 and metaRef2:Lerp(const3,(metaRef-1)*_)or const1[metaRef];
+            const4.Filled=true;
+            const8[metaRef]=const4.Color;
+            const7[metaRef]=const4;
+            temp2(temp6,const4);
+            temp2(ctx.drawCache,const4);
+        end;
+        return setmetatable({Remove=function(ctx)
+            for ctx=1,metaRef do
+                const7[ctx]:Remove();
+            end;
+        end,SetColor=function(ctx,ctx)
+            if type(ctx)=='table'then
+                local const1,const4;
+                if#ctx==2 then
+                    const1,const4=table.unpack(ctx);
+                end;
+                for metaRef=1,metaRef do
+                    const7[metaRef].Color=const1 and const1:Lerp(const4,(metaRef-1)*_)or ctx[metaRef];
+                end;
+            else
+                for const1=1,metaRef do
+                    const7[const1].Color=ctx or const8[const1];
                 end;
             end;
-            return;
-        end;
-        local function cell0(ctx)
-            return table.find(cell6.shapes,ctx)~=nil;
-        end;
-        local function cell0(ctx,cell1)
-            return ctx[cell1];
-        end;
-        local function cell0(ctx,cell1,cell0)
-            ctx[cell1]=cell0;
-            return;
-        end;
-        local function cell0()
-            return var1;
-        end;
-        getgenv().drawing=ctx;
-        getgenv().getgui=cell0;
-        game:GetService('RunService').RenderStepped:Connect(cell1);end;
-        do
-        local ctx=1;
-        local ctx=2;
-        local ctx=3;
-        local ctx=4;
-        local ctx=5;
-        local ctx=6;
-        local ctx=7;
-        local ctx=8;
-        local ctx=9;
-        local ctx=10;
-        local ctx=11;
-        local ctx=12;
-        local ctx=13;
-        local ctx=14;
-        cell6[2][cell6[1]]={toggleKeybind="RightShift",theme={accent=Color3.fromRGB(127,72,163),text=Color3.fromRGB(255,255,255),background=Color3.fromRGB(35,35,35),lightbackground=Color3.fromRGB(50,50,50),hidden=Color3.fromRGB(26,26,26),hiddenText=Color3.fromRGB(200,200,200),outline=Color3.fromRGB(0,0,0)},menus={},useCustomFont=false,open=true,GetValue=function()
-        end};
-        local ctx="rbxassetid://18403604225";
-        local cell1='rbxassetid://18403602548';
-        local cell0="rbxassetid://18403600629";
-        if unloadUI then
-            unloadUI();
-        end;
-        local cell4=game:GetService("RunService");
-        local cell8=game:GetService("UserInputService");
-        local cell3=workspace.CurrentCamera.ViewportSize*0.5;
-        local var1=Vector2.new;
-        local var2=table.insert;
-        local _={Filled=true,Outline=true,Transparency=1,NumSides=64,Visible=false,Font=cell6[2][cell6[1]].useCustomFont and customFont or nil};
-        local var3={accent={},text={},background={},hidden={},outline={}};
-        local var4=Color3.new(0,0,0);
-        local function var5(ctx,cell1)
-            return ctx:Lerp(var4,cell1);
-        end;
-        local function var4(ctx,cell1)
-            for cell1,cell0 in cell1 do
-                ctx[cell1]=cell0;
+        end},{__index=function(ctx,ctx)
+            return const7[1][ctx];
+        end,__newindex=function(ctx,ctx,const1)
+            for metaRef5=1,metaRef do
+                if ctx=="Size"then
+                    const6=const1.temp6;
+                    local const8=const6/metaRef;
+                    const7[metaRef5][ctx]=temp1(const1.metaRef2,const8);
+                    const7[metaRef5].Position=temp1(const4.metaRef2,const4.temp6+(metaRef5-1)*const8);elseif ctx=="Position"then
+                    const4=const1;
+                    const7[metaRef5].Position=temp1(const1.metaRef2,const1.temp6+(metaRef5-1)*(const6/metaRef));elseif ctx~="Color"then
+                    const7[metaRef5][ctx]=const1;
+                end;
             end;
-            return ctx;
+        end});
+    end;
+    local function temp3(ctx)
+    end;
+    local function temp6(ctx,const1,metaRef)
+        const1=ctx.sectionIndexes[const1];
+        metaRef=const1 and const1.flags[metaRef];
+        return metaRef and metaRef.value;
+    end;
+    local function f(ctx,const1,metaRef,const4)
+        const1=ctx.sectionIndexes[const1];
+        metaRef=const1 and const1.flags[metaRef];
+        return metaRef and metaRef:SetValue(const4);
+    end;
+    local function temp8(ctx,const1)
+        ctx.value=const1;
+        ctx.valuetext.Text=const1;
+        if ctx.callback then
+            ctx.callback(const1);
         end;
-        local var6={};
-        local function var7(ctx,cell1,cell0,cell4)
-            local cell5=drawing.new(cell1);
-            for ctx,cell1 in _ do
-                if cell1~=nil then
-                    pcall(function()
-                        cell5[ctx]=cell1;
+    end;
+    local function temp9(ctx,const1,metaRef,const4,const7)
+        local const7={};
+        local const8=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
+        local const3=ctx.background.Position+ctx.bgOffset;
+        ctx.flags[const1]=const7;
+        const7.type='textbox';
+        const7.value=metaRef or'jews';
+        const7.callback=const4;
+        const7.SetValue=temp8;
+        const7.height=34;
+        const7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const3+temp1(0,15),Size=temp1(213,18),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
+        const7.button=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},6),{Position=const7.buttonoutline.Position+temp1(1,1),Size=temp1(211,16),Color=const6[2][const6[1]].theme.background,Visible=const8});
+        const7.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.buttonoutline.Position+temp1(2,-16.0),Size=14,Color=const6[2][const6[1]].theme.text,Text=const1,Visible=const8},"text");
+        const7.valuetext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.button.Position+temp1(6,0),Size=14,Color=const6[2][const6[1]].theme.text,Text=const7.value,Visible=const8},'text');
+        ctx.bgOffset=ctx.bgOffset+temp1(0,const7.height);
+        temp2(ctx.elements,const7);
+        return const7;
+    end;
+    local function temp8(ctx,const1,metaRef,const4)
+        local const4={};
+        local const7=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
+        local const8=ctx.background.Position+ctx.bgOffset;
+        const4.type='button';
+        const4.callback=metaRef;
+        const4.height=23;
+        const4.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const8+temp1(0,3),Size=temp1(213,18),Color=const6[2][const6[1]].theme.outline,Visible=const7},"outline");
+        const4.button=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},6),{Position=const4.buttonoutline.Position+temp1(1,1),Size=temp1(211,16),Color=const6[2][const6[1]].theme.background,Visible=const7});
+        const4.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const4.button.Position+temp1(106,0),Center=true,Size=14,Color=const6[2][const6[1]].theme.text,Text=const1,Visible=const7},"text");
+        ctx.bgOffset=ctx.bgOffset+temp1(0,const4.height);
+        temp2(ctx.elements,const4);
+        return const4;
+    end;
+    local function temp13(ctx,const1)
+        ctx.value=const1;
+        ctx.valuetext.Text=const1;
+        if ctx.callback then
+            ctx.callback(const1);
+        end;
+    end;
+    local function temp10(ctx,const1,metaRef,const4,const7,const8)
+        local const8={};
+        local const3=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
+        local _=ctx.background.Position+ctx.bgOffset;
+        ctx.flags[const1]=const8;
+        const8.type="dropdown";
+        const8.value=metaRef or'jews';
+        const8.options=const4 or{};
+        const8.callback=const7;
+        const8.SetValue=temp13;
+        const8.height=34;
+        const8.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=_+temp1(0,15),Size=temp1(213,18),Color=const6[2][const6[1]].theme.outline,Visible=const3},"outline");
+        const8.button=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},6),{Position=const8.buttonoutline.Position+temp1(1,1),Size=temp1(211,16),Color=const6[2][const6[1]].theme.background,Visible=const3});
+        const8.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const8.buttonoutline.Position+temp1(2,-16.0),Size=14,Color=const6[2][const6[1]].theme.text,Text=const1,Visible=const3},'text');
+        const8.valuetext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const8.button.Position+temp1(6,0),Size=14,Color=const6[2][const6[1]].theme.text,Text=const8.value,Visible=const3},'text');
+        const8.droptext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const8.button.Position+temp1(200,2),Size=14,Color=const6[2][const6[1]].theme.text,Text="-",Visible=const3},'text');
+        ctx.bgOffset=ctx.bgOffset+temp1(0,const8.height);
+        temp2(ctx.elements,const8);
+        return const8;
+    end;
+    local function temp13(ctx,const1)
+        ctx.valuetext.Text=tostring(const1)..ctx.suffix;
+        local metaRef=(const1-ctx.min)/(ctx.max-ctx.min);
+        ctx.highlight.Size=Vector2.new(math.clamp(metaRef*211,0,211),9);
+        ctx.highlight.Position=ctx.buttonoutline.Position+temp1(1,1);
+        if ctx.callback and const1~=ctx.value then
+            ctx.callback(const1);
+        end;
+        ctx.value=const1;
+    end;
+    local function T(ctx,const1,metaRef,const4,const7,const8,const3,_,temp3)
+        local temp3={};
+        local temp6=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
+        local temp7=ctx.background.Position+ctx.bgOffset;
+        ctx.flags[const1]=temp3;
+        temp3.default=metaRef or 50;
+        temp3.min=const4 or 0;
+        temp3.max=const7 or 100;
+        temp3.step=const8 or 1;
+        temp3.suffix=const3 or"";
+        temp3.type='slider';
+        temp3.height=27;
+        temp3.value=temp3.default;
+        local const4=(temp3.default-temp3.min)/(temp3.max-temp3.min);
+        temp3.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=temp7+temp1(0,16),Size=temp1(213,11),Color=const6[2][const6[1]].theme.outline,Visible=temp6},'outline');
+        temp3.button=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},3),{Position=temp3.buttonoutline.Position+temp1(1,1),Size=temp1(211,9),Color=const6[2][const6[1]].theme.background,Visible=temp6});
+        temp3.highlight=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.accent,temp5(const6[2][const6[1]].theme.accent,0.25)},3),{Position=temp3.button.Position,Size=temp1(math.clamp(const4*211,0,211),9),Color=const6[2][const6[1]].theme.accent,Visible=temp6});
+        temp3.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=temp3.buttonoutline.Position+temp1(2,-15.0),Size=14,Color=const6[2][const6[1]].theme.text,Text=const1,Visible=temp6},"text");
+        temp3.valuetext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=temp3.button.Position+temp1(106,-3.0),Size=14,Center=true,Color=const6[2][const6[1]].theme.text,Text=tostring(metaRef)..temp3.suffix,Visible=temp6},'text');
+        temp3.callback=_;
+        temp3.SetValue=temp13;
+        ctx.bgOffset=ctx.bgOffset+temp1(0,temp3.height);
+        temp2(ctx.elements,temp3);
+        return temp3;
+    end;
+    local function temp13(ctx,const1)
+        ctx.value=const1;
+        ctx.button.Color=const1;
+        ctx.buttonbackground.Color=temp5(const1,0.4);
+        if ctx.callback then
+            ctx.callback(const1);
+        end;
+    end;
+    local function temp11(ctx,const1,metaRef)
+        ctx.toggle:AddKeyBind(const1,metaRef);
+    end;
+    local function temp12(ctx,const1,metaRef,const4)
+        ctx=ctx.type~='toggle'and ctx.toggle or ctx;
+        local const7={};
+        local const8=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.sectionIndex==1;
+        if const1 then
+            ctx.section.flags[const1]=const7;
+        end;
+        metaRef=metaRef or const6[2][const6[1]].theme.accent;
+        const7.name=const1 or"Color";
+        const7.callback=const4;
+        const7.toggle=ctx;
+        const7.value=metaRef;
+        const7.AddColorPicker=temp12;
+        const7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=ctx.buttonoutline.Position+temp1(187-ctx.additions,1),Size=temp1(26,12),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
+        const7.buttonbackground=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const7.buttonoutline.Position+temp1(1,1),Size=temp1(24,10),Color=temp5(metaRef,0.4),Visible=const8},'accent');
+        const7.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const7.buttonoutline.Position+temp1(3,3),Size=temp1(20,6),Color=metaRef,Visible=const8},"accent");
+        const7.SetValue=temp13;
+        const7.AddKeyBind=temp11;
+        ctx.additions=ctx.additions+33;
+        temp2(ctx.colors,const7);
+        return const7;
+    end;
+    local function temp13(ctx,const1)
+        if const1 and const1~='None'then
+            ctx.text.Size=14;
+            ctx.text.Text=const1;
+            task.spawn(function()
+                while ctx.text.TextBounds.metaRef2>ctx.button.Size.metaRef2 do
+                    ctx.text.Size=ctx.text.Size-1;
+                    const4.RenderStepped:Wait();
+                end;
+            end);
+            if ctx.keyIndex then
+                ctx.menu.keybinds[ctx.keyIndex][1]=const1;
+            else
+                ctx.keyIndex=#ctx.menu.keybinds+1;
+                temp2(ctx.menu.keybinds,ctx.keyIndex,{const1,ctx});
+            end;
+        else
+            ctx.text.Size=14;
+            ctx.text.Text='None';
+            if ctx.keyIndex then
+                ctx.menu.keybinds[ctx.keyIndex]=nil;
+                ctx.keyIndex=nil;
+            end;
+        end;
+        if ctx.menu.UpdateKeyList then
+            ctx.menu.UpdateKeyList();
+        end;
+    end;
+    local function temp11(ctx,const1,metaRef)
+        if not ctx.keybind then
+            local const4={};
+            local const7=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.sectionIndex==1;
+            if metaRef then
+                ctx.section.flags[metaRef]=const4;
+            end;
+            const1=const1~=""and const1 or'None';
+            const4.toggle=ctx;
+            const4.value=const1;
+            const4.menu=ctx.menu;
+            const4.AddColorPicker=temp12;
+            const4.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=ctx.buttonoutline.Position+temp1(171-ctx.additions,0),Size=temp1(42,14),Color=const6[2][const6[1]].theme.outline,Visible=const7},"outline");
+            const4.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const4.buttonoutline.Position+temp1(1,1),Size=temp1(40,12),Color=const6[2][const6[1]].theme.hidden,Visible=const7},"hidden");
+            const4.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const4.button.Position+temp1(21,-2.0),Size=14,Color=const6[2][const6[1]].theme.text,Text=const1,Center=true,Visible=const7},"text");
+            const4.SetValue=temp13;
+            ctx.keybind=const4;
+            ctx.additions=ctx.additions+49;
+            if const1~="None"then
+                const4.keyIndex=#ctx.menu.keybinds+1;
+                temp2(ctx.menu.keybinds,const4.keyIndex,{const1,const4});
+            end;
+            return const4;
+        end;
+    end;
+    local function temp13(ctx,const1)
+        ctx.value=const1;
+        ctx.button:SetColor(const1 and{const6[2][const6[1]].theme.accent,temp5(const6[2][const6[1]].theme.accent,0.25)}or{const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background});
+        if ctx.callback then
+            ctx.callback(const1);
+        end;
+        if ctx.menu.keys and ctx.menu.keys.updateList then
+            ctx.menu.keys.updateList();
+        end;
+    end;
+    local function j(ctx,const1,metaRef,const4,const7)
+        local const7={};
+        local const8=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
+        local const3=ctx.background.Position+ctx.bgOffset;
+        ctx.flags[const1]=const7;
+        const7.type="toggle";
+        const7.name=const1;
+        const7.colors={};
+        const7.tab=ctx.tab;
+        const7.menu=ctx.menu;
+        const7.sectionIndex=ctx.index;
+        const7.section=ctx;
+        const7.height=15;
+        const7.additions=0;
+        const7.value=metaRef==true;
+        const7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const3+temp1(0,3),Size=temp1(11,11),Color=const6[2][const6[1]].theme.outline,Visible=const8},"outline");
+        const7.button=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.accent,temp5(const6[2][const6[1]].theme.accent,0.25)},3),{Position=const7.buttonoutline.Position+temp1(1,1),Size=temp1(9,9),Color=metaRef and const6[2][const6[1]].theme.accent or const6[2][const6[1]].theme.background,Visible=const8});
+        const7.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.buttonoutline.Position+temp1(16,-2.0),Size=14,Color=const6[2][const6[1]].theme.text,Text=const1,Visible=const8},"text");
+        const7.AddKeyBind=temp11;
+        const7.AddColorPicker=temp12;
+        const7.callback=const4;
+        const7.SetValue=temp13;
+        ctx.bgOffset=ctx.bgOffset+temp1(0,const7.height);
+        temp2(ctx.elements,const7);
+        const7.button:SetColor(not metaRef and{const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background});
+        return const7;
+    end;
+    local function temp13(ctx,const1)
+        local metaRef={};
+        local const4=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex;
+        local const7=ctx.sections[#ctx.sections];
+        local const8=const7.button;
+        ctx.menu.sectionIndexes[const1]=metaRef;
+        metaRef.background=const7.background;
+        metaRef.index=#ctx.sections+1;
+        metaRef.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const8.Position+temp1(const8.Size.metaRef2+1,0),Color=const6[2][const6[1]].theme.outline,Visible=const4},"outline");
+        metaRef.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=metaRef.buttonoutline.Position+temp1(0,0),Color=const6[2][const6[1]].theme.hidden,Visible=const4},"hidden");
+        metaRef.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Size=14,Color=const6[2][const6[1]].theme.hiddenText,Center=true,Text=const1,Visible=const4},'text');
+        metaRef.button.Size=temp1(10+metaRef.text.TextBounds.metaRef2,20);
+        metaRef.buttonoutline.Size=temp1(11+metaRef.text.TextBounds.metaRef2,21);
+        metaRef.text.Position=metaRef.button.Position+temp1(5+metaRef.text.TextBounds.metaRef2*0.5,4);
+        metaRef.text.ZIndex=3;
+        metaRef.tab=ctx.tab;
+        metaRef.menu=ctx.menu;
+        metaRef.name=const1;
+        metaRef.elements={};
+        metaRef.flags={};
+        metaRef.AddToggle=j;
+        metaRef.AddSlider=T;
+        metaRef.AddDropdown=temp10;
+        metaRef.AddButton=temp8;
+        metaRef.AddTextBox=temp9;
+        metaRef.bgOffset=temp1(8,4);
+        temp2(ctx.sections,metaRef);
+        return metaRef;
+    end;
+    local function temp11(ctx,const1,metaRef,const4)
+        local const7={};
+        local const8=ctx.menu.open and ctx.tabIndex==ctx.menu.tabIndex;
+        local const3=metaRef and'right'or"left";
+        ctx.menu.sectionIndexes[const1]=const7;
+        const4=const4=="half"and 257 or const4=="whole"and 518 or const4=='third'and 170 or const4;
+        const7.outline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(231,const4),Position=ctx.menu.sectionbg.Position+temp1(7+(metaRef and 235 or 0),3+ctx[const3]),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
+        const7.highlightoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(229,4),Position=const7.outline.Position+temp1(1,1),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
+        const7.highlight=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),const6[2][const6[1]].theme.accent,temp5(const6[2][const6[1]].theme.accent,0.4)},3),{Size=temp1(229,3),Position=const7.highlightoutline.Position,Color=const6[2][const6[1]].theme.accent,Visible=const8});
+        const7.buttons=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(229,20),Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.hidden,Visible=const8},"hidden");
+        const7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
+        const7.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.background,Visible=const8},"background");
+        const7.buttonbackground=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},8),{Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.background,Visible=const8});
+        const7.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Size=14,Color=const6[2][const6[1]].theme.text,Center=true,Text=const1,Visible=const8},'text');
+        const7.button.Size=temp1(10+const7.text.TextBounds.metaRef2,21);
+        const7.buttonbackground.Size=const7.button.Size;
+        const7.buttonbackground.ZIndex=2;
+        const7.buttonoutline.Size=temp1(11+const7.text.TextBounds.metaRef2,21);
+        const7.text.Position=const7.buttons.Position+temp1(5+const7.text.TextBounds.metaRef2*0.5,4);
+        const7.text.ZIndex=3;
+        const7.background=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(229,const4-27),Position=const7.outline.Position+temp1(1,26),Color=const6[2][const6[1]].theme.background,Visible=const8},"background");
+        const7.menu=ctx.menu;
+        const7.tab=ctx;
+        const7.name=const1;
+        const7.sections={const7};
+        const7.sectionIndex=1;
+        const7.index=1;
+        const7.AddSection=temp13;
+        const7.elements={};
+        const7.flags={};
+        const7.AddToggle=j;
+        const7.AddSlider=T;
+        const7.AddDropdown=temp10;
+        const7.AddButton=temp8;
+        const7.AddTextBox=temp9;
+        const7.bgOffset=temp1(8,4);
+        ctx[const3]=ctx[const3]+const4+4;
+        temp2(ctx.mainSections,const7);
+        return const7;
+    end;
+    local temp8=game:GetService("Players");
+    local temp9=temp8.LocalPlayer;
+    local function temp13(ctx)
+        local const1=ctx.playerdata;
+        local const4=ctx.playerstatus;
+        local metaRef5=ctx.playerdrawings;
+        local function const8()
+            for ctx,ctx in metaRef5 do
+                ctx.name.Text="";
+                ctx.team.Text="";
+                ctx.status.Text='';
+            end;
+            local metaRef=math.max(#const1-9,0);
+            local const7=math.min(ctx.scrollcount,metaRef);
+            ctx.scrollcount=const7;
+            for ctx=1,9 do
+                local metaRef=const1[ctx-const7];
+                if metaRef then
+                    local const1=metaRef==temp9;
+                    local const7=metaRef.Team~=nil;
+                    local const8=metaRef5[ctx];
+                    const8.name.Text=metaRef.Name;
+                    const8.team.Text=const7 and metaRef.Team.Name or'None';
+                    const8.team.Color=const7 and metaRef.TeamColor.Color or const6[2][const6[1]].theme.text;
+                    const8.status.Text=const1 and"Local Player"or const4[metaRef]or"None";
+                    const8.status.Color=const1 and Color3.new(0.407843,0,0.87451)or const6[2][const6[1]].theme.text;
+                end;
+            end;
+        end;
+        local function metaRef5(ctx,metaRef)
+            for const4=1,#const1 do
+                if const1[const4].Team==metaRef then
+                    temp2(const1,const4,ctx);
+                    break;
+                end;
+            end;
+        end;
+        local function const6(ctx)
+            ctx:GetPropertyChangedSignal("Team",function(metaRef)
+                table.remove(const1,table.find(const1,ctx));
+                metaRef5(ctx,metaRef);
+            end);
+        end;
+        local metaRef2={};
+        for ctx,ctx in temp8:GetPlayers()do
+            local const1=ctx.Team or"Nil";
+            if not metaRef2[const1]then
+                metaRef2[const1]={};
+            end;
+            temp2(metaRef2[const1],ctx);
+        end;
+        for ctx,ctx in metaRef2 do
+            for ctx,ctx in ctx do
+                temp2(const1,ctx);
+                const6(ctx);
+            end;
+        end;
+        const8();
+        table.insert(const7,temp8.PlayerAdded:Connect(function(ctx)
+            if ctx.Team then
+                metaRef5(ctx,ctx.Team);
+            end;
+            const6(ctx);
+            const8();
+        end));
+        table.insert(const7,temp8.PlayerRemoving:Connect(function(metaRef5)
+            table.remove(const1,table.find(const1,metaRef5));
+            if table.find(const4,metaRef5)then
+                const4[metaRef5]=nil;
+            end;
+            if ctx.selected==metaRef5 then
+                ctx.playerPFP.Data=metaRef;
+                ctx.playertext.Text='No Player Selected';
+                ctx.selected=nil;
+            end;
+            const8();
+        end));
+        return const8;
+    end;
+    local temp10={};
+    local function T(ctx,const1,const4)
+        local const7={playerdata={},listdata={},playerstatus={},scrollcount=0};
+        local const8=ctx.menu.open and ctx.tabIndex==ctx.menu.tabIndex;
+        local const3=344;
+        const7.type="playerlist";
+        const7.statuslist=const1;
+        const7.status=const4.status;
+        const7.votekick=const4.votekick;
+        const7.spectate=const4.spectate;
+        const7.outline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(466.0,const3),Position=ctx.menu.sectionbg.Position+temp1(7,3),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
+        const7.highlightoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(464.0,4),Position=const7.outline.Position+temp1(1,1),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
+        const7.highlight=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),const6[2][const6[1]].theme.accent,temp5(const6[2][const6[1]].theme.accent,0.4)},3),{Size=temp1(464.0,3),Position=const7.highlightoutline.Position,Color=const6[2][const6[1]].theme.accent,Visible=const8});
+        const7.buttons=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(464.0,20),Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.hidden,Visible=const8},"hidden");
+        const7.buttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.outline,Visible=const8},"outline");
+        const7.button=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.background,Visible=const8},"background");
+        const7.buttonbackground=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},8),{Position=const7.highlightoutline.Position+temp1(0,4),Color=const6[2][const6[1]].theme.background,Visible=const8});
+        const7.text=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Size=14,Color=const6[2][const6[1]].theme.text,Center=true,Text='Player List',Visible=const8},'text');
+        const7.button.Size=temp1(10+const7.text.TextBounds.metaRef2,21);
+        const7.buttonbackground.Size=const7.button.Size;
+        const7.buttonbackground.ZIndex=2;
+        const7.buttonoutline.Size=temp1(11+const7.text.TextBounds.metaRef2,21);
+        const7.text.Position=const7.buttons.Position+temp1(5+const7.text.TextBounds.metaRef2*0.5,4);
+        const7.text.ZIndex=3;
+        const7.background=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(464.0,const3-27),Position=const7.outline.Position+temp1(1,26),Color=const6[2][const6[1]].theme.background,Visible=const8},"background");
+        const7.playerBoxOutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(448.0,210),Position=const7.outline.Position+temp1(9,44.0),Color=const6[2][const6[1]].theme.outline,Visible=const8},"outline");
+        const7.playerBoxBackground=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(446.0,208),Position=const7.outline.Position+temp1(10,45.0),Color=const6[2][const6[1]].theme.background,Visible=const8},'background');
+        const7.playerPFPOutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(74,74),Position=const7.outline.Position+temp1(9,262.0),Color=const6[2][const6[1]].theme.outline,Visible=const8},"outline");
+        const7.playerPFP=ctx.menu:draw("Image",{Size=temp1(72,72),Position=const7.outline.Position+temp1(10,263.0),Data=metaRef,Visible=const8},"outline");
+        const7.statusbuttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(149,20),Position=const7.outline.Position+temp1(308,276.0),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
+        const7.statusbutton=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},6),{Size=temp1(147,18),Position=const7.outline.Position+temp1(309,277.0),Visible=const8});
+        const7.votekickbuttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(69,20),Position=const7.outline.Position+temp1(308,307.0),Color=const6[2][const6[1]].theme.outline,Visible=const8},"outline");
+        const7.votekickbutton=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},6),{Size=temp1(67,18),Position=const7.outline.Position+temp1(309,308.0),Visible=const8});
+        const7.spectatebuttonoutline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(69,20),Position=const7.outline.Position+temp1(388.0,307.0),Color=const6[2][const6[1]].theme.outline,Visible=const8},"outline");
+        const7.spectatebutton=temp4(ctx.menu:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},6),{Size=temp1(67,18),Position=const7.outline.Position+temp1(389.0,308.0),Visible=const8});
+        const7.nametext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxOutline.Position+temp1(4,-17.0),Size=14,Color=const6[2][const6[1]].theme.text,Text="Name",Visible=const8},'text');
+        const7.teamtext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxOutline.Position+temp1(152.0,-17.0),Size=14,Color=const6[2][const6[1]].theme.text,Text='Team',Visible=const8},"text");
+        const7.statuslabeltext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxOutline.Position+temp1(302.0,-17.0),Size=14,Color=const6[2][const6[1]].theme.text,Text="Status",Visible=const8},'text');
+        const7.playertext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerPFP.Position+temp1(78,-2.0),Size=14,Color=const6[2][const6[1]].theme.text,Text='No Player Selected',Visible=const8},"text");
+        const7.playerstatustext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.statusbuttonoutline.Position+temp1(-1.0,-17.0),Size=14,Color=const6[2][const6[1]].theme.text,Text='Player Status',Visible=const8},'text');
+        const7.statustext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerstatustext.Position+temp1(6,19),Size=14,Color=const6[2][const6[1]].theme.text,Text="None",Visible=const8},'text');
+        const7.droptext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerstatustext.Position+temp1(137,20),Size=14,Color=const6[2][const6[1]].theme.text,Text='-',Visible=const8},"text");
+        const7.votekicktext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.votekickbutton.Position+temp1(33,1),Size=14,Center=true,Color=const6[2][const6[1]].theme.text,Text="Votekick",Visible=const8},'text');
+        const7.spectatetext=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.spectatebutton.Position+temp1(33,1),Size=14,Center=true,Color=const6[2][const6[1]].theme.text,Text="Spectate",Visible=const8},"text");
+        const7.carrot=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxBackground.Position+temp1(437,-1.0),Size=14,Outline=false,Color=const6[2][const6[1]].theme.accent,Text='^',Visible=const8},"accent");
+        const7.tinyv=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxBackground.Position+temp1(437,195),Size=11,Outline=false,Color=const6[2][const6[1]].theme.accent,Text="v",Visible=const8},"accent");
+        const7.playerdrawings={};
+        for const1=1,9 do
+            local metaRef={};
+            if const1~=9 then
+                metaRef.sectionline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(438,1),Position=const7.playerBoxBackground.Position+temp1(4,23*const1),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
+            end;
+            metaRef.teamline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(1,const1~=9 and 16 or 17),Position=const7.playerBoxBackground.Position+temp1(148,23*(const1-1)+4),Color=const6[2][const6[1]].theme.outline,Visible=const8},'outline');
+            metaRef.statusline=ctx.menu:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(1,const1~=9 and 16 or 17),Position=const7.playerBoxBackground.Position+temp1(298,23*(const1-1)+4),Color=const6[2][const6[1]].theme.outline,Visible=const8},"outline");
+            metaRef.name=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxBackground.Position+temp1(4,23*(const1-1)+5),Size=14,Color=const6[2][const6[1]].theme.text,Text='',Visible=const8},'text');
+            metaRef.team=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxBackground.Position+temp1(152,23*(const1-1)+5),Size=14,Color=const6[2][const6[1]].theme.text,Text="",Visible=const8},'text');
+            metaRef.status=ctx.menu:draw((metaRef2[2][metaRef2[1]]),{Position=const7.playerBoxBackground.Position+temp1(302,23*(const1-1)+5),Size=14,Color=const6[2][const6[1]].theme.text,Text="",Visible=const8},"text");
+            const7.playerdrawings[const1]=metaRef;
+        end;
+        ctx.left=ctx.left+const3+4;
+        ctx.right=ctx.right+const3+4;
+        const7.updatelist=temp13(const7);
+        temp2(ctx.mainSections,const7);
+        temp2(temp10,const7);
+        return const7;
+    end;
+    local function temp13(ctx,const1)
+        local metaRef={};
+        metaRef.tabIndex=#ctx.tabs+1;
+        metaRef.button=ctx["tab"..tostring(metaRef.tabIndex)];
+        metaRef.title=ctx:draw((metaRef2[2][metaRef2[1]]),{Size=15,Position=metaRef.button.Position+temp1(48,11),Color=const6[2][const6[1]].theme[metaRef.tabIndex==ctx.tabIndex and"text"or"hiddenText"],Text=const1,Center=true,Visible=ctx.open},"text");
+        metaRef.CreateSection=temp11;
+        metaRef.CreatePlayerList=T;
+        metaRef.menu=ctx;
+        metaRef.left=0;
+        metaRef.right=0;
+        metaRef.mainSections={};
+        temp2(ctx.tabs,metaRef);
+        return metaRef;
+    end;
+    local function T(ctx)
+        for ctx,ctx in ctx.keys.drawCache do
+            pcall(function()
+                ctx:Remove();
+            end);
+        end;
+        ctx.keys=nil;
+        ctx.DestroyKeyList=nil;
+        ctx.UpdateKeyList=nil;
+    end;
+    local temp11=Color3.new(1,1,1);
+    local temp12=Color3.new(0.65,0.65,0.65);
+    local function j(ctx,const1)
+        local metaRef={};
+        metaRef.include=const1;
+        metaRef.drawCache={};
+        metaRef.draw=temp7;
+        metaRef.gradient=_;
+        metaRef.outline=metaRef:draw((metaRef5[2][metaRef5[1]]),{Color=const6[2][const6[1]].theme.outline,Visible=true},"outline");
+        metaRef.background=metaRef:draw((metaRef5[2][metaRef5[1]]),{Color=const6[2][const6[1]].theme.background,Visible=true},'background');
+        metaRef.titlebackground=temp4(metaRef:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},7),{Color=const6[2][const6[1]].theme.accent,Visible=true});
+        metaRef.highlightoutline=metaRef:draw((metaRef5[2][metaRef5[1]]),{Color=const6[2][const6[1]].theme.outline,Visible=true},"outline");
+        metaRef.highlight=temp4(metaRef:gradient({const6[2][const6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),const6[2][const6[1]].theme.accent,temp5(const6[2][const6[1]].theme.accent,0.4)},3),{Color=const6[2][const6[1]].theme.accent,Visible=true});
+        metaRef.title=metaRef:draw((metaRef2[2][metaRef2[1]]),{Size=16,Color=const6[2][const6[1]].theme.text,Text="Keybinds",Visible=true},'text');
+        local function const1()
+            if metaRef.keybinds then
+                for ctx,ctx in metaRef.keybinds do
+                    ctx[1]:Remove();
+                end;
+            end;
+            local const1={};
+            for ctx,ctx in ctx.keybinds do
+                local const4,metaRef5=table.unpack(ctx);
+                local ctx=metaRef5.toggle.section.text.Text..": "..metaRef5.toggle.text.Text;
+                if metaRef.include then
+                    ctx=ctx..' [ '..const4.." ]";
+                end;
+                temp2(const1,{metaRef:draw((metaRef2[2][metaRef2[1]]),{Size=16,Color=const6[2][const6[1]].theme.text,Text=ctx,Visible=true},"text"),metaRef5});
+            end;
+            metaRef.keybinds=const1;
+        end;
+        local function metaRef5()
+            local ctx=#metaRef.keybinds;
+            local const1=23+16*ctx;
+            local const4=150;
+            for ctx,ctx in metaRef.keybinds do
+                local const1,metaRef=table.unpack(ctx);
+                local ctx=const1.TextBounds.metaRef2+4;
+                if ctx>const4 then
+                    const4=ctx;
+                end;
+            end;
+            local metaRef5=temp1(const4,const1);
+            metaRef.outline.Position=temp1(9,workspace.CurrentCamera.ViewportSize.temp6*0.5-const1*0.5-1);
+            metaRef.outline.Size=metaRef5+temp1(2,2);
+            metaRef.background.Position=metaRef.outline.Position+temp1(1,1);
+            metaRef.background.Size=metaRef5;
+            metaRef.titlebackground.Position=metaRef.background.Position+temp1(0,5);
+            metaRef.titlebackground.Size=temp1(const4,14);
+            metaRef.highlightoutline.Position=metaRef.outline.Position;
+            metaRef.highlightoutline.Size=temp1(const4+2,5);
+            metaRef.highlight.Position=metaRef.background.Position;
+            metaRef.highlight.Size=temp1(const4,3);
+            metaRef.title.Position=metaRef.background.Position+temp1(2,3);
+            for ctx=1,ctx do
+                local const1,const4=table.unpack(metaRef.keybinds[ctx]);
+                const1.Color=const4.toggle.value and temp11 or temp12;
+                const1.Position=metaRef.title.Position+temp1(0,ctx*16+1);
+            end;
+        end;
+        local function const6()
+            const1();
+            const4.RenderStepped:Wait();
+            metaRef5();
+        end;
+        metaRef.updateKeybinds=const1;
+        metaRef.updateList=metaRef5;
+        ctx.keys=metaRef;
+        ctx.DestroyKeyList=T;
+        ctx.UpdateKeyList=const6;
+        const6();
+    end;
+    const6[2][const6[1]].CreateMenu=function(ctx,const1,metaRef,const4)
+        if metaRef==nil then
+            metaRef=true;
+        end;
+        local const6={};
+        const6.drawCache={};
+        const6.draw=temp7;
+        const6.gradient=_;
+        local const7=temp1(500,600);
+        const6.open=metaRef;
+        ctx.open=metaRef;
+        const6.tabIndex=const4 and math.clamp(const4,1,5)or 1;
+        const6.outline=const6:draw((metaRef5[2][metaRef5[1]]),{Size=const7+temp1(2,2),Position=const3-const7*0.5-temp1(1,1),Color=ctx.theme.outline,Visible=metaRef},'outline');
+        const6.background=const6:draw((metaRef5[2][metaRef5[1]]),{Size=const7,Position=const3-const7*0.5,Color=ctx.theme.background,Visible=metaRef},"background");
+        const6.outline2=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(502,4),Position=const6.outline.Position,Color=ctx.theme.outline,Visible=metaRef},'outline');
+        const6.highlightoutline=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(500,4),Position=const6.background.Position,Color=ctx.theme.outline,Visible=metaRef},'outline');
+        const6.highlight=temp4(const6:gradient({ctx.theme.accent:Lerp(Color3.new(1,1,1),0.1),ctx.theme.accent,temp5(ctx.theme.accent,0.4)},3),{Size=temp1(500,3),Position=const6.background.Position,Color=ctx.theme.accent,Visible=metaRef});
+        const6.titlebackground=temp4(const6:gradient({ctx.theme.lightbackground,ctx.theme.background},7),{Size=temp1(500,21),Position=const6.background.Position+temp1(0,4),Color=ctx.theme.accent,Visible=metaRef});
+        const6.title=const6:draw((metaRef2[2][metaRef2[1]]),{Size=16,Position=const6.background.Position+temp1(5,5),Color=ctx.theme.text,Text=const1,Visible=metaRef},"text");
+        const6.inline=const6:draw((metaRef5[2][metaRef5[1]]),{Size=const7+temp1(-18.0,-33.0),Position=const6.outline.Position+temp1(10,25),Color=ctx.theme.outline,Visible=metaRef},"outline");
+        const6.tab1=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(95,35),Position=const6.inline.Position+temp1(1,3),Color=ctx.theme.hidden,Visible=metaRef},'hidden');
+        const6.tab2=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(95,35),Position=const6.tab1.Position+temp1(96,0),Color=ctx.theme.hidden,Visible=metaRef},"hidden");
+        const6.tab3=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(96,35),Position=const6.tab2.Position+temp1(96,0),Color=ctx.theme.hidden,Visible=metaRef},'hidden');
+        const6.tab4=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(95,35),Position=const6.tab3.Position+temp1(97,0),Color=ctx.theme.hidden,Visible=metaRef},'hidden');
+        const6.tab5=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(95,35),Position=const6.tab4.Position+temp1(96,0),Color=ctx.theme.hidden,Visible=metaRef},'hidden');
+        const6.tabbackground=temp4(const6:gradient({ctx.theme.lightbackground,ctx.theme.background},14),{Visible=metaRef});
+        const6.inlightoutline=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(480,4),Position=const6.inline.Position+temp1(1,1),Color=ctx.theme.outline,Visible=metaRef},'outline');
+        const6.inlight=temp4(const6:gradient({ctx.theme.accent:Lerp(Color3.new(1,1,1),0.20),ctx.theme.accent,temp5(ctx.theme.accent,0.4)},3),{Size=temp1(480,3),Position=const6.inlightoutline.Position,Color=ctx.theme.accent,Visible=metaRef});
+        const6.sectionbg=const6:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(480,527),Position=const6.inlight.Position+temp1(0,38),Color=ctx.theme.background,Visible=metaRef},'background');
+        const6.sectionIndexes={};
+        const6.tabs={};
+        const6.keybinds={};
+        const6.UpdateTheme=temp3;
+        const6.GetValue=temp6;
+        const6.SetValue=f;
+        const6.CreateTab=temp13;
+        local const1=const6["tab"..tostring(const6.tabIndex)];
+        const1.Color=ctx.theme.background;
+        const1.Size=const1.Size+temp1(0,1);
+        const6.tabbackground.Position=const1.Position;
+        const6.tabbackground.Size=const1.Size;
+        const6.CreateKeyList=j;
+        temp2(ctx.menus,const6);
+        return const6;
+    end;
+    local function const3(ctx,const1)
+        local metaRef,const4=ctx.metaRef2,ctx.temp6;
+        local ctx,metaRef5=const1.metaRef2,const1.temp6;
+        return metaRef>=0 and metaRef<=ctx and const4>=0 and const4<=metaRef5;
+    end;
+    local function temp3(ctx,const1)
+        return const3(ctx-const1.Position,const1.Size);
+    end;
+    local function temp6(ctx)
+        local const1={};
+        for ctx,ctx in ctx.elements do
+            if ctx.type=="toggle"then
+                temp2(const1,ctx.buttonoutline);
+                temp2(const1,ctx.button);
+                temp2(const1,ctx.text);
+                if ctx.keybind then
+                    temp2(const1,ctx.keybind.buttonoutline);
+                    temp2(const1,ctx.keybind.button);
+                    temp2(const1,ctx.keybind.text);
+                end;
+                for metaRef=1,#ctx.colors do
+                    local const4=ctx.colors[metaRef];
+                    temp2(const1,const4.buttonoutline);
+                    temp2(const1,const4.buttonbackground);
+                    temp2(const1,const4.button);
+                end;elseif ctx.type=='slider'then
+                temp2(const1,ctx.buttonoutline);
+                temp2(const1,ctx.button);
+                temp2(const1,ctx.highlight);
+                temp2(const1,ctx.text);
+                temp2(const1,ctx.valuetext);elseif ctx.type=="dropdown"then
+                temp2(const1,ctx.buttonoutline);
+                temp2(const1,ctx.button);
+                temp2(const1,ctx.text);
+                temp2(const1,ctx.valuetext);
+                temp2(const1,ctx.droptext);elseif ctx.type=='button'then
+                temp2(const1,ctx.buttonoutline);
+                temp2(const1,ctx.button);
+                temp2(const1,ctx.text);elseif ctx.type=='textbox'then
+                temp2(const1,ctx.buttonoutline);
+                temp2(const1,ctx.button);
+                temp2(const1,ctx.text);
+                temp2(const1,ctx.valuetext);
+            end;
+        end;
+        return const1;
+    end;
+    local function f(ctx)
+        local const1={};
+        for ctx,ctx in ctx.mainSections do
+            if ctx.type=='playerlist'then
+                temp2(const1,ctx.outline);
+                temp2(const1,ctx.highlightoutline);
+                temp2(const1,ctx.highlight);
+                temp2(const1,ctx.buttons);
+                temp2(const1,ctx.buttonoutline);
+                temp2(const1,ctx.button);
+                temp2(const1,ctx.buttonbackground);
+                temp2(const1,ctx.text);
+                temp2(const1,ctx.background);
+                temp2(const1,ctx.playerBoxOutline);
+                temp2(const1,ctx.playerBoxBackground);
+                temp2(const1,ctx.playerPFPOutline);
+                temp2(const1,ctx.playerPFP);
+                temp2(const1,ctx.statusbuttonoutline);
+                temp2(const1,ctx.statusbutton);
+                temp2(const1,ctx.votekickbuttonoutline);
+                temp2(const1,ctx.votekickbutton);
+                temp2(const1,ctx.spectatebuttonoutline);
+                temp2(const1,ctx.spectatebutton);
+                temp2(const1,ctx.nametext);
+                temp2(const1,ctx.teamtext);
+                temp2(const1,ctx.statuslabeltext);
+                temp2(const1,ctx.playertext);
+                temp2(const1,ctx.playerstatustext);
+                temp2(const1,ctx.statustext);
+                temp2(const1,ctx.droptext);
+                temp2(const1,ctx.votekicktext);
+                temp2(const1,ctx.spectatetext);
+                temp2(const1,ctx.carrot);
+                temp2(const1,ctx.tinyv);
+                for ctx,ctx in ctx.playerdrawings do
+                    if ctx.sectionline then
+                        temp2(const1,ctx.sectionline);
+                    end;
+                    temp2(const1,ctx.teamline);
+                    temp2(const1,ctx.statusline);
+                    temp2(const1,ctx.name);
+                    temp2(const1,ctx.team);
+                    temp2(const1,ctx.status);
+                end;
+            else
+                temp2(const1,ctx.outline);
+                temp2(const1,ctx.highlightoutline);
+                temp2(const1,ctx.buttons);
+                temp2(const1,ctx.highlight);
+                temp2(const1,ctx.background);
+                for metaRef,const4 in ctx.sections do
+                    temp2(const1,const4.buttonoutline);
+                    temp2(const1,const4.buttonbackground);
+                    temp2(const1,const4.button);
+                    temp2(const1,const4.text);
+                    if metaRef==ctx.sectionIndex then
+                        for ctx,ctx in temp6(const4)do
+                            temp2(const1,ctx);
+                        end;
+                    end;
+                end;
+            end;
+        end;
+        return const1;
+    end;
+    local temp13,T,temp11,temp12,j,c,l,w;
+    local temp14=0.125;
+    local temp15=15;
+    local e=0;
+    local temp16="QWERTYUIOPASDFGHJKLZXCVBNM";
+    local temp17={Backquote='~',One='!',Two='@',Three="#",Four='$',Five="%",Six='^',Seven='&',Eight='*',Nine="(",Zero=')',Minus="_",Equals='+',LeftBracket='{',RightBracket=']',BackSlash='|',Semicolon=':',Quote="\"",Comma="<",Period='>',Slash="?"};
+    local temp18={Space=' ',QuotedDouble="\34",Hash='#',Dollar='$',Percent="%",Ampersand='&',Quote='\'',LeftParenthesis='(',RightParenthesis=")",Asterisk='*',Plus="+",Comma=',',Minus="-",Period='.',Slash='/',Zero="0",One='1',Two="2",Three='3',Four='4',Five="5",Six='6',Seven="7",Eight="8",Nine="9",Colon=':',Semicolon=";",LessThan="<",Equals='=',GreaterThan='>',Question='?',At="@",LeftBracket="[",BackSlash='\92',RightBracket=']',Caret="^",Underscore='_',Backquote="`",LeftCurly='{',Pipe="|",RightCurly="}",Tilde="~"};
+    table.insert(const7,const8.InputBegan:Connect(function(ctx)
+        if ctx.KeyCode~=Enum.KeyCode.Unknown then
+            local const1=ctx.KeyCode.Name;
+            if c then
+                local ctx=c.valuetext.Text;
+                if const1=='Backspace'or const1=="Delete"then
+                    ctx=string.sub(ctx,1,string.len(ctx)-1);elseif const1=="Return"or const1=='Escape'then
+                    c:SetValue(ctx);
+                    c=false;
+                    return;
+                else
+                    local metaRef=not const8:IsKeyDown(Enum.KeyCode.LeftShift)and not const8:IsKeyDown(Enum.KeyCode.RightShift);
+                    if string.find(temp16,const1)then
+                        if metaRef then
+                            const1=string.lower(const1);
+                        end;
+                        ctx=ctx..const1;elseif not metaRef and temp17[const1]then
+                        ctx=ctx..temp17[const1];elseif temp18[const1]then
+                        ctx=ctx..temp18[const1];
+                    end;
+                end;
+                c.valuetext.Text=ctx;
+                return;
+            end;
+            if l then
+                if const1=="Escape"then
+                    l:SetValue();
+                    l=false;
+                else
+                    l:SetValue(const1);
+                    l=false;
+                end;
+                return;
+            end;
+            for ctx,ctx in const6[2][const6[1]].menus do
+                for metaRef,metaRef in ctx.keybinds do
+                    if const1==metaRef[1]then
+                        metaRef[2].toggle:SetValue(not metaRef[2].toggle.value);
+                        if ctx.keys and ctx.keys.updateList then
+                            ctx.keys.updateList();
+                        end;
+                    end;
+                end;
+            end;
+            local const1=os.clock();
+            if ctx.KeyCode==Enum.KeyCode[const6[2][const6[1]].toggleKeybind]and const1-e>temp14*2 and not T and not temp11 and not temp12 and not w then
+                const6[2][const6[1]].open=not const6[2][const6[1]].open;
+                e=const1;
+                for ctx,ctx in const6[2][const6[1]].menus do
+                    local const1=(const6[2][const6[1]].open and 0 or 1);
+                    local metaRef=1/temp15;
+                    local const4=metaRef*(const6[2][const6[1]].open and 1 or-1.0);
+                    local metaRef5=metaRef*temp14;
+                    local metaRef={ctx.outline,ctx.background,ctx.outline2,ctx.highlightoutline,ctx.highlight,ctx.title,ctx.inline,ctx.tab1,ctx.tab2,ctx.tab3,ctx.tab4,ctx.tab5,ctx.inlightoutline,ctx.inlight,ctx.sectionbg,ctx.titlebackground,ctx.tabbackground};
+                    ctx.open=const6[2][const6[1]].open;
+                    if ctx.updateCache then
+                        ctx.updateCache();
+                    end;
+                    for ctx,ctx in f(ctx.tabs[ctx.tabIndex])do
+                        temp2(metaRef,ctx);
+                    end;
+                    for ctx,ctx in ctx.tabs do
+                        temp2(metaRef,ctx.title);
+                    end;
+                    task.spawn(function()
+                        if const6[2][const6[1]].open then
+                            for ctx,ctx in metaRef do
+                                ctx.Visible=true;
+                            end;
+                        end;
+                        for ctx=1,temp15 do
+                            const1=const1+const4;
+                            for ctx,ctx in metaRef do
+                                ctx.Transparency=const1;
+                            end;
+                            task.wait(metaRef5);
+                        end;
+                        if not const6[2][const6[1]].open then
+                            for ctx,ctx in metaRef do
+                                ctx.Visible=false;
+                            end;
+                        end;
                     end);
                 end;
             end;
-            var4(cell5,cell0);
-            if cell4 and var3[cell4]then
-                var2(var3[cell4],cell5);
-            end;
-            var2(var6,cell5);
-            if ctx.drawCache then
-                var2(ctx.drawCache,cell5);
-            end;
-            return cell5;
         end;
-        local function _(ctx,cell1,cell0)
-            local cell4=Vector2.zero;
-            local cell6=0;
-            local cell7={};
-            local cell8={};
-            local cell2={};
-            local cell2,cell3;
-            if#cell1==2 then
-                cell2,cell3=table.unpack(cell1);
-            end;
-            cell0=math.max(cell0,2);
-            local _=1/(cell0-1);
-            for cell0=1,cell0 do
-                local cell4=drawing.new(cell5[2][cell5[1]]);
-                cell4.Color=cell2 and cell2:Lerp(cell3,(cell0-1)*_)or cell1[cell0];
-                cell4.Filled=true;
-                cell8[cell0]=cell4.Color;
-                cell7[cell0]=cell4;
-                var2(var6,cell4);
-                var2(ctx.drawCache,cell4);
-            end;
-            return setmetatable({Remove=function(ctx)
-                for ctx=1,cell0 do
-                    cell7[ctx]:Remove();
-                end;
-            end,SetColor=function(ctx,ctx)
-                if type(ctx)=='table'then
-                    local cell1,cell4;
-                    if#ctx==2 then
-                        cell1,cell4=table.unpack(ctx);
-                    end;
-                    for cell0=1,cell0 do
-                        cell7[cell0].Color=cell1 and cell1:Lerp(cell4,(cell0-1)*_)or ctx[cell0];
-                    end;
-                else
-                    for cell1=1,cell0 do
-                        cell7[cell1].Color=ctx or cell8[cell1];
-                    end;
-                end;
-            end},{__index=function(ctx,ctx)
-                return cell7[1][ctx];
-            end,__newindex=function(ctx,ctx,cell1)
-                for cell5=1,cell0 do
-                    if ctx=="Size"then
-                        cell6=cell1.var6;
-                        local cell8=cell6/cell0;
-                        cell7[cell5][ctx]=var1(cell1.cell2,cell8);
-                        cell7[cell5].Position=var1(cell4.cell2,cell4.var6+(cell5-1)*cell8);elseif ctx=="Position"then
-                        cell4=cell1;
-                        cell7[cell5].Position=var1(cell1.cell2,cell1.var6+(cell5-1)*(cell6/cell0));elseif ctx~="Color"then
-                        cell7[cell5][ctx]=cell1;
-                    end;
-                end;
-            end});
-        end;
-        local function var3(ctx)
-        end;
-        local function var6(ctx,cell1,cell0)
-            cell1=ctx.sectionIndexes[cell1];
-            cell0=cell1 and cell1.flags[cell0];
-            return cell0 and cell0.value;
-        end;
-        local function f(ctx,cell1,cell0,cell4)
-            cell1=ctx.sectionIndexes[cell1];
-            cell0=cell1 and cell1.flags[cell0];
-            return cell0 and cell0:SetValue(cell4);
-        end;
-        local function var8(ctx,cell1)
-            ctx.value=cell1;
-            ctx.valuetext.Text=cell1;
-            if ctx.callback then
-                ctx.callback(cell1);
-            end;
-        end;
-        local function var9(ctx,cell1,cell0,cell4,cell7)
-            local cell7={};
-            local cell8=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
-            local cell3=ctx.background.Position+ctx.bgOffset;
-            ctx.flags[cell1]=cell7;
-            cell7.type='textbox';
-            cell7.value=cell0 or'jews';
-            cell7.callback=cell4;
-            cell7.SetValue=var8;
-            cell7.height=34;
-            cell7.buttonoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Position=cell3+var1(0,15),Size=var1(213,18),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},'outline');
-            cell7.button=var4(ctx.menu:gradient({cell6[2][cell6[1]].theme.lightbackground,cell6[2][cell6[1]].theme.background},6),{Position=cell7.buttonoutline.Position+var1(1,1),Size=var1(211,16),Color=cell6[2][cell6[1]].theme.background,Visible=cell8});
-            cell7.text=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.buttonoutline.Position+var1(2,-16.0),Size=14,Color=cell6[2][cell6[1]].theme.text,Text=cell1,Visible=cell8},"text");
-            cell7.valuetext=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.button.Position+var1(6,0),Size=14,Color=cell6[2][cell6[1]].theme.text,Text=cell7.value,Visible=cell8},'text');
-            ctx.bgOffset=ctx.bgOffset+var1(0,cell7.height);
-            var2(ctx.elements,cell7);
-            return cell7;
-        end;
-        local function var8(ctx,cell1,cell0,cell4)
-            local cell4={};
-            local cell7=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
-            local cell8=ctx.background.Position+ctx.bgOffset;
-            cell4.type='button';
-            cell4.callback=cell0;
-            cell4.height=23;
-            cell4.buttonoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Position=cell8+var1(0,3),Size=var1(213,18),Color=cell6[2][cell6[1]].theme.outline,Visible=cell7},"outline");
-            cell4.button=var4(ctx.menu:gradient({cell6[2][cell6[1]].theme.lightbackground,cell6[2][cell6[1]].theme.background},6),{Position=cell4.buttonoutline.Position+var1(1,1),Size=var1(211,16),Color=cell6[2][cell6[1]].theme.background,Visible=cell7});
-            cell4.text=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell4.button.Position+var1(106,0),Center=true,Size=14,Color=cell6[2][cell6[1]].theme.text,Text=cell1,Visible=cell7},"text");
-            ctx.bgOffset=ctx.bgOffset+var1(0,cell4.height);
-            var2(ctx.elements,cell4);
-            return cell4;
-        end;
-        local function var13(ctx,cell1)
-            ctx.value=cell1;
-            ctx.valuetext.Text=cell1;
-            if ctx.callback then
-                ctx.callback(cell1);
-            end;
-        end;
-        local function var10(ctx,cell1,cell0,cell4,cell7,cell8)
-            local cell8={};
-            local cell3=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
-            local _=ctx.background.Position+ctx.bgOffset;
-            ctx.flags[cell1]=cell8;
-            cell8.type="dropdown";
-            cell8.value=cell0 or'jews';
-            cell8.options=cell4 or{};
-            cell8.callback=cell7;
-            cell8.SetValue=var13;
-            cell8.height=34;
-            cell8.buttonoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Position=_+var1(0,15),Size=var1(213,18),Color=cell6[2][cell6[1]].theme.outline,Visible=cell3},"outline");
-            cell8.button=var4(ctx.menu:gradient({cell6[2][cell6[1]].theme.lightbackground,cell6[2][cell6[1]].theme.background},6),{Position=cell8.buttonoutline.Position+var1(1,1),Size=var1(211,16),Color=cell6[2][cell6[1]].theme.background,Visible=cell3});
-            cell8.text=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell8.buttonoutline.Position+var1(2,-16.0),Size=14,Color=cell6[2][cell6[1]].theme.text,Text=cell1,Visible=cell3},'text');
-            cell8.valuetext=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell8.button.Position+var1(6,0),Size=14,Color=cell6[2][cell6[1]].theme.text,Text=cell8.value,Visible=cell3},'text');
-            cell8.droptext=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell8.button.Position+var1(200,2),Size=14,Color=cell6[2][cell6[1]].theme.text,Text="-",Visible=cell3},'text');
-            ctx.bgOffset=ctx.bgOffset+var1(0,cell8.height);
-            var2(ctx.elements,cell8);
-            return cell8;
-        end;
-        local function var13(ctx,cell1)
-            ctx.valuetext.Text=tostring(cell1)..ctx.suffix;
-            local cell0=(cell1-ctx.min)/(ctx.max-ctx.min);
-            ctx.highlight.Size=Vector2.new(math.clamp(cell0*211,0,211),9);
-            ctx.highlight.Position=ctx.buttonoutline.Position+var1(1,1);
-            if ctx.callback and cell1~=ctx.value then
-                ctx.callback(cell1);
-            end;
-            ctx.value=cell1;
-        end;
-        local function T(ctx,cell1,cell0,cell4,cell7,cell8,cell3,_,var3)
-            local var3={};
-            local var6=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
-            local var7=ctx.background.Position+ctx.bgOffset;
-            ctx.flags[cell1]=var3;
-            var3.default=cell0 or 50;
-            var3.min=cell4 or 0;
-            var3.max=cell7 or 100;
-            var3.step=cell8 or 1;
-            var3.suffix=cell3 or"";
-            var3.type='slider';
-            var3.height=27;
-            var3.value=var3.default;
-            local cell4=(var3.default-var3.min)/(var3.max-var3.min);
-            var3.buttonoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Position=var7+var1(0,16),Size=var1(213,11),Color=cell6[2][cell6[1]].theme.outline,Visible=var6},'outline');
-            var3.button=var4(ctx.menu:gradient({cell6[2][cell6[1]].theme.lightbackground,cell6[2][cell6[1]].theme.background},3),{Position=var3.buttonoutline.Position+var1(1,1),Size=var1(211,9),Color=cell6[2][cell6[1]].theme.background,Visible=var6});
-            var3.highlight=var4(ctx.menu:gradient({cell6[2][cell6[1]].theme.accent,var5(cell6[2][cell6[1]].theme.accent,0.25)},3),{Position=var3.button.Position,Size=var1(math.clamp(cell4*211,0,211),9),Color=cell6[2][cell6[1]].theme.accent,Visible=var6});
-            var3.text=ctx.menu:draw((cell2[2][cell2[1]]),{Position=var3.buttonoutline.Position+var1(2,-15.0),Size=14,Color=cell6[2][cell6[1]].theme.text,Text=cell1,Visible=var6},"text");
-            var3.valuetext=ctx.menu:draw((cell2[2][cell2[1]]),{Position=var3.button.Position+var1(106,-3.0),Size=14,Center=true,Color=cell6[2][cell6[1]].theme.text,Text=tostring(cell0)..var3.suffix,Visible=var6},'text');
-            var3.callback=_;
-            var3.SetValue=var13;
-            ctx.bgOffset=ctx.bgOffset+var1(0,var3.height);
-            var2(ctx.elements,var3);
-            return var3;
-        end;
-        local function var13(ctx,cell1)
-            ctx.value=cell1;
-            ctx.button.Color=cell1;
-            ctx.buttonbackground.Color=var5(cell1,0.4);
-            if ctx.callback then
-                ctx.callback(cell1);
-            end;
-        end;
-        local function var11(ctx,cell1,cell0)
-            ctx.toggle:AddKeyBind(cell1,cell0);
-        end;
-        local function var12(ctx,cell1,cell0,cell4)
-            ctx=ctx.type~='toggle'and ctx.toggle or ctx;
-            local cell7={};
-            local cell8=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.sectionIndex==1;
-            if cell1 then
-                ctx.section.flags[cell1]=cell7;
-            end;
-            cell0=cell0 or cell6[2][cell6[1]].theme.accent;
-            cell7.name=cell1 or"Color";
-            cell7.callback=cell4;
-            cell7.toggle=ctx;
-            cell7.value=cell0;
-            cell7.AddColorPicker=var12;
-            cell7.buttonoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Position=ctx.buttonoutline.Position+var1(187-ctx.additions,1),Size=var1(26,12),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},'outline');
-            cell7.buttonbackground=ctx.menu:draw((cell5[2][cell5[1]]),{Position=cell7.buttonoutline.Position+var1(1,1),Size=var1(24,10),Color=var5(cell0,0.4),Visible=cell8},'accent');
-            cell7.button=ctx.menu:draw((cell5[2][cell5[1]]),{Position=cell7.buttonoutline.Position+var1(3,3),Size=var1(20,6),Color=cell0,Visible=cell8},"accent");
-            cell7.SetValue=var13;
-            cell7.AddKeyBind=var11;
-            ctx.additions=ctx.additions+33;
-            var2(ctx.colors,cell7);
-            return cell7;
-        end;
-        local function var13(ctx,cell1)
-            if cell1 and cell1~='None'then
-                ctx.text.Size=14;
-                ctx.text.Text=cell1;
-                task.spawn(function()
-                    while ctx.text.TextBounds.cell2>ctx.button.Size.cell2 do
-                        ctx.text.Size=ctx.text.Size-1;
-                        cell4.RenderStepped:Wait();
-                    end;
-                end);
-                if ctx.keyIndex then
-                    ctx.menu.keybinds[ctx.keyIndex][1]=cell1;
-                else
-                    ctx.keyIndex=#ctx.menu.keybinds+1;
-                    var2(ctx.menu.keybinds,ctx.keyIndex,{cell1,ctx});
-                end;
-            else
-                ctx.text.Size=14;
-                ctx.text.Text='None';
-                if ctx.keyIndex then
-                    ctx.menu.keybinds[ctx.keyIndex]=nil;
-                    ctx.keyIndex=nil;
+    end));
+    table.insert(const7,const8.InputChanged:Connect(function(ctx)
+        if ctx.UserInputType==Enum.UserInputType.MouseWheel then
+            for const1,const1 in temp10 do
+                if const1.playerBoxBackground.Visible and temp3(const8:GetMouseLocation(),const1.playerBoxBackground)then
+                    const1.scrollcount=math.max(math.min(const1.scrollcount+(ctx.Position.Z>0 and 1 or-1.0),0),-#const1.playerdata+9);
+                    const1.updatelist();
                 end;
             end;
-            if ctx.menu.UpdateKeyList then
-                ctx.menu.UpdateKeyList();
-            end;
         end;
-        local function var11(ctx,cell1,cell0)
-            if not ctx.keybind then
-                local cell4={};
-                local cell7=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.sectionIndex==1;
-                if cell0 then
-                    ctx.section.flags[cell0]=cell4;
-                end;
-                cell1=cell1~=""and cell1 or'None';
-                cell4.toggle=ctx;
-                cell4.value=cell1;
-                cell4.menu=ctx.menu;
-                cell4.AddColorPicker=var12;
-                cell4.buttonoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Position=ctx.buttonoutline.Position+var1(171-ctx.additions,0),Size=var1(42,14),Color=cell6[2][cell6[1]].theme.outline,Visible=cell7},"outline");
-                cell4.button=ctx.menu:draw((cell5[2][cell5[1]]),{Position=cell4.buttonoutline.Position+var1(1,1),Size=var1(40,12),Color=cell6[2][cell6[1]].theme.hidden,Visible=cell7},"hidden");
-                cell4.text=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell4.button.Position+var1(21,-2.0),Size=14,Color=cell6[2][cell6[1]].theme.text,Text=cell1,Center=true,Visible=cell7},"text");
-                cell4.SetValue=var13;
-                ctx.keybind=cell4;
-                ctx.additions=ctx.additions+49;
-                if cell1~="None"then
-                    cell4.keyIndex=#ctx.menu.keybinds+1;
-                    var2(ctx.menu.keybinds,cell4.keyIndex,{cell1,cell4});
-                end;
-                return cell4;
-            end;
-        end;
-        local function var13(ctx,cell1)
-            ctx.value=cell1;
-            ctx.button:SetColor(cell1 and{cell6[2][cell6[1]].theme.accent,var5(cell6[2][cell6[1]].theme.accent,0.25)}or{cell6[2][cell6[1]].theme.lightbackground,cell6[2][cell6[1]].theme.background});
-            if ctx.callback then
-                ctx.callback(cell1);
-            end;
-            if ctx.menu.keys and ctx.menu.keys.updateList then
-                ctx.menu.keys.updateList();
-            end;
-        end;
-        local function j(ctx,cell1,cell0,cell4,cell7)
-            local cell7={};
-            local cell8=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex and ctx.index==1;
-            local cell3=ctx.background.Position+ctx.bgOffset;
-            ctx.flags[cell1]=cell7;
-            cell7.type="toggle";
-            cell7.name=cell1;
-            cell7.colors={};
-            cell7.tab=ctx.tab;
-            cell7.menu=ctx.menu;
-            cell7.sectionIndex=ctx.index;
-            cell7.section=ctx;
-            cell7.height=15;
-            cell7.additions=0;
-            cell7.value=cell0==true;
-            cell7.buttonoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Position=cell3+var1(0,3),Size=var1(11,11),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},"outline");
-            cell7.button=var4(ctx.menu:gradient({cell6[2][cell6[1]].theme.accent,var5(cell6[2][cell6[1]].theme.accent,0.25)},3),{Position=cell7.buttonoutline.Position+var1(1,1),Size=var1(9,9),Color=cell0 and cell6[2][cell6[1]].theme.accent or cell6[2][cell6[1]].theme.background,Visible=cell8});
-            cell7.text=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.buttonoutline.Position+var1(16,-2.0),Size=14,Color=cell6[2][cell6[1]].theme.text,Text=cell1,Visible=cell8},"text");
-            cell7.AddKeyBind=var11;
-            cell7.AddColorPicker=var12;
-            cell7.callback=cell4;
-            cell7.SetValue=var13;
-            ctx.bgOffset=ctx.bgOffset+var1(0,cell7.height);
-            var2(ctx.elements,cell7);
-            cell7.button:SetColor(not cell0 and{cell6[2][cell6[1]].theme.lightbackground,cell6[2][cell6[1]].theme.background});
-            return cell7;
-        end;
-        local function var13(ctx,cell1)
-            local cell0={};
-            local cell4=ctx.menu.open and ctx.tab.tabIndex==ctx.menu.tabIndex;
-            local cell7=ctx.sections[#ctx.sections];
-            local cell8=cell7.button;
-            ctx.menu.sectionIndexes[cell1]=cell0;
-            cell0.background=cell7.background;
-            cell0.index=#ctx.sections+1;
-            cell0.buttonoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Position=cell8.Position+var1(cell8.Size.cell2+1,0),Color=cell6[2][cell6[1]].theme.outline,Visible=cell4},"outline");
-            cell0.button=ctx.menu:draw((cell5[2][cell5[1]]),{Position=cell0.buttonoutline.Position+var1(0,0),Color=cell6[2][cell6[1]].theme.hidden,Visible=cell4},"hidden");
-            cell0.text=ctx.menu:draw((cell2[2][cell2[1]]),{Size=14,Color=cell6[2][cell6[1]].theme.hiddenText,Center=true,Text=cell1,Visible=cell4},'text');
-            cell0.button.Size=var1(10+cell0.text.TextBounds.cell2,20);
-            cell0.buttonoutline.Size=var1(11+cell0.text.TextBounds.cell2,21);
-            cell0.text.Position=cell0.button.Position+var1(5+cell0.text.TextBounds.cell2*0.5,4);
-            cell0.text.ZIndex=3;
-            cell0.tab=ctx.tab;
-            cell0.menu=ctx.menu;
-            cell0.name=cell1;
-            cell0.elements={};
-            cell0.flags={};
-            cell0.AddToggle=j;
-            cell0.AddSlider=T;
-            cell0.AddDropdown=var10;
-            cell0.AddButton=var8;
-            cell0.AddTextBox=var9;
-            cell0.bgOffset=var1(8,4);
-            var2(ctx.sections,cell0);
-            return cell0;
-        end;
-        local function var11(ctx,cell1,cell0,cell4)
-            local cell7={};
-            local cell8=ctx.menu.open and ctx.tabIndex==ctx.menu.tabIndex;
-            local cell3=cell0 and'right'or"left";
-            ctx.menu.sectionIndexes[cell1]=cell7;
-            cell4=cell4=="half"and 257 or cell4=="whole"and 518 or cell4=='third'and 170 or cell4;
-            cell7.outline=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(231,cell4),Position=ctx.menu.sectionbg.Position+var1(7+(cell0 and 235 or 0),3+ctx[cell3]),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},'outline');
-            cell7.highlightoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(229,4),Position=cell7.outline.Position+var1(1,1),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},'outline');
-            cell7.highlight=var4(ctx.menu:gradient({cell6[2][cell6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),cell6[2][cell6[1]].theme.accent,var5(cell6[2][cell6[1]].theme.accent,0.4)},3),{Size=var1(229,3),Position=cell7.highlightoutline.Position,Color=cell6[2][cell6[1]].theme.accent,Visible=cell8});
-            cell7.buttons=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(229,20),Position=cell7.highlightoutline.Position+var1(0,4),Color=cell6[2][cell6[1]].theme.hidden,Visible=cell8},"hidden");
-            cell7.buttonoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Position=cell7.highlightoutline.Position+var1(0,4),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},'outline');
-            cell7.button=ctx.menu:draw((cell5[2][cell5[1]]),{Position=cell7.highlightoutline.Position+var1(0,4),Color=cell6[2][cell6[1]].theme.background,Visible=cell8},"background");
-            cell7.buttonbackground=var4(ctx.menu:gradient({cell6[2][cell6[1]].theme.lightbackground,cell6[2][cell6[1]].theme.background},8),{Position=cell7.highlightoutline.Position+var1(0,4),Color=cell6[2][cell6[1]].theme.background,Visible=cell8});
-            cell7.text=ctx.menu:draw((cell2[2][cell2[1]]),{Size=14,Color=cell6[2][cell6[1]].theme.text,Center=true,Text=cell1,Visible=cell8},'text');
-            cell7.button.Size=var1(10+cell7.text.TextBounds.cell2,21);
-            cell7.buttonbackground.Size=cell7.button.Size;
-            cell7.buttonbackground.ZIndex=2;
-            cell7.buttonoutline.Size=var1(11+cell7.text.TextBounds.cell2,21);
-            cell7.text.Position=cell7.buttons.Position+var1(5+cell7.text.TextBounds.cell2*0.5,4);
-            cell7.text.ZIndex=3;
-            cell7.background=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(229,cell4-27),Position=cell7.outline.Position+var1(1,26),Color=cell6[2][cell6[1]].theme.background,Visible=cell8},"background");
-            cell7.menu=ctx.menu;
-            cell7.tab=ctx;
-            cell7.name=cell1;
-            cell7.sections={cell7};
-            cell7.sectionIndex=1;
-            cell7.index=1;
-            cell7.AddSection=var13;
-            cell7.elements={};
-            cell7.flags={};
-            cell7.AddToggle=j;
-            cell7.AddSlider=T;
-            cell7.AddDropdown=var10;
-            cell7.AddButton=var8;
-            cell7.AddTextBox=var9;
-            cell7.bgOffset=var1(8,4);
-            ctx[cell3]=ctx[cell3]+cell4+4;
-            var2(ctx.mainSections,cell7);
-            return cell7;
-        end;
-        local var8=game:GetService("Players");
-        local var9=var8.LocalPlayer;
-        local function var13(ctx)
-            local cell1=ctx.playerdata;
-            local cell4=ctx.playerstatus;
-            local cell5=ctx.playerdrawings;
-            local function cell8()
-                for ctx,ctx in cell5 do
-                    ctx.name.Text="";
-                    ctx.team.Text="";
-                    ctx.status.Text='';
-                end;
-                local cell0=math.max(#cell1-9,0);
-                local cell7=math.min(ctx.scrollcount,cell0);
-                ctx.scrollcount=cell7;
-                for ctx=1,9 do
-                    local cell0=cell1[ctx-cell7];
-                    if cell0 then
-                        local cell1=cell0==var9;
-                        local cell7=cell0.Team~=nil;
-                        local cell8=cell5[ctx];
-                        cell8.name.Text=cell0.Name;
-                        cell8.team.Text=cell7 and cell0.Team.Name or'None';
-                        cell8.team.Color=cell7 and cell0.TeamColor.Color or cell6[2][cell6[1]].theme.text;
-                        cell8.status.Text=cell1 and"Local Player"or cell4[cell0]or"None";
-                        cell8.status.Color=cell1 and Color3.new(0.407843,0,0.87451)or cell6[2][cell6[1]].theme.text;
-                    end;
-                end;
-            end;
-            local function cell5(ctx,cell0)
-                for cell4=1,#cell1 do
-                    if cell1[cell4].Team==cell0 then
-                        var2(cell1,cell4,ctx);
-                        break;
-                    end;
-                end;
-            end;
-            local function cell6(ctx)
-                ctx:GetPropertyChangedSignal("Team",function(cell0)
-                    table.remove(cell1,table.find(cell1,ctx));
-                    cell5(ctx,cell0);
-                end);
-            end;
-            local cell2={};
-            for ctx,ctx in var8:GetPlayers()do
-                local cell1=ctx.Team or"Nil";
-                if not cell2[cell1]then
-                    cell2[cell1]={};
-                end;
-                var2(cell2[cell1],ctx);
-            end;
-            for ctx,ctx in cell2 do
-                for ctx,ctx in ctx do
-                    var2(cell1,ctx);
-                    cell6(ctx);
-                end;
-            end;
-            cell8();
-            table.insert(cell7,var8.PlayerAdded:Connect(function(ctx)
-                if ctx.Team then
-                    cell5(ctx,ctx.Team);
-                end;
-                cell6(ctx);
-                cell8();
-            end));
-            table.insert(cell7,var8.PlayerRemoving:Connect(function(cell5)
-                table.remove(cell1,table.find(cell1,cell5));
-                if table.find(cell4,cell5)then
-                    cell4[cell5]=nil;
-                end;
-                if ctx.selected==cell5 then
-                    ctx.playerPFP.Data=cell0;
-                    ctx.playertext.Text='No Player Selected';
-                    ctx.selected=nil;
-                end;
-                cell8();
-            end));
-            return cell8;
-        end;
-        local var10={};
-        local function T(ctx,cell1,cell4)
-            local cell7={playerdata={},listdata={},playerstatus={},scrollcount=0};
-            local cell8=ctx.menu.open and ctx.tabIndex==ctx.menu.tabIndex;
-            local cell3=344;
-            cell7.type="playerlist";
-            cell7.statuslist=cell1;
-            cell7.status=cell4.status;
-            cell7.votekick=cell4.votekick;
-            cell7.spectate=cell4.spectate;
-            cell7.outline=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(466.0,cell3),Position=ctx.menu.sectionbg.Position+var1(7,3),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},'outline');
-            cell7.highlightoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(464.0,4),Position=cell7.outline.Position+var1(1,1),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},'outline');
-            cell7.highlight=var4(ctx.menu:gradient({cell6[2][cell6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),cell6[2][cell6[1]].theme.accent,var5(cell6[2][cell6[1]].theme.accent,0.4)},3),{Size=var1(464.0,3),Position=cell7.highlightoutline.Position,Color=cell6[2][cell6[1]].theme.accent,Visible=cell8});
-            cell7.buttons=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(464.0,20),Position=cell7.highlightoutline.Position+var1(0,4),Color=cell6[2][cell6[1]].theme.hidden,Visible=cell8},"hidden");
-            cell7.buttonoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Position=cell7.highlightoutline.Position+var1(0,4),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},"outline");
-            cell7.button=ctx.menu:draw((cell5[2][cell5[1]]),{Position=cell7.highlightoutline.Position+var1(0,4),Color=cell6[2][cell6[1]].theme.background,Visible=cell8},"background");
-            cell7.buttonbackground=var4(ctx.menu:gradient({cell6[2][cell6[1]].theme.lightbackground,cell6[2][cell6[1]].theme.background},8),{Position=cell7.highlightoutline.Position+var1(0,4),Color=cell6[2][cell6[1]].theme.background,Visible=cell8});
-            cell7.text=ctx.menu:draw((cell2[2][cell2[1]]),{Size=14,Color=cell6[2][cell6[1]].theme.text,Center=true,Text='Player List',Visible=cell8},'text');
-            cell7.button.Size=var1(10+cell7.text.TextBounds.cell2,21);
-            cell7.buttonbackground.Size=cell7.button.Size;
-            cell7.buttonbackground.ZIndex=2;
-            cell7.buttonoutline.Size=var1(11+cell7.text.TextBounds.cell2,21);
-            cell7.text.Position=cell7.buttons.Position+var1(5+cell7.text.TextBounds.cell2*0.5,4);
-            cell7.text.ZIndex=3;
-            cell7.background=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(464.0,cell3-27),Position=cell7.outline.Position+var1(1,26),Color=cell6[2][cell6[1]].theme.background,Visible=cell8},"background");
-            cell7.playerBoxOutline=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(448.0,210),Position=cell7.outline.Position+var1(9,44.0),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},"outline");
-            cell7.playerBoxBackground=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(446.0,208),Position=cell7.outline.Position+var1(10,45.0),Color=cell6[2][cell6[1]].theme.background,Visible=cell8},'background');
-            cell7.playerPFPOutline=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(74,74),Position=cell7.outline.Position+var1(9,262.0),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},"outline");
-            cell7.playerPFP=ctx.menu:draw("Image",{Size=var1(72,72),Position=cell7.outline.Position+var1(10,263.0),Data=cell0,Visible=cell8},"outline");
-            cell7.statusbuttonoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(149,20),Position=cell7.outline.Position+var1(308,276.0),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},'outline');
-            cell7.statusbutton=var4(ctx.menu:gradient({cell6[2][cell6[1]].theme.lightbackground,cell6[2][cell6[1]].theme.background},6),{Size=var1(147,18),Position=cell7.outline.Position+var1(309,277.0),Visible=cell8});
-            cell7.votekickbuttonoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(69,20),Position=cell7.outline.Position+var1(308,307.0),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},"outline");
-            cell7.votekickbutton=var4(ctx.menu:gradient({cell6[2][cell6[1]].theme.lightbackground,cell6[2][cell6[1]].theme.background},6),{Size=var1(67,18),Position=cell7.outline.Position+var1(309,308.0),Visible=cell8});
-            cell7.spectatebuttonoutline=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(69,20),Position=cell7.outline.Position+var1(388.0,307.0),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},"outline");
-            cell7.spectatebutton=var4(ctx.menu:gradient({cell6[2][cell6[1]].theme.lightbackground,cell6[2][cell6[1]].theme.background},6),{Size=var1(67,18),Position=cell7.outline.Position+var1(389.0,308.0),Visible=cell8});
-            cell7.nametext=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.playerBoxOutline.Position+var1(4,-17.0),Size=14,Color=cell6[2][cell6[1]].theme.text,Text="Name",Visible=cell8},'text');
-            cell7.teamtext=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.playerBoxOutline.Position+var1(152.0,-17.0),Size=14,Color=cell6[2][cell6[1]].theme.text,Text='Team',Visible=cell8},"text");
-            cell7.statuslabeltext=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.playerBoxOutline.Position+var1(302.0,-17.0),Size=14,Color=cell6[2][cell6[1]].theme.text,Text="Status",Visible=cell8},'text');
-            cell7.playertext=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.playerPFP.Position+var1(78,-2.0),Size=14,Color=cell6[2][cell6[1]].theme.text,Text='No Player Selected',Visible=cell8},"text");
-            cell7.playerstatustext=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.statusbuttonoutline.Position+var1(-1.0,-17.0),Size=14,Color=cell6[2][cell6[1]].theme.text,Text='Player Status',Visible=cell8},'text');
-            cell7.statustext=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.playerstatustext.Position+var1(6,19),Size=14,Color=cell6[2][cell6[1]].theme.text,Text="None",Visible=cell8},'text');
-            cell7.droptext=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.playerstatustext.Position+var1(137,20),Size=14,Color=cell6[2][cell6[1]].theme.text,Text='-',Visible=cell8},"text");
-            cell7.votekicktext=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.votekickbutton.Position+var1(33,1),Size=14,Center=true,Color=cell6[2][cell6[1]].theme.text,Text="Votekick",Visible=cell8},'text');
-            cell7.spectatetext=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.spectatebutton.Position+var1(33,1),Size=14,Center=true,Color=cell6[2][cell6[1]].theme.text,Text="Spectate",Visible=cell8},"text");
-            cell7.carrot=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.playerBoxBackground.Position+var1(437,-1.0),Size=14,Outline=false,Color=cell6[2][cell6[1]].theme.accent,Text='^',Visible=cell8},"accent");
-            cell7.tinyv=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.playerBoxBackground.Position+var1(437,195),Size=11,Outline=false,Color=cell6[2][cell6[1]].theme.accent,Text="v",Visible=cell8},"accent");
-            cell7.playerdrawings={};
-            for cell1=1,9 do
-                local cell0={};
-                if cell1~=9 then
-                    cell0.sectionline=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(438,1),Position=cell7.playerBoxBackground.Position+var1(4,23*cell1),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},'outline');
-                end;
-                cell0.teamline=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(1,cell1~=9 and 16 or 17),Position=cell7.playerBoxBackground.Position+var1(148,23*(cell1-1)+4),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},'outline');
-                cell0.statusline=ctx.menu:draw((cell5[2][cell5[1]]),{Size=var1(1,cell1~=9 and 16 or 17),Position=cell7.playerBoxBackground.Position+var1(298,23*(cell1-1)+4),Color=cell6[2][cell6[1]].theme.outline,Visible=cell8},"outline");
-                cell0.name=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.playerBoxBackground.Position+var1(4,23*(cell1-1)+5),Size=14,Color=cell6[2][cell6[1]].theme.text,Text='',Visible=cell8},'text');
-                cell0.team=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.playerBoxBackground.Position+var1(152,23*(cell1-1)+5),Size=14,Color=cell6[2][cell6[1]].theme.text,Text="",Visible=cell8},'text');
-                cell0.status=ctx.menu:draw((cell2[2][cell2[1]]),{Position=cell7.playerBoxBackground.Position+var1(302,23*(cell1-1)+5),Size=14,Color=cell6[2][cell6[1]].theme.text,Text="",Visible=cell8},"text");
-                cell7.playerdrawings[cell1]=cell0;
-            end;
-            ctx.left=ctx.left+cell3+4;
-            ctx.right=ctx.right+cell3+4;
-            cell7.updatelist=var13(cell7);
-            var2(ctx.mainSections,cell7);
-            var2(var10,cell7);
-            return cell7;
-        end;
-        local function var13(ctx,cell1)
-            local cell0={};
-            cell0.tabIndex=#ctx.tabs+1;
-            cell0.button=ctx["tab"..tostring(cell0.tabIndex)];
-            cell0.title=ctx:draw((cell2[2][cell2[1]]),{Size=15,Position=cell0.button.Position+var1(48,11),Color=cell6[2][cell6[1]].theme[cell0.tabIndex==ctx.tabIndex and"text"or"hiddenText"],Text=cell1,Center=true,Visible=ctx.open},"text");
-            cell0.CreateSection=var11;
-            cell0.CreatePlayerList=T;
-            cell0.menu=ctx;
-            cell0.left=0;
-            cell0.right=0;
-            cell0.mainSections={};
-            var2(ctx.tabs,cell0);
-            return cell0;
-        end;
-        local function T(ctx)
-            for ctx,ctx in ctx.keys.drawCache do
-                pcall(function()
-                    ctx:Remove();
-                end);
-            end;
-            ctx.keys=nil;
-            ctx.DestroyKeyList=nil;
-            ctx.UpdateKeyList=nil;
-        end;
-        local var11=Color3.new(1,1,1);
-        local var12=Color3.new(0.65,0.65,0.65);
-        local function j(ctx,cell1)
-            local cell0={};
-            cell0.include=cell1;
-            cell0.drawCache={};
-            cell0.draw=var7;
-            cell0.gradient=_;
-            cell0.outline=cell0:draw((cell5[2][cell5[1]]),{Color=cell6[2][cell6[1]].theme.outline,Visible=true},"outline");
-            cell0.background=cell0:draw((cell5[2][cell5[1]]),{Color=cell6[2][cell6[1]].theme.background,Visible=true},'background');
-            cell0.titlebackground=var4(cell0:gradient({cell6[2][cell6[1]].theme.lightbackground,cell6[2][cell6[1]].theme.background},7),{Color=cell6[2][cell6[1]].theme.accent,Visible=true});
-            cell0.highlightoutline=cell0:draw((cell5[2][cell5[1]]),{Color=cell6[2][cell6[1]].theme.outline,Visible=true},"outline");
-            cell0.highlight=var4(cell0:gradient({cell6[2][cell6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),cell6[2][cell6[1]].theme.accent,var5(cell6[2][cell6[1]].theme.accent,0.4)},3),{Color=cell6[2][cell6[1]].theme.accent,Visible=true});
-            cell0.title=cell0:draw((cell2[2][cell2[1]]),{Size=16,Color=cell6[2][cell6[1]].theme.text,Text="Keybinds",Visible=true},'text');
-            local function cell1()
-                if cell0.keybinds then
-                    for ctx,ctx in cell0.keybinds do
-                        ctx[1]:Remove();
-                    end;
-                end;
-                local cell1={};
-                for ctx,ctx in ctx.keybinds do
-                    local cell4,cell5=table.unpack(ctx);
-                    local ctx=cell5.toggle.section.text.Text..": "..cell5.toggle.text.Text;
-                    if cell0.include then
-                        ctx=ctx..' [ '..cell4.." ]";
-                    end;
-                    var2(cell1,{cell0:draw((cell2[2][cell2[1]]),{Size=16,Color=cell6[2][cell6[1]].theme.text,Text=ctx,Visible=true},"text"),cell5});
-                end;
-                cell0.keybinds=cell1;
-            end;
-            local function cell5()
-                local ctx=#cell0.keybinds;
-                local cell1=23+16*ctx;
-                local cell4=150;
-                for ctx,ctx in cell0.keybinds do
-                    local cell1,cell0=table.unpack(ctx);
-                    local ctx=cell1.TextBounds.cell2+4;
-                    if ctx>cell4 then
-                        cell4=ctx;
-                    end;
-                end;
-                local cell5=var1(cell4,cell1);
-                cell0.outline.Position=var1(9,workspace.CurrentCamera.ViewportSize.var6*0.5-cell1*0.5-1);
-                cell0.outline.Size=cell5+var1(2,2);
-                cell0.background.Position=cell0.outline.Position+var1(1,1);
-                cell0.background.Size=cell5;
-                cell0.titlebackground.Position=cell0.background.Position+var1(0,5);
-                cell0.titlebackground.Size=var1(cell4,14);
-                cell0.highlightoutline.Position=cell0.outline.Position;
-                cell0.highlightoutline.Size=var1(cell4+2,5);
-                cell0.highlight.Position=cell0.background.Position;
-                cell0.highlight.Size=var1(cell4,3);
-                cell0.title.Position=cell0.background.Position+var1(2,3);
-                for ctx=1,ctx do
-                    local cell1,cell4=table.unpack(cell0.keybinds[ctx]);
-                    cell1.Color=cell4.toggle.value and var11 or var12;
-                    cell1.Position=cell0.title.Position+var1(0,ctx*16+1);
-                end;
-            end;
-            local function cell6()
-                cell1();
-                cell4.RenderStepped:Wait();
-                cell5();
-            end;
-            cell0.updateKeybinds=cell1;
-            cell0.updateList=cell5;
-            ctx.keys=cell0;
-            ctx.DestroyKeyList=T;
-            ctx.UpdateKeyList=cell6;
-            cell6();
-        end;
-        cell6[2][cell6[1]].CreateMenu=function(ctx,cell1,cell0,cell4)
-            if cell0==nil then
-                cell0=true;
-            end;
-            local cell6={};
-            cell6.drawCache={};
-            cell6.draw=var7;
-            cell6.gradient=_;
-            local cell7=var1(500,600);
-            cell6.open=cell0;
-            ctx.open=cell0;
-            cell6.tabIndex=cell4 and math.clamp(cell4,1,5)or 1;
-            cell6.outline=cell6:draw((cell5[2][cell5[1]]),{Size=cell7+var1(2,2),Position=cell3-cell7*0.5-var1(1,1),Color=ctx.theme.outline,Visible=cell0},'outline');
-            cell6.background=cell6:draw((cell5[2][cell5[1]]),{Size=cell7,Position=cell3-cell7*0.5,Color=ctx.theme.background,Visible=cell0},"background");
-            cell6.outline2=cell6:draw((cell5[2][cell5[1]]),{Size=var1(502,4),Position=cell6.outline.Position,Color=ctx.theme.outline,Visible=cell0},'outline');
-            cell6.highlightoutline=cell6:draw((cell5[2][cell5[1]]),{Size=var1(500,4),Position=cell6.background.Position,Color=ctx.theme.outline,Visible=cell0},'outline');
-            cell6.highlight=var4(cell6:gradient({ctx.theme.accent:Lerp(Color3.new(1,1,1),0.1),ctx.theme.accent,var5(ctx.theme.accent,0.4)},3),{Size=var1(500,3),Position=cell6.background.Position,Color=ctx.theme.accent,Visible=cell0});
-            cell6.titlebackground=var4(cell6:gradient({ctx.theme.lightbackground,ctx.theme.background},7),{Size=var1(500,21),Position=cell6.background.Position+var1(0,4),Color=ctx.theme.accent,Visible=cell0});
-            cell6.title=cell6:draw((cell2[2][cell2[1]]),{Size=16,Position=cell6.background.Position+var1(5,5),Color=ctx.theme.text,Text=cell1,Visible=cell0},"text");
-            cell6.inline=cell6:draw((cell5[2][cell5[1]]),{Size=cell7+var1(-18.0,-33.0),Position=cell6.outline.Position+var1(10,25),Color=ctx.theme.outline,Visible=cell0},"outline");
-            cell6.tab1=cell6:draw((cell5[2][cell5[1]]),{Size=var1(95,35),Position=cell6.inline.Position+var1(1,3),Color=ctx.theme.hidden,Visible=cell0},'hidden');
-            cell6.tab2=cell6:draw((cell5[2][cell5[1]]),{Size=var1(95,35),Position=cell6.tab1.Position+var1(96,0),Color=ctx.theme.hidden,Visible=cell0},"hidden");
-            cell6.tab3=cell6:draw((cell5[2][cell5[1]]),{Size=var1(96,35),Position=cell6.tab2.Position+var1(96,0),Color=ctx.theme.hidden,Visible=cell0},'hidden');
-            cell6.tab4=cell6:draw((cell5[2][cell5[1]]),{Size=var1(95,35),Position=cell6.tab3.Position+var1(97,0),Color=ctx.theme.hidden,Visible=cell0},'hidden');
-            cell6.tab5=cell6:draw((cell5[2][cell5[1]]),{Size=var1(95,35),Position=cell6.tab4.Position+var1(96,0),Color=ctx.theme.hidden,Visible=cell0},'hidden');
-            cell6.tabbackground=var4(cell6:gradient({ctx.theme.lightbackground,ctx.theme.background},14),{Visible=cell0});
-            cell6.inlightoutline=cell6:draw((cell5[2][cell5[1]]),{Size=var1(480,4),Position=cell6.inline.Position+var1(1,1),Color=ctx.theme.outline,Visible=cell0},'outline');
-            cell6.inlight=var4(cell6:gradient({ctx.theme.accent:Lerp(Color3.new(1,1,1),0.20),ctx.theme.accent,var5(ctx.theme.accent,0.4)},3),{Size=var1(480,3),Position=cell6.inlightoutline.Position,Color=ctx.theme.accent,Visible=cell0});
-            cell6.sectionbg=cell6:draw((cell5[2][cell5[1]]),{Size=var1(480,527),Position=cell6.inlight.Position+var1(0,38),Color=ctx.theme.background,Visible=cell0},'background');
-            cell6.sectionIndexes={};
-            cell6.tabs={};
-            cell6.keybinds={};
-            cell6.UpdateTheme=var3;
-            cell6.GetValue=var6;
-            cell6.SetValue=f;
-            cell6.CreateTab=var13;
-            local cell1=cell6["tab"..tostring(cell6.tabIndex)];
-            cell1.Color=ctx.theme.background;
-            cell1.Size=cell1.Size+var1(0,1);
-            cell6.tabbackground.Position=cell1.Position;
-            cell6.tabbackground.Size=cell1.Size;
-            cell6.CreateKeyList=j;
-            var2(ctx.menus,cell6);
-            return cell6;
-        end;
-        local function cell3(ctx,cell1)
-            local cell0,cell4=ctx.cell2,ctx.var6;
-            local ctx,cell5=cell1.cell2,cell1.var6;
-            return cell0>=0 and cell0<=ctx and cell4>=0 and cell4<=cell5;
-        end;
-        local function var3(ctx,cell1)
-            return cell3(ctx-cell1.Position,cell1.Size);
-        end;
-        local function var6(ctx)
-            local cell1={};
-            for ctx,ctx in ctx.elements do
-                if ctx.type=="toggle"then
-                    var2(cell1,ctx.buttonoutline);
-                    var2(cell1,ctx.button);
-                    var2(cell1,ctx.text);
-                    if ctx.keybind then
-                        var2(cell1,ctx.keybind.buttonoutline);
-                        var2(cell1,ctx.keybind.button);
-                        var2(cell1,ctx.keybind.text);
-                    end;
-                    for cell0=1,#ctx.colors do
-                        local cell4=ctx.colors[cell0];
-                        var2(cell1,cell4.buttonoutline);
-                        var2(cell1,cell4.buttonbackground);
-                        var2(cell1,cell4.button);
-                    end;elseif ctx.type=='slider'then
-                    var2(cell1,ctx.buttonoutline);
-                    var2(cell1,ctx.button);
-                    var2(cell1,ctx.highlight);
-                    var2(cell1,ctx.text);
-                    var2(cell1,ctx.valuetext);elseif ctx.type=="dropdown"then
-                    var2(cell1,ctx.buttonoutline);
-                    var2(cell1,ctx.button);
-                    var2(cell1,ctx.text);
-                    var2(cell1,ctx.valuetext);
-                    var2(cell1,ctx.droptext);elseif ctx.type=='button'then
-                    var2(cell1,ctx.buttonoutline);
-                    var2(cell1,ctx.button);
-                    var2(cell1,ctx.text);elseif ctx.type=='textbox'then
-                    var2(cell1,ctx.buttonoutline);
-                    var2(cell1,ctx.button);
-                    var2(cell1,ctx.text);
-                    var2(cell1,ctx.valuetext);
-                end;
-            end;
-            return cell1;
-        end;
-        local function f(ctx)
-            local cell1={};
-            for ctx,ctx in ctx.mainSections do
-                if ctx.type=='playerlist'then
-                    var2(cell1,ctx.outline);
-                    var2(cell1,ctx.highlightoutline);
-                    var2(cell1,ctx.highlight);
-                    var2(cell1,ctx.buttons);
-                    var2(cell1,ctx.buttonoutline);
-                    var2(cell1,ctx.button);
-                    var2(cell1,ctx.buttonbackground);
-                    var2(cell1,ctx.text);
-                    var2(cell1,ctx.background);
-                    var2(cell1,ctx.playerBoxOutline);
-                    var2(cell1,ctx.playerBoxBackground);
-                    var2(cell1,ctx.playerPFPOutline);
-                    var2(cell1,ctx.playerPFP);
-                    var2(cell1,ctx.statusbuttonoutline);
-                    var2(cell1,ctx.statusbutton);
-                    var2(cell1,ctx.votekickbuttonoutline);
-                    var2(cell1,ctx.votekickbutton);
-                    var2(cell1,ctx.spectatebuttonoutline);
-                    var2(cell1,ctx.spectatebutton);
-                    var2(cell1,ctx.nametext);
-                    var2(cell1,ctx.teamtext);
-                    var2(cell1,ctx.statuslabeltext);
-                    var2(cell1,ctx.playertext);
-                    var2(cell1,ctx.playerstatustext);
-                    var2(cell1,ctx.statustext);
-                    var2(cell1,ctx.droptext);
-                    var2(cell1,ctx.votekicktext);
-                    var2(cell1,ctx.spectatetext);
-                    var2(cell1,ctx.carrot);
-                    var2(cell1,ctx.tinyv);
-                    for ctx,ctx in ctx.playerdrawings do
-                        if ctx.sectionline then
-                            var2(cell1,ctx.sectionline);
-                        end;
-                        var2(cell1,ctx.teamline);
-                        var2(cell1,ctx.statusline);
-                        var2(cell1,ctx.name);
-                        var2(cell1,ctx.team);
-                        var2(cell1,ctx.status);
-                    end;
-                else
-                    var2(cell1,ctx.outline);
-                    var2(cell1,ctx.highlightoutline);
-                    var2(cell1,ctx.buttons);
-                    var2(cell1,ctx.highlight);
-                    var2(cell1,ctx.background);
-                    for cell0,cell4 in ctx.sections do
-                        var2(cell1,cell4.buttonoutline);
-                        var2(cell1,cell4.buttonbackground);
-                        var2(cell1,cell4.button);
-                        var2(cell1,cell4.text);
-                        if cell0==ctx.sectionIndex then
-                            for ctx,ctx in var6(cell4)do
-                                var2(cell1,ctx);
-                            end;
-                        end;
-                    end;
-                end;
-            end;
-            return cell1;
-        end;
-        local var13,T,var11,var12,j,c,l,w;
-        local var14=0.125;
-        local var15=15;
-        local e=0;
-        local var16="QWERTYUIOPASDFGHJKLZXCVBNM";
-        local var17={Backquote='~',One='!',Two='@',Three="#",Four='$',Five="%",Six='^',Seven='&',Eight='*',Nine="(",Zero=')',Minus="_",Equals='+',LeftBracket='{',RightBracket=']',BackSlash='|',Semicolon=':',Quote="\"",Comma="<",Period='>',Slash="?"};
-        local var18={Space=' ',QuotedDouble="\34",Hash='#',Dollar='$',Percent="%",Ampersand='&',Quote='\'',LeftParenthesis='(',RightParenthesis=")",Asterisk='*',Plus="+",Comma=',',Minus="-",Period='.',Slash='/',Zero="0",One='1',Two="2",Three='3',Four='4',Five="5",Six='6',Seven="7",Eight="8",Nine="9",Colon=':',Semicolon=";",LessThan="<",Equals='=',GreaterThan='>',Question='?',At="@",LeftBracket="[",BackSlash='\92',RightBracket=']',Caret="^",Underscore='_',Backquote="`",LeftCurly='{',Pipe="|",RightCurly="}",Tilde="~"};
-        table.insert(cell7,cell8.InputBegan:Connect(function(ctx)
-            if ctx.KeyCode~=Enum.KeyCode.Unknown then
-                local cell1=ctx.KeyCode.Name;
-                if c then
-                    local ctx=c.valuetext.Text;
-                    if cell1=='Backspace'or cell1=="Delete"then
-                        ctx=string.sub(ctx,1,string.len(ctx)-1);elseif cell1=="Return"or cell1=='Escape'then
-                        c:SetValue(ctx);
-                        c=false;
-                        return;
-                    else
-                        local cell0=not cell8:IsKeyDown(Enum.KeyCode.LeftShift)and not cell8:IsKeyDown(Enum.KeyCode.RightShift);
-                        if string.find(var16,cell1)then
-                            if cell0 then
-                                cell1=string.lower(cell1);
-                            end;
-                            ctx=ctx..cell1;elseif not cell0 and var17[cell1]then
-                            ctx=ctx..var17[cell1];elseif var18[cell1]then
-                            ctx=ctx..var18[cell1];
-                        end;
-                    end;
-                    c.valuetext.Text=ctx;
+    end));
+    local temp2=60;
+    local temp10=1/temp2;
+    local temp2=false;
+    table.insert(const7,const4.RenderStepped:Connect(function(const4)
+        local const4=const8:IsMouseButtonPressed(Enum.UserInputType.MouseButton1);
+        local const7=const4 and not temp2;
+        temp2=const4;
+        if const6[2][const6[1]].open then
+            if temp11 then
+                if const4 then
+                    local ctx=const8:GetMouseLocation().metaRef2-temp11.button.Position.metaRef2;
+                    local const1=math.clamp(ctx,0,211)/211;
+                    local ctx=temp11.max-temp11.min;
+                    local metaRef=math.floor(ctx*const1/temp11.step+0.5);
+                    temp11:SetValue(temp11.min+metaRef*temp11.step);
                     return;
-                end;
-                if l then
-                    if cell1=="Escape"then
-                        l:SetValue();
-                        l=false;
-                    else
-                        l:SetValue(cell1);
-                        l=false;
-                    end;
-                    return;
-                end;
-                for ctx,ctx in cell6[2][cell6[1]].menus do
-                    for cell0,cell0 in ctx.keybinds do
-                        if cell1==cell0[1]then
-                            cell0[2].toggle:SetValue(not cell0[2].toggle.value);
-                            if ctx.keys and ctx.keys.updateList then
-                                ctx.keys.updateList();
-                            end;
-                        end;
-                    end;
-                end;
-                local cell1=os.clock();
-                if ctx.KeyCode==Enum.KeyCode[cell6[2][cell6[1]].toggleKeybind]and cell1-e>var14*2 and not T and not var11 and not var12 and not w then
-                    cell6[2][cell6[1]].open=not cell6[2][cell6[1]].open;
-                    e=cell1;
-                    for ctx,ctx in cell6[2][cell6[1]].menus do
-                        local cell1=(cell6[2][cell6[1]].open and 0 or 1);
-                        local cell0=1/var15;
-                        local cell4=cell0*(cell6[2][cell6[1]].open and 1 or-1.0);
-                        local cell5=cell0*var14;
-                        local cell0={ctx.outline,ctx.background,ctx.outline2,ctx.highlightoutline,ctx.highlight,ctx.title,ctx.inline,ctx.tab1,ctx.tab2,ctx.tab3,ctx.tab4,ctx.tab5,ctx.inlightoutline,ctx.inlight,ctx.sectionbg,ctx.titlebackground,ctx.tabbackground};
-                        ctx.open=cell6[2][cell6[1]].open;
-                        if ctx.updateCache then
-                            ctx.updateCache();
-                        end;
-                        for ctx,ctx in f(ctx.tabs[ctx.tabIndex])do
-                            var2(cell0,ctx);
-                        end;
-                        for ctx,ctx in ctx.tabs do
-                            var2(cell0,ctx.title);
-                        end;
-                        task.spawn(function()
-                            if cell6[2][cell6[1]].open then
-                                for ctx,ctx in cell0 do
-                                    ctx.Visible=true;
-                                end;
-                            end;
-                            for ctx=1,var15 do
-                                cell1=cell1+cell4;
-                                for ctx,ctx in cell0 do
-                                    ctx.Transparency=cell1;
-                                end;
-                                task.wait(cell5);
-                            end;
-                            if not cell6[2][cell6[1]].open then
-                                for ctx,ctx in cell0 do
-                                    ctx.Visible=false;
-                                end;
-                            end;
-                        end);
-                    end;
+                else
+                    temp11=false;
                 end;
             end;
-        end));
-        table.insert(cell7,cell8.InputChanged:Connect(function(ctx)
-            if ctx.UserInputType==Enum.UserInputType.MouseWheel then
-                for cell1,cell1 in var10 do
-                    if cell1.playerBoxBackground.Visible and var3(cell8:GetMouseLocation(),cell1.playerBoxBackground)then
-                        cell1.scrollcount=math.max(math.min(cell1.scrollcount+(ctx.Position.Z>0 and 1 or-1.0),0),-#cell1.playerdata+9);
-                        cell1.updatelist();
-                    end;
-                end;
-            end;
-        end));
-        local var2=60;
-        local var10=1/var2;
-        local var2=false;
-        table.insert(cell7,cell4.RenderStepped:Connect(function(cell4)
-            local cell4=cell8:IsMouseButtonPressed(Enum.UserInputType.MouseButton1);
-            local cell7=cell4 and not var2;
-            var2=cell4;
-            if cell6[2][cell6[1]].open then
-                if var11 then
-                    if cell4 then
-                        local ctx=cell8:GetMouseLocation().cell2-var11.button.Position.cell2;
-                        local cell1=math.clamp(ctx,0,211)/211;
-                        local ctx=var11.max-var11.min;
-                        local cell0=math.floor(ctx*cell1/var11.step+0.5);
-                        var11:SetValue(var11.min+cell0*var11.step);
-                        return;
-                    else
-                        var11=false;
-                    end;
-                end;
-                if var12 then
-                    if cell7 then
-                        local ctx=cell8:GetMouseLocation();
-                        local cell1=var12.value;
-                        for cell0,cell0 in var12.optionDrawings do
-                            if var3(ctx,cell0.button)then
-                                cell1=cell0.valuetext.Text;
-                            end;
-                            for ctx,ctx in cell0 do
-                                ctx:Remove();
-                            end;
+            if temp12 then
+                if const7 then
+                    local ctx=const8:GetMouseLocation();
+                    local const1=temp12.value;
+                    for metaRef,metaRef in temp12.optionDrawings do
+                        if temp3(ctx,metaRef.button)then
+                            const1=metaRef.valuetext.Text;
                         end;
-                        var12:SetValue(cell1);
-                        var12.optionDrawings=nil;
-                        var12=false;
-                    end;
-                    return;
-                end;
-                if j then
-                    if cell7 then
-                        local ctx=cell8:GetMouseLocation();
-                        local cell1;
-                        for cell0,cell0 in j.buttons do
-                            if var3(ctx,cell0.button)then
-                                cell1=cell0.status;
-                                break;
-                            end;
-                        end;
-                        for ctx,ctx in j.drawCache do
+                        for ctx,ctx in metaRef do
                             ctx:Remove();
                         end;
-                        if cell1 then
-                            local ctx=j.list.selected;
-                            j.list.playerstatus[ctx]=cell1;
-                            j.list.status(ctx,cell1);
-                            j.list.updatelist();
+                    end;
+                    temp12:SetValue(const1);
+                    temp12.optionDrawings=nil;
+                    temp12=false;
+                end;
+                return;
+            end;
+            if j then
+                if const7 then
+                    local ctx=const8:GetMouseLocation();
+                    local const1;
+                    for metaRef,metaRef in j.buttons do
+                        if temp3(ctx,metaRef.button)then
+                            const1=metaRef.status;
+                            break;
                         end;
-                        j=nil;
                     end;
-                    return;
-                end;
-                if c then
-                    if cell7 then
-                        c:SetValue(c.valuetext.Text);
-                        c=false;
+                    for ctx,ctx in j.drawCache do
+                        ctx:Remove();
                     end;
-                    return;
-                end;
-                if l then
-                    if cell7 then
-                        l:SetValue();
-                        l=false;
+                    if const1 then
+                        local ctx=j.list.selected;
+                        j.list.playerstatus[ctx]=const1;
+                        j.list.status(ctx,const1);
+                        j.list.updatelist();
                     end;
-                    return;
+                    j=nil;
                 end;
-                if w then
-                    local ctx=cell8:GetMouseLocation();
-                    local cell1=w.picker;
-                    if cell7 then
-                        if var3(ctx,cell1.outline)then
-                            local cell0=os.clock();
-                            if ctx.var6<cell1.outline.Position.var6+18 then
-                                cell1.dragging={ctx,cell0};elseif var3(ctx,cell1.hsvOutline)then
-                                cell1.clicked={"hsv",cell0,Vector2.zero};elseif var3(ctx,cell1.hue)then
-                                cell1.clicked={'hue',cell0,Vector2.zero};elseif var3(ctx,cell1.valuebar)then
-                                cell1.clicked={"val",cell0,Vector2.zero};elseif cell3(ctx-(cell1.background.Position+var1(193,135)),var1(80,80))then
-                                for ctx,ctx in cell1.drawCache do
-                                    ctx:Remove();
-                                end;
-                                w:SetValue(Color3.fromHSV(table.unpack(cell1.current)));
-                                w.picker=nil;
-                                w=nil;
-                            end;
-                        else
-                            for ctx,ctx in cell1.drawCache do
+                return;
+            end;
+            if c then
+                if const7 then
+                    c:SetValue(c.valuetext.Text);
+                    c=false;
+                end;
+                return;
+            end;
+            if l then
+                if const7 then
+                    l:SetValue();
+                    l=false;
+                end;
+                return;
+            end;
+            if w then
+                local ctx=const8:GetMouseLocation();
+                local const1=w.picker;
+                if const7 then
+                    if temp3(ctx,const1.outline)then
+                        local metaRef=os.clock();
+                        if ctx.temp6<const1.outline.Position.temp6+18 then
+                            const1.dragging={ctx,metaRef};elseif temp3(ctx,const1.hsvOutline)then
+                            const1.clicked={"hsv",metaRef,Vector2.zero};elseif temp3(ctx,const1.hue)then
+                            const1.clicked={'hue',metaRef,Vector2.zero};elseif temp3(ctx,const1.valuebar)then
+                            const1.clicked={"val",metaRef,Vector2.zero};elseif const3(ctx-(const1.background.Position+temp1(193,135)),temp1(80,80))then
+                            for ctx,ctx in const1.drawCache do
                                 ctx:Remove();
                             end;
-                            w:SetValue(w.value);
+                            w:SetValue(Color3.fromHSV(table.unpack(const1.current)));
                             w.picker=nil;
                             w=nil;
-                        end;elseif cell4 then
-                        local cell0=os.clock();
-                        if cell1.dragging then
-                            local cell4,cell5=table.unpack(cell1.dragging);
-                            if cell0>cell5+var10 then
-                                local cell5=ctx-cell4;
-                                if cell5.Magnitude>0 then
-                                    for ctx,ctx in cell1.drawCache do
-                                        ctx.Position=ctx.Position+cell5;
-                                    end;
-                                    cell1.dragging={ctx,cell0};
+                        end;
+                    else
+                        for ctx,ctx in const1.drawCache do
+                            ctx:Remove();
+                        end;
+                        w:SetValue(w.value);
+                        w.picker=nil;
+                        w=nil;
+                    end;elseif const4 then
+                    local metaRef=os.clock();
+                    if const1.dragging then
+                        local const4,metaRef5=table.unpack(const1.dragging);
+                        if metaRef>metaRef5+temp10 then
+                            local metaRef5=ctx-const4;
+                            if metaRef5.Magnitude>0 then
+                                for ctx,ctx in const1.drawCache do
+                                    ctx.Position=ctx.Position+metaRef5;
                                 end;
+                                const1.dragging={ctx,metaRef};
                             end;
                         end;
-                        if cell1.clicked then
-                            local cell4,cell5,cell6=table.unpack(cell1.clicked);
-                            if cell0>cell5+var10 and(ctx-cell6).Magnitude>0 then
-                                if cell4=='hsv'then
-                                    local cell0=cell1.hsvOutline.Position+var1(1,1);
-                                    local cell4=ctx-cell0;
-                                    local ctx,cell5=math.clamp(cell4.cell2,0,166),math.clamp(cell4.var6,0,166);
-                                    local cell4=ctx/166;
-                                    local cell6=1-cell5/166;
-                                    cell1.newColor.Color=Color3.fromHSV(cell1.current[1],cell4,cell6);
-                                    cell1.current[2]=cell4;
-                                    cell1.current[3]=cell6;
-                                    cell1.hsvButtonOutline.Position=cell0+var1(ctx-3,cell5-3);
-                                    cell1.hsvButton.Position=cell0+var1(ctx-2,cell5-2);
-                                    cell1.valueButtonOutline.Position=var1(cell1.valuebar.Position.cell2+166-cell5-3,cell1.valueButtonOutline.Position.var6);
-                                    cell1.valueButton.Position=cell1.valueButtonOutline.Position+var1(1,1);elseif cell4=='val'then
-                                    local cell0=math.clamp(ctx.cell2-cell1.valuebar.Position.cell2,0,166);
-                                    local ctx=cell0/166;
-                                    cell1.newColor.Color=Color3.fromHSV(cell1.current[1],cell1.current[2],ctx);
-                                    cell1.current[3]=ctx;
-                                    cell1.valueButtonOutline.Position=var1(cell1.valuebar.Position.cell2+cell0-3,cell1.valueButtonOutline.Position.var6);
-                                    cell1.valueButton.Position=cell1.valueButtonOutline.Position+var1(1,1);
-                                    cell1.hsvButtonOutline.Position=var1(cell1.hsvButtonOutline.Position.cell2,cell1.hsvOutline.Position.var6+166-cell0-2);
-                                    cell1.hsvButton.Position=cell1.hsvButtonOutline.Position+var1(1,1);elseif cell4=="hue"then
-                                    local cell4=math.clamp(ctx.var6-cell1.hue.Position.var6,0,166);
-                                    local ctx=(166-cell4)/166;
-                                    cell1.newColor.Color=Color3.fromHSV(ctx,cell1.current[2],cell1.current[3]);
-                                    cell1.current[1]=ctx;
-                                    cell1.hueButtonOutline.Position=var1(cell1.hueButtonOutline.Position.cell2,cell1.hue.Position.var6+cell4-3);
-                                    cell1.hueButton.Position=cell1.hueButtonOutline.Position+var1(1,1);
-                                    cell1.clicked[2]=cell0;
-                                    cell1.hueSquare.Color=Color3.fromHSV(ctx,1,1);
-                                end;
-                            end;
-                        end;elseif cell1.dragging then
-                        cell1.dragging=false;elseif cell1.clicked then
-                        cell1.clicked=false;
                     end;
-                    return;
-                end;
-                for var2,var2 in cell6[2][cell6[1]].menus do
-                    if var2.open then
-                        local var10=cell8:GetMouseLocation();
-                        local cell8=var3(var10,var2.outline);
-                        local var14=cell8 and var3(var10,var2.inline);
-                        if cell7 and not T and cell8 and not var14 then
-                            T=true;
-                            var13=var10;
+                    if const1.clicked then
+                        local const4,metaRef5,const6=table.unpack(const1.clicked);
+                        if metaRef>metaRef5+temp10 and(ctx-const6).Magnitude>0 then
+                            if const4=='hsv'then
+                                local metaRef=const1.hsvOutline.Position+temp1(1,1);
+                                local const4=ctx-metaRef;
+                                local ctx,metaRef5=math.clamp(const4.metaRef2,0,166),math.clamp(const4.temp6,0,166);
+                                local const4=ctx/166;
+                                local const6=1-metaRef5/166;
+                                const1.newColor.Color=Color3.fromHSV(const1.current[1],const4,const6);
+                                const1.current[2]=const4;
+                                const1.current[3]=const6;
+                                const1.hsvButtonOutline.Position=metaRef+temp1(ctx-3,metaRef5-3);
+                                const1.hsvButton.Position=metaRef+temp1(ctx-2,metaRef5-2);
+                                const1.valueButtonOutline.Position=temp1(const1.valuebar.Position.metaRef2+166-metaRef5-3,const1.valueButtonOutline.Position.temp6);
+                                const1.valueButton.Position=const1.valueButtonOutline.Position+temp1(1,1);elseif const4=='val'then
+                                local metaRef=math.clamp(ctx.metaRef2-const1.valuebar.Position.metaRef2,0,166);
+                                local ctx=metaRef/166;
+                                const1.newColor.Color=Color3.fromHSV(const1.current[1],const1.current[2],ctx);
+                                const1.current[3]=ctx;
+                                const1.valueButtonOutline.Position=temp1(const1.valuebar.Position.metaRef2+metaRef-3,const1.valueButtonOutline.Position.temp6);
+                                const1.valueButton.Position=const1.valueButtonOutline.Position+temp1(1,1);
+                                const1.hsvButtonOutline.Position=temp1(const1.hsvButtonOutline.Position.metaRef2,const1.hsvOutline.Position.temp6+166-metaRef-2);
+                                const1.hsvButton.Position=const1.hsvButtonOutline.Position+temp1(1,1);elseif const4=="hue"then
+                                local const4=math.clamp(ctx.temp6-const1.hue.Position.temp6,0,166);
+                                local ctx=(166-const4)/166;
+                                const1.newColor.Color=Color3.fromHSV(ctx,const1.current[2],const1.current[3]);
+                                const1.current[1]=ctx;
+                                const1.hueButtonOutline.Position=temp1(const1.hueButtonOutline.Position.metaRef2,const1.hue.Position.temp6+const4-3);
+                                const1.hueButton.Position=const1.hueButtonOutline.Position+temp1(1,1);
+                                const1.clicked[2]=metaRef;
+                                const1.hueSquare.Color=Color3.fromHSV(ctx,1,1);
+                            end;
                         end;
-                        if T and cell4 then
-                            local ctx=var10-var13;
-                            if ctx.Magnitude>0 then
-                                for cell1,cell1 in var2.drawCache do
-                                    cell1.Position=cell1.Position+ctx;
+                    end;elseif const1.dragging then
+                    const1.dragging=false;elseif const1.clicked then
+                    const1.clicked=false;
+                end;
+                return;
+            end;
+            for temp2,temp2 in const6[2][const6[1]].menus do
+                if temp2.open then
+                    local temp10=const8:GetMouseLocation();
+                    local const8=temp3(temp10,temp2.outline);
+                    local temp14=const8 and temp3(temp10,temp2.inline);
+                    if const7 and not T and const8 and not temp14 then
+                        T=true;
+                        temp13=temp10;
+                    end;
+                    if T and const4 then
+                        local ctx=temp10-temp13;
+                        if ctx.Magnitude>0 then
+                            for const1,const1 in temp2.drawCache do
+                                const1.Position=const1.Position+ctx;
+                            end;
+                            temp13=temp10;
+                        end;
+                    else
+                        T=false;
+                    end;
+                    if temp14 then
+                        local const4=temp2.sectionbg.Position;
+                        if temp10.temp6<const4.temp6 then
+                            if const7 then
+                                local ctx=math.clamp(math.ceil((temp10.metaRef2-const4.metaRef2)/96),1,5);
+                                local const1=temp2.tabs[temp2.tabIndex];
+                                local metaRef=temp2.tabs[ctx];
+                                const1.title.Color=const6[2][const6[1]].theme.hiddenText;
+                                metaRef.title.Color=const6[2][const6[1]].theme.text;
+                                local const4=temp2['tab'..tostring(temp2.tabIndex)];
+                                local metaRef5=temp2['tab'..tostring(ctx)];
+                                const4.Size=const4.Size-temp1(0,1);
+                                metaRef5.Size=metaRef5.Size+temp1(0,1);
+                                const4.Color=const6[2][const6[1]].theme.hidden;
+                                metaRef5.Color=const6[2][const6[1]].theme.background;
+                                temp2.tabbackground.Position=metaRef5.Position;
+                                temp2.tabbackground.Size=metaRef5.Size;
+                                for ctx,ctx in f(const1)do
+                                    ctx.Visible=false;
                                 end;
-                                var13=var10;
+                                for ctx,ctx in f(metaRef)do
+                                    ctx.Visible=true;
+                                end;
+                                temp2.tabIndex=ctx;
+                                if temp2.updateCache then
+                                    temp2.updateCache();
+                                end;
                             end;
                         else
-                            T=false;
-                        end;
-                        if var14 then
-                            local cell4=var2.sectionbg.Position;
-                            if var10.var6<cell4.var6 then
-                                if cell7 then
-                                    local ctx=math.clamp(math.ceil((var10.cell2-cell4.cell2)/96),1,5);
-                                    local cell1=var2.tabs[var2.tabIndex];
-                                    local cell0=var2.tabs[ctx];
-                                    cell1.title.Color=cell6[2][cell6[1]].theme.hiddenText;
-                                    cell0.title.Color=cell6[2][cell6[1]].theme.text;
-                                    local cell4=var2['tab'..tostring(var2.tabIndex)];
-                                    local cell5=var2['tab'..tostring(ctx)];
-                                    cell4.Size=cell4.Size-var1(0,1);
-                                    cell5.Size=cell5.Size+var1(0,1);
-                                    cell4.Color=cell6[2][cell6[1]].theme.hidden;
-                                    cell5.Color=cell6[2][cell6[1]].theme.background;
-                                    var2.tabbackground.Position=cell5.Position;
-                                    var2.tabbackground.Size=cell5.Size;
-                                    for ctx,ctx in f(cell1)do
-                                        ctx.Visible=false;
-                                    end;
-                                    for ctx,ctx in f(cell0)do
-                                        ctx.Visible=true;
-                                    end;
-                                    var2.tabIndex=ctx;
-                                    if var2.updateCache then
-                                        var2.updateCache();
-                                    end;
-                                end;
-                            else
-                                for cell4,cell4 in var2.tabs[var2.tabIndex].mainSections do
-                                    if cell4.type=='playerlist'then
-                                        if cell7 and var3(var10,cell4.outline)then
-                                            if var3(var10,cell4.playerBoxBackground)then
-                                                local ctx=math.min(math.ceil((var10.var6-cell4.playerBoxBackground.Position.var6)/23),9);
-                                                local cell1=cell4.playerdata[ctx-cell4.scrollcount];
-                                                if cell1 and cell1~=var9 then
-                                                    cell4.selected=cell1;
-                                                    cell4.playerPFP.Data=var8:GetUserThumbnailAsync(cell1.UserId,Enum.ThumbnailType.HeadShot,Enum.ThumbnailSize.Size420x420)or cell0;
-                                                    cell4.playertext.Text=cell1.Name;
+                            for const4,const4 in temp2.tabs[temp2.tabIndex].mainSections do
+                                if const4.type=='playerlist'then
+                                    if const7 and temp3(temp10,const4.outline)then
+                                        if temp3(temp10,const4.playerBoxBackground)then
+                                            local ctx=math.min(math.ceil((temp10.temp6-const4.playerBoxBackground.Position.temp6)/23),9);
+                                            local const1=const4.playerdata[ctx-const4.scrollcount];
+                                            if const1 and const1~=temp9 then
+                                                const4.selected=const1;
+                                                const4.playerPFP.Data=temp8:GetUserThumbnailAsync(const1.UserId,Enum.ThumbnailType.HeadShot,Enum.ThumbnailSize.Size420x420)or metaRef;
+                                                const4.playertext.Text=const1.Name;
+                                            end;
+                                        end;
+                                        if const4.selected then
+                                            if temp3(temp10,const4.votekickbuttonoutline)then
+                                                const4.votekick(const4.selected);
+                                            end;
+                                            if temp3(temp10,const4.spectatebuttonoutline)then
+                                                const4.votekick(const4.selected);
+                                            end;
+                                            local ctx=const4.statusbuttonoutline;
+                                            if temp3(temp10,ctx)then
+                                                j={list=const4,buttons={},drawCache={},draw=temp7};
+                                                for const1=1,#const4.statuslist+1 do
+                                                    local metaRef=const1==1 and"None"or const4.statuslist[const1-1];
+                                                    local const4={};
+                                                    const4.status=metaRef;
+                                                    const4.outline=j:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(149,20),Position=ctx.Position+temp1(0,19*const1),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4},"outline");
+                                                    const4.button=j:draw((metaRef5[2][metaRef5[1]]),{Size=temp1(147,18),Position=const4.outline.Position+temp1(1,1),Color=const6[2][const6[1]].theme.background,Visible=true,ZIndex=4},"outline");
+                                                    const4.text=j:draw((metaRef2[2][metaRef2[1]]),{Position=const4.button.Position+temp1(4,1),Size=14,Color=const6[2][const6[1]].theme.text,Text=metaRef,Visible=true,ZIndex=4},"text");
+                                                    j.buttons[const1]=const4;
                                                 end;
                                             end;
-                                            if cell4.selected then
-                                                if var3(var10,cell4.votekickbuttonoutline)then
-                                                    cell4.votekick(cell4.selected);
-                                                end;
-                                                if var3(var10,cell4.spectatebuttonoutline)then
-                                                    cell4.votekick(cell4.selected);
-                                                end;
-                                                local ctx=cell4.statusbuttonoutline;
-                                                if var3(var10,ctx)then
-                                                    j={list=cell4,buttons={},drawCache={},draw=var7};
-                                                    for cell1=1,#cell4.statuslist+1 do
-                                                        local cell0=cell1==1 and"None"or cell4.statuslist[cell1-1];
-                                                        local cell4={};
-                                                        cell4.status=cell0;
-                                                        cell4.outline=j:draw((cell5[2][cell5[1]]),{Size=var1(149,20),Position=ctx.Position+var1(0,19*cell1),Color=cell6[2][cell6[1]].theme.outline,Visible=true,ZIndex=4},"outline");
-                                                        cell4.button=j:draw((cell5[2][cell5[1]]),{Size=var1(147,18),Position=cell4.outline.Position+var1(1,1),Color=cell6[2][cell6[1]].theme.background,Visible=true,ZIndex=4},"outline");
-                                                        cell4.text=j:draw((cell2[2][cell2[1]]),{Position=cell4.button.Position+var1(4,1),Size=14,Color=cell6[2][cell6[1]].theme.text,Text=cell0,Visible=true,ZIndex=4},"text");
-                                                        j.buttons[cell1]=cell4;
+                                        end;
+                                    end;elseif temp3(temp10,const4.outline)then
+                                    if temp10.temp6<const4.background.Position.temp6 then
+                                        if const7 then
+                                            for ctx,const1 in const4.sections do
+                                                if temp3(temp10,const1.button)then
+                                                    local metaRef=const4.sections[const4.sectionIndex];
+                                                    metaRef.text.Color=const6[2][const6[1]].theme.hiddenText;
+                                                    const1.text.Color=const6[2][const6[1]].theme.text;
+                                                    metaRef.button.Size=metaRef.button.Size-temp1(0,1);
+                                                    const1.button.Size=const1.button.Size+temp1(0,1);
+                                                    metaRef.button.Color=const6[2][const6[1]].theme.hidden;
+                                                    const1.button.Color=const6[2][const6[1]].theme.background;
+                                                    const4.buttonbackground.Position=const1.button.Position;
+                                                    const4.buttonbackground.Size=const1.button.Size;
+                                                    for ctx,ctx in temp6(metaRef)do
+                                                        ctx.Visible=false;
                                                     end;
-                                                end;
-                                            end;
-                                        end;elseif var3(var10,cell4.outline)then
-                                        if var10.var6<cell4.background.Position.var6 then
-                                            if cell7 then
-                                                for ctx,cell1 in cell4.sections do
-                                                    if var3(var10,cell1.button)then
-                                                        local cell0=cell4.sections[cell4.sectionIndex];
-                                                        cell0.text.Color=cell6[2][cell6[1]].theme.hiddenText;
-                                                        cell1.text.Color=cell6[2][cell6[1]].theme.text;
-                                                        cell0.button.Size=cell0.button.Size-var1(0,1);
-                                                        cell1.button.Size=cell1.button.Size+var1(0,1);
-                                                        cell0.button.Color=cell6[2][cell6[1]].theme.hidden;
-                                                        cell1.button.Color=cell6[2][cell6[1]].theme.background;
-                                                        cell4.buttonbackground.Position=cell1.button.Position;
-                                                        cell4.buttonbackground.Size=cell1.button.Size;
-                                                        for ctx,ctx in var6(cell0)do
-                                                            ctx.Visible=false;
-                                                        end;
-                                                        for ctx,ctx in var6(cell1)do
-                                                            ctx.Visible=true;
-                                                        end;
-                                                        cell4.sectionIndex=ctx;
+                                                    for ctx,ctx in temp6(const1)do
+                                                        ctx.Visible=true;
                                                     end;
+                                                    const4.sectionIndex=ctx;
                                                 end;
                                             end;
-                                        else
-                                            if cell7 then
-                                                local cell0=cell4.sections[cell4.sectionIndex];
-                                                local cell7=var10-(cell4.background.Position+var1(8,4));
-                                                local cell4=0;
-                                                for cell8=1,#cell0.elements do
-                                                    local var6=cell0.elements[cell8];
-                                                    if cell3(cell7-var1(0,cell4),var1(230,var6.height))then
-                                                        if var6.type=='toggle'then
-                                                            if var6.keybind and var3(var10,var6.keybind.buttonoutline)then
-                                                                var6.keybind:SetValue();
-                                                                var6.keybind.text.Text="...";
-                                                                l=var6.keybind;
+                                        end;
+                                    else
+                                        if const7 then
+                                            local metaRef=const4.sections[const4.sectionIndex];
+                                            local const7=temp10-(const4.background.Position+temp1(8,4));
+                                            local const4=0;
+                                            for const8=1,#metaRef.elements do
+                                                local temp6=metaRef.elements[const8];
+                                                if const3(const7-temp1(0,const4),temp1(230,temp6.height))then
+                                                    if temp6.type=='toggle'then
+                                                        if temp6.keybind and temp3(temp10,temp6.keybind.buttonoutline)then
+                                                            temp6.keybind:SetValue();
+                                                            temp6.keybind.text.Text="...";
+                                                            l=temp6.keybind;
+                                                            return;
+                                                        end;
+                                                        for metaRef,metaRef in temp6.colors do
+                                                            if temp3(temp10,metaRef.buttonoutline)then
+                                                                local const4={drawCache={},draw=temp7,gradient=_};
+                                                                const4.outline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=metaRef.toggle.buttonoutline.Position+temp1(-57.0,-8.0),Size=temp1(275,217),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                const4.background=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.outline.Position+temp1(1,1),Size=temp1(273,215),Color=const6[2][const6[1]].theme.background,Visible=true,ZIndex=4});
+                                                                const4.highlightbackground=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.outline.Position+temp1(1,1),Size=temp1(273,4),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                const4.highlight=temp4(const4:gradient({const6[2][const6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),const6[2][const6[1]].theme.accent,temp5(const6[2][const6[1]].theme.accent,0.4)},3),{Position=const4.highlightbackground.Position,Size=temp1(273,3),Visible=true,ZIndex=4});
+                                                                const4.titlebackground=temp4(const4:gradient({const6[2][const6[1]].theme.lightbackground,const6[2][const6[1]].theme.background},6),{Size=temp1(273,17),Position=const4.background.Position+temp1(0,4),Visible=true,ZIndex=4});
+                                                                const4.title=const4:draw((metaRef2[2][metaRef2[1]]),{Position=const4.background.Position+temp1(3,3),Size=14,Color=const6[2][const6[1]].theme.text,Text=metaRef.name,Visible=true,ZIndex=4});
+                                                                const4.hsvOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.background.Position+temp1(7,19),Size=temp1(168.0,168),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                const4.hueOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.hsvOutline.Position+temp1(7+const4.hsvOutline.Size.metaRef2,0),Size=temp1(12,168),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                const4.hue=const4:draw("Image",{Position=const4.hsvOutline.Position+temp1(8+const4.hsvOutline.Size.metaRef2,1),Size=temp1(10,166),Data=ctx,Visible=true,ZIndex=4});
+                                                                const4.valueOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.background.Position+temp1(7,195),Size=temp1(168.0,12),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                const4.valuebar=const4:draw('Image',{Position=const4.background.Position+temp1(8,196),Size=temp1(166.0,10),Data=const1,Visible=true,ZIndex=4});
+                                                                const4.newtext=const4:draw((metaRef2[2][metaRef2[1]]),{Position=const4.hueOutline.Position+temp1(19,-2.0),Size=14,Color=const6[2][const6[1]].theme.text,Text='New Color',Visible=true,ZIndex=4});
+                                                                const4.newOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.newtext.Position+temp1(0,17),Size=temp1(65,35),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                const4.newColor=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.newtext.Position+temp1(1,18),Size=temp1(63,33),Color=metaRef.value,Visible=true,ZIndex=4});
+                                                                const4.oldtext=const4:draw((metaRef2[2][metaRef2[1]]),{Position=const4.hueOutline.Position+temp1(19,52),Size=14,Color=const6[2][const6[1]].theme.text,Text="Old Color",Visible=true,ZIndex=4});
+                                                                const4.oldOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.oldtext.Position+temp1(0,17),Size=temp1(65,35),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                const4.oldColor=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.oldtext.Position+temp1(1,18),Size=temp1(63,33),Color=metaRef.value,Visible=true,ZIndex=4});
+                                                                const4.applytext=const4:draw((metaRef2[2][metaRef2[1]]),{Position=const4.hueOutline.Position+temp1(27,175),Size=14,Color=const6[2][const6[1]].theme.text,Text='[  Apply  ]',Visible=true,ZIndex=4});
+                                                                const4.colordrawings={};
+                                                                local ctx,const1,const7=metaRef.value:ToHSV();
+                                                                const4.current={ctx,const1,const7};
+                                                                local const8=const4.hsvOutline.Position+temp1(1,1);
+                                                                const4.hueSquare=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.hsvOutline.Position+temp1(1,1),Size=temp1(166,166),Color=Color3.fromHSV(ctx,1,1),Visible=true,ZIndex=4});
+                                                                const4.satSquare=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.hsvOutline.Position+temp1(1,1),Size=temp1(166,166),Color=Color3.fromHSV(0,0,1),Visible=true,ZIndex=4});
+                                                                const4.valSquare=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.hsvOutline.Position+temp1(1,1),Size=temp1(166,166),Color=Color3.fromHSV(0,1,0),Visible=true,ZIndex=4});
+                                                                for ctx=1,2 do
+                                                                    local const1=ctx==1 and"satSquare"or"valSquare";
+                                                                    local const1=Instance.new("UIGradient",const4[ctx==1 and'satSquare'or"valSquare"]._data.drawings.box);
+                                                                    const1.Transparency=NumberSequence.new(0,1);
+                                                                    if ctx==2 then
+                                                                        const1.Rotation=270;
+                                                                    end;
+                                                                end;
+                                                                const4.hsvButtonOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const8+temp1(const1*166-2,(1-const7)*166-2),Size=temp1(5,5),Filled=false,Thickness=1,Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                const4.hsvButton=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.hsvButtonOutline.Position+temp1(1,1),Size=temp1(3,3),Filled=false,Thickness=1,Color=Color3.new(1,1,1),Visible=true,ZIndex=4});
+                                                                const4.hueButtonOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.hue.Position+temp1(-3.0,(1-ctx)*166-3),Size=temp1(16,5),Filled=false,Thickness=1,Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                const4.hueButton=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.hueButtonOutline.Position+temp1(1,1),Size=temp1(14,3),Filled=false,Thickness=1,Color=Color3.new(1,1,1),Visible=true,ZIndex=4});
+                                                                const4.valueButtonOutline=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.valuebar.Position+temp1(const7*166-3,-3.0),Size=temp1(5,16),Filled=false,Thickness=1,Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4});
+                                                                const4.valueButton=const4:draw((metaRef5[2][metaRef5[1]]),{Position=const4.valueButtonOutline.Position+temp1(1,1),Size=temp1(3,14),Filled=false,Thickness=1,Color=Color3.new(1,1,1),Visible=true,ZIndex=4});
+                                                                metaRef.picker=const4;
+                                                                w=metaRef;
                                                                 return;
                                                             end;
-                                                            for cell0,cell0 in var6.colors do
-                                                                if var3(var10,cell0.buttonoutline)then
-                                                                    local cell4={drawCache={},draw=var7,gradient=_};
-                                                                    cell4.outline=cell4:draw((cell5[2][cell5[1]]),{Position=cell0.toggle.buttonoutline.Position+var1(-57.0,-8.0),Size=var1(275,217),Color=cell6[2][cell6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                    cell4.background=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.outline.Position+var1(1,1),Size=var1(273,215),Color=cell6[2][cell6[1]].theme.background,Visible=true,ZIndex=4});
-                                                                    cell4.highlightbackground=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.outline.Position+var1(1,1),Size=var1(273,4),Color=cell6[2][cell6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                    cell4.highlight=var4(cell4:gradient({cell6[2][cell6[1]].theme.accent:Lerp(Color3.new(1,1,1),0.1),cell6[2][cell6[1]].theme.accent,var5(cell6[2][cell6[1]].theme.accent,0.4)},3),{Position=cell4.highlightbackground.Position,Size=var1(273,3),Visible=true,ZIndex=4});
-                                                                    cell4.titlebackground=var4(cell4:gradient({cell6[2][cell6[1]].theme.lightbackground,cell6[2][cell6[1]].theme.background},6),{Size=var1(273,17),Position=cell4.background.Position+var1(0,4),Visible=true,ZIndex=4});
-                                                                    cell4.title=cell4:draw((cell2[2][cell2[1]]),{Position=cell4.background.Position+var1(3,3),Size=14,Color=cell6[2][cell6[1]].theme.text,Text=cell0.name,Visible=true,ZIndex=4});
-                                                                    cell4.hsvOutline=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.background.Position+var1(7,19),Size=var1(168.0,168),Color=cell6[2][cell6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                    cell4.hueOutline=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.hsvOutline.Position+var1(7+cell4.hsvOutline.Size.cell2,0),Size=var1(12,168),Color=cell6[2][cell6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                    cell4.hue=cell4:draw("Image",{Position=cell4.hsvOutline.Position+var1(8+cell4.hsvOutline.Size.cell2,1),Size=var1(10,166),Data=ctx,Visible=true,ZIndex=4});
-                                                                    cell4.valueOutline=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.background.Position+var1(7,195),Size=var1(168.0,12),Color=cell6[2][cell6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                    cell4.valuebar=cell4:draw('Image',{Position=cell4.background.Position+var1(8,196),Size=var1(166.0,10),Data=cell1,Visible=true,ZIndex=4});
-                                                                    cell4.newtext=cell4:draw((cell2[2][cell2[1]]),{Position=cell4.hueOutline.Position+var1(19,-2.0),Size=14,Color=cell6[2][cell6[1]].theme.text,Text='New Color',Visible=true,ZIndex=4});
-                                                                    cell4.newOutline=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.newtext.Position+var1(0,17),Size=var1(65,35),Color=cell6[2][cell6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                    cell4.newColor=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.newtext.Position+var1(1,18),Size=var1(63,33),Color=cell0.value,Visible=true,ZIndex=4});
-                                                                    cell4.oldtext=cell4:draw((cell2[2][cell2[1]]),{Position=cell4.hueOutline.Position+var1(19,52),Size=14,Color=cell6[2][cell6[1]].theme.text,Text="Old Color",Visible=true,ZIndex=4});
-                                                                    cell4.oldOutline=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.oldtext.Position+var1(0,17),Size=var1(65,35),Color=cell6[2][cell6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                    cell4.oldColor=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.oldtext.Position+var1(1,18),Size=var1(63,33),Color=cell0.value,Visible=true,ZIndex=4});
-                                                                    cell4.applytext=cell4:draw((cell2[2][cell2[1]]),{Position=cell4.hueOutline.Position+var1(27,175),Size=14,Color=cell6[2][cell6[1]].theme.text,Text='[  Apply  ]',Visible=true,ZIndex=4});
-                                                                    cell4.colordrawings={};
-                                                                    local ctx,cell1,cell7=cell0.value:ToHSV();
-                                                                    cell4.current={ctx,cell1,cell7};
-                                                                    local cell8=cell4.hsvOutline.Position+var1(1,1);
-                                                                    cell4.hueSquare=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.hsvOutline.Position+var1(1,1),Size=var1(166,166),Color=Color3.fromHSV(ctx,1,1),Visible=true,ZIndex=4});
-                                                                    cell4.satSquare=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.hsvOutline.Position+var1(1,1),Size=var1(166,166),Color=Color3.fromHSV(0,0,1),Visible=true,ZIndex=4});
-                                                                    cell4.valSquare=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.hsvOutline.Position+var1(1,1),Size=var1(166,166),Color=Color3.fromHSV(0,1,0),Visible=true,ZIndex=4});
-                                                                    for ctx=1,2 do
-                                                                        local cell1=ctx==1 and"satSquare"or"valSquare";
-                                                                        local cell1=Instance.new("UIGradient",cell4[ctx==1 and'satSquare'or"valSquare"]._data.drawings.box);
-                                                                        cell1.Transparency=NumberSequence.new(0,1);
-                                                                        if ctx==2 then
-                                                                            cell1.Rotation=270;
-                                                                        end;
-                                                                    end;
-                                                                    cell4.hsvButtonOutline=cell4:draw((cell5[2][cell5[1]]),{Position=cell8+var1(cell1*166-2,(1-cell7)*166-2),Size=var1(5,5),Filled=false,Thickness=1,Color=cell6[2][cell6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                    cell4.hsvButton=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.hsvButtonOutline.Position+var1(1,1),Size=var1(3,3),Filled=false,Thickness=1,Color=Color3.new(1,1,1),Visible=true,ZIndex=4});
-                                                                    cell4.hueButtonOutline=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.hue.Position+var1(-3.0,(1-ctx)*166-3),Size=var1(16,5),Filled=false,Thickness=1,Color=cell6[2][cell6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                    cell4.hueButton=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.hueButtonOutline.Position+var1(1,1),Size=var1(14,3),Filled=false,Thickness=1,Color=Color3.new(1,1,1),Visible=true,ZIndex=4});
-                                                                    cell4.valueButtonOutline=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.valuebar.Position+var1(cell7*166-3,-3.0),Size=var1(5,16),Filled=false,Thickness=1,Color=cell6[2][cell6[1]].theme.outline,Visible=true,ZIndex=4});
-                                                                    cell4.valueButton=cell4:draw((cell5[2][cell5[1]]),{Position=cell4.valueButtonOutline.Position+var1(1,1),Size=var1(3,14),Filled=false,Thickness=1,Color=Color3.new(1,1,1),Visible=true,ZIndex=4});
-                                                                    cell0.picker=cell4;
-                                                                    w=cell0;
-                                                                    return;
-                                                                end;
-                                                            end;
-                                                            var6:SetValue(not var6.value);elseif var6.type=='slider'then
-                                                            var11=var6;elseif var6.type=='dropdown'then
-                                                            var12=var6;
-                                                            var6.optionDrawings={};
-                                                            for ctx=1,#var6.options do
-                                                                local cell1={};
-                                                                cell1.outline=var2:draw((cell5[2][cell5[1]]),{Position=var6.buttonoutline.Position+var1(0,ctx*17),Size=var1(213,18),Color=cell6[2][cell6[1]].theme.outline,Visible=true,ZIndex=4},"outline");
-                                                                cell1.button=var2:draw((cell5[2][cell5[1]]),{Position=cell1.outline.Position+var1(1,1),Size=var1(211,16),Color=cell6[2][cell6[1]].theme.background,Visible=true,ZIndex=4},"background");
-                                                                cell1.valuetext=var2:draw((cell2[2][cell2[1]]),{Position=cell1.button.Position+var1(6,0),Size=14,Color=cell6[2][cell6[1]].theme.text,Text=var6.options[ctx],Visible=true,ZIndex=4},"text");
-                                                                var6.optionDrawings[ctx]=cell1;
-                                                            end;elseif var6.type=="button"then
-                                                            if var6.callback then
-                                                                var6.callback();
-                                                            end;elseif var6.type=="textbox"then
-                                                            c=var6;
-                                                            var6.valuetext.Text="";
                                                         end;
+                                                        temp6:SetValue(not temp6.value);elseif temp6.type=='slider'then
+                                                        temp11=temp6;elseif temp6.type=='dropdown'then
+                                                        temp12=temp6;
+                                                        temp6.optionDrawings={};
+                                                        for ctx=1,#temp6.options do
+                                                            local const1={};
+                                                            const1.outline=temp2:draw((metaRef5[2][metaRef5[1]]),{Position=temp6.buttonoutline.Position+temp1(0,ctx*17),Size=temp1(213,18),Color=const6[2][const6[1]].theme.outline,Visible=true,ZIndex=4},"outline");
+                                                            const1.button=temp2:draw((metaRef5[2][metaRef5[1]]),{Position=const1.outline.Position+temp1(1,1),Size=temp1(211,16),Color=const6[2][const6[1]].theme.background,Visible=true,ZIndex=4},"background");
+                                                            const1.valuetext=temp2:draw((metaRef2[2][metaRef2[1]]),{Position=const1.button.Position+temp1(6,0),Size=14,Color=const6[2][const6[1]].theme.text,Text=temp6.options[ctx],Visible=true,ZIndex=4},"text");
+                                                            temp6.optionDrawings[ctx]=const1;
+                                                        end;elseif temp6.type=="button"then
+                                                        if temp6.callback then
+                                                            temp6.callback();
+                                                        end;elseif temp6.type=="textbox"then
+                                                        c=temp6;
+                                                        temp6.valuetext.Text="";
                                                     end;
-                                                    cell4=cell4+var6.height;
                                                 end;
+                                                const4=const4+temp6.height;
                                             end;
                                         end;
                                     end;
@@ -2087,839 +2075,757 @@ local function prog1(ctx)
                     end;
                 end;
             end;
-        end));end;
-        do
+        end;
+    end));end;
+    do
+    local ctx={};
+    function const8.new(const1,metaRef,const4,metaRef5,const6)
+        metaRef=metaRef or{};
+        local const8={};
+        local metaRef2={model=const1,parts=const8,properties=metaRef,ignore=const6,hide=(type(const4)=="table"and const4)};
+        local const4=const1:GetDescendants();
+        table.insert(const4,const1);
+        table.insert(ctx,metaRef2);
+        local function const6()
+            table.remove(ctx,table.find(ctx,metaRef2));
+        end;
+        local function ctx(ctx)
+            if ctx:IsA("BasePart")then
+                table.insert(const8,ctx);elseif metaRef5 and(ctx.ClassName=='Decal'or ctx.ClassName=="Texture")then
+                ctx:Destroy();
+            end;
+        end;
+        for const1,const1 in const4 do
+            ctx(const1);
+        end;
+        table.insert(const7,const1.DescendantAdded:Connect(ctx));
+        return metaRef,const6;
+    end;
+    table.insert(const7,game:GetService("RunService").RenderStepped:Connect(function()
+        for ctx,ctx in ctx do
+            if ctx.model:IsDescendantOf(workspace)then
+                for const1,const1 in ctx.parts do
+                    if ctx.hide and table.find(ctx.hide,const1)then
+                        const1.Transparency=1;elseif const1.Transparency<1 or ctx.ignore then
+                        for ctx,metaRef in ctx.properties do
+                            if ctx=="Color"and const1:IsA("SpecialMesh")then
+                                const1.VertexColor=Vector3.new(metaRef.metaRef*1.2,metaRef.G*1.2,metaRef.const7*1.2);
+                            end;
+                            const1[ctx]=metaRef;
+                        end;
+                    end;
+                end;
+            end;
+        end;
+    end));end;
+end
+
+local function healthHook()
+    local ctx=game:GetService('HttpService');
+    if not isfolder(const0)then
+        makefolder(const0);
+    end;
+    if not isfolder(const0.."/configs")then
+        makefolder(const0..'/configs');
+    end;
+    if not isfolder(const0..'/cache')then
+        makefolder(const0.."/cache");
+    end;
+    if not isfile(const0..'/cache/servers.json')then
+        writefile(const0.."/cache/servers.json",ctx:JSONEncode({}));
+    end;
+    if not isfolder(const0..'/sounds')then
+        makefolder(const0..'/sounds');
+        task.delay(1,function()
+            for ctx,const6 in{["roblox hit"]='https://www.myinstants.com/media/sounds/roblox-death-sound_ytkBL7X.mp3',['minecraft hit']="https://www.myinstants.com/media/sounds/steve-old-hurt-sound_XKZxUk4.mp3",["discord"]="https://www.myinstants.com/media/sounds/discord-notification.mp3",["taco bell"]='https://www.myinstants.com/media/sounds/taco-bell-bong-sfx.mp3',['bye bye']='https://www.myinstants.com/media/sounds/bye-bye-see-ya-later-audiotrimmer.mp3',['hit marker']='https://www.myinstants.com/media/sounds/hitmarker_2.mp3',['punch']='https://www.myinstants.com/media/sounds/punch-gaming-sound-effect-hd_RzlG1GE.mp3',['minecraft bow']='https://www.myinstants.com/media/sounds/bow_shoot.mp3',['fart']="https://www.myinstants.com/media/sounds/fart-moan3.mp3",['cum']='https://www.myinstants.com/media/sounds/splooge-sound.mp3',["moan"]="https://www.myinstants.com/media/sounds/anime-ahh.mp3",['goofy']="https://www.myinstants.com/media/sounds/goofy-ahh-sounds.mp3"}do
+                writefile(const0.."/sounds/"..ctx..'.mp3',game:HttpGet(const6,true));
+                task.wait(1);
+            end;
+        end);
+    end;
+    local _={};
+    local temp1={'None'};
+    local temp2=true;
+    task.spawn(function()
+        while temp2 do
+            for ctx=1,#temp1 do
+                temp1[ctx]=nil;
+            end;
+            table.insert(temp1,'None');
+            for ctx,ctx in listfiles(const0.."/sounds")do
+                local const6=string.split(ctx,"sounds");
+                ctx=string.sub(const6[2],2,string.len(ctx));
+                table.insert(temp1,ctx);
+                if not const1[ctx]and pcall(getcustomasset,const0.."/sounds/"..ctx)then
+                    const1[ctx]=getcustomasset(const0..'/sounds/'..ctx);
+                end;
+            end;
+            for ctx=1,#_ do
+                _[ctx]=nil;
+            end;
+            for const6,const6 in listfiles(const0..'/chat spam lists')do
+                const6=string.gsub(string.gsub(const6,const0.."/chat spam lists/",""),const0..'\\chat spam lists\92',"");
+                table.insert(_,const6);
+                if not const2[const6]then
+                    const2[const6]=ctx:JSONDecode(readfile(const0..'/chat spam lists/'..const6));
+                end;
+            end;
+            task.wait(3);
+        end;
+    end);
+    if not isfolder(const0..'/chat spam lists')then
+        makefolder(const0..'/chat spam lists');
+    end;
+    if not isfile(const0.."/chat spam lists/default.txt")then
+        writefile(const0.."/chat spam lists/default.txt",ctx:JSONEncode({"but doctor prognosis: OWNED",'but doctor results: \240\159\148\165',"looks like you need to talk to your doctor",'speak to your doctor about this one',"but analysis: PWNED","but diagnosis: OWND"}));
+    end;
+    local const1=isfile(const0..'/cache/lastfile.json');
+    if not const1 then
+        writefile(const0..'/cache/lastfile.json',ctx:JSONEncode({}));
+    end;
+    local const2;
+    local temp3=isfile(const0..'/cache/settings.json');
+    if not temp3 then
+        writefile(const0.."/cache/settings.json",ctx:JSONEncode({}));
+    else
+        const2=ctx:JSONDecode(readfile(const0..'/cache/settings.json'));
+    end;
+    local temp5;
+    if isfile(const0.."/theme.json")then
+        local const6=ctx:JSONDecode(readfile(const0..'/theme.json'));
+        temp5=const6.Title;
+        const3[2][const3[1]].theme={accent=Color3.fromRGB(table.unpack(const6['Accent Color'])),text=Color3.fromRGB(table.unpack(const6["Text Color"])),background=Color3.fromRGB(table.unpack(const6['Background Color'])),lightbackground=Color3.fromRGB(table.unpack(const6['Light Background Color'])),hidden=Color3.fromRGB(table.unpack(const6["Hidden Color"])),hiddenText=Color3.fromRGB(table.unpack(const6["Hidden Text Color"])),outline=Color3.fromRGB(table.unpack(const6["Outline Color"]))};
+    else
+        local const6={['Title']=const4,['Accent Color']={127,72,163},["Text Color"]={255,255,255},["Background Color"]={35,35,35},["Light Background Color"]={50,50,50},["Hidden Color"]={26,26,26},["Hidden Text Color"]={200,200,200},["Outline Color"]={0,0,0}};
+        writefile(const0.."/theme.json",ctx:JSONEncode(const6));
+    end;
+    local temp4=const3[2][const3[1]]:CreateMenu(temp5 or const4,not temp3 or const5 or const2.open,temp3 and const2.index or 1);
+    const3[2][const3[1]].GetValue=temp4.GetValue;
+    const3[2][const3[1]].sectionIndexes=temp4.sectionIndexes;
+    local function const3()
         local ctx={};
-        function cell8.new(cell1,cell0,cell4,cell5,cell6)
-            cell0=cell0 or{};
-            local cell8={};
-            local cell2={model=cell1,parts=cell8,properties=cell0,ignore=cell6,hide=(type(cell4)=="table"and cell4)};
-            local cell4=cell1:GetDescendants();
-            table.insert(cell4,cell1);
-            table.insert(ctx,cell2);
-            local function cell6()
-                table.remove(ctx,table.find(ctx,cell2));
-            end;
-            local function ctx(ctx)
-                if ctx:IsA("BasePart")then
-                    table.insert(cell8,ctx);elseif cell5 and(ctx.ClassName=='Decal'or ctx.ClassName=="Texture")then
-                    ctx:Destroy();
-                end;
-            end;
-            for cell1,cell1 in cell4 do
-                ctx(cell1);
-            end;
-            table.insert(cell7,cell1.DescendantAdded:Connect(ctx));
-            return cell0,cell6;
+        for const6,const6 in listfiles(const0..'/configs')do
+            table.insert(ctx,table.pack(string.gsub(string.gsub(string.gsub(const6,".json",''),const0..'/configs/',''),const0.."\\configs\92",''))[1]);
         end;
-        table.insert(cell7,game:GetService("RunService").RenderStepped:Connect(function()
+        return ctx;
+    end;
+    local function const5(ctx)
+        for ctx,const6 in ctx do
+            local const1,const3=table.unpack(string.split(ctx,'%%'));
+            if type(const6)=='table'then
+                const6=Color3.new(table.unpack(const6));
+            end;
+            temp4:SetValue(const1,const3,const6);
+        end;
+    end;
+    local function const2(const6,const1)
+        writefile(const6,ctx:JSONEncode(const1));
+    end;
+    local function const4()
+        local ctx={};
+        for const6,const1 in temp4.sectionIndexes do
+            const6=const6.."%%";
+            for const1,const3 in const1.flags do
+                local const0=const3.value;
+                if typeof(const0)=="Color3"then
+                    const0={const0.const1,const0.G,const0.const7};
+                end;
+                ctx[const6..const1]=const0;
+            end;
+        end;
+        return ctx;
+    end;
+    local function temp3(const1)
+        return function(const3)
+            if const3~=nil then
+                local const6=ctx:JSONDecode(readfile(const0..'/cache/lastfile.json'));
+                local ctx={};
+                const6[const1]=const3;
+                for const6,const6 in temp4.keybinds do
+                    local const1,const3=table.unpack(const6);
+                    table.insert(ctx,{const3.toggle.section.name.."%%"..const3.toggle.name,const1});
+                end;
+                const6["Keybinds"]=ctx;
+                const2(const0..'/cache/lastfile.json',const6);
+            end;
+            local ctx=const6[const1];
+            if ctx then
+                ctx(const3);
+            end;
+        end;
+    end;
+    temp4.updateCache=function()
+        const2(const0.."/cache/settings.json",{open=temp4.open,index=temp4.tabIndex});
+    end;
+    local temp5=temp4:CreateTab("Legit");
+    local temp6=temp4:CreateTab('Rage');
+    local temp7=temp4:CreateTab('Visuals');
+    local temp8=temp4:CreateTab("Misc");
+    local temp9=temp4:CreateTab("Settings");
+    local temp10=temp5:CreateSection("Aim Bot",false,"half");
+    local temp11=temp10:AddSection('FOV Settings',false,"half");
+    local temp12=temp5:CreateSection("Silent Aim",true,'half');
+    local temp13=temp5:CreateSection("Backtracking",false,'half');
+    local temp14=temp13:AddSection("Hit Boxes");
+    local temp15=temp5:CreateSection('Gun Mods',true,'half');
+    local temp5=temp6:CreateSection('Rage Bot',false,"half");
+    local temp16=temp6:CreateSection('Knife Bot',false,"half");
+    local temp17=temp6:CreateSection("Anti Aim",true,"whole");
+    local temp6=temp7:CreateSection('Enemy ESP',false,"whole");
+    local temp18=temp7:CreateSection("Chams",true,"half");
+    local temp19=temp18:AddSection("More Chams");
+    local e=temp18:AddSection('World Visuals');
+    local temp20=temp7:CreateSection('Third Person',true,'half');
+    local temp7=temp20:AddSection("Crosshair");
+    local temp21=temp8:CreateSection('Movement',false,"half");
+    local temp22=temp8:CreateSection("Sounds",false,"half");
+    local temp23=temp8:CreateSection('Tweaks',true,'third');
+    local temp24=temp8:CreateSection("Chat Spam",true,'third');
+    local temp25=temp8:CreateSection("Server Hopper",true,"third");
+    temp10:AddToggle((const7[2][const7[1]]),false,temp3("Aim Bot%%Enabled")):AddKeyBind(nil,'Key Bind');
+    temp10:AddToggle('Visible Check',false,temp3('Aim Bot%%Visible Check'));
+    temp10:AddSlider('Smoothness',0,0,0.99,0.01,'x',temp3("Aim Bot%%Smoothness"));
+    temp10:AddDropdown('Target Part','Head',{'Head','Torso'},temp3("Aim Bot%%Target Part"));
+    temp10:AddToggle("Use FOV",false,temp3('Aim Bot%%Use FOV'));
+    temp10:AddSlider("FOV Radius",300,2,1000,1,'px',temp3("Aim Bot%%FOV Radius"));
+    temp10:AddToggle('Show FOV Circle',false,temp3('Aim Bot%%Show FOV Circle')):AddKeyBind(nil,"FOV Key Bind"):AddColorPicker("FOV Circle Color",Color3.new(1,1,1),temp3('Aim Bot%%FOV Circle Color'));
+    temp10:AddToggle('Use Dead FOV',false,temp3("Aim Bot%%Use Dead FOV"));
+    temp10:AddSlider("Dead FOV Radius",100,1,1000,1,"px",temp3('Aim Bot%%Dead FOV Radius'));
+    temp10:AddToggle('Show Dead FOV Circle',false,temp3("Aim Bot%%Show Dead FOV Circle")):AddKeyBind(nil,'Dead FOV Key Bind'):AddColorPicker("Dead FOV Circle Color",Color3.new(1,1,1),temp3("Aim Bot%%Dead FOV Circle Color"));
+    temp11:AddToggle("FOV Follows Recoil",false,temp3("FOV Settings%%FOV Follows Recoil"));
+    temp11:AddToggle('Dynamic FOV',false,temp3('FOV Settings%%Dynamic FOV'));
+    temp11:AddSlider("Circle Opacity",100,1,100,1,"%",temp3("FOV Settings%%Circle Opacity"));
+    temp11:AddToggle("Fill Circles",false,temp3('FOV Settings%%Fill Circles'));
+    temp12:AddToggle((const7[2][const7[1]]),false,temp3("Silent Aim%%Enabled")):AddKeyBind(nil,'Key Bind');
+    temp12:AddToggle("Visible Check",false,temp3('Silent Aim%%Visible Check'));
+    temp12:AddSlider('Hit Chance',100,1,100,1,'%',temp3("Silent Aim%%Hit Chance"));
+    temp12:AddSlider('Head Shot Chance',100,0,100,1,"%",temp3('Silent Aim%%Head Shot Chance'));
+    temp12:AddToggle('Use FOV',false,temp3('Silent Aim%%Use FOV'));
+    temp12:AddSlider("FOV Radius",300,2,1000,1,"px",temp3("Silent Aim%%FOV Radius"));
+    temp12:AddToggle('Show FOV Circle',false,temp3("Silent Aim%%Show FOV Circle")):AddKeyBind(nil,"FOV Key Bind"):AddColorPicker("FOV Circle Color",Color3.new(1,1,1),temp3('Silent Aim%%FOV Circle Color'));
+    temp12:AddToggle("Use Dead FOV",false,temp3("Silent Aim%%Use Dead FOV"));
+    temp12:AddSlider("Dead FOV Radius",100,1,1000,1,'px',temp3('Silent Aim%%Dead FOV Radius'));
+    temp12:AddToggle("Show Dead FOV Circle",false,temp3('Silent Aim%%Show Dead FOV Circle')):AddKeyBind(nil,"Dead FOV Key Bind"):AddColorPicker('Dead FOV Circle Color',Color3.new(1,1,1),temp3('Silent Aim%%Dead FOV Circle Color'));
+    temp14:AddToggle((const7[2][const7[1]]),false,temp3('Hit Boxes%%Enabled')):AddKeyBind(nil,'Key Bind'):AddColorPicker("Color",Color3.new(0.1,0.1,1),temp3("Hit Boxes%%Color"));
+    temp14:AddDropdown("Hit Part","Head",{"Head","Torso"},temp3('Hit Boxes%%Hit Part'));
+    temp14:AddSlider('Size',12,1,12,1," Studs",temp3('Hit Boxes%%Size'));
+    temp14:AddSlider('Transparency',50,0,100,1,"%",temp3("Hit Boxes%%Transparency"));
+    temp14:AddDropdown('Material',"SmoothPlastic",{"ForceField","SmoothPlastic",'Glass'},temp3('Hit Boxes%%Material'));
+    temp13:AddToggle((const7[2][const7[1]]),false,temp3("Backtracking%%Enabled")):AddKeyBind(nil,'Key Bind'):AddColorPicker("Character Color",Color3.new(0.1,0.1,1),temp3('Backtracking%%Characters Color'));
+    temp13:AddSlider('Refresh Rate',2,1,10,1,' Characters/Second',temp3('Backtracking%%Refresh Rate'));
+    temp13:AddSlider('Character Duration',1,0.1,1,0.1,' Seconds',temp3("Backtracking%%Character Duration"));
+    temp13:AddSlider('Character Transparency',50,0,100,1,'%',temp3("Backtracking%%Character Transparency"));
+    temp13:AddDropdown('Character Material','ForceField',{"ForceField",'SmoothPlastic',"Glass"},temp3("Backtracking%%Character Material"));
+    temp13:AddToggle('Clone Character',true,temp3("Backtracking%%Clone Character"));
+    temp15:AddToggle("No Recoil",false,temp3("Gun Mods%%No Recoil"));
+    temp15:AddToggle('No Spread',false,temp3('Gun Mods%%No Spread'));
+    temp15:AddToggle('Small Crosshair',false,temp3('Gun Mods%%Small Crosshair'));
+    temp15:AddToggle('No Crosshair',false,temp3("Gun Mods%%No Crosshair"));
+    temp15:AddToggle('No Sniper Scope',false,temp3("Gun Mods%%No Sniper Scope"));
+    temp15:AddToggle('No Camera Sway',false,temp3("Gun Mods%%No Camera Sway"));
+    temp15:AddToggle('No Walk Sway',false,temp3("Gun Mods%%No Walk Sway"));
+    temp15:AddToggle('No Gun Sway',false,temp3("Gun Mods%%No Gun Sway"));
+    temp5:AddToggle((const7[2][const7[1]]),false,temp3("Rage Bot%%Enabled")):AddKeyBind(nil,"Key Bind");
+    temp5:AddToggle("Shoot Effects",false,temp3("Rage Bot%%Shoot Effects"));
+    temp5:AddToggle("Fire Position Scanning",false,temp3('Rage Bot%%Fire Position Scanning'));
+    temp5:AddSlider('Fire Position Offset',9,1,10,0.5,' Studs',temp3("Rage Bot%%Fire Position Offset"));
+    temp5:AddToggle("Hit Position Scanning",false,temp3('Rage Bot%%Hit Position Scanning'));
+    temp5:AddSlider("Hit Position Offset",6,1,10,0.5,' Studs',temp3('Rage Bot%%Hit Position Offset'));
+    temp5:AddToggle("Firerate",false,temp3("Rage Bot%%Firerate"));
+    temp5:AddToggle('Only Shoot Target Status',false,temp3("Rage Bot%%Only Shoot Target Status")):AddKeyBind(nil,'Target Key Bind');
+    temp5:AddToggle('Whitelist Friendly Status',true,temp3("Rage Bot%%Whitelist Friendly Status")):AddKeyBind(nil,'Friendly Key Bind');
+    temp16:AddToggle("Kill All Enabled",false,temp3("Knife Bot%%Kill All Enabled")):AddKeyBind(nil,'Key Bind');
+    temp16:AddToggle("Only When Holding Knife",false,temp3("Knife Bot%%Only When Holding Knife"));
+    temp16:AddToggle('Only Kill Target Status',false,temp3("Knife Bot%%Only Kill Target Status")):AddKeyBind(nil,'Terget Key Bind');
+    temp16:AddToggle('Whitelist Friendly Status',true,temp3('Knife Bot%%Whitelist Friendly Status')):AddKeyBind(nil,"Friendly Key Bind");
+    temp17:AddToggle((const7[2][const7[1]]),false,temp3('Anti Aim%%Enabled'));
+    temp17:AddToggle('Yaw',false,temp3("Anti Aim%%Yaw"));
+    temp17:AddSlider('Yaw Amount',180,0,360,1," Degrees",temp3('Anti Aim%%Yaw Amount'));
+    temp17:AddDropdown('Yaw Mode','Relative',{"Relative","Absolute"},temp3('Anti Aim%%Yaw Mode'));
+    temp17:AddToggle('Pitch',false,temp3("Anti Aim%%Pitch"));
+    temp17:AddSlider("Pitch Amount",0,0,180,1," Degrees",temp3("Anti Aim%%Pitch Amount"));
+    temp17:AddDropdown("Pitch Mode",'Relative',{"Relative",'Absolute'},temp3("Anti Aim%%Pitch Mode"));
+    temp17:AddToggle('Spin Bot',false,temp3("Anti Aim%%Spin Bot"));
+    temp17:AddSlider("Spin Speed",180,0,1800,1," Degrees/Second",temp3('Anti Aim%%Spin Speed'));
+    temp17:AddDropdown("Spin Direction","Right",{"Left",'Right'},temp3("Anti Aim%%Spin Direction"));
+    temp17:AddToggle('Jitter',false,temp3("Anti Aim%%Jitter"));
+    temp17:AddSlider('Jitter Speed',6,0,12,1," Shakes/Second",temp3('Anti Aim%%Jitter Speed'));
+    temp17:AddToggle('Force Stance',false,temp3('Anti Aim%%Force Stance'));
+    temp17:AddDropdown('Set Stance',"Prone",{'Stand','Crouch','Prone'},temp3("Anti Aim%%Set Stance"));
+    temp6:AddToggle((const7[2][const7[1]]),true,temp3("Enemy ESP%%Enabled")):AddKeyBind(nil,"Key Bind");
+    temp6:AddToggle('Boxes',false,temp3('Enemy ESP%%Boxes')):AddColorPicker('Box Color',Color3.fromRGB(0,255,255),temp3("Enemy ESP%%Box Color"));
+    temp6:AddSlider('Box Opacity',100,1,100,1,'%',temp3("Enemy ESP%%Box Opacity"));
+    temp6:AddToggle("Box Outlines",false,temp3('Enemy ESP%%Box Outlines')):AddColorPicker("Box Outline Color",Color3.fromRGB(0,0,0),temp3('Enemy ESP%%Box Outline Color'));
+    temp6:AddSlider('Box Outline Opacity',100,1,100,1,"%",temp3("Enemy ESP%%Box Outline Opacity"));
+    temp6:AddToggle('Fill Boxes',false,temp3("Enemy ESP%%Fill Boxes")):AddColorPicker("Box Inside Color",Color3.fromRGB(0,255,255),temp3("Enemy ESP%%Box Inside Color"));
+    temp6:AddSlider("Box Inside Opacity",100,1,100,1,"%",temp3('Enemy ESP%%Box Inside Opacity'));
+    temp6:AddToggle('Health Bar',false,temp3("Enemy ESP%%Health Bar")):AddColorPicker('Damage Color',Color3.fromRGB(255,0,0),temp3("Enemy ESP%%Damage Color")):AddColorPicker("Health Color",Color3.fromRGB(0,255,0),temp3('Enemy ESP%%Health Color'));
+    temp6:AddToggle("Health Bar Outline",false,temp3('Enemy ESP%%Health Bar Outline')):AddColorPicker("Health Outline Color",Color3.fromRGB(0,0,0),temp3("Enemy ESP%%Health Outline Color"));
+    temp6:AddToggle('Tracers',false,temp3('Enemy ESP%%Tracers')):AddColorPicker("Tracer Color",Color3.fromRGB(0,255,255),temp3('Enemy ESP%%Tracer Color'));
+    temp6:AddSlider("Tracer Opacity",100,1,100,1,'%',temp3("Enemy ESP%%Tracer Opacity"));
+    temp6:AddToggle("Tracer Outlines",false,temp3("Enemy ESP%%Tracer Outlines")):AddColorPicker('Tracer Outline Color',Color3.fromRGB(0,0,0),temp3("Enemy ESP%%Tracer Outline Color"));
+    temp6:AddSlider("Tracer Outlines Opacity",100,1,100,1,"%",temp3("Enemy ESP%%Tracer Outlines Opacity"));
+    temp6:AddDropdown("Tracer Origin",'Bottom',{'Middle',"Top","Bottom"},temp3("Enemy ESP%%Tracer Origin"));
+    temp6:AddToggle('Names',false,temp3('Enemy ESP%%Names')):AddColorPicker('Names Color',Color3.fromRGB(255,255,255),temp3('Enemy ESP%%Names Color'));
+    temp6:AddToggle("Weapons",false,temp3("Enemy ESP%%Weapons")):AddColorPicker("Weapons Color",Color3.fromRGB(255,255,255),temp3("Enemy ESP%%Weapons Color"));
+    temp6:AddToggle("Distances",false,temp3("Enemy ESP%%Distances")):AddColorPicker('Distances Color',Color3.fromRGB(255,255,255),temp3('Enemy ESP%%Distances Color'));
+    temp6:AddToggle('Health Percents',false,temp3('Enemy ESP%%Health Percents')):AddColorPicker('Health Number Color',Color3.fromRGB(255,255,255),temp3("Enemy ESP%%Health Number Color"));
+    temp6:AddToggle('Text Outlines',true,temp3('Enemy ESP%%Text Outlines')):AddColorPicker('Text Outline Color',Color3.fromRGB(0,0,0),temp3('Enemy ESP%%Text Outline Color'));
+    temp6:AddToggle("Highlight Chams",false,temp3("Enemy ESP%%Highlight Chams")):AddColorPicker('Highlight Outline Color',Color3.fromRGB(0,0,0),temp3('Enemy ESP%%Highlight Outline Color')):AddColorPicker('Highlight Fill Color',Color3.fromRGB(0,0,255),temp3("Enemy ESP%%Highlight Fill Color"));
+    temp6:AddSlider("Highlight Fill Transparency",50,0,100,1,'%',temp3("Enemy ESP%%Highlight Fill Opacity"));
+    temp6:AddSlider("Highlight Outline Transparency",0,0,100,1,"%",temp3("Enemy ESP%%Highlight Outline Opacity"));
+    temp6:AddToggle("Highlight Visible Check",false,temp3('Enemy ESP%%Highlight Visible Check'));
+    temp18:AddToggle('Arm Chams',false,temp3('Chams%%Arm Chams')):AddColorPicker('Arm Color',Color3.new(0.1,0.1,1),temp3('Chams%%Arm Color'));
+    temp18:AddSlider("Arm Transparency",50,0,100,1,"%",temp3('Chams%%Arm Transparency'));
+    temp18:AddDropdown('Arm Material',"ForceField",{"ForceField","SmoothPlastic","Glass"},temp3('Chams%%Arm Material'));
+    temp18:AddToggle("Gun Chams",false,temp3("Chams%%Gun Chams")):AddColorPicker('Gun Color',Color3.new(0.1,0.1,1),temp3('Chams%%Gun Color'));
+    temp18:AddSlider("Gun Transparency",50,0,100,1,'%',temp3("Chams%%Gun Transparency"));
+    temp18:AddDropdown('Gun Material','ForceField',{'ForceField','SmoothPlastic','Glass'},temp3('Chams%%Gun Material'));
+    temp19:AddToggle("Third Person Character Chams",false,temp3("More Chams%%Third Person Character Chams")):AddColorPicker('Character Color',Color3.new(0.1,0.1,1),temp3('More Chams%%Character Color'));
+    temp19:AddSlider("Character Transparency",50,0,100,1,"%",temp3('More Chams%%Character Transparency'));
+    temp19:AddDropdown("Character Material",'ForceField',{'ForceField',"SmoothPlastic","Glass"},temp3('More Chams%%Character Material'));
+    e:AddToggle('Ambient',false,temp3("World Visuals%%Ambient")):AddKeyBind(nil,"Ambient Key Bind"):AddColorPicker("Ambient Color",Color3.new(0.1,0.1,1),temp3('World Visuals%%Ambient Color'));
+    e:AddToggle("Bullet Tracers",false,temp3("World Visuals%%Bullet Tracers")):AddKeyBind(nil,'Tracers Key Bind'):AddColorPicker('Color One',Color3.new(0.1,0.1,1),temp3('World Visuals%%Color One')):AddColorPicker("Color Two",Color3.new(1,0.9,0.9),temp3('World Visuals%%Color Two'));
+    e:AddSlider("Tracers Size",0.1,0.05,3,0.05,' Studs',temp3("World Visuals%%Tracers Size"));
+    e:AddSlider('Tracers Transparency',50,0,100,1,'%',temp3("World Visuals%%Tracers Transparency"));
+    e:AddDropdown("Tracers Material",'ForceField',{'ForceField','SmoothPlastic','Glass'},temp3("World Visuals%%Tracers Material"));
+    e:AddToggle('Impact Points',false,temp3('World Visuals%%Impact Points')):AddKeyBind(nil,'Points Key Bind'):AddColorPicker("Points Color",Color3.new(0.1,0.1,1),temp3("World Visuals%%Points Color"));
+    e:AddSlider('Points Transparency',50,0,100,1,"%",temp3('World Visuals%%Points Transparency'));
+    e:AddDropdown('Points Material',"ForceField",{'ForceField','SmoothPlastic',"Glass"},temp3("World Visuals%%Points Material"));
+    e:AddSlider('Duration',4,1,5,0.5," Seconds",temp3('World Visuals%%Duration'));
+    temp20:AddToggle((const7[2][const7[1]]),false,temp3("Third Person%%Enabled")):AddKeyBind(nil,'Key Bind');
+    temp20:AddToggle('Show Character',false,temp3("Third Person%%Show Character"));
+    temp20:AddToggle('Show Character While Aiming',false,temp3("Third Person%%Show Character While Aiming"));
+    temp20:AddSlider("Camera Offset X",0,-20.0,20,1," Studs",temp3("Third Person%%Camera Offset X"));
+    temp20:AddSlider("Camera Offset Y",0,-20.0,20,1," Studs",temp3('Third Person%%Camera Offset Y'));
+    temp20:AddSlider("Camera Offset Z",7,-20.0,20,1," Studs",temp3('Third Person%%Camera Offset Z'));
+    temp20:AddToggle('Camera Offset Always Visible',true,temp3('Third Person%%Camera Offset Always Visible'));
+    temp20:AddToggle("Apply Anti Aim To Character",true,temp3("Third Person%%Apply Anti Aim To Character"));
+    temp7:AddToggle((const7[2][const7[1]]),false,temp3('Crosshair%%Enabled')):AddKeyBind(nil,"Key Bind"):AddColorPicker("Crosshair Color",Color3.new(0.1,0.1,1),temp3("Crosshair%%Crosshair Color"));
+    temp7:AddToggle("Show Dot",false,temp3('Crosshair%%Show Dot'));
+    temp7:AddToggle("Follow Recoil",false,temp3('Crosshair%%Follow Recoil'));
+    temp7:AddSlider('X Size',10,1,50,1," px",temp3("Crosshair%%X Size"));
+    temp7:AddSlider('Y Size',10,1,50,1," px",temp3('Crosshair%%Y Size'));
+    temp7:AddSlider("X Space",10,1,50,1," px",temp3("Crosshair%%X Space"));
+    temp7:AddSlider("Y Space",10,1,50,1," px",temp3("Crosshair%%Y Space"));
+    temp7:AddSlider("Spin Speed",0,0,3,0.05,' Spins/Second',temp3("Crosshair%%Spin Speed"));
+    temp7:AddToggle('Rainbow Crosshair',false,temp3('Crosshair%%Rainbow Crosshair'));
+    temp7:AddSlider('Rainbow Speed',0.5,0,3,0.05," Rainbows/Second",temp3("Crosshair%%Rainbow Speed"));
+    temp21:AddToggle('Walk Speed',false,temp3('Movement%%Walk Speed')):AddKeyBind(nil,"Walk Bind");
+    temp21:AddSlider('Set Speed',50,10,250,1,' Studs/Second',temp3('Movement%%Set Speed'));
+    temp21:AddToggle('Jump Power',false,temp3("Movement%%Jump Power")):AddKeyBind(nil,'Jump Bind');
+    temp21:AddSlider("Height Addition",10,1,15,1,' Studs',temp3("Movement%%Height Addition"));
+    temp21:AddToggle("No Fall Damage",false,temp3('Movement%%No Fall Damage'));
+    temp21:AddToggle("Bunny Hop",false,temp3('Movement%%Bunny Hop')):AddKeyBind(nil,'BHop Bind');
+    temp21:AddToggle("Only While Jumping",true,temp3("Movement%%Only While Jumping"));
+    temp21:AddToggle('Fly',false,temp3('Movement%%Fly')):AddKeyBind(nil,"Fly Bind");
+    temp21:AddSlider('Fly Speed',50,10,250,1,' Studs/Second',temp3("Movement%%Fly Speed"));
+    temp22:AddDropdown("Shoot Sound",'None',temp1,temp3("Sounds%%Shoot Sound"));
+    temp22:AddDropdown('Hit Sound',"None",temp1,temp3("Sounds%%Hit Sound"));
+    temp22:AddDropdown('Kill Sound',"None",temp1,temp3('Sounds%%Kill Sound'));
+    temp22:AddDropdown("Got Hit Sound","None",temp1,temp3("Sounds%%Got Hit Sound"));
+    temp22:AddDropdown('Glass Breaking Sound','None',temp1,temp3("Sounds%%Glass Breaking Sound"));
+    temp22:AddDropdown("Footstep Sound",'None',temp1,temp3('Sounds%%Footstep Sound'));
+    temp23:AddToggle('Custom Kill Notification',false,temp3("Tweaks%%Custom Kill Notification"));
+    temp23:AddTextBox('Notification Text',"Furry Killed!",temp3("Tweaks%%Notification Text"));
+    temp23:AddButton("Unlock All Attachments",temp3('Tweaks%%Unlock All Attachments'));
+    temp23:AddButton("Unlock All Knives",temp3('Tweaks%%Unlock All Knives'));
+    temp23:AddButton("Unlock All Camos",temp3("Tweaks%%Unlock All Camos"));
+    temp23:AddButton('Unlock All',temp3("Tweaks%%Unlock All"));
+    temp24:AddToggle((const7[2][const7[1]]),false,temp3("Chat Spam%%Enabled")):AddKeyBind(nil,'Key Bind');
+    temp24:AddDropdown("Spam List","default.txt",_,temp3("Chat Spam%%Spam List"));
+    temp24:AddSlider("Spam Delay",2.51,2.51,5,0.01," Seconds",temp3("Chat Spam%%Spam Delay"));
+    temp24:AddToggle("Team Chat",false,temp3('Chat Spam%%Team Chat'));
+    temp25:AddToggle("Server Hop On Votekick",false,temp3("Server Hopper%%Server Hop On Votekick"));
+    temp25:AddButton('Server Hop',temp3('Server Hopper%%Server Hop'));
+    temp25:AddButton('Rejoin',temp3('Server Hopper%%Rejoin'));
+    temp25:AddButton('Copy Join Script',temp3('Server Hopper%%Copy Join Script'));
+    temp25:AddButton("Clear Cached Servers",temp3("Server Hopper%%Clear Cached Servers"));
+    temp9:CreatePlayerList({"Friendly","Target"},{status=function(ctx,const6)
+        const8[ctx]=const6;
+    end,votekick=function(ctx)
+    end,spectate=function(ctx)
+    end});
+    local const7=temp9:CreateSection("Cheat Settings",false,'third');
+    local const8=temp9:CreateSection('Configuration',true,'third');
+    const7:AddToggle('Save Last Config',true,temp3('Cheat Settings%%Save Last Config'));
+    const7:AddToggle("Show Keybind List",false,temp3('Cheat Settings%%Show Keybind List'));
+    const7:AddToggle('Show Key Name',false,temp3('Cheat Settings%%Show Key Name'));
+    const7:AddButton('Unload',function()
+        const9[2][const9[1]]();
+        temp2=false;
+        for ctx,ctx in game:GetService('CoreGui'):GetChildren()do
+            if ctx.Name=='Drawing API By iRay'then
+                ctx:Destroy();
+            end;
+        end;
+        for ctx,ctx in const10 do
+            pcall(function()
+                ctx:Disconnect();
+            end);
+        end;
+    end);
+    local const7=const8:AddDropdown('Config List',"Config",const3(),temp3('Configuration%%Config List'));
+    const8:AddButton('Load Config',temp3('Configuration%%Load Config'));
+    const8:AddButton("Update Config List",temp3('Configuration%%Update Config List'));
+    const8:AddTextBox('Config Name',"New Config",temp3('Configuration%%Config Name'));
+    const8:AddButton('Save Config',temp3("Configuration%%Save Config"));
+    const6["Cheat Settings%%Show Keybind List"]=function(ctx)
+        if ctx then
+            task.delay(0.05,function()
+                temp4:CreateKeyList(temp4:GetValue('Cheat Settings',"Show Key Name"));
+            end);elseif temp4.DestroyKeyList then
+            temp4:DestroyKeyList();
+        end;
+    end;
+    const6["Cheat Settings%%Show Key Name"]=function(ctx)
+        if temp4:GetValue("Cheat Settings",'Show Keybind List')then
+            const6["Cheat Settings%%Show Keybind List"](false);
+            const6['Cheat Settings%%Show Keybind List'](true);
+        end;
+    end;
+    const6['Configuration%%Load Config']=function()
+        local const6=temp4:GetValue("Configuration",'Config List');
+        if const6 and isfile(const0..'/configs/'..const6..".json")then
+            const5(ctx:JSONDecode(readfile(const0.."/configs/"..const6..".json")));
+            temp4:SetValue("Configuration","Config Name",const6);
+        end;
+    end;
+    const6["Configuration%%Update Config List"]=function()
+        const7.options=const3();
+    end;
+    const6["Configuration%%Save Config"]=function()
+        const2(const0..'/configs/'..temp4:GetValue("Configuration",'Config Name')..".json",const4());
+    end;
+    if const1 then
+        local const6=ctx:JSONDecode(readfile(const0.."/cache/lastfile.json"));
+        if const6['Cheat Settings%%Save Last Config']~=false then
+            const5(const6);
+        end;
+        local ctx=const6['Keybinds'];
+        if ctx then
             for ctx,ctx in ctx do
-                if ctx.model:IsDescendantOf(workspace)then
-                    for cell1,cell1 in ctx.parts do
-                        if ctx.hide and table.find(ctx.hide,cell1)then
-                            cell1.Transparency=1;elseif cell1.Transparency<1 or ctx.ignore then
-                            for ctx,cell0 in ctx.properties do
-                                if ctx=="Color"and cell1:IsA("SpecialMesh")then
-                                    cell1.VertexColor=Vector3.new(cell0.cell0*1.2,cell0.G*1.2,cell0.cell7*1.2);
-                                end;
-                                cell1[ctx]=cell0;
-                            end;
-                        end;
-                    end;
-                end;
-            end;
-        end));end;
-    end;
-end
-
-local function prog2(ctx)
-    local cell6=ctx[6];
-    local cell1=ctx[1];
-    local cell3=ctx[3];
-    local cell0=ctx[0];
-    local cell5=ctx[5];
-    local cell7=ctx[7];
-    local cell9=ctx[9];
-    local cell2=ctx[2];
-    local cell4=ctx[4];
-    local cell10=ctx[10];
-    local cell8=ctx[8];
-    return function()
-        local ctx=game:GetService('HttpService');
-        if not isfolder(cell0)then
-            makefolder(cell0);
-        end;
-        if not isfolder(cell0.."/configs")then
-            makefolder(cell0..'/configs');
-        end;
-        if not isfolder(cell0..'/cache')then
-            makefolder(cell0.."/cache");
-        end;
-        if not isfile(cell0..'/cache/servers.json')then
-            writefile(cell0.."/cache/servers.json",ctx:JSONEncode({}));
-        end;
-        if not isfolder(cell0..'/sounds')then
-            makefolder(cell0..'/sounds');
-            task.delay(1,function()
-                for ctx,cell6 in{["roblox hit"]='https://www.myinstants.com/media/sounds/roblox-death-sound_ytkBL7X.mp3',['minecraft hit']="https://www.myinstants.com/media/sounds/steve-old-hurt-sound_XKZxUk4.mp3",["discord"]="https://www.myinstants.com/media/sounds/discord-notification.mp3",["taco bell"]='https://www.myinstants.com/media/sounds/taco-bell-bong-sfx.mp3',['bye bye']='https://www.myinstants.com/media/sounds/bye-bye-see-ya-later-audiotrimmer.mp3',['hit marker']='https://www.myinstants.com/media/sounds/hitmarker_2.mp3',['punch']='https://www.myinstants.com/media/sounds/punch-gaming-sound-effect-hd_RzlG1GE.mp3',['minecraft bow']='https://www.myinstants.com/media/sounds/bow_shoot.mp3',['fart']="https://www.myinstants.com/media/sounds/fart-moan3.mp3",['cum']='https://www.myinstants.com/media/sounds/splooge-sound.mp3',["moan"]="https://www.myinstants.com/media/sounds/anime-ahh.mp3",['goofy']="https://www.myinstants.com/media/sounds/goofy-ahh-sounds.mp3"}do
-                    writefile(cell0.."/sounds/"..ctx..'.mp3',game:HttpGet(cell6,true));
-                    task.wait(1);
-                end;
-            end);
-        end;
-        local _={};
-        local var1={'None'};
-        local var2=true;
-        task.spawn(function()
-            while var2 do
-                for ctx=1,#var1 do
-                    var1[ctx]=nil;
-                end;
-                table.insert(var1,'None');
-                for ctx,ctx in listfiles(cell0.."/sounds")do
-                    local cell6=string.split(ctx,"sounds");
-                    ctx=string.sub(cell6[2],2,string.len(ctx));
-                    table.insert(var1,ctx);
-                    if not cell1[ctx]and pcall(getcustomasset,cell0.."/sounds/"..ctx)then
-                        cell1[ctx]=getcustomasset(cell0..'/sounds/'..ctx);
-                    end;
-                end;
-                for ctx=1,#_ do
-                    _[ctx]=nil;
-                end;
-                for cell6,cell6 in listfiles(cell0..'/chat spam lists')do
-                    cell6=string.gsub(string.gsub(cell6,cell0.."/chat spam lists/",""),cell0..'\\chat spam lists\92',"");
-                    table.insert(_,cell6);
-                    if not cell2[cell6]then
-                        cell2[cell6]=ctx:JSONDecode(readfile(cell0..'/chat spam lists/'..cell6));
-                    end;
-                end;
-                task.wait(3);
-            end;
-        end);
-        if not isfolder(cell0..'/chat spam lists')then
-            makefolder(cell0..'/chat spam lists');
-        end;
-        if not isfile(cell0.."/chat spam lists/default.txt")then
-            writefile(cell0.."/chat spam lists/default.txt",ctx:JSONEncode({"but doctor prognosis: OWNED",'but doctor results: \240\159\148\165',"looks like you need to talk to your doctor",'speak to your doctor about this one',"but analysis: PWNED","but diagnosis: OWND"}));
-        end;
-        local cell1=isfile(cell0..'/cache/lastfile.json');
-        if not cell1 then
-            writefile(cell0..'/cache/lastfile.json',ctx:JSONEncode({}));
-        end;
-        local cell2;
-        local var3=isfile(cell0..'/cache/settings.json');
-        if not var3 then
-            writefile(cell0.."/cache/settings.json",ctx:JSONEncode({}));
-        else
-            cell2=ctx:JSONDecode(readfile(cell0..'/cache/settings.json'));
-        end;
-        local var5;
-        if isfile(cell0.."/theme.json")then
-            local cell6=ctx:JSONDecode(readfile(cell0..'/theme.json'));
-            var5=cell6.Title;
-            cell3[2][cell3[1]].theme={accent=Color3.fromRGB(table.unpack(cell6['Accent Color'])),text=Color3.fromRGB(table.unpack(cell6["Text Color"])),background=Color3.fromRGB(table.unpack(cell6['Background Color'])),lightbackground=Color3.fromRGB(table.unpack(cell6['Light Background Color'])),hidden=Color3.fromRGB(table.unpack(cell6["Hidden Color"])),hiddenText=Color3.fromRGB(table.unpack(cell6["Hidden Text Color"])),outline=Color3.fromRGB(table.unpack(cell6["Outline Color"]))};
-        else
-            local cell6={['Title']=cell4,['Accent Color']={127,72,163},["Text Color"]={255,255,255},["Background Color"]={35,35,35},["Light Background Color"]={50,50,50},["Hidden Color"]={26,26,26},["Hidden Text Color"]={200,200,200},["Outline Color"]={0,0,0}};
-            writefile(cell0.."/theme.json",ctx:JSONEncode(cell6));
-        end;
-        local var4=cell3[2][cell3[1]]:CreateMenu(var5 or cell4,not var3 or cell5 or cell2.open,var3 and cell2.index or 1);
-        cell3[2][cell3[1]].GetValue=var4.GetValue;
-        cell3[2][cell3[1]].sectionIndexes=var4.sectionIndexes;
-        local function cell3()
-            local ctx={};
-            for cell6,cell6 in listfiles(cell0..'/configs')do
-                table.insert(ctx,table.pack(string.gsub(string.gsub(string.gsub(cell6,".json",''),cell0..'/configs/',''),cell0.."\\configs\92",''))[1]);
-            end;
-            return ctx;
-        end;
-        local function cell5(ctx)
-            for ctx,cell6 in ctx do
-                local cell1,cell3=table.unpack(string.split(ctx,'%%'));
-                if type(cell6)=='table'then
-                    cell6=Color3.new(table.unpack(cell6));
-                end;
-                var4:SetValue(cell1,cell3,cell6);
-            end;
-        end;
-        local function cell2(cell6,cell1)
-            writefile(cell6,ctx:JSONEncode(cell1));
-        end;
-        local function cell4()
-            local ctx={};
-            for cell6,cell1 in var4.sectionIndexes do
-                cell6=cell6.."%%";
-                for cell1,cell3 in cell1.flags do
-                    local cell0=cell3.value;
-                    if typeof(cell0)=="Color3"then
-                        cell0={cell0.cell1,cell0.G,cell0.cell7};
-                    end;
-                    ctx[cell6..cell1]=cell0;
-                end;
-            end;
-            return ctx;
-        end;
-        local function var3(cell1)
-            return function(cell3)
-                if cell3~=nil then
-                    local cell6=ctx:JSONDecode(readfile(cell0..'/cache/lastfile.json'));
-                    local ctx={};
-                    cell6[cell1]=cell3;
-                    for cell6,cell6 in var4.keybinds do
-                        local cell1,cell3=table.unpack(cell6);
-                        table.insert(ctx,{cell3.toggle.section.name.."%%"..cell3.toggle.name,cell1});
-                    end;
-                    cell6["Keybinds"]=ctx;
-                    cell2(cell0..'/cache/lastfile.json',cell6);
-                end;
-                local ctx=cell6[cell1];
-                if ctx then
-                    ctx(cell3);
-                end;
-            end;
-        end;
-        var4.updateCache=function()
-            cell2(cell0.."/cache/settings.json",{open=var4.open,index=var4.tabIndex});
-        end;
-        local var5=var4:CreateTab("Legit");
-        local var6=var4:CreateTab('Rage');
-        local var7=var4:CreateTab('Visuals');
-        local var8=var4:CreateTab("Misc");
-        local var9=var4:CreateTab("Settings");
-        local var10=var5:CreateSection("Aim Bot",false,"half");
-        local var11=var10:AddSection('FOV Settings',false,"half");
-        local var12=var5:CreateSection("Silent Aim",true,'half');
-        local var13=var5:CreateSection("Backtracking",false,'half');
-        local var14=var13:AddSection("Hit Boxes");
-        local var15=var5:CreateSection('Gun Mods',true,'half');
-        local var5=var6:CreateSection('Rage Bot',false,"half");
-        local var16=var6:CreateSection('Knife Bot',false,"half");
-        local var17=var6:CreateSection("Anti Aim",true,"whole");
-        local var6=var7:CreateSection('Enemy ESP',false,"whole");
-        local var18=var7:CreateSection("Chams",true,"half");
-        local var19=var18:AddSection("More Chams");
-        local e=var18:AddSection('World Visuals');
-        local var20=var7:CreateSection('Third Person',true,'half');
-        local var7=var20:AddSection("Crosshair");
-        local var21=var8:CreateSection('Movement',false,"half");
-        local var22=var8:CreateSection("Sounds",false,"half");
-        local var23=var8:CreateSection('Tweaks',true,'third');
-        local var24=var8:CreateSection("Chat Spam",true,'third');
-        local var25=var8:CreateSection("Server Hopper",true,"third");
-        var10:AddToggle((cell7[2][cell7[1]]),false,var3("Aim Bot%%Enabled")):AddKeyBind(nil,'Key Bind');
-        var10:AddToggle('Visible Check',false,var3('Aim Bot%%Visible Check'));
-        var10:AddSlider('Smoothness',0,0,0.99,0.01,'x',var3("Aim Bot%%Smoothness"));
-        var10:AddDropdown('Target Part','Head',{'Head','Torso'},var3("Aim Bot%%Target Part"));
-        var10:AddToggle("Use FOV",false,var3('Aim Bot%%Use FOV'));
-        var10:AddSlider("FOV Radius",300,2,1000,1,'px',var3("Aim Bot%%FOV Radius"));
-        var10:AddToggle('Show FOV Circle',false,var3('Aim Bot%%Show FOV Circle')):AddKeyBind(nil,"FOV Key Bind"):AddColorPicker("FOV Circle Color",Color3.new(1,1,1),var3('Aim Bot%%FOV Circle Color'));
-        var10:AddToggle('Use Dead FOV',false,var3("Aim Bot%%Use Dead FOV"));
-        var10:AddSlider("Dead FOV Radius",100,1,1000,1,"px",var3('Aim Bot%%Dead FOV Radius'));
-        var10:AddToggle('Show Dead FOV Circle',false,var3("Aim Bot%%Show Dead FOV Circle")):AddKeyBind(nil,'Dead FOV Key Bind'):AddColorPicker("Dead FOV Circle Color",Color3.new(1,1,1),var3("Aim Bot%%Dead FOV Circle Color"));
-        var11:AddToggle("FOV Follows Recoil",false,var3("FOV Settings%%FOV Follows Recoil"));
-        var11:AddToggle('Dynamic FOV',false,var3('FOV Settings%%Dynamic FOV'));
-        var11:AddSlider("Circle Opacity",100,1,100,1,"%",var3("FOV Settings%%Circle Opacity"));
-        var11:AddToggle("Fill Circles",false,var3('FOV Settings%%Fill Circles'));
-        var12:AddToggle((cell7[2][cell7[1]]),false,var3("Silent Aim%%Enabled")):AddKeyBind(nil,'Key Bind');
-        var12:AddToggle("Visible Check",false,var3('Silent Aim%%Visible Check'));
-        var12:AddSlider('Hit Chance',100,1,100,1,'%',var3("Silent Aim%%Hit Chance"));
-        var12:AddSlider('Head Shot Chance',100,0,100,1,"%",var3('Silent Aim%%Head Shot Chance'));
-        var12:AddToggle('Use FOV',false,var3('Silent Aim%%Use FOV'));
-        var12:AddSlider("FOV Radius",300,2,1000,1,"px",var3("Silent Aim%%FOV Radius"));
-        var12:AddToggle('Show FOV Circle',false,var3("Silent Aim%%Show FOV Circle")):AddKeyBind(nil,"FOV Key Bind"):AddColorPicker("FOV Circle Color",Color3.new(1,1,1),var3('Silent Aim%%FOV Circle Color'));
-        var12:AddToggle("Use Dead FOV",false,var3("Silent Aim%%Use Dead FOV"));
-        var12:AddSlider("Dead FOV Radius",100,1,1000,1,'px',var3('Silent Aim%%Dead FOV Radius'));
-        var12:AddToggle("Show Dead FOV Circle",false,var3('Silent Aim%%Show Dead FOV Circle')):AddKeyBind(nil,"Dead FOV Key Bind"):AddColorPicker('Dead FOV Circle Color',Color3.new(1,1,1),var3('Silent Aim%%Dead FOV Circle Color'));
-        var14:AddToggle((cell7[2][cell7[1]]),false,var3('Hit Boxes%%Enabled')):AddKeyBind(nil,'Key Bind'):AddColorPicker("Color",Color3.new(0.1,0.1,1),var3("Hit Boxes%%Color"));
-        var14:AddDropdown("Hit Part","Head",{"Head","Torso"},var3('Hit Boxes%%Hit Part'));
-        var14:AddSlider('Size',12,1,12,1," Studs",var3('Hit Boxes%%Size'));
-        var14:AddSlider('Transparency',50,0,100,1,"%",var3("Hit Boxes%%Transparency"));
-        var14:AddDropdown('Material',"SmoothPlastic",{"ForceField","SmoothPlastic",'Glass'},var3('Hit Boxes%%Material'));
-        var13:AddToggle((cell7[2][cell7[1]]),false,var3("Backtracking%%Enabled")):AddKeyBind(nil,'Key Bind'):AddColorPicker("Character Color",Color3.new(0.1,0.1,1),var3('Backtracking%%Characters Color'));
-        var13:AddSlider('Refresh Rate',2,1,10,1,' Characters/Second',var3('Backtracking%%Refresh Rate'));
-        var13:AddSlider('Character Duration',1,0.1,1,0.1,' Seconds',var3("Backtracking%%Character Duration"));
-        var13:AddSlider('Character Transparency',50,0,100,1,'%',var3("Backtracking%%Character Transparency"));
-        var13:AddDropdown('Character Material','ForceField',{"ForceField",'SmoothPlastic',"Glass"},var3("Backtracking%%Character Material"));
-        var13:AddToggle('Clone Character',true,var3("Backtracking%%Clone Character"));
-        var15:AddToggle("No Recoil",false,var3("Gun Mods%%No Recoil"));
-        var15:AddToggle('No Spread',false,var3('Gun Mods%%No Spread'));
-        var15:AddToggle('Small Crosshair',false,var3('Gun Mods%%Small Crosshair'));
-        var15:AddToggle('No Crosshair',false,var3("Gun Mods%%No Crosshair"));
-        var15:AddToggle('No Sniper Scope',false,var3("Gun Mods%%No Sniper Scope"));
-        var15:AddToggle('No Camera Sway',false,var3("Gun Mods%%No Camera Sway"));
-        var15:AddToggle('No Walk Sway',false,var3("Gun Mods%%No Walk Sway"));
-        var15:AddToggle('No Gun Sway',false,var3("Gun Mods%%No Gun Sway"));
-        var5:AddToggle((cell7[2][cell7[1]]),false,var3("Rage Bot%%Enabled")):AddKeyBind(nil,"Key Bind");
-        var5:AddToggle("Shoot Effects",false,var3("Rage Bot%%Shoot Effects"));
-        var5:AddToggle("Fire Position Scanning",false,var3('Rage Bot%%Fire Position Scanning'));
-        var5:AddSlider('Fire Position Offset',9,1,10,0.5,' Studs',var3("Rage Bot%%Fire Position Offset"));
-        var5:AddToggle("Hit Position Scanning",false,var3('Rage Bot%%Hit Position Scanning'));
-        var5:AddSlider("Hit Position Offset",6,1,10,0.5,' Studs',var3('Rage Bot%%Hit Position Offset'));
-        var5:AddToggle("Firerate",false,var3("Rage Bot%%Firerate"));
-        var5:AddToggle('Only Shoot Target Status',false,var3("Rage Bot%%Only Shoot Target Status")):AddKeyBind(nil,'Target Key Bind');
-        var5:AddToggle('Whitelist Friendly Status',true,var3("Rage Bot%%Whitelist Friendly Status")):AddKeyBind(nil,'Friendly Key Bind');
-        var16:AddToggle("Kill All Enabled",false,var3("Knife Bot%%Kill All Enabled")):AddKeyBind(nil,'Key Bind');
-        var16:AddToggle("Only When Holding Knife",false,var3("Knife Bot%%Only When Holding Knife"));
-        var16:AddToggle('Only Kill Target Status',false,var3("Knife Bot%%Only Kill Target Status")):AddKeyBind(nil,'Terget Key Bind');
-        var16:AddToggle('Whitelist Friendly Status',true,var3('Knife Bot%%Whitelist Friendly Status')):AddKeyBind(nil,"Friendly Key Bind");
-        var17:AddToggle((cell7[2][cell7[1]]),false,var3('Anti Aim%%Enabled'));
-        var17:AddToggle('Yaw',false,var3("Anti Aim%%Yaw"));
-        var17:AddSlider('Yaw Amount',180,0,360,1," Degrees",var3('Anti Aim%%Yaw Amount'));
-        var17:AddDropdown('Yaw Mode','Relative',{"Relative","Absolute"},var3('Anti Aim%%Yaw Mode'));
-        var17:AddToggle('Pitch',false,var3("Anti Aim%%Pitch"));
-        var17:AddSlider("Pitch Amount",0,0,180,1," Degrees",var3("Anti Aim%%Pitch Amount"));
-        var17:AddDropdown("Pitch Mode",'Relative',{"Relative",'Absolute'},var3("Anti Aim%%Pitch Mode"));
-        var17:AddToggle('Spin Bot',false,var3("Anti Aim%%Spin Bot"));
-        var17:AddSlider("Spin Speed",180,0,1800,1," Degrees/Second",var3('Anti Aim%%Spin Speed'));
-        var17:AddDropdown("Spin Direction","Right",{"Left",'Right'},var3("Anti Aim%%Spin Direction"));
-        var17:AddToggle('Jitter',false,var3("Anti Aim%%Jitter"));
-        var17:AddSlider('Jitter Speed',6,0,12,1," Shakes/Second",var3('Anti Aim%%Jitter Speed'));
-        var17:AddToggle('Force Stance',false,var3('Anti Aim%%Force Stance'));
-        var17:AddDropdown('Set Stance',"Prone",{'Stand','Crouch','Prone'},var3("Anti Aim%%Set Stance"));
-        var6:AddToggle((cell7[2][cell7[1]]),true,var3("Enemy ESP%%Enabled")):AddKeyBind(nil,"Key Bind");
-        var6:AddToggle('Boxes',false,var3('Enemy ESP%%Boxes')):AddColorPicker('Box Color',Color3.fromRGB(0,255,255),var3("Enemy ESP%%Box Color"));
-        var6:AddSlider('Box Opacity',100,1,100,1,'%',var3("Enemy ESP%%Box Opacity"));
-        var6:AddToggle("Box Outlines",false,var3('Enemy ESP%%Box Outlines')):AddColorPicker("Box Outline Color",Color3.fromRGB(0,0,0),var3('Enemy ESP%%Box Outline Color'));
-        var6:AddSlider('Box Outline Opacity',100,1,100,1,"%",var3("Enemy ESP%%Box Outline Opacity"));
-        var6:AddToggle('Fill Boxes',false,var3("Enemy ESP%%Fill Boxes")):AddColorPicker("Box Inside Color",Color3.fromRGB(0,255,255),var3("Enemy ESP%%Box Inside Color"));
-        var6:AddSlider("Box Inside Opacity",100,1,100,1,"%",var3('Enemy ESP%%Box Inside Opacity'));
-        var6:AddToggle('Health Bar',false,var3("Enemy ESP%%Health Bar")):AddColorPicker('Damage Color',Color3.fromRGB(255,0,0),var3("Enemy ESP%%Damage Color")):AddColorPicker("Health Color",Color3.fromRGB(0,255,0),var3('Enemy ESP%%Health Color'));
-        var6:AddToggle("Health Bar Outline",false,var3('Enemy ESP%%Health Bar Outline')):AddColorPicker("Health Outline Color",Color3.fromRGB(0,0,0),var3("Enemy ESP%%Health Outline Color"));
-        var6:AddToggle('Tracers',false,var3('Enemy ESP%%Tracers')):AddColorPicker("Tracer Color",Color3.fromRGB(0,255,255),var3('Enemy ESP%%Tracer Color'));
-        var6:AddSlider("Tracer Opacity",100,1,100,1,'%',var3("Enemy ESP%%Tracer Opacity"));
-        var6:AddToggle("Tracer Outlines",false,var3("Enemy ESP%%Tracer Outlines")):AddColorPicker('Tracer Outline Color',Color3.fromRGB(0,0,0),var3("Enemy ESP%%Tracer Outline Color"));
-        var6:AddSlider("Tracer Outlines Opacity",100,1,100,1,"%",var3("Enemy ESP%%Tracer Outlines Opacity"));
-        var6:AddDropdown("Tracer Origin",'Bottom',{'Middle',"Top","Bottom"},var3("Enemy ESP%%Tracer Origin"));
-        var6:AddToggle('Names',false,var3('Enemy ESP%%Names')):AddColorPicker('Names Color',Color3.fromRGB(255,255,255),var3('Enemy ESP%%Names Color'));
-        var6:AddToggle("Weapons",false,var3("Enemy ESP%%Weapons")):AddColorPicker("Weapons Color",Color3.fromRGB(255,255,255),var3("Enemy ESP%%Weapons Color"));
-        var6:AddToggle("Distances",false,var3("Enemy ESP%%Distances")):AddColorPicker('Distances Color',Color3.fromRGB(255,255,255),var3('Enemy ESP%%Distances Color'));
-        var6:AddToggle('Health Percents',false,var3('Enemy ESP%%Health Percents')):AddColorPicker('Health Number Color',Color3.fromRGB(255,255,255),var3("Enemy ESP%%Health Number Color"));
-        var6:AddToggle('Text Outlines',true,var3('Enemy ESP%%Text Outlines')):AddColorPicker('Text Outline Color',Color3.fromRGB(0,0,0),var3('Enemy ESP%%Text Outline Color'));
-        var6:AddToggle("Highlight Chams",false,var3("Enemy ESP%%Highlight Chams")):AddColorPicker('Highlight Outline Color',Color3.fromRGB(0,0,0),var3('Enemy ESP%%Highlight Outline Color')):AddColorPicker('Highlight Fill Color',Color3.fromRGB(0,0,255),var3("Enemy ESP%%Highlight Fill Color"));
-        var6:AddSlider("Highlight Fill Transparency",50,0,100,1,'%',var3("Enemy ESP%%Highlight Fill Opacity"));
-        var6:AddSlider("Highlight Outline Transparency",0,0,100,1,"%",var3("Enemy ESP%%Highlight Outline Opacity"));
-        var6:AddToggle("Highlight Visible Check",false,var3('Enemy ESP%%Highlight Visible Check'));
-        var18:AddToggle('Arm Chams',false,var3('Chams%%Arm Chams')):AddColorPicker('Arm Color',Color3.new(0.1,0.1,1),var3('Chams%%Arm Color'));
-        var18:AddSlider("Arm Transparency",50,0,100,1,"%",var3('Chams%%Arm Transparency'));
-        var18:AddDropdown('Arm Material',"ForceField",{"ForceField","SmoothPlastic","Glass"},var3('Chams%%Arm Material'));
-        var18:AddToggle("Gun Chams",false,var3("Chams%%Gun Chams")):AddColorPicker('Gun Color',Color3.new(0.1,0.1,1),var3('Chams%%Gun Color'));
-        var18:AddSlider("Gun Transparency",50,0,100,1,'%',var3("Chams%%Gun Transparency"));
-        var18:AddDropdown('Gun Material','ForceField',{'ForceField','SmoothPlastic','Glass'},var3('Chams%%Gun Material'));
-        var19:AddToggle("Third Person Character Chams",false,var3("More Chams%%Third Person Character Chams")):AddColorPicker('Character Color',Color3.new(0.1,0.1,1),var3('More Chams%%Character Color'));
-        var19:AddSlider("Character Transparency",50,0,100,1,"%",var3('More Chams%%Character Transparency'));
-        var19:AddDropdown("Character Material",'ForceField',{'ForceField',"SmoothPlastic","Glass"},var3('More Chams%%Character Material'));
-        e:AddToggle('Ambient',false,var3("World Visuals%%Ambient")):AddKeyBind(nil,"Ambient Key Bind"):AddColorPicker("Ambient Color",Color3.new(0.1,0.1,1),var3('World Visuals%%Ambient Color'));
-        e:AddToggle("Bullet Tracers",false,var3("World Visuals%%Bullet Tracers")):AddKeyBind(nil,'Tracers Key Bind'):AddColorPicker('Color One',Color3.new(0.1,0.1,1),var3('World Visuals%%Color One')):AddColorPicker("Color Two",Color3.new(1,0.9,0.9),var3('World Visuals%%Color Two'));
-        e:AddSlider("Tracers Size",0.1,0.05,3,0.05,' Studs',var3("World Visuals%%Tracers Size"));
-        e:AddSlider('Tracers Transparency',50,0,100,1,'%',var3("World Visuals%%Tracers Transparency"));
-        e:AddDropdown("Tracers Material",'ForceField',{'ForceField','SmoothPlastic','Glass'},var3("World Visuals%%Tracers Material"));
-        e:AddToggle('Impact Points',false,var3('World Visuals%%Impact Points')):AddKeyBind(nil,'Points Key Bind'):AddColorPicker("Points Color",Color3.new(0.1,0.1,1),var3("World Visuals%%Points Color"));
-        e:AddSlider('Points Transparency',50,0,100,1,"%",var3('World Visuals%%Points Transparency'));
-        e:AddDropdown('Points Material',"ForceField",{'ForceField','SmoothPlastic',"Glass"},var3("World Visuals%%Points Material"));
-        e:AddSlider('Duration',4,1,5,0.5," Seconds",var3('World Visuals%%Duration'));
-        var20:AddToggle((cell7[2][cell7[1]]),false,var3("Third Person%%Enabled")):AddKeyBind(nil,'Key Bind');
-        var20:AddToggle('Show Character',false,var3("Third Person%%Show Character"));
-        var20:AddToggle('Show Character While Aiming',false,var3("Third Person%%Show Character While Aiming"));
-        var20:AddSlider("Camera Offset X",0,-20.0,20,1," Studs",var3("Third Person%%Camera Offset X"));
-        var20:AddSlider("Camera Offset Y",0,-20.0,20,1," Studs",var3('Third Person%%Camera Offset Y'));
-        var20:AddSlider("Camera Offset Z",7,-20.0,20,1," Studs",var3('Third Person%%Camera Offset Z'));
-        var20:AddToggle('Camera Offset Always Visible',true,var3('Third Person%%Camera Offset Always Visible'));
-        var20:AddToggle("Apply Anti Aim To Character",true,var3("Third Person%%Apply Anti Aim To Character"));
-        var7:AddToggle((cell7[2][cell7[1]]),false,var3('Crosshair%%Enabled')):AddKeyBind(nil,"Key Bind"):AddColorPicker("Crosshair Color",Color3.new(0.1,0.1,1),var3("Crosshair%%Crosshair Color"));
-        var7:AddToggle("Show Dot",false,var3('Crosshair%%Show Dot'));
-        var7:AddToggle("Follow Recoil",false,var3('Crosshair%%Follow Recoil'));
-        var7:AddSlider('X Size',10,1,50,1," px",var3("Crosshair%%X Size"));
-        var7:AddSlider('Y Size',10,1,50,1," px",var3('Crosshair%%Y Size'));
-        var7:AddSlider("X Space",10,1,50,1," px",var3("Crosshair%%X Space"));
-        var7:AddSlider("Y Space",10,1,50,1," px",var3("Crosshair%%Y Space"));
-        var7:AddSlider("Spin Speed",0,0,3,0.05,' Spins/Second',var3("Crosshair%%Spin Speed"));
-        var7:AddToggle('Rainbow Crosshair',false,var3('Crosshair%%Rainbow Crosshair'));
-        var7:AddSlider('Rainbow Speed',0.5,0,3,0.05," Rainbows/Second",var3("Crosshair%%Rainbow Speed"));
-        var21:AddToggle('Walk Speed',false,var3('Movement%%Walk Speed')):AddKeyBind(nil,"Walk Bind");
-        var21:AddSlider('Set Speed',50,10,250,1,' Studs/Second',var3('Movement%%Set Speed'));
-        var21:AddToggle('Jump Power',false,var3("Movement%%Jump Power")):AddKeyBind(nil,'Jump Bind');
-        var21:AddSlider("Height Addition",10,1,15,1,' Studs',var3("Movement%%Height Addition"));
-        var21:AddToggle("No Fall Damage",false,var3('Movement%%No Fall Damage'));
-        var21:AddToggle("Bunny Hop",false,var3('Movement%%Bunny Hop')):AddKeyBind(nil,'BHop Bind');
-        var21:AddToggle("Only While Jumping",true,var3("Movement%%Only While Jumping"));
-        var21:AddToggle('Fly',false,var3('Movement%%Fly')):AddKeyBind(nil,"Fly Bind");
-        var21:AddSlider('Fly Speed',50,10,250,1,' Studs/Second',var3("Movement%%Fly Speed"));
-        var22:AddDropdown("Shoot Sound",'None',var1,var3("Sounds%%Shoot Sound"));
-        var22:AddDropdown('Hit Sound',"None",var1,var3("Sounds%%Hit Sound"));
-        var22:AddDropdown('Kill Sound',"None",var1,var3('Sounds%%Kill Sound'));
-        var22:AddDropdown("Got Hit Sound","None",var1,var3("Sounds%%Got Hit Sound"));
-        var22:AddDropdown('Glass Breaking Sound','None',var1,var3("Sounds%%Glass Breaking Sound"));
-        var22:AddDropdown("Footstep Sound",'None',var1,var3('Sounds%%Footstep Sound'));
-        var23:AddToggle('Custom Kill Notification',false,var3("Tweaks%%Custom Kill Notification"));
-        var23:AddTextBox('Notification Text',"Furry Killed!",var3("Tweaks%%Notification Text"));
-        var23:AddButton("Unlock All Attachments",var3('Tweaks%%Unlock All Attachments'));
-        var23:AddButton("Unlock All Knives",var3('Tweaks%%Unlock All Knives'));
-        var23:AddButton("Unlock All Camos",var3("Tweaks%%Unlock All Camos"));
-        var23:AddButton('Unlock All',var3("Tweaks%%Unlock All"));
-        var24:AddToggle((cell7[2][cell7[1]]),false,var3("Chat Spam%%Enabled")):AddKeyBind(nil,'Key Bind');
-        var24:AddDropdown("Spam List","default.txt",_,var3("Chat Spam%%Spam List"));
-        var24:AddSlider("Spam Delay",2.51,2.51,5,0.01," Seconds",var3("Chat Spam%%Spam Delay"));
-        var24:AddToggle("Team Chat",false,var3('Chat Spam%%Team Chat'));
-        var25:AddToggle("Server Hop On Votekick",false,var3("Server Hopper%%Server Hop On Votekick"));
-        var25:AddButton('Server Hop',var3('Server Hopper%%Server Hop'));
-        var25:AddButton('Rejoin',var3('Server Hopper%%Rejoin'));
-        var25:AddButton('Copy Join Script',var3('Server Hopper%%Copy Join Script'));
-        var25:AddButton("Clear Cached Servers",var3("Server Hopper%%Clear Cached Servers"));
-        var9:CreatePlayerList({"Friendly","Target"},{status=function(ctx,cell6)
-            cell8[ctx]=cell6;
-        end,votekick=function(ctx)
-        end,spectate=function(ctx)
-        end});
-        local cell7=var9:CreateSection("Cheat Settings",false,'third');
-        local cell8=var9:CreateSection('Configuration',true,'third');
-        cell7:AddToggle('Save Last Config',true,var3('Cheat Settings%%Save Last Config'));
-        cell7:AddToggle("Show Keybind List",false,var3('Cheat Settings%%Show Keybind List'));
-        cell7:AddToggle('Show Key Name',false,var3('Cheat Settings%%Show Key Name'));
-        cell7:AddButton('Unload',function()
-            cell9[2][cell9[1]]();
-            var2=false;
-            for ctx,ctx in game:GetService('CoreGui'):GetChildren()do
-                if ctx.Name=='Drawing API By iRay'then
-                    ctx:Destroy();
-                end;
-            end;
-            for ctx,ctx in cell10 do
-                pcall(function()
-                    ctx:Disconnect();
-                end);
-            end;
-        end);
-        local cell7=cell8:AddDropdown('Config List',"Config",cell3(),var3('Configuration%%Config List'));
-        cell8:AddButton('Load Config',var3('Configuration%%Load Config'));
-        cell8:AddButton("Update Config List",var3('Configuration%%Update Config List'));
-        cell8:AddTextBox('Config Name',"New Config",var3('Configuration%%Config Name'));
-        cell8:AddButton('Save Config',var3("Configuration%%Save Config"));
-        cell6["Cheat Settings%%Show Keybind List"]=function(ctx)
-            if ctx then
-                task.delay(0.05,function()
-                    var4:CreateKeyList(var4:GetValue('Cheat Settings',"Show Key Name"));
-                end);elseif var4.DestroyKeyList then
-                var4:DestroyKeyList();
-            end;
-        end;
-        cell6["Cheat Settings%%Show Key Name"]=function(ctx)
-            if var4:GetValue("Cheat Settings",'Show Keybind List')then
-                cell6["Cheat Settings%%Show Keybind List"](false);
-                cell6['Cheat Settings%%Show Keybind List'](true);
-            end;
-        end;
-        cell6['Configuration%%Load Config']=function()
-            local cell6=var4:GetValue("Configuration",'Config List');
-            if cell6 and isfile(cell0..'/configs/'..cell6..".json")then
-                cell5(ctx:JSONDecode(readfile(cell0.."/configs/"..cell6..".json")));
-                var4:SetValue("Configuration","Config Name",cell6);
-            end;
-        end;
-        cell6["Configuration%%Update Config List"]=function()
-            cell7.options=cell3();
-        end;
-        cell6["Configuration%%Save Config"]=function()
-            cell2(cell0..'/configs/'..var4:GetValue("Configuration",'Config Name')..".json",cell4());
-        end;
-        if cell1 then
-            local cell6=ctx:JSONDecode(readfile(cell0.."/cache/lastfile.json"));
-            if cell6['Cheat Settings%%Save Last Config']~=false then
-                cell5(cell6);
-            end;
-            local ctx=cell6['Keybinds'];
-            if ctx then
-                for ctx,ctx in ctx do
-                    local cell6,cell1=table.unpack(ctx);
-                    local ctx,cell3=table.unpack(string.split(cell6,"%%"));
-                    var4.sectionIndexes[ctx].flags[cell3].keybind:SetValue(cell1);
-                end;
+                local const6,const1=table.unpack(ctx);
+                local ctx,const3=table.unpack(string.split(const6,"%%"));
+                temp4.sectionIndexes[ctx].flags[const3].keybind:SetValue(const1);
             end;
         end;
     end;
 end
 
-local function prog3(ctx)
-    local cell1=ctx[1];
-    local cell2=ctx[2];
-    local cell0=ctx[0];
-    local cell5=ctx[5];
-    local cell3=ctx[3];
-    local cell4=ctx[4];
-    return function(...)
-        cell0(...);
-        if cell1[2][cell1[1]]:GetValue('Third Person',cell2[2][cell2[1]])then
-            local ctx=cell3.getActiveWeaponController();
-            if ctx and(cell1[2][cell1[1]]:GetValue("Third Person","Show Character While Aiming")or not ctx:getActiveWeapon()._aiming)then
-                local ctx=Vector3.new(cell1[2][cell1[1]]:GetValue('Third Person','Camera Offset X'),cell1[2][cell1[1]]:GetValue("Third Person","Camera Offset Y"),cell1[2][cell1[1]]:GetValue('Third Person','Camera Offset Z'));
-                local cell2=false;
-                if cell1[2][cell1[1]]:GetValue('Third Person','Camera Offset Always Visible')then
-                    local cell1=cell4.CFrame.Position;
-                    local cell0=cell4.CFrame*ctx;
-                    local cell3=cell0-cell1;
-                    local cell0,k=cell5(cell1,cell3);
-                    if cell0 then
-                        cell4.CFrame=cell4.CFrame*CFrame.new(ctx*((k-cell1).Magnitude/ctx.Magnitude)*0.99);
-                        cell2=true;
-                    end;
+local function programFunction3(...)
+    const0(...);
+    if const1[2][const1[1]]:GetValue('Third Person',const2[2][const2[1]])then
+        local ctx=const3.getActiveWeaponController();
+        if ctx and(const1[2][const1[1]]:GetValue("Third Person","Show Character While Aiming")or not ctx:getActiveWeapon()._aiming)then
+            local ctx=Vector3.new(const1[2][const1[1]]:GetValue('Third Person','Camera Offset X'),const1[2][const1[1]]:GetValue("Third Person","Camera Offset Y"),const1[2][const1[1]]:GetValue('Third Person','Camera Offset Z'));
+            local const2=false;
+            if const1[2][const1[1]]:GetValue('Third Person','Camera Offset Always Visible')then
+                local const1=targetRef.CFrame.Position;
+                local const0=targetRef.CFrame*ctx;
+                local const3=const0-const1;
+                local const0,k=const5(const1,const3);
+                if const0 then
+                    targetRef.CFrame=targetRef.CFrame*CFrame.new(ctx*((k-const1).Magnitude/ctx.Magnitude)*0.99);
+                    const2=true;
                 end;
-                if not cell2 then
-                    cell4.CFrame=cell4.CFrame*CFrame.new(ctx);
-                end;
+            end;
+            if not const2 then
+                targetRef.CFrame=targetRef.CFrame*CFrame.new(ctx);
             end;
         end;
     end;
 end
 
-local function prog4(ctx)
-    local cell0=ctx[0];
-    local cell1=ctx[1];
-    local cell2=ctx[2];
-    return function(ctx,var1)
-        if cell0[2][cell0[1]]or cell1[2][cell1[1]]:GetValue("Gun Mods",'No Camera Sway')then
-            cell2(ctx,0);
-            ctx._lookDt=var1;
-            return;
-        end;
-        return cell2(ctx,var1);
+local function programFunction4(ctx,var1)
+    if const0[2][const0[1]]or const1[2][const1[1]]:GetValue("Gun Mods",'No Camera Sway')then
+        const2(ctx,0);
+        ctx._lookDt=temp1;
+        return;
     end;
+    return const2(ctx,temp1);
 end
 
-local function prog5(ctx)
-    local cell0=ctx[0];
-    return function(ctx)
-        local var1=cell0.getEntry(ctx);
-        local ctx=var1:isAlive()and var1:getThirdPersonObject();
-        return ctx and ctx:getCharacterModel(),ctx and ctx:getRootPart();
-    end;
+local function programFunction5(ctx)
+    local temp1=const0.getEntry(ctx);
+    local ctx=temp1:isAlive()and temp1:getThirdPersonObject();
+    return ctx and ctx:getCharacterModel(),ctx and ctx:getRootPart();
 end
 
-local function prog6(ctx)
-    local cell0=ctx[0];
-    return function(ctx,var1)
-        local var1=cell0.getEntry(ctx);
-        return var1:getHealth(),100;
-    end;
+local function programFunction6(ctx,var1)
+    local temp1=const0.getEntry(ctx);
+    return temp1:getHealth(),100;
 end
 
-local function prog7(ctx)
-    local cell0=ctx[0];
-    return function(ctx)
-        local var1=cell0.getEntry(ctx);
-        local ctx=var1:getWeaponObject();
-        if var1:isAlive()and ctx then
-            return ctx.weaponName;
-        end;
-        return"Unknown";
+local function programFunction7(ctx)
+    local temp1=const0.getEntry(ctx);
+    local ctx=temp1:getWeaponObject();
+    if temp1:isAlive()and ctx then
+        return ctx.weaponName;
     end;
+    return"Unknown";
 end
 
-local function prog8(ctx)
-    local cell7=ctx[7];
-    local cell30=ctx[30];
-    local cell11=ctx[11];
-    local cell0=ctx[0];
-    local cell25=ctx[25];
-    local cell40=ctx[40];
-    local cell43=ctx[43];
-    local cell33=ctx[33];
-    local cell41=ctx[41];
-    local cell31=ctx[31];
-    local cell42=ctx[42];
-    local _=ctx[34];
-    local cell1=ctx[1];
-    local cell22=ctx[22];
-    local cell17=ctx[17];
-    local cell44=ctx[44];
-    local cell28=ctx[28];
-    local cell10=ctx[10];
-    local cell29=ctx[29];
-    local cell24=ctx[24];
-    local cell23=ctx[23];
-    local cell6=ctx[6];
-    local cell32=ctx[32];
-    local cell2=ctx[2];
-    local cell15=ctx[15];
-    local cell36=ctx[36];
-    local cell20=ctx[20];
-    local cell16=ctx[16];
-    local cell3=ctx[3];
-    local cell35=ctx[35];
-    local cell9=ctx[9];
-    local cell4=ctx[4];
-    local cell39=ctx[39];
-    local cell21=ctx[21];
-    local cell8=ctx[8];
-    local cell37=ctx[37];
-    local cell38=ctx[38];
-    local cell14=ctx[14];
-    local cell18=ctx[18];
-    local cell26=ctx[26];
-    local cell5=ctx[5];
-    local cell19=ctx[19];
-    local cell12=ctx[12];
-    local cell13=ctx[13];
-    local cell27=ctx[27];
-    return function(ctx)
-        local var1=cell0.getCharacterObject();
-        local cell0=var1 and var1:getRealRootPart();
-        local var2=os.clock();
-        local var3=cell1.getActiveWeaponController();
-        local cell1=var3 and var3:getActiveWeapon();
-        local var4=cell1 and cell1._aiming;
-        if var2>cell2[2][cell2[1]]+1 then
-            cell3[2][cell3[1]]=math.random(1,100);
-            cell4[2][cell4[1]]=math.random(1,100);
-            cell2[2][cell2[1]]=var2;
-        end;
-        if var3 then
-            local ctx={};
-            local cell30=(hidden or cell1._blackScoped or cell5[2][cell5[1]]:GetValue("Third Person",cell6[2][cell6[1]])and cell5[2][cell5[1]]:GetValue("Third Person","Show Character")and(cell5[2][cell5[1]]:GetValue('Third Person',"Show Character While Aiming")or not var4))and 1 or 0;
-            for cell7,cell7 in next,cell7[2][cell7[1]]do
-                if cell7.Parent~=nil then
-                    cell7.Transparency=cell30;
-                    table.insert(ctx,cell7);
-                end;
-            end;
-            cell7[2][cell7[1]]=ctx;
-        end;
-        cell8.operateOnAllEntries(function(ctx,cell7)
-            if ctx.Team~=cell9.Team then
-                local cell30=cell7._thirdPersonObject and cell7._thirdPersonObject._characterHash;
-                cell10.position[ctx]=cell10.position[ctx]or{};
-                if cell30 then
-                    table.insert(cell10.position[ctx],1,cell30.Head.Position);
-                    table.remove(cell10.position[ctx],16);
-                end;
-            end;
-        end);
-        table.insert(cell10.time,1,var2);
-        table.remove(cell10.time,16);
-        if cell5[2][cell5[1]]:GetValue("Third Person",cell6[2][cell6[1]])and cell5[2][cell5[1]]:GetValue("Third Person",'Show Character')then
-            cell11[2][cell11[1]]=cell11[2][cell11[1]]+ctx;
-            if cell0 then
-                local ctx=cell0.Position;
-                cell12[2][cell12[1]]=cell12[2][cell12[1]]or ctx;
-                local cell7=(ctx-cell12[2][cell12[1]])/cell11[2][cell11[1]];
-                cell11[2][cell11[1]]=0;
-                if cell13[2][cell13[1]]or cell14[2][cell14[1]]then
-                    if cell14[2][cell14[1]]then
-                        local ctx=cell15.getPlayerData().settings.classdata;
-                        cell16[2][cell16[1]]:spawn(nil,ctx[ctx.curclass]);
-                        cell13[2][cell13[1]]=cell16[2][cell16[1]]._thirdPersonObject;
-                        if cell5[2][cell5[1]]:GetValue("More Chams",'Third Person Character Chams')then
-                            task.delay(0.15,function()
-                                local ctx,ctx=cell17.new(cell13[2][cell13[1]]._character,{Transparency=cell5[2][cell5[1]]:GetValue('More Chams','Character Transparency')*0.01,Material=Enum.Material[cell5[2][cell5[1]]:GetValue('More Chams','Character Material')],Color=cell5[2][cell5[1]]:GetValue('More Chams',"Character Color")},false,true,false);
-                                cell18[2][cell18[1]]=ctx;
-                            end);
-                        end;
-                        if cell5[2][cell5[1]]:GetValue('Anti Aim',cell6[2][cell6[1]])and cell5[2][cell5[1]]:GetValue("Anti Aim",'Force Stance')and cell5[2][cell5[1]]:GetValue("Third Person","Apply Anti Aim To Character")and cell13[2][cell13[1]]then
-                            cell13[2][cell13[1]]:setStance(string.lower(cell5[2][cell5[1]]:GetValue('Anti Aim','Set Stance')));
-                        end;
-                    end;
-                    local cell30=cell19:getActiveCamera():getAngles();
-                    if cell5[2][cell5[1]]:GetValue('Anti Aim',cell6[2][cell6[1]])and cell5[2][cell5[1]]:GetValue('Third Person',"Apply Anti Aim To Character")then
-                        cell30=cell20(cell30);
-                    end;
-                    local cell11=tick();
-                    cell16[2][cell16[1]]._smoothReplication:receive(var2,cell11,{var1=cell11,position=ctx,velocity=cell7,angles=cell30,breakcount=0},false);
-                    cell16[2][cell16[1]]._updaterecieved=true;
-                    cell16[2][cell16[1]]._receivedPosition=ctx;
-                    cell16[2][cell16[1]]._receivedFrameTime=cell21.getTime();
-                    cell16[2][cell16[1]]._lastPacketTime=var2;
-                    cell16[2][cell16[1]]:step(3,true);
-                    cell22[2][cell22[1]]=var2;
-                    cell14[2][cell14[1]]=false;
-                    if not cell5[2][cell5[1]]:GetValue("Third Person",'Show Character While Aiming')and var3 and var4 then
-                        cell23(cell13[2][cell13[1]],false);
-                    end;
-                end;elseif not cell14[2][cell14[1]]and cell13[2][cell13[1]]then
-                cell16[2][cell16[1]]:despawn();
-                cell13[2][cell13[1]]:Destroy();
-                cell13[2][cell13[1]]=nil;
-                cell12[2][cell12[1]]=nil;
-                if cell18[2][cell18[1]]then
-                    cell18[2][cell18[1]]();
-                    cell18[2][cell18[1]]=nil;
-                end;
+local function programFunction8(ctx)
+    local temp1=const0.getCharacterObject();
+    local const0=temp1 and temp1:getRealRootPart();
+    local temp2=os.clock();
+    local temp3=const1.getActiveWeaponController();
+    local const1=temp3 and temp3:getActiveWeapon();
+    local temp4=const1 and const1._aiming;
+    if temp2>const2[2][const2[1]]+1 then
+        const3[2][const3[1]]=math.random(1,100);
+        const4[2][const4[1]]=math.random(1,100);
+        const2[2][const2[1]]=temp2;
+    end;
+    if temp3 then
+        local ctx={};
+        local const30=(hidden or const1._blackScoped or const5[2][const5[1]]:GetValue("Third Person",const6[2][const6[1]])and const5[2][const5[1]]:GetValue("Third Person","Show Character")and(const5[2][const5[1]]:GetValue('Third Person',"Show Character While Aiming")or not temp4))and 1 or 0;
+        for const7,const7 in next,const7[2][const7[1]]do
+            if const7.Parent~=nil then
+                const7.Transparency=const30;
+                table.insert(ctx,const7);
             end;
         end;
-        if cell5[2][cell5[1]]:GetValue("Anti Aim",cell6[2][cell6[1]])and cell5[2][cell5[1]]:GetValue("Anti Aim","Jitter")and cell0 and var2-cell24[2][cell24[1]]>1/cell5[2][cell5[1]]:GetValue('Anti Aim',"Jitter Speed")/2 then
-            cell25[2][cell25[1]]=not cell25[2][cell25[1]];
-            cell26(cell21,'aim',cell25[2][cell25[1]]);
-            cell24[2][cell24[1]]=var2;
-            if cell5[2][cell5[1]]:GetValue('Third Person','Apply Anti Aim To Character')and cell13[2][cell13[1]]then
-                cell13[2][cell13[1]]:setAim(cell25[2][cell25[1]]);
+        const7[2][const7[1]]=ctx;
+    end;
+    const8.operateOnAllEntries(function(ctx,const7)
+        if ctx.Team~=const9.Team then
+            local const30=const7._thirdPersonObject and const7._thirdPersonObject._characterHash;
+            const10.position[ctx]=const10.position[ctx]or{};
+            if const30 then
+                table.insert(const10.position[ctx],1,const30.Head.Position);
+                table.remove(const10.position[ctx],16);
             end;
         end;
-        if cell5[2][cell5[1]]:GetValue('Movement',"Bunny Hop")and cell0 and(not cell5[2][cell5[1]]:GetValue('Movement',"Only While Jumping")or cell27:IsKeyDown(Enum.KeyCode.Space))then
-            var1._lastJumpTime=0;
-            var1:jump(4+(cell5[2][cell5[1]]:GetValue('Movement','Jump Power')and cell5[2][cell5[1]]:GetValue('Movement',"Height Addition")or 0));
-        end;
-        if cell5[2][cell5[1]]:GetValue("Movement",'Noclip')and cell0 then
-            local ctx=cell28:FindFirstChildOfClass("Model");
-            if ctx then
-                for ctx,ctx in ctx:GetDescendants()do
-                    if ctx.ClassName:find("Part")then
-                        ctx.CanCollide=false;
-                    end;
-                end;
-            end;
-        end;
-        if cell5[2][cell5[1]]:GetValue('Movement',"Fly")and cell0 then
-            local ctx=cell29.CFrame;
-            local cell7=Vector3.zero;
-            local cell30=ctx.LookVector;
-            local cell11=ctx.RightVector;
-            if cell27:IsKeyDown(Enum.KeyCode.cell28)then
-                cell7=cell7+cell30;
-            end;
-            if cell27:IsKeyDown(Enum.KeyCode.cell22)then
-                cell7=cell7-cell30;
-            end;
-            if cell27:IsKeyDown(Enum.KeyCode.cell24)then
-                cell7=cell7+cell11;
-            end;
-            if cell27:IsKeyDown(Enum.KeyCode.cell26)then
-                cell7=cell7-cell11;
-            end;
-            if cell27:IsKeyDown(Enum.KeyCode.Space)then
-                cell7=cell7+Vector3.yAxis;
-            end;
-            if cell27:IsKeyDown(Enum.KeyCode.LeftControl)then
-                cell7=cell7-Vector3.yAxis;
-            end;
-            if cell7==Vector3.zero then
-                cell0.Anchored=true;
-            else
-                cell0.Anchored=false;
-                cell0.Velocity=cell7.Unit*cell5[2][cell5[1]]:GetValue("Movement","Fly Speed");
-            end;
-        end;
-        if cell5[2][cell5[1]]:GetValue('Hit Boxes',cell6[2][cell6[1]])then
-            cell8.operateOnAllEntries(function(ctx,cell7)
-                if ctx.Team~=cell9.Team then
-                    local cell11=cell30:FindFirstChild(ctx.Name);
-                    if cell7._receivedPosition then
-                        if not cell11 then
-                            local cell7=cell5[2][cell5[1]]:GetValue('Hit Boxes','Size');
-                            cell11=Instance.new("Part");
-                            cell11.Name=ctx.Name;
-                            cell11.CanCollide=true;
-                            cell11.Shape=Enum.PartType.Ball;
-                            cell11.Size=Vector3.new(cell7,cell7,cell7);
-                            cell11.Material=Enum.Material[cell5[2][cell5[1]]:GetValue('Hit Boxes',"Material")];
-                            cell11.Transparency=cell5[2][cell5[1]]:GetValue('Hit Boxes',"Transparency")*0.01;
-                            cell11.Color=cell5[2][cell5[1]]:GetValue("Hit Boxes",'Color');
-                            cell11.Parent=cell30;
-                        end;
-                        cell11.Position=cell7._receivedPosition;elseif cell11 then
-                        cell11:Destroy();
-                    end;
-                end;
-            end);
-        end;
-        if cell5[2][cell5[1]]:GetValue("Backtracking",cell6[2][cell6[1]])then
-            local ctx=1/cell5[2][cell5[1]]:GetValue('Backtracking','Refresh Rate');
-            if var2>cell31[2][cell31[1]]+ctx then
-                cell8.operateOnAllEntries(function(ctx,cell7)
-                    local cell30=cell7._thirdPersonObject;
-                    local cell7=cell30 and cell30._character;
-                    if ctx.Team~=cell9.Team and cell7 then
-                        local cell11;
-                        if cell5[2][cell5[1]]:GetValue('Backtracking','Clone Character')then
-                            cell11=cell7:Clone();
-                        else
-                            cell11=Instance.new('Model');
-                            local ctx=Instance.new("Part");
-                            ctx.CFrame=cell30._root.CFrame;
-                            ctx.Size=Vector3.new(4,5,1);
-                            ctx.CanCollide=false;
-                            ctx.Anchored=true;
-                            ctx.Parent=cell11;
-                        end;
-                        cell11.Name=ctx.Name;
-                        local ctx={Material=Enum.Material[cell5[2][cell5[1]]:GetValue('Backtracking','Character Material')],Transparency=cell5[2][cell5[1]]:GetValue('Backtracking','Character Transparency')*0.01,Color=cell5[2][cell5[1]]:GetValue("Backtracking","Character Color"),CanCollide=true};
-                        local cell7,cell7=cell17.new(cell11,ctx,false,true,false);
-                        cell11.Parent=cell32;
-                        task.delay(cell5[2][cell5[1]]:GetValue('Backtracking','Character Duration'),function()
-                            local cell30=(1-ctx.Transparency)/5;
-                            for cell7=1,5 do
-                                ctx.Transparency=ctx.Transparency+cell30;
-                                task.wait(0.05);
-                            end;
-                            cell11:Destroy();
-                            cell7();
+    end);
+    table.insert(const10.time,1,temp2);
+    table.remove(const10.time,16);
+    if const5[2][const5[1]]:GetValue("Third Person",const6[2][const6[1]])and const5[2][const5[1]]:GetValue("Third Person",'Show Character')then
+        const11[2][const11[1]]=const11[2][const11[1]]+ctx;
+        if const0 then
+            local ctx=const0.Position;
+            const12[2][const12[1]]=const12[2][const12[1]]or ctx;
+            local const7=(ctx-const12[2][const12[1]])/const11[2][const11[1]];
+            const11[2][const11[1]]=0;
+            if const13[2][const13[1]]or const14[2][const14[1]]then
+                if const14[2][const14[1]]then
+                    local ctx=const15.getPlayerData().settings.classdata;
+                    const16[2][const16[1]]:spawn(nil,ctx[ctx.curclass]);
+                    const13[2][const13[1]]=const16[2][const16[1]]._thirdPersonObject;
+                    if const5[2][const5[1]]:GetValue("More Chams",'Third Person Character Chams')then
+                        task.delay(0.15,function()
+                            local ctx,ctx=const17.new(const13[2][const13[1]]._character,{Transparency=const5[2][const5[1]]:GetValue('More Chams','Character Transparency')*0.01,Material=Enum.Material[const5[2][const5[1]]:GetValue('More Chams','Character Material')],Color=const5[2][const5[1]]:GetValue('More Chams',"Character Color")},false,true,false);
+                            const18[2][const18[1]]=ctx;
                         end);
                     end;
-                end);
-                cell31[2][cell31[1]]=var2;
+                    if const5[2][const5[1]]:GetValue('Anti Aim',const6[2][const6[1]])and const5[2][const5[1]]:GetValue("Anti Aim",'Force Stance')and const5[2][const5[1]]:GetValue("Third Person","Apply Anti Aim To Character")and const13[2][const13[1]]then
+                        const13[2][const13[1]]:setStance(string.lower(const5[2][const5[1]]:GetValue('Anti Aim','Set Stance')));
+                    end;
+                end;
+                local const30=const19:getActiveCamera():getAngles();
+                if const5[2][const5[1]]:GetValue('Anti Aim',const6[2][const6[1]])and const5[2][const5[1]]:GetValue('Third Person',"Apply Anti Aim To Character")then
+                    const30=const20(const30);
+                end;
+                local const11=tick();
+                const16[2][const16[1]]._smoothReplication:receive(temp2,const11,{temp1=const11,position=ctx,velocity=const7,angles=const30,breakcount=0},false);
+                const16[2][const16[1]]._updaterecieved=true;
+                const16[2][const16[1]]._receivedPosition=ctx;
+                const16[2][const16[1]]._receivedFrameTime=const21.getTime();
+                const16[2][const16[1]]._lastPacketTime=temp2;
+                const16[2][const16[1]]:step(3,true);
+                const22[2][const22[1]]=temp2;
+                const14[2][const14[1]]=false;
+                if not const5[2][const5[1]]:GetValue("Third Person",'Show Character While Aiming')and temp3 and temp4 then
+                    const23(const13[2][const13[1]],false);
+                end;
+            end;elseif not const14[2][const14[1]]and const13[2][const13[1]]then
+            const16[2][const16[1]]:despawn();
+            const13[2][const13[1]]:Destroy();
+            const13[2][const13[1]]=nil;
+            const12[2][const12[1]]=nil;
+            if const18[2][const18[1]]then
+                const18[2][const18[1]]();
+                const18[2][const18[1]]=nil;
             end;
         end;
-        if cell5[2][cell5[1]]:GetValue("Rage Bot",cell6[2][cell6[1]])and var2>cell33[2][cell33[1]]and _[2][_[1]].hasPinged and not cell35.roundLock and not cell5[2][cell5[1]]:GetValue('Knife Bot','Kill All Enabled')then
-            if cell1 and cell1._weaponData and _[2][_[1]].lastUpdate and not teleporting then
-                local ctx=_[2][_[1]].lastUpdate;
-                local cell7=cell36(ctx,false,cell5[2][cell5[1]]:GetValue("Rage Bot",'Only Shoot Target Status'),cell5[2][cell5[1]]:GetValue("Rage Bot","Whitelist Friendly Status"));
-                local cell30=cell1._weaponData;
-                local cell11=cell30.penetrationdepth;
-                local cell0=cell30.bulletspeed;
-                if cell7 and cell11 and cell0 and(cell1._magCount>0 or cell1._spareCount>0)then
-                    for cell25=1,#cell7 do
-                        local cell31=cell7[cell25];
-                        local cell7,cell25,cell22,cell17=cell37(ctx,cell31._receivedPosition,cell38.bulletAcceleration,cell0,cell11);
-                        if cell7 then
-                            if cell1._magCount<1 then
-                                if cell1._spareCount>=cell30.magsize then
-                                    cell1._magCount=cell30.magsize;
-                                    cell1._spareCount=cell1._spareCount-cell1._magCount;
-                                else
-                                    cell1._magCount=cell1._spareCount;
-                                    cell1._spareCount=0;
-                                end;
-                                cell26(cell21,"reload");
-                            end;
-                            local cell11={};
-                            local cell0={camerapos=ctx,firepos=cell7,bullets=cell11};
-                            for ctx=1,(cell30.pelletcount or 1)do
-                                local ctx=debug.getupvalue(cell39.fireRound,11)+1;
-                                table.insert(cell11,{cell22.Unit,ctx});
-                                debug.setupvalue(cell39.fireRound,11,ctx);
-                            end;
-                            cell26(cell21,"newbullets",cell1.uniqueId,cell0,cell21.getTime()+_[2][_[1]].latency+_[2][_[1]].currentAddition);
-                            for ctx=1,#cell11 do
-                                local cell7=cell11[ctx][2];
-                                cell26(cell21,'bullethit',cell1.uniqueId,cell31._player,cell25,'Head',cell7,cell21.getTime()+_[2][_[1]].latency+_[2][_[1]].currentAddition);
-                                cell40[cell7]=true;
-                            end;
-                            if cell5[2][cell5[1]]:GetValue('Rage Bot','Shoot Effects')and cell1._barrelPart then
-                                local ctx=cell1._barrelPart;
-                                cell41.muzzleflash(ctx,cell30.hideflash,0.9);
-                                if cell30.type=="SNIPER"then
-                                    cell42.play("metalshell",0.1);elseif cell30.type=='SHOTGUN'then
-                                    cell42.play('shotWeaponshell',0.2);elseif cell30.type=="REVOLVER"and not cell30.caselessammo then
-                                    cell42.play('metalshell',0.15,0.8);
-                                end;
-                                if not cell1._aiming then
-                                    cell43.fireImpulse(cell30.crossexpansion);
-                                end;
-                                if cell30.sniperbass then
-                                    cell42.play("1PsniperBass",0.75);
-                                    cell42.play('1PsniperEcho',1);
-                                end;
-                                cell42.playSoundId(cell30.firesoundid,2,cell30.firevolume,cell30.firepitch,ctx,nil,0,0.05);
-                            end;
-                            local ctx=60/(cell30.variablefirerate and cell30.firerate[cell1._firemodeIndex]or cell30.firerate);
-                            if cell5[2][cell5[1]]:GetValue('Rage Bot','Firerate')then
-                                if _[2][_[1]].currentAddition+ctx<=cell44[2][cell44[1]]then
-                                    _[2][_[1]].currentAddition=_[2][_[1]].currentAddition+ctx;
-                                    _[2][_[1]].lastOffsetUpdate=cell21.getTime();
-                                    ctx=0;
-                                    _[2][_[1]].hasPinged=false;
-                                end;
-                            end;
-                            cell33[2][cell33[1]]=var2+ctx;
-                            cell1._magCount=cell1._magCount-1;
-                            break;
+    end;
+    if const5[2][const5[1]]:GetValue("Anti Aim",const6[2][const6[1]])and const5[2][const5[1]]:GetValue("Anti Aim","Jitter")and const0 and temp2-const24[2][const24[1]]>1/const5[2][const5[1]]:GetValue('Anti Aim',"Jitter Speed")/2 then
+        const25[2][const25[1]]=not const25[2][const25[1]];
+        const26(const21,'aim',const25[2][const25[1]]);
+        const24[2][const24[1]]=temp2;
+        if const5[2][const5[1]]:GetValue('Third Person','Apply Anti Aim To Character')and const13[2][const13[1]]then
+            const13[2][const13[1]]:setAim(const25[2][const25[1]]);
+        end;
+    end;
+    if const5[2][const5[1]]:GetValue('Movement',"Bunny Hop")and const0 and(not const5[2][const5[1]]:GetValue('Movement',"Only While Jumping")or const27:IsKeyDown(Enum.KeyCode.Space))then
+        temp1._lastJumpTime=0;
+        temp1:jump(4+(const5[2][const5[1]]:GetValue('Movement','Jump Power')and const5[2][const5[1]]:GetValue('Movement',"Height Addition")or 0));
+    end;
+    if const5[2][const5[1]]:GetValue("Movement",'Noclip')and const0 then
+        local ctx=const28:FindFirstChildOfClass("Model");
+        if ctx then
+            for ctx,ctx in ctx:GetDescendants()do
+                if ctx.ClassName:find("Part")then
+                    ctx.CanCollide=false;
+                end;
+            end;
+        end;
+    end;
+    if const5[2][const5[1]]:GetValue('Movement',"Fly")and const0 then
+        local ctx=targetRef.CFrame;
+        local const7=Vector3.zero;
+        local const30=ctx.LookVector;
+        local const11=ctx.RightVector;
+        if const27:IsKeyDown(Enum.KeyCode.const28)then
+            const7=const7+const30;
+        end;
+        if const27:IsKeyDown(Enum.KeyCode.const22)then
+            const7=const7-const30;
+        end;
+        if const27:IsKeyDown(Enum.KeyCode.const24)then
+            const7=const7+const11;
+        end;
+        if const27:IsKeyDown(Enum.KeyCode.const26)then
+            const7=const7-const11;
+        end;
+        if const27:IsKeyDown(Enum.KeyCode.Space)then
+            const7=const7+Vector3.yAxis;
+        end;
+        if const27:IsKeyDown(Enum.KeyCode.LeftControl)then
+            const7=const7-Vector3.yAxis;
+        end;
+        if const7==Vector3.zero then
+            const0.Anchored=true;
+        else
+            const0.Anchored=false;
+            const0.Velocity=const7.Unit*const5[2][const5[1]]:GetValue("Movement","Fly Speed");
+        end;
+    end;
+    if const5[2][const5[1]]:GetValue('Hit Boxes',const6[2][const6[1]])then
+        const8.operateOnAllEntries(function(ctx,const7)
+            if ctx.Team~=const9.Team then
+                local const11=const30:FindFirstChild(ctx.Name);
+                if const7._receivedPosition then
+                    if not const11 then
+                        local const7=const5[2][const5[1]]:GetValue('Hit Boxes','Size');
+                        const11=Instance.new("Part");
+                        const11.Name=ctx.Name;
+                        const11.CanCollide=true;
+                        const11.Shape=Enum.PartType.Ball;
+                        const11.Size=Vector3.new(const7,const7,const7);
+                        const11.Material=Enum.Material[const5[2][const5[1]]:GetValue('Hit Boxes',"Material")];
+                        const11.Transparency=const5[2][const5[1]]:GetValue('Hit Boxes',"Transparency")*0.01;
+                        const11.Color=const5[2][const5[1]]:GetValue("Hit Boxes",'Color');
+                        const11.Parent=const30;
+                    end;
+                    const11.Position=const7._receivedPosition;elseif const11 then
+                    const11:Destroy();
+                end;
+            end;
+        end);
+    end;
+    if const5[2][const5[1]]:GetValue("Backtracking",const6[2][const6[1]])then
+        local ctx=1/const5[2][const5[1]]:GetValue('Backtracking','Refresh Rate');
+        if temp2>const31[2][const31[1]]+ctx then
+            const8.operateOnAllEntries(function(ctx,const7)
+                local const30=const7._thirdPersonObject;
+                local const7=const30 and const30._character;
+                if ctx.Team~=const9.Team and const7 then
+                    local const11;
+                    if const5[2][const5[1]]:GetValue('Backtracking','Clone Character')then
+                        const11=const7:Clone();
+                    else
+                        const11=Instance.new('Model');
+                        local ctx=Instance.new("Part");
+                        ctx.CFrame=const30._root.CFrame;
+                        ctx.Size=Vector3.new(4,5,1);
+                        ctx.CanCollide=false;
+                        ctx.Anchored=true;
+                        ctx.Parent=const11;
+                    end;
+                    const11.Name=ctx.Name;
+                    local ctx={Material=Enum.Material[const5[2][const5[1]]:GetValue('Backtracking','Character Material')],Transparency=const5[2][const5[1]]:GetValue('Backtracking','Character Transparency')*0.01,Color=const5[2][const5[1]]:GetValue("Backtracking","Character Color"),CanCollide=true};
+                    local const7,const7=const17.new(const11,ctx,false,true,false);
+                    const11.Parent=const32;
+                    task.delay(const5[2][const5[1]]:GetValue('Backtracking','Character Duration'),function()
+                        local const30=(1-ctx.Transparency)/5;
+                        for const7=1,5 do
+                            ctx.Transparency=ctx.Transparency+const30;
+                            task.wait(0.05);
                         end;
+                        const11:Destroy();
+                        const7();
+                    end);
+                end;
+            end);
+            const31[2][const31[1]]=temp2;
+        end;
+    end;
+    if const5[2][const5[1]]:GetValue("Rage Bot",const6[2][const6[1]])and temp2>const33[2][const33[1]]and _[2][_[1]].hasPinged and not const35.roundLock and not const5[2][const5[1]]:GetValue('Knife Bot','Kill All Enabled')then
+        if const1 and const1._weaponData and _[2][_[1]].lastUpdate and not teleporting then
+            local ctx=_[2][_[1]].lastUpdate;
+            local const7=const36(ctx,false,const5[2][const5[1]]:GetValue("Rage Bot",'Only Shoot Target Status'),const5[2][const5[1]]:GetValue("Rage Bot","Whitelist Friendly Status"));
+            local const30=const1._weaponData;
+            local const11=const30.penetrationdepth;
+            local const0=const30.bulletspeed;
+            if const7 and const11 and const0 and(const1._magCount>0 or const1._spareCount>0)then
+                for const25=1,#const7 do
+                    local const31=const7[const25];
+                    local const7,const25,const22,const17=const37(ctx,const31._receivedPosition,const38.bulletAcceleration,const0,const11);
+                    if const7 then
+                        if const1._magCount<1 then
+                            if const1._spareCount>=const30.magsize then
+                                const1._magCount=const30.magsize;
+                                const1._spareCount=const1._spareCount-const1._magCount;
+                            else
+                                const1._magCount=const1._spareCount;
+                                const1._spareCount=0;
+                            end;
+                            const26(const21,"reload");
+                        end;
+                        local const11={};
+                        local const0={camerapos=ctx,firepos=const7,bullets=const11};
+                        for ctx=1,(const30.pelletcount or 1)do
+                            local ctx=debug.getupvalue(const39.fireRound,11)+1;
+                            table.insert(const11,{const22.Unit,ctx});
+                            debug.setupvalue(const39.fireRound,11,ctx);
+                        end;
+                        const26(const21,"newbullets",const1.uniqueId,const0,const21.getTime()+_[2][_[1]].latency+_[2][_[1]].currentAddition);
+                        for ctx=1,#const11 do
+                            local const7=const11[ctx][2];
+                            const26(const21,'bullethit',const1.uniqueId,const31._player,const25,'Head',const7,const21.getTime()+_[2][_[1]].latency+_[2][_[1]].currentAddition);
+                            const40[const7]=true;
+                        end;
+                        if const5[2][const5[1]]:GetValue('Rage Bot','Shoot Effects')and const1._barrelPart then
+                            local ctx=const1._barrelPart;
+                            const41.muzzleflash(ctx,const30.hideflash,0.9);
+                            if const30.type=="SNIPER"then
+                                const42.play("metalshell",0.1);elseif const30.type=='SHOTGUN'then
+                                const42.play('shotWeaponshell',0.2);elseif const30.type=="REVOLVER"and not const30.caselessammo then
+                                const42.play('metalshell',0.15,0.8);
+                            end;
+                            if not const1._aiming then
+                                const43.fireImpulse(const30.crossexpansion);
+                            end;
+                            if const30.sniperbass then
+                                const42.play("1PsniperBass",0.75);
+                                const42.play('1PsniperEcho',1);
+                            end;
+                            const42.playSoundId(const30.firesoundid,2,const30.firevolume,const30.firepitch,ctx,nil,0,0.05);
+                        end;
+                        local ctx=60/(const30.variablefirerate and const30.firerate[const1._firemodeIndex]or const30.firerate);
+                        if const5[2][const5[1]]:GetValue('Rage Bot','Firerate')then
+                            if _[2][_[1]].currentAddition+ctx<=const44[2][const44[1]]then
+                                _[2][_[1]].currentAddition=_[2][_[1]].currentAddition+ctx;
+                                _[2][_[1]].lastOffsetUpdate=const21.getTime();
+                                ctx=0;
+                                _[2][_[1]].hasPinged=false;
+                            end;
+                        end;
+                        const33[2][const33[1]]=temp2+ctx;
+                        const1._magCount=const1._magCount-1;
+                        break;
                     end;
                 end;
             end;
@@ -2927,100 +2833,69 @@ local function prog8(ctx)
     end;
 end
 
-local function prog9(ctx)
-    local cell15=ctx[15];
-    local cell10=ctx[10];
-    local cell8=ctx[8];
-    local cell24=ctx[24];
-    local cell0=ctx[0];
-    local cell6=ctx[6];
-    local cell2=ctx[2];
-    local cell18=ctx[18];
-    local cell26=ctx[26];
-    local cell14=ctx[14];
-    local cell12=ctx[12];
-    local _=ctx[13];
-    local cell19=ctx[19];
-    local cell16=ctx[16];
-    local cell21=ctx[21];
-    local cell3=ctx[3];
-    local cell1=ctx[1];
-    local cell20=ctx[20];
-    local cell25=ctx[25];
-    local cell4=ctx[4];
-    local cell23=ctx[23];
-    local cell22=ctx[22];
-    local cell7=ctx[7];
-    local cell9=ctx[9];
-    local cell5=ctx[5];
-    local cell17=ctx[17];
-    local cell11=ctx[11];
-    return function(ctx)
-        local var1=cell0.getActiveWeaponController();
-        local cell0=var1 and var1:getActiveWeapon();
-        local var1=cell0 and cell0._aiming;
-        local var2=os.clock();
-        cell1[2][cell1[1]]=false;
-        if cell2[2][cell2[1]]:GetValue("Aim Bot",cell3[2][cell3[1]])and var1 then
-            local cell15,cell24,cell18=cell4(cell5.Position,cell2[2][cell2[1]]:GetValue("Aim Bot","Use FOV")and cell2[2][cell2[1]]:GetValue("Aim Bot",'FOV Radius'),cell2[2][cell2[1]]:GetValue("Aim Bot","Use Dead FOV")and cell2[2][cell2[1]]:GetValue("Aim Bot",'Dead FOV Radius'),cell2[2][cell2[1]]:GetValue("Aim Bot",'Visible Check'),cell2[2][cell2[1]]:GetValue("Aim Bot","Target Part"));
-            if cell15 and cell6.position[cell24._player][15]then
-                cell1[2][cell1[1]]=true;
-                cell7[2][cell7[1]]=cell7[2][cell7[1]]or var2;
-                local cell18=cell24._player;
-                local cell24=cell8.getActiveCamera();
-                local cell8=cell9(cell10.CFrame*Vector3.new(0,0,0.5),cell11.bulletAcceleration,cell15,cell0._weaponData.bulletspeed or 10000,(cell6.position[cell18][15]-cell6.position[cell18][1])/(cell6.time[15]-cell6.time[1]));
-                local cell15,cell10=cell12(cell8);
-                local cell8=cell24._angles.cell23;
-                local cell0=cell15>cell24._maxAngle and cell24._maxAngle or cell15<cell24._minAngle and cell24._minAngle or cell15;
-                local cell15=(cell10+_-cell8)%cell14-_+cell8;
-                local cell10=Vector3.new(cell0,cell15,0);
-                local cell15=cell2[2][cell2[1]]:GetValue('Aim Bot','Smoothness');
-                if cell15~=0 then
-                    cell10=cell24._angles:lerp(cell10,math.clamp(1-cell15+(var2-cell7[2][cell7[1]])^2,0,1));
-                end;
-                cell24._delta=(cell10-cell24._angles)/ctx;
-                cell24._angles=cell10;
+local function programFunction9(ctx)
+    local temp1=const0.getActiveWeaponController();
+    local const0=temp1 and temp1:getActiveWeapon();
+    local temp1=const0 and const0._aiming;
+    local temp2=os.clock();
+    const1[2][const1[1]]=false;
+    if const2[2][const2[1]]:GetValue("Aim Bot",const3[2][const3[1]])and temp1 then
+        local const15,const24,const18=const4(const5.Position,const2[2][const2[1]]:GetValue("Aim Bot","Use FOV")and const2[2][const2[1]]:GetValue("Aim Bot",'FOV Radius'),const2[2][const2[1]]:GetValue("Aim Bot","Use Dead FOV")and const2[2][const2[1]]:GetValue("Aim Bot",'Dead FOV Radius'),const2[2][const2[1]]:GetValue("Aim Bot",'Visible Check'),const2[2][const2[1]]:GetValue("Aim Bot","Target Part"));
+        if const15 and const6.position[const24._player][15]then
+            const1[2][const1[1]]=true;
+            const7[2][const7[1]]=const7[2][const7[1]]or temp2;
+            local const18=const24._player;
+            local const24=const8.getActiveCamera();
+            local const8=const9(targetRef.CFrame*Vector3.new(0,0,0.5),const11.bulletAcceleration,const15,const0._weaponData.bulletspeed or 10000,(const6.position[const18][15]-const6.position[const18][1])/(const6.time[15]-const6.time[1]));
+            local const15,targetRef=const12(const8);
+            local const8=const24._angles.const23;
+            local const0=const15>const24._maxAngle and const24._maxAngle or const15<const24._minAngle and const24._minAngle or const15;
+            local const15=(targetRef+_-const8)%const14-_+const8;
+            local targetRef=Vector3.new(const0,const15,0);
+            local const15=const2[2][const2[1]]:GetValue('Aim Bot','Smoothness');
+            if const15~=0 then
+                targetRef=const24._angles:lerp(targetRef,math.clamp(1-const15+(temp2-const7[2][const7[1]])^2,0,1));
             end;
+            const24._delta=(targetRef-const24._angles)/ctx;
+            const24._angles=targetRef;
         end;
-        cell7[2][cell7[1]]=cell1[2][cell1[1]]and cell7[2][cell7[1]];
-        local ctx;
-        if cell2[2][cell2[1]]:GetValue("FOV Settings","FOV Follows Recoil")then
-            local cell10=cell15();
-            if cell10 and cell10.Z>0 then
-                ctx=Vector2.new(cell10.cell18,cell10.cell3);
-            end;
+    end;
+    const7[2][const7[1]]=const1[2][const1[1]]and const7[2][const7[1]];
+    local ctx;
+    if const2[2][const2[1]]:GetValue("FOV Settings","FOV Follows Recoil")then
+        local targetRef=const15();
+        if targetRef and targetRef.Z>0 then
+            ctx=Vector2.new(targetRef.const18,targetRef.const3);
         end;
-        ctx=ctx or cell10.ViewportSize*0.5;
-        cell5.Position=ctx;
-        cell16.Position=ctx;
-        cell17.Position=ctx;
-        cell18.Position=ctx;
-        if cell2[2][cell2[1]]:GetValue('FOV Settings',"Dynamic FOV")then
-            local ctx=not cell19.isAlive()and 1 or cell8.getActiveCamera():getBaseFov()/cell10.FieldOfView;
-            cell5.Radius=cell2[2][cell2[1]]:GetValue("Aim Bot","FOV Radius")*ctx;
-            cell16.Radius=cell2[2][cell2[1]]:GetValue('Aim Bot','Dead FOV Radius')*ctx;
-            cell17.Radius=cell2[2][cell2[1]]:GetValue("Silent Aim","FOV Radius")*ctx;
-            cell18.Radius=cell2[2][cell2[1]]:GetValue('Silent Aim','Dead FOV Radius')*ctx;
+    end;
+    ctx=ctx or targetRef.ViewportSize*0.5;
+    const5.Position=ctx;
+    const16.Position=ctx;
+    const17.Position=ctx;
+    const18.Position=ctx;
+    if const2[2][const2[1]]:GetValue('FOV Settings',"Dynamic FOV")then
+        local ctx=not const19.isAlive()and 1 or const8.getActiveCamera():getBaseFov()/targetRef.FieldOfView;
+        const5.Radius=const2[2][const2[1]]:GetValue("Aim Bot","FOV Radius")*ctx;
+        const16.Radius=const2[2][const2[1]]:GetValue('Aim Bot','Dead FOV Radius')*ctx;
+        const17.Radius=const2[2][const2[1]]:GetValue("Silent Aim","FOV Radius")*ctx;
+        const18.Radius=const2[2][const2[1]]:GetValue('Silent Aim','Dead FOV Radius')*ctx;
+    end;
+    if const2[2][const2[1]]:GetValue("World Visuals",'Ambient')then
+        local ctx=const2[2][const2[1]]:GetValue('World Visuals',"Ambient Color");
+        const20.Ambient=ctx;
+        const20.OutdoorAmbient=ctx;
+    end;
+    if const2[2][const2[1]]:GetValue("Crosshair",const3[2][const3[1]])then
+        if const2[2][const2[1]]:GetValue("Crosshair","Spin Speed")>0 or const2[2][const2[1]]:GetValue("Crosshair",'Follow Recoil')then
+            const21();
         end;
-        if cell2[2][cell2[1]]:GetValue("World Visuals",'Ambient')then
-            local ctx=cell2[2][cell2[1]]:GetValue('World Visuals',"Ambient Color");
-            cell20.Ambient=ctx;
-            cell20.OutdoorAmbient=ctx;
-        end;
-        if cell2[2][cell2[1]]:GetValue("Crosshair",cell3[2][cell3[1]])then
-            if cell2[2][cell2[1]]:GetValue("Crosshair","Spin Speed")>0 or cell2[2][cell2[1]]:GetValue("Crosshair",'Follow Recoil')then
-                cell21();
-            end;
-            if cell2[2][cell2[1]]:GetValue("Crosshair",'Rainbow Crosshair')then
-                local ctx=Color3.fromHSV(var2*cell2[2][cell2[1]]:GetValue('Crosshair',"Rainbow Speed")%1,1,1);
-                cell22.Color=ctx;
-                cell23.Color=ctx;
-                cell24.Color=ctx;
-                cell25.Color=ctx;
-                cell26.Color=ctx;
-            end;
+        if const2[2][const2[1]]:GetValue("Crosshair",'Rainbow Crosshair')then
+            local ctx=Color3.fromHSV(temp2*const2[2][const2[1]]:GetValue('Crosshair',"Rainbow Speed")%1,1,1);
+            const22.Color=ctx;
+            const23.Color=ctx;
+            const24.Color=ctx;
+            const25.Color=ctx;
+            const26.Color=ctx;
         end;
     end;
 end
-
-return {prog1, prog2, prog3, prog4, prog5, prog6, prog7, prog8, prog9}

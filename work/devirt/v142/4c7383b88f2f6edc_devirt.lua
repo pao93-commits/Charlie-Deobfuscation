@@ -1,277 +1,255 @@
-
-local function prog1(ctx)
-    local cell3=ctx[3];
-    local cell11=ctx[11];
-    local cell10=ctx[10];
-    local cell0=ctx[0];
-    local cell13=ctx[13];
-    local cell8=ctx[8];
-    local cell7=ctx[7];
-    local cell6=ctx[6];
-    local cell2=ctx[2];
-    local cell5=ctx[5];
-    local cell9=ctx[9];
-    local cell1=ctx[1];
-    local cell15=ctx[15];
-    local cell4=ctx[4];
-    local cell16=ctx[16];
-    local cell12=ctx[12];
-    local cell14=ctx[14];
-    return function(ctx)
-        if cell0[2][cell0[1]]then
-            return;
-        end;
-        cell0[2][cell0[1]]=true;
-        local ctx={LocalPlayer=cell1:GetHumanoid(cell2.Character)};
-        if ctx.LocalPlayer and ctx.LocalPlayer.RootPart then
-            if cell3.Toggle['Activate-Auto-Join']then
-                if cell4 then
-                    if cell3.Dropdown["Join-Slot"]then
-                        if not cell5.Teleporting then
-                            cell5.Teleporting=true;
-                            task.spawn(function()
-                                cell6:Notify({Name=('%s'):format(cell7),Title='Auto Join',Body=("Teleporting in 5 seconds"),Duration=5,Buttons={}});
-                                task.wait(5);
-                                if isfile(('%s/Pre-Join'):format(cell8))then
-                                    warn("Teleporting: Phase 1");
-                                    cell9:Invoke("Functions","Select",cell3.Dropdown['Join-Slot']);
-                                    cell9:Invoke('Functions','Teleport',"Lobby",nil);
-                                else
-                                    cell5.Teleporting=false;
-                                end;
-                            end);
-                        end;
-                    end;elseif cell10 then
-                    if cell3.Dropdown['Join-Difficulty']and cell3.Dropdown['Join-Type']and cell3.Dropdown["Join-Map"]and cell3.Dropdown['Join-Objective']then
-                        if not cell5.Teleporting then
-                            cell5.Teleporting=true;
-                            task.spawn(function()
-                                cell6:Notify({Name=('%s'):format(cell7),Title='Auto Join',Body=("Teleporting in 5 seconds"),Duration=5,Buttons={}});
-                                task.wait(5);
-                                if isfile(('%s/Pre-Join'):format(cell8))then
-                                    warn("Teleporting: Phase 2");
-                                    cell9:Invoke('S_Missions',"Create",{Difficulty=cell3.Dropdown["Join-Difficulty"],Type=cell3.Dropdown["Join-Type"],Name=cell3.Dropdown["Join-Map"],Objective=cell3.Dropdown["Join-Objective"]});
-                                    if cell3.Toggle['Auto-Modifiers']then
-                                        if cell3.Dropdown['Join-Type']~='Raids'then
-                                            for ctx,ctx in pairs(cell3.Dropdown['Modifiers'])do
-                                                local cell3=cell9:Invoke("Functions","Modify",ctx);
-                                                if cell3==false then
-                                                    cell9:Invoke("Functions","Modify",ctx);
-                                                    warn("Applied",ctx,cell3);
-                                                end;
+local function spawnTask(ctx)
+    if const0[2][const0[1]]then
+        return;
+    end;
+    const0[2][const0[1]]=true;
+    local ctx={LocalPlayer=const1:GetHumanoid(playerRef.Character)};
+    if ctx.LocalPlayer and ctx.LocalPlayer.RootPart then
+        if const3.Toggle['Activate-Auto-Join']then
+            if const4 then
+                if const3.Dropdown["Join-Slot"]then
+                    if not const5.Teleporting then
+                        const5.Teleporting=true;
+                        task.spawn(function()
+                            const6:Notify({Name=('%s'):format(const7),Title='Auto Join',Body=("Teleporting in 5 seconds"),Duration=5,Buttons={}});
+                            task.wait(5);
+                            if isfile(('%s/Pre-Join'):format(const8))then
+                                warn("Teleporting: Phase 1");
+                                const9:Invoke("Functions","Select",const3.Dropdown['Join-Slot']);
+                                const9:Invoke('Functions','Teleport',"Lobby",nil);
+                            else
+                                const5.Teleporting=false;
+                            end;
+                        end);
+                    end;
+                end;elseif const10 then
+                if const3.Dropdown['Join-Difficulty']and const3.Dropdown['Join-Type']and const3.Dropdown["Join-Map"]and const3.Dropdown['Join-Objective']then
+                    if not const5.Teleporting then
+                        const5.Teleporting=true;
+                        task.spawn(function()
+                            const6:Notify({Name=('%s'):format(const7),Title='Auto Join',Body=("Teleporting in 5 seconds"),Duration=5,Buttons={}});
+                            task.wait(5);
+                            if isfile(('%s/Pre-Join'):format(const8))then
+                                warn("Teleporting: Phase 2");
+                                const9:Invoke('S_Missions',"Create",{Difficulty=const3.Dropdown["Join-Difficulty"],Type=const3.Dropdown["Join-Type"],Name=const3.Dropdown["Join-Map"],Objective=const3.Dropdown["Join-Objective"]});
+                                if const3.Toggle['Auto-Modifiers']then
+                                    if const3.Dropdown['Join-Type']~='Raids'then
+                                        for ctx,ctx in pairs(const3.Dropdown['Modifiers'])do
+                                            local const3=const9:Invoke("Functions","Modify",ctx);
+                                            if const3==false then
+                                                const9:Invoke("Functions","Modify",ctx);
+                                                warn("Applied",ctx,const3);
                                             end;
                                         end;
                                     end;
-                                    cell9:Invoke("S_Missions","Start");
-                                else
-                                    cell5.Teleporting=false;
                                 end;
-                            end);
+                                const9:Invoke("S_Missions","Start");
+                            else
+                                const5.Teleporting=false;
+                            end;
+                        end);
+                    end;
+                end;
+            end;
+        end;
+        if const10 then
+            if const3.Toggle['Auto-Claim-Quests']then
+                local ctx=const11.Interface;
+                local const3=ctx:FindFirstChild("Quests");
+                local ctx=const3 and const3:FindFirstChild("Main");
+                local const3=ctx and ctx:FindFirstChild("Details");
+                local ctx=const3 and const3:FindFirstChild('Quests');
+                if ctx then
+                    for ctx,ctx in pairs(ctx:GetChildren())do
+                        if not const12.ClaimedQuests[ctx]then
+                            local const3=ctx:FindFirstChild('Inner');
+                            if const3 then
+                                local const11=const3.Claim.Button:GetAttribute("Tag");
+                                local const10=const3.Claim.Button:GetAttribute('Category');
+                                if const11 and const10 then
+                                    const12.ClaimedQuests[ctx]=ctx;
+                                    warn('Claiming Quest',const11,const10);
+                                    const9:Invoke("Functions","Quest",const11,const10);
+                                end;
+                            end;
                         end;
                     end;
                 end;
             end;
-            if cell10 then
-                if cell3.Toggle['Auto-Claim-Quests']then
-                    local ctx=cell11.Interface;
-                    local cell3=ctx:FindFirstChild("Quests");
-                    local ctx=cell3 and cell3:FindFirstChild("Main");
-                    local cell3=ctx and ctx:FindFirstChild("Details");
-                    local ctx=cell3 and cell3:FindFirstChild('Quests');
-                    if ctx then
-                        for ctx,ctx in pairs(ctx:GetChildren())do
-                            if not cell12.ClaimedQuests[ctx]then
-                                local cell3=ctx:FindFirstChild('Inner');
-                                if cell3 then
-                                    local cell11=cell3.Claim.Button:GetAttribute("Tag");
-                                    local cell10=cell3.Claim.Button:GetAttribute('Category');
-                                    if cell11 and cell10 then
-                                        cell12.ClaimedQuests[ctx]=ctx;
-                                        warn('Claiming Quest',cell11,cell10);
-                                        cell9:Invoke("Functions","Quest",cell11,cell10);
+            if const3.Toggle["Auto-Modifiers"]then
+                local ctx=const11.Interface;
+                local const11=ctx:FindFirstChild('Missions');
+                local ctx=const11 and const11:FindFirstChild('Info');
+                if ctx.Visible then
+                    if not const5.ModifiedMission then
+                        const5.ModifiedMission=true;
+                        for ctx,ctx in pairs(const3.Dropdown["Modifiers"])do
+                            local const3=const9:Invoke('S_Missions',"Modify",ctx);
+                            warn("Applied",ctx,const3);
+                        end;
+                    end;
+                else
+                    const5.ModifiedMission=false;
+                end;
+            end;
+        end;
+        if const13 then
+            if const3.Toggle["Auto-Claim-Chests"]then
+                local ctx=const11.Interface;
+                local const3=ctx:FindFirstChild('Chests');
+                if const3 and const3.Visible then
+                    if not const5.ClaimedChests then
+                        const5.ClaimedChests=true;
+                        warn("Claiming Chests");
+                        if const3.Free.Visible then
+                            const9:Invoke('S_Rewards',"Chest",'Free');
+                        end;
+                        if const3.Premium.Visible then
+                            const9:Invoke("S_Rewards","Chest","Premium");
+                        end;
+                        const9:Invoke('S_Rewards',"Get");
+                        warn('Claimed Chests');
+                        const9:Invoke("Functions","Retry",'Add');
+                    end;
+                else
+                    const5.ClaimedChests=false;
+                end;
+            end;
+            if const3.Toggle["Auto-Modifiers"]then
+                local ctx=const11.Interface;
+                local const11=ctx:FindFirstChild('Rewards');
+                if const11 and const11.Visible then
+                    if not const5.ModifiedMission then
+                        const5.ModifiedMission=true;
+                        for ctx,ctx in pairs(const3.Dropdown['Modifiers'])do
+                            local const3=const9:Invoke("Functions","Modify",ctx);
+                            if const3==false then
+                                const9:Invoke("Functions",'Modify',ctx);
+                                warn('Applied',ctx,const3);
+                            else
+                                warn('Already applied',ctx,const3);
+                            end;
+                        end;
+                    end;
+                else
+                    const5.ModifiedMission=false;
+                end;
+            end;
+            if const3.Toggle["Auto-Replay"]then
+                local ctx=const11.Interface;
+                local const3=ctx:FindFirstChild('Rewards');
+                if const3 and const3.Visible then
+                    if not const5.Replay then
+                        const9:Invoke("Functions","Retry","Add");
+                    end;
+                else
+                    const5.Replay=false;
+                end;
+            end;
+            if const3.Toggle['Activate-Webhook']then
+                if const3.Input['Webhook-Url']then
+                    local ctx=const11.Interface;
+                    local const11=ctx:FindFirstChild('Rewards');
+                    if const11 and const11.Visible then
+                        if not const5.Log then
+                            const5.Log=true;
+                            local ctx=const11 and const11:FindFirstChild("Main");
+                            local const11=ctx and ctx:FindFirstChild("Info");
+                            local ctx=const11 and const11:FindFirstChild('State');
+                            local const10=const11 and const11:FindFirstChild('Main');
+                            local const11=const10 and const10:FindFirstChild('Stats');
+                            local const10=const11 and const11:FindFirstChild('Time_Taken');
+                            task.spawn(function()
+                                local const11={};
+                                local const0=0;
+                                local const13,const13=const9:Invoke("S_Rewards",'Get');
+                                if const13 and const13.Completed then
+                                    if not isfile(('%s/Winstreak.txt'):format(const14))then
+                                        writefile(("%s/Winstreak.txt"):format(const14),const15:JSONEncode({1}));
+                                        const0=1;
+                                    else
+                                        const0=const15:JSONDecode(readfile(('%s/Winstreak.txt'):format(const14)))[1];
+                                        writefile(('%s/Winstreak.txt'):format(const14),const15:JSONEncode({const0+1}));
+                                    end;
+                                else
+                                    if isfile(('%s/Winstreak.txt'):format(const14))then
+                                        delfile(("%s/Winstreak.txt"):format(const14));
                                     end;
                                 end;
-                            end;
-                        end;
-                    end;
-                end;
-                if cell3.Toggle["Auto-Modifiers"]then
-                    local ctx=cell11.Interface;
-                    local cell11=ctx:FindFirstChild('Missions');
-                    local ctx=cell11 and cell11:FindFirstChild('Info');
-                    if ctx.Visible then
-                        if not cell5.ModifiedMission then
-                            cell5.ModifiedMission=true;
-                            for ctx,ctx in pairs(cell3.Dropdown["Modifiers"])do
-                                local cell3=cell9:Invoke('S_Missions',"Modify",ctx);
-                                warn("Applied",ctx,cell3);
-                            end;
-                        end;
-                    else
-                        cell5.ModifiedMission=false;
-                    end;
-                end;
-            end;
-            if cell13 then
-                if cell3.Toggle["Auto-Claim-Chests"]then
-                    local ctx=cell11.Interface;
-                    local cell3=ctx:FindFirstChild('Chests');
-                    if cell3 and cell3.Visible then
-                        if not cell5.ClaimedChests then
-                            cell5.ClaimedChests=true;
-                            warn("Claiming Chests");
-                            if cell3.Free.Visible then
-                                cell9:Invoke('S_Rewards',"Chest",'Free');
-                            end;
-                            if cell3.Premium.Visible then
-                                cell9:Invoke("S_Rewards","Chest","Premium");
-                            end;
-                            cell9:Invoke('S_Rewards',"Get");
-                            warn('Claimed Chests');
-                            cell9:Invoke("Functions","Retry",'Add');
-                        end;
-                    else
-                        cell5.ClaimedChests=false;
-                    end;
-                end;
-                if cell3.Toggle["Auto-Modifiers"]then
-                    local ctx=cell11.Interface;
-                    local cell11=ctx:FindFirstChild('Rewards');
-                    if cell11 and cell11.Visible then
-                        if not cell5.ModifiedMission then
-                            cell5.ModifiedMission=true;
-                            for ctx,ctx in pairs(cell3.Dropdown['Modifiers'])do
-                                local cell3=cell9:Invoke("Functions","Modify",ctx);
-                                if cell3==false then
-                                    cell9:Invoke("Functions",'Modify',ctx);
-                                    warn('Applied',ctx,cell3);
-                                else
-                                    warn('Already applied',ctx,cell3);
+                                local const8=function(ctx)
+                                    for const3,const11 in pairs(const16)do
+                                        for const11,const10 in pairs(const11)do
+                                            if const11==ctx then
+                                                return"Perk",const3;
+                                            end;
+                                        end;
+                                    end;
                                 end;
-                            end;
-                        end;
-                    else
-                        cell5.ModifiedMission=false;
-                    end;
-                end;
-                if cell3.Toggle["Auto-Replay"]then
-                    local ctx=cell11.Interface;
-                    local cell3=ctx:FindFirstChild('Rewards');
-                    if cell3 and cell3.Visible then
-                        if not cell5.Replay then
-                            cell9:Invoke("Functions","Retry","Add");
-                        end;
-                    else
-                        cell5.Replay=false;
-                    end;
-                end;
-                if cell3.Toggle['Activate-Webhook']then
-                    if cell3.Input['Webhook-Url']then
-                        local ctx=cell11.Interface;
-                        local cell11=ctx:FindFirstChild('Rewards');
-                        if cell11 and cell11.Visible then
-                            if not cell5.Log then
-                                cell5.Log=true;
-                                local ctx=cell11 and cell11:FindFirstChild("Main");
-                                local cell11=ctx and ctx:FindFirstChild("Info");
-                                local ctx=cell11 and cell11:FindFirstChild('State');
-                                local cell10=cell11 and cell11:FindFirstChild('Main');
-                                local cell11=cell10 and cell10:FindFirstChild('Stats');
-                                local cell10=cell11 and cell11:FindFirstChild('Time_Taken');
-                                task.spawn(function()
-                                    local cell11={};
-                                    local cell0=0;
-                                    local cell13,cell13=cell9:Invoke("S_Rewards",'Get');
-                                    if cell13 and cell13.Completed then
-                                        if not isfile(('%s/Winstreak.txt'):format(cell14))then
-                                            writefile(("%s/Winstreak.txt"):format(cell14),cell15:JSONEncode({1}));
-                                            cell0=1;
+                                if const13 then
+                                    for ctx,const3 in pairs(const13)do
+                                        local const10={Key=nil,Value=nil};
+                                        if type(const3)=='table'then
+                                            for ctx,const3 in pairs(const3)do
+                                                const10.Key=type(ctx)=="string"and ctx..' ='or'';
+                                                const10.Value=const3;
+                                                local ctx,const0=const8(const3);
+                                                if const0 then
+                                                    const10.Key=const10.Key..('[ITEM: %s]'):format(ctx);
+                                                    const10.Key=const10.Key..("[RARITY: %s]"):format(const0);
+                                                end;
+                                                const10.Key=const10.Key.." ";
+                                                table.insert(const11,const10);
+                                            end;
                                         else
-                                            cell0=cell15:JSONDecode(readfile(('%s/Winstreak.txt'):format(cell14)))[1];
-                                            writefile(('%s/Winstreak.txt'):format(cell14),cell15:JSONEncode({cell0+1}));
+                                            const10.Key=type(ctx)=="string"and ctx.." ="or'';
+                                            const10.Value=const3;
+                                            local ctx,const0=const8(const3);
+                                            if const0 then
+                                                const10.Key=const10.Key..('[ITEM: %s]'):format(ctx);
+                                                const10.Key=const10.Key..('[RARITY: %s]'):format(const0);
+                                            end;
+                                            const10.Key=const10.Key.." ";
+                                            table.insert(const11,const10);
+                                        end;
+                                    end;
+                                end;
+                                local const13={title=('(%s)'):format(ctx.Text)};
+                                local ctx={content='',embeds={const13}};
+                                local const8=('**User:** ||%s||\n**Duration:** %s\x0AGained:\n'):format(playerRef.Name,tostring(const10.Amount.Text));
+                                for ctx,ctx in pairs(const11)do
+                                    const8=const8..('> %s%s%s%s'):format(ctx.Key,type(ctx.Value)=='number'and(ctx.Value<0 and"- "or ctx.Value>0 and'+ ')or'',tostring(ctx.Value),type(ctx.Value)=="number"and"x"or'');
+                                    const8=const8..'\x0A';
+                                end;
+                                const8=const8.."Stats:\n";
+                                local const11={{Key="Winstreak",Value=const0}};
+                                for ctx,const3 in pairs(const12.Stats)do
+                                    if type(const3)=="table"then
+                                        for ctx,const3 in pairs(const3)do
+                                            table.insert(const11,{Key=ctx,Value=const3});
                                         end;
                                     else
-                                        if isfile(('%s/Winstreak.txt'):format(cell14))then
-                                            delfile(("%s/Winstreak.txt"):format(cell14));
-                                        end;
+                                        table.insert(const11,{Key=ctx,Value=const3});
                                     end;
-                                    local cell8=function(ctx)
-                                        for cell3,cell11 in pairs(cell16)do
-                                            for cell11,cell10 in pairs(cell11)do
-                                                if cell11==ctx then
-                                                    return"Perk",cell3;
-                                                end;
-                                            end;
-                                        end;
-                                    end;
-                                    if cell13 then
-                                        for ctx,cell3 in pairs(cell13)do
-                                            local cell10={Key=nil,Value=nil};
-                                            if type(cell3)=='table'then
-                                                for ctx,cell3 in pairs(cell3)do
-                                                    cell10.Key=type(ctx)=="string"and ctx..' ='or'';
-                                                    cell10.Value=cell3;
-                                                    local ctx,cell0=cell8(cell3);
-                                                    if cell0 then
-                                                        cell10.Key=cell10.Key..('[ITEM: %s]'):format(ctx);
-                                                        cell10.Key=cell10.Key..("[RARITY: %s]"):format(cell0);
-                                                    end;
-                                                    cell10.Key=cell10.Key.." ";
-                                                    table.insert(cell11,cell10);
-                                                end;
-                                            else
-                                                cell10.Key=type(ctx)=="string"and ctx.." ="or'';
-                                                cell10.Value=cell3;
-                                                local ctx,cell0=cell8(cell3);
-                                                if cell0 then
-                                                    cell10.Key=cell10.Key..('[ITEM: %s]'):format(ctx);
-                                                    cell10.Key=cell10.Key..('[RARITY: %s]'):format(cell0);
-                                                end;
-                                                cell10.Key=cell10.Key.." ";
-                                                table.insert(cell11,cell10);
-                                            end;
-                                        end;
-                                    end;
-                                    local cell13={title=('(%s)'):format(ctx.Text)};
-                                    local ctx={content='',embeds={cell13}};
-                                    local cell8=('**User:** ||%s||\n**Duration:** %s\x0AGained:\n'):format(cell2.Name,tostring(cell10.Amount.Text));
-                                    for ctx,ctx in pairs(cell11)do
-                                        cell8=cell8..('> %s%s%s%s'):format(ctx.Key,type(ctx.Value)=='number'and(ctx.Value<0 and"- "or ctx.Value>0 and'+ ')or'',tostring(ctx.Value),type(ctx.Value)=="number"and"x"or'');
-                                        cell8=cell8..'\x0A';
-                                    end;
-                                    cell8=cell8.."Stats:\n";
-                                    local cell11={{Key="Winstreak",Value=cell0}};
-                                    for ctx,cell3 in pairs(cell12.Stats)do
-                                        if type(cell3)=="table"then
-                                            for ctx,cell3 in pairs(cell3)do
-                                                table.insert(cell11,{Key=ctx,Value=cell3});
-                                            end;
-                                        else
-                                            table.insert(cell11,{Key=ctx,Value=cell3});
-                                        end;
-                                    end;
-                                    for ctx,ctx in pairs(cell11)do
-                                        cell8=cell8..('> %s%s%s%s'):format(type(ctx.Key)=="string"and ctx.Key..' = 'or'[ITEM] ',type(ctx.Value)=='number'and(ctx.Value<0 and"- "or ctx.Value>0 and'+ ')or"",tostring(ctx.Value),type(ctx.Value)=='number'and"x"or'');
-                                        cell8=cell8..'\n';
-                                    end;
-                                    cell8=string.sub(cell8,1,#cell8-1);
-                                    cell13.description=cell8;
-                                    cell13.color=10813358;
-                                    ctx=cell15:JSONEncode(ctx);
-                                    if cell3.Input['Webhook-Url']and#cell3.Input["Webhook-Url"]>0 then
-                                        request({Url=cell3.Input['Webhook-Url'],Body=ctx,Method="POST",Headers={['content-type']='application/json'}});
-                                    end;
-                                end);
-                            end;
-                        else
-                            cell5.Log=false;
+                                end;
+                                for ctx,ctx in pairs(const11)do
+                                    const8=const8..('> %s%s%s%s'):format(type(ctx.Key)=="string"and ctx.Key..' = 'or'[ITEM] ',type(ctx.Value)=='number'and(ctx.Value<0 and"- "or ctx.Value>0 and'+ ')or"",tostring(ctx.Value),type(ctx.Value)=='number'and"x"or'');
+                                    const8=const8..'\n';
+                                end;
+                                const8=string.sub(const8,1,#const8-1);
+                                const13.description=const8;
+                                const13.color=10813358;
+                                ctx=const15:JSONEncode(ctx);
+                                if const3.Input['Webhook-Url']and#const3.Input["Webhook-Url"]>0 then
+                                    request({Url=const3.Input['Webhook-Url'],Body=ctx,Method="POST",Headers={['content-type']='application/json'}});
+                                end;
+                            end);
                         end;
+                    else
+                        const5.Log=false;
                     end;
                 end;
             end;
         end;
-        cell0[2][cell0[1]]=false;
     end;
+    const0[2][const0[1]]=false;
 end
-
-return {prog1}

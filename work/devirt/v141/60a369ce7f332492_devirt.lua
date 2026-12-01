@@ -1,107 +1,42 @@
-
-local function prog1()
-    return function()
-        local var1=game.Players.LocalPlayer;
-        for var2,var2 in pairs(game:GetService('Workspace').PlayerCars:GetChildren())do
-            if var2:IsA("Model")then
-                local var3=var2:FindFirstChild("DriveSeat");
-                if var3 and var3.Occupant==var1.Character:FindFirstChildOfClass("Humanoid")then
-                    return var2;
-                end;
+local function programFunction1()
+    local ctx=game.Players.LocalPlayer;
+    local temp1=ctx.Character and ctx.Character:FindFirstChild("Humanoid");
+    if not temp1 then
+        return;
+    end;
+    for ctx,ctx in next,const0:GetChildren()do
+        local const0=ctx:FindFirstChild('VehicleSeat',true);
+        if const0 then
+            if const0.Occupant==temp1 then
+                return ctx;
             end;
         end;
     end;
 end
 
-local function prog2()
-    return function()
-        local var1=game.Workspace.Vehicles:FindFirstChild(game.Players.LocalPlayer.Name.."sCar");
-        return var1;
-    end;
-end
-
-local function prog3()
-    return function()
-        local var1=game.Players.LocalPlayer;
-        if game:GetService("Workspace").CarCollection[game:GetService("Players").LocalPlayer.Name]then
-            return game:GetService('Workspace').CarCollection[game:GetService('Players').LocalPlayer.Name];
-        end;
-        return nil;
-    end;
-end
-
-local function prog4(ctx)
-    local cell0=ctx[0][1][ctx[0][2]];
-    return function()
-        local ctx=game.Players.LocalPlayer;
-        local var1=ctx.Character and ctx.Character:FindFirstChild("Humanoid");
-        if not var1 then
-            return;
-        end;
-        for ctx,ctx in next,cell0:GetChildren()do
-            local cell0=ctx:FindFirstChild('VehicleSeat',true);
-            if cell0 then
-                if cell0.Occupant==var1 then
-                    return ctx;
-                end;
-            end;
+local function programFunction2()
+    local ctx=game.Players.LocalPlayer;
+    for const0,const0 in next,const0:GetDescendants()do
+        if const0:IsA("StringValue")and const0.Value==tostring(ctx)or const0:IsA('ObjectValue')and const0.Value==ctx then
+            return const0.Parent.Parent;
         end;
     end;
 end
 
-local function prog5()
-    return function()
-        local k;
-        for var1,var1 in pairs(game:GetService('Workspace').Vehicles:GetChildren())do
-            if var1:FindFirstChild("Server")and var1.Server:FindFirstChild('Player')and var1.Server:FindFirstChild("Player").Value==game:GetService("Players").LocalPlayer then
-                k=var1;
-            end;
-        end;
-        return k;
-    end;
-end
-
-local function prog6(ctx)
-    local cell0=ctx[0][1][ctx[0][2]];
-    return function()
-        local ctx=game.Players.LocalPlayer;
-        for cell0,cell0 in next,cell0:GetDescendants()do
-            if cell0:IsA("StringValue")and cell0.Value==tostring(ctx)or cell0:IsA('ObjectValue')and cell0.Value==ctx then
-                return cell0.Parent.Parent;
-            end;
+local function programFunction3()
+    local ctx=game.Players.LocalPlayer;
+    for const0,const0 in next,const0:GetDescendants()do
+        if const0:IsA('StringValue')and const0.Value==tostring(ctx)or const0:IsA("ObjectValue")and const0.Value==ctx then
+            return const0.Parent.Parent;
         end;
     end;
 end
 
-local function prog7()
-    return function()
-        local var1=game.Workspace:FindFirstChild(game.Players.LocalPlayer.Name.."sCar");
-        return var1;
-    end;
-end
-
-local function prog8(ctx)
-    local cell0=ctx[0][1][ctx[0][2]];
-    return function()
-        local ctx=game.Players.LocalPlayer;
-        for cell0,cell0 in next,cell0:GetDescendants()do
-            if cell0:IsA('StringValue')and cell0.Value==tostring(ctx)or cell0:IsA("ObjectValue")and cell0.Value==ctx then
-                return cell0.Parent.Parent;
-            end;
+local function programFunction4()
+    local ctx=game.Players.LocalPlayer;
+    for const0,const0 in next,const0:GetDescendants()do
+        if const0:IsA("StringValue")and const0.Value==ctx or const0:IsA("ObjectValue")and const0.Value==ctx then
+            return const0.Parent;
         end;
     end;
 end
-
-local function prog9(ctx)
-    local cell0=ctx[0][1][ctx[0][2]];
-    return function()
-        local ctx=game.Players.LocalPlayer;
-        for cell0,cell0 in next,cell0:GetDescendants()do
-            if cell0:IsA("StringValue")and cell0.Value==ctx or cell0:IsA("ObjectValue")and cell0.Value==ctx then
-                return cell0.Parent;
-            end;
-        end;
-    end;
-end
-
-return {prog1, prog2, prog3, prog4, prog5, prog6, prog7, prog8, prog9}

@@ -1,11 +1,5 @@
-
-local function prog1(ctx)
-    local cell0=ctx[0][1][ctx[0][2]];
-    return function()
-        if cell0:IsInGame()then
-            cell0:Loop();
-        end;
+local function programFunction1()
+    if const0:IsInGame()then
+        const0:Loop();
     end;
 end
-
-return {prog1}

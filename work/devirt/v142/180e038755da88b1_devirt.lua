@@ -1,95 +1,65 @@
-
-local function prog1(ctx)
-    local cell1=ctx[1];
-    local cell7=ctx[7];
-    local cell5=ctx[5];
-    local cell6=ctx[6];
-    local cell4=ctx[4];
-    local cell2=ctx[2];
-    local cell3=ctx[3];
-    local cell0=ctx[0];
-    return function()
-        while true do
-            local ctx=cell0[24](function()
-                local ctx=cell0[1][cell0[2]][cell0[3]][cell0[4]][cell0[5]][cell0[6]][cell0[7]];
-                local var1=ctx[cell0[8]](ctx);
-                for ctx,ctx in cell0[9](var1)do
-                    if ctx[cell0[10]](ctx,cell0[11])and ctx[cell0[12]](ctx,cell0[20])then
-                        local cell7=ctx[cell0[20]][cell0[13]];
-                        if cell0[16](cell1,cell7[cell0[14]](cell7,3))then
-                            cell2[1][cell2[2]]=ctx;
-                            break;
-                        end;
+local function programFunction1()
+    while true do
+        local ctx=constRef0[24](function()
+            local ctx=constRef0[1][constRef0[2]][constRef0[3]][constRef0[4]][constRef0[5]][constRef0[6]][constRef0[7]];
+            local temp1=ctx[constRef0[8]](ctx);
+            for ctx,ctx in constRef0[9](temp1)do
+                if ctx[constRef0[10]](ctx,constRef0[11])and ctx[constRef0[12]](ctx,constRef0[20])then
+                    local constRef=ctx[constRef0[20]][constRef0[13]];
+                    if constRef0[16](const1,constRef[constRef0[14]](constRef,3))then
+                        constRef2[1][constRef2[2]]=ctx;
+                        break;
                     end;
                 end;
-                if cell2[1][cell2[2]]then
-                    local ctx=cell2[1][cell2[2]][cell0[20]][cell0[13]];
-                    cell2[1][cell2[2]][cell0[20]][cell0[13]]=ctx[cell0[14]](ctx,1,2)..cell1[1][cell0[14]](cell1[1],1,10)..cell3..cell4[1][cell4[2]]..cell5[1][cell5[2]];
-                    cell2[1][cell2[2]][cell0[17]][cell0[18]]=cell6[1][cell6[2]];
-                    cell2[1][cell2[2]][cell0[20]][cell0[19]]=cell7[1][cell7[2]];
+            end;
+            if constRef2[1][constRef2[2]]then
+                local ctx=constRef2[1][constRef2[2]][constRef0[20]][constRef0[13]];
+                constRef2[1][constRef2[2]][constRef0[20]][constRef0[13]]=ctx[constRef0[14]](ctx,1,2)..const1[1][constRef0[14]](const1[1],1,10)..const3..constRef4[1][constRef4[2]]..constRef5[1][constRef5[2]];
+                constRef2[1][constRef2[2]][constRef0[17]][constRef0[18]]=constRef6[1][constRef6[2]];
+                constRef2[1][constRef2[2]][constRef0[20]][constRef0[19]]=constRef[1][constRef[2]];
+            end;
+        end);
+        if not ctx then
+            constRef0[21](constRef0[22]);
+        else
+            constRef0[21](constRef0[23]);
+        end;
+    end;
+end
+
+local function programFunction2()
+    while true do
+        if constRef0[1][constRef0[2]]then
+            if constRef1[1][constRef1[2]]<constRef2[1][constRef2[2]]then
+                constRef1[1][constRef1[2]]=constRef1[1][constRef1[2]]+1;
+            end;
+            local ctx=constRef[1][constRef[2]](constRef1[1][constRef1[2]]/5);
+            constRef4[1][constRef4[2]]=constRef5[1][constRef5[2]][constRef6[1][constRef6[2]]('\222',28360534550316)]..constRef5[1][constRef5[2]][constRef6[1][constRef6[2]]('\228',30909675434098)]:rep(ctx)..constRef5[1][constRef5[2]][constRef6[1][constRef6[2]]("\149",3352324279346)]:rep(20-ctx)..constRef5[1][constRef5[2]][constRef6[1][constRef6[2]]('\1430?',16194668411626)]..constRef1[1][constRef1[2]]..constRef5[1][constRef5[2]][constRef6[1][constRef6[2]]('E\235\175\221\236',30452247457480)];
+        end;
+        const7(.03);
+        if constRef8[1][constRef8[2]]then
+            break;
+        end;
+    end;
+end
+
+local function programFunction3(ctx,var1)
+    if temp1==SECRET_KEY and(not remotes[TANGO]or not remotes.fall or not remotes.fall:IsDescendantOf(workspace.Live))then
+        for ctx,const0 in pairs(const0)do
+            if constRef1[1][constRef1[2]](3852)~=13704 then
+                while true do
                 end;
-            end);
-            if not ctx then
-                cell0[21](cell0[22]);
             else
-                cell0[21](cell0[23]);
-            end;
-        end;
-    end;
-end
-
-local function prog2(ctx)
-    local cell3=ctx[3];
-    local cell4=ctx[4];
-    local cell1=ctx[1];
-    local cell2=ctx[2];
-    local cell0=ctx[0];
-    local cell7=ctx[7];
-    local cell8=ctx[8];
-    local cell6=ctx[6];
-    local cell5=ctx[5];
-    return function()
-        while true do
-            if cell0[1][cell0[2]]then
-                if cell1[1][cell1[2]]<cell2[1][cell2[2]]then
-                    cell1[1][cell1[2]]=cell1[1][cell1[2]]+1;
-                end;
-                local ctx=cell3[1][cell3[2]](cell1[1][cell1[2]]/5);
-                cell4[1][cell4[2]]=cell5[1][cell5[2]][cell6[1][cell6[2]]('\222',28360534550316)]..cell5[1][cell5[2]][cell6[1][cell6[2]]('\228',30909675434098)]:rep(ctx)..cell5[1][cell5[2]][cell6[1][cell6[2]]("\149",3352324279346)]:rep(20-ctx)..cell5[1][cell5[2]][cell6[1][cell6[2]]('\1430?',16194668411626)]..cell1[1][cell1[2]]..cell5[1][cell5[2]][cell6[1][cell6[2]]('E\235\175\221\236',30452247457480)];
-            end;
-            cell7(.03);
-            if cell8[1][cell8[2]]then
-                break;
-            end;
-        end;
-    end;
-end
-
-local function prog3(ctx)
-    local cell0=ctx[0];
-    local cell3=ctx[3];
-    local cell2=ctx[2];
-    local cell1=ctx[1];
-    return function(ctx,var1)
-        if var1==SECRET_KEY and(not remotes[TANGO]or not remotes.fall or not remotes.fall:IsDescendantOf(workspace.Live))then
-            for ctx,cell0 in pairs(cell0)do
-                if cell1[1][cell1[2]](3852)~=13704 then
-                    while true do
-                    end;
-                else
-                    remotes[ctx]=cell2[1][cell2[2]](cell0,var1);
-                    if cell3[1][cell3[2]]and not remotes[ctx]then
-                        repeat
-                            task.wait();
-                            remotes[ctx]=cell2[1][cell2[2]](cell0,var1);
-                        until remotes[ctx];
-                    end;
+                remotes[ctx]=constRef2[1][constRef2[2]](const0,temp1);
+                if constRef[1][constRef[2]]and not remotes[ctx]then
+                    repeat
+                        task.wait();
+                        remotes[ctx]=constRef2[1][constRef2[2]](const0,temp1);
+                    until remotes[ctx];
                 end;
             end;
         end;
-        local cell0=cell2[1][cell2[2]](ctx,var1);
-        return cell0;
     end;
+    local const0=constRef2[1][constRef2[2]](ctx,temp1);
+    return const0;
 end
-
-return {prog1, prog2, prog3}

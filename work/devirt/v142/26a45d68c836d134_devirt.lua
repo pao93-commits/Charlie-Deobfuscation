@@ -1,53 +1,31 @@
-
-local function prog1(ctx)
-    local cell0=ctx[0];
-    local cell1=ctx[1];
-    return function(ctx,var1)
-        if cell0[1][cell0[2]]then
-            local cell1=cell0[1][cell0[2]](ctx,var1);
-            if cell1 then
-                return cell1;
-            end;
+local function programFunction1(ctx,var1)
+    if constRef[1][constRef[2]]then
+        local constRef1=constRef[1][constRef[2]](ctx,temp1);
+        if constRef1 then
+            return constRef1;
         end;
-        return cell1[1][cell1[2]](ctx,var1);
     end;
+    return constRef1[1][constRef1[2]](ctx,temp1);
 end
 
-local function prog2(ctx)
-    local cell3=ctx[3];
-    local cell0=ctx[0];
-    local cell4=ctx[4];
-    local cell2=ctx[2];
-    local cell1=ctx[1];
-    return function(ctx,...)
-        local var1=cell0[cell1];
-        if var1 and cell2[1][cell2[2]]then
-            local cell0={...};
-            local cell4=cell3();
-            cell2[1][cell2[2]](ctx,cell4,cell0);
-        end;
-        return cell4[1][cell4[2]](ctx,...);
+local function programFunction2(ctx,...)
+    local temp1=const0[const1];
+    if temp1 and constRef2[1][constRef2[2]]then
+        local const0={...};
+        local constRef=const3();
+        constRef2[1][constRef2[2]](ctx,constRef,const0);
     end;
+    return constRef[1][constRef[2]](ctx,...);
 end
 
-local function prog3(ctx)
-    local cell1=ctx[1];
-    local cell0=ctx[0];
-    return function(ctx,var2)
-        local var1=cell0;
-        local cell0=cell1;
-        return var1(ctx,var2,cell0);
-    end;
+local function programFunction3(ctx,var2)
+    local temp1=const0;
+    local const0=const1;
+    return temp1(ctx,temp2,const0);
 end
 
-local function prog4(ctx)
-    local cell0=ctx[0];
-    local cell1=ctx[1];
-    return function(ctx,var2)
-        local var1=cell0;
-        local cell0=cell1;
-        return var1(ctx,var2,cell0);
-    end;
+local function programFunction4(ctx,var2)
+    local temp1=const0;
+    local const0=const1;
+    return temp1(ctx,temp2,const0);
 end
-
-return {prog1, prog2, prog3, prog4}
