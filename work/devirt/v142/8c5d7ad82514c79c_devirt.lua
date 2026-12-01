@@ -26,7 +26,6 @@ local function programFunction1()
         end;
     end;
 end
-
 local function programFunction2()
     while true do
         if constRef0[1][constRef0[2]]then
@@ -42,7 +41,6 @@ local function programFunction2()
         end;
     end;
 end
-
 local function walkSpeedHook(ctx,var1)
     if const0.ws and not checkcaller()and typeof(ctx)=='Instance'then
         if ctx:IsA("Humanoid")and ctx:IsDescendantOf(const1.char())then
@@ -56,7 +54,6 @@ local function walkSpeedHook(ctx,var1)
     end;
     return constRef[1][constRef[2]](ctx,temp1_3);
 end
-
 local function walkSpeedHook2(ctx,var1,var2)
     if const0.ws and not checkcaller()and typeof(ctx)=='Instance'then
         if ctx:IsA("Humanoid")and ctx:IsDescendantOf(const1.char())then
@@ -70,7 +67,6 @@ local function walkSpeedHook2(ctx,var1,var2)
     end;
     return constRef[1][constRef[2]](ctx,temp1_3,temp2);
 end
-
 local function worldScan()
     if const0.hb then
         for ctx,ctx in next,humanoidRef(constRef[1][constRef[2]]):GetChildren()do
@@ -114,7 +110,6 @@ local function worldScan()
         end;
     end;
 end
-
 local function programFunction6()
     if const0.esp then
         for ctx,ctx in next,const1(constRef[1][constRef[2]]):GetChildren()do
@@ -161,7 +156,6 @@ local function programFunction6()
         end;
     end;
 end
-
 local function hookNamecall(...)
     local ctx={...};
     local temp1=getcallingscript();
@@ -230,7 +224,6 @@ local function hookNamecall(...)
     end;
     return constRef[1][constRef[2]](...);
 end
-
 local function worldScan2()
     if const0.AimSection.fov_enabled then
         local ctx=const0.AimSection.fov_enabled;
@@ -332,7 +325,6 @@ local function worldScan2()
         end;
     end;
 end
-
 local function worldScan3()
     if const0.PlayerSection.desync then
         local ctx=const1 and const1:FindFirstChild('HumanoidRootPart');
@@ -347,7 +339,6 @@ local function worldScan3()
         end;
     end;
 end
-
 local function fireServer()
     local ctx=game:GetService(constRef[1][constRef[2]]).LocalPlayer;
     local temp1=ctx.Character or ctx.CharacterAdded:Wait();
@@ -416,7 +407,6 @@ local function fireServer()
         temp2_11.events.cast:FireServer(100,100);
     end;
 end
-
 local function programFunction11()
     local ctx=playerRef.Character.FindFirstChildOfClass(playerRef.Character,'Tool');
     if ctx and game:GetService(constRef[1][constRef[2]])[const2.LocalPlayer.Name]:FindFirstChild(ctx.Name)and game:GetService(constRef[1][constRef[2]])[const2.LocalPlayer.Name]:FindFirstChild(ctx.Name):FindFirstChild("values")then
@@ -425,7 +415,6 @@ local function programFunction11()
         const3:Set("Waiting For Player");
     end;
 end
-
 local function worldScan4()
     for ctx,ctx in pairs(game:GetService(constRef[1][constRef[2]]):GetDescendants())do
         if ctx:IsA('Part')and ctx.Name=='BackGround Decor'then
@@ -442,7 +431,6 @@ local function worldScan4()
         end;
     end;
 end
-
 local function healthHook()
     spawn(function()
         repeat
@@ -453,7 +441,6 @@ local function healthHook()
         until game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid").Health<=0;
     end);
 end
-
 local function programFunction14()
     getgenv().enabled=const0;
     while getgenv().enabled do

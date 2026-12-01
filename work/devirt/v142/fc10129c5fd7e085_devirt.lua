@@ -26,7 +26,6 @@ local function programFunction1()
         end;
     end;
 end
-
 local function programFunction2()
     while true do
         if const0[2][const0[1]]then
@@ -42,7 +41,6 @@ local function programFunction2()
         end;
     end;
 end
-
 local function hookNamecall(ctx,...)
     if const0[2][const0[1]]then
         return const1[2][const1[1]](ctx,...);
@@ -58,7 +56,6 @@ local function hookNamecall(ctx,...)
     end;
     return const1[2][const1[1]](ctx,...);
 end
-
 local function worldScan()
     local ctx,P=const0:WorldToViewportPoint(const1.Position+Vector3.new(0,const1.Size.Y/2,0));
     if P then
@@ -74,14 +71,12 @@ local function worldScan()
         const2.text.Visible=false;
     end;
 end
-
 local function worldScan2()
     while Settings.Items.AutoEnchant do
         const0[2][const0[1]].HumanoidRootPart.CFrame=const1;
         task.wait(0.25);
     end;
 end
-
 local function programFunction6(ctx)
     task.wait();
     if ctx and ctx.Name=='bobber'then

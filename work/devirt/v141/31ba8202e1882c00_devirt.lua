@@ -13,7 +13,6 @@ local function programFunction1()
         end;
     end;
 end
-
 local function programFunction2()
     local ctx=game.Players.LocalPlayer;
     for const0,const0 in next,const0:GetDescendants()do
@@ -22,7 +21,6 @@ local function programFunction2()
         end;
     end;
 end
-
 local function programFunction3()
     local ctx=game.Players.LocalPlayer;
     for const0,const0 in next,const0:GetDescendants()do
@@ -31,7 +29,6 @@ local function programFunction3()
         end;
     end;
 end
-
 local function programFunction4()
     local ctx=game.Players.LocalPlayer;
     for const0,const0 in next,const0:GetDescendants()do

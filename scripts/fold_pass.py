@@ -117,6 +117,8 @@ def inline_once(lines, decl_idx, decl_m):
     """Inline the single-use local declared at decl_idx. Returns new lines
     or None when not applicable."""
     name, expr = decl_m.group(2), decl_m.group(3).strip()
+    while expr.endswith(";"):
+        expr = expr[:-1].strip()
     if name in KEYWORDS:
         return None
     if not PURE_RE.match(expr) and not re.match(
@@ -184,6 +186,8 @@ def fold_file(lines):
             if name in KEYWORDS:
                 continue
             expr = m.group(3).strip()
+            while expr.endswith(";"):
+                expr = expr[:-1].strip()
             if not PURE_RE.match(expr) and not re.match(
                     r"^[-+]?(0[xX][0-9a-fA-F_]+|\d[\d_]*(\.[\d_]*)?([eE][-+]?\d+)?)"
                     r"\s*[-+*/%^]\s*[-+]?(0[xX][0-9a-fA-F_]+|\d[\d_]*(\.[\d_]*)?([eE][-+]?\d+)?)$",

@@ -20,7 +20,6 @@ local function hookNamecall(...)
     end;
     return const0[2][const0[1]](...);
 end
-
 local function programFunction2()
     if const0[2][const0[1]]and playerRef.Character and playerRef.Character:FindFirstChild("Head")then
         if _G.MOB then

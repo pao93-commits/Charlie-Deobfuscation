@@ -25,7 +25,6 @@ local function programFunction1()
         end;
     end;
 end
-
 local function programFunction2()
     while const0.Parent~=nil do
         task.wait();
@@ -81,7 +80,6 @@ local function programFunction2()
         end;
     end;
 end
-
 local function programFunction3(ctx)
     local temp1=ctx:gsub(" ",'');
     local temp2=const0("Frame",{Name=temp1_2,Parent=const1,ZIndex=1,Size=UDim2.new(0,500,0,300),Position=const2.config[temp1_3..'Pos']and UDim2.new(0,const2.config[temp1_4.."Pos"][1],0,const2.config[temp1_5.."Pos"][2])or UDim2.new(0.5,-250.0,0.5,-150.0),BackgroundColor3=const3.colors.white,ClipsDescendants=true});
@@ -679,7 +677,6 @@ local function programFunction3(ctx)
     end;
     return const4;
 end
-
 local function programFunction4(ctx)
     const0(function()
         if isfile(ctx)then
