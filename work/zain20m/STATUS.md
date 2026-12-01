@@ -116,3 +116,44 @@ VM-shell artifact (S8vm_only_real_code), NOT a pipeline failure.
   v152_1da2 PASS; 5 older stub verdict-files FAIL on comment headers --
   they are the cycle queue (b88d, 3a12, 0b47, a57b, Lura_v15_1: 12 nested
   VMs total per the 2026-11-30 note).
+
+## Next-cycle round 4 (2026-12-01): v152_1da2 FULL OUTPUT (T-key solve complete)
+
+* The "5 encoded slots" RESOLVED -- root cause was NOT missing keys: the
+  steady-state arrays (outer_full) are already the fully decoded program
+  (39999/39999 win1 executed quads match the steady arrays exactly).  The
+  slots 80/257/262/560 with u=96 + huge _[J] = BULK-DECODE TRIGGER SLOTS
+  (op 14 sets u[J]=96 after firing) -- post-fire they are NOPs in the s94
+  tree (z==96 leaf is empty, AST-verified).  Slot 5 was never encoded
+  (op 23, bor with O-pool imm).
+* win1 field order pinned: quads = (J, _[J], u[J], o[J], x[J]), flat stream
+  offset 1 (leading value = window header).  scripts/cycle1_align_test.py:
+  39999/39999 verified.
+* Full per-op arm table extracted via bin/luau-ast + a schema-exact AST
+  descender (scripts/v152_s94_ast.py -> s94_arms_ast_v10.json): all 23
+  executed ops grounded byte-exact (the old lift_final map was partial and
+  wrong for z==96).
+* Q-pool identities by behavioral probe (cap1da2_v14): Q[7]=buffer.readu16,
+  Q[22]=buffer.writeu32, Q[31]=buffer.writei16, Q[66]=buffer.readu8,
+  Q[97]=buffer.len, Q[43]=pcall, Q[37]=buffer.create, Q[20]=Color3.new,
+  Q[13]=UDim.new, Q[99]=Rect.new, Q[113]=pcall-form, Q[21]=buffer lib.
+  (cap1da2_v13 = call-identity capture: main-cycle calls are
+  (buffer, offset) pairs; boot-phase calls pass floats + strings.)
+* State machine fully dissolved: dispatch = op 70 (J=t[o[79]]=r28) with
+  loop-bottom J+=1; r17 threading (2/4/10 written at 255/66/420) makes ALL
+  12 branches constant -- verified against every observed branch outcome
+  in 2M steps; the 16-state cycle collapses to straight-line code.
+* 2-slot ops (3, 102) consume the next slot's operands but the dense
+  window already reflects the skip (cycle advances by 1).
+* NEW LIFTER scripts/v152_lift_full.py: symbolic register simulation over
+  the canonical 114-step cycle (cycle periodicity asserted
+  seq[:114]==seq[114:228]), cyclic dead-store analysis, move re-tagging
+  (reg sources re-tagged to the dst register -- the src reg is overwritten
+  later in the cycle), single-use copy propagation, Q-callee inlining.
+* OUTPUT: work/zain20m/devirt/v152_1da214294f01db61_devirt.lua = 36 lines,
+  the complete executed program: a stream-cipher/hash feedback loop over
+  the VM data buffer -- writei16(buf, r3, hashA) + writeu32(buf, r6,
+  hashB) with strided modulo-cycling offsets (r3/r6 = r33 + mix % r34),
+  readback (readu16@r3, readu8@r6) feeding the state update
+  (r30 = mask(mix), r18 = r7^r4, r31 = r4).  bin/luau-ast SYNTAX-OK,
+  devirt_gate PASS (all 7 zain20m outputs now PASS the gate).
