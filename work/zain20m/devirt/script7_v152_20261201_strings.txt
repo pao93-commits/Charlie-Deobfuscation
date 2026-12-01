@@ -1,0 +1,4 @@
+# program string pool extracted from /home/z/my-project/Charlie-Deobfuscation/work/zain20m/deob_out/script7_v152_20261201_deob_chunk.lua
+# 2 unique natural-text strings
+1	StarterGui
+1	SendNotification

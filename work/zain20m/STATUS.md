@@ -88,3 +88,31 @@ VM-shell artifact (S8vm_only_real_code), NOT a pipeline failure.
   executed traces via the dispatch map to structured Luau.
 * Same engine applies to v150_b88d (3 nested VMs) and the other zain20m
   chunks (Lura_v15_1 x2, 3a12 x2, 0b47 x1, a57b x3 = 12 nested VMs total).
+
+## Next-cycle round 3 (2026-12-01): v152_1da2 executed-program lift + script7 capture
+
+* v152_1da2 devirt REWRITTEN from the stub to the lifted executed program
+  (work/zain20m/devirt/v152_1da214294f01db61_devirt.lua, 106 lines,
+  bin/luau-ast SYNTAX-OK, devirt_gate PASS).  Architecture: s==94 loop
+  (dispatch z=u[J], tree if z>=88 + else-arms 0..87) runs the 751-slot
+  stream; dispatch = op 70 (J=t[o[J]]) with r28 as the selector register;
+  dense 2M-step window = exact executed CFG (99 slots, 32 blocks, 16-target
+  dispatch table).  Grounded ops: vararg-call, moves, bor/band/bxor/rshift/
+  lshift (imm+reg), add/mod, le-branch, jump, Q-pool load, call2,
+  move-pair, LOADI.  Core algorithm visible: hash-mix (bxor chains, +74,
+  band 255, lshift 3), modulo index cycling ((r+1)%r34), byte extract
+  (rshift 8 + bxor).  Remaining: the 5 encoded-op slots (5/80/257/262/560)
+  decode with runtime keys -- next iteration solves T.
+* NEW sample ingested: samples/zain20m/script7_v152_20261201.lua
+  (attached "script (7).lua", Luraph v15.2, 1769049B, sha16 3a7c09d67fe13dfd).
+  Quiet-runner capture: 2.7s (FAST-DECODE PASS), deob chunk 238338B
+  byte-exact (familyA s#1, entry Fp).  vtx15 first-pass verdict
+  NO_REAL_CODE (style-2: program inside encrypted VM pools) -- the
+  instrumented nested-capture chain (1da2 engine) is the next cycle;
+  its dispatch heads use different locals (while p do if e<=110) and need
+  a per-chunk cap/dump/window adaptation pass.
+* devirt_gate.py extended to _devirt.lua/_deobf.lua suffixes (the zain20m
+  naming was silently skipped before).  Full work/zain20m/devirt/ scan:
+  v152_1da2 PASS; 5 older stub verdict-files FAIL on comment headers --
+  they are the cycle queue (b88d, 3a12, 0b47, a57b, Lura_v15_1: 12 nested
+  VMs total per the 2026-11-30 note).
