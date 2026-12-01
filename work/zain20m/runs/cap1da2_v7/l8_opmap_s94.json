@@ -1,0 +1,1026 @@
+{
+"0": {
+"arm": 0,
+"text": "t[o[J]](t[_[J]])"
+},
+"1": {
+"arm": 1,
+"text": "y, q, C, G = k[7], k[6], k[9], k[8];\nk = k[5]"
+},
+"2": {
+"arm": 2,
+"text": "f, M, R = _[J], o[J], x[J];\nL, g, Z = ((f + R) - 1), (f + M), K(t[f](n(t, (f + 1), (f + M))));\nY(Z, 1, R, f, t)"
+},
+"3": {
+"arm": 3,
+"text": "t[_[J]] = x[J];\nt[x[(J + 1)]] = t[o[(J + 1)]];\nJ += 1"
+},
+"4": {
+"arm": 4,
+"text": "t[_[J]] = t[o[J]]()"
+},
+"5": {
+"arm": 5,
+"text": "t[x[J]] = t"
+},
+"6": {
+"arm": 6,
+"text": "t[o[J]] = (_[J] - t[x[J]])"
+},
+"7": {
+"arm": 7,
+"text": "local E, h, k = x[J], F[J], O[J];\nlocal C, y = X(h, 4294967295), X(k, 4294967295);\nlocal h, q, G, H = X(C, 65535), D(C, 16), X(y, 65535), D(y, 16);\nk = X(((h * G) + S(X(((h * H) + (q * G)), 65535), 16)), 4294967295);\nC = nil;\nrepeat\n  h = (k % 4294967296)\n  if (h ~= h) then\n    C = 0\n    break\n  end\n  C = (h - (h % 1))\nuntil true;\nt[E] = C"
+},
+"8": {
+"arm": 8,
+"text": "t[x[J]] = t[o[J]]"
+},
+"9": {
+"arm": 9,
+"text": "t[x[J]] = (t[o[J]] <= _[J])"
+},
+"10": {
+"arm": 10,
+"text": "local z, E, h = _[J], t[o[J]];\nrepeat\n  local k = (E % 4294967296)\n  if (k ~= k) then\n    h = 0\n    break\n  end\n  h = (k - (k % 1))\nuntil true;\nt[z] = h"
+},
+"11": {
+"arm": 11,
+"text": "J = (if t[_[J]] then o[J] else x[J])"
+},
+"12": {
+"arm": 12,
+"text": "f = A[x[J]];\nt[o[J]] = f[4][f[6]][O[J]]"
+},
+"13": {
+"arm": 13,
+"text": "t[o[J]] = Q"
+},
+"14": {
+"arm": 14,
+"text": "M, f = (r(_[J], (X(r(T, (X(D(T, 29), 7))), 536870911)))), (x[J] + 1);\nfor  =  do\n  M = X(r(M, (S(M, 13))), 536870911)\n  M = r(M, (D(M, 13)))\n  M = X(r(M, (S(M, 14))), 536870911)\n  x[f] = r(x[f], (X(D(M, 0), 127)))\n  _[f] = r(_[f], (X(D(M, 7), 127)))\n  o[f] = r(o[f], (X(D(M, 14), 127)))\n  u[f] = r(u[f], (X(D(M, 21), 127)))\n  ?[((#?) + 1)] = f\n  ?[((#?) + 1)] = u[f]\n  ?[((#?) + 1)] = o[f]\n  ?[((#?) + 1)] = x[f]\n  ?[((#?) + 1)] = _[f]\n  f = (f + 1)\nend;\nu[J] = 96"
+},
+"15": {
+"arm": 15,
+"text": "t[x[J]] = (t[_[J]] ~= o[J])"
+},
+"16": {
+"arm": 16,
+"text": "f = A[o[J]];\nt[_[J]] = f[4][f[6]]"
+},
+"17": {
+"arm": 17,
+"text": "if j then\n  for E in V, j, nil do\n    local h = j[E]\n    if h then\n      h[4] = h\n      h[5] = t[E]\n      h[6] = 5\n      j[E] = nil\n    end\n  end\nend;\nif d then\n  for E, h in V, d, nil do\n    local H = h[5]\n    if d then\n      h = d[E]\n      if h then\n        local p = v(H)\n        Y(t, E, ((E + H) - 1), 1, p)\n        h[4] = p\n        h[6] = 1\n        d[E] = nil\n      end\n    end\n  end\nend;\nreturn t[x[J]]"
+},
+"18": {
+"arm": 18,
+"text": "t[x[J]] = t[_[J]][o[J]];\nt[x[(J + 1)]] = t[_[(J + 1)]][o[(J + 1)]];\nt[x[(J + 2)]] = t[_[(J + 2)]][o[(J + 2)]];\nt[x[(J + 3)]] = (t[_[(J + 3)]] + t[o[(J + 3)]]);\nt[x[(J + 4)]] = (t[o[(J + 4)]] <= _[(J + 4)]);\nJ += 4"
+},
+"19": {
+"arm": 19,
+"text": "t[o[J]] = (t[x[J]] * t[_[J]])"
+},
+"20": {
+"arm": 20,
+"text": "t[_[J]] = (t[x[J]] == o[J])"
+},
+"21": {
+"arm": 21,
+"text": "t[o[J]] = (t[_[J]] FloorDiv t[x[J]])"
+},
+"22": {
+"arm": 22,
+"text": "t[x[J]] = c(t[o[J]])"
+},
+"23": {
+"arm": 23,
+"text": "t[x[J]] = b(t[o[J]], O[J])"
+},
+"24": {
+"arm": 24,
+"text": "J = o[J]"
+},
+"25": {
+"arm": 25,
+"text": "f = A[o[J]];\nt[_[J]] = f[4][f[6]];\nt[o[(J + 1)]](O[(J + 1)], a[(J + 1)]);\nf = A[o[(J + 2)]];\nf[4][f[6]] = a[(J + 2)];\nf = A[o[(J + 3)]];\nt[_[(J + 3)]] = f[4][f[6]];\nJ = (J + 3)"
+},
+"26": {
+"arm": 26,
+"text": "t[x[J]](t[o[J]], t[_[J]])"
+},
+"27": {
+"arm": 27,
+"text": "t[x[J]] = r(F[J], t[_[J]])"
+},
+"28": {
+"arm": 28,
+"text": "t[x[J]] = Q[_[J]]"
+},
+"29": {
+"arm": 29,
+"text": "f, M, R = o[J], x[J], _[J];\nL = (f + M);\ng = t[L];\nZ = g.?;\ni = ((M + Z) - 1);\ng.? = i;\nY(g, 1, Z, M, g);\nY(t, (f + 1), (L - 1), 1, g);\nt[f] = K(t[f](n(g, 1, g.?)))"
+},
+"30": {
+"arm": 30,
+"text": "t[x[J]][O[J]] = F[J]"
+},
+"31": {
+"arm": 31,
+"text": "f = _[J];\nlocal E, h, H = y();\nif E then\n  t[f] = h\n  t[(f + 1)] = H\n  J = x[J]\nelse\n  J = o[J]\nend;\nM, R, L = E, h, H"
+},
+"32": {
+"arm": 32,
+"text": "f = _[J];\nlocal E, h = y();\nif E then\n  t[f] = h\n  J = o[J]\nelse\n  J = x[J]\nend;\nM, R = E, h"
+},
+"33": {
+"arm": 33,
+"text": "t[x[J]](O[J])"
+},
+"34": {
+"arm": 34,
+"text": "J = (if (t[_[J]] <= o[J]) then J else x[J])"
+},
+"35": {
+"arm": 35,
+"text": "t[_[J]] = (o[J] + t[x[J]])"
+},
+"36": {
+"arm": 36,
+"text": "t[x[J]][t[o[J]]] = t[_[J]]"
+},
+"37": {
+"arm": 37,
+"text": "t[x[J]] = ?"
+},
+"38": {
+"arm": 38,
+"text": "t[x[J]] = r(O[J], F[J])"
+},
+"39": {
+"arm": 39,
+"text": "Q[x[J]] = t[_[J]]"
+},
+"40": {
+"arm": 40,
+"text": "t[x[J]] = b(O[J], t[o[J]])"
+},
+"41": {
+"arm": 41,
+"text": "t[o[J]] = t[_[J]](a[J])"
+},
+"42": {
+"arm": 42,
+"text": "M, f = x[J], (o[J] + 1);\nfor  =  do\n  M = X(r(M, (S(M, 13))), 536870911)\n  M = r(M, (D(M, 13)))\n  M = X(r(M, (S(M, 14))), 536870911)\n  x[f] = r(x[f], (X(D(M, 0), 127)))\n  _[f] = r(_[f], (X(D(M, 7), 127)))\n  o[f] = r(o[f], (X(D(M, 14), 127)))\n  u[f] = r(u[f], (X(D(M, 21), 127)))\n  ?[((#?) + 1)] = f\n  ?[((#?) + 1)] = u[f]\n  ?[((#?) + 1)] = o[f]\n  ?[((#?) + 1)] = x[f]\n  ?[((#?) + 1)] = _[f]\n  f = (f + 1)\nend;\nu[J] = 96"
+},
+"43": {
+"arm": 43,
+"text": "t[x[J]] = (t[o[J]] * O[J])"
+},
+"44": {
+"arm": 44,
+"text": "t[_[J]][t[x[J]]] = o[J]"
+},
+"45": {
+"arm": 45,
+"text": "t[_[J]] = (not t[o[J]])"
+},
+"46": {
+"arm": 46,
+"text": "J = t[x[J]]"
+},
+"47": {
+"arm": 47,
+"text": "t[o[J]] = ?"
+},
+"48": {
+"arm": 47,
+"text": "t[o[J]] = ?"
+},
+"49": {
+"arm": 48,
+"text": "f = x[J];\nt[f], t[(f + 1)] = F[J], O[J]"
+},
+"50": {
+"arm": 49,
+"text": "t[_[J]] = {}"
+},
+"51": {
+"arm": 50,
+"text": "f, M, R = o[J], x[J], _[J];\nL = t[f];\nY(t, (f + 1), (f + M), (R + 1), L)"
+},
+"52": {
+"arm": 51,
+"text": "t[x[J]] = (t[_[J]] + t[o[J]])"
+},
+"53": {
+"arm": 52,
+"text": "f, M, R = _[J], o[J], x[J];\nL = (f + M);\nt[f] = K(t[f](n(t, (f + 1), L)))"
+},
+"54": {
+"arm": 37,
+"text": "t[x[J]] = ?"
+},
+"55": {
+"arm": 53,
+"text": "t[_[J]] = (x[J] * t[o[J]])"
+},
+"56": {
+"arm": 54,
+"text": "local E;\nlocal h, H, p = _[J], F[J], a[J];\nlocal I = p[(-1)];\nif I then\n  local m = ((#I) / 3)\n  if (m > 0) then\n    E = {}\n    local e, a_ = j, d\n    for  =  do\n      local m = (((x_ - 1)) * 3)\n      local z_, E_ = I[(m + 3)], I[(m + 2)]\n      if (z_ == 2) then\n        e = (e or {})\n        local F_ = e[E_]\n        if F_ then\n        else\n          F_ = {[6]=E_, [4]=t}\n          e[E_] = F_\n        end\n        E[x_] = F_\n      else\n        if (z_ == 1) then\n          E[x_] = t[E_]\n        else\n          if (z_ == 0) then\n            E[x_] = A[E_]\n          else\n            if (z_ == 3) then\n              a_ = (a_ or {})\n              local z_ = a_[E_]\n              if z_ then\n              else\n                z_ = {[5]=I[(m + 1)], [6]=E_, [4]=t}\n                a_[E_] = z_\n              end\n              E[x_] = z_\n            else\n            end\n          end\n        end\n      end\n    end\n    j, d = e, a_\n  else\n  end\nelse\nend;\nI = p[0];\np[I] = E;\nlocal E = H(n(p, 1, p[(-2)]));\np[I] = nil;\nt[h] = E"
+},
+"57": {
+"arm": 55,
+"text": "t[x[J]]()"
+},
+"58": {
+"arm": 56,
+"text": "t[_[J]] = v(x[J])"
+},
+"59": {
+"arm": 37,
+"text": "t[x[J]] = ?"
+},
+"60": {
+"arm": 57,
+"text": "t[x[J]](t[_[J]], n(t[o[J]], 1, t[o[J]].?))"
+},
+"61": {
+"arm": 58,
+"text": "J = (if (t[x[J]] ~= o[J]) then _[J] else J)"
+},
+"62": {
+"arm": 59,
+"text": "t[x[J]] = X(t[o[J]], t[_[J]])"
+},
+"63": {
+"arm": 60,
+"text": "t[x[J]] = X(t[_[J]], F[J])"
+},
+"64": {
+"arm": 61,
+"text": ""
+},
+"65": {
+"arm": 62,
+"text": "t[x[J]] = t[_[J]][o[J]]"
+},
+"66": {
+"arm": 63,
+"text": "local E = J;\nt[x[E]](t[o[E]], O[E])"
+},
+"67": {
+"arm": 64,
+"text": "local E = J;\ns = x[E];\nJ = (o[E] + 1);\nbreak"
+},
+"68": {
+"arm": 65,
+"text": "Q[F[J]] = a[J]"
+},
+"69": {
+"arm": 66,
+"text": "t[o[J]](O[J], a[J]);\nt[_[(J + 1)]] = x[(J + 1)];\nt[x[(J + 2)]]();\nt[_[(J + 3)]] = x[(J + 3)];\nJ += 3"
+},
+"70": {
+"arm": 67,
+"text": "J = t[o[J]]"
+},
+"71": {
+"arm": 68,
+"text": "for  =  do\n  t[E] = nil\nend"
+},
+"72": {
+"arm": 69,
+"text": "J = (if t[o[J]] then _[J] else x[J])"
+},
+"73": {
+"arm": 70,
+"text": "f = o[J];\nM, R, L = t[f], t[(f + 1)], t[(f + 2)];\nt[f] = M(R, L)"
+},
+"74": {
+"arm": 71,
+"text": "if j then\n  local E = o[J]\n  local h = j[E]\n  if h then\n    h[4] = h\n    h[5] = t[E]\n    h[6] = 5\n    j[E] = nil\n  end\n  h = _[J]\n  E = j[h]\n  if E then\n    E[4] = E\n    E[5] = t[h]\n    E[6] = 5\n    j[h] = nil\n  end\nend"
+},
+"75": {
+"arm": 72,
+"text": "t[_[J]] = ?"
+},
+"76": {
+"arm": 47,
+"text": "t[o[J]] = ?"
+},
+"77": {
+"arm": 73,
+"text": "t[o[J]] = t[x[J]](t[_[J]])"
+},
+"78": {
+"arm": 74,
+"text": "t[_[J]] = t[x[J]][t[o[J]]]"
+},
+"79": {
+"arm": 75,
+"text": "f = A[x[J]];\nf[4][f[6]][t[_[J]]] = o[J]"
+},
+"80": {
+"arm": 47,
+"text": "t[o[J]] = ?"
+},
+"81": {
+"arm": 47,
+"text": "t[o[J]] = ?"
+},
+"82": {
+"arm": 76,
+"text": "f, M, R = _[J], x[J], o[J];\nL, g = ((f + R) - 1), (f + M);\nZ = t[g];\ni = Z.?;\nW = ((M + i) - 1);\nZ.? = W;\nY(Z, 1, i, M, Z);\nY(t, (f + 1), (g - 1), 1, Z);\nP = K(t[f](n(Z, 1, Z.?)));\nY(P, 1, R, f, t)"
+},
+"83": {
+"arm": 77,
+"text": "f = A[x[J]];\nt[o[J]] = f[4][f[6]][t[_[J]]]"
+},
+"84": {
+"arm": 78,
+"text": "M, f = (r(_[J], (X(r(Q_, (X(D(Q_, 29), 7))), 536870911)))), (x[J] + 1);\nfor  =  do\n  M = X(r(M, (S(M, 13))), 536870911)\n  M = r(M, (D(M, 13)))\n  M = X(r(M, (S(M, 14))), 536870911)\n  x[f] = r(x[f], (X(D(M, 0), 127)))\n  _[f] = r(_[f], (X(D(M, 7), 127)))\n  o[f] = r(o[f], (X(D(M, 14), 127)))\n  u[f] = r(u[f], (X(D(M, 21), 127)))\n  ?[((#?) + 1)] = f\n  ?[((#?) + 1)] = u[f]\n  ?[((#?) + 1)] = o[f]\n  ?[((#?) + 1)] = x[f]\n  ?[((#?) + 1)] = _[f]\n  f = (f + 1)\nend;\nu[J] = 96"
+},
+"85": {
+"arm": 79,
+"text": "t[_[J]][a[J]] = o[J]"
+},
+"86": {
+"arm": 80,
+"text": "t[x[J]] = (-t[o[J]])"
+},
+"87": {
+"arm": 81,
+"text": "local E, h, H = x[J], F[J], t[_[J]];\nlocal p, I = X(h, 4294967295), X(H, 4294967295);\nlocal h, m, e, a_ = X(p, 65535), D(p, 16), X(I, 65535), D(I, 16);\nH = X(((h * e) + S(X(((h * a_) + (m * e)), 65535), 16)), 4294967295);\nm = nil;\nrepeat\n  h = (H % 4294967296)\n  if (h ~= h) then\n    m = 0\n    break\n  end\n  m = (h - (h % 1))\nuntil true;\nt[E] = m"
+},
+"88": {
+"arm": 82,
+"text": "local E;\nJ = (if (t[x[J]] < t[o[J]]) then J else _[J])"
+},
+"89": {
+"arm": 83,
+"text": "local E;\nt[x[J]] = D(t[o[J]], _[J])"
+},
+"90": {
+"arm": 84,
+"text": "local E;\nJ = (if (_[J] < t[o[J]]) then J else x[J])"
+},
+"91": {
+"arm": 85,
+"text": "local E;\nt[o[J]](O[J], a[J])"
+},
+"92": {
+"arm": 86,
+"text": "local E;\nf = o[J];\nt[f], t[(f + 1)] = _[J], a[J]"
+},
+"93": {
+"arm": 87,
+"text": "local E;\nt[x[J]] = (t[_[J]] % t[o[J]])"
+},
+"94": {
+"arm": 88,
+"text": "local E;\nt[x[J]] = O[J]"
+},
+"95": {
+"arm": 89,
+"text": "local E;\nf, M, R, L = _[J], r(Q_, X(D(Q_, 14), 262143), (X(D(Q_, 28), 15))), x[J], o[J];\ng = (((R < 16384) and 7) or ((((R < 2097152) and 14) or 21)));\nZ, i = D(R, g), X(R, (S(1, g) - 1));\n_[J] = r(f, 19, (X(D(M, 7), 127)));\nu[J] = r(Z, 82, (X(D(M, 21), 127)));\no[J] = r(L, 52, (X(D(M, 14), 127)));\nx[J] = r(i, 72, (X(M, 127)));\nJ = (J - 1)"
+},
+"96": {
+"arm": 90,
+"text": "local E;\nif (not ((z < 97))) then\n  if (z ~= 98) then\n    t[_[J]] = (t[x[J]] <= t[o[J]])\n  else\n    t[x[J]] = (o[J] % t[_[J]])\n  end\nend"
+},
+"97": {
+"arm": 90,
+"text": "local E;\nif (not ((z < 97))) then\n  if (z ~= 98) then\n    t[_[J]] = (t[x[J]] <= t[o[J]])\n  else\n    t[x[J]] = (o[J] % t[_[J]])\n  end\nend"
+},
+"98": {
+"arm": 90,
+"text": "local E;\nif (not ((z < 97))) then\n  if (z ~= 98) then\n    t[_[J]] = (t[x[J]] <= t[o[J]])\n  else\n    t[x[J]] = (o[J] % t[_[J]])\n  end\nend"
+},
+"99": {
+"arm": 91,
+"text": "local E;\nt[x[J]] = (t[_[J]] ~= F[J])"
+},
+"100": {
+"arm": 92,
+"text": "local E;\nf, M, R, L = o[J], _[J], r(Q_, X(D(Q_, 14), 262143), (X(D(Q_, 28), 15))), x[J];\ng = (((f < 2097152) and 7) or 14);\nZ, i = X(f, (S(1, g) - 1)), D(f, g);\nx[J] = r(L, 43, (X(R, 127)));\no[J] = r(Z, 97, (X(D(R, 14), 127)));\nu[J] = r(i, 85, (X(D(R, 21), 127)));\n_[J] = r(M, 109, (X(D(R, 7), 127)));\nJ = (J - 1)"
+},
+"101": {
+"arm": 93,
+"text": "local E;\nt[x[J]] = (t[o[J]] + O[J])"
+},
+"102": {
+"arm": 94,
+"text": "local E;\nt[x[J]] = t[o[J]];\nf = o[(J + 1)];\nM, R, L = t[f], t[(f + 1)], t[(f + 2)];\nt[f] = M(R, L);\nJ = (J + 1)"
+},
+"103": {
+"arm": 95,
+"text": "local E;\nt[o[J]] = r(t[x[J]], _[J])"
+},
+"104": {
+"arm": 96,
+"text": "local E;\nf = x[J];\nt[f], t[(f + 1)] = t[o[J]], t[_[J]]"
+},
+"105": {
+"arm": 97,
+"text": "local E;\nt[o[J]] = (t[_[J]] / t[x[J]])"
+},
+"106": {
+"arm": 98,
+"text": "local E;\nt[_[J]] = (t[o[J]] == a[J])"
+},
+"107": {
+"arm": 99,
+"text": "local E;\nt[_[J]] = b(t[o[J]], x[J])"
+},
+"108": {
+"arm": 100,
+"text": "local E;\nE = k;\nk, f, M = {[7]=y, [5]=E, [8]=G, [6]=q, [9]=C}, _[J], m(e);\nM(Q, t[f], t[(f + 1)], t[(f + 2)]);\nG = x[J];\nJ, y = o[J], M"
+},
+"109": {
+"arm": 101,
+"text": "local E;\nf = A[o[J]];\nf[4][f[6]] = a[J]"
+},
+"110": {
+"arm": 102,
+"text": "local E;\nt[x[J]] = ?"
+},
+"111": {
+"arm": 103,
+"text": "local E;\nt[o[J]] = A[_[J]]"
+},
+"112": {
+"arm": 104,
+"text": "local E;\nf, M = x[J], t[_[J]];\nt[(f + 1)] = M;\nt[f] = M[F[J]]"
+},
+"113": {
+"arm": 105,
+"text": "local E;\nt[x[J]] = X(t[_[J]], o[J])"
+},
+"114": {
+"arm": 106,
+"text": "local E;\nT = t[_[J]]"
+},
+"115": {
+"arm": 107,
+"text": "local E;\nif j then\n  for h in V, j, nil do\n    local H = j[h]\n    if H then\n      H[4] = H\n      H[5] = t[h]\n      H[6] = 5\n      j[h] = nil\n    end\n  end\nend;\nif d then\n  for h, H in V, d, nil do\n    local p = H[5]\n    if d then\n      H = d[h]\n      if H then\n        local I, m = ((h + p) - 1), v(p)\n        Y(t, h, I, 1, m)\n        H[4] = m\n        H[6] = 1\n        d[h] = nil\n      end\n    end\n  end\nend;\nreturn"
+},
+"116": {
+"arm": 108,
+"text": "local E;\nt[_[J]] = x[J]"
+},
+"117": {
+"arm": 109,
+"text": "local E;\nt[o[J]] = ?"
+},
+"118": {
+"arm": 110,
+"text": "local E;\nt[x[J]] = Q[F[J]]"
+},
+"119": {
+"arm": 111,
+"text": "local E;\nf, M, R = x[J], _[J], o[J];\nL, g = t[f], (f + M);\nZ = t[g];\nY(t, (f + 1), (g - 1), (R + 1), L);\nY(Z, 1, Z.?, (R + M), L)"
+},
+"120": {
+"arm": 102,
+"text": "local E;\nt[x[J]] = ?"
+},
+"121": {
+"arm": 112,
+"text": "local E;\nlocal h, H, p = o[J], t[_[J]], t[x[J]];\nlocal I, m = X(H, 4294967295), X(p, 4294967295);\nlocal p, e, a_, x_ = X(I, 65535), D(I, 16), X(m, 65535), D(m, 16);\nH = X(((p * a_) + S(X(((p * x_) + (e * a_)), 65535), 16)), 4294967295);\na_ = nil;\nrepeat\n  I = (H % 4294967296)\n  if (I ~= I) then\n    a_ = 0\n    break\n  end\n  a_ = (I - (I % 1))\nuntil true;\nt[h] = a_"
+},
+"122": {
+"arm": 113,
+"text": "local E;\nt[x[J]] = (O[J] + t[o[J]])"
+},
+"123": {
+"arm": 102,
+"text": "local E;\nt[x[J]] = ?"
+},
+"124": {
+"arm": 114,
+"text": "local E;\nt[_[J]] = (#t[o[J]])"
+},
+"125": {
+"arm": 115,
+"text": "local E;\nt[_[J]](n(t[x[J]], 1, t[x[J]].?))"
+},
+"126": {
+"arm": 116,
+"text": "local E;\nt[_[J]] = (t[x[J]] + o[J])"
+},
+"127": {
+"arm": 117,
+"text": "local E;\nt[o[J]] = (t[_[J]] - t[x[J]])"
+},
+"128": {
+"arm": 118,
+"text": "local E;\nf = A[_[J]];\nf[4][f[6]] = t[o[J]]"
+},
+"129": {
+"arm": 102,
+"text": "local E;\nt[x[J]] = ?"
+},
+"130": {
+"arm": 119,
+"text": "local E;\nlocal h, H, p = o[J], x[J], t[_[J]];\nlocal I, m = X(H, 4294967295), X(p, 4294967295);\nlocal H, p, e, a_ = X(I, 65535), D(I, 16), X(m, 65535), D(m, 16);\nm = X(((H * e) + S(X(((H * a_) + (p * e)), 65535), 16)), 4294967295);\nH = nil;\nrepeat\n  p = (m % 4294967296)\n  if (p ~= p) then\n    H = 0\n    break\n  end\n  H = (p - (p % 1))\nuntil true;\nt[h] = H"
+},
+"131": {
+"arm": 120,
+"text": "local E;\nt[o[J]] = S(t[x[J]], _[J])"
+},
+"132": {
+"arm": 109,
+"text": "local E;\nt[o[J]] = ?"
+},
+"133": {
+"arm": 121,
+"text": "local E;\nt[_[J]][a[J]] = t[o[J]]"
+},
+"134": {
+"arm": 122,
+"text": "local E;\nf = A[o[J]];\nf[4][f[6]][t[x[J]]] = t[_[J]]"
+},
+"135": {
+"arm": 123,
+"text": "local E;\nt[o[J]] = b(t[_[J]], t[x[J]])"
+},
+"136": {
+"arm": 124,
+"text": "local E;\nt[x[J]] = (t[o[J]] FloorDiv _[J])"
+},
+"137": {
+"arm": 125,
+"text": "local E;\nt[x[J]] = (F[J] + O[J])"
+},
+"138": {
+"arm": 126,
+"text": "local E;\nt[x[J]] = (t[_[J]] - F[J])"
+},
+"139": {
+"arm": 109,
+"text": "local E;\nt[o[J]] = ?"
+},
+"140": {
+"arm": 127,
+"text": "local E;\nt[o[J]] = (t[x[J]] >= t[_[J]])"
+},
+"141": {
+"arm": 128,
+"text": "local E;\nf = x[J];\nM, R, L, g = t[f], t[(f + 1)], t[(f + 2)], t[(f + 3)];\nt[f] = M(R, L, g)"
+},
+"142": {
+"arm": 129,
+"text": "local E;\nQ_ = t[o[J]]"
+},
+"143": {
+"arm": 130,
+"text": "local E;\nt[x[J]] = Q[_[J]];\nt[x[(J + 1)]](t[o[(J + 1)]], O[(J + 1)]);\nt[x[(J + 2)]] = Q[_[(J + 2)]];\nt[x[(J + 3)]](t[o[(J + 3)]], O[(J + 3)]);\nJ += 3"
+},
+"144": {
+"arm": 131,
+"text": "local E;\nlocal h, H, p = _[J], t[x[J]], o[J];\nlocal I, m = X(H, 4294967295), X(p, 4294967295);\nlocal p, e, a_, x_ = X(I, 65535), D(I, 16), X(m, 65535), D(m, 16);\nH = X(((p * a_) + S(X(((p * x_) + (e * a_)), 65535), 16)), 4294967295);\na_ = nil;\nrepeat\n  e = (H % 4294967296)\n  if (e ~= e) then\n    a_ = 0\n    break\n  end\n  a_ = (e - (e % 1))\nuntil true;\nt[h] = a_"
+},
+"145": {
+"arm": 132,
+"text": "local E;\nt[_[J]] = (t[x[J]] % F[J])"
+},
+"146": {
+"arm": 133,
+"text": "local E;\nt[o[J]][x[J]] = t[_[J]]"
+},
+"147": {
+"arm": 134,
+"text": "local E;\nlocal h, H, p = x[J], r(_[J], (X(r(Q_, (X(D(Q_, 29), 7))), 536870911))), N[6];\nlocal I = r(p[h], 99715046);\np[h] = I;\nh, p = N[5], (I + 1);\nI = U(h, p);\nlocal m, e;\nif (I < 128) then\n  m, e = I, (p + 1)\nelse\n  local a_ = U(h, (p + 1))\n  if (a_ < 128) then\n    m, e = ((((I - 128)) * 128) + a_), (p + 2)\n  else\n    local x_ = U(h, (p + 2))\n    if (x_ < 128) then\n      m, e = (((((I - 128)) * 128) + ((a_ - 128))) + (x_ * 16384)), (p + 3)\n    else\n      local z_ = U(h, (p + 3))\n      m, e = (((((((I - 128)) * 16384) + (((a_ - 128)) * 2097152)) + ((x_ - 128))) + ((z_ % 128) * 128)) + (((z_ - (z_ % 128))) * 2097152)), (p + 4)\n    end\n  end\nend;\np, I = (H * 16843009), (e + m);\nlocal a_ = (I - (m % 4));\nfor  =  do\n  l(h, m, (r(B(h, m), p)))\nend;\nfor  =  do\n  w(h, p, (r(U(h, p), H)))\nend;\nx[J] = 32;\n_[J] = 191;\no[J] = 76;\nu[J] = 96"
+},
+"148": {
+"arm": 135,
+"text": "local E;\nt[_[J]] = (t[o[J]] % x[J])"
+},
+"149": {
+"arm": 136,
+"text": "local E;\nt[x[J]] = Q[_[J]];\nt[x[(J + 1)]](t[o[(J + 1)]], O[(J + 1)]);\nt[x[(J + 2)]] = Q[_[(J + 2)]];\nJ += 2"
+},
+"150": {
+"arm": 137,
+"text": "local E;\nt[o[J]] = (t[_[J]] * x[J])"
+},
+"151": {
+"arm": 138,
+"text": "local E;\nf = _[J];\nt[f], t[(f + 1)] = a[J], o[J]"
+},
+"152": {
+"arm": 139,
+"text": "local E;\nf = x[J];\nt[f], t[(f + 1)] = t[o[J]], _[J]"
+},
+"153": {
+"arm": 140,
+"text": "local E;\nf = A[o[J]];\nt[_[J]] = f[4][f[6]];\nt[o[(J + 1)]](O[(J + 1)], a[(J + 1)]);\nf = A[o[(J + 2)]];\nf[4][f[6]] = a[(J + 2)];\nf = A[o[(J + 3)]];\nt[_[(J + 3)]] = f[4][f[6]];\nt[x[(J + 4)]]();\nJ = (J + 4)"
+},
+"154": {
+"arm": 141,
+"text": "local E;\nf = o[J];\nt[f], t[(f + 1)] = x[J], t[_[J]]"
+},
+"155": {
+"arm": 142,
+"text": "local E;\nlocal h, H, p = x[J], o[J], N[6];\nlocal I = r(p[h], 99715046);\np[h] = I;\np, h = N[5], (I + 1);\nI = U(p, h);\nlocal m, e;\nif (I < 128) then\n  m, e = I, (h + 1)\nelse\n  local a_ = U(p, (h + 1))\n  if (a_ < 128) then\n    m, e = ((((I - 128)) * 128) + a_), (h + 2)\n  else\n    local x_ = U(p, (h + 2))\n    if (x_ < 128) then\n      m, e = (((((I - 128)) * 128) + ((a_ - 128))) + (x_ * 16384)), (h + 3)\n    else\n      local z_ = U(p, (h + 3))\n      m, e = (((((((I - 128)) * 16384) + (((a_ - 128)) * 2097152)) + ((x_ - 128))) + ((z_ % 128) * 128)) + (((z_ - (z_ % 128))) * 2097152)), (h + 4)\n    end\n  end\nend;\nh, I = (H * 16843009), (e + m);\nlocal a_ = (I - (m % 4));\nfor  =  do\n  l(p, m, (r(B(p, m), h)))\nend;\nfor  =  do\n  w(p, h, (r(U(p, h), H)))\nend;\nx[J] = 156;\no[J] = 74;\n_[J] = 126;\nu[J] = 96"
+},
+"156": {
+"arm": 143,
+"text": "local E;\nt[x[J]][o[J]] = _[J]"
+},
+"157": {
+"arm": 144,
+"text": "local E;\ny += C;\nf = (if (C <= 0) then (y >= q) else (y <= q));\nif f then\n  t[o[J]] = y\n  J = _[J]\nelse\n  J = x[J]\nend"
+},
+"158": {
+"arm": 145,
+"text": "local E;\nt[_[J]] = X(F[J], t[x[J]])"
+},
+"159": {
+"arm": 146,
+"text": "local E;\nt[x[J]] = T"
+},
+"160": {
+"arm": 147,
+"text": "local E;\nt[_[J]] = t[x[J]](n(t[o[J]], 1, t[o[J]].?))"
+},
+"161": {
+"arm": 109,
+"text": "local E;\nt[o[J]] = ?"
+},
+"162": {
+"arm": 148,
+"text": "local E;\nt[x[J]] = (t[_[J]] - o[J])"
+},
+"163": {
+"arm": 149,
+"text": "local E;\nt[x[J]] = Q_"
+},
+"164": {
+"arm": 150,
+"text": "local E;\nt[_[J]] = b(o[J], t[x[J]])"
+},
+"165": {
+"arm": 151,
+"text": "local E;\nt[_[J]] = ?"
+},
+"166": {
+"arm": 152,
+"text": "local E;\nt[_[J]] = t[o[J]][a[J]]"
+},
+"167": {
+"arm": 153,
+"text": "local E;\nJ = (if (t[x[J]] < _[J]) then J else o[J])"
+},
+"168": {
+"arm": 154,
+"text": "local E;\nt[o[J]] = (t[_[J]] / x[J])"
+},
+"169": {
+"arm": 155,
+"text": "local E"
+},
+"170": {
+"arm": 156,
+"text": "local E;\nf = o[J];\nt[f], t[(f + 1)] = x[J], _[J]"
+},
+"171": {
+"arm": 157,
+"text": "local E;\nt[o[J]] = (t[_[J]] < x[J])"
+},
+"172": {
+"arm": 158,
+"text": "local E;\nt[_[J]] = r(t[x[J]], F[J])"
+},
+"173": {
+"arm": 159,
+"text": "local E;\nt[x[J]] = r(t[_[J]], t[o[J]])"
+},
+"174": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"175": {
+"arm": 161,
+"text": "local E;\nE = k;\nk, f = {[7]=y, [5]=E, [8]=G, [6]=q, [9]=C}, o[J];\nC, q = (t[(f + 2)] + 0), (t[(f + 1)] + 0);\ny = (t[f] - C);\nJ = x[J]"
+},
+"176": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"177": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"178": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"179": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"180": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"181": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"182": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"183": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"184": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"185": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"186": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"187": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"188": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"189": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"190": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"191": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"192": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"193": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"194": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"195": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"196": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"197": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"198": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"199": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"200": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"201": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"202": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"203": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"204": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"205": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"206": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"207": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"208": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"209": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"210": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"211": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"212": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"213": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"214": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"215": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"216": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"217": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"218": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"219": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"220": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"221": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"222": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"223": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"224": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"225": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"226": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"227": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"228": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"229": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"230": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"231": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"232": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"233": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"234": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"235": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"236": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"237": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"238": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"239": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"240": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"241": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"242": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"243": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"244": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"245": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"246": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"247": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"248": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"249": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"250": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"251": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"252": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"253": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"254": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+},
+"255": {
+"arm": 160,
+"text": "local E;\nt[x[J]] = (t[o[J]] == t[_[J]])"
+}
+}

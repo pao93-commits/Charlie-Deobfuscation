@@ -1,45 +1,106 @@
-local buffer_1 = buffer.create(1)
-local qp = {}
-qp[17] = bit32.lshift
-qp[22] = buffer.writeu32
-qp[36] = bit32.rshift
-qp[39] = select
-qp[42] = next
-qp[51] = bit32.band
-qp[64] = buffer.writeu8
-qp[66] = buffer.readu8
-qp[70] = bit32.bxor
-qp[73] = coroutine.wrap
-qp[78] = table.pack
-qp[81] = buffer.readu32
-qp[93] = unpack
-qp[116] = table.move
-qp[118] = bit32.bnot
-qp[122] = table.create
-
-local function nested_payload(...)
-local r0, r1, r3, r4, r10, r15, r21, r24, r27, r29, r41, r43, r47, r61, r66, r73, r75, r77, r78, r79, r80, r81, r82, r83, r84, r85, r86, r87, r88, r89, r90, r91, r92, r94, r95, r96, r97, r98, r99, r101, r102, r103, r109, r112, r116, r118, r120, r8856
-r79, r80 = r89, r112
-r81, r82 = r73, r29
-r83, r84 = r116, r120
-r85, r86 = r66, r4
-r87 = r41
-r75 = r21
-r88 = r24
-r78 = r43
-r77 = 8843
-vop_53(r8856, r0, r0)
-vop_67(r0, r0, r77)
-r89, r90 = r103, r97
-r91, r92 = r27, r10
-r94, r95 = r101, r99
-r96, r97 = r1, r102
-r61 = r118
-r98 = r109
-r15 = r47
-r99 = r3
-r77 = 8833
-vop_53(r8856, r0, r0)
-return
+local Q67, Q51, Q70, Q36, Q17 = bit32.bor, bit32.band, bit32.bxor, bit32.rshift, bit32.lshift
+local r2, r3, r4, r5, r7, r8, r9, r17, r18, r28, r30, r31, r32, r34
+local function do_blk_3()
+  r2 = bit32.bxor(r18, r30)
+  r28 = 432
 end
-return nested_payload
+local function do_blk_18()
+  r2 = bit32.band(r30, 63)
+  r28 = 416
+end
+local function do_blk_66()
+  r17 = 4
+end
+local function do_blk_79()
+end
+local function do_blk_80()
+end
+local function do_blk_129()
+  r28 = 130
+end
+local function do_blk_131()
+end
+local function do_blk_142()
+  r28 = 424
+end
+local function do_blk_218()
+end
+local function do_blk_238()
+end
+local function do_blk_240()
+  r28 = 79
+end
+local function do_blk_243()
+  r2 = bit32.bxor(r31, r7)
+  r5 = bit32.band(r4, 255)
+  r5 = bit32.lshift(r5, 3)
+  r2 = r2 + 74
+  r2 = bit32.bxor(r2, r3)
+  r28 = 251
+end
+local function do_blk_252()
+  r18 = bit32.bxor(r7, r4)
+end
+local function do_blk_257()
+  r28 = 261
+end
+local function do_blk_260()
+  r28 = 266
+end
+local function do_blk_262()
+end
+local function do_blk_265()
+  r28 = 268
+end
+local function do_blk_267()
+end
+local function do_blk_269()
+  r28 = 740
+end
+local function do_blk_417()
+  r2 = r2 + 1
+  r2 = r2 % r34
+end
+local function do_blk_422()
+end
+local function do_blk_425()
+  r2 = bit32.band(r31, 255)
+  r2 = r2 + 1
+  r2 = r2 % r34
+  r28 = 554
+end
+local function do_blk_433()
+  r2 = bit32.rshift(r30, 8)
+  r2 = bit32.bxor(r31, r2)
+  r2 = bit32.bxor(r2, r3)
+  r28 = 17
+end
+local function do_blk_443()
+  r28 = 485
+end
+local function do_blk_484()
+end
+local function do_blk_486()
+end
+local function do_blk_540()
+  r28 = 237
+end
+local function do_blk_555()
+  r7, r8 = r2, r32
+  r9 = r3
+end
+local function do_blk_558()
+  r4, r5 = r2, r32
+  r28 = 242
+end
+local function do_blk_739()
+  r28 = 2
+end
+local function do_blk_741()
+end
+local function do_blk_743()
+end
+local function program_loop()
+  return dispatch_next()
+end
+program_loop()

@@ -1,0 +1,1016 @@
+--- arm 0 (1 ops) ---
+t[o[J]](t[_[J]])
+
+--- arm 1 (1 ops) ---
+y, q, C, G = k[7], k[6], k[9], k[8];
+k = k[5]
+
+--- arm 2 (1 ops) ---
+f, M, R = _[J], o[J], x[J];
+L, g, Z = ((f + R) - 1), (f + M), K(t[f](n(t, (f + 1), (f + M))));
+Y(Z, 1, R, f, t)
+
+--- arm 3 (1 ops) ---
+t[_[J]] = x[J];
+t[x[(J + 1)]] = t[o[(J + 1)]];
+J += 1
+
+--- arm 4 (1 ops) ---
+t[_[J]] = t[o[J]]()
+
+--- arm 5 (1 ops) ---
+t[x[J]] = t
+
+--- arm 6 (1 ops) ---
+t[o[J]] = (_[J] - t[x[J]])
+
+--- arm 7 (1 ops) ---
+local E, h, k = x[J], F[J], O[J];
+local C, y = X(h, 4294967295), X(k, 4294967295);
+local h, q, G, H = X(C, 65535), D(C, 16), X(y, 65535), D(y, 16);
+k = X(((h * G) + S(X(((h * H) + (q * G)), 65535), 16)), 4294967295);
+C = nil;
+repeat
+  h = (k % 4294967296)
+  if (h ~= h) then
+    C = 0
+    break
+  end
+  C = (h - (h % 1))
+until true;
+t[E] = C
+
+--- arm 8 (1 ops) ---
+t[x[J]] = t[o[J]]
+
+--- arm 9 (1 ops) ---
+t[x[J]] = (t[o[J]] <= _[J])
+
+--- arm 10 (1 ops) ---
+local z, E, h = _[J], t[o[J]];
+repeat
+  local k = (E % 4294967296)
+  if (k ~= k) then
+    h = 0
+    break
+  end
+  h = (k - (k % 1))
+until true;
+t[z] = h
+
+--- arm 11 (1 ops) ---
+J = (if t[_[J]] then o[J] else x[J])
+
+--- arm 12 (1 ops) ---
+f = A[x[J]];
+t[o[J]] = f[4][f[6]][O[J]]
+
+--- arm 13 (1 ops) ---
+t[o[J]] = Q
+
+--- arm 14 (1 ops) ---
+M, f = (r(_[J], (X(r(T, (X(D(T, 29), 7))), 536870911)))), (x[J] + 1);
+for  =  do
+  M = X(r(M, (S(M, 13))), 536870911)
+  M = r(M, (D(M, 13)))
+  M = X(r(M, (S(M, 14))), 536870911)
+  x[f] = r(x[f], (X(D(M, 0), 127)))
+  _[f] = r(_[f], (X(D(M, 7), 127)))
+  o[f] = r(o[f], (X(D(M, 14), 127)))
+  u[f] = r(u[f], (X(D(M, 21), 127)))
+  ?[((#?) + 1)] = f
+  ?[((#?) + 1)] = u[f]
+  ?[((#?) + 1)] = o[f]
+  ?[((#?) + 1)] = x[f]
+  ?[((#?) + 1)] = _[f]
+  f = (f + 1)
+end;
+u[J] = 96
+
+--- arm 15 (1 ops) ---
+t[x[J]] = (t[_[J]] ~= o[J])
+
+--- arm 16 (1 ops) ---
+f = A[o[J]];
+t[_[J]] = f[4][f[6]]
+
+--- arm 17 (1 ops) ---
+if j then
+  for E in V, j, nil do
+    local h = j[E]
+    if h then
+      h[4] = h
+      h[5] = t[E]
+      h[6] = 5
+      j[E] = nil
+    end
+  end
+end;
+if d then
+  for E, h in V, d, nil do
+    local H = h[5]
+    if d then
+      h = d[E]
+      if h then
+        local p = v(H)
+        Y(t, E, ((E + H) - 1), 1, p)
+        h[4] = p
+        h[6] = 1
+        d[E] = nil
+      end
+    end
+  end
+end;
+return t[x[J]]
+
+--- arm 18 (1 ops) ---
+t[x[J]] = t[_[J]][o[J]];
+t[x[(J + 1)]] = t[_[(J + 1)]][o[(J + 1)]];
+t[x[(J + 2)]] = t[_[(J + 2)]][o[(J + 2)]];
+t[x[(J + 3)]] = (t[_[(J + 3)]] + t[o[(J + 3)]]);
+t[x[(J + 4)]] = (t[o[(J + 4)]] <= _[(J + 4)]);
+J += 4
+
+--- arm 19 (1 ops) ---
+t[o[J]] = (t[x[J]] * t[_[J]])
+
+--- arm 20 (1 ops) ---
+t[_[J]] = (t[x[J]] == o[J])
+
+--- arm 21 (1 ops) ---
+t[o[J]] = (t[_[J]] FloorDiv t[x[J]])
+
+--- arm 22 (1 ops) ---
+t[x[J]] = c(t[o[J]])
+
+--- arm 23 (1 ops) ---
+t[x[J]] = b(t[o[J]], O[J])
+
+--- arm 24 (1 ops) ---
+J = o[J]
+
+--- arm 25 (1 ops) ---
+f = A[o[J]];
+t[_[J]] = f[4][f[6]];
+t[o[(J + 1)]](O[(J + 1)], a[(J + 1)]);
+f = A[o[(J + 2)]];
+f[4][f[6]] = a[(J + 2)];
+f = A[o[(J + 3)]];
+t[_[(J + 3)]] = f[4][f[6]];
+J = (J + 3)
+
+--- arm 26 (1 ops) ---
+t[x[J]](t[o[J]], t[_[J]])
+
+--- arm 27 (1 ops) ---
+t[x[J]] = r(F[J], t[_[J]])
+
+--- arm 28 (1 ops) ---
+t[x[J]] = Q[_[J]]
+
+--- arm 29 (1 ops) ---
+f, M, R = o[J], x[J], _[J];
+L = (f + M);
+g = t[L];
+Z = g.?;
+i = ((M + Z) - 1);
+g.? = i;
+Y(g, 1, Z, M, g);
+Y(t, (f + 1), (L - 1), 1, g);
+t[f] = K(t[f](n(g, 1, g.?)))
+
+--- arm 30 (1 ops) ---
+t[x[J]][O[J]] = F[J]
+
+--- arm 31 (1 ops) ---
+f = _[J];
+local E, h, H = y();
+if E then
+  t[f] = h
+  t[(f + 1)] = H
+  J = x[J]
+else
+  J = o[J]
+end;
+M, R, L = E, h, H
+
+--- arm 32 (1 ops) ---
+f = _[J];
+local E, h = y();
+if E then
+  t[f] = h
+  J = o[J]
+else
+  J = x[J]
+end;
+M, R = E, h
+
+--- arm 33 (1 ops) ---
+t[x[J]](O[J])
+
+--- arm 34 (1 ops) ---
+J = (if (t[_[J]] <= o[J]) then J else x[J])
+
+--- arm 35 (1 ops) ---
+t[_[J]] = (o[J] + t[x[J]])
+
+--- arm 36 (1 ops) ---
+t[x[J]][t[o[J]]] = t[_[J]]
+
+--- arm 37 (3 ops) ---
+t[x[J]] = ?
+
+--- arm 38 (1 ops) ---
+t[x[J]] = r(O[J], F[J])
+
+--- arm 39 (1 ops) ---
+Q[x[J]] = t[_[J]]
+
+--- arm 40 (1 ops) ---
+t[x[J]] = b(O[J], t[o[J]])
+
+--- arm 41 (1 ops) ---
+t[o[J]] = t[_[J]](a[J])
+
+--- arm 42 (1 ops) ---
+M, f = x[J], (o[J] + 1);
+for  =  do
+  M = X(r(M, (S(M, 13))), 536870911)
+  M = r(M, (D(M, 13)))
+  M = X(r(M, (S(M, 14))), 536870911)
+  x[f] = r(x[f], (X(D(M, 0), 127)))
+  _[f] = r(_[f], (X(D(M, 7), 127)))
+  o[f] = r(o[f], (X(D(M, 14), 127)))
+  u[f] = r(u[f], (X(D(M, 21), 127)))
+  ?[((#?) + 1)] = f
+  ?[((#?) + 1)] = u[f]
+  ?[((#?) + 1)] = o[f]
+  ?[((#?) + 1)] = x[f]
+  ?[((#?) + 1)] = _[f]
+  f = (f + 1)
+end;
+u[J] = 96
+
+--- arm 43 (1 ops) ---
+t[x[J]] = (t[o[J]] * O[J])
+
+--- arm 44 (1 ops) ---
+t[_[J]][t[x[J]]] = o[J]
+
+--- arm 45 (1 ops) ---
+t[_[J]] = (not t[o[J]])
+
+--- arm 46 (1 ops) ---
+J = t[x[J]]
+
+--- arm 47 (5 ops) ---
+t[o[J]] = ?
+
+--- arm 48 (1 ops) ---
+f = x[J];
+t[f], t[(f + 1)] = F[J], O[J]
+
+--- arm 49 (1 ops) ---
+t[_[J]] = {}
+
+--- arm 50 (1 ops) ---
+f, M, R = o[J], x[J], _[J];
+L = t[f];
+Y(t, (f + 1), (f + M), (R + 1), L)
+
+--- arm 51 (1 ops) ---
+t[x[J]] = (t[_[J]] + t[o[J]])
+
+--- arm 52 (1 ops) ---
+f, M, R = _[J], o[J], x[J];
+L = (f + M);
+t[f] = K(t[f](n(t, (f + 1), L)))
+
+--- arm 53 (1 ops) ---
+t[_[J]] = (x[J] * t[o[J]])
+
+--- arm 54 (1 ops) ---
+local E;
+local h, H, p = _[J], F[J], a[J];
+local I = p[(-1)];
+if I then
+  local m = ((#I) / 3)
+  if (m > 0) then
+    E = {}
+    local e, a_ = j, d
+    for  =  do
+      local m = (((x_ - 1)) * 3)
+      local z_, E_ = I[(m + 3)], I[(m + 2)]
+      if (z_ == 2) then
+        e = (e or {})
+        local F_ = e[E_]
+        if F_ then
+        else
+          F_ = {[6]=E_, [4]=t}
+          e[E_] = F_
+        end
+        E[x_] = F_
+      else
+        if (z_ == 1) then
+          E[x_] = t[E_]
+        else
+          if (z_ == 0) then
+            E[x_] = A[E_]
+          else
+            if (z_ == 3) then
+              a_ = (a_ or {})
+              local z_ = a_[E_]
+              if z_ then
+              else
+                z_ = {[5]=I[(m + 1)], [6]=E_, [4]=t}
+                a_[E_] = z_
+              end
+              E[x_] = z_
+            else
+            end
+          end
+        end
+      end
+    end
+    j, d = e, a_
+  else
+  end
+else
+end;
+I = p[0];
+p[I] = E;
+local E = H(n(p, 1, p[(-2)]));
+p[I] = nil;
+t[h] = E
+
+--- arm 55 (1 ops) ---
+t[x[J]]()
+
+--- arm 56 (1 ops) ---
+t[_[J]] = v(x[J])
+
+--- arm 57 (1 ops) ---
+t[x[J]](t[_[J]], n(t[o[J]], 1, t[o[J]].?))
+
+--- arm 58 (1 ops) ---
+J = (if (t[x[J]] ~= o[J]) then _[J] else J)
+
+--- arm 59 (1 ops) ---
+t[x[J]] = X(t[o[J]], t[_[J]])
+
+--- arm 60 (1 ops) ---
+t[x[J]] = X(t[_[J]], F[J])
+
+--- arm 61 (1 ops) ---
+
+
+--- arm 62 (1 ops) ---
+t[x[J]] = t[_[J]][o[J]]
+
+--- arm 63 (1 ops) ---
+local E = J;
+t[x[E]](t[o[E]], O[E])
+
+--- arm 64 (1 ops) ---
+local E = J;
+s = x[E];
+J = (o[E] + 1);
+break
+
+--- arm 65 (1 ops) ---
+Q[F[J]] = a[J]
+
+--- arm 66 (1 ops) ---
+t[o[J]](O[J], a[J]);
+t[_[(J + 1)]] = x[(J + 1)];
+t[x[(J + 2)]]();
+t[_[(J + 3)]] = x[(J + 3)];
+J += 3
+
+--- arm 67 (1 ops) ---
+J = t[o[J]]
+
+--- arm 68 (1 ops) ---
+for  =  do
+  t[E] = nil
+end
+
+--- arm 69 (1 ops) ---
+J = (if t[o[J]] then _[J] else x[J])
+
+--- arm 70 (1 ops) ---
+f = o[J];
+M, R, L = t[f], t[(f + 1)], t[(f + 2)];
+t[f] = M(R, L)
+
+--- arm 71 (1 ops) ---
+if j then
+  local E = o[J]
+  local h = j[E]
+  if h then
+    h[4] = h
+    h[5] = t[E]
+    h[6] = 5
+    j[E] = nil
+  end
+  h = _[J]
+  E = j[h]
+  if E then
+    E[4] = E
+    E[5] = t[h]
+    E[6] = 5
+    j[h] = nil
+  end
+end
+
+--- arm 72 (1 ops) ---
+t[_[J]] = ?
+
+--- arm 73 (1 ops) ---
+t[o[J]] = t[x[J]](t[_[J]])
+
+--- arm 74 (1 ops) ---
+t[_[J]] = t[x[J]][t[o[J]]]
+
+--- arm 75 (1 ops) ---
+f = A[x[J]];
+f[4][f[6]][t[_[J]]] = o[J]
+
+--- arm 76 (1 ops) ---
+f, M, R = _[J], x[J], o[J];
+L, g = ((f + R) - 1), (f + M);
+Z = t[g];
+i = Z.?;
+W = ((M + i) - 1);
+Z.? = W;
+Y(Z, 1, i, M, Z);
+Y(t, (f + 1), (g - 1), 1, Z);
+P = K(t[f](n(Z, 1, Z.?)));
+Y(P, 1, R, f, t)
+
+--- arm 77 (1 ops) ---
+f = A[x[J]];
+t[o[J]] = f[4][f[6]][t[_[J]]]
+
+--- arm 78 (1 ops) ---
+M, f = (r(_[J], (X(r(Q_, (X(D(Q_, 29), 7))), 536870911)))), (x[J] + 1);
+for  =  do
+  M = X(r(M, (S(M, 13))), 536870911)
+  M = r(M, (D(M, 13)))
+  M = X(r(M, (S(M, 14))), 536870911)
+  x[f] = r(x[f], (X(D(M, 0), 127)))
+  _[f] = r(_[f], (X(D(M, 7), 127)))
+  o[f] = r(o[f], (X(D(M, 14), 127)))
+  u[f] = r(u[f], (X(D(M, 21), 127)))
+  ?[((#?) + 1)] = f
+  ?[((#?) + 1)] = u[f]
+  ?[((#?) + 1)] = o[f]
+  ?[((#?) + 1)] = x[f]
+  ?[((#?) + 1)] = _[f]
+  f = (f + 1)
+end;
+u[J] = 96
+
+--- arm 79 (1 ops) ---
+t[_[J]][a[J]] = o[J]
+
+--- arm 80 (1 ops) ---
+t[x[J]] = (-t[o[J]])
+
+--- arm 81 (1 ops) ---
+local E, h, H = x[J], F[J], t[_[J]];
+local p, I = X(h, 4294967295), X(H, 4294967295);
+local h, m, e, a_ = X(p, 65535), D(p, 16), X(I, 65535), D(I, 16);
+H = X(((h * e) + S(X(((h * a_) + (m * e)), 65535), 16)), 4294967295);
+m = nil;
+repeat
+  h = (H % 4294967296)
+  if (h ~= h) then
+    m = 0
+    break
+  end
+  m = (h - (h % 1))
+until true;
+t[E] = m
+
+--- arm 82 (1 ops) ---
+local E;
+J = (if (t[x[J]] < t[o[J]]) then J else _[J])
+
+--- arm 83 (1 ops) ---
+local E;
+t[x[J]] = D(t[o[J]], _[J])
+
+--- arm 84 (1 ops) ---
+local E;
+J = (if (_[J] < t[o[J]]) then J else x[J])
+
+--- arm 85 (1 ops) ---
+local E;
+t[o[J]](O[J], a[J])
+
+--- arm 86 (1 ops) ---
+local E;
+f = o[J];
+t[f], t[(f + 1)] = _[J], a[J]
+
+--- arm 87 (1 ops) ---
+local E;
+t[x[J]] = (t[_[J]] % t[o[J]])
+
+--- arm 88 (1 ops) ---
+local E;
+t[x[J]] = O[J]
+
+--- arm 89 (1 ops) ---
+local E;
+f, M, R, L = _[J], r(Q_, X(D(Q_, 14), 262143), (X(D(Q_, 28), 15))), x[J], o[J];
+g = (((R < 16384) and 7) or ((((R < 2097152) and 14) or 21)));
+Z, i = D(R, g), X(R, (S(1, g) - 1));
+_[J] = r(f, 19, (X(D(M, 7), 127)));
+u[J] = r(Z, 82, (X(D(M, 21), 127)));
+o[J] = r(L, 52, (X(D(M, 14), 127)));
+x[J] = r(i, 72, (X(M, 127)));
+J = (J - 1)
+
+--- arm 90 (3 ops) ---
+local E;
+if (not ((z < 97))) then
+  if (z ~= 98) then
+    t[_[J]] = (t[x[J]] <= t[o[J]])
+  else
+    t[x[J]] = (o[J] % t[_[J]])
+  end
+end
+
+--- arm 91 (1 ops) ---
+local E;
+t[x[J]] = (t[_[J]] ~= F[J])
+
+--- arm 92 (1 ops) ---
+local E;
+f, M, R, L = o[J], _[J], r(Q_, X(D(Q_, 14), 262143), (X(D(Q_, 28), 15))), x[J];
+g = (((f < 2097152) and 7) or 14);
+Z, i = X(f, (S(1, g) - 1)), D(f, g);
+x[J] = r(L, 43, (X(R, 127)));
+o[J] = r(Z, 97, (X(D(R, 14), 127)));
+u[J] = r(i, 85, (X(D(R, 21), 127)));
+_[J] = r(M, 109, (X(D(R, 7), 127)));
+J = (J - 1)
+
+--- arm 93 (1 ops) ---
+local E;
+t[x[J]] = (t[o[J]] + O[J])
+
+--- arm 94 (1 ops) ---
+local E;
+t[x[J]] = t[o[J]];
+f = o[(J + 1)];
+M, R, L = t[f], t[(f + 1)], t[(f + 2)];
+t[f] = M(R, L);
+J = (J + 1)
+
+--- arm 95 (1 ops) ---
+local E;
+t[o[J]] = r(t[x[J]], _[J])
+
+--- arm 96 (1 ops) ---
+local E;
+f = x[J];
+t[f], t[(f + 1)] = t[o[J]], t[_[J]]
+
+--- arm 97 (1 ops) ---
+local E;
+t[o[J]] = (t[_[J]] / t[x[J]])
+
+--- arm 98 (1 ops) ---
+local E;
+t[_[J]] = (t[o[J]] == a[J])
+
+--- arm 99 (1 ops) ---
+local E;
+t[_[J]] = b(t[o[J]], x[J])
+
+--- arm 100 (1 ops) ---
+local E;
+E = k;
+k, f, M = {[7]=y, [5]=E, [8]=G, [6]=q, [9]=C}, _[J], m(e);
+M(Q, t[f], t[(f + 1)], t[(f + 2)]);
+G = x[J];
+J, y = o[J], M
+
+--- arm 101 (1 ops) ---
+local E;
+f = A[o[J]];
+f[4][f[6]] = a[J]
+
+--- arm 102 (4 ops) ---
+local E;
+t[x[J]] = ?
+
+--- arm 103 (1 ops) ---
+local E;
+t[o[J]] = A[_[J]]
+
+--- arm 104 (1 ops) ---
+local E;
+f, M = x[J], t[_[J]];
+t[(f + 1)] = M;
+t[f] = M[F[J]]
+
+--- arm 105 (1 ops) ---
+local E;
+t[x[J]] = X(t[_[J]], o[J])
+
+--- arm 106 (1 ops) ---
+local E;
+T = t[_[J]]
+
+--- arm 107 (1 ops) ---
+local E;
+if j then
+  for h in V, j, nil do
+    local H = j[h]
+    if H then
+      H[4] = H
+      H[5] = t[h]
+      H[6] = 5
+      j[h] = nil
+    end
+  end
+end;
+if d then
+  for h, H in V, d, nil do
+    local p = H[5]
+    if d then
+      H = d[h]
+      if H then
+        local I, m = ((h + p) - 1), v(p)
+        Y(t, h, I, 1, m)
+        H[4] = m
+        H[6] = 1
+        d[h] = nil
+      end
+    end
+  end
+end;
+return
+
+--- arm 108 (1 ops) ---
+local E;
+t[_[J]] = x[J]
+
+--- arm 109 (4 ops) ---
+local E;
+t[o[J]] = ?
+
+--- arm 110 (1 ops) ---
+local E;
+t[x[J]] = Q[F[J]]
+
+--- arm 111 (1 ops) ---
+local E;
+f, M, R = x[J], _[J], o[J];
+L, g = t[f], (f + M);
+Z = t[g];
+Y(t, (f + 1), (g - 1), (R + 1), L);
+Y(Z, 1, Z.?, (R + M), L)
+
+--- arm 112 (1 ops) ---
+local E;
+local h, H, p = o[J], t[_[J]], t[x[J]];
+local I, m = X(H, 4294967295), X(p, 4294967295);
+local p, e, a_, x_ = X(I, 65535), D(I, 16), X(m, 65535), D(m, 16);
+H = X(((p * a_) + S(X(((p * x_) + (e * a_)), 65535), 16)), 4294967295);
+a_ = nil;
+repeat
+  I = (H % 4294967296)
+  if (I ~= I) then
+    a_ = 0
+    break
+  end
+  a_ = (I - (I % 1))
+until true;
+t[h] = a_
+
+--- arm 113 (1 ops) ---
+local E;
+t[x[J]] = (O[J] + t[o[J]])
+
+--- arm 114 (1 ops) ---
+local E;
+t[_[J]] = (#t[o[J]])
+
+--- arm 115 (1 ops) ---
+local E;
+t[_[J]](n(t[x[J]], 1, t[x[J]].?))
+
+--- arm 116 (1 ops) ---
+local E;
+t[_[J]] = (t[x[J]] + o[J])
+
+--- arm 117 (1 ops) ---
+local E;
+t[o[J]] = (t[_[J]] - t[x[J]])
+
+--- arm 118 (1 ops) ---
+local E;
+f = A[_[J]];
+f[4][f[6]] = t[o[J]]
+
+--- arm 119 (1 ops) ---
+local E;
+local h, H, p = o[J], x[J], t[_[J]];
+local I, m = X(H, 4294967295), X(p, 4294967295);
+local H, p, e, a_ = X(I, 65535), D(I, 16), X(m, 65535), D(m, 16);
+m = X(((H * e) + S(X(((H * a_) + (p * e)), 65535), 16)), 4294967295);
+H = nil;
+repeat
+  p = (m % 4294967296)
+  if (p ~= p) then
+    H = 0
+    break
+  end
+  H = (p - (p % 1))
+until true;
+t[h] = H
+
+--- arm 120 (1 ops) ---
+local E;
+t[o[J]] = S(t[x[J]], _[J])
+
+--- arm 121 (1 ops) ---
+local E;
+t[_[J]][a[J]] = t[o[J]]
+
+--- arm 122 (1 ops) ---
+local E;
+f = A[o[J]];
+f[4][f[6]][t[x[J]]] = t[_[J]]
+
+--- arm 123 (1 ops) ---
+local E;
+t[o[J]] = b(t[_[J]], t[x[J]])
+
+--- arm 124 (1 ops) ---
+local E;
+t[x[J]] = (t[o[J]] FloorDiv _[J])
+
+--- arm 125 (1 ops) ---
+local E;
+t[x[J]] = (F[J] + O[J])
+
+--- arm 126 (1 ops) ---
+local E;
+t[x[J]] = (t[_[J]] - F[J])
+
+--- arm 127 (1 ops) ---
+local E;
+t[o[J]] = (t[x[J]] >= t[_[J]])
+
+--- arm 128 (1 ops) ---
+local E;
+f = x[J];
+M, R, L, g = t[f], t[(f + 1)], t[(f + 2)], t[(f + 3)];
+t[f] = M(R, L, g)
+
+--- arm 129 (1 ops) ---
+local E;
+Q_ = t[o[J]]
+
+--- arm 130 (1 ops) ---
+local E;
+t[x[J]] = Q[_[J]];
+t[x[(J + 1)]](t[o[(J + 1)]], O[(J + 1)]);
+t[x[(J + 2)]] = Q[_[(J + 2)]];
+t[x[(J + 3)]](t[o[(J + 3)]], O[(J + 3)]);
+J += 3
+
+--- arm 131 (1 ops) ---
+local E;
+local h, H, p = _[J], t[x[J]], o[J];
+local I, m = X(H, 4294967295), X(p, 4294967295);
+local p, e, a_, x_ = X(I, 65535), D(I, 16), X(m, 65535), D(m, 16);
+H = X(((p * a_) + S(X(((p * x_) + (e * a_)), 65535), 16)), 4294967295);
+a_ = nil;
+repeat
+  e = (H % 4294967296)
+  if (e ~= e) then
+    a_ = 0
+    break
+  end
+  a_ = (e - (e % 1))
+until true;
+t[h] = a_
+
+--- arm 132 (1 ops) ---
+local E;
+t[_[J]] = (t[x[J]] % F[J])
+
+--- arm 133 (1 ops) ---
+local E;
+t[o[J]][x[J]] = t[_[J]]
+
+--- arm 134 (1 ops) ---
+local E;
+local h, H, p = x[J], r(_[J], (X(r(Q_, (X(D(Q_, 29), 7))), 536870911))), N[6];
+local I = r(p[h], 99715046);
+p[h] = I;
+h, p = N[5], (I + 1);
+I = U(h, p);
+local m, e;
+if (I < 128) then
+  m, e = I, (p + 1)
+else
+  local a_ = U(h, (p + 1))
+  if (a_ < 128) then
+    m, e = ((((I - 128)) * 128) + a_), (p + 2)
+  else
+    local x_ = U(h, (p + 2))
+    if (x_ < 128) then
+      m, e = (((((I - 128)) * 128) + ((a_ - 128))) + (x_ * 16384)), (p + 3)
+    else
+      local z_ = U(h, (p + 3))
+      m, e = (((((((I - 128)) * 16384) + (((a_ - 128)) * 2097152)) + ((x_ - 128))) + ((z_ % 128) * 128)) + (((z_ - (z_ % 128))) * 2097152)), (p + 4)
+    end
+  end
+end;
+p, I = (H * 16843009), (e + m);
+local a_ = (I - (m % 4));
+for  =  do
+  l(h, m, (r(B(h, m), p)))
+end;
+for  =  do
+  w(h, p, (r(U(h, p), H)))
+end;
+x[J] = 32;
+_[J] = 191;
+o[J] = 76;
+u[J] = 96
+
+--- arm 135 (1 ops) ---
+local E;
+t[_[J]] = (t[o[J]] % x[J])
+
+--- arm 136 (1 ops) ---
+local E;
+t[x[J]] = Q[_[J]];
+t[x[(J + 1)]](t[o[(J + 1)]], O[(J + 1)]);
+t[x[(J + 2)]] = Q[_[(J + 2)]];
+J += 2
+
+--- arm 137 (1 ops) ---
+local E;
+t[o[J]] = (t[_[J]] * x[J])
+
+--- arm 138 (1 ops) ---
+local E;
+f = _[J];
+t[f], t[(f + 1)] = a[J], o[J]
+
+--- arm 139 (1 ops) ---
+local E;
+f = x[J];
+t[f], t[(f + 1)] = t[o[J]], _[J]
+
+--- arm 140 (1 ops) ---
+local E;
+f = A[o[J]];
+t[_[J]] = f[4][f[6]];
+t[o[(J + 1)]](O[(J + 1)], a[(J + 1)]);
+f = A[o[(J + 2)]];
+f[4][f[6]] = a[(J + 2)];
+f = A[o[(J + 3)]];
+t[_[(J + 3)]] = f[4][f[6]];
+t[x[(J + 4)]]();
+J = (J + 4)
+
+--- arm 141 (1 ops) ---
+local E;
+f = o[J];
+t[f], t[(f + 1)] = x[J], t[_[J]]
+
+--- arm 142 (1 ops) ---
+local E;
+local h, H, p = x[J], o[J], N[6];
+local I = r(p[h], 99715046);
+p[h] = I;
+p, h = N[5], (I + 1);
+I = U(p, h);
+local m, e;
+if (I < 128) then
+  m, e = I, (h + 1)
+else
+  local a_ = U(p, (h + 1))
+  if (a_ < 128) then
+    m, e = ((((I - 128)) * 128) + a_), (h + 2)
+  else
+    local x_ = U(p, (h + 2))
+    if (x_ < 128) then
+      m, e = (((((I - 128)) * 128) + ((a_ - 128))) + (x_ * 16384)), (h + 3)
+    else
+      local z_ = U(p, (h + 3))
+      m, e = (((((((I - 128)) * 16384) + (((a_ - 128)) * 2097152)) + ((x_ - 128))) + ((z_ % 128) * 128)) + (((z_ - (z_ % 128))) * 2097152)), (h + 4)
+    end
+  end
+end;
+h, I = (H * 16843009), (e + m);
+local a_ = (I - (m % 4));
+for  =  do
+  l(p, m, (r(B(p, m), h)))
+end;
+for  =  do
+  w(p, h, (r(U(p, h), H)))
+end;
+x[J] = 156;
+o[J] = 74;
+_[J] = 126;
+u[J] = 96
+
+--- arm 143 (1 ops) ---
+local E;
+t[x[J]][o[J]] = _[J]
+
+--- arm 144 (1 ops) ---
+local E;
+y += C;
+f = (if (C <= 0) then (y >= q) else (y <= q));
+if f then
+  t[o[J]] = y
+  J = _[J]
+else
+  J = x[J]
+end
+
+--- arm 145 (1 ops) ---
+local E;
+t[_[J]] = X(F[J], t[x[J]])
+
+--- arm 146 (1 ops) ---
+local E;
+t[x[J]] = T
+
+--- arm 147 (1 ops) ---
+local E;
+t[_[J]] = t[x[J]](n(t[o[J]], 1, t[o[J]].?))
+
+--- arm 148 (1 ops) ---
+local E;
+t[x[J]] = (t[_[J]] - o[J])
+
+--- arm 149 (1 ops) ---
+local E;
+t[x[J]] = Q_
+
+--- arm 150 (1 ops) ---
+local E;
+t[_[J]] = b(o[J], t[x[J]])
+
+--- arm 151 (1 ops) ---
+local E;
+t[_[J]] = ?
+
+--- arm 152 (1 ops) ---
+local E;
+t[_[J]] = t[o[J]][a[J]]
+
+--- arm 153 (1 ops) ---
+local E;
+J = (if (t[x[J]] < _[J]) then J else o[J])
+
+--- arm 154 (1 ops) ---
+local E;
+t[o[J]] = (t[_[J]] / x[J])
+
+--- arm 155 (1 ops) ---
+local E
+
+--- arm 156 (1 ops) ---
+local E;
+f = o[J];
+t[f], t[(f + 1)] = x[J], _[J]
+
+--- arm 157 (1 ops) ---
+local E;
+t[o[J]] = (t[_[J]] < x[J])
+
+--- arm 158 (1 ops) ---
+local E;
+t[_[J]] = r(t[x[J]], F[J])
+
+--- arm 159 (1 ops) ---
+local E;
+t[x[J]] = r(t[_[J]], t[o[J]])
+
+--- arm 160 (81 ops) ---
+local E;
+t[x[J]] = (t[o[J]] == t[_[J]])
+
+--- arm 161 (1 ops) ---
+local E;
+E = k;
+k, f = {[7]=y, [5]=E, [8]=G, [6]=q, [9]=C}, o[J];
+C, q = (t[(f + 2)] + 0), (t[(f + 1)] + 0);
+y = (t[f] - C);
+J = x[J]
+
