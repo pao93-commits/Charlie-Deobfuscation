@@ -1,5 +1,5 @@
 -- run status: aborted: endless loop in the script's own code (no environment access)
--- 6 statements recorded in 4.92s
+-- 6 statements recorded in 4.94s
 
 Instance.new("Folder")
 local ScreenGui = Instance.new("ScreenGui")
