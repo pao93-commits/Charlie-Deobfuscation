@@ -563,7 +563,16 @@ def _captures(info):
     if info.get("state_captures"):
         # family B: capture ALL of the maker's free locals (the VM entry's
         # state tables the maker and its interpreter closure read as upvalues)
-        return [nm for nm, k in maker_free_locals(info["maker"])]
+        # PLUS the maker's own parameters (the closure factory's arguments --
+        # the descriptor's fields, one of which is the proto's entry pc)
+        maker = info["maker"]
+        names = [a["name"] for a in maker["args"]]
+        seen = set(names)
+        for nm, k in maker_free_locals(maker):
+            if nm not in seen:
+                seen.add(nm)
+                names.append(nm)
+        return names
     maker_decls = _decls_in(info["maker"])
     used = {}
     if info.get("state_captures"):

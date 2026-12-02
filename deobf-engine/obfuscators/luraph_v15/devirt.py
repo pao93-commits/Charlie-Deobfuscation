@@ -2033,7 +2033,22 @@ class Stepper:
             if self.mode_decl is None and cond["type"] == "AstExprBinary":
                 mv = cond["left"] if cond["left"]["type"] == "AstExprLocal" else cond["right"]
                 self.mode_decl = mv["local"]["location"]
-        self.first_inner = self.loops[0][0]
+        # the prologue ends at the FIRST dispatch loop of any shape, at any
+        # depth (the v15.1/15.2 VMs mix bare `while true do ... end` dispatch
+        # loops with mode-`if` wrapped ones and nest loops inside plain `if`
+        # statements; the old code took only the wrapped ones and the prologue
+        # walk ran into a deeper loop and yielded)
+        first_any = len(vm.inner_body)
+        for i, st in enumerate(vm.inner_body):
+            hit = None
+            for n in iter_nodes(st):
+                if n.get("type") == "AstStatWhile" and vm.is_dispatch(n):
+                    hit = n
+                    break
+            if hit is not None:
+                first_any = i
+                break
+        self.first_inner = min([i for i, _, _ in self.loops] + [first_any])
         self.gov = Overlay()
         # Loop-function locals that carry a value from one instruction to the
         # next (a stack VM's stack pointer: `local M=G` in the prologue,
@@ -2083,6 +2098,30 @@ class Stepper:
         it = S.Interp(self.lf)
         cs, inner = self._fresh_scopes(None, it)
         pc = inner.lookup(self.pc_decl).vars[self.pc_decl]
+        if pc is None:
+            # family B: the loop's pc local is not bound by the prologue -- the
+            # entry pc arrives as a closure-factory argument (a capture field)
+            ints = [(k, v) for k, v in self.lf.cap.items() if isinstance(v, int)
+                    and not isinstance(v, bool) and k != "__seq"]
+            if ints:
+                pc = ints[0][1]
+                self.lf.cur_scope.vars[self.pc_decl] = pc
+        mode = inner.lookup(self.mode_decl).vars[self.mode_decl] if self.mode_decl else None
+        if mode is None:
+            # family B: the mode local is likewise not prologue-bound. The VM
+            # boots in the first dispatch loop's mode (the mode-`if` with the
+            # lowest opcode value in its condition), not in mode 0.
+            mode = 0
+            ks = []
+            for cond in self.conds.values():
+                if isinstance(cond, dict) and cond.get("type") == "AstExprBinary":
+                    for side in (cond.get("left"), cond.get("right")):
+                        if side and side.get("type") == "AstExprConstantNumber":
+                            ks.append(side["value"])
+            if ks:
+                mode = min(ks)
+            if self.mode_decl:
+                self.lf.cur_scope.vars[self.mode_decl] = mode
         mode = inner.lookup(self.mode_decl).vars[self.mode_decl] if self.mode_decl else 0
         ks = inner.lookup(self.vm.kstack_key) if self.vm.kstack_key else None
         locs = self._carried(inner)
