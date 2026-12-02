@@ -70,18 +70,36 @@ def patch_entries(source, path):
     # closure -> proto, recorded where the closure is made (not per call), so
     # the runtime can map the functions on the Lua stack back to protos
     tag = harness.chunk_key(source)
+    # family B: the closure op's factory call (`local X = F(T(K,1,K[-2]))`)
+    # gives the closure -> proto map at runtime (the maker may return the
+    # interpreter directly, so no local holds it there)
+    for cop in vmmap.closure_ops(root):
+        stmt = cop["stmt"]
+        _, _, sl2, sc2 = vmmap.loc(stmt)
+        code = (" if __PA and __PF then local __fa=%s(%s,1,%s[-2]);if __fa and __fa[1]~=nil then "
+                "__PF[%s]=__fa[1];if __PK and not __PK[__fa[1]] then __PK[__fa[1]]=%s;end;end;end "
+                % (cop.get("unpack", "T"), cop["kq"], cop["kq"], cop["dest"] or "nil", cop["dest"] or "nil"))
+        edits.append((sl2, sc2, code))
     for info in vmmap.maker_info(root):
         (l2, c2), var, pv = info["at"], info["var"], info["proto"]
-        code = " __PF[%s]=%s " % (var, info.get("pf_key", pv))
         # devirtualizer capture: once per proto, the maker-level values the VM
         # closure uses (operand arrays, constants, helpers). Table operations
         # only, like the entry hook; runs where the closure is made, not per call.
         cap = "".join("__PA[%s].%s=%s;" % (pv, nm, nm) for nm in info["captures"])
-        # __PK: one closure per proto, for calls the devirtualizer asks the
-        # runtime to evaluate (LPH_ENCSTR-style string decryptors)
-        code += ("if __PA and not __PA[%s] then __PA[%s]={};__PA.n=__PA.n+1;__PA[%s].__seq=__PA.n;"
-                 "__PA[%s].__maker=\"%s@%d,%d\";__PK[%s]=%s;%s end "
-                 % (pv, pv, pv, pv, tag, l2, c2, info.get("pf_key", pv), var, cap))
+        if var is not None:
+            code = " __PF[%s]=%s " % (var, info.get("pf_key", pv))
+            # __PK: one closure per proto, for calls the devirtualizer asks the
+            # runtime to evaluate (LPH_ENCSTR-style string decryptors)
+            code += ("if __PA and not __PA[%s] then __PA[%s]={};__PA.n=__PA.n+1;__PA[%s].__seq=__PA.n;"
+                     "__PA[%s].__maker=\"%s@%d,%d\";__PK[%s]=%s;%s end "
+                     % (pv, pv, pv, pv, tag, l2, c2, info.get("pf_key", pv), var, cap))
+        else:
+            # family B return form: the hook runs at the maker's first statement,
+            # before the closure exists -- no __PF/__PK here (the closure-op hook
+            # above records them when the factory actually runs)
+            code = ("if __PA and not __PA[%s] then __PA[%s]={};__PA.n=__PA.n+1;__PA[%s].__seq=__PA.n;"
+                    "__PA[%s].__maker=\"%s@%d,%d\";%s end "
+                    % (pv, pv, pv, pv, tag, l2, c2, cap))
         edits.append((l2, c2, code))
     for l, c, code in sorted(edits, reverse=True):
         lines[l] = lines[l][:c] + code + lines[l][c:]

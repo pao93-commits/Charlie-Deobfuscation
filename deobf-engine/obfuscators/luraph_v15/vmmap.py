@@ -314,6 +314,14 @@ def closure_makers(root):
                                 if e is clo and local_name(v):
                                     _, _, l2, c2 = loc(st)
                                     seen[(l2, c2)] = (local_name(v), stack[oi]["args"][1]["name"])
+                        elif st["type"] == "AstStatLocal":
+                            # v15.1/v15.2 family B: the interpreter closure is a
+                            # plain anonymous-function local (`local X = function(...)
+                            # ... end`) inside the maker
+                            for v, e in zip(st["vars"], st["values"]):
+                                if e is clo and local_name(v):
+                                    _, _, l2, c2 = loc(st)
+                                    seen[(l2, c2)] = (local_name(v), stack[oi]["args"][1]["name"])
                         elif st["type"] == "AstStatLocalFunction" and st.get("func") is clo:
                             # v15.1/v15.2: the interpreter is a local function
                             # (`local function f(...) ... end`) returned by the maker
@@ -363,7 +371,35 @@ def maker_info(root):
                                     break
                         elif st["type"] == "AstStatLocalFunction" and st.get("func") is clo:
                             hit = st["name"]["name"]
-                        if hit:
+                        if not hit and st["type"] == "AstStatLocal":
+                            # v15.1/v15.2 family B: the interpreter closure is a
+                            # plain anonymous-function local (`local X = function(...)
+                            # ... end`) inside the maker
+                            for v, e in zip(st["vars"], st["values"]):
+                                if e is clo and local_name(v):
+                                    hit = local_name(v)
+                                    break
+                        ret_form = False
+                        if not hit and st["type"] == "AstStatReturn" and \
+                                any(v is clo for v in st.get("list", [])):
+                            # family B: the maker RETURNS the interpreter closure
+                            # (`return function(...) while true ... end`) -- no
+                            # local ever holds it. The hook goes at the maker's
+                            # first statement instead, where the maker's
+                            # parameters (proto, upvals, ...) are in scope.
+                            ret_form = True
+                            hit = None
+                        if ret_form:
+                            body0 = stack[oi]["body"]["body"][0]
+                            _, l1, c1 = None, loc(body0)[0], loc(body0)[1]
+                            if (l1, c1) not in out:
+                                pi, ui = _maker_params(stack[oi])
+                                out[(l1, c1)] = {"at": (l1, c1), "var": None,
+                                                 "proto": stack[oi]["args"][pi]["name"],
+                                                 "proto_index": pi, "upvals_index": ui,
+                                                 "pf_key": stack[oi]["args"][pi]["name"],
+                                                 "maker": stack[oi], "vm": clo, "stmt": st}
+                        elif hit:
                             _, _, l2, c2 = loc(st)
                             if (l2, c2) not in out:
                                 pi, ui = _maker_params(stack[oi])
@@ -489,3 +525,183 @@ def _captures(info):
     for k, nm in maker_decls.items():
         by_name.setdefault(nm, []).append(k)
     return sorted(nm for nm in names if nm not in dup and len(by_name[nm]) == 1)
+
+
+def _unpack_shape(call):
+    """T(K, 1, K[-2]) — the vararg unpack feeding a closure factory:
+    AstExprCall(func=local, args=[local K, 1, K[-2]]). Returns the K local
+    name, or None."""
+    if call.get("type") != "AstExprCall" or len(call["args"]) != 3:
+        return None
+    f = call["func"]
+    if f.get("type") != "AstExprLocal" or not local_name(f):
+        return None
+    a0, a1, a2 = call["args"]
+    if local_name(a0) is None or a1.get("type") != "AstExprConstantNumber" or a1["value"] != 1:
+        return None
+    if a2.get("type") != "AstExprIndexExpr":
+        return None
+    e, ix = a2["expr"], a2["index"]
+    if e.get("type") != "AstExprLocal" or local_name(e) != local_name(a0):
+        return None
+    neg = None
+    if ix.get("type") == "AstExprConstantNumber":
+        neg = ix["value"]
+    elif ix.get("type") == "AstExprUnary" and ix.get("op") == "Minus" \
+            and ix["expr"].get("type") == "AstExprConstantNumber":
+        neg = -ix["expr"]["value"]
+    if neg != -2:
+        return None
+    return local_name(a0)
+
+
+def closure_ops(root):
+    """Dispatch-loop handlers that create VM closures: the factory call
+    `local X = F(T(K, 1, K[-2]))` (F = the interpreter closure maker, K = the
+    upvalue-descriptor table). Returns a list of dicts:
+    {"disp": dispatcher dict, "handler": handler node, "factory": local name,
+     "kq": descriptor local name, "dest": the register the closure lands in,
+     "at": (line, col) just after the factory-call statement,
+     "stmt": the AstStatLocal holding the call}."""
+    out = []
+    for d in find_dispatchers(root):
+        lines_dummy = None
+        for key, v in handler_map(d, {}).items():
+            pass
+        for op in range(256):
+            blk = resolve(d["tree"], d["op"], op)
+            if blk is None:
+                continue
+            out.extend(_closure_ops_in(blk, d))
+    # dedupe by handler location (a handler may serve several opcodes)
+    seen = {}
+    for e in out:
+        seen.setdefault(e["handler"]["location"], e)
+    return list(seen.values())
+
+
+def _closure_ops_in(block, d):
+    found = []
+
+    def visit(n):
+        if isinstance(n, dict):
+            t = n.get("type")
+            if t == "AstStatLocal" and len(n["values"]) >= 1:
+                for vi, val in enumerate(n["values"]):
+                    if val.get("type") != "AstExprCall":
+                        continue
+                    kq = _unpack_shape(val["args"][0]) if val["args"] else None
+                    if not kq:
+                        continue
+                    f = val["func"]
+                    if f.get("type") != "AstExprLocal" or not local_name(f):
+                        continue
+                    # the destination register: a sibling value or a later
+                    # assign of the result — the vars of this statement
+                    dest = None
+                    if vi < len(n["vars"]):
+                        dv = n["vars"][vi]
+                        # AstStatLocal vars are AstLocal dicts (plain "name"),
+                        # not AstExprLocal nodes
+                        dest = dv.get("name") if dv.get("name") else local_name(dv)
+                    found.append({"disp": d, "handler": block, "factory": local_name(f),
+                                  "kq": kq, "stmt": n, "value_index": vi, "dest": dest})
+            for v in n.values():
+                visit(v)
+        elif isinstance(n, list):
+            for v in n:
+                visit(v)
+    visit(block)
+    return found
+
+
+def factory_of(root, closure_op):
+    """Resolve the factory local of a closure-op handler to its defining
+    function (AstExprFunction): walks outward from the handler to the
+    enclosing function scopes, following `local F = function(...) end` /
+    `local function F(...) end` chains (one hop up per scope level)."""
+    # locate the handler's enclosing functions by path
+    path = []
+
+    def find(n, stack):
+        if isinstance(n, dict):
+            if n is closure_op["handler"]:
+                path.extend(stack)
+                return True
+            if n.get("type") == "AstExprFunction":
+                stack = stack + [n]
+            for v in n.values():
+                if find(v, stack):
+                    return True
+        elif isinstance(n, list):
+            for v in n:
+                if find(v, stack):
+                    return True
+        return False
+
+    find(root, [])
+    fname = closure_op["factory"]
+    # the factory local is defined in one of the enclosing scopes (or captured)
+    for fn in reversed(path):
+        for k, nm in _decls_in(fn).items():
+            if nm == fname:
+                pass
+    # find the AstExprFunction bound to the name: walk the enclosing scopes
+    best = None
+
+    def find_def(fn, name):
+        nonlocal best
+        if isinstance(fn, dict):
+            t = fn.get("type")
+            if t == "AstStatLocal":
+                for v, e in zip(fn["vars"], fn["values"]):
+                    if v.get("name") == name and e.get("type") == "AstExprFunction":
+                        best = e
+            elif t == "AstStatLocalFunction" and fn["name"]["name"] == name:
+                best = fn["func"]
+            for v in fn.values():
+                find_def(v, name)
+        elif isinstance(fn, list):
+            for v in fn:
+                find_def(v, name)
+    # search the whole tree for `local F = function...` defs of that name in
+    # enclosing-function bodies that contain the handler's location range
+    hl1, hc1, hl2, hc2 = loc(closure_op["handler"])
+
+    def in_range(fn):
+        l1, c1, l2, c2 = loc(fn)
+        return (l1, c1) <= (hl1, hc1) and (hl2, hc2) <= (l2, c2)
+
+    def scan(n):
+        if isinstance(n, dict):
+            if n.get("type") == "AstExprFunction" and in_range(n):
+                find_def({"body": n["body"]}, fname)
+            for v in n.values():
+                scan(v)
+        elif isinstance(n, list):
+            for v in n:
+                scan(v)
+    scan(root)
+    return best
+
+
+def real_makers(root):
+    """The closure makers as they really run: for every closure op, the
+    factory function bound to the op's factory local. Returns maker_info-style
+    dicts keyed on the REAL factory, so patch_entries can hook where closures
+    are actually made even when the classic while-loop nesting heuristics
+    pick the wrong level (family B's nested dispatcher VM)."""
+    out = {}
+    for cop in closure_ops(root):
+        fac = factory_of(root, cop)
+        if fac is None:
+            continue
+        key = fac["location"]
+        if key in out:
+            out[key]["ops"].append(cop)
+            continue
+        pi, ui = _maker_params(fac)
+        out[key] = {"factory": fac, "proto_index": pi, "upvals_index": ui,
+                    "proto": fac["args"][pi]["name"], "ops": [cop],
+                    "kq": cop["kq"], "factory_local": cop["factory"]}
+    return list(out.values())

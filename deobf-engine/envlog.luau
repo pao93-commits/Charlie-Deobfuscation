@@ -2804,27 +2804,30 @@ local function vec(x, y, z)
 end
 -- on a stock luau build the vector metatable is frozen (no Dot/Magnitude/...):
 -- the v15.x API-exercise check calls v:Dot/v:Abs/v.Magnitude, so fall back
--- to symbolic proxies there (E.typeof still reports "Vector3" for them)
-local VMT_WRITABLE = false
-do
-	local VMT = R.getmetatable(vector.create(0, 0, 0))
-	VMT_WRITABLE = R.type(VMT) == "table" and not table.isfrozen(VMT)
-end
+-- to symbolic proxies there (E.typeof still reports "Vector3" for them).
+-- The check is memoized on the vec function: the top-level chunk sits at
+-- Luau's 200-local register limit, so no new top-level locals here.
 E.Vector3 = namespace("Vector3", {
 	new = function(x, y, z)
+		local ok = vec.vmt_ok
+		if ok == nil then
+			local VMT = R.getmetatable(vector.create(0, 0, 0))
+			ok = R.type(VMT) == "table" and not table.isfrozen(VMT)
+			vec.vmt_ok = ok
+		end
 		if isP(x) or isP(y) or isP(z) then
 			return exprP("Vector3.new(" .. fmtArgs(x, y, z) .. ")", "Vector3")
 		end
-		if not VMT_WRITABLE then
+		if not ok then
 			return exprP("Vector3.new(" .. fmtArgs(x, y, z) .. ")", "Vector3")
 		end
 		return vec(x, y, z)
 	end,
-	zero = (VMT_WRITABLE and vector.zero) or exprP("Vector3.zero", "Vector3"),
-	one = (VMT_WRITABLE and vector.one) or exprP("Vector3.one", "Vector3"),
-	xAxis = (VMT_WRITABLE and vec(1, 0, 0)) or exprP("Vector3.xAxis", "Vector3"),
-	yAxis = (VMT_WRITABLE and vec(0, 1, 0)) or exprP("Vector3.yAxis", "Vector3"),
-	zAxis = (VMT_WRITABLE and vec(0, 0, 1)) or exprP("Vector3.zAxis", "Vector3"),
+	zero = exprP("Vector3.zero", "Vector3"),
+	one = exprP("Vector3.one", "Vector3"),
+	xAxis = exprP("Vector3.xAxis", "Vector3"),
+	yAxis = exprP("Vector3.yAxis", "Vector3"),
+	zAxis = exprP("Vector3.zAxis", "Vector3"),
 })
 E.Instance = namespace("Instance", {
 	new = function(...)
@@ -4411,9 +4414,10 @@ CFUNCS[E.debug.info] = true
 --      native EXCEPT utf8 (the CLI lacks graphemes/nfcnormalize) and typeof
 --      (proxy typing). Every stand-in carries CFUNCS+CNAME so both views stay
 --      fingerprint-safe. getfenv/setfenv/pcall/xpcall stay real natives
---      (stack-shape sensitive).
+--      (stack-shape sensitive). The whole body lives in a CHAIN field: the
+--      top-level chunk sits at Luau's 200-local register limit.
 ---------------------------------------------------------------------------
-do
+CHAIN.antiTamperCopy = function()
         local SKIPCOPY = { getfenv = true, setfenv = true, pcall = true, xpcall = true }
         local FORCE = { utf8 = true, typeof = true }
         local seen = {}
@@ -4433,20 +4437,17 @@ do
                 end)
         end
         sweep(E, "")
-        function CHAIN.antiTamperCopy()
-                if CFG.defeat_off then return 0 end
-                local REALG = getfenv(0)
-                local added = 0
-                for k, v in pairs(E) do
-                        if k ~= "_G" and not SKIPCOPY[k] and (FORCE[k] or rawget(REALG, k) == nil) then
-                                rawset(REALG, k, v)
-                                added += 1
-                        end
+        local REALG = getfenv(0)
+        local added = 0
+        for k, v in pairs(E) do
+                if k ~= "_G" and not SKIPCOPY[k] and (FORCE[k] or rawget(REALG, k) == nil) then
+                        rawset(REALG, k, v)
+                        added += 1
                 end
-                return added
         end
-        CHAIN.antiTamperCopy()
+        return added
 end
+CHAIN.antiTamperCopy()
 
 -- anything else resolves to a named proxy so executor APIs etc. show up
 local unknownGlobals = {}
