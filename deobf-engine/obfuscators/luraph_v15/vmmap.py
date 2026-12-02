@@ -390,15 +390,36 @@ def maker_info(root):
                             ret_form = True
                             hit = None
                         if ret_form:
-                            body0 = stack[oi]["body"]["body"][0]
-                            _, l1, c1 = None, loc(body0)[0], loc(body0)[1]
+                            maker = stack[oi]
+                            pi, ui = _maker_params(maker)
+                            # the maker's proto parameter may be shadowed by a
+                            # later parameter with the same name
+                            # (function(L,L,L,L,O,...) -- only the last L is
+                            # visible in the body). The shadowed parameter is
+                            # referenced by nothing, so renaming it is safe and
+                            # makes the hook's key expressible.
+                            # the maker's proto parameter is often shadowed
+                            # (function(L,L,L,L,O,...) -- only the last L is
+                            # visible). The hook key falls back to the visible
+                            # parameter with that name: the upvalue-list param,
+                            # which is distinct per made closure, so the
+                            # once-per-proto guard still works.
+                            pname = maker["args"][pi]["name"]
+                            body0 = maker["body"]["body"][0]
+                            l1, c1 = loc(body0)[0], loc(body0)[1]
                             if (l1, c1) not in out:
-                                pi, ui = _maker_params(stack[oi])
                                 out[(l1, c1)] = {"at": (l1, c1), "var": None,
-                                                 "proto": stack[oi]["args"][pi]["name"],
+                                                 "proto": pname,
                                                  "proto_index": pi, "upvals_index": ui,
-                                                 "pf_key": stack[oi]["args"][pi]["name"],
-                                                 "maker": stack[oi], "vm": clo, "stmt": st}
+                                                 "pf_key": pname,
+                                                 "maker": maker, "vm": clo, "stmt": st,
+                                                 # family B: capture the maker's free
+                                                 # locals (the VM entry's state tables
+                                                 # the maker's first statement binds to
+                                                 # its own locals) -- the lift needs
+                                                 # them all, not just the ones the VM
+                                                 # closure reads directly
+                                                 "state_captures": True}
                         elif hit:
                             _, _, l2, c2 = loc(st)
                             if (l2, c2) not in out:
@@ -500,7 +521,57 @@ def _decls_in(fn):
     return keys
 
 
+def maker_free_locals(maker):
+    """[(name, decl location)] of the maker's upvalues: the locals it (and its
+    nested closures) read that are declared nowhere inside it. Family B: the
+    VM entry's state tables the interpreter closes over."""
+    decls = _decls_in(maker)
+    inner_decls = set(decls)
+
+    def collect(n):
+        if isinstance(n, dict):
+            if n.get("type") == "AstExprFunction" and n is not maker:
+                inner_decls.update(_decls_in(n))
+            for v in n.values():
+                collect(v)
+        elif isinstance(n, list):
+            for v in n:
+                collect(v)
+    collect(maker["body"])
+    used = {}
+    order = []
+
+    def visit(n):
+        if isinstance(n, dict):
+            if n.get("type") == "AstExprLocal":
+                k = decl_key(n["local"])
+                if k not in inner_decls:
+                    nm = n["local"]["name"]
+                    if nm not in used:
+                        used[nm] = k
+                        order.append((nm, k))
+            for v in n.values():
+                visit(v)
+        elif isinstance(n, list):
+            for v in n:
+                visit(v)
+    visit(maker["body"])
+    return order
+
+
 def _captures(info):
+    if info.get("state_captures"):
+        # family B: capture ALL of the maker's free locals (the VM entry's
+        # state tables the maker and its interpreter closure read as upvalues)
+        return [nm for nm, k in maker_free_locals(info["maker"])]
+    maker_decls = _decls_in(info["maker"])
+    used = {}
+    if info.get("state_captures"):
+        # family B: capture ALL of the maker's free locals (the VM entry's
+        # state tables the maker and its interpreter closure read as upvalues):
+        # the locals used anywhere in the maker that are not declared inside it
+        maker = info["maker"]
+        return [(nm, k) for nm, k in maker_free_locals(maker)]
     maker_decls = _decls_in(info["maker"])
     used = {}
 

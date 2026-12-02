@@ -76,8 +76,8 @@ def patch_entries(source, path):
     for cop in vmmap.closure_ops(root):
         stmt = cop["stmt"]
         _, _, sl2, sc2 = vmmap.loc(stmt)
-        code = (" if __PA and __PF then local __fa=%s(%s,1,%s[-2]);if __fa and __fa[1]~=nil then "
-                "__PF[%s]=__fa[1];if __PK and not __PK[__fa[1]] then __PK[__fa[1]]=%s;end;end;end "
+        code = (" if __PA and __PF then local __fp=%s(%s,1,%s[-2]);if __fp~=nil then "
+                "__PF[%s]=__fp;if __PK and not __PK[__fp] then __PK[__fp]=%s;end;end;end "
                 % (cop.get("unpack", "T"), cop["kq"], cop["kq"], cop["dest"] or "nil", cop["dest"] or "nil"))
         edits.append((sl2, sc2, code))
     for info in vmmap.maker_info(root):
@@ -195,7 +195,13 @@ def run(job):
     runner = harness.Runner(job)
     bridge = runner.bridge
 
-    skip = []
+    # DEOB_SKIP_PIDS=5,7: protos to disable from the start (their entry hook
+    # returns immediately). The v15.1/15.2 program phase runs a junk-storm
+    # proto (constant-input, no closure creations) before the real code; the
+    # pid numbering is deterministic (the entry order of a fixed program), so
+    # the junk proto can be identified once (the __ENT ring at abort) and
+    # skipped on the following runs.
+    skip = [int(x) for x in os.environ.get("DEOB_SKIP_PIDS", "").replace(" ", "").split(",") if x.strip().isdigit()]
     # spin watchdog from the first run: a script ending in a pure-VM endless
     # loop (tamper response, wait for remote code) then stops after a few
     # seconds instead of running into the timeout. DEOB_SPIN_LATE=1: only
@@ -227,6 +233,7 @@ def run(job):
         harness.user_cfg(args, cfg)
         if spin:
             cfg["spin"] = SPIN_CHECKS
+            cfg["ent_dump"] = True
         print("[*] tracing %s (run %d)..." % (job.input, attempt), file=sys.stderr)
         body, err = runner.run(patched, cfg, chunks)
         if body is None and not spin and err.startswith("timed out") and not bridge:
@@ -238,6 +245,27 @@ def run(job):
             chunks = {k: patch_spin(v) for k, v in chunks.items()}
             cfg["spin"] = SPIN_CHECKS
             body, err = runner.run(patched, cfg, chunks)
+        if os.environ.get("DEOB_JUNK_DEBUG"):
+            print("[*] junkcheck: body=%s endless=%s ec=%s" % (
+                body is not None, "endless loop" in (body or ""),
+                (body or "").count("EC pid")), file=sys.stderr)
+        if body is not None and "endless loop" in body and not os.environ.get("DEOB_NO_JUMPSKIP"):
+            # the v15.1/15.2 program phase runs junk-storm protos (constant-input
+            # loops, no closure creations) before the real code. The entry ring
+            # (CFG.ent_dump) shows the dominant proto; disabling it lets the
+            # program advance (the junk call returns immediately). Iterate.
+            import re as _re
+            counts = []
+            for mm in _re.finditer(r"\x00EC pid (\d+) x (\d+)", body):
+                counts.append((int(mm.group(2)), int(mm.group(1))))
+            if counts:
+                counts.sort(reverse=True)
+                junk = counts[0][1]
+                if junk not in skip and len(skip) < 24:
+                    print("[*] junk-storm proto #%d dominates the entry ring (%d/64); "
+                          "disabling it and re-running" % (junk, counts[0][0]), file=sys.stderr)
+                    skip.append(junk)
+                    continue
         if body is None:
             harness.save_raw(args.raw)
             runner.finish()

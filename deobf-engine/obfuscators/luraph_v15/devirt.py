@@ -93,6 +93,14 @@ class Dump:
         self.protos = {}
         for key, cap in d["protos"].items():
             self.protos[key] = {k: self.val(v) for k, v in cap.items()}
+        # a shared state capture: the capture holding the largest number of
+        # maker-level values (the family-B VM state; the same tables for every
+        # proto of one VM)
+        best = {}
+        for cap in self.protos.values():
+            if len(cap) > len(best):
+                best = cap
+        self.state_cap = best
         self._paths = None
         self.late = self._lazy_late(d)
         # built now: the lifter writes into dump tables later
@@ -697,10 +705,11 @@ class ProtoLifter:
     """Steps the instructions of one proto."""
     walk_only = False   # set for request-collecting walks (no text is produced)
 
-    def __init__(self, vm, dump, vmobj, proto, upvals, globals_tab):
+    def __init__(self, vm, dump, vmobj, proto, upvals, globals_tab, cap=None):
         self.vm = vm
         self.vmobj = vmobj
         self.dump = dump
+        self.cap = cap or {}
         self.special = vm.special
         self.globals_tab = globals_tab
         self.out = []
@@ -739,9 +748,25 @@ class ProtoLifter:
             return
         # run the closure maker itself: maker(e, proto, upvals) returns the VM
         # closure, whose environment is the maker scope with every array bound
+        # family B: the maker's first statement binds its upvalues (the VM
+        # entry's state tables) to its locals -- `local J,H,.. = P,C,..` -- and
+        # the runtime capture holds the bound values, so provide the upvalues
+        # from the capture (the maker scope would otherwise have unbound
+        # "unbound local P@.." free locals)
+        mscope = Scope()
+        try:
+            if self.cap:
+                # the Scope's vars are keyed by the declaration's location; the
+                # state capture holds the maker's free locals (the VM entry's
+                # state tables) by name
+                for nm, k in vmmap.maker_free_locals(vm.maker):
+                    if nm in self.cap:
+                        mscope.vars[k] = self.cap[nm]
+        except Exception:
+            pass
         it = S.Interp(self)
         self.making = True
-        r = it.call_lua(LuaFunc(vm.maker, Scope()), Multi(vm.maker_args(vmobj, proto, upvals)))
+        r = it.call_lua(LuaFunc(vm.maker, mscope), Multi(vm.maker_args(vmobj, proto, upvals)))
         self.making = False
         f = r.first() if isinstance(r, Multi) else r
         if not isinstance(f, LuaFunc) or f.node is not vm.vm:
@@ -2820,7 +2845,7 @@ class Program:
         if upvals is None:
             upvals = UpList()
         proto = vm.proto_of(cap)
-        lf = ProtoLifter(vm, self.dump, vm.vmobj_of(cap), proto, upvals, self.globals)
+        lf = ProtoLifter(vm, self.dump, vm.vmobj_of(cap), proto, upvals, self.globals, cap)
         st = make_stepper(vm, lf)
         s0, order = self.walk_stable(vm, lf, st, limit, purpose="raw")
         return s0, order, lf
@@ -2964,7 +2989,7 @@ def show_op(prog, key, mode, pc, force_op=None):
     cap = prog.dump.protos[key]
     vm = prog.vm_of(cap)
     lf = ProtoLifter(vm, prog.dump, vm.vmobj_of(cap), vm.proto_of(cap),
-                     LTable(), prog.globals)
+                     LTable(), prog.globals, cap)
     st = make_stepper(vm, lf)
     lines = prog.lines
     for i, ifn, w in st.loops:
@@ -3064,7 +3089,8 @@ class FunctionLifter:
     def lift(self, vm, vmobj, proto, upvals, upnames, depth=0):
         self.stats["functions"] += 1
         self.lifted.add(id(proto))
-        lf = ProtoLifter(vm, self.prog.dump, vmobj, proto, upvals, self.prog.globals)
+        lf = ProtoLifter(vm, self.prog.dump, vmobj, proto, upvals, self.prog.globals,
+                     upnames or self.prog.dump.state_cap)
         st = make_stepper(vm, lf)
         s0, order = self.prog.walk_stable(vm, lf, st, LIFT_WALK_LIMIT, purpose="final")
         self.prog.requests |= lf.requests
@@ -3121,7 +3147,8 @@ class FunctionLifter:
             return memo[mkey]
         uses = memo[mkey] = {}
         try:
-            lf = ProtoLifter(cvm, self.prog.dump, vmobj, c.proto, UpList(idx), self.prog.globals)
+            lf = ProtoLifter(cvm, self.prog.dump, vmobj, c.proto, UpList(idx), self.prog.globals,
+                             self.prog.dump.state_cap)
             lf.walk_only = True
             st = make_stepper(cvm, lf)
             self.prog.walk_stable(cvm, lf, st, 400000, purpose="frame scan")

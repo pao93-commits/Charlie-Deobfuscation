@@ -4840,7 +4840,11 @@ else
 	pcall(CHAIN.antiTamperCopy)
 	R.setfenv(chunk, ENV)
 	local handler = function(e)
-		if e == LOOP or e == ABORT or e == TAMPER then return e end
+		if e == LOOP or e == ABORT or e == TAMPER then
+			R.print("\0ABORTKIND " .. R.tostring(e))
+			return e
+		end
+		R.print("\0SCRIPTERR " .. R.tostring(e))
 		return R.tostring(e) .. "\n" .. debug.traceback()
 	end
 	-- Roblox runs scripts in their own thread; here that thread's globals are ENV
@@ -4913,6 +4917,19 @@ end
 
 CFG.heartbeat = nil     -- nothing may land inside the output block
 R.print("\0ENVLOG-BEGIN")
+if CFG.ent_dump then
+        local ent = rawget(E, "__ENT")
+        if ent then
+                local counts = {}
+                for i = 1, 64 do
+                        local v = ent[i % 64]
+                        if v then counts[v] = (counts[v] or 0) + 1 end
+                end
+                for pid2, c in pairs(counts) do R.print("\0EC pid " .. R.tostring(pid2) .. " x " .. R.tostring(c)) end
+                local pid = rawget(E, "__PID")
+                if pid then R.print("\0PID-N " .. R.tostring(pid.n)) end
+        end
+end
 if R.rawget(E, "__TR") then
 	-- research/optrace.py: ring of executed (loop, pc, op) entries
 	local tr = E.__TR
