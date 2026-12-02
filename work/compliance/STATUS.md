@@ -63,3 +63,35 @@ payload (`RAT-PASS type=buffer len=64`). Every check class passes:
 Run the real v15.2/v15.1/v15.0 payloads through the pipeline with
 compliance on and verify the storm is gone (protos dump instead of
 SPIN_STALL), then devirt.
+
+## Session 2 (deobf-engine port, in progress)
+
+Porting the compliance surface onto the deobf-engine harness
+(scripts/rat_deobf.py runs the corrected reconstruction through
+harness.build_harness + bin/luau). Check progress after each fix:
+
+1. checkLibraryTable:70 (type ~= "table") FIXED — the five battery
+   libraries are wrapped as plain locked tables inside antiTamperCopy
+   (E keeps working; the wrap's member functions still return traced
+   proxies). The substitution must land in E itself: the payload's own
+   chunk reads its globals from ENV, not from the worker-thread globals.
+2. `vec.vmt_ok` (a latent bug: memoizing on a FUNCTION) FIXED — memoize
+   on the CFUNCS registry.
+3. missing namespace members FIXED — fromRotationBetweenVectors added to
+   the CFrame NS_MEMBERS list; the rebuilt luau CLI (native vector
+   methods) installed as deobf-engine/bin/luau.
+4. CFrame model gaps FIXED — Orthonormalize (Gram-Schmidt, column-vector
+   internal format), FuzzyEq, AngleBetween, ToEulerAngles(order) added to
+   datatypes.luau; Vector2 FuzzyEq added to V2METHODS.
+5. CURRENT WALL: "Attempting to use Path2D with invalid parent" — the
+   battery's measurePath.Parent = measureFrame is not seen as a proxy
+   parent by the Path2D method guard (envlog.luau ~line 1664,
+   `not isP(sinfo.props.Parent)`). Next: check whether the locked-wrap
+   substitution changed which object the battery assigns through, and
+   make the Path2D guard accept the wrapped-chain parents.
+
+After the wall: the battery reaches its exact-value stage (Random/
+normalization/Path2D pushes feed the RC4 key); once the key derivation
+matches the real client the captured cipher decrypts and the REAL
+program (not the probe sequence) becomes recoverable for every v15.2
+family-B sample.
