@@ -97,9 +97,9 @@ def patch_entries(source, path):
             # family B return form: the hook runs at the maker's first statement,
             # before the closure exists -- no __PF/__PK here (the closure-op hook
             # above records them when the factory actually runs)
-            code = ("if __PA and not __PA[%s] then __PA[%s]={};__PA.n=__PA.n+1;__PA[%s].__seq=__PA.n;"
-                    "__PA[%s].__maker=\"%s@%d,%d\";%s end "
-                    % (pv, pv, pv, pv, tag, l2, c2, cap))
+            code = ("if __PA and %s ~= nil and not __PA[%s] then __PA[%s]={};__PA.n=__PA.n+1;"
+                    "__PA[%s].__seq=__PA.n;__PA[%s].__maker=\"%s@%d,%d\";__PA[%s].self=%s;%s end "
+                    % (pv, pv, pv, pv, pv, tag, l2, c2, pv, pv, cap))
         edits.append((l2, c2, code))
     for l, c, code in sorted(edits, reverse=True):
         lines[l] = lines[l][:c] + code + lines[l][c:]
