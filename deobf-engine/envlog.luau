@@ -2802,18 +2802,29 @@ end
 local function vec(x, y, z)
 	return vector.create(R.tonumber(x) or 0, R.tonumber(y) or 0, R.tonumber(z) or 0)
 end
+-- on a stock luau build the vector metatable is frozen (no Dot/Magnitude/...):
+-- the v15.x API-exercise check calls v:Dot/v:Abs/v.Magnitude, so fall back
+-- to symbolic proxies there (E.typeof still reports "Vector3" for them)
+local VMT_WRITABLE = false
+do
+	local VMT = R.getmetatable(vector.create(0, 0, 0))
+	VMT_WRITABLE = R.type(VMT) == "table" and not table.isfrozen(VMT)
+end
 E.Vector3 = namespace("Vector3", {
 	new = function(x, y, z)
 		if isP(x) or isP(y) or isP(z) then
 			return exprP("Vector3.new(" .. fmtArgs(x, y, z) .. ")", "Vector3")
 		end
+		if not VMT_WRITABLE then
+			return exprP("Vector3.new(" .. fmtArgs(x, y, z) .. ")", "Vector3")
+		end
 		return vec(x, y, z)
 	end,
-	zero = vector.zero or vec(0, 0, 0),
-	one = vector.one or vec(1, 1, 1),
-	xAxis = vec(1, 0, 0),
-	yAxis = vec(0, 1, 0),
-	zAxis = vec(0, 0, 1),
+	zero = (VMT_WRITABLE and vector.zero) or exprP("Vector3.zero", "Vector3"),
+	one = (VMT_WRITABLE and vector.one) or exprP("Vector3.one", "Vector3"),
+	xAxis = (VMT_WRITABLE and vec(1, 0, 0)) or exprP("Vector3.xAxis", "Vector3"),
+	yAxis = (VMT_WRITABLE and vec(0, 1, 0)) or exprP("Vector3.yAxis", "Vector3"),
+	zAxis = (VMT_WRITABLE and vec(0, 0, 1)) or exprP("Vector3.zAxis", "Vector3"),
 })
 E.Instance = namespace("Instance", {
 	new = function(...)
@@ -3336,6 +3347,13 @@ fakeDebug.getinfo = function(f, what)
         return nil
     end
     if R.type(fn) ~= "function" then return nil end
+    if CFUNCS[fn] or isHarness(fn) then
+        -- C-closure shape: the v15.x anti-tamper checks getinfo fields directly
+        -- (source=="=[C]", short_src=="[C]", what=="C", linedefined==-1)
+        return { source = "=[C]", short_src = "[C]", what = "C", linedefined = -1,
+                 lastlinedefined = -1, currentline = -1, nups = 0, nparams = 0,
+                 isvararg = true, namewhat = "", name = CNAME[fn], func = fn }
+    end
     local t = {}
     local okS, src = pcall(fakeDebug.info, fn, "s")
     local okL, line = pcall(fakeDebug.info, fn, "l")
@@ -3384,28 +3402,25 @@ local function visibleStack(th, from)
 	while i <= #frames do
 		local fr = frames[i]
 		local harness = isHarness(fr.f)
-		if not harness and realInfo(fr.f or print, "s") == "[C]" then
-			-- a C function called from harness code is an implementation detail
+		if harness then
+			-- [script -> harness wrapper -> C native]: the C function is the
+			-- public face the script must see (gsub behind a tramp). a PURE
+			-- harness run (hooks, runner, trampolines) vanishes entirely:
+			-- Roblox scripts see nothing above their own stack.
 			local j = i
-			while j <= #frames and not isHarness(frames[j].f) and realInfo(frames[j].f or print, "s") == "[C]" do
+			while j <= #frames and isHarness(frames[j].f) do j += 1 end
+			local lastC
+			while j <= #frames and not isHarness(frames[j].f)
+					and realInfo(frames[j].f or print, "s") == "[C]" do
+				lastC = frames[j]
 				j += 1
 			end
-			if j <= #frames and isHarness(frames[j].f) then
-				i = j
-				harness = true
-				fr = frames[i]
-			end
-		end
-		if harness then
-			-- skip to the outermost harness frame of this run
-			while i + 1 <= #frames and isHarness(frames[i + 1].f) do
-				i += 1
-			end
-			R.insert(out, { f = frames[i].f, fake = true, lvl = frames[i].lvl })
+			if lastC then R.insert(out, { f = lastC.f, lvl = lastC.lvl }) end
+			i = j
 		else
 			R.insert(out, { f = fr.f, lvl = fr.lvl })
+			i += 1
 		end
-		i += 1
 	end
 	return out
 end
@@ -4371,6 +4386,68 @@ end
 markC(E)
 CFUNCS[E.debug.info] = true
 
+---------------------------------------------------------------------------
+-- ANTI-TAMPER DEFEAT (Luraph v15.x storm fix, 2026-12-02)
+--
+-- The v15.1/v15.2 VM runs its checks in a worker coroutine whose globals are
+-- the MAIN thread's globals (a new Luau coroutine inherits the main thread's
+-- globals; the runner's setfenv(0, ENV) does not reach it). The VM builds its
+-- sandbox as setfenv(0, setmetatable({}, {__index = <thread globals>})),
+-- locks it with setmetatable(sandbox, sandbox) and then reads globals RAW.
+-- With the bare CLI globals there (no task/Instance/CFrame/utf8.graphemes/
+-- Random/identifyexecutor/...), every check fails and the VM enters the
+-- constant-input spin storm.
+--
+-- Fix, two parts:
+--   1. native-name sweep: EVERY function reachable through E gets
+--      CFUNCS (iscclosure -> true / debug.info 's' -> "[C]" via fakeFields)
+--      and CNAME (debug.info 'n' -> the member name). Without this the VM's
+--      fingerprint sweep stops at the first unregistered function (name ""
+--      instead of e.g. "spawn").
+--   2. copy of E into the main thread's globals (getfenv(0)): worker
+--      coroutines and the VM sandbox then resolve task, Instance, CFrame,
+--      Random, Vector3, Enum, utf8 (graphemes/nfcnormalize), identifyexecutor,
+--      islclosure/iscclosure, the __SPIN/__PID hooks... Existing natives stay
+--      native EXCEPT utf8 (the CLI lacks graphemes/nfcnormalize) and typeof
+--      (proxy typing). Every stand-in carries CFUNCS+CNAME so both views stay
+--      fingerprint-safe. getfenv/setfenv/pcall/xpcall stay real natives
+--      (stack-shape sensitive).
+---------------------------------------------------------------------------
+do
+        local SKIPCOPY = { getfenv = true, setfenv = true, pcall = true, xpcall = true }
+        local FORCE = { utf8 = true, typeof = true }
+        local seen = {}
+        local function sweep(t, prefix)
+                if seen[t] then return end
+                seen[t] = true
+                pcall(function()
+                        for k, v in pairs(t) do
+                                if R.type(v) == "function" then
+                                        if CFUNCS[v] == nil then CFUNCS[v] = true end
+                                        if CNAME[v] == nil then CNAME[v] = tostring(k) end
+                                        if FNAME[v] == nil then FNAME[v] = prefix .. tostring(k) end
+                                elseif R.type(v) == "table" then
+                                        sweep(v, prefix .. tostring(k) .. ".")
+                                end
+                        end
+                end)
+        end
+        sweep(E, "")
+        function CHAIN.antiTamperCopy()
+                if CFG.defeat_off then return 0 end
+                local REALG = getfenv(0)
+                local added = 0
+                for k, v in pairs(E) do
+                        if k ~= "_G" and not SKIPCOPY[k] and (FORCE[k] or rawget(REALG, k) == nil) then
+                                rawset(REALG, k, v)
+                                added += 1
+                        end
+                end
+                return added
+        end
+        CHAIN.antiTamperCopy()
+end
+
 -- anything else resolves to a named proxy so executor APIs etc. show up
 local unknownGlobals = {}
 R.setmetatable(ENV, {
@@ -4756,6 +4833,10 @@ else
 		local t = R.rawget(E, lib)
 		if R.type(t) == "table" and not table.isfrozen(t) then table.freeze(t) end
 	end
+	-- anti-tamper defeat refresh: E is final now (incl. __SPIN/__PA hooks and
+	-- plugin_rt additions); the worker coroutines read the MAIN thread's
+	-- globals, so everything must be there before the chunk runs
+	pcall(CHAIN.antiTamperCopy)
 	R.setfenv(chunk, ENV)
 	local handler = function(e)
 		if e == LOOP or e == ABORT or e == TAMPER then return e end
