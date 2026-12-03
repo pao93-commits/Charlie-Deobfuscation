@@ -164,7 +164,7 @@ function entryHookText(keyExpr, siteTag, siteId) {
 // hook sites (every dispatch loop of every closure keyed on the same handler
 // table) and a single global counter would evict later closures' snapshots
 // before they ever fire.
-function stateHookText(protoExpr, localNames, siteId = 1) {
+function stateHookText(protoExpr, localNames, siteId = 1, opts) {
   if (!localNames.length) return '';
   const key = `(${protoExpr})`;
   const ctr = `qn${siteId}`;
@@ -173,13 +173,14 @@ function stateHookText(protoExpr, localNames, siteId = 1) {
   // alone collides: site 143 iteration 1 == site 1430 iteration 01 in the old
   // concatenated format).
   const sets = localNames.map(n => `Qf[${key}]['q'..string.format('%03d',Qf[${key}].${ctr})..'${siteId * 100}_${n}']=${n};`).join('');
-  // Cap 96 (was 8): the lifter concretizes register/pc state from these
-  // snapshots -- 8 per site left ~80% of lifted statements symbolic (measured:
-  // fetched3 gate rejected 3772/18630 concrete). 96 covers the VM boot prefix
-  // plus the first program dispatches; dump growth is bounded per site.
+  // Cap: default 96 (covers the VM boot prefix + first program dispatches);
+  // opts.stateCap (progtrace mode) raises it so the executed PROGRAM trace --
+  // the payload's real instruction flow, which starts only after the
+  // instrumented boot (~60s) -- lands in one run's dump.
+  const cap = opts && opts.stateCap ? opts.stateCap : 96;
   return `if Qf[${key}] then `
     + `Qf[${key}].${ctr}=(Qf[${key}].${ctr} or 0)+1;`
-    + `if Qf[${key}].${ctr}<=96 then ${sets} end;`
+    + `if Qf[${key}].${ctr}<=${cap} then ${sets} end;`
     + `end;`;
 }
 
@@ -189,14 +190,15 @@ function stateHookText(protoExpr, localNames, siteId = 1) {
 // tail hook in a decode workhorse function costs table ops on every one of
 // its millions of iterations and burns the run's time budget before the VM
 // even starts (measured: son's capture died at TIME_BUDGET with it).
-function tailHookText(protoExpr, localNames, siteId = 1) {
+function tailHookText(protoExpr, localNames, siteId = 1, opts) {
   if (!localNames.length) return '';
   const key = `(${protoExpr})`;
   const ctr = `qn${siteId}`;
   const sets = localNames.map(n => `Qf[${key}]['q'..string.format('%03d',Qf[${key}].${ctr})..'${siteId * 100}_${n}']=${n};`).join('');
+  const cap2 = opts && opts.stateCap ? opts.stateCap : 96;
   return `if Qf[${key}] and not Qh.t${siteId} then Qh.t${siteId}=true;`
     + `Qf[${key}].${ctr}=(Qf[${key}].${ctr} or 0)+1;`
-    + `if Qf[${key}].${ctr}<=96 then ${sets} end; end;`;
+    + `if Qf[${key}].${ctr}<=${cap2} then ${sets} end; end;`;
 }
 
 // Collect the names of top-level locals declared in a function body before the
@@ -433,7 +435,7 @@ function instrument(source, profile, opts = {}) {
             if (names.length) {
               // per-site counter id so each hook site keeps its own snapshots
               const stateSiteId = nextSite(`state@${opts.tag || ''}@${stmtAt}`);
-              edits.push({ pos: stateLoopAt, len: 0, text: stateHookText(vmc.param, names, stateSiteId) });
+              edits.push({ pos: stateLoopAt, len: 0, text: stateHookText(vmc.param, names, stateSiteId, opts) });
               entries.push({ at: stmtAt, keyExpr: vmc.param, stateHook: true, locals: names, siteId: stateSiteId });
               // tail hook: end of the loop body block (before its `end`) --
               // ONLY for `while true` / `repeat ... until false` dispatch
@@ -468,7 +470,7 @@ function instrument(source, profile, opts = {}) {
                   tailAt = offsetAt(source, offs, bodyLoc.end.line, bodyLoc.end.column);
                 }
                 if (tailAt !== null) {
-                  edits.push({ pos: tailAt, len: 0, text: tailHookText(vmc.param, names, stateSiteId) });
+                  edits.push({ pos: tailAt, len: 0, text: tailHookText(vmc.param, names, stateSiteId, opts) });
                 }
               }
             }

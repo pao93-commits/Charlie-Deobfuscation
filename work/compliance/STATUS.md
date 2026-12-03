@@ -122,3 +122,17 @@ Recovery + state:
 
 The session-2 python-port wall (Path2D parent guard) applied to the OLD
 python engine only and is superseded by the Node-engine port above.
+7. **Capture frontier clarified (the decisive finding).** The v15.x VM chunk
+   does NOT run the program: it deserializes the 148KB data buffer into the
+   instruction streams (site locals j/s/U = all-numeric tables of 9806/9804/251
+   entries) and RETURNS the program function -- the LOADER calls it. The
+   per-instruction dispatch loops therefore iterate only ~17 times (the tail of
+   the build phase) no matter the budget; stateCap 20000 lifted the boot-loop
+   captures to 113 steps but the program phase cannot be traced because the
+   program never executes inside the chunk. CONSEQUENCE: real program recovery
+   = decode the captured instruction stream data-driven (walk s[pc], decode
+   op/m/D/Q/f from the 28-bit words, render each op's handler semantics from
+   the static AST -- the Track B opsemB0/B1 approach). Everything needed is
+   already captured: instruction tables in the dump, handler ASTs static, the
+   oracle's 1470/1500 materialized slots. Next session: build the opsem-driven
+   instruction-stream decoder on top of the executed-prefix stepper.

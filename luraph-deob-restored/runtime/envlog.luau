@@ -130,17 +130,22 @@ local function spinWatch()
         -- mid-run corrupts the payload and crashes it later (measured: v15.2 died
         -- with buffer.readu8(nil)). The oracle runs in the pipeline's dedicated
         -- ARMED rerun (force_req), and at stall time (the payload is stuck then).
-        if not Qh.dumped1 and SPINCNT >= 120 and Qf.n > 0 and CFG.devirt ~= false then
+        -- Milestone thresholds scale with the snapshot cap: progtrace runs
+        -- (state_cap 20000) accumulate 15MB+ records; dumping at 120/300/900
+        -- spin calls would flush three near-empty dumps and then a huge one,
+        -- most of it duplicated (measured: 45MB stdout per run).
+        local capScale = (CFG.state_cap or 96) > 96 and 50 or 1
+        if not Qh.dumped1 and SPINCNT >= 120 * capScale and Qf.n > 0 and CFG.devirt ~= false then
                 Qh.dumped1 = true
                 local okd, dump = pcall(dumpAll)
                 if okd then rawPrint("\0" .. MARK .. "-PROTOS " .. dump .. "\n") end
         end
-        if not Qh.dumped2 and SPINCNT >= 300 and Qf.n > 0 and CFG.devirt ~= false then
+        if not Qh.dumped2 and SPINCNT >= 300 * capScale and Qf.n > 0 and CFG.devirt ~= false then
                 Qh.dumped2 = true
                 local okd, dump = pcall(dumpAll)
                 if okd then rawPrint("\0" .. MARK .. "-PROTOS " .. dump .. "\n") end
         end
-        if not Qh.dumped3 and SPINCNT >= 900 and Qf.n > 0 and CFG.devirt ~= false then
+        if not Qh.dumped3 and SPINCNT >= 900 * capScale and Qf.n > 0 and CFG.devirt ~= false then
                 Qh.dumped3 = true
                 local okd, dump = pcall(dumpAll)
                 if okd then rawPrint("\0" .. MARK .. "-PROTOS " .. dump .. "\n") end

@@ -65,6 +65,13 @@ function deobfuscateFile(inputPath, opts = {}) {
     report.errors.push(`instrument: ${e.message}`);
     report.stages.instrument = { ok: false };
   }
+  // progtrace variant: 20000-snapshot cap so the executed PROGRAM trace (which
+  // starts after the instrumented boot) lands in run1's dump in full
+  let progInst = inst;
+  try {
+    const pi = instrument(src, profile || { dispatch: { whileTrue: true, repeatFalse: true } }, { tag: 'main', stateCap: 20000 });
+    if (pi.ok) progInst = pi;
+  } catch { /* fall back to the default instrumentation */ }
 
   // ---- stage 3: sandboxed runs (traps + chunks + dump) ----------------------
   const chunks = {};          // key -> instrumented chunk source
@@ -157,7 +164,8 @@ function deobfuscateFile(inputPath, opts = {}) {
         // payload's program phase burns the full budget for nothing there
         // (measured: fetched3 = 30s wasted per round). Short payload phase for
         // oracle rounds; the decoders get their own force_budget in the harness.
-        time_budget: useDeep ? Math.min(o.timeBudget, 15) : (forceReqs.length ? Math.min(o.timeBudget, 10) : o.timeBudget),
+        time_budget: useDeep ? Math.min(o.timeBudget, 15) : (forceReqs.length ? Math.min(o.timeBudget, 10) : (run === 1 && !replaySource ? Math.max(o.timeBudget, 120) : o.timeBudget)),
+        state_cap: run === 1 && !replaySource ? 20000 : nil2undef(),
         spin: 24,
         spin_stall: useDeep ? Math.min(o.spinStall, 20000) : o.spinStall,
         skip_pids: [...trapPids].join(','),
@@ -167,7 +175,7 @@ function deobfuscateFile(inputPath, opts = {}) {
       };
       const runSource = replaySource && !useDeep ? replaySource
         : useDeep ? (deepInst && deepInst.ok ? deepInst.patched : (inst.ok ? inst.patched : src))
-        : (inst.ok ? inst.patched : src);
+        : (run === 1 && progInst.ok ? progInst.patched : (inst.ok ? inst.patched : src));
       last = runHarness({ source: runSource, cfg, chunks, mark: `RUN${run}`, workDir, outPath: path.join(workDir, `out${run}.bin`), timeoutMs: (o.timeBudget + 30) * 1000 });
       report.stages[`run${run}`] = summarize(last);
 
@@ -381,16 +389,23 @@ function deobfuscateFile(inputPath, opts = {}) {
               prefixStatements += pre.ir.length;
               continue;
             }
-            const caps = buildCaptures(dump, ast.json, vm);
-            const lifted = program.liftClosure(vm, { args: [], captures: caps }, { iters: knobs.iters, timeBudgetMs: Math.max(10000, 60000 / Math.max(1, closures.length)) });
-            // NOTE: lifted.ir can reach 6-digit lengths (the VM dispatch closure's
-            // state walk); a spread push overflows the JS arg limit -> RangeError
-            // 'Maximum call stack size exceeded' (measured on the v152_3 replay:
-            // closure 8 emitted 275,862 IR statements). Push in chunks.
-            for (let si = 0; si < lifted.ir.length; si++) ir.push(lifted.ir[si]);
-            states += lifted.states;
-            unresolved += lifted.unresolved;
-            for (const u of lifted.unresolvedList.slice(0, 4)) unresolvedList.push(u);
+            // When trace mode is active (at least one closure lifted its
+            // executed prefix), closures WITHOUT a snapshot trace contribute
+            // NOTHING: their graph walk expands the interpreter's dispatch
+            // shadow (measured: 13 trace-less closures flooded 6000+ symbolic
+            // IR statements and the gate rejected the whole output).
+            if (prefixStatements === 0) {
+              const caps = buildCaptures(dump, ast.json, vm);
+              const lifted = program.liftClosure(vm, { args: [], captures: caps }, { iters: knobs.iters, timeBudgetMs: Math.max(10000, 60000 / Math.max(1, closures.length)) });
+              // NOTE: lifted.ir can reach 6-digit lengths (the VM dispatch closure's
+              // state walk); a spread push overflows the JS arg limit -> RangeError
+              // 'Maximum call stack size exceeded' (measured on the v152_3 replay:
+              // closure 8 emitted 275,862 IR statements). Push in chunks.
+              for (let si = 0; si < lifted.ir.length; si++) ir.push(lifted.ir[si]);
+              states += lifted.states;
+              unresolved += lifted.unresolved;
+              for (const u of lifted.unresolvedList.slice(0, 4)) unresolvedList.push(u);
+            }
           }
           // score: recovered statements first, then fewer unresolved regions
           const score = ir.length * 2 - unresolved * 10;
@@ -559,6 +574,8 @@ function applyForceResults(forceJson, reqs, overrides) {
   } catch { /* malformed force line */ }
   return { decoded, answered };
 }
+
+function nil2undef() { return undefined; }
 
 function summarize(run) {
   if (!run) return null;
