@@ -991,6 +991,99 @@ class Program {
   // reads the successor values of the state locals out of the interpreter and
   // queues them, so the walk follows the VM's real control flow (the trap loop
   // revisits one state and is cut by maxVisits instead of running forever).
+  // Trace-grounded lift: replay the CAPTURED state snapshots (one per dispatch
+  // iteration, in order) through the interpreter. Each snapshot k holds the
+  // concrete VM state (pc/mode/regs) at iteration k's loop head -- the state
+  // hook fires exactly there -- so running one iteration on it emits the
+  // EXECUTED prefix's semantics with CONCRETE operands, instead of the
+  // symbolic-graph expansion of the whole dispatch tree (measured: the graph
+  // walk produced 18630-295k IR statements that were the interpreter's own
+  // shadow, ~80% symbolic; the executed prefix is the program).
+  liftExecutedPrefix(vmClosure, opts = {}) {
+    const materialized = this.materializeUpvalues(vmClosure, {});
+    const stepper = new Stepper({ sourceAst: this.ast, vmClosure, dump: this.dump, profile: this.profile });
+    // collect per-iteration snapshots from the proto records: q%03d<site*100>_<local>
+    // (fixed 3-digit counter prefix, written by instrument.js stateHookText)
+    const sites = new Map(); // siteId -> Map(k -> {local: value})
+    const visitTable = (t, depth) => {
+      if (!t || !(t instanceof LTable) || depth > 2) return;
+      for (const [k, v] of t.kv.entries()) {
+        const m = /^q(\d{3})(\d+)_([A-Za-z_]\w*)$/.exec(String(k));
+        if (m) {
+          const ctr = parseInt(m[1], 10);
+          const sitePrefix = parseInt(m[2], 10);
+          const local = m[3];
+          if (sitePrefix % 100 === 0 && ctr >= 1 && ctr <= 999) {
+            const siteId = sitePrefix / 100;
+            if (!sites.has(siteId)) sites.set(siteId, new Map());
+            const byK = sites.get(siteId);
+            if (!byK.has(ctr)) byK.set(ctr, {});
+            byK.get(ctr)[local] = v;
+          }
+        }
+        if (v instanceof LTable) visitTable(v, depth + 1);
+      }
+    };
+    // NOTE: the q-snapshot keys live in the CAPTURE RECORD (protoMeta[seq]
+    // .captures), not in dump.protos[seq] (that is the captured proto table
+    // itself -- measured: scanning protos found only qh/qw/q).
+    for (const meta of Object.values(this.dump.protoMeta || {})) visitTable(meta && meta.captures, 0);
+    // pick the site: PROGRAM dispatch first (its snapshots hold the decoded
+    // instruction stream -- an LTable with a large all-numeric arr, e.g. the
+    // 28-bit instruction words), tiebreak by consecutive snapshot count.
+    // Decode-machinery loops (bit readers) also accumulate snapshots and were
+    // winning the pick (measured: fetched3 lifted the bit-reader init block
+    // X=0/y=0/i=4 repeated 50x). opts.sitesWhitelist/claimed let the pipeline
+    // dedupe sites across closures.
+    const siteScore = (byK) => {
+      let len = 0;
+      while (byK.has(len + 1)) len++;
+      let score = len;
+      const first = byK.get(1);
+      if (first) {
+        for (const v of Object.values(first)) {
+          if (v instanceof LTable && v.arr.size >= 128) {
+            let numeric = 0;
+            for (const x of v.arr.values()) { if (typeof x === 'number') numeric++; }
+            if (numeric >= 128) { score += 10000; break; }
+          }
+        }
+      }
+      return score;
+    };
+    let bestSite = null, bestLen = 0, bestScore = -1;
+    for (const [siteId, byK] of sites) {
+      if (opts.claimed && opts.claimed.has(siteId)) continue;
+      const score = siteScore(byK);
+      let len = 0;
+      while (byK.has(len + 1)) len++;
+      if (score > bestScore) { bestScore = score; bestLen = len; bestSite = siteId; }
+    }
+    if (!bestSite || bestLen < 2) return { ir: [], states: 0, unresolved: 0, unresolvedList: ['no snapshot trace'], traceLen: 0, site: null, programSite: bestScore >= 10000 };
+    const byK = sites.get(bestSite);
+    const ir = [];
+    const unresolvedList = [];
+    let unresolved = 0;
+    const cap = Math.min(bestLen, opts.maxSteps || 20000);
+    for (let k = 1; k <= cap; k++) {
+      if (opts.timeBudgetMs && (Date.now() - (this._t0 || Date.now())) > opts.timeBudgetMs) { unresolvedList.push(`executed-prefix budget exceeded at step ${k}`); break; }
+      const locals = {};
+      for (const [local, v] of Object.entries(byK.get(k))) {
+        locals[local] = v instanceof LTable ? v : (isConst(v) ? v : v);
+      }
+      // filter to the closure's actual state locals (snapshot keys use the
+      // instrument's captured names; keep only names the closure declares)
+      const filtered = {};
+      for (const n of stepper.stateLocals) if (locals[n] !== undefined) filtered[n] = locals[n];
+      if (!Object.keys(filtered).length) continue;
+      const r = stepper.stepOnce({ args: [], captures: materialized, locals: filtered }, {});
+      for (const s of r.ir) ir.push(s);
+      if (r.errors.length) { unresolved++; unresolvedList.push(...r.errors.slice(0, 2)); }
+      if (r.res && (r.res.done || (r.res.returns && r.res.returns.length))) break;
+    }
+    return { ir, states: cap, unresolved, unresolvedList, traceLen: bestLen, site: bestSite };
+  }
+
   liftClosure(vmClosure, initialState, opts = {}) {
     // materialize the closure's upvalues (decoded instruction/opcode/handler
     // tables) by executing the enclosing chain -- see materializeUpvalues

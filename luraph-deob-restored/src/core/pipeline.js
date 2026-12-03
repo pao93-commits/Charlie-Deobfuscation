@@ -79,6 +79,7 @@ function deobfuscateFile(inputPath, opts = {}) {
   let deepInst = null;
   let deepTrapRun = false;
   let forceReqs = [];
+  const answeredReqs = new Set();
   const overrides = new Map();   // "tableId:key" -> force-decoded value
   const constantsStage = { rounds: 0, decoded: 0, requests: 0 };
   // patch-budget escalation ladder: rung 0 is the instrument's adaptive
@@ -152,7 +153,11 @@ function deobfuscateFile(inputPath, opts = {}) {
     for (let run = 1; run <= o.maxRuns; run++) {
       const useDeep = deepTrapRun;
       const cfg = {
-        time_budget: useDeep ? Math.min(o.timeBudget, 15) : o.timeBudget,
+        // Oracle rounds only need the VM boot (captures register early); the
+        // payload's program phase burns the full budget for nothing there
+        // (measured: fetched3 = 30s wasted per round). Short payload phase for
+        // oracle rounds; the decoders get their own force_budget in the harness.
+        time_budget: useDeep ? Math.min(o.timeBudget, 15) : (forceReqs.length ? Math.min(o.timeBudget, 10) : o.timeBudget),
         spin: 24,
         spin_stall: useDeep ? Math.min(o.spinStall, 20000) : o.spinStall,
         skip_pids: [...trapPids].join(','),
@@ -212,24 +217,38 @@ function deobfuscateFile(inputPath, opts = {}) {
       // -- a trap must not discard captured state.
       if (last.protos) {
         protosJson = last.protos;
-        // arm the constant oracle once we have captures (r:<seq>,<field>,<keys>
-        // requests execute Luraph's own lazy decoders inside the sandbox)
-        if (!forceReqs.length && last.force === null) {
-          const reqs = buildForceRequests(protosJson);
-          if (reqs.length) {
-            forceReqs = reqs;
-            constantsStage.requests = reqs.length;
-            report.warnings.push(`constant oracle armed with ${reqs.length} force requests (lazy decoder slots under captured VM state)`);
+        // arm/continue the constant oracle (r:<seq>,<field>,<keys> requests
+        // execute Luraph's own lazy decoders inside the sandbox). Multi-round:
+        // each answered round materializes slots and the refreshed dump exposes
+        // deeper lazy tables; rounds continue until no unanswered request
+        // remains (measured: fetched3 armed 400, round 1 answered, round 2+ empty).
+        const answeredCalls = (() => { try { return last.force ? (JSON.parse(last.force).calls || 0) : 0; } catch { return 0; } })();
+        if (!answeredCalls) {
+          const all = buildForceRequests(protosJson);
+          const fresh = all.filter(r => !answeredReqs.has(r.req));
+          if (fresh.length) {
+            forceReqs = fresh;
+            constantsStage.requests = all.length;
+            report.warnings.push(`constant oracle ${constantsStage.rounds === 0 ? 'armed' : 're-armed'} with ${fresh.length} unanswered force requests (of ${all.length})`);
             continue; // rerun with the oracle
           }
         }
       }
       // oracle results: map FORCE results back to table:key overrides
       if (last.force && forceReqs.length) {
-        const applied = applyForceResults(last.force, forceReqs, overrides);
+        const { decoded: applied, answered } = applyForceResults(last.force, forceReqs, overrides);
+        for (const rq of answered) answeredReqs.add(rq);
         constantsStage.rounds++;
         constantsStage.decoded += applied;
-        if (applied) report.warnings.push(`constant oracle decoded ${applied}/${forceReqs.length} slots (overrides merged into the lifter dump)`);
+        if (applied) report.warnings.push(`constant oracle round ${constantsStage.rounds}: decoded ${applied}/${forceReqs.length} slots (total ${constantsStage.decoded})`);
+        // continue rounds from the refreshed dump (post-decode captures)
+        const all = buildForceRequests(protosJson);
+        const fresh = all.filter(r => !answeredReqs.has(r.req));
+        if (fresh.length && constantsStage.rounds < 12) {
+          forceReqs = fresh;
+          continue;
+        }
+        forceReqs = [];
       }
 
       // anti-tamper trap: the watchdog stalled with zero observable progress.
@@ -296,7 +315,7 @@ function deobfuscateFile(inputPath, opts = {}) {
         report.warnings.push('run made no progress (no chunks, no statements, no traps, no return) -- stopping the run loop');
         break;
       }
-      if (!last.chunks.length) break;
+      if (!last.chunks.length && !forceReqs.length) break;
     }
   } catch (e) {
     report.errors.push(`run: ${e.message}`);
@@ -344,7 +363,24 @@ function deobfuscateFile(inputPath, opts = {}) {
           const closures = program.findVmClosures();
           let ir = [], states = 0, unresolved = 0;
           const unresolvedList = [];
+          let prefixStatements = 0;
+          const claimedSites = new Set();
           for (const vm of closures) {
+            // PREFERRED: trace-grounded executed-prefix lift (concrete states
+            // from the q-snapshots). The symbolic-graph walk expands the whole
+            // dispatch tree (the interpreter's own shadow); the executed prefix
+            // is the program. Fall back to the graph walk when the dump has no
+            // usable snapshot trace.
+            const pre = program.liftExecutedPrefix(vm, { maxSteps: 20000, timeBudgetMs: knobs.iters ? 40000 : 30000, claimed: claimedSites });
+            if (pre.ir.length >= 2 && pre.site !== null && pre.site !== undefined) {
+              claimedSites.add(pre.site);
+              for (const s of pre.ir) ir.push(s);
+              states += pre.states;
+              unresolved += pre.unresolved;
+              for (const u of pre.unresolvedList.slice(0, 4)) unresolvedList.push(u);
+              prefixStatements += pre.ir.length;
+              continue;
+            }
             const caps = buildCaptures(dump, ast.json, vm);
             const lifted = program.liftClosure(vm, { args: [], captures: caps }, { iters: knobs.iters, timeBudgetMs: Math.max(10000, 60000 / Math.max(1, closures.length)) });
             // NOTE: lifted.ir can reach 6-digit lengths (the VM dispatch closure's
@@ -358,11 +394,12 @@ function deobfuscateFile(inputPath, opts = {}) {
           }
           // score: recovered statements first, then fewer unresolved regions
           const score = ir.length * 2 - unresolved * 10;
-          const cand = { knobs, vmClosures: closures.length, ir, states, unresolved, unresolvedList, score };
+          const cand = { knobs, vmClosures: closures.length, ir, states, unresolved, unresolvedList, score, prefixStatements };
           if (!best || cand.score > best.score) best = cand;
         }
         report.stages.devirt = {
           vmClosures: best.vmClosures,
+          executedPrefixStatements: best.prefixStatements || 0,
           liftedStates: best.states,
           irStatements: best.ir.length,
           realStatements: best.ir.filter(s => s && (s.op === 'Set' || s.op === 'Call' || s.op === 'Return')).length,
@@ -487,7 +524,12 @@ function buildForceRequests(protosJson) {
 }
 
 // Map FORCE results (index-aligned with the request list) onto overrides.
+// Returns { decoded, answered } -- answered lists the request strings whose
+// slot actually decoded; errored slots stay UNANSWERED so the next oracle
+// round retries them (measured: fetched3 rounds 128+112+32, 96 slots errored
+// in round 3 and were never retried when everything was marked answered).
 function applyForceResults(forceJson, reqs, overrides) {
+  const answered = [];
   let decoded = 0;
   try {
     const parsed = typeof forceJson === 'string' ? JSON.parse(forceJson) : forceJson;
@@ -499,13 +541,19 @@ function applyForceResults(forceJson, reqs, overrides) {
       try {
         const v = decodeValue(node, ctx);
         if (v !== null && v !== undefined) {
-          overrides.set(`${reqs[i].tableId}:${reqs[i].key}`, v);
+          // key form must match the lifter's lookup: numeric keys plain,
+          // string keys with the s: prefix (buildForceRequests encodes the
+          // original key form in the request's last segment)
+          const seg = reqs[i].req.split(',').pop();
+          const keyPart = seg.startsWith('s:') ? `s:${reqs[i].key}` : reqs[i].key;
+          overrides.set(`${reqs[i].tableId}:${keyPart}`, v);
+          answered.push(reqs[i].req);
           decoded++;
         }
       } catch { /* keep other slots */ }
     }
   } catch { /* malformed force line */ }
-  return decoded;
+  return { decoded, answered };
 }
 
 function summarize(run) {
@@ -516,6 +564,9 @@ function summarize(run) {
     unscrambled: run.unscrambled, runerr: run.runerr, runtb: run.runtb,
     stall: run.stall || null, stalltb: run.stalltb || null,
     fails: run.fails, payloadOut: run.payloadOut.slice(0, 20),
+    protos: run.protos ? run.protos.length : null,
+    force: run.force ? run.force.length : null,
+    replay: run.replay && run.replay.key ? run.replay.key : null,
   };
 }
 

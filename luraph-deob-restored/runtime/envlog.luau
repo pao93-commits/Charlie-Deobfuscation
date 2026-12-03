@@ -1849,20 +1849,49 @@ end
 -- forceDecode is forward-declared above: spinWatch's milestone oracle calls it
 -- before this definition, so the forward local must be assigned here.
 function forceDecode()
+        -- The oracle runs AFTER the payload's own budget is spent; the decoders
+        -- are instrumented payload code, so every decoder execution ticks
+        -- spinWatch -> timecheck and would die instantly on the exhausted
+        -- deadline (measured: fetched3 oracle, force=none, TIME_BUDGET). Give
+        -- the oracle phase its own deadline: CFG.force_budget (default 240s).
+        local oracleStart = os.clock()
+        local oracleBudget = CFG.force_budget or 240
+        local oldTimecheck = timecheck
+        timecheck = function()
+                if os.clock() - oracleStart > oracleBudget then error("ORACLE_BUDGET", 0) end
+        end
         local reqs = CFG.force_req or ""
         local calls, decoded = 0, 0
         local results = {}
         for _, req in string.split(reqs, ";") do
                 if req ~= "" then
                         calls = calls + 1
-                        local r = decodeRequest(req)
+                        -- pcall: a decoder may rethrow (ORACLE_BUDGET, decoder
+                        -- internals); a budget abort ends the batch, any other
+                        -- error is recorded for that slot and the batch continues.
+                        local okr, r = pcall(decodeRequest, req)
+                        if not okr then
+                                if tostring(r):find("ORACLE_BUDGET") then
+                                        calls = calls - 1
+                                        break
+                                end
+                                r = { error = tostring(r) }
+                        end
                         results[tostring(calls - 1)] = jsonValue(r.value, 0, {}) -- '{"v":..,"err":..}'
                         if r.error == nil then decoded = decoded + 1 end
                 end
         end
         -- after forcing, refresh snapshots so the dump sees post-decode values as-is
-        local outj = '{"calls":' .. calls .. ',"decoded":' .. decoded .. ',"results":{' .. kvJoin(results) .. "}}"
-        rawPrint("\0" .. MARK .. "-FORCE " .. outj .. "\n")
+        timecheck = oldTimecheck
+        if calls > 0 then
+                -- an empty batch must NOT emit -FORCE: parseProtocol stores the
+                -- line on res.force, and the pipeline's arm test treats a
+                -- non-null force as "the oracle already ran" (measured: the
+                -- fetched3 oracle never armed once forceDecode emitted empty
+                -- batches). Emit only real batches.
+                local outj = '{"calls":' .. calls .. ',"decoded":' .. decoded .. ',"results":{' .. kvJoin(results) .. "}}"
+                rawPrint("\0" .. MARK .. "-FORCE " .. outj .. "\n")
+        end
 end
 
 --===========================================================================
@@ -1928,7 +1957,12 @@ local function run()
         end
 
         drainDeferred()
-        timecheck()
+        -- bookkeeping budget stop: the payload may have burned the whole budget
+        -- (a long-running VM program), and this bare timecheck() then threw and
+        -- KILLED the run before the constant oracle and the final proto dump
+        -- ever executed (measured: fetched3 oracle rerun died exit 1 with no
+        -- -FORCE line). Never let bookkeeping kill the capture path.
+        pcall(timecheck)
 
         local restored = unscrambleProtos()
         if restored > 0 then rawPrint("\0" .. MARK .. "-UNSCRAMBLED " .. restored .. "\n") end

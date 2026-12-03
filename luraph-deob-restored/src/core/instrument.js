@@ -168,10 +168,18 @@ function stateHookText(protoExpr, localNames, siteId = 1) {
   if (!localNames.length) return '';
   const key = `(${protoExpr})`;
   const ctr = `qn${siteId}`;
-  const sets = localNames.map(n => `Qf[${key}]['q${siteId * 100}'..Qf[${key}].${ctr}..'_${n}']=${n};`).join('');
+  // Key format q%03d<siteId*100>_<local>: the fixed-width 3-digit counter makes
+  // (site, iteration) recovery unambiguous when parsing the dump (siteId*100
+  // alone collides: site 143 iteration 1 == site 1430 iteration 01 in the old
+  // concatenated format).
+  const sets = localNames.map(n => `Qf[${key}]['q'..string.format('%03d',Qf[${key}].${ctr})..'${siteId * 100}_${n}']=${n};`).join('');
+  // Cap 96 (was 8): the lifter concretizes register/pc state from these
+  // snapshots -- 8 per site left ~80% of lifted statements symbolic (measured:
+  // fetched3 gate rejected 3772/18630 concrete). 96 covers the VM boot prefix
+  // plus the first program dispatches; dump growth is bounded per site.
   return `if Qf[${key}] then `
     + `Qf[${key}].${ctr}=(Qf[${key}].${ctr} or 0)+1;`
-    + `if Qf[${key}].${ctr}<=8 then ${sets} end;`
+    + `if Qf[${key}].${ctr}<=96 then ${sets} end;`
     + `end;`;
 }
 
@@ -185,10 +193,10 @@ function tailHookText(protoExpr, localNames, siteId = 1) {
   if (!localNames.length) return '';
   const key = `(${protoExpr})`;
   const ctr = `qn${siteId}`;
-  const sets = localNames.map(n => `Qf[${key}]['q${siteId * 100}'..Qf[${key}].${ctr}..'_${n}']=${n};`).join('');
+  const sets = localNames.map(n => `Qf[${key}]['q'..string.format('%03d',Qf[${key}].${ctr})..'${siteId * 100}_${n}']=${n};`).join('');
   return `if Qf[${key}] and not Qh.t${siteId} then Qh.t${siteId}=true;`
     + `Qf[${key}].${ctr}=(Qf[${key}].${ctr} or 0)+1;`
-    + `if Qf[${key}].${ctr}<=8 then ${sets} end; end;`;
+    + `if Qf[${key}].${ctr}<=96 then ${sets} end; end;`;
 }
 
 // Collect the names of top-level locals declared in a function body before the

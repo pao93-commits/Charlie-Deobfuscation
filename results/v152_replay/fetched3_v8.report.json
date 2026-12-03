@@ -1,0 +1,311 @@
+{
+  "input": "/home/z/my-project/luraph-deob-restored/samples/corpus/fetched3.lua",
+  "startedAt": "2026-12-03T11:34:59.637Z",
+  "stages": {
+    "detect": {
+      "detection": {
+        "obfuscator": "luraph",
+        "version": "v15.2",
+        "id": "v15_2",
+        "confidence": 1,
+        "reasons": [
+          "header: \"Luraph Obfuscator v15.2\""
+        ]
+      },
+      "profile": "v15_2"
+    },
+    "profile": {
+      "id": "v15_2",
+      "label": "Luraph 15.2"
+    },
+    "instrument": {
+      "dispatchers": 60000,
+      "entries": 36,
+      "makers": 18,
+      "ok": true
+    },
+    "run0": {
+      "exitCode": null,
+      "killed": true,
+      "stmts": 0,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": null,
+      "runtb": null,
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": [],
+      "protos": null,
+      "force": null,
+      "replay": null
+    },
+    "run1": {
+      "exitCode": 0,
+      "killed": false,
+      "stmts": 6,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": "TIME_BUDGET",
+      "runtb": "TIME_BUDGET\n/tmp/lphdeob-Wb0o2t/harness_RUN1.luau:30507\n",
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": [
+        "HARNESS-DONE"
+      ],
+      "protos": 10147993,
+      "force": null,
+      "replay": null
+    },
+    "run2": {
+      "exitCode": 0,
+      "killed": false,
+      "stmts": 6,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": "TIME_BUDGET",
+      "runtb": "TIME_BUDGET\n/tmp/lphdeob-Wb0o2t/harness_RUN2.luau:30507\n",
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": [
+        "HARNESS-DONE"
+      ],
+      "protos": 6559915,
+      "force": 5315,
+      "replay": null
+    },
+    "run3": {
+      "exitCode": 0,
+      "killed": false,
+      "stmts": 6,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": "TIME_BUDGET",
+      "runtb": "TIME_BUDGET\n/tmp/lphdeob-Wb0o2t/harness_RUN3.luau:30507\n",
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": [
+        "HARNESS-DONE"
+      ],
+      "protos": 6564970,
+      "force": 14239,
+      "replay": null
+    },
+    "run4": {
+      "exitCode": 0,
+      "killed": false,
+      "stmts": 6,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": "TIME_BUDGET",
+      "runtb": "TIME_BUDGET\n/tmp/lphdeob-Wb0o2t/harness_RUN4.luau:30507\n",
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": [
+        "HARNESS-DONE"
+      ],
+      "protos": 6537466,
+      "force": 2413,
+      "replay": null
+    },
+    "run5": {
+      "exitCode": 0,
+      "killed": false,
+      "stmts": 6,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": "TIME_BUDGET",
+      "runtb": "TIME_BUDGET\n/tmp/lphdeob-Wb0o2t/harness_RUN5.luau:30507\n",
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": [
+        "HARNESS-DONE"
+      ],
+      "protos": 6537466,
+      "force": 2413,
+      "replay": null
+    },
+    "run6": {
+      "exitCode": 0,
+      "killed": false,
+      "stmts": 6,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": "TIME_BUDGET",
+      "runtb": "TIME_BUDGET\n/tmp/lphdeob-Wb0o2t/harness_RUN6.luau:30507\n",
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": [
+        "HARNESS-DONE"
+      ],
+      "protos": 6537466,
+      "force": 2413,
+      "replay": null
+    },
+    "run7": {
+      "exitCode": 0,
+      "killed": false,
+      "stmts": 6,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": "TIME_BUDGET",
+      "runtb": "TIME_BUDGET\n/tmp/lphdeob-Wb0o2t/harness_RUN7.luau:30507\n",
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": [
+        "HARNESS-DONE"
+      ],
+      "protos": 6537466,
+      "force": 2413,
+      "replay": null
+    },
+    "run8": {
+      "exitCode": 0,
+      "killed": false,
+      "stmts": 6,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": "TIME_BUDGET",
+      "runtb": "TIME_BUDGET\n/tmp/lphdeob-Wb0o2t/harness_RUN8.luau:30507\n",
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": [
+        "HARNESS-DONE"
+      ],
+      "protos": 6537466,
+      "force": 2413,
+      "replay": null
+    },
+    "run9": {
+      "exitCode": 0,
+      "killed": false,
+      "stmts": 6,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": "TIME_BUDGET",
+      "runtb": "TIME_BUDGET\n/tmp/lphdeob-Wb0o2t/harness_RUN9.luau:30507\n",
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": [
+        "HARNESS-DONE"
+      ],
+      "protos": 6538139,
+      "force": 2413,
+      "replay": null
+    },
+    "run10": {
+      "exitCode": 0,
+      "killed": false,
+      "stmts": 6,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": "TIME_BUDGET",
+      "runtb": "TIME_BUDGET\n/tmp/lphdeob-Wb0o2t/harness_RUN10.luau:30507\n",
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": [
+        "HARNESS-DONE"
+      ],
+      "protos": 6537466,
+      "force": 2413,
+      "replay": null
+    },
+    "trace": {
+      "stmts": 6,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": "TIME_BUDGET",
+      "payloadOut": [
+        "HARNESS-DONE"
+      ],
+      "strings": 44
+    },
+    "constants": {
+      "rounds": 9,
+      "decoded": 240,
+      "requests": 400
+    },
+    "devirt": {
+      "vmClosures": 18,
+      "executedPrefixStatements": 2519,
+      "liftedStates": 680,
+      "irStatements": 2948,
+      "realStatements": 785,
+      "unresolved": 159,
+      "unresolvedList": [
+        "nil index [\"ow\"] at 2,192026 - 2,192030",
+        "nil index [2] at 2,192031 - 2,192035",
+        "nil index [\"ow\"] at 2,192026 - 2,192030",
+        "nil index [2] at 2,192031 - 2,192035",
+        "nil index [7] at 2,194702 - 2,194706",
+        "nil index [6] at 2,194710 - 2,194714",
+        "nil index [1] at 2,207595 - 2,207599",
+        "nil index [1] at 2,207623 - 2,207627",
+        "nil index [1] at 2,207783 - 2,207787",
+        "nil index [1] at 2,207874 - 2,207878",
+        "nil index [6] at 2,230458 - 2,230462",
+        "unsupported stmt AstStatFor at 2,235740 - 2,235964",
+        "unsupported stmt AstStatFor at 2,235740 - 2,235964",
+        "unsupported stmt AstStatFor at 2,235740 - 2,235964",
+        "unsupported stmt AstStatFor at 2,235740 - 2,235964"
+      ],
+      "bestOfN": null
+    },
+    "compile": {
+      "ok": true
+    },
+    "behavior": {
+      "attempted": true,
+      "equivalent": false,
+      "original": {
+        "prints": [],
+        "runerr": null,
+        "ret": null,
+        "urls": [],
+        "remotes": [],
+        "stmts": 0
+      },
+      "output": {
+        "prints": [
+          "HARNESS-DONE"
+        ],
+        "runerr": null,
+        "ret": "0 ",
+        "urls": [],
+        "remotes": [],
+        "stmts": 6
+      }
+    }
+  },
+  "warnings": [
+    "quiet capture-first run harvested no chunks (done=false, runerr=none)",
+    "constant oracle armed with 400 unanswered force requests (of 400)",
+    "constant oracle round 1: decoded 128/400 slots (total 128)",
+    "constant oracle round 2: decoded 112/338 slots (total 240)"
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-03T11:41:48.650Z",
+  "mode": "devirt"
+}
