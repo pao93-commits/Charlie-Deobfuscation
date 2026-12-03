@@ -1,0 +1,132 @@
+{
+  "input": "samples/v15_2/sample_v152_3.lua",
+  "startedAt": "2026-12-03T10:17:23.337Z",
+  "stages": {
+    "detect": {
+      "detection": {
+        "obfuscator": "luraph",
+        "version": "v15.2",
+        "id": "v15_2",
+        "confidence": 1,
+        "reasons": [
+          "header: \"Luraph Obfuscator v15.2\""
+        ]
+      },
+      "profile": "v15_2"
+    },
+    "profile": {
+      "id": "v15_2",
+      "label": "Luraph 15.2"
+    },
+    "instrument": {
+      "dispatchers": 52,
+      "entries": 12,
+      "makers": 6,
+      "ok": true
+    },
+    "run0": {
+      "exitCode": null,
+      "killed": true,
+      "stmts": 0,
+      "chunks": 1,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": null,
+      "runtb": null,
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": []
+    },
+    "run1": {
+      "exitCode": 0,
+      "killed": false,
+      "stmts": 7,
+      "chunks": 0,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": null,
+      "runtb": null,
+      "stall": null,
+      "stalltb": null,
+      "fails": [],
+      "payloadOut": [
+        "HARNESS-DONE"
+      ]
+    },
+    "trace": {
+      "stmts": 7,
+      "chunks": 1,
+      "triggers": 0,
+      "unscrambled": 0,
+      "runerr": null,
+      "payloadOut": [
+        "HARNESS-DONE"
+      ],
+      "strings": 9
+    },
+    "constants": {
+      "rounds": 0,
+      "decoded": 0,
+      "requests": 0
+    },
+    "devirt": {
+      "vmClosures": 18,
+      "liftedStates": 5388,
+      "irStatements": 295346,
+      "realStatements": 279757,
+      "unresolved": 1205,
+      "unresolvedList": [
+        "nil index [5] at 0,92978 - 0,92982",
+        "nil index [4] at 0,92986 - 0,92990",
+        "lift time budget exceeded after 144 states",
+        "nil index [2] at 0,81559 - 0,81563",
+        "nil index [2] at 0,81690 - 0,81694",
+        "nil index [1] at 0,81708 - 0,81712",
+        "nil index [2] at 0,81916 - 0,81920",
+        "nil index [4] at 0,79949 - 0,79953",
+        "nil index [4] at 0,92156 - 0,92160",
+        "nil index [2] at 0,92161 - 0,92165",
+        "nil index [5] at 0,92166 - 0,92170",
+        "nil index [-1] at 0,97599 - 0,97604",
+        "nil index [1] at 0,97615 - 0,97619",
+        "nil index [2] at 0,97623 - 0,97627"
+      ],
+      "bestOfN": null
+    },
+    "compile": {
+      "ok": false
+    },
+    "behavior": {
+      "attempted": true,
+      "equivalent": false,
+      "original": {
+        "prints": [],
+        "runerr": null,
+        "ret": null,
+        "urls": [],
+        "remotes": [],
+        "stmts": 0
+      },
+      "output": {
+        "prints": [
+          "HARNESS-DONE"
+        ],
+        "runerr": "plugin_rt:1368: attempt to index nil with number",
+        "ret": null,
+        "urls": [],
+        "remotes": [],
+        "stmts": 6
+      }
+    }
+  },
+  "warnings": [
+    "quiet capture-first run: 1 chunk(s) harvested (total 107785 bytes)",
+    "chunk harvested (quiet): 107785:dq7rhh (107785 bytes, dispatchers=60000)",
+    "deferred-entry replay armed: chunk 107785:dq7rhh instrumented + program buffer replayed (148346 bytes)",
+    "compile check failed: "
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-03T10:21:33.010Z",
+  "mode": "devirt"
+}

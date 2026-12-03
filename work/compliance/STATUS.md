@@ -95,3 +95,30 @@ normalization/Path2D pushes feed the RC4 key); once the key derivation
 matches the real client the captured cipher decrypts and the REAL
 program (not the probe sequence) becomes recoverable for every v15.2
 family-B sample.
+
+## Session 3 (2026-12-03) — environment restored, battery re-verified, payload runs begun
+
+The sandbox was recycled between sessions (working trees lost, remotes dropped).
+Recovery + state:
+
+1. **Environment restored.** The operative engine is the Node engine
+   (`luraph-deob-restored/` = `deob.js` + `src/core/runner.js` + `runtime/`).
+   It carries the FULL session-2 compliance port: `runtime/compliance.luau`
+   (57,511B = work/compliance/compliance.luau), `runtime/envlog.luau`
+   (93,862B = envlog.luau.patched, safe state names Qa/Qb/...),
+   `src/core/runner.js` (10,855B = runner.js.patched). The engine is now
+   committed in-tree at `luraph-deob-restored/` so it survives sandbox resets.
+2. **Battery re-verified on the operative engine.** `node scripts/rat_final.js`
+   (verbatim + corrected variants against `samples/anti_tamper/ac.lua-1.txt`):
+   corrected = RAT-PASS type=buffer len=64, RF-COMPLIANCE-SWEEP marked=90,
+   RF-COMPLIANCE-WALK examined=2897 blacklist-hits=0. Verbatim spins by design
+   (the recon's fnv1a drift is documented above). ANTI-TAMPER REMAINS DEFEATED.
+   Note: scripts/rat_final.js hits `src/core/runner.js` at an absolute path —
+   the runner now resolves the recon relative to the engine when the abs path
+   is absent (portability fix, committed with this session).
+3. **Real payload pipeline runs begun** (STATUS "Next" from session 2):
+   v15.2 corpus sample_v152_1..6 through `node deob.js --debug` with
+   compliance on (default). Results appended below as they land.
+
+The session-2 python-port wall (Path2D parent guard) applied to the OLD
+python engine only and is superseded by the Node-engine port above.
