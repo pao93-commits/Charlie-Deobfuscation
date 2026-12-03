@@ -244,7 +244,7 @@ function deobfuscateFile(inputPath, opts = {}) {
         // continue rounds from the refreshed dump (post-decode captures)
         const all = buildForceRequests(protosJson);
         const fresh = all.filter(r => !answeredReqs.has(r.req));
-        if (fresh.length && constantsStage.rounds < 12) {
+        if (fresh.length && constantsStage.rounds < 6) {
           forceReqs = fresh;
           continue;
         }

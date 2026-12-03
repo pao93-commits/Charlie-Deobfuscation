@@ -1855,7 +1855,7 @@ function forceDecode()
         -- deadline (measured: fetched3 oracle, force=none, TIME_BUDGET). Give
         -- the oracle phase its own deadline: CFG.force_budget (default 240s).
         local oracleStart = os.clock()
-        local oracleBudget = CFG.force_budget or 240
+        local oracleBudget = CFG.force_budget or 90
         local oldTimecheck = timecheck
         timecheck = function()
                 if os.clock() - oracleStart > oracleBudget then error("ORACLE_BUDGET", 0) end

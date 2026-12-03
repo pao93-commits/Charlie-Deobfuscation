@@ -345,6 +345,7 @@ function instrument(source, profile, opts = {}) {
   const entries = [];
   const makers = [];
   const seenEntry = new Set();
+  const seenState = new Set();
 
   // Deep-hook mode (DIAGNOSTIC ONLY): tag every function entry so loop-free
   // spins (tail-call ping-pong, metamethod chains) drive the watchdog too.
@@ -405,11 +406,17 @@ function instrument(source, profile, opts = {}) {
         // captures them decoded. Same per-site counter: entries 1..8 span
         // head+tail firings, and the binder's per-name merge takes the first
         // non-nil value (the tail's).
-        if (!seenEntry.has(key + ':state') && opts.stateHooks !== false) {
-          seenEntry.add(key + ':state');
-          const loopLoc = parseLoc(loop.node.location);
-          if (loopLoc) {
-            const loopAt = offsetAt(source, offs, loopLoc.begin.line, loopLoc.begin.column);
+        // PER-LOOP dedup (was per-closure): a VM closure runs several nested
+        // dispatch loops (the outer mode loop + the per-instruction x,b loops);
+        // one hook per closure captured only the outer loop's 2 iterations
+        // while the per-instruction loops -- where the executed program lives
+        // -- got nothing (measured: fetched3 site 9 len=2, boot loops len=96).
+        const stateLoopLoc = parseLoc(loop.node.location);
+        const stateLoopAt = stateLoopLoc ? offsetAt(source, offs, stateLoopLoc.begin.line, stateLoopLoc.begin.column) : null;
+        if (opts.stateHooks !== false && stateLoopAt !== null && !seenState.has(stateLoopAt)) {
+          seenState.add(stateLoopAt);
+          const loopLoc = stateLoopLoc;
+          {
             const localNames = stateLocalsBefore(vmc.fn.body, loop.node);
             // Also snapshot the closure's FREE variables (upvalues): v14.x/v15.0
             // dispatchers read the register/state tables through upvalues set
@@ -426,7 +433,7 @@ function instrument(source, profile, opts = {}) {
             if (names.length) {
               // per-site counter id so each hook site keeps its own snapshots
               const stateSiteId = nextSite(`state@${opts.tag || ''}@${stmtAt}`);
-              edits.push({ pos: loopAt, len: 0, text: stateHookText(vmc.param, names, stateSiteId) });
+              edits.push({ pos: stateLoopAt, len: 0, text: stateHookText(vmc.param, names, stateSiteId) });
               entries.push({ at: stmtAt, keyExpr: vmc.param, stateHook: true, locals: names, siteId: stateSiteId });
               // tail hook: end of the loop body block (before its `end`) --
               // ONLY for `while true` / `repeat ... until false` dispatch
