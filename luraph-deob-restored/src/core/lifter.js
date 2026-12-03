@@ -1024,9 +1024,16 @@ class Program {
         if (v instanceof LTable) visitTable(v, depth + 1);
       }
     };
-    // NOTE: the q-snapshot keys live in the CAPTURE RECORD (protoMeta[seq]
-    // .captures), not in dump.protos[seq] (that is the captured proto table
-    // itself -- measured: scanning protos found only qh/qw/q).
+    // NOTE: all VM closures of a payload can share ONE capture record (they
+    // receive the same self/proto table, so every maker hook registers the
+    // same Qf key -- measured: fetched3's record holds 1284 q-keys from 20+
+    // hook sites across closures). The site->closure pairing therefore happens
+    // PER SITE below, by overlap between the site's snapshot locals and this
+    // closure's state locals + free names.
+    const { freeNames } = require('./bindings.js');
+    const params = (vmClosure.node.args || []).map(a => a.name);
+    const localNamesArr = [...stateLocalNames(vmClosure.node), ...freeNames(vmClosure.node, params)];
+    const localNamesSet = new Set(localNamesArr);
     for (const meta of Object.values(this.dump.protoMeta || {})) visitTable(meta && meta.captures, 0);
     // pick the site: PROGRAM dispatch first (its snapshots hold the decoded
     // instruction stream -- an LTable with a large all-numeric arr, e.g. the
@@ -1054,7 +1061,15 @@ class Program {
     let bestSite = null, bestLen = 0, bestScore = -1;
     for (const [siteId, byK] of sites) {
       if (opts.claimed && opts.claimed.has(siteId)) continue;
-      const score = siteScore(byK);
+      const first = byK.get(1) || {};
+      const siteLocals = Object.keys(first);
+      if (!siteLocals.length) continue;
+      // per-site ownership: the site's snapshot locals must substantially
+      // overlap THIS closure's locals (records are shared across closures)
+      let overlap = 0;
+      for (const n of siteLocals) if (localNamesSet.has(n)) overlap++;
+      if (overlap < Math.max(1, Math.ceil(siteLocals.length / 2))) continue;
+      const score = siteScore(byK) + overlap;
       let len = 0;
       while (byK.has(len + 1)) len++;
       if (score > bestScore) { bestScore = score; bestLen = len; bestSite = siteId; }
@@ -1071,10 +1086,13 @@ class Program {
       for (const [local, v] of Object.entries(byK.get(k))) {
         locals[local] = v instanceof LTable ? v : (isConst(v) ? v : v);
       }
-      // filter to the closure's actual state locals (snapshot keys use the
-      // instrument's captured names; keep only names the closure declares)
+      // bindable names = the closure's state locals AND its free variables
+      // (the instrument snapshots upvalues too: v15.x dispatchers read the
+      // instruction/handler tables as upvalues -- measured: the per-instruction
+      // loop's steps died on `nil index ["h"]` because the h snapshot existed
+      // but was filtered out)
       const filtered = {};
-      for (const n of stepper.stateLocals) if (locals[n] !== undefined) filtered[n] = locals[n];
+      for (const n of localNamesArr) if (locals[n] !== undefined) filtered[n] = locals[n];
       if (!Object.keys(filtered).length) continue;
       const r = stepper.stepOnce({ args: [], captures: materialized, locals: filtered }, {});
       for (const s of r.ir) ir.push(s);

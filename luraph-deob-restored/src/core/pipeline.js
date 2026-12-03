@@ -501,7 +501,11 @@ function buildForceRequests(protosJson) {
       if (!t || !(t instanceof LTable) || depth > 3) return;
       if (t.mtf && !seen.has(t.id)) {
         seen.add(t.id);
-        for (let k = 1; k <= 32; k++) reqs.push({ req: `r:${seq},${field}${path},${k}`, tableId: t.id, key: String(k) });
+        // BREADTH-FIRST small keys: the VM's handler/constant lookups use small
+        // indices ([4],[6],[90]...) -- 32 keys per table blew the 400-request cap
+        // depth-first, leaving the hot handler slots unmaterialized (measured:
+        // 'call c[4][c[6]](...)' unresolved chains). Keys 1..8 per table first.
+        for (let k = 1; k <= 8; k++) reqs.push({ req: `r:${seq},${field}${path},${k}`, tableId: t.id, key: String(k) });
       }
       if (path.length < 8) {
         for (const [k, v] of t.arr.entries()) {
@@ -519,7 +523,7 @@ function buildForceRequests(protosJson) {
         if (/^q\d+_/.test(k) && v instanceof LTable) visit(v, '', seq, k, 0);
       }
     }
-    return reqs.slice(0, 400);
+    return reqs.slice(0, 1500);
   } catch { return []; }
 }
 
